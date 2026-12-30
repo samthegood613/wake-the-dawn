@@ -18,13 +18,17 @@ Finished when all of this is in `next`, a full play-through as Daniel and as Rac
 | 7 | Polish: walking, sounds, small phones, and every line of text read aloud once | Claude | Being built |
 
 ## After version 2
-| Item | State |
-|---|---|
-| Supermarket: check the exact product, then find it in the kitchen | Needs pictures |
-| Friday afternoon: shop, cook, light before sunset, phone away | |
-| The Friday night table, then Shabbat morning in the same house (`team/data/shabbat-cases.js`) | |
-| Searching for chametz by torchlight | Rooms already painted |
-| An aliyah for Daniel | Needs pictures |
-| Shiva visit, Chanukah window, sukkah, wedding | After real people have played version 2 |
+The plan is `team/designs/the-year-and-a-life.md`: guests first, then the wedding, then our own home. `team/data/course-goals.md` tracks the course's practical goals.
+
+| Order | Chapter | Needs |
+|---|---|---|
+| 1 | A work meeting: lashon hara, and when to speak up (6.16) | One picture |
+| 2 | Chanukah in the front window (5.18) | Pictures of the chanukiah |
+| 3 | Bedikat chametz by torchlight (5.7) | Rooms already painted |
+| 4 | Purim: the four mitzvot (5.6) | Pictures |
+| 5 | A Sephardi seder, as a guest (5.7, 5.8) | Pictures, and a ruling on kitniyot |
+| 6 | The ring, and the wedding (7.3) | Pictures, and rulings |
+| 7 | Our own home: Friday, Shabbat and the chagim, ending with our own seder | Pictures |
+| Any time | Supermarket, a shiva visit, an aliyah, a brit, honest business | Pictures |
 
 Parked: matching the light to real times. Later places: Beit Midrash, butcher, Judaica shop and sofer, coffee shop, community centre, park, work.

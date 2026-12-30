@@ -43,6 +43,14 @@ As of 30 December 2026.
 - "There can be also be a section where you can give a Dvar Torah for something and pick from something you've learned."
 - The parsha of the week: "I don't know if we need to jump into that."
 
+## The year and a life · 30 December 2026
+- "The full cycle of the Chagim. So on Hanukkah, you're lighting Hanukkah candles. Purim, you're doing the 4 mitzvot. Pesach, a Pesach Seder."
+- "Before they're married, they are going to their parents and friends. So like they'll experience a Sephardi Pesach Seder with kitniot on the table and stuff like that. Once they're married, they're running their own household and their own Pesach Seder."
+- "Cute life levels, like when they're getting married, he's going to choose a ring that doesn't have a stone."
+- "You learn some things about the laws of Lashon Hara, and then it opens the option of a business meeting where some Lashon Hara comes up and you've got to choose how to respond."
+- "What's really anchoring it is the conversion course with all of its actionables." "As many of those as realistic would come up in this game in one form or another."
+- Rachel's clothes: "a little more exciting. Obviously appropriate, but I guess more kind of modern, fashion forward without making it a wardrobe game."
+
 ## For later
 - "When we get Daniel and Rachel married, we'll make it that sometimes they're in the one big bed and sometimes in two separate beds."
 
