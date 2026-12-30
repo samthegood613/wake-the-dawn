@@ -5,7 +5,7 @@ One list of what is waiting for you. Claude keeps it up to date. Rulings go into
 ## Items that can't start yet
 | Item | What it needs |
 |---|---|
-| 6. Tefillin | Nothing from you yet. ChatGPT adds the loop round the ring and middle fingers, then you see the picture again before it is used |
+| 6. Tefillin | Your yes or no on `originals/daniel-tefillin-review-2.png`, with the loop round the ring and middle fingers added |
 
 ## Questions
 1. **When to say Al Netilat Yadayim in the morning.** The game dries the hands first and then says the bracha, as you asked. Rabbi Melamed says to say it straight after washing, before drying (Peninei Halacha, Tefillah 8:4). Suggested answer: follow Rabbi Melamed, so that the morning matches washing for bread.
