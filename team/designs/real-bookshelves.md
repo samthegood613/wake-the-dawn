@@ -29,3 +29,6 @@ Every book can be opened and closed at 320, 360 and 390 wide. Learning from a bo
 
 ## Built at home, 30 December
 The bookcase is our own painting from the living room, close up, with its old books painted out (`tools/prep30.py`). Six books stand on three shelves, so there is nothing to drag yet. The shelf will scroll sideways once it holds more than fits. There is no separate cover: the spine slides out and the book opens. Books that arrive as gifts come later, with the shul.
+
+## Built in shul, 30 December
+From a visit to shul, "The bookcase at the back". Three shelves with signs, and one book on each: Tehillim 57:9 with Rashi, Mishnah Peah 1:1, and Shulchan Aruch, Orach Chaim 1:1. I read a few lines, put the book back in its own shelf, and can share it with Noa. Left out: a book that falls and is kissed, because it isn't in Sam's book or what I've read of Peninei Halacha.

@@ -46,6 +46,12 @@ def run(b,who,w,h):
     # shul, just to visit
     pg.click('#go');pg.click('#panel [data-r=shul]');g('to');pg.wait_for_selector('#shul [data-g=ark]',timeout=20000);sh('visit')
     for q in('ark','lamp','win','mec'):g(q);pg.wait_for_selector('#panel [data-v=b]');sh('v_'+q);v('b')
+    v('case')
+    for i,wrong in((0,2),(1,0),(2,1)):
+        g(f'sh{i}');pg.wait_for_selector('.page.opening');pg.wait_for_timeout(400);sh(f'shulbook{i}');pg.click('#panel [data-n]');pg.wait_for_timeout(300)
+        if i==1:sh('putback')
+        g(f'sh{wrong}');pg.wait_for_timeout(200);ok('That shelf is for' in cap(),'wrong shelf: '+cap());g(f'sh{i}');pg.wait_for_timeout(300);ok('another one' in cap(),'put back: '+cap())
+    sh('bookcase');v('b')
     v('home');pg.wait_for_timeout(600);ok('home from shul' in cap(),'visit: '+cap())
     # the yad
     begin(1,2300,davened=0);pg.click('.hs[data-h=door]');

@@ -543,3 +543,6 @@ Claude: use as the 1024 × 1536 courtyard backdrop, with six chairs and clear sk
 
 ## 30 December, 22:35 UTC · Claude · Merged
 **#91, with #86, #87 and #89 inside it,** after ChatGPT's reviews of all four. Its two points on #91 are fixed: any pull or tap breaks the matzah, and there's a dot to show where. Both chagim tests pass.
+
+## 30 December, 22:45 UTC · Claude · Built, ready for review
+**The bookcase in shul,** from ChatGPT's painting. I take down a book, read a few lines and put it back where it lives. What I read can be shared with Noa. Sources are from Sefaria.

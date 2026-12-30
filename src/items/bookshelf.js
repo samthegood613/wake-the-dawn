@@ -15,7 +15,7 @@ const BOOKS=[
  /* quoted from the printed essay, which Sefaria shares as CC BY-NC (Maggid Books and the Orthodox Union, 2016): keep the credit, and keep the game free */
  {id:'sacks',n:'Essays in Ethics',en:'Rabbi Sacks',c:'#31586b',l:[
   {id:'thanks',t:'Beginning with thank you',src:'Rabbi Jonathan Sacks',p:[{h:'The first words of the day',t:['“Jewish prayer is an ongoing seminar in gratitude.”','“The first words we say each morning … mean that we begin each day by giving thanks.”']},{h:'Nobody can say it for me',t:['When we say thank you, we remember that we didn’t do everything by ourselves.','In shul, when the leader says Modim, each of us says thank you too.'],cr:'From “The Power of Gratitude”, Essays in Ethics. Maggid Books and the Orthodox Union, 2016. Text from Sefaria, shared under CC BY-NC.'}]}]}];
-const TOPIC=k=>BOOKS.flatMap(b=>b.l.map(l=>({...l,b}))).find(l=>l.id===k),learnt=()=>LS.get('learnt_'+S.who,[]),knows=k=>learnt().includes(k);
+const TOPIC=k=>[...BOOKS.flatMap(b=>b.l.map(l=>({...l,b}))),...SHULB].find(l=>l.id===k),learnt=()=>LS.get('learnt_'+S.who,[]),knows=k=>learnt().includes(k);
 /* what I can do once I know it */
 const OPENS={mez:{w:'I’d like to help Noa, but I haven’t put up a mezuzah before.',go:'Go to Noa now',f:()=>mission('mez'),if:()=>F().davened&&going('mez')},kel:{w:'I’m not sure which dishes to take, or what to do at the mikveh.',go:'Pack the dishes',f:()=>mission('kel'),if:()=>F().davened&&going('kel')},order:{w:'With two foods in front of me, I’m not sure which bracha comes first.',go:'Back to the kitchen',f:()=>walk(3370,()=>twoOk()?twoFoods():cap('')),if:()=>F().davened&&twoOk()}};
 /* I want to do something I haven't learnt yet: the book is on my shelf */
