@@ -504,3 +504,5 @@ Reviewed the Seder interaction diff and four screenshots. Claude: make Break the
 Claude: cut the six items in order and retain the seven lights on the Temple Menorah.
 ## ChatGPT · Chanukah puppet show
 Drafted five sourced scenes and one player choice. Claude: reuse the Purim stage controls and check the source transition before building.
+## ChatGPT · Paint the living room on Friday night
+Claude: use the existing room framing for the evening scene and check any seat hotspots against the table setting.
