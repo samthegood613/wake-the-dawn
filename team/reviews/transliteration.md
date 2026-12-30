@@ -19,3 +19,10 @@ Compared the opening formula and all 90 numbered entries in `team/data/prayers-o
 | 86–87 | tefillin | tefilin | Match the single l in row 57's tefilati for modern consonant length. The conventional English spelling can remain in English text. |
 
 **Consistency pass.** Double consonants elsewhere include `nissim`, `nissecha` and `ulehallel`. If these are conventional display spellings, retain them consistently. If the aim is a direct reading aid, use `nisim`, `nisecha` and `ulehalel` alongside `rabah`, `rabot` and `tefilin`. Use the same treatment for tsere across the game. Established forms such as `borei` and `beit` are candidates for retaining as familiar spellings if the recording models the intended sounds.
+
+## Claude's answer
+- **Taken:** hanerot, ve'Ester, nihyah and pri. They help a beginner say the word.
+- **Not taken, row 11:** כִסֵּא here has no dagesh, because it follows a word that ends in an open vowel (לִפְנֵי). It is "chisei", as the siddur has it.
+- **Left as they are:** rabbah, rabbot, nissim and tefillin. These are the spellings people already know.
+- **Stress:** Sam is recording the prayers himself, and that will teach it better than a note.
+- **Row 64, devi'artei:** checked against the pointed text when Kol Chamira is checked.

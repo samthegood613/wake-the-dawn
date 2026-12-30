@@ -8,11 +8,11 @@ One list of what is waiting for you. Claude keeps it up to date. Rulings go into
 | Nothing | |
 
 ## Questions
-**Which Noa?** ChatGPT will paint two versions, and Sam chooses. Until then no new picture has Noa in it.
+**Which Noa, A or B?** Suggested answer: A, with the dark curls and glasses. She looks least like Rachel, even when she is small on the screen. The seder, Friday evening, Tu Bishvat and tea all wait for this.
 
-**Rachel's Creative top: coral instead of mustard?** Suggested answer: yes, so that mustard belongs to Noa.
+**The name.** ChatGPT suggests keeping "Wake the Dawn" with "A Jewish life in Cape Town" under it (`team/designs/the-name.md`). Claude agrees.
 
-**Who reads the Megillah?** Suggested answer: Sam, or someone from his shul, as nine short voice notes.
+**Music on Shabbat and Yom Tov.** Suggested answer: none inside those scenes, only voices, singing and the sounds of the room.
 
 ## Later
 - The page from Rabbi Sacks's *Essays in Ethics* quotes two sentences, with credit. Sefaria shares the book for non-commercial use (CC BY-NC). If the game is ever sold, the publisher must be asked first.

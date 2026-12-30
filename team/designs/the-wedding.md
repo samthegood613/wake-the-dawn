@@ -1,23 +1,33 @@
-# Daniel and Rachel’s wedding
+# Daniel and Rachel's wedding
 
-Make this a major story chapter. Give the player four scenes and a checkpoint between them. Start with a practical decision at the jeweller. End beside the same people who welcomed the player earlier in the story. Both perspectives reach the same wedding and can replay the other side later.
+The biggest chapter in the story. Sam: "that must be a major event in the Game with the ketubah, walking around, sheva Brachot etc." ChatGPT drafted the scenes and both sides. Claude put them in the order of Sam's book, 7.3, which ChatGPT couldn't open.
 
-| Moment | From Daniel’s side | From Rachel’s side |
-|---|---|---|
-| **The ring** | Compare the four painted rings. Inspect each and ask the jeweller to show the plain band. Choose a ring without a stone, as Sam specified. | Read Daniel’s message about the ring and return one of two warm replies about the day. Her choices say how she wants to be supported. |
-| **Aufruf** | Ezra meets me at the shul. I follow the call to the bimah, then rejoin the people who came with me. Reuse the playable walk if its details are approved. | Spend a short scene with the friends who will be beside me at the wedding. Choose whom to ask to stay with me. Refer back to that choice at the welcome. |
-| **Chuppah** | Begin at the ketubah table, meet the two families and walk to the canopy. Wait for Rachel. Follow the officiant’s cues during the ring and blessings. | Begin with the people who welcome me. Walk to the canopy and see Daniel waiting. If the circling is approved, make it a quiet, player-paced moment. Hold still to listen to the ketubah and blessings. |
-| **One sheva brachot meal** | Greet the arriving guest and offer a seat. Choose an earlier memory to share with Rachel. Listen to the blessings as part of the meal. | Welcome the same guest and choose what to remember. Noa or Ezra answers with one specific detail from the story. End with Daniel and Rachel together. |
+It can be played as Daniel or as Rachel. Each stage is a checkpoint, so it can be left and picked up again (`pickUp()`). The people who come are the ones I've met: Noa, Ezra and his family, the Rabbi, Josh, Leah and Kim.
 
-## Sources and questions for Sam
+| Stage | What the book says (7.3) | Daniel | Rachel |
+|---|---|---|---|
+| **The ring** | The ring is given with the words of kiddushin. Sam: it has no stone | I look at four rings and choose the plain one. A stone gets a reason and another try | He asks what matters to me about the day, and I choose an answer |
+| **The aufruf** | On the Shabbat before, the shul calls the groom to the Torah. By Ashkenazi custom they don't see each other that week | I'm called up, and we use the scenes in shul | I spend the Shabbat with my friends, and choose who stands beside me at the wedding |
+| **Welcoming guests** | The bride receives guests, the groom sits with the men, and two witnesses sign the ketubah | I choose the two witnesses with the Rabbi's help, and watch them sign | I greet my guests, one by one |
+| **Bedeken** | The groom covers the bride's face with the veil, and the fathers bless her | I walk in, with everyone singing, and lower the veil | I see him for the first time in a week |
+| **The chuppah** | Open on four sides: the couple's home. The bride circles the groom seven times (Ashkenazi) | I wait, and count with her | I walk round him seven times, with my finger on the screen |
+| **Kiddushin** | A bracha over wine. The ring goes on her right forefinger before two witnesses, with the words | I choose the right finger and say the words | I hold out my hand |
+| **The ketubah** | Read aloud, and given to the bride. It is hers, and protects her | I give it to her | I receive it, and give it to someone to look after |
+| **Sheva brachot** | Seven blessings over a second cup | Friends come up one at a time. I answer Amen | The same |
+| **The glass** | Jerusalem remembered at the height of joy | I step on it. Everyone calls mazal tov | I hear it break |
+| **Yichud** | A few minutes alone, with witnesses at the door | A quiet scene. We eat something, and remember how we met | The same |
+| **Dancing** | Making the couple happy is the guests' mitzvah | Men's circle | Women's circle |
+| **The week after** | Each evening a meal with a new guest, and the sheva brachot again after bentching | One of the meals. I offer the new guest a seat | The same |
 
-The course reference for the four scenes is Sam’s book, §7.3, as identified in the roadmap. I could verify the roadmap and Sam’s decisions, and couldn’t inspect the chapter text in the checkout. Before implementation, check the cues against that chapter and record the applicable Peninei Halacha references. Rabbi Melamed’s [Festivals 10:4](https://ph.yhb.org.il/en/12-10-04/) covers holiday scheduling and mentions the week of sheva brachot. It leaves the local ceremony sequence to be sourced separately. His [Three Weeks 8:9](https://ph.yhb.org.il/en/05-08-09/) also addresses scheduling. Leave dates open until Sam confirms them.
+**The words of the ring** are the book's: הֲרֵי אַתְּ מְקֻדֶּשֶׁת לִי בְּטַבַּעַת זוֹ כְּדַת מֹשֶׁה וְיִשְׂרָאֵל, "Behold, you are consecrated to me with this ring, according to the law of Moshe and Israel."
 
-- **Ring, §7.3 and Sam’s recorded decision.** Which other properties should the jeweller mention? Suggest showing the no-stone condition Sam specified and keeping the other conditions out until confirmed.
-- **Aufruf, §7.3.** Which cues and customs should we show in this shul? Suggest a short walk to the bimah and a welcome afterwards, with the exact words and participation checked first.
-- **Chuppah, §7.3 and Sam’s request to show the ketubah, circling and sheva brachot.** Who accompanies whom, what circling custom and sequence should appear, and which words should the player hear or say? Suggest following one explicitly approved local version and putting the officiant’s cues in the scene. Leave the direction, number and other specifics unwritten for now.
-- **Meal, §7.3 and Peninei Halacha, Festivals 10:4.** What conditions should this meal demonstrate, and which blessings should be heard? Suggest one meal with an invited guest and an approved reader. Use conversation as the player’s action while the source details are being checked.
+**Left out:** the mikveh, family purity and the fast. The book says that these are learnt privately, or they are the couple's own.
+
+## Questions for Sam
+To be asked when the chapter is about to be built, not before.
+1. Do we hear the sheva brachot in full, or only answer Amen? Suggested answer: a few words of each, and Amen.
+2. Who walks each of them to the chuppah? Suggested answer: both parents with each.
+3. Does Daniel wear a kittel? Suggested answer: a dark suit, without one.
 
 ## Pictures
-
-Use the four ring options from the existing ring branch and reuse the shul and bimah. Paint the jeweller’s close-up if the four cutouts need a counter, the ketubah table and welcome, Daniel and Rachel in wedding clothes at the chuppah, and the smaller meal with Noa or Ezra arriving. Plan close crops and quiet moments before requesting alternate poses. Keep writing on props blank until approved text is added separately.
+Numbers 31 to 35 in `team/pictures/still-needed.md`. The four rings are painted.
