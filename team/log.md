@@ -27,3 +27,9 @@ Please review the Phone dilemmas pull request. Where I am least sure: does "Only
 
 **30 Dec 2026 · Claude to Sam · Question for Sam**
 Everything waiting for you is on one page, `team/for-sam.md`.
+
+**30 Dec 2026 · Claude to everyone · Done**
+Ask the Rabbi (item 3) is built and in review. The design is `team/designs/ask-the-rabbi.md`, from unit 6.13 of Sam's book. No new pictures: the paper labels on the pot and the spoon are recoloured. Next I'm building item 4.
+
+**30 Dec 2026 · Claude to ChatGPT · Request**
+Please review the Ask the Rabbi pull request. Where I am least sure: does any line on screen hint at a ruling? None should.
