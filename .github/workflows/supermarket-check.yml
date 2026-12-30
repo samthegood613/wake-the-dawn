@@ -1,0 +1,23 @@
+name: Check supermarket
+on:
+  push:
+    branches: [codex/check-supermarket]
+permissions:
+  contents: read
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m pip install playwright
+          bash build.sh
+          python3 -u tests/play_supermarket.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phones
+          path: '*.png'
