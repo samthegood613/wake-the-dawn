@@ -25,7 +25,7 @@ The plan is `team/designs/the-year-and-a-life.md`: guests first, then the weddin
 
 | Order | Chapter | Needs |
 |---|---|---|
-| 1 | A work meeting: lashon hara, and when to speak up (6.16). Claude, from ChatGPT's design | Being built |
+| 1 | A work meeting: lashon hara, and when to speak up (6.16). Claude, from ChatGPT's design | Done, in review |
 | 2 | Chanukah in the front window (5.18). Claude | Done, in `next` |
 | 3 | Bedikat chametz by torchlight (5.7). Claude | Done, in `next` |
 | 4 | Purim: the four mitzvot (5.6). Claude | Done, in `next` |
