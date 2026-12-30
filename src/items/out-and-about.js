@@ -4,8 +4,10 @@
 const CAR=()=>`<g id="me">${pic('car2_f',-80,-62,160,121,'class="cf"')}${pic('car2_b',-80,-60,160,115,'class="cb" opacity="0"')}</g>`;
 function motor(t){A.noise(150,t,.3,0,.8,'lowpass',210);A.tone(62,t,.05,0,'triangle',74)}
 function carAt(me,q,ahead){const k=Math.max(.5,Math.min(1,.5+(q.y-700)/1500)),d=ahead?ahead.x-q.x:0;if(Math.abs(d)>1.5)me.flip=d<0?-1:1;if(ahead&&Math.abs(ahead.y-q.y)>1.5){const up=ahead.y<q.y;$('#me .cf').setAttribute('opacity',up?0:1);$('#me .cb').setAttribute('opacity',up?1:0)}me.setAttribute('transform',`translate(${q.x} ${q.y}) scale(${k*(me.flip||-1)} ${k})`)}
-function follow(gone){const rd=$('#rd'),L=rd.getTotalLength(),me=$('#me'),T=Math.max(3000,L*4.2);rd.setAttribute('opacity','.55');$('#panel').innerHTML='';motor(T/1000);
- return new Promise(f=>{const t0=performance.now(),go=t=>{const p=Math.min(1,Math.max(0,(t-t0)/T)),e=p<.5?2*p*p:1-2*(1-p)*(1-p);carAt(me,rd.getPointAtLength(L*e),rd.getPointAtLength(Math.min(L,L*e+14)));p<1&&!gone()?requestAnimationFrame(go):f()};requestAnimationFrame(go)})}
+function follow(gone){const rd=$('#rd'),L=rd.getTotalLength(),me=$('#me'),T=Math.max(3000,L*4.2);rd.setAttribute('opacity','.55');$('#panel').innerHTML='';Z=null;shulFit();const sv=$('#shul svg'),k=sv.clientWidth/900,tall=1600*k-innerHeight,pan=q=>{if(tall>0)sv.style.top=Math.max(-tall-90,Math.min(0,innerHeight*.5-q.y*k))+'px'};motor(T/1000);
+ return new Promise(f=>{const t0=performance.now(),go=t=>{const p=Math.min(1,Math.max(0,(t-t0)/T)),e=p<.5?2*p*p:1-2*(1-p)*(1-p);pan(rd.getPointAtLength(L*e));carAt(me,rd.getPointAtLength(L*e),rd.getPointAtLength(Math.min(L,L*e+14)));p<1&&!gone()?requestAnimationFrame(go):f()};requestAnimationFrame(go)})}
+/* on a small phone, a place high up on the map would be under the words. Bring it into view */
+function aim(tps){const m=/data-g="to".*?<rect x="(\d+)" y="(\d+)" width="(\d+)" height="(\d+)"/.exec(tps);if(!m)return;const[x,y,w,h]=m.slice(1).map(Number),top=$('#shul .tp[data-g=to]').getBoundingClientRect().top;if(top<$('#cap').getBoundingClientRect().bottom+8)lookAt(x+w/2,y+h/2,640)}
 /* it pulls away from the house first */
 async function pullOff(gone){const c=$('#shul #car');if(!c)return;$$('#shul .tp circle').forEach(e=>e.remove());A.door();cap('');$('#panel').innerHTML='';await wait(500);if(gone())return;motor(1.8);c.classList.add('off');await wait(1700)}
 

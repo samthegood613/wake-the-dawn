@@ -52,3 +52,7 @@ Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`
 
 ## Tefillin (Claude, 30 December)
 `src/items/tefillin.js`: `tefillin()` before davening, `carryTorah()` after hagbah on Monday, `tefOff()` at the end. `F().tef` is 1 while they are on and 2 when they are off. The pictures come from `tools/prep26.py`. In the pews, the men (and Daniel from behind) are not yet painted wearing tefillin.
+
+## The work meeting (Claude, from ChatGPT's design and painting, 30 December)
+`src/items/work-meeting.js`. Tuesday, after davening: Megan's message, the Chafetz Chaim (a sixth book on the shelf, topic `work`), a short drive, and the meeting. Saved as `F().work`. The meeting has two halves, both from Sam's book, 6.16: turning gossip aside, and warning the others about a painter who took my deposit.
+`aim()` in `out-and-about.js` brings a place into view when the words would cover it on the map, and the map now follows the car.
