@@ -5,8 +5,11 @@ im={f[:-5]:base64.b64encode(open('art/'+f,'rb').read()).decode() for f in sorted
 for k in list(im):
     if k in('m_pstretch','x'):pass
 js=''.join(open('src/'+f).read()+'\n' for f in ['art.js','rig.js','content.js','game.js']+['items/'+f for f in sorted(os.listdir('src/items')) if f.endswith('.js')])
+import collections
+d=[k for k,n in collections.Counter(re.findall(r'^(?:async )?function (\w+)',js,re.M)).items() if n>1]
+if d:raise SystemExit('Two functions share a name: '+', '.join(d))
 pre="const META="+json.dumps(m)+";\n/* the paintings, turned into picture links once so each is decoded only once */\nconst IMG={};for(const [k,b] of Object.entries(window.PAINT)){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);IMG[k]=URL.createObjectURL(new Blob([u],{type:'image/webp'}))}window.PAINT=null;\n"
 open('/tmp/chk.js','w').write('{\n'+pre+js+'}\n')
 open('index.html','w').write(open('src/head.html').read()+'<script>window.PAINT='+json.dumps(im)+'</script>\n<script>\n{\n'+pre+js+'}\n</script>\n</body>\n</html>\n')
 P
-node --check /tmp/chk.js && ls -la index.html
+[ $? = 0 ] && node --check /tmp/chk.js && ls -la index.html

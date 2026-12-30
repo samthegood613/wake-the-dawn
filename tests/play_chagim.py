@@ -49,7 +49,7 @@ def run(b,who,w,h):
     again('chan');pg.wait_for_selector('.nights');ok(not pg.query_selector('.page'),'learns twice');ok('alt' not in pg.get_attribute('.nights [data-n="2"]','class'),'next night not offered');pg.click('.nights [data-n="3"]');night(3,True);pg.click('#panel [data-b]');pg.wait_for_timeout(500)
     again('chan');pg.click('.nights [data-n="8"]');night(8);sh('eighth');pg.click('#panel [data-b]');pg.wait_for_timeout(500)
     # ---- Purim
-    again('purim');learn();v('ok');v('ok');sh('megillah')
+    again('purim');learn();v('ok');v('ok');sh('megillah');pg.click('[data-sl]');ok('usual' in pan(),'slower: '+pan());pg.click('[data-sl]')
     def read(ls,early=False):
         for k,hs in enumerate(ls):
             pg.wait_for_selector('#panel .grg',state='visible');
@@ -70,6 +70,8 @@ def run(b,who,w,h):
         pg.wait_for_selector('#shul #th',state='attached');pg.wait_for_timeout(400);sh(r)
         for i,(x,y) in enumerate(its):
             if i==1:pg.click('#panel [data-nx]');pg.wait_for_timeout(150);ok('Have I looked' in cap(),'left some: '+cap())
+            if r=='bed' and i==1:  # still can't find it: the light goes there, and the keys work
+                pg.click('#panel [data-nx]');pg.wait_for_timeout(150);ok('There it is' in cap(),'shown: '+cap());sh('shown');pg.focus('#shul svg');pg.keyboard.press('ArrowLeft');pg.keyboard.press('ArrowRight');pg.keyboard.press('Enter');pg.wait_for_timeout(200);ok('Found' in cap(),'by keyboard: '+cap());continue
             for _ in range(200):  # hold the torch at the edge until the room has moved along
                 q=pg.evaluate("([x,y])=>{const m=document.querySelector('#shul svg').getScreenCTM(),p=new DOMPoint(x,y).matrixTransform(m);return[p.x,p.y]}",[x,y])
                 if w*.17<q[0]<w*.83:break
@@ -101,7 +103,8 @@ def run(b,who,w,h):
                 for _ in range(8):pg.click('[data-u=d]')
                 pg.click('[data-ok]');pg.wait_for_timeout(200);ok('another week' in cap(),'eight days: '+cap());sh('weeks')
                 for _ in range(8):pg.click('[data-m=d]')
-            if n==18:pg.click('[data-u=w]');pg.click('[data-ok]');pg.wait_for_timeout(200);ok('makes 7' in cap(),'sum: '+cap())
+            if n==18:pg.click('[data-u=w]');ok(pg.evaluate("document.activeElement.dataset.u")=='w' and 'missed day 17' in pg.get_attribute('.omg','aria-label'),'focus lost')
+            if n==18:pass;pg.click('[data-ok]');pg.wait_for_timeout(200);ok('makes 7' in cap(),'sum: '+cap())
             for _ in range(n//7-(n==18)):pg.click('[data-u=w]')
             for _ in range(n%7):pg.click('[data-u=d]')
             r=pg.evaluate("()=>{const a=document.querySelector('[data-ok]').getBoundingClientRect(),b=document.querySelector('#panel .pscr').getBoundingClientRect(),c=document.querySelector('#cap').getBoundingClientRect(),d=document.querySelector('#panel').getBoundingClientRect();return[b.bottom-a.bottom,d.top-c.bottom]}");ok(min(r)>=-1,f'night {n} weeks do not fit {r}')

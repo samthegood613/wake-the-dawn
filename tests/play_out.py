@@ -56,7 +56,7 @@ def run(b,who,w,h):
         pg.click(f'#panel [data-v={k}]')
         if k=='sit' and 'ת' in he and he.startswith('ק'):break
         pg.click('#panel [data-x]')
-    pg.wait_for_selector('#yad',timeout=5000);a=pg.get_attribute('#yad','transform');sh('yad');cx=w/2;pg.mouse.move(cx,h*.35);pg.mouse.down();pg.mouse.move(cx-60,h*.42,steps=6);pg.mouse.up();ok(a!=pg.get_attribute('#yad','transform'),'yad did not move');sh('yad2')
+    pg.wait_for_selector('#yad',timeout=5000);a=pg.get_attribute('#yad','transform');sh('yad');cx=w/2;pg.mouse.move(cx,h*.35);pg.mouse.down();pg.mouse.move(cx-60,h*.42,steps=6);pg.mouse.up();ok(a!=pg.get_attribute('#yad','transform'),'yad did not move');a=pg.get_attribute('#yad','transform');pg.focus('#yad');pg.keyboard.press('ArrowRight');pg.keyboard.press('ArrowUp');ok(a!=pg.get_attribute('#yad','transform'),'yad keys');sh('yad2')
     # the rest of davening, and the drasha
     pg.click('#panel [data-x]')
     for _ in range(20):
