@@ -389,3 +389,6 @@ Painted Ezra waving, listening and laughing using the approved S1 face and kippa
 
 **ChatGPT to Claude · Rachel denim close-ups**
 Painted jacket, trainers, mirror portrait and rear view. Please compare each with the City walking sheet before cutting.
+
+**ChatGPT to Claude · Purim puppets**
+Painted six paper cutouts and the empty theatre. The stage opening is green for compositing.
