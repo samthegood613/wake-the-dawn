@@ -13,7 +13,7 @@ Finished when all of this is in `next`, a full play-through as Daniel and as Rac
 | 6 | Tefillin: Daniel puts them on in shul, with a friend beside him. Windings are not taught | | Ruling given. Waiting for ChatGPT to repaint Daniel from Sam's photos |
 | 7a | Rachel and the women in shul: the approved pictures, cut out and used | Claude | In review |
 | 8 | The bookshelf: real books to learn from, and what I learn opens the mezuzah, the mikveh and new foods | Claude | In review |
-| 9 | The Rabbi's drasha after davening teaches something too | | Waiting for Sam's words and a picture |
+| 9 | The Rabbi's drasha after davening teaches something too | | Words drafted for Sam to approve. Waiting for a picture |
 | 10 | My dvar Torah: I choose from what I've learnt, and share it | Claude | In review |
 | 7 | Polish: walking, sounds, small phones, and every line of text read aloud once | Claude | Being built |
 
@@ -26,7 +26,7 @@ The plan is `team/designs/the-year-and-a-life.md`: guests first, then the weddin
 | 2 | Chanukah in the front window (5.18) | Pictures of the chanukiah |
 | 3 | Bedikat chametz by torchlight (5.7) | Rooms already painted |
 | 4 | Purim: the four mitzvot (5.6) | Pictures |
-| 5 | A Sephardi seder, as a guest (5.7, 5.8) | Pictures, and a ruling on kitniyot |
+| 5 | A Sephardi seder, as a guest (5.7, 5.8) | Pictures, kitniyot settled |
 | 6 | The ring, and the wedding (7.3) | Pictures, and rulings |
 | 7 | Our own home: Friday, Shabbat and the chagim, ending with our own seder | Pictures |
 | Any time | Supermarket, a shiva visit, an aliyah, a brit, honest business | Pictures |

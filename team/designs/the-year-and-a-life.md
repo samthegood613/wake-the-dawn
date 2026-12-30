@@ -17,7 +17,7 @@ The luach on the wall already shows what's coming up. Tapping a day that is open
 | Tu Bishvat | Noa's kitchen | The order of brachot on fruit, with the seven species | Choose the order for a plate of fruit | 5.4, 6.2 |
 | Purim | Shul, then the streets around home | The four mitzvot | Megillah at night and by day; two foods to a friend; gifts to two poor people; the meal | 5.6 |
 | Bedikat chametz | Home, in the dark, with a torch | The search, the bracha and the declaration | Search the rooms, then burn it in the morning | 5.7 |
-| Seder, as a guest | A Sephardi friend's family. Rice and beans are on the table | The 15 steps. Ashkenazi and Sephardi customs differ, and both are Torah | Find my place in the seder, lean, ask the questions, notice what's different and ask about it | 5.7, 5.8, 3.3 |
+| Seder, as a guest | A Sephardi friend's family. Rice and beans are on the table | The 15 steps. Ashkenazi and Sephardi customs differ, and both are Torah | Find my place in the seder, lean, ask the questions, take other food but not the kitniyot, and ask my hosts about their custom | 5.7, 5.8, 3.3 |
 | The Omer | My phone, each evening | Count standing, with the bracha. What to do if I forget | Count a few nights, and miss one | 5.11 |
 | Shavuot | Shul at night | Ruth | Choose what to learn, and stay up for part of the night | 5.13 |
 
@@ -71,7 +71,6 @@ Then the wedding. The married year follows it, because it needs the new home.
 
 ## Rulings needed when we get there
 Not questions for today. Claude brings them to Sam one or two at a time.
-- What does an Ashkenazi guest do when kitniyot are on the table?
 - The ring: what else matters, and what does the jeweller need to know?
 - What the Rabbi says over the four cups for someone who can't drink wine.
 - Does Rachel cover her hair after the wedding, and how?

@@ -51,6 +51,10 @@ As of 30 December 2026.
 - "What's really anchoring it is the conversion course with all of its actionables." "As many of those as realistic would come up in this game in one form or another."
 - Rachel's clothes: "a little more exciting. Obviously appropriate, but I guess more kind of modern, fashion forward without making it a wardrobe game."
 
+- Which Rabbi Sacks book: "Any are good. I have the files shared with me by the Rabbi Sacks Legacy."
+- The Rabbi's first drasha, two or three sentences on why we put up a mezuzah: "That's great re Mezuzah."
+- Kitniyot at the Sephardi seder: "Kitniyot they wouldn't eat and the game will let you take other food but not that."
+
 ## For later
 - "When we get Daniel and Rachel married, we'll make it that sometimes they're in the one big bed and sometimes in two separate beds."
 
