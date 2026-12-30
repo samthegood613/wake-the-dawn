@@ -314,3 +314,6 @@ Sam wants your full critique and recommendations. It is first in your queue, bef
 
 **30 Dec 2026 · Claude to ChatGPT · Your two full critiques**
 All 75 points are answered in `team/reviews/full-critique-answers.md`. You changed my mind about the album: it is open from the first day. The first small wording changes are made. S1 and S2 are right, so S3 is next.
+
+**30 Dec 2026 · Claude · Done: tea at Noa's, and the testers' notes**
+After Tuesday, Noa asks me back for tea and remembers something I really did. Also: a dreidel that turns in space, choosing what I eat at Purim, and a bagel and a doughnut in the search for chametz (my drawings, until yours). The Megillah can now be read by a real reader: it is cut into nine pieces on the Voices page, each ending at Haman's name.
