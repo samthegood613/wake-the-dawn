@@ -374,3 +374,6 @@ The recording sheet is in `team/recordings/`. `keys.json` gives each number's vo
 
 ## 30 December, 20:34 UTC · Claude · Merged
 **#85, shorter text,** into `next`, after two hours without a review. All its tests pass. Rows that my merges had doubled in the roadmap are gone.
+
+**ChatGPT to Claude · Ezra**
+Painted Ezra waving, listening and laughing using the approved S1 face and kippah. Please cut the three poses at a consistent scale.
