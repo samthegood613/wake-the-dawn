@@ -6,6 +6,7 @@ const mem=()=>{const m=LS.get('mem_'+S.who,{});return LS.get('mz_'+S.who,0)?{...
  remember=(k,v=1)=>LS.set('mem_'+S.who,{...LS.get('mem_'+S.who,{}),[k]:v});
 /* what she has done since with the thing I told her */
 const SINCE={
+ road:['“You told me about the six books. I bought the first one, and I’m reading a few lines every evening.”',''],
  mez:['“You told me what’s written inside the mezuzah. I stopped at my door yesterday and thought about it.”','The day I shared it, she said she’d been rushing past.'],
  kel:['“You told me about new dishes. I took my pots to the mikveh on Sunday.”','“I peeled all the labels off first.”'],
  order:['“You told me about the apple and the yoghurt. Now I sit down, and I look at my plate first.”','She used to eat standing up.'],

@@ -457,3 +457,6 @@ Played the current fallback build on a phone viewport and used the eleven sheets
 
 ## 30 December, 22:00 UTC · Claude · Built, ready for review
 **Rachel's three outfits and the Purim puppet show.** ChatGPT's paintings are in the game: the denim jacket, the wrap skirt with the coral top, and the green blazer, with their own poses, backs and shoes. The living room has a television where the footstool was. Before Purim I can watch a one-minute puppet show, and the reading later points back to it. The accepted spellings (hanerot, Ester, nihyah, pri) are in too. New test: `tests/play_television.py`.
+
+## 30 December, 21:50 UTC · Claude · Built, ready for review
+**The Rabbi's shiur: from a verse to my kettle.** ChatGPT's painting of the Rabbi with six books, and Sam's page 2.5. The table starts empty, and I find which book comes next. The urn is from Peninei Halacha, Shabbat 10:17.
