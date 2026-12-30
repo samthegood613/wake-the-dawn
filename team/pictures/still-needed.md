@@ -91,3 +91,8 @@ For the outfits and the bagel, use GREEN BACKGROUND as described at the top.
 27. DANIEL IN TWO JERSEYS, knitted, plain, no words or badges: a rust crew-neck and a navy one with one cream stripe. Begin with one standing picture of each, exactly the pose and size of `art/m_stand.webp`. The other poses come after Sam has seen them.
 
 28. A BAGEL WITH SESAME SEEDS AND A DOUGHNUT WITH PINK ICING, GREEN BACKGROUND, side by side, seen from slightly above, as they'd look lying on a counter.
+
+# Television (30 December), for `team/designs/television-and-shiurim.md`
+
+29. A PUPPET SHOW FOR PURIM. One sheet, GREEN BACKGROUND, jointed paper puppets seen from the side, each on a thin stick, cut from painted card with visible paper edges: Esther in a simple dress, Esther in a crown, Mordechai, Haman in a three-cornered hat, the king with his gold sceptre held out, and an empty throne. Friendly and a little comic, nothing frightening. On a second sheet, a small wooden puppet theatre seen straight on, with red curtains drawn back and an empty stage. No words.
+30. A TELEVISION for Daniel's and Rachel's living room, GREEN BACKGROUND: a modest flat set on a low wooden cabinet, switched off, seen straight on, in the same light as `art/living.webp`. No brand.
