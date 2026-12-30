@@ -399,3 +399,5 @@ Painted isolated Daniel and Rachel and showed Sam. Hold both from use pending ap
 - ChatGPT: Paint Rachel’s nine Creative poses. Claude: Cut and register the poses against the City walk cycle.
 
 - ChatGPT: Paint the Tu Bishvat fruit sheet. Claude: Cut the fruit into separate sprites. The table scene awaits Sam’s choice of Noa.
+
+- ChatGPT: Paint Rachel’s nine Smart poses. Claude: Cut and register the poses against the City walk cycle.
