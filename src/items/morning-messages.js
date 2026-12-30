@@ -19,7 +19,8 @@ const morningChat=k=>{const m=morningOf(k);return[m[0],m[2],m[3]]};
 const morningTodo=()=>['mom','pal'].flatMap(k=>{const n=(F().chat||{})[k],t=n!=null&&(morningOf(k)[3][n]||[])[2];return t?[t]:[]});
 
 /* a chat inside a chag. Each step is {th, o:[[my words, their answer] or [my words, 0, why I don't send it]]}. It ends when every step is answered */
-function chatWith(name,[ltr,col],first,steps,done){return new Promise(f=>{const said=[],bub=(x,me)=>`<p class="bub${me?' me':''}">${x}</p>`;
+function chatWith(...a){return kept(()=>chatNow(...a))}
+function chatNow(name,[ltr,col],first,steps,done){return new Promise(f=>{const said=[],bub=(x,me)=>`<p class="bub${me?' me':''}">${x}</p>`;
  const draw=()=>{const st=steps[said.length];
   panel(`<div class="dev"><div class="pscr">${bar(1)}<div class="app th"><div class="phd"><span class="av" style="background:${col}">${ltr}</span><b>${name}</b></div><div class="ms1">${first?bub(first):''}${said.map((q,i)=>bub(q[0],1)+`<div${i===said.length-1?' id="rp"':''}>${bub(q[1])}</div>`).join('')}</div><div class="rs"><small id="why" role="status">${st?st.th:''}</small>${st?st.o.map((o,i)=>`<button data-r="${i}">${o[0]}</button>`).join(''):`<button data-r="x">${done}</button>`}</div></div></div></div>`,0);document.body.className='pan sh';shulFit&&shulFit();const m=$('#panel .ms1');m.scrollTop=9999;
   on('[data-r]',b=>{if(b.dataset.r==='x'){A.tick();$('#panel').innerHTML='';return f()}const o=st.o[+b.dataset.r];if(!o[1]){A.no();shake(b);b.disabled=true;$('#why').textContent=o[2];$('#why').classList.add('no');$('.rs').scrollTop=0;m.scrollTop=9999;return}

@@ -1,9 +1,9 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* a chapter played for practice keeps its own save, so it never changes the story. It may look at what the story has learnt, and never writes there */
-const LS={pr:false,nm(k){return(this.pr&&/^(save5|learnt_|done_|worn_|cup_|msgs_|mz_|fund_|drasha_|chan_|mem_|ribbon_|turn_|bought_)/.test(k)?'dawn_p_':'dawn_')+k},get(k,d){try{let v=localStorage.getItem(this.nm(k));if(v==null&&this.pr&&/^(learnt_|cup_|worn_|mem_)/.test(k))v=localStorage.getItem('dawn_'+k);return v==null?d:JSON.parse(v)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(this.nm(k),JSON.stringify(v))}catch(e){}}};
+const LS={pr:false,nm(k){return(this.pr&&/^(save5|learnt_|done_|worn_|cup_|msgs_|mz_|fund_|drasha_|chan_|mem_|ribbon_|turn_|bought_|trail_)/.test(k)?'dawn_p_':'dawn_')+k},get(k,d){try{let v=localStorage.getItem(this.nm(k));if(v==null&&this.pr&&/^(learnt_|cup_|worn_|mem_)/.test(k))v=localStorage.getItem('dawn_'+k);return v==null?d:JSON.parse(v)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(this.nm(k),JSON.stringify(v))}catch(e){}}};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 let run=0;/* leaving a scene raises this, so anything still waiting in the old scene never fires */
-const wait=ms=>{const q=run;return new Promise(f=>setTimeout(()=>q===run&&f(),ms))};
+const wait=ms=>{const q=run;if(rewinding())ms=0;return new Promise(f=>setTimeout(()=>q===run&&f(),ms))};
 
 /* ===== SOUND: made in code for now; recordings replace the voice ===== */
 const A={ctx:null,mute:LS.get('mute',false),
@@ -370,12 +370,13 @@ async function journey(){const my=++run,gone=()=>my!==run;let g,c='It’s a quie
 /* ===== MISSIONS ===== */
 const put=(id,s)=>{const e=$('#shul #'+id);if(e)e.innerHTML=s},pic=(n,x,y,w,h,x2='')=>`<image href="${IMG[n]}" x="${x}" y="${y}" width="${w}" height="${h}" ${x2}/>`;
 /* one question at a time, under the picture. Resolves with the button or the place that was tapped */
-function pickOne(c,sub,b){document.body.className='pan sh';cap(c,sub);$('#panel').innerHTML=b.length?`<div class="list${b.length>1&&b.every(q=>q[1].length<17)?' duo':''}">${b.map((q,i)=>`<button class="btn${q[2]?'':' alt'}" data-v="${q[0]}">${ICON[q[3]]||''}${q[1]}</button>`).join('')}</div>`:'';if(Z&&shulFit)shulFit();
+function pickOne(c,sub,b){return kept(()=>pickNow(c,sub,b))}
+function pickNow(c,sub,b){document.body.className='pan sh';cap(c,sub);$('#panel').innerHTML=b.length?`<div class="list${b.length>1&&b.every(q=>q[1].length<17)?' duo':''}">${b.map((q,i)=>`<button class="btn${q[2]?'':' alt'}" data-v="${q[0]}">${ICON[q[3]]||''}${q[1]}</button>`).join('')}</div>`:'';if(Z&&shulFit)shulFit();
  return new Promise(f=>{on('[data-v]',q=>{A.tick();f(q.dataset.v)});$$('#shul .tp').forEach(e=>{e.onclick=()=>f(e.dataset.g);e.onkeydown=q=>q.key==='Enter'&&f(e.dataset.g)})})}
 const okay=(c,sub,t)=>pickOne(c,sub,[['ok',t||'Go on',1]]);
 /* keep asking until it is right, and say why each time */
 async function until(k,c,sub,b,right,why){let q;while((q=await pickOne(c,sub,b))!==right){A.no();helped(k);c=why[q]||c;sub=''}A.good(3);return q}
-const sayIt=id=>new Promise(f=>recite(id,()=>{document.body.className='pan sh';f()},1));
+const sayIt=id=>kept(()=>new Promise(f=>recite(id,()=>{document.body.className='pan sh';f()},1)));
 async function drive(d,tps,c,s,on1){const my=++run,gone=()=>my!==run;for(;;){Z=null;const q=scene('map',330,tps+TP('home',560,1230,280,250,'Home')+`<path id="rd" d="${d}" fill="none" stroke="#ffc75e" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 20" opacity="0"/>`+CAR(),c,s,'Straight there');aim(tps);const g=await q;if(gone())return true;if(g==='skip')return false;if(g==='to')break;c='I’ve only just left home.'}
  cap(on1);$('#panel').innerHTML='';$$('#shul .tp').forEach(e=>e.remove());
  await follow(gone);return gone()}

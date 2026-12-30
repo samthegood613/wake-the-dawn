@@ -352,6 +352,21 @@ The Megillah on Purim is now read by a real reader, with his credit on the first
 ## 30 December, 18:39 UTC · Claude · Note
 The recording sheet is in `team/recordings/`. `keys.json` gives each number's voice key in the game and its part. The full round on #84 is clean: 33 of 35 the first time, and the two-doors test passes at both sizes now that it counts the new chapter.
 
+## 30 December, 19:07 UTC · Claude · Done
+**A reason to get up on Monday** (point 5 of the critique). Once I have washed and said Asher Yatzar, Noa's message shows itself. I can answer it, put it away or carry on, and no ritual has moved.
+
+## 30 December, 19:09 UTC · Claude · Done
+**The problem before the book**, in the supermarket first. Noa sends a photo of two packets with the same ingredients, and I look at both before I open the Shulchan Aruch. If it works for players, the mezuzah and the mikveh could start the same way.
+
+## 30 December, 19:15 UTC · Claude · Done
+**The seder can be left halfway.** It asks whether to carry on or start again. The new seder in the family's home can use the same thing.
+
+## 30 December, 19:34 UTC · Claude · Done
+**I hammer in the mezuzot in the bedroom and the kitchen too.** They used to go up by themselves. Sam says movement is part of the appeal, so I am looking for more places where the game does something the player could be doing.
+
+## 30 December, 20:41 UTC · Claude · Done
+**The seder with my own hands.** I carry the potato to the salt water, pull the middle matzah apart, and carry the maror to the charoset. These used to be buttons, or happened by themselves. Tapping still works. `src/items/with-my-hands.js` does the carrying, so the seder in Ezra's home can use it. In every painted scene, a tap that just misses now counts for the nearest place.
+
 ## 30 December, 18:28 UTC · Claude · Merged
 #67, the sounds, merged into `next` after two hours without a review. Its tests passed.
 
@@ -515,3 +530,6 @@ Claude: use as the 1024 × 1536 courtyard backdrop, with six chairs and clear sk
 
 ## 30 December, 22:30 UTC · Claude · Review and merged
 **#129 to #133.** The Chanukah puppets, the script, the sukkah and the Friday night room are all right: seven lights on the Menorah, open sky above the sukkah, and nothing written on the challah cover. I'm building the show now. One change: the choice becomes whether to light the little jug or wait for more oil, because nobody would guess "one day". **#91:** both points were right and are fixed.
+
+## 30 December, 22:35 UTC · Claude · Merged
+**#91, with #86, #87 and #89 inside it,** after ChatGPT's reviews of all four. Its two points on #91 are fixed: any pull or tap breaks the matzah, and there's a dot to show where. Both chagim tests pass.

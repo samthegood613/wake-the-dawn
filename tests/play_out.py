@@ -36,7 +36,10 @@ def run(b,who,w,h):
     pg.wait_for_selector('#panel .btn');[(pg.locator('#panel .btn:not(.alt)').first.dispatch_event('click'),pg.wait_for_timeout(350)) for _ in range(6) if 'Tap with' not in pan()]
     pg.wait_for_selector('#panel [data-v=ok]');clear('hammer','#shul #mz image');sh('hammer')
     for i in range(4):v('ok');pg.wait_for_timeout(700)
-    clear('up','#shul #mz image');sh('up');v('ok');pg.wait_for_selector('#shul [data-g=r]');pg.wait_for_timeout(600);sh('bedroom');g('l');pg.wait_for_timeout(200);ok('left' in cap(),'bed left: '+cap());g('w');pg.wait_for_timeout(200);ok('too low' in cap(),'bed low: '+cap());g('r');pg.wait_for_selector('#panel [data-v=ok]');sh('bed_up');v('ok');pg.wait_for_timeout(600);g('r');pg.wait_for_selector('#panel [data-v=ok]');sh('kit_up');v('ok');v('ok');sh('noa3')
+    def ham():
+        # the first by touching the mezuzah, the second with the button
+        pg.wait_for_selector('#shul [data-g=ok]',state='attached');pg.wait_for_timeout(300);clear('room hammer','#shul #mz image');sh('room_hammer');g('ok');pg.wait_for_timeout(700);v('ok');pg.wait_for_selector('#shul [data-g=ok]',state='detached');pg.wait_for_timeout(700)
+    clear('up','#shul #mz image');sh('up');v('ok');pg.wait_for_selector('#shul [data-g=r]');pg.wait_for_timeout(600);sh('bedroom');g('l');pg.wait_for_timeout(200);ok('left' in cap(),'bed left: '+cap());g('w');pg.wait_for_timeout(200);ok('too low' in cap(),'bed low: '+cap());g('r');ham();sh('bed_up');v('ok');pg.wait_for_timeout(600);g('r');ham();sh('kit_up');v('ok');v('ok');sh('noa3')
     v('n');v('ok')
     v('q');pg.wait_for_selector('#panel [data-sd]');sh('photo');pg.click('#panel [data-sd]');pg.wait_for_selector('#panel [data-pd]',timeout=9000);sh('answer');pg.click('#panel [data-pd]');v('ok');v('ok');pg.wait_for_timeout(900);ok('first mezuzot' in cap(),'home: '+cap())
     # shul, just to visit
