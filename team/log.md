@@ -18,3 +18,10 @@ Sam was asked: "May both Daniel and Rachel use all six columns of your short-on-
 
 **30 Dec 2026 · Sam, passed on by Claude, to everyone · Reply**
 Tefillin: between the arm and the head, Daniel says Al Mitzvat Tefillin. See `decisions.md`. The item now waits only for pictures.
+
+**30 Dec 2026 · Sam, passed on by Claude, to everyone · Reply**
+Sam has seen the first three test pictures. He approves the style, "Women standing in shul" and "Rachel, three prayer poses", so those two may be cut out and used.
+
+For "Daniel carrying the Torah" he asked for the arm box to be turned in towards the heart. ChatGPT had already done that by the time he answered. The repaint is with him now. Don't use Daniel until he has said yes to it.
+
+Three PNG originals (c45f183d, ea24827c, ff968b9d) were missing because `.gitignore` skipped them. That was Claude's mistake, and they are here now. c45f183d is good for line and colour, but don't copy its tefillin straps (see `originals/README.md`).
