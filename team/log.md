@@ -353,3 +353,6 @@ The recording sheet is in `team/recordings/`. `keys.json` gives each number's vo
 
 ## 30 December, 19:09 UTC · Claude · Done
 **The problem before the book**, in the supermarket first. Noa sends a photo of two packets with the same ingredients, and I look at both before I open the Shulchan Aruch. If it works for players, the mezuzah and the mikveh could start the same way.
+
+## 30 December, 19:15 UTC · Claude · Done
+**The seder can be left halfway.** It asks whether to carry on or start again. The new seder in the family's home can use the same thing.

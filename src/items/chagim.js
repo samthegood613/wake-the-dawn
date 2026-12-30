@@ -34,7 +34,7 @@ const roomPic=(k,n='_n')=>{const v=VIEW[k],W=ROOMS[k][1];return`${v?`<image href
 function homeScene(){easel(1200,800,330,roomPic('living'));cap('')}
 const NTH=['','first','second','third','fourth','fifth','sixth','seventh','eighth'];
 /* the last page of a chapter */
-function yearEnd(h,t,again,go){return new Promise(()=>{const st=S.tale,w=S.who;if(st)livedIt(S.yr);cap('');panel(`<h2>${h}</h2>${t.map(q=>`<p>${q}</p>`).join('')}<div class="list">${st?'<button class="btn" data-on>Carry on</button>':`<button class="btn" data-a>${again}</button><button class="btn alt" data-ch>Another chapter</button>`}<button class="btn alt" data-b>Back to the start</button></div>`,0);document.body.className='pan sh';on('[data-a]',go);on('[data-ch]',toChapters);on('[data-on]',()=>{title();carryOn(w)});on('[data-b]',title)})}
+function yearEnd(h,t,again,go){return new Promise(()=>{const st=S.tale,w=S.who;LS.set('trail_'+S.yr+'_'+w,null);trail.k='';if(st)livedIt(S.yr);cap('');panel(`<h2>${h}</h2>${t.map(q=>`<p>${q}</p>`).join('')}<div class="list">${st?'<button class="btn" data-on>Carry on</button>':`<button class="btn" data-a>${again}</button><button class="btn alt" data-ch>Another chapter</button>`}<button class="btn alt" data-b>Back to the start</button></div>`,0);document.body.className='pan sh';on('[data-a]',go);on('[data-ch]',toChapters);on('[data-on]',()=>{title();carryOn(w)});on('[data-b]',title)})}
 
 /* ----- Chanukah ----- */
 const CX=i=>i===0?450:[0,760,682,604,525,375,296,218,139][i];

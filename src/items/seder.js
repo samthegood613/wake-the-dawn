@@ -60,6 +60,7 @@ async function invited(gone){S.t=1125;S.L=S.Ls=.35;easel(1200,800,560,roomPic('l
  $('#fade').style.opacity=1;await wait(700);if(gone())return;$('#fade').style.opacity=0}
 async function seder(again){const my=++run,gone=()=>my!==run,w=S.who==='w';let q;
  const st={step:1,cup:0,mz:'whole',on:[]},T=o=>{if(o.cup&&!st.cup){A.pour();A.clink(1.15)}Object.assign(st,o);sederTable(st)},sip=async()=>{await tilt(1);if(gone())return;A.noise(500,.25,.12,0,.7);A.noise(430,.25,.12,.35,.7);await wait(700);if(gone())return;T({cup:0});await tilt(0)},bite=async()=>{await tilt(1);if(gone())return;for(let i=0;i<3;i++)A.noise(2600,.07,.16,i*.24,1.2);await wait(850);if(gone())return;T({on:[]});await tilt(0)},go=async(t,o)=>{S.t+=t;T(o)};
+ again=await pickUp('seder','I stopped in the middle of the seder.',again);if(gone())return;
  if(again!==1){await invited(gone);if(gone())return}
  S.t=1175;$('#clk').textContent=clock();A.murmur();T({cup:1});await okay('It’s seder night, and Noa and I are at Ezra’s home. His family is Sephardi, and we’re Ashkenazi.','It’s after nightfall. Three matzot, the seder plate and my cup are ready.','Open the Haggadah');if(gone())return;
  /* 1 Kadesh */

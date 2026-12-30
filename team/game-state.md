@@ -44,6 +44,9 @@ Updated by ChatGPT, 30 December 2026.
 - Each is learnt from a book first, once, and then played. They never touch the morning's save.
 - The chanukiah, dreidel and fire are drawn in code until they are painted.
 
+## Leaving a chapter halfway
+`src/items/where-i-stopped.js`. Every answer in the seder is kept in `dawn_trail_seder_<who>`. Coming back plays the chapter again from those answers, at once and in silence, and stops at the next question. Any chapter built from `pickOne`, `sayIt` and `chatWith` can have it by calling `pickUp()` first. If a chapter's questions change, an old trail may no longer fit, so change the chapter's name in `pickUp()` as well.
+
 ## My own shopping
 Tuesday, after Noa's shopping, or from "Choose a chapter" (`src/items/my-own-shopping.js`). Up to five things from eight. What I bought is kept in `dawn_bought_<who>` and stands on the kitchen counter. The packets and the guide are `packets()` in `src/items/supermarket.js`.
 
