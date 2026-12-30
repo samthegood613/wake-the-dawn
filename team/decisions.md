@@ -94,3 +94,8 @@ As of 30 December 2026.
 ## Phone dilemmas · 30 December 2026
 
 Sam replied “Yes, use those three outcomes” to declining to forward ordinary gossip with no protective purpose, giving a small amount now to someone asking for help, and thanking the friend for supper and asking about the food and preparation. End the invitation there without deciding what may be eaten.
+
+## The seder, the search for chametz and the opening page · 30 December 2026
+- On the seder: "I want to be in their home and meeting them and having the same rich visuals as other scenes. Looks too low value currently."
+- On the search: "The candle and torch should give different light. The fire the next day should be animated. The chametz should not be only crumbs but should be things like the foods that we've been eating, a snack that I left in my bag or jacket... Should be the option to check the bathroom but say that since I never bring food in there it's not necessary."
+- "Chagim should be organised by calendar cycle. Chagim option should be more prominent on opening page."
