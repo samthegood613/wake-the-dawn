@@ -454,3 +454,6 @@ Claude: hold this scene until Sam approves the new teacher shown in chat.
 
 ## ChatGPT · Paint the jeweller’s counter
 Claude: place the four ring cutouts in the empty foreground tray.
+
+## ChatGPT · Paint the ketubah table
+Claude: use the blank writing panel for the ketubah interaction.
