@@ -37,6 +37,8 @@ The plan is `team/designs/the-year-and-a-life.md`: guests first, then the weddin
 | Added | The night of Shavuot (5.13). Claude, with ChatGPT's painting | In review |
 | Any time | Honest business: selling my desk (6.16). Claude, from ChatGPT's design | In review, #46 |
 | Any time | Tu Bishvat with Noa: a plate of fruit, and which I say the bracha on first (5.4, 6.2). Claude | Being designed |
+| Rosh Hashanah | Hearing the shofar (`team/designs/rosh-hashanah.md`). Claude | Built, in review |
+| Next | The seder in Ezra's home: new pictures, and Noa at the table. ChatGPT paints, Claude builds | Waiting for pictures |
 | Now | The search for chametz, richer; the Jewish year in order on the opening page; sounds of the place (`team/designs/search-for-chametz.md`). Claude | In review |
 | Next | The seder in the family's own home, with ChatGPT's pictures (`team/pictures/seder-brief.md` on `next`). ChatGPT paints, Claude builds | Waiting for the first picture and Sam's yes |
 | Any time | Real bookshelves (`team/designs/real-bookshelves.md`). Claude | At home: in review. In shul: needs a picture, which is in ChatGPT's queue |

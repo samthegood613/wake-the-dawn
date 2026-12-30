@@ -11,7 +11,7 @@ def run(b,who,w,h):
         if not x:er.append(k)
     def sh(k):
         n[0]+=1;pg.wait_for_timeout(500);pg.screenshot(path=f'{t}_{n[0]:02}_{k}.png')
-        r=pg.evaluate("()=>[...document.querySelectorAll('#panel button,#panel p,#cap')].filter(e=>e.offsetParent).map(e=>[e.innerText.slice(0,20),e.getBoundingClientRect()]).filter(([,q])=>q.width&&(q.left<-1||q.right>innerWidth+1||q.top<-1)).map(q=>q[0])");ok(not r,f'{k} off the screen {r}')
+        r=pg.evaluate("()=>[...document.querySelectorAll('#panel button,#panel p:not(.bub),#cap')].filter(e=>e.offsetParent).map(e=>[e.innerText.slice(0,20),e.getBoundingClientRect()]).filter(([,q])=>q.width&&(q.left<-1||q.right>innerWidth+1||q.top<-1)).map(q=>q[0])");ok(not r,f'{k} off the screen {r}')
     def g(q):pg.wait_for_selector(f'#shul [data-g="{q}"]',timeout=20000,state='attached');pg.wait_for_timeout(200);pg.eval_on_selector(f'#shul [data-g="{q}"]','e=>e.dispatchEvent(new MouseEvent("click",{bubbles:true}))')
     def v(q):pg.wait_for_selector(f'#panel [data-v="{q}"]',timeout=20000);pg.wait_for_timeout(120);pg.click(f'#panel [data-v="{q}"]')
     def say(k=''):
@@ -24,9 +24,11 @@ def run(b,who,w,h):
     def learn():
         for i in range(3):pg.wait_for_selector('.page');sh('learn') if i==1 else 0;pg.click('#panel [data-n]');pg.wait_for_timeout(200)
     old=pg.evaluate("localStorage.getItem('dawn_save5')")
+    # the first time there's only the morning
+    ok(not pg.query_selector('[data-yr]'),'the year is open too early');sh('first');pg.click('[data-skip]');pg.wait_for_selector('[data-yr]')
     r=pg.evaluate("()=>{const a=document.querySelector('[data-yr]').getBoundingClientRect(),h=document.querySelector('#title h1');return[a.bottom,innerHeight,h.scrollWidth-h.clientWidth]}");ok(r[0]<=r[1]-20 and r[2]<=0,f'the opening page does not fit {r}')
     sh('title');pg.click('[data-yr]');sh('who');pg.click(f'#who [data-w={who}]');sh('chagim')
-    ok(pg.eval_on_selector_all('[data-y]','b=>b.map(q=>q.dataset.y).join()')=='chan,purim,cham,seder,omer,shav','not in the order of the year')
+    ok(pg.eval_on_selector_all('[data-y]','b=>b.map(q=>q.dataset.y).join()')=='rosh,chan,purim,cham,seder,omer,shav','not in the order of the year')
     # ---- Chanukah
     pg.click('[data-y=chan]');learn();sh('which')
     def night(k,shots=False):
@@ -92,9 +94,16 @@ def run(b,who,w,h):
     if who=='w':v('look');pg.wait_for_selector('#shul #th',state='attached');pg.wait_for_timeout(300);sh('bath_look');ok('nothing here' in cap(),'bath: '+cap());pg.click('#panel [data-nx]')
     else:v('no')
     v('ok');say('chamira');pg.wait_for_timeout(1500);sh('morning');v('l');pg.wait_for_timeout(200);ok('too late' in cap(),'late: '+cap());v('n');v('ok');pg.wait_for_timeout(1050);pg.screenshot(path=f'{t}_burning.png');pg.wait_for_selector('[data-v=ok]');pg.wait_for_timeout(700);sh('fire');v('ok');say();pg.wait_for_selector('#panel [data-b]');ok('8 pieces' in pan(),'end: '+pan());sh('ready');ok(('poured' if who=='w' else 'sold') in pan(),'whisky: '+pan());pg.click('#panel [data-b]');pg.wait_for_timeout(400)
-    # ---- the seder
-    again('seder');learn();sh('seder');v('ok');v('ok');v('u');pg.wait_for_timeout(200);ok('free person' in cap(),'upright: '+cap());v('l');pg.wait_for_timeout(1000);sh('lean');pg.wait_for_timeout(2800);v('ok');v('y');pg.wait_for_timeout(200);ok('Not this time' in cap(),'urchatz: '+cap());v('n')
-    v('c');pg.wait_for_timeout(200);ok('maror' in cap(),'charoset: '+cap());sh('karpas');v('s');say();v('ok');pg.wait_for_timeout(300);g('1');pg.wait_for_timeout(200);ok('middle' in cap(),'top matzah: '+cap());sh('yachatz');g('2');v('s');v('b');sh('afikoman');v('ok');v('ok');say('nishtanah');v('c');v('h');v('ok');pg.wait_for_timeout(2800);v('ok');say();v('ok');v('ok');v('u');pg.wait_for_timeout(200);ok('freedom' in cap(),'matzah: '+cap());v('l');pg.wait_for_timeout(2800)
+    # ---- the seder. The invitations come first: what I shouldn't send is never sent
+    def inv():
+        def say1(i,wrong=None):
+            pg.wait_for_selector('#panel [data-r]');pg.wait_for_timeout(1700)
+            if wrong is not None:
+                k=pg.locator('#panel .bub').count();pg.click(f'#panel [data-r="{wrong}"]');pg.wait_for_timeout(250);ok(pg.locator('#panel .bub').count()==k and len(pg.inner_text('#why'))>20,'invitation');sh('invite_no')
+            pg.click(f'#panel [data-r="{i}"]')
+        say1(0);say1(1,0);say1(1,0);pg.wait_for_timeout(1700);sh('invite');pg.click('#panel [data-r=x]');say1(1,0);say1(0);pg.wait_for_timeout(1700);sh('invite_noa');pg.click('#panel [data-r=x]')
+    again('seder');learn();sh('invited');v('ok');inv();sh('seder');v('ok');v('ok');v('u');pg.wait_for_timeout(200);ok('free person' in cap(),'upright: '+cap());v('l');pg.wait_for_timeout(1000);sh('lean');pg.wait_for_timeout(2800);v('ok');v('y');pg.wait_for_timeout(200);ok('Not this time' in cap(),'urchatz: '+cap());v('n')
+    v('c');pg.wait_for_timeout(200);ok('maror' in cap(),'charoset: '+cap());sh('karpas');v('s');say();v('ok');pg.wait_for_timeout(300);g('1');pg.wait_for_timeout(200);ok('middle' in cap(),'top matzah: '+cap());sh('yachatz');g('2');v('s');v('b');sh('afikoman');v('ok');v('ok');sh('hungry');v('ok');say('nishtanah');v('c');v('h');v('ok');pg.wait_for_timeout(2800);v('ok');say();v('ok');v('ok');v('u');pg.wait_for_timeout(200);ok('freedom' in cap(),'matzah: '+cap());v('l');pg.wait_for_timeout(2800)
     v('m');v('s');say();v('y');pg.wait_for_timeout(200);ok('slavery' in cap(),'maror: '+cap());v('n');v('ok');sh('korech');v('ok');say();pg.wait_for_timeout(2800)
     pg.wait_for_selector('[data-v=ask]');pg.wait_for_timeout(300);g('rice');pg.wait_for_timeout(250);ok('Ashkenazi custom' in cap(),'rice: '+cap());sh('rice');r=pg.evaluate("()=>[...document.querySelectorAll('#shul .tp')].map(e=>e.getBoundingClientRect()).concat(document.querySelector('#cap').getBoundingClientRect(),document.querySelector('#panel').getBoundingClientRect()).map(b=>[b.left,b.right,b.top,b.bottom])");d,c0,p0=r[:-2],r[-2],r[-1]
     ok(all(b[0]>-8 and b[1]<w+8 for b in d) or w>h,f'dishes off the side {d}');ok(all((b[2]+b[3])/2>c0[3] and (b[2]+b[3])/2<p0[2] for b in d) or w>h,f'a dish is covered {r}')

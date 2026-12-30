@@ -17,7 +17,7 @@ def run(b,who,W,H):
     def tap(t):pg.click(f'#panel [data-t="{t}"]');pg.wait_for_timeout(200)
     def ruth():v('ruth');pg.wait_for_selector('.page');sh('ruth');nx();pg.wait_for_selector('[data-v=k]');sh('why');v('k');ok_('kindness')
     def ok_(t):pg.wait_for_selector('[data-v=ok]');pg.wait_for_timeout(150);ok(t in cap(),f'{t}: '+cap());sh('said');v('ok')
-    pg.click('#who .btn');pg.click(f'#who [data-w={who}]');pg.wait_for_selector('[data-y=shav]');sh('list');pg.click('[data-y=shav]')
+    pg.click('[data-skip]');pg.click('[data-yr]');pg.click(f'#who [data-w={who}]');pg.wait_for_selector('[data-y=shav]');sh('list');pg.click('[data-y=shav]')
     for i in range(3):pg.wait_for_selector('.page');sh(f'learn{i}');nx()
     pg.wait_for_selector('[data-v=ok]');sh('shul');v('ok');pg.wait_for_selector('[data-v=ten]');ok(not pg.query_selector('[data-v=bed]'),'bed before learning');sh('choose')
     v('ten');sh('shabbat');nx();pg.wait_for_selector('.ten');sh('ten');tap('Put up a mezuzah');ok('isn’t one of the ten' in cap(),'wrong: '+cap());sh('notten');tap('Honour your father and mother');sh('found');nx();pg.wait_for_timeout(200);tap('Don’t steal');nx();ok_('morning')

@@ -64,3 +64,9 @@ Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`
 `src/items/the-night-of-shavuot.js`, `YEAR.shav`, picture `shav` from `tools/prep28.py`, test `tests/play_shavuot.py`. `LEARN` holds the three things to learn; each is an async function, so another can be added there.
 - Sounds and small pictures (`src/items/sounds-and-icons.js`): `hearing()` decides what I hear from the picture on the screen. `ICON` holds the small pictures for buttons.
 - The Jewish year (`MONTHS` and `THUMB` in `src/items/chagim.js`): the chagim in order. A new chag needs its key in `MONTHS` and a picture in `THUMB`.
+
+## Rosh Hashanah, and a gentler start (30 December, `claude/rosh-hashanah`)
+- `src/items/rosh-hashanah.js`: hearing the shofar. `A.horn` makes the sound.
+- `src/items/morning-messages.js`: whose turn it is to write (`FAMILY`, `OTHERS`), and `chatWith`, a chat inside a chag.
+- `opened()` in `src/game.js` decides whether the Jewish year and Tuesday show. `dawn_open` is set by "I've played before".
+- Pictures of the men ending in `x` have no tefillin. `back()` in `src/rig.js` uses them whenever `S.yr` is set.

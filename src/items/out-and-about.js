@@ -46,7 +46,7 @@ const ROAD={shul:'M404 1491C330 1450 290 1405 335 1345C365 1310 395 1290 364 124
 
 /* the phone stays with me once I leave the bedroom, or once I've picked it up */
 const carry=()=>{const f=F();if(!f.ph&&f.modeh&&S.pose==='up'&&room()!=='bed'){f.ph=1;objects();hots()}return f.ph};
-const unread=()=>{const f=F(),s=f.chat||{};return(f.modeh||f.first)?['shul','mom','friend'].filter(k=>s[k]==null).length+waiting().length:0};
+const unread=()=>{const f=F(),s=f.chat||{};return(f.modeh||f.first)?['shul','mom','friend','pal'].filter(k=>s[k]==null).length+waiting().length:0};
 /* what's next: a small note that can be followed, or put away */
 function ahead(){const f=F(),up1=mode==='play'&&S.pose==='up',b=$('#phb'),n=unread(),c=up1&&!!carry();b.style.display=c?'':'none';const t=n?n+'':'';if(b.lastChild.textContent!==t)b.lastChild.textContent=t;b.classList.toggle('new',!!n);
  const k=up1&&!busy&&tx==null&&f.davened&&!f.siddur?open2().find(q=>!(f.nx||[]).includes(q)):'',e=$('#nxt');if(e.k!==k){e.k=k;e.className=k?'on':'';if(k)e.innerHTML=`<button data-go1><small>Next</small>${MISS[k][0]}</button><button data-no1 aria-label="Not now">✕</button>`;if(k){e.querySelector('[data-go1]').onclick=()=>{A.tick();mission(k)};e.querySelector('[data-no1]').onclick=()=>{A.tick();f.nx=[...(f.nx||[]),k];save();ahead();cap('I’ll leave it for now. It’s on my to-do list.')}}}

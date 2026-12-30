@@ -234,6 +234,12 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 .yr button{display:flex;width:100%;align-items:stretch;text-align:left;background:#fff6e2;color:#2a2050;border-radius:16px;overflow:hidden;margin:0 0 8px;padding:0;min-height:84px;box-shadow:0 4px 12px #0006}.yr button i{position:relative;flex:0 0 38%;height:92px;overflow:hidden}.yr button i svg{position:absolute;inset:0;width:100%;height:100%}.yr button>span{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:8px 14px}.yr button b{font:500 19px/1.2 "Young Serif",Georgia,serif}.yr button small{font-size:14px;color:#5b5178}
 @media (max-height:600px){.who:not(.one){--h:29vh}.yrc{height:104px;margin-top:6px}.yrc i{bottom:44px}.yrc b{font-size:19px}.yrc small{font-size:12.5px}.yr button i{height:78px}.yr button{min-height:78px}}
 .ico{width:34px;height:34px;flex:none;margin:-5px 0}.btn:has(.ico){display:flex;align-items:center;justify-content:center;gap:10px}
+/* the shofar */
+.blast{text-align:center}.blast img{height:min(120px,16vh);filter:drop-shadow(0 4px 8px #0008)}.blast.on img{animation:hum .5s infinite}@keyframes hum{50%{transform:translateY(-1.5px) rotate(-.6deg)}}.blast p{margin:6px 0 10px;font:500 22px/1.2 "Young Serif",Georgia,serif}
+.bars{position:relative;height:20px;margin:4px 0}.bars i{position:absolute;top:0;bottom:0;border-radius:10px;background:#ffc75e40;overflow:hidden}.bars i::after{content:"";position:absolute;inset:0;background:var(--gold);transform-origin:0 50%}.bars.live i::after{animation:fill var(--l) linear var(--a) both}@keyframes fill{from{transform:scaleX(0)}}
+.tri{display:grid;gap:8px;margin-bottom:10px}.tri button{display:block;width:100%;text-align:left;background:var(--panel2);border-radius:16px;padding:9px 14px}.tri b{font-size:17px}.tri small{font-size:14px;opacity:.85}.tri .hd{box-shadow:inset 0 0 0 2px #ffc75e}
+@media (max-height:600px){.tri button{padding:5px 12px;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline}.tri .bars{grid-row:2;grid-column:1/3;height:13px;margin:3px 0}.tri{gap:6px}}
+.skp{grid-column:1/-1;justify-self:center;min-height:44px;margin-top:10px;padding:8px 18px;border-radius:22px;background:#0d1337b0;color:#fff;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body class="titl">

@@ -15,3 +15,5 @@ Nothing at the moment.
 - The note under the chart in 6.8 is still marked yellow in your proof. ChatGPT uses its words on screen.
 - A final read of all the Hebrew against a printed siddur.
 - Every food in `team/data/food-brachot.md` that isn't in your book. The game uses only foods that are in the book.
+
+**How do Daniel and Rachel meet?** (Sam asked, 30 December.) Suggested answer: at Ezra's seder, where Noa introduces them, and then properly on the night of Shavuot, learning the book of Ruth side by side. The player sees it from the side of whoever they play.

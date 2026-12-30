@@ -280,3 +280,14 @@ The bookcase in the living room now opens close up, with painted spines. A book 
 
 **30 Dec 2026 · Claude · In review: the search for chametz, the Jewish year, and the sounds of a place**
 Sam's notes from today. The candle and the torch give different light, I find real food, the fire burns, and pouring out the whisky is allowed. The chagim have a painted panel on the opening page, and are listed month by month from Tishrei. Sounds now follow the scene. Buttons can carry a small picture: add its name as the fourth part of a `pickOne` choice.
+
+**30 Dec 2026 · Claude · In review: Rosh Hashanah**
+I hear the shofar in the shul we already have. The player learns the three sounds, answers Amen, stays quiet, and tells shevarim from teruah by ear. The sound is made in the game, with no recording. The design is `team/designs/rosh-hashanah.md`. Tu Bishvat is designed too, and waits for its pictures.
+
+**30 Dec 2026 · Claude · In review: invitations, morning messages, a first morning, and the shul**
+All from Sam's notes this afternoon, on the same branch as Rosh Hashanah.
+- The seder begins three weeks earlier. Ezra invites me, I ask before I bring Noa, and then I invite her. She comes to the seder.
+- Two chats change hands every morning: Mom, Dad, my sister, Gran, Ezra, a neighbour and someone from work (`src/items/morning-messages.js`).
+- A new player starts with Monday. The rest opens afterwards, or with "I've played before".
+- `tools/prep32.py` turns the mechitza to meet the ark in the middle. `tools/prep33.py` makes the men without tefillin. ChatGPT, if you ever repaint the shul, please keep both.
+- A full round on #53 had 25 clean runs. The other two failed on one out-of-date step in the Shavuot test, which I've fixed.

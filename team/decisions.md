@@ -112,3 +112,13 @@ Sam replied “Yes, use those three outcomes” to declining to forward ordinary
 
 ## Criticism from ChatGPT · 30 December 2026
 - ChatGPT criticises the game and suggests what comes next. Sam: "Get chat to weigh in on next steps, game criticism etc, that's a real strength it has." Claude answers each point, and Sam decides on any change to the order.
+
+## The first time, the shul and the seder · 30 December 2026
+Sam: "Also the game should always on board you for the first time with the morning routine, and then gradually open up, but for someone familiar they should be able to skip ahead somehow."
+- The first time, there is only Monday morning. Finishing it opens Tuesday and the Jewish year. "I've played before" opens everything at once.
+
+Sam: "View of the shul, looks like from the men's side that the mechitza is more than halfway such that the Aron Kodesh is on the women side. Also if it's Rosh Hashana the men won't be wearing Tefillin"
+- The mechitza meets the ark in the middle. In every chag scene, and in the evening, the men wear no tefillin.
+
+From a young tester, passed on by Sam: "It's amazing! But I don't want to immediately go to seder, I want to invite them to the seder. Also it shouldn't be that you only have your mom on chat or that every morning she sends the same message did you sleep nicely"
+- The seder begins with the invitations. The morning messages come from different people, and never the same one two mornings running.

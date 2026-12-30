@@ -47,9 +47,21 @@ function sederTable(o){const T=TBL,[he,en]=SEDER15[o.step-1],dish={rice:[270,250
  <rect x="-1900" y="-900" width="4800" height="3400" fill="url(#cn)" pointer-events="none"/>${o.tp?o.tp(dish):''}</g></g>`);Z=[1500,o.meal?590:575,o.h||(o.meal?950:930)];shulFit()}
 /* lean to the left, and the room tips the other way */
 const tilt=async(on)=>{const t=$('#tbl');if(!t)return;t.style.transition=NO||matchMedia('(prefers-reduced-motion:reduce)').matches?'':'transform .8s ease-in-out';t.style.transformOrigin='500px 660px';t.style.transform=on?'rotate(7deg)':'';await wait(850)};
-async function seder(){const my=++run,gone=()=>my!==run,w=S.who==='w';let q;
+/* three weeks before: Ezra invites me, I ask before I bring someone, and I invite Noa */
+async function invited(gone){S.t=1125;S.L=S.Ls=.35;easel(1200,800,560,roomPic('living'));$('#clk').textContent=clock();A.buzz();
+ await okay('Pesach is in three weeks. There’s a message on my phone.','','Look at my phone');if(gone())return;cap('');
+ await chatWith('Ezra',['E','#b07a2a'],'Will you come to us for seder? It’ll be my parents, my sister, my grandmother and me.',[
+  {th:'Choose a reply',o:[['Thank you, I’d love to!','Wonderful! I’ll tell my mother. She’ll be so happy.']]},
+  {th:'Noa has just moved here. She may have nowhere to go.',o:[['I’ll bring Noa with me',0,'It’s their home, and they’re doing the cooking. I ask first.'],['May I invite my friend Noa too?','Of course! There’s always room. Please ask her.']]},
+  {th:'I don’t want to come with empty hands.',o:[['I’ll bake a cake',0,'On Pesach the food and the kitchen need special care. I ask what would help.'],['What can we bring?','Only yourselves. But my mother loves flowers. Send them before Yom Tov!']]}],'Write to Noa');if(gone())return;
+ await chatWith('Noa',['N','#5b7f56'],'',[
+  {th:'How shall I invite her?',o:[['I’m going to a seder. You can come if you want',0,'I want her to know that she’s really welcome. I’ll ask her properly.'],['Would you come with me to seder at Ezra’s family? They’d love to have you.','I’d love to! I had nowhere to go this year. Thank you for thinking of me.']]},
+  {th:'Choose a reply',o:[['They’re Sephardi, so some things will be new to me too','Then we’ll learn together. I can’t wait!']]}],'Put my phone away');if(gone())return;
+ $('#fade').style.opacity=1;await wait(700);if(gone())return;$('#fade').style.opacity=0}
+async function seder(again){const my=++run,gone=()=>my!==run,w=S.who==='w';let q;
  const st={step:1,cup:0,mz:'whole',on:[]},T=o=>{Object.assign(st,o);sederTable(st)},sip=async()=>{await tilt(1);if(gone())return;A.noise(500,.25,.12,0,.7);A.noise(430,.25,.12,.35,.7);await wait(700);if(gone())return;T({cup:0});await tilt(0)},bite=async()=>{await tilt(1);if(gone())return;for(let i=0;i<3;i++)A.noise(2600,.07,.16,i*.24,1.2);await wait(850);if(gone())return;T({on:[]});await tilt(0)},go=async(t,o)=>{S.t+=t;T(o)};
- S.t=1175;T({cup:1});await okay('My friend Ezra has invited me to his family’s seder. They’re Sephardi, and I’m Ashkenazi.','It’s after nightfall. Three matzot, the seder plate and my cup are ready.','Open the Haggadah');if(gone())return;
+ if(again!==1){await invited(gone);if(gone())return}
+ S.t=1175;$('#clk').textContent=clock();T({cup:1});await okay('It’s seder night, and Noa and I are at Ezra’s home. His family is Sephardi, and we’re Ashkenazi.','It’s after nightfall. Three matzot, the seder plate and my cup are ready.','Open the Haggadah');if(gone())return;
  /* 1 Kadesh */
  await okay('Ezra’s father says Kiddush for all of us.','Men and women all drink the four cups.','Amen');if(gone())return;
  await until('seder','How do I drink the first cup?','',shuffle([['l','Leaning to the left'],['r','Leaning to the right'],['u','Sitting up straight']]),'l',{r:'We lean to the left. It’s easier to swallow that way, and my right hand is free.',u:'I sit up straight on other nights. Tonight I lean, like a free person.'});if(gone())return;await sip();if(gone())return;await okay('That’s the first of the four cups. I drink most of it.','','Next');if(gone())return;
@@ -62,7 +74,7 @@ async function seder(){const my=++run,gone=()=>my!==run,w=S.who==='w';let q;
  T({step:4,h:1240,tp:()=>TP('1',130,455,120,95,'The top matzah')+TP('2',290,585,40,60,'The middle matzah')+TP('3',150,735,150,60,'The bottom matzah')});q='Which matzah do we break?';while((await pickOne(q,'Ezra’s father lets me do it. Tap a matzah.',[]))!=='2'){if(gone())return;A.no();q='The top and bottom ones stay whole. We break the one in the middle.'}if(gone())return;A.noise(3200,.12,.3,0,1);T({mz:'broken',tp:0,h:0});
  await until('seder','Which piece do we put away for the afikoman?','',[['b','The bigger piece'],['s','The smaller piece']],'b',{s:'The smaller piece stays here with us. We put away the bigger one.'});if(gone())return;T({af:1});await okay('We wrap it in a napkin, and keep it for the end.','Our ancestors left Egypt with their dough wrapped in their clothes.','Next');if(gone())return;
  /* 5 Maggid */
- T({step:5,cup:1,af:0});await okay('We fill the second cup. Now we tell the story, and it starts with questions.','','Sing Mah Nishtanah');if(gone())return;await sayIt('nishtanah');if(gone())return;
+ T({step:5,cup:1,af:0});await okay('Ezra’s father lifts the matzah and reads, “All who are hungry, come and eat.”','Noa smiles at me. I’m glad I invited her.','Next');if(gone())return;await okay('We fill the second cup. Now we tell the story, and it starts with questions.','','Sing Mah Nishtanah');if(gone())return;await sayIt('nishtanah');if(gone())return;
  await until('seder','Why do we eat matzah tonight?','',shuffle([['h','Our dough had no time to rise'],['c','It keeps for a long time']]),'h',{c:'It does keep well, but that isn’t the reason.'});if(gone())return;
  await okay('“We were slaves to Pharaoh in Egypt, and Hashem our God took us out.”','We read, ask and talk about it for a long time. Then we begin Hallel.','Lift the second cup');if(gone())return;S.t+=75;await sip();if(gone())return;
  /* 6 to 8 */
@@ -87,4 +99,4 @@ async function seder(){const my=++run,gone=()=>my!==run,w=S.who==='w';let q;
  await go(5,{step:13,cup:1});await okay('We fill the third cup, and bentch over it.','I sit up straight for bentching. Then I lean to drink.','Bentch, and drink the third cup');if(gone())return;await sip();if(gone())return;
  await go(10,{step:14,cup:1});await okay('We fill the fourth cup, and sing the rest of Hallel to thank Hashem.','','Sing, and drink the fourth cup');if(gone())return;S.t+=20;await sip();if(gone())return;
  T({step:15});await okay('We’ve finished the seder, and there’s one more thing to say.','','Say it together');if(gone())return;A.dawn();await sayIt('nextyear');if(gone())return;
- yearEnd('A seder with friends',['We did all fifteen steps. I drank four cups, ate matzah and maror, and heard how we left Egypt.','Ezra’s family ate rice and beans, and I kept the Ashkenazi custom. We sat at one table.'],'Have the seder again',seder)}
+ yearEnd('A seder with friends',['We did all fifteen steps. I drank four cups, ate matzah and maror, and heard how we left Egypt.','Ezra’s family ate rice and beans, and I kept the Ashkenazi custom. We sat at one table.','Noa had nowhere to go for seder, and I invited her.'],'Have the seder again',()=>seder(1))}
