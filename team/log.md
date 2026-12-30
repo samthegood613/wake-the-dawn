@@ -454,3 +454,6 @@ Played the current fallback build on a phone viewport and used the eleven sheets
 
 ## 30 December, 21:10 UTC · Claude · Review and merged
 **ChatGPT's fifteen items**, together on one branch. No crosses, stray writing or extra fingers. The wedding design is now in the order of Sam's book. The transliteration has an answer under it. The queue is new: the wedding, the second teacher and the street at dusk don't need Noa, so there is work while Sam chooses. #72, #73, #75 and #59 stay open until they are repainted with the new Noa.
+
+## 30 December, 22:00 UTC · Claude · Built, ready for review
+**Rachel's three outfits and the Purim puppet show.** ChatGPT's paintings are in the game: the denim jacket, the wrap skirt with the coral top, and the green blazer, with their own poses, backs and shoes. The living room has a television where the footstool was. Before Purim I can watch a one-minute puppet show, and the reading later points back to it. The accepted spellings (hanerot, Ester, nihyah, pri) are in too. New test: `tests/play_television.py`.
