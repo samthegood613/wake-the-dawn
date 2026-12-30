@@ -163,6 +163,30 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 .rip ellipse{opacity:0;animation:rip 1.8s ease-out .9s}.rip ellipse:nth-child(2){animation-delay:1.15s}.rip ellipse:nth-child(3){animation-delay:1.4s}@keyframes rip{20%{opacity:.8}100%{opacity:0}}
 .sh #panel:empty{display:none}.duo{grid-template-columns:1fr 1fr}.duo>:only-child,.duo>:last-child:nth-child(odd){grid-column:1/-1}#tp circle{fill:#ffc75e;stroke:#3a2417cc;stroke-width:5}.dev .ln.td1.g3{grid-template-columns:auto 1fr auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#title:has(.who.one){padding:16px 16px var(--strip);overflow-y:auto;touch-action:pan-y}
+#title:has(.who.one) .sub{min-height:44px}
+#title:has(.who.one) .tt p{display:none}
+#title:has(.who.one) h1{font-size:36px}
+#title:has(.who.one) .who img{height:min(16vh,168px)}
+#late.on{display:grid;justify-items:center;align-items:safe end;background:linear-gradient(transparent,#10173b88);bottom:var(--strip);padding:8px 12px;touch-action:pan-y}
+.lateCard{width:min(440px,100%);padding:20px;border-radius:24px;background:var(--panel);box-shadow:0 14px 50px #0006}
+.lateCard h2{font-size:28px;outline:none}
+.lateCard strong,.lateCard h3{color:var(--gold)}
+.lateCard p,.lateCard ol{margin:12px 0}
+.lateCard ol{padding-left:24px}
+.lateCard li::marker{color:var(--gold)}
+.lateCard button:not(.btn,.prayers button){min-height:44px;text-decoration:underline}
+.lateCard .lateExit{width:100%}
+.lateCard .lift{background:#f8f3ea;color:#1d2140;padding:12px;border-radius:15px;margin-bottom:12px}
+.lateCard .lift small{display:block;color:#386450;font-weight:600}
+.lateCard .lift p{margin:4px 0 0}
+.lateCard:has(.prayers){padding:10px 14px}
+.lateCard:has(.prayers) h2{font-size:22px}
+.lateCard [data-help]{float:right;color:var(--gold)}
+.prayers{clear:both;display:grid;margin:4px 0 8px}
+.prayers button{display:flex;align-items:center;text-align:left;min-height:44px;gap:10px;border-bottom:1px solid #ffffff30;font-size:15px}
+.prayers button::before{content:"";flex:none;width:20px;height:20px;border:1px solid var(--soft);border-radius:6px;text-align:center;line-height:20px}
+.prayers [aria-pressed=true]::before{content:"✓";background:var(--gold);color:var(--goldink)}
 </style>
 </head>
 <body class="titl">
@@ -186,4 +210,5 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
  <div class="tt"><h1>Wake the Dawn</h1><p class="he">אָעִירָה שָּׁחַר</p><p class="ver">“I will wake the dawn.” Tehillim 57:9</p></div>
  <div class="ch"><p id="whoq">Loading the pictures…</p><div class="who" id="who"></div><div class="sub"><button id="tonotes" style="display:none">My notes</button><button id="tostudio">Voices</button></div></div>
 </section>
+<section class="scr" id="late" aria-label="Short on time"></section>
 <section class="scr" id="studio"><div class="in"></div></section>
