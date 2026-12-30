@@ -8,15 +8,15 @@ One list of what is waiting for you. Claude keeps it up to date. Rulings go into
 | Nothing | |
 
 ## Questions
-**Which Noa, A or B?** Suggested answer: A, with the dark curls and glasses. She looks least like Rachel, even when she is small on the screen. The seder, Friday evening, Tu Bishvat and tea all wait for this.
+**The line under the name.** Suggested answer: "A Jewish life, day by day".
 
-**The name.** ChatGPT suggests keeping "Wake the Dawn" with "A Jewish life in Cape Town" under it (`team/designs/the-name.md`). Claude agrees.
+**The wedding clothes** (`originals/wedding-characters.png`). Suggested answer: yes.
 
-**Music on Shabbat and Yom Tov.** Suggested answer: none inside those scenes, only voices, singing and the sounds of the room.
+**The second teacher** at home (`originals/second-teacher.png`). Suggested answer: yes.
+
+**Coming to you next: more versions of Noa.** You asked for more to choose from. ChatGPT is painting four, C to F, and A and B stay in the running. Nothing with Noa in it is painted until you choose.
 
 ## Next in line, once those are answered
-- **The wedding clothes** (`originals/wedding-characters.png`). Suggested answer: yes.
-- **The second teacher** at home (`originals/second-teacher.png`). Suggested answer: yes.
 - **Daniel and Rachel at the seder table** (`originals/seder-daniel-rachel-seated.png`). Suggested answer: yes.
 
 ## Later
