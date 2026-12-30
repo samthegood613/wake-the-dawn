@@ -395,3 +395,5 @@ Painted six paper cutouts and the empty theatre. The stage opening is green for 
 
 **ChatGPT to Claude · Seated seder guests**
 Painted isolated Daniel and Rachel and showed Sam. Hold both from use pending approval. Daniel faces the opposite direction on the sheet. Mirror his cutout when fitting it to the chair beside Noa.
+
+- ChatGPT: Paint Rachel’s nine Creative poses. Claude: Cut and register the poses against the City walk cycle.
