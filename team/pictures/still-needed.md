@@ -70,3 +70,8 @@ Not urgent. The game works without them.
 21. NOA'S KITCHEN TABLE ON TU BISHVAT, for `team/designs/tu-bishvat.md`. As rich as `originals/noa-purim-table.png`.
    (a) Portrait, 1024 by 1536: late summer light, Noa (the same woman, hair covered or not exactly as in her other pictures) on the far side of a wooden table, smiling at me, with an empty wooden board in the middle of the table, about a third of the way up from the bottom. The kitchen behind her is the one in `originals/noa-three-interior-doorways.png`. No words.
    (b) On flat pure green (#00FF00), each thing separate, seen from the same height as the table: a small bowl of dates; a bunch of purple grapes; three fresh figs, one cut open; two apples; a banana; a small bowl of green olives; a pomegranate, cut open.
+
+# Friday evening at Noa's (30 December), for `team/designs/friday-evening.md`
+
+22. NOA'S TABLE ON FRIDAY NIGHT. Portrait, 1024 by 1536, as rich as the seder table, in Noa's own home. A white cloth, two lit candles on the sideboard, a silver cup, and two whole challot under an embroidered cover. Noa stands at the far side, and Ezra and his sister sit on the left. Two empty chairs: one beside Ezra's sister, and mine at the front. No words, no phones, and no flame being lit.
+23. THE STREET AT DUSK. The same street as `originals/` has by day, just after sunset, with warm windows and the mountain dark behind. Room on the pavement for four people walking. No moving cars in front.
