@@ -1,0 +1,33 @@
+name: Test wall luach on next
+on:
+  push:
+    branches: [codex/check-luach]
+permissions:
+  contents: read
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: phones
+            command: tests/play_luach.py
+          - name: missions
+            command: tests/play_missions.py m,390,780,2
+          - name: mornings
+            command: tests/play_mornings.py m,390,780,- w,360,640,x
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m pip install playwright
+          bash build.sh
+          python3 -u ${{ matrix.command }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.name }}
+          path: '*.png'
