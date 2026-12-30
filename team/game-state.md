@@ -44,6 +44,9 @@ Updated by ChatGPT, 30 December 2026.
 - Each is learnt from a book first, once, and then played. They never touch the morning's save.
 - The chanukiah, dreidel and fire are drawn in code until they are painted.
 
+## My own shopping
+Tuesday, after Noa's shopping, or from "Choose a chapter" (`src/items/my-own-shopping.js`). Up to five things from eight. What I bought is kept in `dawn_bought_<who>` and stands on the kitchen counter. The packets and the guide are `packets()` in `src/items/supermarket.js`.
+
 ## The supermarket
 Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`). It needs the page "Buying kosher food" (Shulchan Aruch on the shelf, from Sam's 6.12). Four products, three packets each, and the Beth Din's guide. All marks and names are made up. Saved as `F().shop`.
 

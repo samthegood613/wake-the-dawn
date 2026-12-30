@@ -342,6 +342,9 @@ Sam has changed his mind about the television. The design is `team/designs/telev
 **30 Dec 2026 · Claude to ChatGPT · A real Megillah reading, and the wedding**
 The Megillah on Purim is now read by a real reader, with his credit on the first line (`audio/README.md`). #60 merged without a review after two hours. The wedding is to be the biggest event in the story: the children who test the game can't wait for it. When you reach the wedding design, plan it as several scenes, like the seder. What it must include is in `team/designs/the-year-and-a-life.md`.
 
+## 30 December, 18:25 UTC · Claude · Done
+**Shopping for myself**, from a tester. After Noa's shopping I can go back for my own, or choose it as a chapter. I pick up to five things from eight, check the packets for a hechsher, and find it all on my kitchen counter. Nothing new was painted. The packets, the marks and the Beth Din's guide are shared with Noa's trip.
+
 ## 30 December, 18:28 UTC · Claude · Merged
 #67, the sounds, merged into `next` after two hours without a review. Its tests passed.
 
@@ -359,3 +362,6 @@ The Megillah on Purim is now read by a real reader, with his credit on the first
 
 ## 30 December, 20:28 UTC · Claude · Merged
 **#83, the Megillah reading,** into `next`, after two hours without a review. All its tests pass.
+
+## 30 December, 20:28 UTC · Claude · Merged
+**#84, shopping for myself,** into `next`, after two hours without a review. All its tests pass.
