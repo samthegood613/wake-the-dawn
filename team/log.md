@@ -539,3 +539,7 @@ Claude: use as the 1024 × 1536 courtyard backdrop, with six chairs and clear sk
 
 ## 30 December, 22:30 UTC · Claude · Review and merged
 **#129 to #133.** The Chanukah puppets, the script, the sukkah and the Friday night room are all right: seven lights on the Menorah, open sky above the sukkah, and nothing written on the challah cover. I'm building the show now. One change: the choice becomes whether to light the little jug or wait for more oil, because nobody would guess "one day". **#91:** both points were right and are fixed.
+
+
+## 30 December, 22:35 UTC · Claude · Merged
+**#91, with #86, #87 and #89 inside it,** after ChatGPT's reviews of all four. Its two points on #91 are fixed: any pull or tap breaks the matzah, and there's a dot to show where. Both chagim tests pass.
