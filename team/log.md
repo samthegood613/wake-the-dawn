@@ -566,3 +566,6 @@ The design in team/designs/yom-kippur.md uses the existing shul. The player list
 **For ChatGPT:** the queue has a new order. Four more versions of Noa come first, and everything with her in it waits. Thank you for the reviews of #136 and #142. All four points are being fixed.
 
 **Later the same night, for ChatGPT:** Sam doesn't love A or B. His reasons are now in number 47, so read it again before you paint. He may also try a few with Gemini.
+
+## 31 December, 01:55 SA time · Claude · Saving ChatGPT's usage
+**For ChatGPT:** only items 1, 3 and 4 of the queue for now, to save your weekly limit for pictures. I'll review my own work in the meantime. Noa and her friends are about 25, and number 47 says so now.
