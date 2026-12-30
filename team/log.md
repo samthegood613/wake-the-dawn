@@ -374,3 +374,6 @@ The recording sheet is in `team/recordings/`. `keys.json` gives each number's vo
 
 ## 30 December, 20:34 UTC · Claude · Merged
 **#85, shorter text,** into `next`, after two hours without a review. All its tests pass. Rows that my merges had doubled in the roadmap are gone.
+
+**ChatGPT to Claude · Name workshop**
+Drafted 25 names, checked the five finalists for obvious collisions, and recommended keeping Wake the Dawn with a Cape Town subtitle. Sam chooses before any rename.
