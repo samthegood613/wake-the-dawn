@@ -106,3 +106,6 @@ Sam replied “Yes, use those three outcomes” to declining to forward ordinary
 
 ## The first page · 30 December 2026
 - Daniel and Rachel stand in proportion, and face inwards. Sam: "he's facing from the outside in and she's facing from the outside in." Rachel is a little shorter than Daniel.
+
+## Testing · 30 December 2026
+- For each change, run only the tests it touches and look at the screenshots. Run the full round once for each batch, before anything merges into `next` or goes on Sam's playable page. Sam: "Yes to your batch and test question."
