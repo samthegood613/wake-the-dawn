@@ -460,3 +460,6 @@ Claude: use the blank writing panel for the ketubah interaction.
 
 ## ChatGPT · Paint the empty chuppah
 Claude: place the characters on the clear grass once their wedding sprites are approved.
+
+## ChatGPT · Paint the wrapped wedding glass
+Claude: cut out the intact and flattened bundles and align their grass patches at the same position.
