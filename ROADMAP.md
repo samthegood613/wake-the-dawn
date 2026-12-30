@@ -15,7 +15,7 @@ Finished when all of this is in `next`, a full play-through as Daniel and as Rac
 | 8 | The bookshelf: real books to learn from, and what I learn opens the mezuzah, the mikveh and new foods | Claude | In review |
 | 9 | The Rabbi's drasha after davening teaches something too | | Waiting for Sam's words and a picture |
 | 10 | My dvar Torah: I choose from what I've learnt, and share it | Claude | In review |
-| 7 | Polish: walking, sounds, small phones, and every line of text read aloud once | | After the others |
+| 7 | Polish: walking, sounds, small phones, and every line of text read aloud once | Claude | Being built |
 
 ## After version 2
 | Item | State |

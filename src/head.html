@@ -46,6 +46,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .hs:hover span,.hs:focus-visible span{opacity:1}
 .hs.hint::after{width:20px;height:20px;margin:-10px;background:var(--gold);box-shadow:0 0 0 8px #ffc75e66,0 0 34px 14px #ffc75e88}
 .heart .hs:not(.hint)::after,.hs.q:not(.hint)::after{display:none}
+/* no white dots behind an open panel */
+.pan .hs::after{display:none!important}
 .hs.lab span{opacity:1;top:50%;background:#fff6e2;color:#2a2050;font-weight:600;font-size:14px;padding:6px 12px;border-radius:20px;box-shadow:0 4px 14px #0007}.hs.lab:not(.hint)::after{display:none}
 #lamp2{position:absolute;width:0;height:0;opacity:0;transition:opacity .4s}#lamp2::after{content:"";position:absolute;left:-300px;top:-240px;width:600px;height:600px;border-radius:50%;background:radial-gradient(#ffd98a99,#ffc06a40 38%,#ffc06a00 70%)}
 .cl{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;background:var(--panel2);font-size:17px;z-index:2}.cl~h2{padding-right:48px}
