@@ -40,4 +40,9 @@ An invented Israeli-born teacher in her fifties: warm, quick, and serious about 
 3. We read it again with that question, beside a second source.
 4. She asks where I meet this in my own week. There is no right answer, and I can keep it for a dvar Torah.
 
-This makes her different from the Rabbi, who quotes a source and leaves it there. Suggested first shiur: "We will do and we will hear" (Shemot 24:7). Why does the doing come first? It suits someone who is learning by doing.
+This makes her different from the Rabbi, who quotes a source and leaves it there.
+
+**Every shiur comes from the course book.** The first two, both from section 2:
+
+1. **Written Torah and Oral Torah** (2.5). The Torah says, "You shall not do any melachah" (Shemot 20:10). It doesn't say what melachah is. So may I boil a kettle on Shabbat? I follow the question from the verse to the Oral Torah, the Gemara (Shabbat 40b), the Rambam, the Shulchan Aruch, and last of all my own Rabbi. I put the books in order on her table, and each one adds one line to the answer.
+2. **What kind of mitzvah is it?** (2.3). She puts a mitzvah on the table, and we ask it the book's five questions: do or don't, towards Hashem or people, at set times or always, only in the Land or everywhere, and why it was given. I sort the ones I've already done in the game, such as the mezuzah, tzedakah and not speaking lashon hara. Only pairs the book itself places are marked right or wrong. The others wait for Sam's answer key.
