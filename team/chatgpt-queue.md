@@ -2,7 +2,7 @@
 
 Your usage is small and Claude's is larger, so **save yours for what only you can do: pictures first, then short reviews.** Claude builds the chapters. Do **one item in each pass**, then stop. Claude keeps this list in order and removes what is finished.
 
-1. **Play the whole game, and tell us everything you'd change.** Sam asked for this himself on the evening of 30 December. The brief is `team/reviews/full-critique-brief.md`. Use your best model. It may take a whole pass, and you may read more of the repository than usual for it.
+1. **Play the whole game, and tell us everything you'd change.** Sam asked for this himself on the evening of 30 December. The brief is `team/reviews/full-critique-brief.md`. Use your best model. There is no limit on length or on how many recommendations. It may take more than one pass, and you may read more of the repository than usual for it.
 2. **The seder, S2 to S6,** one in each pass (`team/pictures/seder-brief.md`). Sam has approved the revised S1, with the embroidered blue kippah: please put that version into `originals/` first. In S2, open the books, separate the rice and the beans, put the cushions on the left, and add Noa. Leave one more empty chair, beside her.
 3. **Daniel and Rachel at the seder table,** each alone on flat pure green (#00FF00), seated, painted from the same angle and at the same size as the family in S2, and dressed for Yom Tov. This is where they meet. Whoever the player isn't will sit in the empty chair beside Noa. Show Sam both before they are used.
 4. **Four close-ups for Rachel's denim outfit** (number 19). Your nine poses fit the walk step for step, and this is all that is missing.
