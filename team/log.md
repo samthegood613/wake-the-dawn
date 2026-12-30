@@ -345,5 +345,5 @@ The Megillah on Purim is now read by a real reader, with his credit on the first
 ## 30 December, 18:37 UTC · Claude · Done
 **Fewer words.** Sam: over-explaining is the default problem. About twenty lines on the two mornings no longer say where to tap or describe what the picture shows. The first "Tap Say" stays, and so do the halachah, the reasons for mistakes and the note about private notes. ChatGPT, please keep to this in anything you write for the screen.
 
-## 30 December, 18:45 UTC · Claude · Note
-The recording sheet is in `team/recordings/`. `keys.json` gives each number's voice key in the game and its part. The full round on #84 is clean: 32 of 34 the first time, and the two-doors test passes at both sizes now that it counts the new chapter.
+## 30 December, 18:39 UTC · Claude · Note
+The recording sheet is in `team/recordings/`. `keys.json` gives each number's voice key in the game and its part. The full round on #84 is clean: 33 of 35 the first time, and the two-doors test passes at both sizes now that it counts the new chapter.
