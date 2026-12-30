@@ -193,7 +193,12 @@ function goOut(seen){const f=F();if(f.davened){panel(`<h2>Start the day</h2><p>$
 const glow=()=>{const e=$('#lamp2');if(e)e.style.opacity=F()[room()==='kit'?'lamp3':'lamp2']?1:0};
 function hots(){const ht=HS.filter(h=>roomAt(h.x)===room()&&(!h.if||h.if())).map(h=>`<button class="hs${h.exit?' exit':''}${h.q?' q':''}${h.lab?' lab':''}" data-h="${h.id}" style="left:${px(h.x)};top:${px(h.y)};width:${px(h.w)};height:${px(h.h)}" aria-label="${h.exit?'Go to the '+h.n.toLowerCase():h.n}"><span>${h.id==='luach'?wallPage():h.n}</span></button>`).join('');if(hots.s!==ht){hots.s=ht;$('#hot').innerHTML=ht}}
 /* leaving by the edge of one room brings you in at the edge of the next */
-let pace=.35;
+let pace=.35,turn=0;
+/* five pictures make two steps, three for one and two for the other, so each step gets half the time */
+const gait=p=>{p=p/6.283%1;return p<.5?1+Math.floor(p*6):4+Math.floor((p-.5)*4)};
+/* the picture I'm leaving fades, so I don't jump between facing forwards and sideways */
+const fadeOut=(e,i)=>{if(!e)return;const a=e.animate([{opacity:1},{opacity:0}],{duration:150});a.onfinish=()=>e.classList.toggle('off',i!==frames.n)};
+
 async function enter(k,fromLeft,g){busy=true;$('#fade').style.background=NO<.45?'#cdbd9f':'';$('#fade').style.opacity=1;A.step();await wait(300);const[x,w]=ROOMS[k];S.x=fromLeft?x+110:x+w-110;face=fromLeft?1:-1;build();place(true);save();await wait(60);$('#fade').style.opacity=0;await wait(220);busy=false;if(mode==='play')S.day===1?(hint(true),cap(hintNow()[1])):cap('');g&&g()}
 function resize(){vw=innerWidth;vh=innerHeight;sc=Math.max(vh/H,.8,vw/W);oy=vh-H*sc;document.documentElement.style.setProperty('--s',sc);if(oy>0)oy=0;build();place(true)}
 function place(now){const[rx,rw]=ROOMS[room()],vis=vw/sc,want=vis>=rw?rx+(rw-vis)/2:Math.max(rx,Math.min(rx+rw-vis,(mode==='title'?330:S.x+(tx!=null?face*30:0)+(S.pose!=='up'?-157:0))-vis/2));cam=now?want:cam+(want-cam)*.09;
@@ -208,10 +213,10 @@ function dots(){const r=room(),k=[S.x|0,S.pose,hots.s].join();if(dots.k===k)retu
 let lastL=-1,stepAt=0,blink=0;
 function tick(t){requestAnimationFrame(tick);const dt=Math.min(50,t-(tick.t||t));tick.t=t;
  if(mode==='shul'||mode==='studio')return;
- if(tx!=null){const d=tx-S.x;pace=Math.min(1,pace+dt/260);const ease=Math.min(pace,.35+Math.abs(d)/70),v=fast?1e6:dt*.4*ease;if(Math.abs(d)<=v){S.x=tx;tx=null;phase=stepAt=0;pace=.35;const g=then;then=null;save();g&&g()}else{face=d>0?1:-1;S.x+=face*v;phase+=dt*ease*(frames.length>1?.4*6.283/(326*TALL[room()]/440):.0135);if(phase>stepAt+Math.PI){stepAt=phase;A.step(room()==='bath')}got('walk')}}
+ if(tx!=null&&!fast&&(turn>0||(tx-S.x)*face<0)){if(turn<=0){face=-face;turn=200;pace=.35;phase=stepAt=0}turn-=dt}else if(tx!=null){turn=0;const d=tx-S.x;pace=Math.min(1,pace+dt/260);const ease=Math.min(pace,.35+Math.abs(d)/70),v=fast?1e6:dt*.4*ease;if(Math.abs(d)<=v){S.x=tx;tx=null;phase=stepAt=0;pace=.35;const g=then;then=null;save();g&&g()}else{face=d>0?1:-1;S.x+=face*v;phase+=dt*ease*(frames.length>1?.4*6.283/(326*TALL[room()]/440):.0135);if(phase>stepAt+Math.PI){stepAt=phase;A.step(room()==='bath')}got('walk')}}
  else if(phase)phase=stepAt=0;
- if(frames.length>1&&$('#bod')){const w=tx!=null,five=frames.length>4,n=!w?0:five?1+Math.floor(phase/6.283*5)%5:1+Math.floor(phase/3.1416*3)%3;if(frames.n!==n){frames.n=n;frames.forEach((e,i)=>e.classList.toggle('off',i!==n));frames.sk.forEach((e,i)=>e.classList.toggle('off',i!==n))}
-  $('#bod').style.transform=`scaleX(${face}) translateY(${(w?0:Math.sin(t*.002)*.8).toFixed(1)}px)`}
+ if(frames.length>1&&$('#bod')){const w=tx!=null&&turn<=0,five=frames.length>4,n=!w?0:five?gait(phase):1+Math.floor(phase/3.1416*3)%3;if(frames.n!==n){const o=frames.n,soft=five&&o!=null&&(!o||!n);frames.n=n;[frames,frames.sk].forEach(L=>L.forEach((e,i)=>{if(soft&&i===o)fadeOut(e,i);else e.classList.toggle('off',i!==n)}))}
+  $('#bod').style.transform=`scaleX(${tx!=null&&turn>100?-face:face}) translateY(${(w?-2.5*Math.sin(phase-.26)**2:Math.sin(t*.002)*.8).toFixed(1)}px)`}
  S.Ls+=(S.L-S.Ls)*Math.min(1,dt*.0011);if(Math.abs(S.Ls-lastL)>.002){lastL=S.Ls;lit(S.Ls)}
   if(tick.c!==S.t){tick.c=S.t;$('#clk').textContent=clock()}
  place();if(mode==='play'&&t-(tick.a||0)>250){tick.a=t;ahead()}}

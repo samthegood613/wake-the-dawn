@@ -38,6 +38,8 @@ Sam wants her clothes more modern and a little more exciting, and still appropri
 
 19. RACHEL'S DENIM OUTFIT, FOUR CLOSE-UPS. The nine poses are right and match the walk step for step. The outfit can't be used until these exist. One square sheet, flat pure green (#00FF00) background, in the same layout as `originals/rachel-close-ups-now.png`, which shows the four pictures the game uses now: (1) top left, the denim jacket laid flat, front view, full-length sleeves spread as they are now; (2) top right, the white trainers from above, side by side, toes pointing up; (3) bottom left, her face and shoulders in the mirror, in the jacket and the rust dress; (4) bottom right, her back from the head to just below the waist, in the jacket, with the plait. Every later outfit needs the same four.
 
+20. ONE MORE WALKING PICTURE for Rachel and one for Daniel, side view, same size and clothes as `art/w_a3.webp` and `art/m_a3.webp`: the legs passing each other, with the arm nearest us swinging back instead of forward. There are five pictures for two steps now, and this makes six. Do this for each new outfit too.
+
 # After the testers played (30 December)
 
 In this order, after Daniel and the breakfast foods. Same style and rules.
