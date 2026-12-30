@@ -19,7 +19,7 @@ function latePlan(i) {
 }
 function lateFollowUp(i) {
   if(i===0) return '';
-  const shema=i>=2?'If I said only the first verse of the Shema, I say all three paragraphs later this morning, within its time. ':'';
+  const shema=i>=2?'If I said only the first verse of the Shema, I say all three paragraphs later that morning, within its time (6.5). ':'';
   return `<h3>Later this morning</h3><p>${shema}For anything else I left out, I ask my Rabbi whether to say it later.</p>`;
 }
 function shortMorning(who, target=4, review=false) {

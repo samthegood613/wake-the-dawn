@@ -20,6 +20,7 @@ As of 30 December 2026.
 - New dishes: glass and metal are toivelled with a bracha. Everything else is not toivelled at all.
 - Mezuzah mission: Noa owns the home and asks the player to put the mezuzah up, so the player says the bracha.
 - Torah reading is on Monday and not on Tuesday. Later, Daniel could get an aliyah.
+- Short on time: Daniel and Rachel may both use all six columns of the chart in 6.8.
 
 ## Waiting for Sam
 1. A final read of the Hebrew against a printed siddur.
@@ -31,7 +32,6 @@ As of 30 December 2026.
 ## Parked
 - The season, and matching the light to real times. Sam: don't worry about it for now.
 
-## 30 December 2026 · Roadmap items 1 and 2
+## Phone dilemmas · 30 December 2026
 
-- Short on time. Asked about using the six printed columns and follow-up reminders for both characters in a separate exercise, Sam replied “I approved” and “You can use anything”.
-- Phone dilemmas. Sam replied “Yes, use those three outcomes” to declining to forward ordinary gossip with no protective purpose, giving a small amount now to someone asking for help, and thanking the friend for supper and asking about the food and preparation. End the invitation there without deciding what may be eaten.
+Sam replied “Yes, use those three outcomes” to declining to forward ordinary gossip with no protective purpose, giving a small amount now to someone asking for help, and thanking the friend for supper and asking about the food and preparation. End the invitation there without deciding what may be eaten.
