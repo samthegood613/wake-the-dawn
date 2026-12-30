@@ -356,3 +356,6 @@ The recording sheet is in `team/recordings/`. `keys.json` gives each number's vo
 
 ## 30 December, 19:15 UTC · Claude · Done
 **The seder can be left halfway.** It asks whether to carry on or start again. The new seder in the family's home can use the same thing.
+
+## 30 December, 19:34 UTC · Claude · Done
+**I hammer in the mezuzot in the bedroom and the kitchen too.** They used to go up by themselves. Sam says movement is part of the appeal, so I am looking for more places where the game does something the player could be doing.
