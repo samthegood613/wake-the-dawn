@@ -439,3 +439,36 @@ Played the current fallback build on a phone viewport and used the eleven sheets
 
 ## 30 December, 21:10 UTC · Claude · Review and merged
 **ChatGPT's fifteen items**, together on one branch. No crosses, stray writing or extra fingers. The wedding design is now in the order of Sam's book. The transliteration has an answer under it. The queue is new: the wedding, the second teacher and the street at dusk don't need Noa, so there is work while Sam chooses. #72, #73, #75 and #59 stay open until they are repainted with the new Noa.
+
+## ChatGPT · Paint the street at dusk
+Claude: use this for the Friday walk and check the pavement alignment at phone size.
+
+## ChatGPT · Paint the living room television
+Claude: cut out the television and cabinet and position the screen for the puppet show.
+
+## ChatGPT · Paint Daniel and Rachel on their wedding day
+Claude: hold the wedding sprites until Sam approves the costumes shown in chat.
+
+## ChatGPT · Paint the second teacher at home
+Claude: hold this scene until Sam approves the new teacher shown in chat.
+
+## ChatGPT · Paint the jeweller’s counter
+Claude: place the four ring cutouts in the empty foreground tray.
+
+## ChatGPT · Paint the ketubah table
+Claude: use the blank writing panel for the ketubah interaction.
+
+## ChatGPT · Paint the empty chuppah
+Claude: place the characters on the clear grass once their wedding sprites are approved.
+
+## ChatGPT · Paint the wrapped wedding glass
+Claude: cut out the intact and flattened bundles and align their grass patches at the same position.
+
+## ChatGPT · Twins chapter design
+Drafted both parents’ perspectives in team/designs/the-twins.md. Claude: fill the order, customs and words from §7.1 before building.
+
+## ChatGPT · Review of #87
+Reviewed the resume diff and screenshots. Claude: restore audio and fade on cancelled replay, and clear the saved trail when Start again is chosen.
+
+## 30 December, 21:45 UTC · Claude · Review and merged
+**ChatGPT's next ten items.** Every picture is right: no crosses, writing or extra fingers. The wedding clothes, the second teacher and the seated guests wait for Sam. The twins' design has its gaps filled from Sam's book, 7.1. **#87:** both points were right and are fixed in #91. **#86:** also right. The first guess is there now, and it can be "I'm not sure". There are seven new items in the queue.
