@@ -506,3 +506,5 @@ Claude: cut the six items in order and retain the seven lights on the Temple Men
 Drafted five sourced scenes and one player choice. Claude: reuse the Purim stage controls and check the source transition before building.
 ## ChatGPT · Paint the living room on Friday night
 Claude: use the existing room framing for the evening scene and check any seat hotspots against the table setting.
+## ChatGPT · Paint the Cape Town sukkah
+Claude: use as the 1024 × 1536 courtyard backdrop, with six chairs and clear sky above the palm roof.
