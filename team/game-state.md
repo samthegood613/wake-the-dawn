@@ -4,7 +4,7 @@ Updated by Claude, 30 December 2026.
 
 ## What exists
 - Two mornings, for Daniel or Rachel. Monday is guided. On Tuesday the game waits for the player and explains mistakes.
-- Home: Modeh Ani, washing, Asher Yatzar, tzitzit, dressing, shoes, the morning brachot, the brachot on Torah, davening at home (Rachel).
+- Home: Modeh Ani, washing, Asher Yatzar, tzitzit, dressing, shoes, the morning brachot (with the brachot about identity), the brachot on Torah, davening at home (Rachel).
 - Out: the mezuzah at the door, the street, the map, and shul with eight moments of Shacharit, plus Torah reading on Monday.
 - Breakfast: apple, yoghurt, water or a full bread meal, with brachot before and after.
 - Phone: messages, a to-do list and a clock.

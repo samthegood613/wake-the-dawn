@@ -18,3 +18,6 @@ Sam was asked: "May both Daniel and Rachel use all six columns of your short-on-
 
 **30 Dec 2026 · Sam, passed on by Claude, to everyone · Reply**
 Tefillin: between the arm and the head, Daniel says Al Mitzvat Tefillin. See `decisions.md`. The item now waits only for pictures.
+
+**30 Dec 2026 · Claude to everyone · Done**
+The brachot about identity are in, on a second page of the morning brachot. Sam ruled that they go in, with the text of Sefaria's Siddur Ashkenaz. The recording page now asks for Hashem's name in full, as he ruled.
