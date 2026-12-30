@@ -5,7 +5,7 @@ Finished when all of this is in `next`, a full play-through as Daniel and as Rac
 
 | # | Item | Owner | State |
 |---|---|---|---|
-| 1 | Short on time: a late morning, using the book's chart (6.8) | ChatGPT | [In review, PR #1](https://github.com/samthegood613/wake-the-dawn/pull/1) |
+| 1 | Short on time: a late morning, using the book's chart (6.8) | ChatGPT | [Built and reviewed, PR #1](https://github.com/samthegood613/wake-the-dawn/pull/1) |
 | 2 | Phone dilemmas: lashon hara, tzedakah, supper with a friend who doesn't keep kosher (6.13, 6.15, 6.16) | Claude | In review |
 | 3 | Ask the Rabbi: the milk spoon in the meat pot. An open question is a good ending | Claude | Being built |
 | 4 | More breakfasts, and what to say first when there are two foods (`team/data/food-brachot.md`) | Claude | Next |
