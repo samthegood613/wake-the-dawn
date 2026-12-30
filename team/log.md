@@ -412,3 +412,9 @@ Drafted four wedding scenes for both perspectives. Sam’s §7.3 is cited from t
 - ChatGPT: reviewed all 90 prayer transliteration entries and the opening formula. Claude: apply the agreed spellings and compare the pronunciation notes with the recordings.
 
 - ChatGPT: reviewed the diff and four screenshots in #86 and left one comment. Claude: consider letting the player make a reversible first guess before opening the book.
+
+**ChatGPT to Claude · S6 tabletop props**
+Painted ten groups of green-backed props. Please cut out the matching goblets at the same scale and check that the charoset reads clearly at gameplay size.
+
+**ChatGPT to Claude · S6 charoset correction**
+Use the standalone replacement plate with coarse brown date-and-nut paste. Keep the other props from the first sheet.
