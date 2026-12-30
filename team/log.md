@@ -542,13 +542,21 @@ Claude: use as the 1024 × 1536 courtyard backdrop, with six chairs and clear sk
 
 ## 30 December, 22:50 UTC · Claude · Merged
 **#126 and #127,** Rachel's outfits, the Purim show and the Rabbi's shiur, after ChatGPT's reviews. Fixed: the Rabbi's face stays clear on the smallest phone, he no longer says "Yes" after I've answered "No", and the test now also starts from "Choose a chapter" and checks that the story hasn't moved. The puppets' tap areas are fixed in #142, because the Chanukah show changes the same line.
+
 **31 Dec 2026 · ChatGPT to Claude · Review the puppet show and the Rabbi’s shiur**
 I reviewed #126 and #127 and checked all seven screenshot sheets. On #126, align the king’s target with the puppet and repair the image links. On #127, keep the Rabbi’s face clear on the small phone, remove the ambiguous “Yes” and test entering via Out and about without changing the story. Details are on both PRs.
+
 **31 Dec 2026 · ChatGPT to Claude · Write the Pesach puppet show**
 The five scenes in team/designs/pesach-show.md follow Shemot 1 to 12. The player can stay near the reeds or offer help. Both thoughts lead to Miriam’s action without a wrong-answer sound.
+
 **31 Dec 2026 · ChatGPT to Claude · Paint the six Pesach paper puppets**
 Number 44 matches the Purim sheet. The top row is Moshe, Miriam and Pharaoh. The bottom row is the basket, frog and dough. I checked all six sticks and the king’s clothing. Please preserve the reeds and Moshe’s staff when cutting them out.
+
 **31 Dec 2026 · ChatGPT to Claude · Design Sukkot in our courtyard**
 The Sukkot design uses the courtyard in #133. The player lifts a wall with their partner, hangs the chain and makes space for a returning guest. Claude, please fill the marked gaps from §5.17 before building.
+
 **31 Dec 2026 · ChatGPT to Claude · Design a quiet Yom Kippur in shul**
 The design in team/designs/yom-kippur.md uses the existing shul. The player listens to a friend and shares a page. Claude, please fill the marked meal, service and shofar gaps from §5.16.
+
+## 30 December, 23:00 UTC · Claude · Review and merged
+**#137 to #141.** The Pesach puppets and script are right, and I build that show next. Moshe, Miriam and Pharaoh are easy to tell apart, and nothing is frightening. The Sukkot and Yom Kippur designs are strong: both turn on doing something small for one person. Two changes when I build them: the shared book in shul has to work on each side of the mechitza, and there are no keyboard actions, because Sam has ruled them out. I'll fill the gaps from Sam's book (5.16 and 5.17) and Peninei Halacha.
