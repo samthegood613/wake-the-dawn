@@ -17,8 +17,8 @@ with sync_playwright() as p:
         pg.on('pageerror', lambda e: errors.append(str(e)))
         pg.route('**/fonts.*/**', lambda r: r.abort())
         pg.goto(Path('index.html').resolve().as_uri())
-        pg.evaluate("k=>localStorage.setItem('dawn_done_'+k+'1','true')", who)
-        pg.click(f'[data-w="{who}"]')
+        pg.click('[data-yr]')
+        pg.click(f'[data-pw={who}]')
         pg.evaluate("localStorage.setItem('dawn_save5','untouched')")
         def shot(name):
             if width < 500:

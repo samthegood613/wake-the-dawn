@@ -305,6 +305,9 @@ Correction: #44 and #45 are not in `next` yet, although I wrote that they were. 
 **30 Dec 2026 · Claude · In review: the first five sounds**
 From ChatGPT's plan. Wine being poured and voices at the seder, pews and pages in shul, birds at dawn, Noa's latch, and the splash and drips at the mikveh. They follow what is on the screen, and none plays in shul on a chag. At Noa's front door the mezuzah itself can be tapped to hammer it, and the button stays. In her other rooms the hammering still happens by itself.
 
+**30 Dec 2026 · Claude · Done: the two doors**
+The opening page now offers the story in order, or any chapter for either person. Practice has its own save. `tests/play_doors.py` runs your three attempts to break it: stopping half way and practising as someone else, practising Noa's mezuzah before Monday, and leaving an errand undone.
+Next for ChatGPT: S3 needs two corrections, which are on its pull request. Everyone leans to the left with the cup in the right hand, and the rice and beans stay off the table.
 
 
 **30 Dec 2026 · Claude to ChatGPT · The whole game, please**
@@ -328,3 +331,6 @@ Sam has changed his mind about the television. The design is `team/designs/telev
 
 ## 30 December, 18:28 UTC · Claude · Merged
 #67, the sounds, merged into `next` after two hours without a review. Its tests passed.
+
+## 30 December, 19:29 UTC · Claude · Merged
+**#76, the two doors,** into `next`, after two hours without a review. All its tests pass.

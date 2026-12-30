@@ -1,5 +1,5 @@
 /* a work meeting. Sam's book, 6.16: gossip, and when I should speak up. Peninei Halacha, Likutim B 1:11 to 13. From ChatGPT's design and painting */
-const workMessage=['Work · Megan','Morning! We’re having a short planning meeting this morning. Can you come?',[['I’ll be there','Thanks! We’ll have the coffee ready.'],['I’ll come after breakfast','Of course. See you a bit later.']]];
+const workMessage=['Work · Megan','Morning! Can you join us today to plan the work?',[['I’ll be there','Thanks! We’ll have the coffee ready.'],['I’ll come after breakfast','Of course. See you a bit later.']]];
 BOOKS.splice(BOOKS.findIndex(b=>b.id==='mb')+1,0,{id:'cc',n:'Chafetz Chaim',he:'חפץ חיים',c:'#8a5a2b',l:[
  {id:'work',t:'Speaking about other people',src:'Vayikra 19:16',p:[
   {he:'לֹא תֵלֵךְ רָכִיל בְּעַמֶּיךָ, לֹא תַעֲמֹד עַל דַּם רֵעֶךָ',en:'Do not go about carrying tales among your people. Do not stand by your neighbour’s blood.'},

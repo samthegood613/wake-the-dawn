@@ -32,7 +32,7 @@ YEAR.purim={n:'Purim',s:'The four mitzvot',b:'Shulchan Aruch',src:'Orach Chaim 6
   {h:'The meal',t:['We eat a festive meal with bread, meat and wine. It usually starts in the afternoon.','The giving and the meal are on Purim day, not at night.']}],go:purim};
 function purim(){const my=++run,gone=()=>my!==run;(async()=>{let q;const read=async ks=>{for(const k of ks){await megLine(k,gone);if(gone())return}};
  /* the night */
- S.t=1165;shulView(1);await okay('It’s Purim night. Everyone has come to hear the Megillah.','We hear all of it. In this game I’ll follow a few of its lines.','Sit down and listen');if(gone())return;
+ S.t=1165;shulView(1);await okay('It’s Purim night. Everyone has come to hear the Megillah.','Tonight they’ll read the whole Megillah. I’ll follow a few lines here.','Sit down and listen');if(gone())return;
  await okay('The reader says three brachot for all of us: for the Megillah, for the miracles, and for reaching this day.','','Amen');if(gone())return;A.good(2);
  cap('I follow along. When I hear Haman’s name, I shake the gragger.');await read(['crown','angry','plan','esther','light']);if(gone())return;
  await until('purim','That was the whole story. Have I finished with the Megillah?','',[['y','Yes, I’ve heard it'],['n','No, I’ll hear it again by day']],'n',{y:'Not yet. I hear it at night, and again by day.'});if(gone())return;

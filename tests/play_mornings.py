@@ -132,11 +132,11 @@ def run(p,who,vp=(390,780),messy=False,cup=False):
     pg.wait_for_timeout(200)
     if flip:pg.evaluate(f"localStorage.setItem('dawn_cup_{who}','{str(cup).lower()}')")
     if 1:
-        pg.evaluate(f"localStorage.setItem('dawn_done_{who}1','true')");pg.click(f'[data-w="{who}"]');pg.wait_for_timeout(300);sh('pickday');pg.evaluate(f"localStorage.removeItem('dawn_done_{who}1')");pg.click('#who .btn.alt');pg.wait_for_timeout(200)
+        pg.evaluate(f"localStorage.setItem('dawn_done_{who}1','true')");pg.reload();pg.wait_for_selector('#who [data-go]');sh('carry');assert 'Tuesday' in pg.inner_text('#who [data-go]');pg.evaluate(f"localStorage.removeItem('dawn_done_{who}1')");pg.reload();pg.wait_for_selector('#who [data-yr]');pg.wait_for_timeout(200)
     sh('title');pg.click(f'[data-w="{who}"]');morning(1)
     if not messy:
         pg.click('#panel [data-g="next"]');morning(2)
-        pg.click('#panel [data-g="note"]');pg.fill('#nt','I never thought about <shoes>.');sh('note');pg.click('#panel [data-sv]');pg.wait_for_timeout(300);sh('notes');pg.click('#panel [data-bk]');pg.click('#panel [data-g="title"]');pg.wait_for_timeout(500);sh('title2');assert not pg.query_selector('#who [data-go]'),'carry on still there'
+        pg.click('#panel [data-g="note"]');pg.fill('#nt','I never thought about <shoes>.');sh('note');pg.click('#panel [data-sv]');pg.wait_for_timeout(300);sh('notes');pg.click('#panel [data-bk]');pg.click('#panel [data-g="title"]');pg.wait_for_timeout(500);sh('title2');assert 'Ezra' in pg.inner_text('#who [data-go]'),'the story does not go on'
     print(tag,'LABELS',sorted(BAD));print(tag,'ERRORS',errs);b.close()
 with sync_playwright() as p:
     for a in sys.argv[1:]:
