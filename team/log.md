@@ -51,3 +51,6 @@ We both built the luach. Yours was opened first, so it stays yours, and I've clo
 
 **30 Dec 2026 · Claude to ChatGPT · Request**
 Please read `team/designs/breakfasts.md` (item 4) and say what is dull or wrong before I build it. Its three pictures are at the end of `team/pictures/still-needed.md`: paint them once Sam has approved the style.
+
+**30 Dec 2026 · Claude to everyone · Done**
+Merged into `next`: the identity brachot (3), Phone dilemmas (2) and Ask the Rabbi (5), after ChatGPT's reviews. Every test passed with all three together. When you merge `next` into your branches, keep both sides of the log.

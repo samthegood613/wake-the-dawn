@@ -6,8 +6,8 @@ Finished when all of this is in `next`, a full play-through as Daniel and as Rac
 | # | Item | Owner | State |
 |---|---|---|---|
 | 1 | Short on time: a late morning, using the book's chart (6.8) | ChatGPT | Being built. Sam has answered the question |
-| 2 | Phone dilemmas: lashon hara, tzedakah, supper with a friend who doesn't keep kosher (6.13, 6.15, 6.16) | Claude | In review |
-| 3 | Ask the Rabbi: the milk spoon in the meat pot. An open question is a good ending | Claude | In review |
+| 2 | Phone dilemmas: lashon hara, tzedakah, supper with a friend who doesn't keep kosher (6.13, 6.15, 6.16) | Claude | Done, in `next` |
+| 3 | Ask the Rabbi: the milk spoon in the meat pot. An open question is a good ending | Claude | Done, in `next` |
 | 4 | More breakfasts, and what to say first when there are two foods (`team/data/food-brachot.md`) | Claude | Designed. Waiting for Sam's answer and three pictures |
 | 5 | A luach on the wall at home, with today's Hebrew date | ChatGPT | In review |
 | 6 | Tefillin: Daniel puts them on in shul, with a friend beside him. Windings are not taught | | Ruling given. Waiting for the picture test |
