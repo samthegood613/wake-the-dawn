@@ -242,7 +242,7 @@ $('#hintb').onclick=()=>{A.on();if(!busy){hint();pulse($('#cap'));pulse($('.hs.h
 $('#edge').onclick=()=>{const e=$('#hot .hs.hint');if(e&&!busy)e.click()};
 
 /* ===== PANELS ===== */
-function panel(html,sh,x){if(x)html='<button class="cl" data-cl aria-label="Not now">✕</button>'+html;clearHint();document.body.classList.add('pan');const p=$('#panel');p.innerHTML=html;p.scrollTop=0;requestAnimationFrame(()=>{const top=vh-p.offsetHeight-88,ft=oy+(S.pose==='up'?FEET[room()]-60:560)*sc;shift=sh!=null?sh:Math.max(0,Math.min(ft-top,250));$('#stage').style.transform=`translateY(${-shift}px)`});if(x)p.querySelector('[data-cl]').onclick=()=>{shut();cap('')};return p}
+function panel(html,sh,x){if(x)html='<button class="cl" data-cl aria-label="Not now">✕</button>'+html;clearHint();document.body.classList.add('pan');const p=$('#panel');p.innerHTML=html;p.scrollTop=0;requestAnimationFrame(()=>{const top=vh-p.offsetHeight-88,ft=oy+(S.pose==='up'?FEET[room()]-60:560)*sc;shift=sh!=null?sh:Math.max(0,Math.min(ft-top,250));if(S.pose==='up'&&mode==='play')shift=Math.max(0,Math.min(shift,oy+(FEET[room()]-TALL[room()])*sc-66));/* never lift the picture so far that my head is cut off */$('#stage').style.transform=`translateY(${-shift}px)`});if(x)p.querySelector('[data-cl]').onclick=()=>{shut();cap('')};return p}
 function shut(){document.body.classList.remove('pan');$('#panel').innerHTML='';shift=0;$('#stage').style.transform='';V.stop();idle=0}
 const on=(sel,fn)=>$$('#panel '+sel).forEach(b=>b.onclick=()=>fn(b));
 const shake=b=>{b.classList.remove('shake');void b.getBoundingClientRect();b.classList.add('shake')};
