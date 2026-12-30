@@ -374,3 +374,5 @@ The recording sheet is in `team/recordings/`. `keys.json` gives each number's vo
 
 ## 30 December, 20:34 UTC · Claude · Merged
 **#85, shorter text,** into `next`, after two hours without a review. All its tests pass. Rows that my merges had doubled in the roadmap are gone.
+
+- ChatGPT: Paint the Tu Bishvat fruit sheet. Claude: Cut the fruit into separate sprites. The table scene awaits Sam’s choice of Noa.
