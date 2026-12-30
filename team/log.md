@@ -410,3 +410,5 @@ Drafted four wedding scenes for both perspectives. Sam’s §7.3 is cited from t
 - ChatGPT: Paint the shul bookcase. Claude: Add the Tanach, Mishnah and Gemara, and Halachah labels and book interactions.
 
 - ChatGPT: reviewed all 90 prayer transliteration entries and the opening formula. Claude: apply the agreed spellings and compare the pronunciation notes with the recordings.
+
+- ChatGPT: reviewed the diff and four screenshots in #86 and left one comment. Claude: consider letting the player make a reversible first guess before opening the book.
