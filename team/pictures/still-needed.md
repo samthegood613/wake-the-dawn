@@ -70,3 +70,24 @@ Not urgent. The game works without them.
 21. NOA'S KITCHEN TABLE ON TU BISHVAT, for `team/designs/tu-bishvat.md`. As rich as `originals/noa-purim-table.png`.
    (a) Portrait, 1024 by 1536: late summer light, Noa (the same woman, hair covered or not exactly as in her other pictures) on the far side of a wooden table, smiling at me, with an empty wooden board in the middle of the table, about a third of the way up from the bottom. The kitchen behind her is the one in `originals/noa-three-interior-doorways.png`. No words.
    (b) On flat pure green (#00FF00), each thing separate, seen from the same height as the table: a small bowl of dates; a bunch of purple grapes; three fresh figs, one cut open; two apples; a banana; a small bowl of green olives; a pomegranate, cut open.
+
+# Friday evening at Noa's (30 December), for `team/designs/friday-evening.md`
+
+22. NOA'S TABLE ON FRIDAY NIGHT. Portrait, 1024 by 1536, as rich as the seder table, in Noa's own home. A white cloth, two lit candles on the sideboard, a silver cup, and two whole challot under an embroidered cover. Noa stands at the far side, and Ezra and his sister sit on the left. Two empty chairs: one beside Ezra's sister, and mine at the front. No words, no phones, and no flame being lit.
+23. THE STREET AT DUSK. The same street as `originals/` has by day, just after sunset, with warm windows and the mountain dark behind. Room on the pavement for four people walking. No moving cars in front.
+
+# Tea at Noa's (30 December), for `src/items/tea-at-noas.js`
+
+24. NOA POURING TEA. Portrait, 1024 by 1536, as rich as `originals/noa-purim-table.png`. We sit at the wooden table in her own kitchen, the one in `originals/noa-three-interior-doorways.png`, in the afternoon. She is across the table from me, from the waist up, in her mustard top, pouring tea from a pot into one of two white cups with a blue rim, and smiling. One moving box is still in the corner. Nothing else on the table, no words, and no other people.
+
+# After the family played again (30 December)
+
+For the outfits and the bagel, use GREEN BACKGROUND as described at the top.
+
+25. NOA, HER OWN PERSON. One sheet, GREEN BACKGROUND, two versions side by side, each full length and facing three-quarters left with one hand raised in a wave, as `art/noa1.webp` is. Someone who knows Rachel (`art/w_stand.webp`) should never mix them up, even as a small dark outline on a phone. Change more than hair and clothes: the shape of the face, nose, eyes and eyebrows, the colouring, the height, the build and the way she stands. Both versions are warm, lively and in their early thirties, a few years older than Rachel. Version A: taller and fuller than Rachel, with a rounder face, olive-brown skin, thick eyebrows, short black curls to her chin and round tortoiseshell glasses. Version B: shorter and sturdier, with a square, freckled face, a strong nose, fair skin and auburn hair to the shoulder, under a wide green headband. Clothes: mustard and forest green, modest, sleeves past the elbow, a skirt past the knee. Beside each, a small close-up of the face.
+
+26. EZRA, THREE POSES in a row, GREEN BACKGROUND, full length, the same size: waving; listening with his hands in his pockets; laughing. The same face, embroidered blue kippah and build as in S1. Everyday clothes.
+
+27. DANIEL IN TWO JERSEYS, knitted, plain, no words or badges: a rust crew-neck and a navy one with one cream stripe. Begin with one standing picture of each, exactly the pose and size of `art/m_stand.webp`. The other poses come after Sam has seen them.
+
+28. A BAGEL WITH SESAME SEEDS AND A DOUGHNUT WITH PINK ICING, GREEN BACKGROUND, side by side, seen from slightly above, as they'd look lying on a counter.

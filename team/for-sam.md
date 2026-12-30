@@ -8,7 +8,11 @@ One list of what is waiting for you. Claude keeps it up to date. Rulings go into
 | Nothing | |
 
 ## Questions
-Nothing at the moment.
+**Which Noa?** ChatGPT will paint two versions, and Sam chooses. Until then no new picture has Noa in it.
+
+**Rachel's Creative top: coral instead of mustard?** Suggested answer: yes, so that mustard belongs to Noa.
+
+**Who reads the Megillah?** Suggested answer: Sam, or someone from his shul, as nine short voice notes.
 
 ## Later
 - The page from Rabbi Sacks's *Essays in Ethics* quotes two sentences, with credit. Sefaria shares the book for non-commercial use (CC BY-NC). If the game is ever sold, the publisher must be asked first.

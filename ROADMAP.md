@@ -32,7 +32,7 @@ The plan is `team/designs/the-year-and-a-life.md`: guests first, then the weddin
 | Added | Counting the Omer (5.11). Claude | Done, in `next` |
 | 5 | A Sephardi seder, as a guest (5.7, 5.8). Claude | Done, in `next` |
 | Next | The seder in Ezra's home, where Daniel and Rachel meet. ChatGPT paints, Claude builds | S1 approved. S2 to S6 still to come |
-| After the seder | A Friday evening as a guest, where they get to know each other. Claude | Being designed |
+| After the seder | A Friday evening as a guest, where they get to know each other (`team/designs/friday-evening.md`). Claude | Designed, waiting for pictures (22 and 23) |
 | Then | The night of Shavuot: they learn Ruth together. Claude | After the seder pictures |
 | 6 | The ring, and the wedding (7.3) | Pictures, and rulings |
 | 7 | Our own home: Friday, Shabbat and the chagim, ending with our own seder | Pictures |
