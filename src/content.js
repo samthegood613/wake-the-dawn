@@ -48,7 +48,7 @@ const BEATS=[
 /* Mondays only: the Torah is read after the Amidah. It is read on Mondays, Thursdays and Shabbat */
 const READING=[
  ['It’s Monday, so the Torah is read. The ark is opened.','וַיְהִי בִּנְסֹעַ הָאָרֹן','The Torah comes out','stand','We stand while the Torah is taken out and carried through the shul. As it passes, people kiss it.'],
- ['The Torah is on the bimah.','יַעֲמֹד','Torah reading','sit','In this shul we sit and follow in a Chumash. Three people are called up: a Kohen, a Levi and a Yisrael. We hear the beginning of next Shabbat’s parsha.'],
+ ['The first person has been called up, and the reading begins.','קְרִיאַת הַתּוֹרָה','Torah reading','sit','We sit and follow in a Chumash. Three people are called up: a Kohen, a Levi and a Yisrael. Move the yad along the lines, from right to left.'],
  ['The reading is over. The Torah is lifted, open, for everyone to see.','וְזֹאת הַתּוֹרָה','Hagbah','stand','We stand, look at the writing, and say, “This is the Torah that Moshe placed before the children of Israel.”']];
 const VERBS={stand:'Stand up',sit:'Sit down',bow:'Bow',cover:'Cover your eyes',steps:'Three steps',toes:'Up on your toes'};
 

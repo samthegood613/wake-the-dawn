@@ -1,0 +1,54 @@
+/* ===== OUT AND ABOUT: the car, looking closely, the photo for the Rabbi, the yad, a visit to shul, and what's next ===== */
+
+/* the car drives along the painted road, smaller as it goes further away */
+const CAR=()=>`<g id="me">${pic('car_m',-83,-58,...META.car_m)}</g>`;
+function motor(t){A.noise(150,t,.3,0,.8,'lowpass',210);A.tone(62,t,.05,0,'triangle',74)}
+function carAt(me,q,ahead){const k=Math.max(.5,Math.min(1,.5+(q.y-700)/1500)),d=ahead?ahead.x-q.x:0;if(Math.abs(d)>1.5)me.flip=d<0?-1:1;me.setAttribute('transform',`translate(${q.x} ${q.y}) scale(${k*(me.flip||-1)} ${k})`)}
+function follow(gone){const rd=$('#rd'),L=rd.getTotalLength(),me=$('#me'),T=Math.max(3000,L*4.2);rd.setAttribute('opacity','.55');$('#panel').innerHTML='';motor(T/1000);
+ return new Promise(f=>{const t0=performance.now(),go=t=>{const p=Math.min(1,Math.max(0,(t-t0)/T)),e=p<.5?2*p*p:1-2*(1-p)*(1-p);carAt(me,rd.getPointAtLength(L*e),rd.getPointAtLength(Math.min(L,L*e+14)));p<1&&!gone()?requestAnimationFrame(go):f()};requestAnimationFrame(go)})}
+/* it pulls away from the house first */
+async function pullOff(gone){const c=$('#shul #car');if(!c)return;$$('#shul .tp circle').forEach(e=>e.remove());A.door();cap('');$('#panel').innerHTML='';await wait(500);if(gone())return;motor(1.8);c.classList.add('off');await wait(1700)}
+
+/* look closely: keep one part of the picture in the space between the words and the buttons */
+let Z=null;
+function closer(W,H,sv){const c=$('#cap').getBoundingClientRect(),p=$('#panel').innerHTML?$('#panel').getBoundingClientRect():null,t=c.height?c.bottom+6:62,b=p&&p.height?p.top-6:vh-90,[cx,cy,h]=Z,s=Math.max(vw/W,Math.min((b-t)/h,3)),x=Math.min(0,Math.max(vw-W*s,vw/2-cx*s)),y=Math.min(W*s>vw+1?t:0,(t+b)/2-cy*s);sv.style.cssText=`width:${W*s}px;height:${H*s}px;left:${x}px;top:${Math.min(y,Math.max(0,t))}px;transition:.45s ease`}
+const lookAt=(...z)=>{Z=z.length?z:null;shulFit&&shulFit()};
+
+/* a question for the Rabbi, with a photo, sent there and then */
+function askPhoto(q,img,ans){A.buzz();const send=(done,typ)=>{panel(`<div class="dev"><div class="pscr">${bar()}<div class="app th"><div class="phd">${`<span class="av" style="background:${ASKS.rabbi.av[1]}">${ASKS.rabbi.av[0]}</span>`}<b>${ASKS.rabbi.n}</b></div><div class="ms1"><small class="dy">Today</small>${done?`<p class="bub me ph1"><img src="${IMG[img]}" alt="My photo of the opening">${q}</p><div id="rp"></div>`:''}</div>${done?'':`<div class="rs"><small>My photo, ready to send</small><div class="shot"><img src="${IMG[img]}" alt="The photo I’ve just taken"><span>${q}</span></div><button data-sd>Send to my Rabbi</button></div>`}</div></div></div>`,0);document.body.className='pan sh';cap('')};
+ return new Promise(f=>{send(0);on('[data-sd]',async()=>{A.tone(880,.12,.08);send(1);$('#rp').innerHTML='<p class="bub typ" aria-label="Writing"><i></i><i></i><i></i></p>';const m=$('#panel .ms1');m.scrollTop=9999;await wait(1500);if(!$('#rp'))return;$('#rp').innerHTML=`<p class="bub">${ans}</p>`;A.tone(1175,.16,.07);m.scrollTop=9999;$('#panel .dev').insertAdjacentHTML('afterend','<button class="btn alt off1" data-pd>Put the phone away</button>');on('[data-pd]',()=>{$('#panel').innerHTML='';f()})})})}
+
+/* the Torah, open on the bimah, with a yad to move along the lines */
+function yad(){$$('#shul .tpic').forEach(e=>e.remove());$('#shul').insertAdjacentHTML('beforeend',`<svg class="tpic yadp" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The Torah, open on the bimah, with a yad"><image href="${IMG.bimah}" width="1200" height="800"/><g id="yad">${pic('yad',-7,-3,...META.yad)}<rect x="-40" y="-40" width="260" height="350" fill="#0000"/></g></svg>`);
+ const s=$('.yadp'),y=$('#yad');let at=[745,215],from=null;const put1=()=>y.setAttribute('transform',`translate(${at[0].toFixed(1)} ${at[1].toFixed(1)})`),pt=e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse());return[q.x,q.y]};put1();
+ s.onpointerdown=e=>{const q=pt(e);s.setPointerCapture(e.pointerId);from=[q[0]-at[0],q[1]-at[1]];if(Math.abs(from[0]-90)>190||Math.abs(from[1]-130)>220)from=[0,0];s.onpointermove(e)};
+ s.onpointermove=e=>{if(!from)return;const q=pt(e);at=[Math.max(330,Math.min(860,q[0]-from[0])),Math.max(170,Math.min(590,q[1]-from[1]))];put1()};
+ s.onpointerup=s.onpointercancel=()=>from=null}
+
+/* the Rabbi's drasha: he quotes, and leaves it there. Rambam, Hilchot Mezuzah 6:13, Sefaria Community Translation (CC0) */
+function drasha(after,pan2){A.page();cap('The Rabbi opens the Rambam.');pan2(`<div class="page"><small>Rambam · Hilchot Mezuzah 6:13</small><h3>The mezuzah on my door</h3><p class="he">כָל זְמַן שֶׁיִּכָּנֵס וְיֵצֵא יִפְגַּע בְּיִחוּד הַשֵּׁם… וְיִזְכֹּר אַהֲבָתוֹ וְיֵעוֹר מִשְּׁנָתוֹ</p><p>“Any time they go out or come in, they will brush against the unity of the name of the Holy Blessed One and remember God’s love and wake up from their sleep.”</p></div><button class="btn" style="margin-top:10px" data-a>Go home for breakfast</button>`);LS.set('drasha_'+S.who,1);on('[data-a]',after)}
+
+/* shul when nobody is davening: come in, look round, go home */
+async function visit(){const my=++run,gone=()=>my!==run,k=M()?'shul':'shul_w',P={ark:['The ark','The Torah scrolls are kept in here, behind the curtain. We face the ark when we daven.',[900,560,560]],lamp:['The light above the ark','This is the ner tamid, the light that always burns.',[900,280,330]],win:['The coloured windows','The morning sun comes through them and lands on the floor.',M()?[1280,520,420]:[520,520,420]],mec:['The mechitza',M()?'The women sit on the other side of it, and the men sit here.':'The men sit on the other side of it, and the women sit here.',M()?[440,860,700]:[900,920,520]]};
+ let c='Davening has finished, and the shul is quiet. I can look round for as long as I like.',s='Tap something to look closely.';
+ for(;;){view(k,900,TP('ark',790,440,220,390,'The ark')+TP('lamp',835,150,130,200,'The light above the ark')+(M()?TP('win',1190,330,180,390,'The windows')+TP('mec',270,600,340,440,'The mechitza'):TP('win',430,330,180,390,'The windows')+TP('mec',300,820,1200,190,'The mechitza')));roam();
+  const g=await pickOne(c,s,[['home','Go home']]);if(gone())return;if(g==='home')break;const q=P[g];$$('#shul .tp').forEach(e=>e.remove());lookAt(...q[2]);A.good(1);await pickOne(q[0]+'.',q[1],[['b','Step back',1]]);if(gone())return;c='What else is here?';s=''}
+ indoors('I’m home from shul.')}
+/* wide pictures can be pushed left and right with a finger */
+function roam(){const sv=$('#shul svg');let x0=null,l0=0,mv=false;sv.style.touchAction='none';sv.onpointerdown=e=>{x0=e.clientX;l0=parseFloat(sv.style.left)||0;mv=false};sv.onpointermove=e=>{if(x0==null||Z)return;const d=e.clientX-x0;if(Math.abs(d)>8)mv=true;if(mv){sv.style.transition='none';sv.style.left=Math.min(0,Math.max(vw-parseFloat(sv.style.width),l0+d))+'px'}};sv.onpointerup=sv.onpointerleave=()=>x0=null;sv.addEventListener('click',e=>{if(mv){e.stopPropagation();mv=false}},true)}
+/* back through my own front door */
+function indoors(c){run++;mode='play';document.body.className='';shut();$('#shul').style.display='none';$('#stage').style.visibility='';$('#char').style.opacity=1;S.x=2360;face=-1;busy=false;objects.s='';build();place(true);door(1,true);door(0);save();cap(c)}
+async function goVisit(){if(S.pose!=='up'||busy)return;walk(2360,async()=>{fast=false;busy=true;cap('');await mezuzah();$('#fade').style.opacity=1;await wait(500);S.t+=30;save();$('#fade').style.opacity=0;if(await drive(ROAD.shul,TP('to',70,960,260,260,'The shul'),'I’d like to see the shul.','Tap the shul.','On my way to shul.'))return;visit()})}
+const ROAD={shul:'M404 1491C330 1450 290 1405 335 1345C365 1310 395 1290 364 1248C330 1215 280 1205 254 1183'};
+
+/* the phone stays with me once I leave the bedroom, or once I've picked it up */
+const carry=()=>{const f=F();if(!f.ph&&f.modeh&&S.pose==='up'&&room()!=='bed'){f.ph=1;objects();hots()}return f.ph};
+const unread=()=>{const f=F(),s=f.chat||{};return(f.modeh||f.first)?['shul','mom','friend'].filter(k=>s[k]==null).length+waiting().length:0};
+/* what's next: a small note that can be followed, or put away */
+function ahead(){const f=F(),up1=mode==='play'&&S.pose==='up',b=$('#phb'),n=unread(),c=up1&&!!carry();b.style.display=c?'':'none';const t=n?n+'':'';if(b.lastChild.textContent!==t)b.lastChild.textContent=t;b.classList.toggle('new',!!n);
+ const k=up1&&!busy&&tx==null&&f.davened&&!f.siddur?open2().find(q=>!(f.nx||[]).includes(q)):'',e=$('#nxt');if(e.k!==k){e.k=k;e.className=k?'on':'';if(k)e.innerHTML=`<button data-go1><small>Next</small>${MISS[k][0]}</button><button data-no1 aria-label="Not now">✕</button>`;if(k){e.querySelector('[data-go1]').onclick=()=>{A.tick();mission(k)};e.querySelector('[data-no1]').onclick=()=>{A.tick();f.nx=[...(f.nx||[]),k];save();ahead();cap('I’ll leave it for now. It’s on my to-do list.')}}}
+ if(k){const r=$('#cap').getBoundingClientRect(),y=Math.round(r.height?r.bottom+8:66);if(e.y!==y){e.y=y;e.style.top=y+'px'}}
+ $('#say').classList.toggle('now',mode==='play'&&S.day===1&&hintNow()[0]==='say')}
+$('#phb').onclick=()=>{if(busy||tx!=null||mode!=='play'||document.body.classList.contains('pan'))return;A.on();A.buzz();clearHint();phone()};
+/* a tap that just misses is meant for the nearest thing */
+function nearTap(x,y){let b=null,d=30;$$('#hot .hs').forEach(e=>{const r=e.getBoundingClientRect(),q=Math.hypot(Math.max(r.left-x,0,x-r.right),Math.max(r.top-y,0,y-r.bottom));if(q<d){d=q;b=e}});return b}

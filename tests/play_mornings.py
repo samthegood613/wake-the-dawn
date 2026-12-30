@@ -10,7 +10,7 @@ def run(p,who,vp=(390,780),messy=False,cup=False):
     tag=f'{who}{vp[0]}{"x" if messy else ""}{"c" if flip else ""}';n=[0]
     def sh(t):n[0]+=1;pg.screenshot(path=f'w_{tag}_{n[0]:02d}_{t}.png')
     def cap(t):print(f'  [{t}]',pg.inner_text('#cap').replace('\n',' | '))
-    def hs(i,w=2600):pg.locator(f'.hs[data-h="{i}"]').dispatch_event('click');pg.wait_for_timeout(w);cap(i)
+    def hs(i,w=2600):pg.locator('.hs[data-h=phone],#phb:visible' if i=='phone' else f'.hs[data-h="{i}"]').first.dispatch_event('click');pg.wait_for_timeout(w);cap(i)
     _hs=hs
     def hs(*a):
         _hs(*a);[BAD.add(q) for q in pg.evaluate(LAB)];pg.screenshot(path=f'l_{tag}_{a[0]}.png')

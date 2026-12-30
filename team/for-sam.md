@@ -8,9 +8,7 @@ One list of what is waiting for you. Claude keeps it up to date. Rulings go into
 | 6. Tefillin | Nothing from you yet. ChatGPT repaints Daniel from your photos, then you see the picture before it is used |
 
 ## Questions
-| Question | Suggested answer |
-|---|---|
-| Are these words right for the Rabbi's first drasha? | "Why do we put a mezuzah at the door? Inside the case is the Shema, written by hand. We pass it on our way out and on our way in, so it can remind us of Hashem each time. It's a reminder, not a charm." (From your book, 6.14.) |
+None at the moment.
 
 ## Later
 - The page from Rabbi Sacks's *Essays in Ethics* quotes two sentences, with credit. Sefaria shares the book for non-commercial use (CC BY-NC). If the game is ever sold, the publisher must be asked first.
