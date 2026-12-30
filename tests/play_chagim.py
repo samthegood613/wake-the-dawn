@@ -107,7 +107,7 @@ def run(b,who,w,h):# the puppet show has its own test, play_television.py
         # carry what's in my hand to a place, or pull the matzah apart
         pg.wait_for_selector('#shul #hold');pg.wait_for_timeout(350);a=pg.locator('#shul #hold').bounding_box();x,y=a['x']+a['width']/2,a['y']+a['height']/2
         if k:b1=pg.locator(f'#shul [data-g="{k}"] rect').bounding_box();X,Y=b1['x']+b1['width']/2,b1['y']+b1['height']/2
-        else:X,Y=x+70,y
+        else:X,Y=x+15,y
         pg.mouse.move(x,y);pg.mouse.down();pg.mouse.move((x+X)/2,(y+Y)/2,steps=4);pg.mouse.move(X,Y,steps=4)
         if k=='s':sh('carrying')
         pg.mouse.up()
