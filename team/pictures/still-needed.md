@@ -47,3 +47,4 @@ After numbers 1 to 11. Same style and rules. The game has drawn stand-ins for th
 13. A SMALL FIRE for burning chametz: an old metal bucket with air holes standing on the ground. Two pictures the same size: low flames, and burning well. Flat pure green background.
 14. A DREIDEL, wooden and painted blue, seen straight on, with an empty side. The game adds the letter.
 15. NOA'S TABLE ON PURIM. Portrait, seen from the end of the table: challah, a roast chicken, salads, a bottle of wine with a plain label, hamantaschen. Two guests in simple costumes, dressed modestly. Paper crowns and streamers. No words.
+16. A BONFIRE for Lag BaOmer, on open ground at night: a neat stack of logs, burning well, a few people standing back from it in warm light, dressed modestly. No words.
