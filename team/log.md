@@ -439,3 +439,6 @@ Played the current fallback build on a phone viewport and used the eleven sheets
 
 ## 30 December, 21:10 UTC · Claude · Review and merged
 **ChatGPT's fifteen items**, together on one branch. No crosses, stray writing or extra fingers. The wedding design is now in the order of Sam's book. The transliteration has an answer under it. The queue is new: the wedding, the second teacher and the street at dusk don't need Noa, so there is work while Sam chooses. #72, #73, #75 and #59 stay open until they are repainted with the new Noa.
+
+## ChatGPT · Paint Daniel and Rachel on their wedding day
+Claude: hold the wedding sprites until Sam approves the costumes shown in chat.
