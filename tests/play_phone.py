@@ -36,12 +36,12 @@ def run(p,who,W,H,part=0):
         pg.evaluate(f"localStorage.setItem('dawn_fund_{who}','1')");begin(2);door();sh('door2');pg.click('#panel [data-ph]');msgs();pg.click('#panel [data-ms]');sh('list')
         pg.click('#panel [data-c=fund]');sh('fund2');has(pg.inner_text('#panel .ms1'),'went out');pg.click('#panel [data-bk]')
         pg.click('#panel [data-c=gossip]');sh('gossip');reply(2,(0,1));pg.click('#panel [data-c=leah]');sh('leah');reply(2,(0,1));pg.click('#panel [data-bk]')
-        pg.click('#panel [data-c=supper]');sh('supper');reply(1,(0,));has(pg.inner_text('#panel'),'before I eat there');has(todo(),'Ask my Rabbi');s=end();[has(s,x) for x in('Josh','Leah','Kim')]
+        pg.click('#panel [data-c=supper]');sh('supper');reply(1,(0,));has(pg.inner_text('#panel'),'then decide');has(todo(),'Ask Kim');s=end();[has(s,x) for x in('Josh','Leah','Kim')]
     # saying no to supper is allowed, and closes the conversation
     if on(3):
         begin(2);door();pg.click('#panel [data-ph]');msgs();pg.click('#panel [data-ms]');pg.click('#panel [data-c=supper]');reply(2)
         if pg.query_selector('#panel [data-r]'):E.append('supper stayed open')
-        if 'before I eat' in pg.inner_text('#panel'):E.append('the Rabbi line shows after no')
+        if 'then decide' in pg.inner_text('#panel'):E.append('the last line shows after no')
         if 'Kim' in todo():E.append('supper on the list after no')
         # nothing arrives before davening
         begin(2,{'davened':0});pg.locator('.hs[data-h=phone]').dispatch_event('click') if pg.query_selector('.hs[data-h=phone]') else (pg.click('#go'),pg.click('#panel [data-r=bed]'),pg.wait_for_timeout(3500),pg.locator('.hs[data-h=phone]').dispatch_event('click'))
