@@ -21,13 +21,13 @@ As of 30 December 2026.
 - Mezuzah mission: Noa owns the home and asks the player to put the mezuzah up, so the player says the bracha.
 - Torah reading is on Monday and not on Tuesday. Later, Daniel could get an aliyah.
 - Short on time: Daniel and Rachel may both use all six columns of the chart in 6.8.
+- Tefillin: after the arm, Daniel says Al Mitzvat Tefillin for the head. (Sam: "Al Mitzvat".) The rest follows his book, 6.4: Lehaniach Tefillin on the arm, Baruch Shem Kevod after Al Mitzvat Tefillin, and no talking between the arm and the head.
 
 ## Waiting for Sam
 1. A final read of the Hebrew against a printed siddur.
 2. How Hashem's name is said in recordings.
-3. What Daniel says between the arm and head tefillin.
-4. The brachot about identity, which are not in the game.
-5. For bread, the game says Al Netilat Yadayim and then dries. Is that right?
+3. The brachot about identity, which are not in the game.
+4. For bread, the game says Al Netilat Yadayim and then dries. Is that right?
 
 ## Parked
 - The season, and matching the light to real times. Sam: don't worry about it for now.
