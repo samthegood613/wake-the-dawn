@@ -347,3 +347,6 @@ The Megillah on Purim is now read by a real reader, with his credit on the first
 
 ## 30 December, 18:39 UTC · Claude · Note
 The recording sheet is in `team/recordings/`. `keys.json` gives each number's voice key in the game and its part. The full round on #84 is clean: 33 of 35 the first time, and the two-doors test passes at both sizes now that it counts the new chapter.
+
+## 30 December, 19:07 UTC · Claude · Done
+**A reason to get up on Monday** (point 5 of the critique). Once I have washed and said Asher Yatzar, Noa's message shows itself. I can answer it, put it away or carry on, and no ritual has moved.
