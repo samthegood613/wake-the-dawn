@@ -9,4 +9,4 @@
 - **What we changed:** nine short pieces cut from chapters 2, 3, 7 and 8, made mono and smaller. `tools/align_megillah.py` and `tools/cut_megillah.py` make them.
 - **What we must do:** keep his credit in the game, and share these clips under the same licence.
 
-The places to cut were worked out from the text and the pauses, so a person must listen to each piece before it goes live.
+The places to cut were worked out from the text and the pauses. Sam has listened to all nine pieces and approved them.
