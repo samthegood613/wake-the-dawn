@@ -38,3 +38,11 @@ In this order, after Daniel and the breakfast foods. Same style and rules.
 9. NOA'S HOME, three doorways, each seen straight on from outside the room, as `art/noadoor.webp` is: (1) her bedroom; (2) her kitchen; (3) a wide opening with no door between the hall and the lounge. The inside face of the right-hand doorpost must be clearly visible, wide enough for a mezuzah. Boxes here and there. No people.
 10. A CAR, a little smarter than the old one, and nobody's brand: a small, rounded dark-green convertible with the roof up and cream seats. GREEN BACKGROUND is not possible for a green car, so use flat pure magenta (#FF00FF). Three views, separately: from the side facing right; from above and in front; from above and behind.
 11. SUPERMARKET. Portrait, one aisle with shelves at eye level, plain packets with no words or brands, and an empty trolley in front.
+
+# The chagim (30 December)
+
+After numbers 1 to 11. Same style and rules. The game has drawn stand-ins for these, so nothing waits for them.
+
+12. A CHANUKIAH for the windowsill, seen straight on: brass, slightly worn, eight cups in one level, straight row, evenly spaced, and a ninth cup in the middle, clearly higher, for the shamash. Empty cups, no candles, no words. Flat pure green (#00FF00) background. Separately: one plain candle, unlit, and one flame.
+13. A SMALL FIRE for burning chametz: an old metal bucket with air holes standing on the ground. Two pictures the same size: low flames, and burning well. Flat pure green background.
+14. A DREIDEL, wooden and painted blue, seen straight on, with an empty side. The game adds the letter.

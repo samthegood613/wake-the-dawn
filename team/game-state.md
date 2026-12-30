@@ -38,3 +38,8 @@ Updated by ChatGPT, 30 December 2026.
 - The food fund asks how much, and the money is sent. Every food is offered, one after another.
 - On Mondays the yad can be moved along the Torah, and the Rabbi quotes the Rambam after davening.
 - "Say" is gold only on Monday, when there is something to say.
+
+## The chagim (30 December, `claude/chagim`)
+- The title screen has "The chagim". Two evenings are built, in `src/items/chagim.js`: Chanukah (any of the eight nights) and the night before Pesach.
+- Each is learnt from a book first, once, and then played. They never touch the morning's save.
+- The chanukiah, dreidel and fire are drawn in code until they are painted.
