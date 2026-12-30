@@ -8,11 +8,14 @@ Finished when all of this is in `next`, a full play-through as Daniel and as Rac
 | 1 | Short on time: a late morning, using the book's chart (6.8) | ChatGPT | Done, in `next` |
 | 2 | Phone dilemmas: lashon hara, tzedakah, supper with a friend who doesn't keep kosher (6.13, 6.15, 6.16) | Claude | Done, in `next` |
 | 3 | Ask the Rabbi: the milk spoon in the meat pot. An open question is a good ending | Claude | Done, in `next` |
-| 4 | More breakfasts, and what to say first when there are two foods (`team/data/food-brachot.md`) | Claude | Being built. The three new foods wait for pictures |
+| 4 | More breakfasts, and what to say first when there are two foods (`team/data/food-brachot.md`) | Claude | Two foods: in review. The three new foods are built and hidden until their pictures come |
 | 5 | A luach on the wall at home, with today's Hebrew date | ChatGPT | Done, in `next` |
-| 6 | Tefillin: Daniel puts them on in shul, with a friend beside him. Windings are not taught | | Ruling given. Waiting for the picture of Daniel |
-| 7a | Rachel and the women in shul: the approved pictures, cut out and used | Claude | Being built |
-| 7 | Polish: walking, sounds, small phones, and every line of text read aloud once | | After 1 to 5 |
+| 6 | Tefillin: Daniel puts them on in shul, with a friend beside him. Windings are not taught | | Ruling given. Waiting for ChatGPT to repaint Daniel from Sam's photos |
+| 7a | Rachel and the women in shul: the approved pictures, cut out and used | Claude | In review |
+| 8 | The bookshelf: real books to learn from, and what I learn opens the mezuzah, the mikveh and new foods | Claude | In review |
+| 9 | The Rabbi's drasha after davening teaches something too | | Waiting for Sam's words and a picture |
+| 10 | My dvar Torah: I choose from what I've learnt, and share it | Claude | In review |
+| 7 | Polish: walking, sounds, small phones, and every line of text read aloud once | | After the others |
 
 ## After version 2
 | Item | State |

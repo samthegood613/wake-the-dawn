@@ -7,7 +7,10 @@ Updated by ChatGPT, 30 December 2026.
 - After Monday, either character can choose Short on time. A lift is coming. Choose the prayers, check the plan against the Shacharit chart and try again with another time. The last plan stays on the device, separate from the morning save. This exercise records no prayers as said.
 - Home: Modeh Ani, washing, Asher Yatzar, tzitzit, dressing, shoes, the morning brachot (with the brachot about identity), the brachot on Torah, davening at home (Rachel).
 - Out: the mezuzah at the door, the street, the map, and shul with eight moments of Shacharit, plus Torah reading on Monday.
-- Breakfast: apple, yoghurt, water or a full bread meal, with brachot before and after.
+- Breakfast: apple, yoghurt, water or a full bread meal, with brachot before and after. On Tuesday I can have the apple and yoghurt together, and choose which to say a bracha on first (`src/items/breakfasts.js`).
+- Banana, rusk and orange juice are built and hidden. Each appears once its pictures are in `art/`: `ba0` to `ba2`, `ru0` to `ru2`, `oj0` to `oj2`. The rusk also needs a jar people can see on the counter.
+- The bookshelf (`src/items/bookshelf.js`): four books, six things to learn. The mezuzah, the mikveh and two foods open once I've learnt how. What I've learnt is saved as `dawn_learnt_m` and `dawn_learnt_w`.
+- My dvar Torah (`src/items/dvar-torah.js`): on Tuesday, once Noa's mezuzah is up, I share something I've learnt with her.
 - Living room: the wall luach shows the real Cape Town morning date. Tap it for Hebrew and civil dates and three upcoming dates from the book.
 - Phone: messages, a to-do list and a clock.
 - Messages after davening: the food fund on Monday, Josh and Kim on Tuesday. A wrong reply is never sent. The character says why, and the player chooses again.

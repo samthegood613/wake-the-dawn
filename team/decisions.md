@@ -35,6 +35,14 @@ As of 30 December 2026.
 ## Waiting for Sam
 1. A final read of the Hebrew against a printed siddur.
 
+## Learning opens the game · 30 December 2026
+- "The bookshelf in their home should have real books." A Siddur, a Chumash, "a Rabbi Sachs book", "something maybe Pirkei Avot, so classical stuff, some modern stuff".
+- "You open it and you can learn something from it."
+- "You can only do the Tovel and Mikveh thing once you've learned laws of Tefillah." (Claude took this as tevilah.) "You can only do the mezuzah game and put up the mezuzah once you've learned the halachot of the mezuzah. So within the game itself, that's the mechanism for progression. That's how we do it."
+- "You go to shul, rabbi gives a drasha afterwards", and what the player learns there "unlocks new parts of the game".
+- "There can be also be a section where you can give a Dvar Torah for something and pick from something you've learned."
+- The parsha of the week: "I don't know if we need to jump into that."
+
 ## For later
 - "When we get Daniel and Rachel married, we'll make it that sometimes they're in the one big bed and sometimes in two separate beds."
 

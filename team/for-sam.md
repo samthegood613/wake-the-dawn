@@ -5,7 +5,13 @@ One list of what is waiting for you. Claude keeps it up to date. Rulings go into
 ## Items that can't start yet
 | Item | What it needs |
 |---|---|
-| 6. Tefillin | A photo of the shin on the back of the hand, for ChatGPT to copy |
+| 6. Tefillin | Nothing from you yet. ChatGPT repaints Daniel from your photos, then you see the picture before it is used |
+
+## Questions
+| Question | Suggested answer |
+|---|---|
+| Which Rabbi Sacks book goes on the shelf, and which idea should it teach? | *Covenant & Conversation*, with one short passage you choose. His words are under copyright, so we ask his publisher before it goes live |
+| What does the Rabbi teach in his first drasha? | Two or three sentences from you, on why we put up a mezuzah |
 
 ## Later
 - The note under the chart in 6.8 is still marked yellow in your proof. ChatGPT uses its words on screen.

@@ -9,4 +9,4 @@ function soupPot(){const WHY=['Rinsing the spoon doesn’t answer the question. 
  on('[data-q]',b=>{const q=+b.dataset.q;if(q<2){A.no();helped('rabbi');shake(b);b.disabled=true;b.style.opacity=.45;$('#wt').textContent=WHY[q];return}
   A.tick();$('#sq').remove();$('#wt').textContent='I’ll put each one aside. Tap the spoon, and tap the pot.';$('#panel .soup').classList.add('mv');
   on('[data-m]',async g=>{const m=g.dataset.m;if(moved.has(m))return;moved.add(m);A.cloth();g.style.transform=`translate(${m==='pot'?84:-62}px,0)`;if(moved.size<2)return;
-   F().stir=1;save();$('#wt').textContent='Now I’ll ask my Rabbi.';$('#panel .cl')?.remove();await wait(1100);shut();objects();hots();phone('rabbi')})})}
+   F().stir=1;save();$('#wt').textContent=knows('rav')?'“Make yourself a Rabbi.” So now I’ll ask mine.':'Now I’ll ask my Rabbi.';$('#panel .cl')?.remove();await wait(1100);shut();objects();hots();phone('rabbi')})})}

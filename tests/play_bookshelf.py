@@ -1,0 +1,42 @@
+import sys,os,json
+from playwright.sync_api import sync_playwright
+# opens every book, then checks that learning opens things up: the two foods, and what the character says later. python3 tests/play_bookshelf.py m,390,780 w,360,640
+def run(p,who,W,H):
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome');pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(10000);E=[];pg.on('pageerror',lambda e:E.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0]
+    def sh(k):
+        n[0]+=1;pg.wait_for_timeout(330);pg.wait_for_function("()=>document.querySelector('#panel').getAnimations().every(a=>a.playState==='finished')");pg.screenshot(path=f's_{who}{W}_{n[0]:02d}_{k}.png');o=pg.evaluate("()=>{const p=document.querySelector('#panel'),r=p.getBoundingClientRect();return[r.top,r.bottom,innerHeight,p.scrollHeight-p.clientHeight]}")
+        if o[1]>o[2]-76 or o[0]<4 or o[3]>2:E.append(k+' does not fit '+str(o))
+    def begin(day,x=1740,more=''):
+        pg.evaluate("s=>localStorage.setItem('dawn_save5',s)",pg.evaluate("([w,d,x])=>JSON.stringify({who:w,day:d,cup:false,f:{modeh:1,washed:1,netilat:1,wc:1,rinsed:1,asher:1,kippah:1,corners:1,tz:1,dressed:1,shoes:1,boker:1,torah:1,davened:1,made:1,chat:{friend:1}%s},x,pose:'up',log:{},help:[],got:[],L:1,t:480})"%more,[who,day,x]));pg.reload();pg.wait_for_timeout(800);pg.click('#who [data-go]');pg.wait_for_timeout(500)
+    tap=lambda h:pg.locator(f'.hs[data-h={h}]').dispatch_event('click')
+    def book(name):
+        pg.wait_for_selector('#panel .page');i=0
+        while pg.query_selector('#panel .page'):
+            i+=1;sh(f'{name}{i}');pg.click('#panel [data-n]');pg.wait_for_timeout(200)
+    got=lambda:pg.evaluate("w=>JSON.parse(localStorage.getItem('dawn_learnt_'+w)||'[]')",who)
+    pg.goto('file://'+os.path.abspath('index.html'));begin(2)
+    # wanting to have two foods sends the character to the shelf, and back again
+    begin(2,3300);tap('fruit');pg.wait_for_selector('#panel [data-two]');pg.click('#panel [data-two]');pg.wait_for_selector('#panel [data-a]');sh('first');pg.click('#panel [data-b]');pg.wait_for_timeout(300)
+    if got():E.append('learnt without reading')
+    tap('fruit');pg.wait_for_selector('#panel [data-two]');pg.click('#panel [data-two]');pg.wait_for_selector('#panel [data-a]');pg.click('#panel [data-a]');book('order');sh('know');pg.click('#panel [data-a]');pg.wait_for_selector('#panel [data-k=apple]',timeout=15000);sh('two')
+    if got()!=['order']:E.append('order not learnt '+str(got()))
+    # every book, from the shelf
+    begin(2);tap('shelf');pg.wait_for_selector('#panel .spines');sh('shelf')
+    for bk,ts in(('chumash',[None]),('avot',['rav','say']),('sa',['mez','kel']),('mb',[None])):
+        for t in ts:
+            if not pg.query_selector('#panel .spines'):tap('shelf');pg.wait_for_selector('#panel .spines')
+            pg.click(f'#panel [data-k={bk}]')
+            if t:pg.wait_for_selector(f'#panel [data-t={t}]');sh('in_'+bk) if t==ts[0] else None;pg.click(f'#panel [data-t={t}]')
+            book(t or bk)
+            if pg.query_selector('#panel [data-b]'):pg.click('#panel [data-b]')
+            pg.wait_for_timeout(300);print('  ',bk,t,'|',pg.inner_text('#cap').replace('\n',' | '))
+    if len(got())!=6:E.append('six things to learn, got '+str(got()))
+    # what I learnt comes back later
+    begin(2,2200);tap('door');pg.wait_for_selector('#panel [data-ph]');pg.click('#panel [data-ph]');pg.wait_for_selector('#panel [data-ms]');pg.wait_for_timeout(300);pg.click('#panel [data-ms]');pg.click('#panel [data-c=gossip]');pg.wait_for_selector('#why');t=pg.inner_text('#why');print('  ',t);sh('later')
+    if 'favourably' not in t:E.append('the friend message forgets what I learnt')
+    pg.reload();pg.wait_for_timeout(500)
+    if len(got())!=6:E.append('forgotten after a reload')
+    print(f's_{who}{W}','ERRORS',E);b.close()
+with sync_playwright() as p:
+    for a in sys.argv[1:]:
+        w,W,H=a.split(',');run(p,w,int(W),int(H))
