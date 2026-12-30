@@ -14,6 +14,10 @@ jobs:
         include:
           - name: phones
             command: tests/play_short.py
+          - name: missions
+            command: tests/play_missions.py m,390,780,2
+          - name: mornings
+            command: tests/play_mornings.py m,390,780,- w,360,640,x
     steps:
       - uses: actions/checkout@v4
         with:

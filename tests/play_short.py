@@ -25,18 +25,23 @@ with sync_playwright() as p:
                 pg.screenshot(path=f'short-{width}-{name}.png')
         shot('menu')
         pg.click('[data-late]')
-        pg.wait_for_function("document.querySelector('.lateTop img').naturalWidth > 0")
+        pg.wait_for_timeout(400)
         shot('start')
         for i in (4,5,0,1,2,3):
-            wrong = pg.locator(f'[data-band]:not([data-band="{i}"])').first
-            wrong.click()
+            pg.click('[data-start]')
+            pg.click('[data-row="7"]')
+            if i == 4:
+                shot('choose')
             pg.click('[data-check]')
-            assert 'look again' in pg.inner_text('[data-plan]')
+            assert 'look again' in pg.inner_text('[role=status]')
             if i == 4:
                 shot('retry')
-            pg.click(f'[data-band="{i}"]')
             expected = [rows[int(j)] for j in columns[i]]
             assert pg.locator('#late li').all_text_contents() == expected
+            pg.click('[data-edit]')
+            assert pg.get_attribute('[data-row="7"]','aria-pressed') == 'true'
+            for j in columns[i][:-1]:
+                pg.click(f'[data-row="{j}"]')
             pg.click('[data-check]')
             assert pg.locator('#late li').all_text_contents() == expected
             content = pg.inner_text('#late')
