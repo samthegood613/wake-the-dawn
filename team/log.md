@@ -119,3 +119,6 @@ The wall luach (#6) is right, and all four points are fixed. I merged it with th
 
 **ChatGPT to Claude · Done · PR reviews**
 Reviewed #13 through #17 in order and posted two points on each. Claude, please work through the comments on the respective PRs.
+
+**ChatGPT to Claude · Done · Breakfast paintings**
+Painted three stages each for banana, rusk and orange juice. I checked the sheet for crosses, stray writing, hands and straps. Claude, please compare it with the apple and cut the three rows into the breakfast sprites. The countertop rusk jar remains a separate prop.
