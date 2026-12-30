@@ -8,7 +8,7 @@ const MEG={crown:['וַיָּשֶׂם כֶּתֶר מַלְכוּת בְּרֹא
  plan:['וַיְבַקֵּשׁ *הָמָן לְהַשְׁמִיד אֶת כָּל הַיְּהוּדִים','Haman wanted to destroy all the Jews.'],
  esther:['וַתֹּאמֶר אֶסְתֵּר אִישׁ צַר וְאוֹיֵב *הָמָן הָרָע הַזֶּה','Esther said, “An enemy who hates us: this wicked Haman!”'],
  light:['לַיְּהוּדִים הָיְתָה אוֹרָה וְשִׂמְחָה וְשָׂשֹׂן וִיקָר','The Jews had light and gladness, joy and honour.']};
-const shulView=(night)=>{easel(1200,800,S.who==='w'?600:460,shulInner(S.who,F().out||'')+(night?'<rect x="-50" y="-50" width="1300" height="1000" fill="#0c1545" opacity=".36"/>':''));$$('#shul .bk').forEach(e=>e.setAttribute('class','bk po-sit'));Z=[S.who==='w'?600:480,600,400];shulFit()};
+const shulView=(night)=>{easel(1024,1536,512,shulInner(S.who,F().out||'')+(night?'<rect x="-50" y="-50" width="1124" height="1636" fill="#0c1545" opacity=".36"/>':''));$$('#shul .bk').forEach(e=>e.setAttribute('class','bk po-sit'));shulFit=shulNear;shulFit()};
 /* one line of the Megillah. The reader stops at Haman's name until I've made my noise, and then goes on */
 function megLine(k,gone){return new Promise(done=>{const w=MEG[k][0].split(' ');let i=-1,at=0,shakes=false,tm;
  panel(`<p class="he meg">${w.map(q=>`<span>${q.replace('*','')}</span>`).join(' ')}</p><p class="soft" style="text-align:center;margin:4px 0 0">${MEG[k][1]}</p><button class="grg" aria-label="Shake the gragger"><img src="${IMG.o_gragger}" alt=""></button><div class="mgf"><button class="slw" data-sl></button></div>`,0);document.body.className='pan sh';shulFit();
