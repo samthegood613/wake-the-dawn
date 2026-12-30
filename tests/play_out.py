@@ -50,7 +50,15 @@ def run(b,who,w,h):
         q=pg.query_selector('#panel .btn:has-text("Go to shul")')
         if q:q.click()
         if pg.query_selector('#shul [data-g=car]'):break
-    sh('street');g('car');pg.wait_for_timeout(1300);sh('off');g('shul');pg.wait_for_timeout(900);ok(not pan().strip(),'a button stays while driving');ok(not pg.is_visible('#phb'),'phone button in shul');g('door');pg.wait_for_selector('#panel .btn:has-text("Open the siddur")',timeout=20000);pg.click('#panel .btn')
+    sh('street');g('car');pg.wait_for_timeout(1300);sh('off');g('shul');pg.wait_for_timeout(900);ok(not pan().strip(),'a button stays while driving');ok(not pg.is_visible('#phb'),'phone button in shul');g('door')
+    if who=='m':  # tefillin first
+        pg.wait_for_selector('#panel .btn:has-text("Put on my tefillin")',timeout=20000);pg.click('#panel [data-x]')
+        for _ in range(60):
+            pg.wait_for_timeout(300)
+            if pg.query_selector('#panel .btn:has-text("Open the siddur")'):break
+            for q in'[data-v=ok] [data-v=arm] [data-v=left] [data-v=heart] [data-v=nod] [data-v=hair] [data-ok] .btn'.split():
+                if pg.query_selector('#panel '+q):pg.locator('#panel '+q).last.click();break
+    pg.wait_for_selector('#panel .btn:has-text("Open the siddur")',timeout=20000);pg.click('#panel .btn')
     for _ in range(14):
         pg.wait_for_selector('#panel [data-v]');he=pg.inner_text('#cap .he');k={'בָּרוּךְ שֶׁאָמַר וְהָיָה הָעוֹלָם':'stand','אַשְׁרֵי יוֹשְׁבֵי בֵיתֶךָ':'sit','בָּרְכוּ אֶת ה׳ הַמְבֹרָךְ':'bow','שְׁמַע יִשְׂרָאֵל':'cover','ה׳ שְׂפָתַי תִּפְתָּח':'steps','בָּרוּךְ אַתָּה ה׳':'bow','קָדוֹשׁ קָדוֹשׁ קָדוֹשׁ':'toes','וַיְהִי בִּנְסֹעַ הָאָרֹן':'stand','קְרִיאַת הַתּוֹרָה':'sit'}[he.strip()]
         pg.click(f'#panel [data-v={k}]')
@@ -59,8 +67,10 @@ def run(b,who,w,h):
     pg.wait_for_selector('#yad',timeout=5000);a=pg.get_attribute('#yad','transform');sh('yad');cx=w/2;pg.mouse.move(cx,h*.35);pg.mouse.down();pg.mouse.move(cx-60,h*.42,steps=6);pg.mouse.up();ok(a!=pg.get_attribute('#yad','transform'),'yad did not move');a=pg.get_attribute('#yad','transform');pg.focus('#yad');pg.keyboard.press('ArrowRight');pg.keyboard.press('ArrowUp');ok(a!=pg.get_attribute('#yad','transform'),'yad keys');sh('yad2')
     # the rest of davening, and the drasha
     pg.click('#panel [data-x]')
-    for _ in range(20):
+    for _ in range(30):
         if pg.query_selector('#panel [data-ds]'):break
+        z=pg.query_selector('#panel [data-v=ok]') or pg.query_selector('#panel [data-v=hand]')
+        if z:z.click();pg.wait_for_timeout(500);continue  # carrying the Torah, and taking off tefillin
         for k in'stand sit bow'.split():
             if pg.query_selector('#panel [data-x]') or pg.query_selector('#panel [data-ds]'):break
             pg.click(f'#panel [data-v={k}]');pg.wait_for_timeout(1000)
