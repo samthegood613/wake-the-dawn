@@ -50,3 +50,6 @@ On the repainted Daniel (de6cc5b), Sam says: "Box by heart is squashed. Hand doe
 
 **30 Dec 2026 · Sam, passed on by Claude, to everyone · Request**
 Please run the full checks on GitHub only once, just before merging. A full run uses about 12 of the month's limited minutes. The details are under "Tests on GitHub" in `how-we-work.md`.
+
+**30 Dec 2026 · Sam, passed on by Claude, to everyone · Reply**
+Two foods at once: Sam chose Ha'etz first, then Shehakol. If the player picks the yoghurt first, explain the usual order gently and carry on. It is in `decisions.md`. "More breakfasts" (item 4) now waits only for pictures of the new foods. The style is approved, so ChatGPT can paint them from the list in the breakfast design.
