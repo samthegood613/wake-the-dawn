@@ -5,7 +5,7 @@ T=['mez','kel','order','rav','say','bless']
 def run(p,who,W,H):
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome');pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(12000);E=[];pg.on('pageerror',lambda e:E.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0]
     def sh(k):
-        n[0]+=1;pg.wait_for_timeout(330);pg.screenshot(path=f'd_{who}{W}_{n[0]:02d}_{k}.png');o=pg.evaluate("()=>{const p=document.querySelector('#panel'),r=p.getBoundingClientRect(),c=document.querySelector('#cap').getBoundingClientRect();return[r.top,r.bottom,innerHeight,p.scrollHeight-p.clientHeight,c.height?c.bottom:0]}")
+        n[0]+=1;pg.wait_for_timeout(330);pg.wait_for_function("()=>document.querySelector('#panel').getAnimations().every(a=>a.playState==='finished')");pg.screenshot(path=f'd_{who}{W}_{n[0]:02d}_{k}.png');o=pg.evaluate("()=>{const p=document.querySelector('#panel'),r=p.getBoundingClientRect(),c=document.querySelector('#cap').getBoundingClientRect();return[r.top,r.bottom,innerHeight,p.scrollHeight-p.clientHeight,c.height?c.bottom:0]}")
         if o[1] and (o[1]>o[2]-76 or o[0]<o[4] or o[3]>2):E.append(k+' does not fit '+str(o))
     def begin(ls):
         pg.evaluate("([w,l])=>{localStorage.setItem('dawn_learnt_'+w,JSON.stringify(l));localStorage.setItem('dawn_mz_'+w,'1');localStorage.setItem('dawn_save5',JSON.stringify({who:w,day:2,cup:false,f:{modeh:1,washed:1,netilat:1,wc:1,rinsed:1,asher:1,kippah:1,corners:1,tz:1,dressed:1,shoes:1,boker:1,torah:1,davened:1,made:1,mz0:1,chat:{friend:0}},x:2200,pose:'up',log:{},help:[],got:[],L:1,t:480}))}",[who,ls]);pg.reload();pg.wait_for_timeout(800);pg.click('#who [data-go]');pg.wait_for_timeout(500)

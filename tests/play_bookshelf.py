@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 def run(p,who,W,H):
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome');pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(10000);E=[];pg.on('pageerror',lambda e:E.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0]
     def sh(k):
-        n[0]+=1;pg.wait_for_timeout(330);pg.screenshot(path=f's_{who}{W}_{n[0]:02d}_{k}.png');o=pg.evaluate("()=>{const p=document.querySelector('#panel'),r=p.getBoundingClientRect();return[r.top,r.bottom,innerHeight,p.scrollHeight-p.clientHeight]}")
+        n[0]+=1;pg.wait_for_timeout(330);pg.wait_for_function("()=>document.querySelector('#panel').getAnimations().every(a=>a.playState==='finished')");pg.screenshot(path=f's_{who}{W}_{n[0]:02d}_{k}.png');o=pg.evaluate("()=>{const p=document.querySelector('#panel'),r=p.getBoundingClientRect();return[r.top,r.bottom,innerHeight,p.scrollHeight-p.clientHeight]}")
         if o[1]>o[2]-76 or o[0]<4 or o[3]>2:E.append(k+' does not fit '+str(o))
     def begin(day,x=1740,more=''):
         pg.evaluate("s=>localStorage.setItem('dawn_save5',s)",pg.evaluate("([w,d,x])=>JSON.stringify({who:w,day:d,cup:false,f:{modeh:1,washed:1,netilat:1,wc:1,rinsed:1,asher:1,kippah:1,corners:1,tz:1,dressed:1,shoes:1,boker:1,torah:1,davened:1,made:1,chat:{friend:1}%s},x,pose:'up',log:{},help:[],got:[],L:1,t:480})"%more,[who,day,x]));pg.reload();pg.wait_for_timeout(800);pg.click('#who [data-go]');pg.wait_for_timeout(500)
