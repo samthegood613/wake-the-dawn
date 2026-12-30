@@ -160,3 +160,5 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 - **Shopping for myself.** A tester would like to go shopping for himself, not only for Noa.
 - **Washing hands.** A tester noticed that the cup moves and the hands don't, so they slide off the handles.
 - **The nine Megillah pieces.** Sam listened to them: "Megillah cuts are good."
+
+- **The name of the game.** "Add to chat to workshop the name of the game now that it's well beyond the morning." Nothing is renamed until Sam chooses.
