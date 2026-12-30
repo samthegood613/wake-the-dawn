@@ -51,7 +51,7 @@ function openLuach() {
     </div>
     <h3>Coming up</h3>
     <ul>${luachNext(n)}</ul>
-    <p class="soft">I’m looking at the real date, even when I replay a morning.</p>
+    <p class="soft">This is today’s real date.</p>
     <button class="btn" data-return>Back to my morning</button>
   </div>`,0);
   sheet.querySelector('[data-return]').onclick=()=>{

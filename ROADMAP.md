@@ -37,18 +37,6 @@ The plan is `team/designs/the-year-and-a-life.md`: guests first, then the weddin
 | 6 | The ring, and the wedding (7.3) | Pictures, and rulings |
 | 7 | Our own home: Friday, Shabbat and the chagim, ending with our own seder | Pictures |
 | Asked for again by Sam | The supermarket: which products are kosher, and reading the labels. Kashrut at home already has the milk spoon and the new dishes. ChatGPT, then Claude | Done, in `next` |
-| Added | The night of Shavuot (5.13). Claude, with ChatGPT's painting | In review |
-| Any time | Honest business: selling my desk (6.16). Claude, from ChatGPT's design | In review, #46 |
-| Now | The two doors: carry on with the story, or choose any chapter (`team/designs/one-story-and-an-album.md`). Claude | Built, in review |
-| Now | Tea at Noa’s: she remembers what I really did (`src/items/tea-at-noas.js`). Claude | Built, in review |
-| Rosh Hashanah | Hearing the shofar (`team/designs/rosh-hashanah.md`). Claude | Built, in review |
-| Now | The search for chametz, richer; the Jewish year in order on the opening page; sounds of the place (`team/designs/search-for-chametz.md`). Claude | In review |
-| Now | Sounds and small icons for each place (`team/designs/atmosphere.md`). ChatGPT planned, Claude builds | First five in review |
-| Now | A real Megillah reading; Daniel's and Rachel's clothes; shopping for myself. Claude | In review |
-| Any time | The television and the shiurim (`team/designs/television-and-shiurim.md`). ChatGPT paints, Claude builds | Designed, waiting for pictures |
-| Any time | The prayers in Rabbi Gerson's voice | Needs the longer tracks from Sam |
-| Any time | Real bookshelves (`team/designs/real-bookshelves.md`). Claude | At home: in review. In shul: needs a picture, which is in ChatGPT's queue |
-
 | Added | The night of Shavuot (5.13). Claude, with ChatGPT's painting | Done, in `next` |
 | Any time | Honest business: selling my desk (6.16). Claude, from ChatGPT's design | Done, in `next` |
 | Now | The two doors: carry on with the story, or choose any chapter (`team/designs/one-story-and-an-album.md`). Claude | Done, in `next` |
@@ -56,6 +44,9 @@ The plan is `team/designs/the-year-and-a-life.md`: guests first, then the weddin
 | Rosh Hashanah | Hearing the shofar (`team/designs/rosh-hashanah.md`). Claude | Done, in `next` |
 | Now | The search for chametz, richer; the Jewish year in order on the opening page; sounds of the place (`team/designs/search-for-chametz.md`). Claude | Done, in `next` |
 | Now | Sounds and small icons for each place (`team/designs/atmosphere.md`). ChatGPT planned, Claude builds | The first five are in `next` |
+| Now | A real Megillah reading; Daniel's and Rachel's clothes; shopping for myself. Claude | Done, in `next` |
+| Any time | The television and the shiurim (`team/designs/television-and-shiurim.md`). ChatGPT paints, Claude builds | Designed, waiting for pictures |
+| Any time | The prayers in Sam's own voice (`team/recordings/recording-sheet.pdf`). Claude cuts and builds them in | Waiting for Sam's recordings |
 | Any time | Real bookshelves (`team/designs/real-bookshelves.md`). Claude | At home: done, in `next`. In shul: needs a picture, which is in ChatGPT's queue |
 | Any time | Tu Bishvat with Noa (`team/designs/tu-bishvat.md`). Claude | Designed, waiting for pictures (number 21) |
 | After the wedding | Twins: a brit and a baby naming (7.1). Sam's idea | After row 6. Needs a design and pictures |

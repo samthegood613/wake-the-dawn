@@ -22,7 +22,7 @@ async function teaTime(){let drink='';const my=++run,gone=()=>my!==run,m=mem(),X
  easel(1200,800,330,roomPic('living',''));cap('');$('#clk').textContent=clock();A.buzz();
  await chatWith('Noa',AV.friend,'I’ve found the kettle and my cups! Will you come for tea this afternoon?',[{th:'',o:[['I’d love to','I’ll put the kettle on.'],['Yes please. Shall I bring something?','Only yourself. I’ll put the kettle on.']]}],'Go to Noa');if(gone())return;
  hall(1);A.latch();
- if(m.mez){put('noa',N(1,385,640,600)+TP('ok',596,560,140,150,'The mezuzah I put up'));let q=pickOne('Noa: “Come in! Look, it’s still there.”','That’s the mezuzah I put up. I touch it and kiss my fingers.',[['ok','Touch the mezuzah',1]]);lookAt(450,860,1000);await q;if(gone())return;put('noa',N(3,420,640,600));A.good(3);await okay('Noa: “I think of you when I come home.”','','Go in');if(gone())return}
+ if(m.mez){put('noa',N(1,385,640,600)+TP('ok',596,560,140,150,'The mezuzah I put up'));let q=pickOne('Noa: “Come in! Look, it’s still there.”','I touch the mezuzah and kiss my fingers.',[['ok','Touch the mezuzah',1]]);lookAt(450,860,1000);await q;if(gone())return;put('noa',N(3,420,640,600));A.good(3);await okay('Noa: “I think of you when I come home.”','','Go in');if(gone())return}
  else{await okay('Noa: “Come in! Mind the boxes.”','“My mezuzot are still in their box. When you have a morning, will you help me put them up?”','I’d like that');if(gone())return}
  /* tea, and the bracha before it */
  room(1);const t=await pickOne('Noa: “What would you like?”','',[['roo','Rooibos'],['mint','Mint from the garden']]);if(gone())return;drink=t;const same=m.tea===t;remember('tea',t);
@@ -30,11 +30,11 @@ async function teaTime(){let drink='';const my=++run,gone=()=>my!==run,m=mem(),X
  /* one real thing, if there is one */
  const d=SINCE[m.dv];room(d||m.shop?3:1,1);
  if(d)await okay('Noa: '+d[0],d[1],'I’m glad');
- else if(m.shop)await okay('Noa: “Those crackers you found were just right. Everyone asked where I got them.”','I checked the packets for her at the supermarket.','I’m glad');
+ else if(m.shop)await okay('Noa: “Those crackers you found were just right. Everyone asked where I got them.”','','I’m glad');
  else await okay('Noa: “I’ve met three of my neighbours this week, and I can only remember one name.”','','I do that too');
  if(gone())return;
  /* what I say here is hers to use, when she has guests (team/designs/friday-evening.md) */
- room(1,1);const f=await pickOne('Noa: “I’d love to have people here on a Friday evening, but I’ve never done it. What would you do first?”','There’s no wrong answer.',[['ask','Ask the people first'],['few','Start small, with three or four friends'],['food','Choose one thing you cook well']]);if(gone())return;remember('fri',f);
+ room(1,1);const f=await pickOne('Noa: “I’d love to have people here on a Friday evening, but I’ve never done it. What would you do first?”','',[['ask','Ask the people first'],['few','Start small, with three or four friends'],['food','Choose one thing you cook well']]);if(gone())return;remember('fri',f);
  room(3,1);await okay({ask:'“You’re right. I’ll ask them this week, before I change my mind.”',few:'“Three or four. I can do that. I have four chairs.”',food:'“My chicken soup. That’s settled, then.”'}[f],f==='few'?'“And you’re one of them.”':'“And you’re coming.”','Of course');if(gone())return;
  hall(1);const out=[m.mez?'The mezuzah I put up is in her doorway.':'She’d like some help with her mezuzot, when I have a morning.',d?'She’d remembered what I shared with her, and she’d done something with it.':m.shop?'Her supper went well. She told me about it.':'She told me about her new neighbours.','She’s going to have people for a Friday evening, and I’m invited.'];
  yearEnd('Tea with Noa',out,'Have tea again',()=>teaAt(S.who))}

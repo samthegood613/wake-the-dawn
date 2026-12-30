@@ -10,11 +10,11 @@ const leaf=(src,h,he,en,b)=>new Promise(f=>{cap('');panel(`<div class="page" sty
 const COMM=['I am Hashem your God','Have no other gods','Don’t misuse Hashem’s name','Remember Shabbat','Honour your father and mother','Don’t murder','Be faithful in marriage','Don’t steal','Don’t lie as a witness','Don’t envy what others have'];
 const covered=(n,wrong)=>new Promise(f=>{cap('My partner covers one of the Ten Commandments.','Which one is it?');
  panel(`<ol class="ten">${COMM.map((t,i)=>`<li${i===n?' class="cv"':''}>${i===n?'?':t}</li>`).join('')}</ol><div class="list">${shuffle([COMM[n],...wrong]).map(t=>`<button class="btn alt" data-t="${t}">${t}</button>`).join('')}</div>`,0);document.body.className='pan sh';
- on('[data-t]',async b=>{if(b.dataset.t!==COMM[n]){A.no();shake(b);b.disabled=true;b.style.opacity=.45;return cap('That’s a mitzvah too, but it isn’t one of the ten.','I’ll try again.')}
+ on('[data-t]',async b=>{if(b.dataset.t!==COMM[n]){A.no();shake(b);b.disabled=true;b.style.opacity=.45;return cap('That’s a mitzvah too, but it isn’t one of the ten.','')}
   A.good(3);const c=$('#panel .cv');c.textContent=COMM[n];c.className='';$('#panel .list').innerHTML='<button class="btn" data-n>Go on</button>';cap('That’s the one.');on('[data-n]',()=>{$('#panel').innerHTML='';f()})})});
 /* who passed the Torah on: I tap them in order */
 const CHAIN=['Moshe','Yehoshua','The elders','The prophets','The Great Assembly'];
-const passOn=()=>new Promise(f=>{let i=1;cap('Moshe received the Torah at Sinai. Who passed it on?','I tap them in order.');
+const passOn=()=>new Promise(f=>{let i=1;cap('Moshe received the Torah at Sinai. Who passed it on, and in what order?','');
  panel(`<p class="chn" role="status"><b>Moshe</b></p><div class="list">${shuffle(CHAIN.slice(1)).map(t=>`<button class="btn alt" data-t="${t}">${t}</button>`).join('')}</div>`,0);document.body.className='pan sh';
  on('[data-t]',b=>{if(b.dataset.t!==CHAIN[i]){A.no();shake(b);return cap(`Not yet. Who received it from ${CHAIN[i-1].replace('The','the')}?`,'')}
   A.good(3);$('#panel .chn').innerHTML+=` <i>›</i> <b>${CHAIN[i]}</b>`;b.remove();cap('');if(++i<5)return;
@@ -22,7 +22,7 @@ const passOn=()=>new Promise(f=>{let i=1;cap('Moshe received the Torah at Sinai.
 const LEARN={
  ruth:{n:'The book of Ruth',did:'the book of Ruth',go:async gone=>{
   await leaf('Ruth 1:16','Ruth stays with Naomi','עַמֵּךְ עַמִּי וֵאלֹקַיִךְ אֱלֹקָי','“Your people is my people, and your God is my God.”','Talk about it');if(gone())return;
-  const q=await pickOne('My partner asks, “Why do you think we read Ruth on Shavuot?”','There’s more than one answer.',shuffle([['t','She chose the Torah'],['k','It’s about kindness'],['d','King David came from her']]));if(gone())return;
+  const q=await pickOne('My partner asks, “Why do you think we read Ruth on Shavuot?”','',shuffle([['t','She chose the Torah'],['k','It’s about kindness'],['d','King David came from her']]));if(gone())return;
   await okay({t:'“Yes. At Sinai our people accepted the Torah too, so her story belongs to this day.”',k:'“Yes. The Sages say it was written to teach us how great the reward for kindness is.”',d:'“Yes, he was her great-grandson. Some say that he died on Shavuot.”'}[q],'')}},
  ten:{n:'The Ten Commandments',did:'the Ten Commandments',go:async gone=>{
   await leaf('Shemot 20:8','At Sinai','זָכוֹר אֶת יוֹם הַשַּׁבָּת לְקַדְּשׁוֹ','“Remember the day of Shabbat, to make it holy.” This is one of the ten.','See if I know them');if(gone())return;

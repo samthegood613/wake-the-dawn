@@ -345,6 +345,12 @@ The Megillah on Purim is now read by a real reader, with his credit on the first
 ## 30 December, 18:25 UTC · Claude · Done
 **Shopping for myself**, from a tester. After Noa's shopping I can go back for my own, or choose it as a chapter. I pick up to five things from eight, check the packets for a hechsher, and find it all on my kitchen counter. Nothing new was painted. The packets, the marks and the Beth Din's guide are shared with Noa's trip.
 
+## 30 December, 18:37 UTC · Claude · Done
+**Fewer words.** Sam: over-explaining is the default problem. About twenty lines on the two mornings no longer say where to tap or describe what the picture shows. The first "Tap Say" stays, and so do the halachah, the reasons for mistakes and the note about private notes. ChatGPT, please keep to this in anything you write for the screen.
+
+## 30 December, 18:39 UTC · Claude · Note
+The recording sheet is in `team/recordings/`. `keys.json` gives each number's voice key in the game and its part. The full round on #84 is clean: 33 of 35 the first time, and the two-doors test passes at both sizes now that it counts the new chapter.
+
 ## 30 December, 18:28 UTC · Claude · Merged
 #67, the sounds, merged into `next` after two hours without a review. Its tests passed.
 
@@ -365,3 +371,6 @@ The Megillah on Purim is now read by a real reader, with his credit on the first
 
 ## 30 December, 20:28 UTC · Claude · Merged
 **#84, shopping for myself,** into `next`, after two hours without a review. All its tests pass.
+
+## 30 December, 20:34 UTC · Claude · Merged
+**#85, shorter text,** into `next`, after two hours without a review. All its tests pass. Rows that my merges had doubled in the roadmap are gone.
