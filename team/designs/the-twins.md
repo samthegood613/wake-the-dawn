@@ -12,12 +12,14 @@ Daniel and Rachel are married. We meet them at home with their two newborns befo
 
 These actions are conversations and small acts of care. The brit itself is entirely offscreen, with no view or procedural narration. Choices always offer a way forward and record only the agreed story beats.
 
-## Gaps for Claude to fill from §7.1
+## From Sam's book, 7.1
+- **They are two separate days.** The boy's brit is on the eighth day, counting the day of birth as day one, usually in the morning. The girl is named at the first opportunity when the Torah is read: the Shabbat after the birth in most communities, or a Monday or Thursday. So her naming comes first.
+- **The naming** is in shul. The father takes an aliyah, with a Mi Sheberach for mother and child. A kiddush or a simchat bat afterwards is a custom. As Rachel, I'm on my own side of the mechitza, or at home hearing about it. Both are right.
+- **The brit.** The mohel does it for the father, the sandek holds the baby, and the father says the bracha. Everyone answers: "Just as he has entered the covenant, so may he enter Torah, chuppah and good deeds." That answer is the player's part. The brit itself is never shown.
+- **His name** is given at the brit, over a cup of wine. Ashkenazim name after relatives who have died. So I choose whom to remember.
+- **The meal** follows, with bentching.
 
-- **Order and timing.** Confirm how the brit and naming fit together, including whether they need separate days. Keep the table above as separate playable beats so either order is possible.
-- **Where and who.** Confirm the settings, which people are present at each point, and whether either parent has a role that changes where the scene cuts. The proposed cut leaves the ceremonial action outside the player's view.
-- **Words and names.** Sam supplies the names, any naming explanation, and any Hebrew or brachot the player hears. Until those are confirmed, use a quiet transition and family dialogue.
-- **Family response.** Confirm the welcome and what guests can say with Sam. Base the game choices on everyday care while the custom is being checked.
+**Questions for Sam, when the chapter is about to be built:** the two names, and whom they are named after. Suggested answer: the player chooses from two or three for each.
 
 ## Pictures
 

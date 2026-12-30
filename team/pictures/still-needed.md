@@ -108,3 +108,10 @@ For the outfits and the bagel, use GREEN BACKGROUND as described at the top.
 # The second teacher (30 December), for `team/designs/television-and-shiurim.md`
 
 36. HER LIVING ROOM, WITH HER IN IT. Portrait, 1024 by 1536. She is an invented person, described in the design: Israeli-born, in her fifties, with her own face. She sits at the end of a sofa with an open book on her knee, leaning forward as if she has just asked a question. Six women in a loose circle, seen from behind or from the side, one empty chair nearest to us. Bookshelves, tea and a plate of biscuits. No writing. **A new person, so show Sam first.**
+
+# After the wedding, and the shiurim (30 December)
+
+37. THE RABBI AT A TABLE OF BOOKS. Portrait, 1024 by 1536. The Rabbi exactly as in `originals/rabbi-head-height-mechitza.png`, in the shul's small library in the evening, sitting across a wooden table from us. On the table, six closed books in a row with blank covers, each larger than the one before, and space beside each. A lamp and two glasses of tea. No writing anywhere, because the game adds the names.
+38. THEIR LIVING ROOM. Landscape, the same size and light as `art/living.webp`, but a new flat: a table that seats eight, a bookcase with more books than before, a sideboard with room for two candlesticks, a window with Table Mountain. A few things from each of their old homes. Nobody in it. No writing.
+39. THEIR BEDROOM. Landscape, the same size as `art/bed.webp`. Two paintings of the same room, identical but for the bed: one big bed, neatly made; and two separate beds with a bedside table between them. A washing cup and basin by the bed. Nobody in it.
+40. TWO TOPS LAID FLAT, GREEN BACKGROUND, sleeves out to the sides exactly as the denim jacket is in `originals/rachel-denim-close-ups.png`: the coral knitted top, and the sage-green blazer.
