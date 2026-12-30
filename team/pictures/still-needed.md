@@ -54,3 +54,9 @@ After numbers 1 to 11. Same style and rules. The game has drawn stand-ins for th
 14. A DREIDEL, wooden and painted blue, seen straight on, with an empty side. The game adds the letter.
 15. NOA'S TABLE ON PURIM. Portrait, seen from the end of the table: challah, a roast chicken, salads, a bottle of wine with a plain label, hamantaschen. Two guests in simple costumes, dressed modestly. Paper crowns and streamers. No words.
 16. A BONFIRE for Lag BaOmer, on open ground at night: a neat stack of logs, burning well, a few people standing back from it in warm light, dressed modestly. No words.
+
+# Tefillin (30 December)
+
+Not urgent. The game works without them.
+
+17b. THE MEN IN SHUL, from behind, in tefillin: the head strap round the hair with the knot at the base of the skull, straps down the front out of sight, left sleeve rolled up. The same men, sizes and poses as the ones in the game now, on flat pure green. Sam sees these before they are used.

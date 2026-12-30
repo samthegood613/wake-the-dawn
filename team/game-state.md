@@ -49,3 +49,6 @@ Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`
 
 ## The shul, side by side
 `shulInner` in `src/game.js` draws ChatGPT's painting (`shul2`) with both sides of the mechitza. `ROWS` holds each pew's top, its floor and where people stand. `shulNear` keeps the view on the player's own side. `build.sh` leaves out the old `shul` and `shul_w`.
+
+## Tefillin (Claude, 30 December)
+`src/items/tefillin.js`: `tefillin()` before davening, `carryTorah()` after hagbah on Monday, `tefOff()` at the end. `F().tef` is 1 while they are on and 2 when they are off. The pictures come from `tools/prep26.py`. In the pews, the men (and Daniel from behind) are not yet painted wearing tefillin.
