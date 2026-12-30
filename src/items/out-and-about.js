@@ -56,4 +56,4 @@ function ahead(){const f=F(),up1=mode==='play'&&S.pose==='up',b=$('#phb'),n=unre
  $('#say').classList.toggle('now',mode==='play'&&S.day===1&&hintNow()[0]==='say')}
 $('#phb').onclick=()=>{if(busy||tx!=null||mode!=='play'||document.body.classList.contains('pan'))return;A.on();A.buzz();clearHint();phone()};
 /* a tap that just misses is meant for the nearest thing */
-function nearTap(x,y){let b=null,d=30;$$('#hot .hs').forEach(e=>{const r=e.getBoundingClientRect(),q=Math.hypot(Math.max(r.left-x,0,x-r.right),Math.max(r.top-y,0,y-r.bottom));if(q<d){d=q;b=e}});return b}
+function nearTap(x,y,s='#hot .hs'){let b=null,d=30;$$(s).forEach(e=>{const r=e.getBoundingClientRect(),q=Math.hypot(Math.max(r.left-x,0,x-r.right),Math.max(r.top-y,0,y-r.bottom));if(q<d){d=q;b=e}});return b}

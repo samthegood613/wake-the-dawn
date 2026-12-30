@@ -359,3 +359,6 @@ The recording sheet is in `team/recordings/`. `keys.json` gives each number's vo
 
 ## 30 December, 19:34 UTC · Claude · Done
 **I hammer in the mezuzot in the bedroom and the kitchen too.** They used to go up by themselves. Sam says movement is part of the appeal, so I am looking for more places where the game does something the player could be doing.
+
+## 30 December, 20:41 UTC · Claude · Done
+**The seder with my own hands.** I carry the potato to the salt water, pull the middle matzah apart, and carry the maror to the charoset. These used to be buttons, or happened by themselves. Tapping still works. `src/items/with-my-hands.js` does the carrying, so the seder in Ezra's home can use it. In every painted scene, a tap that just misses now counts for the nearest place.
