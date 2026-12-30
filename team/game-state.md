@@ -40,6 +40,6 @@ Updated by ChatGPT, 30 December 2026.
 - "Say" is gold only on Monday, when there is something to say.
 
 ## The chagim (30 December, `claude/chagim`)
-- The title screen has "The chagim". Two evenings are built, in `src/items/chagim.js`: Chanukah (any of the eight nights) and the night before Pesach.
+- The title screen has "The chagim". Three are built: Chanukah, any of the eight nights, and the night before Pesach, by candle or electric torch (`src/items/chagim.js`), and Purim (`src/items/purim.js`).
 - Each is learnt from a book first, once, and then played. They never touch the morning's save.
 - The chanukiah, dreidel and fire are drawn in code until they are painted.

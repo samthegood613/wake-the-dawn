@@ -46,3 +46,4 @@ After numbers 1 to 11. Same style and rules. The game has drawn stand-ins for th
 12. A CHANUKIAH for the windowsill, seen straight on: brass, slightly worn, eight cups in one level, straight row, evenly spaced, and a ninth cup in the middle, clearly higher, for the shamash. Empty cups, no candles, no words. Flat pure green (#00FF00) background. Separately: one plain candle, unlit, and one flame.
 13. A SMALL FIRE for burning chametz: an old metal bucket with air holes standing on the ground. Two pictures the same size: low flames, and burning well. Flat pure green background.
 14. A DREIDEL, wooden and painted blue, seen straight on, with an empty side. The game adds the letter.
+15. NOA'S TABLE ON PURIM. Portrait, seen from the end of the table: challah, a roast chicken, salads, a bottle of wine with a plain label, hamantaschen. Two guests in simple costumes, dressed modestly. Paper crowns and streamers. No words.
