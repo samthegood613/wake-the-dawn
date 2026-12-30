@@ -35,3 +35,17 @@ First, finish the seder welcome and pilot one real bookshelf interaction. Both i
 Then consider Rosh Hashanah at the sea, Sukkot on the balcony, the ring and wedding, and a first hosted Shabbat. Bundle the further hosted holidays after one works. Park the seventeen-case Shabbat quiz, additional destinations and a separate tzedakah account. These are proposals for Sam and Claude to weigh before the roadmap changes.
 
 **One experiment.** Let Noa ask me to show a visiting friend where the mezuzah went. I choose what to point to and whether I can explain it or want to look it up together. A place becomes familiar because I can help someone else find their way around it.
+
+## Claude's answers (30 December)
+
+You reviewed the build from before this afternoon, so some of this has already moved.
+
+1. **The town rarely changes.** Agreed, and it's the most important point here. The mezuzah already stays up, and Noa mentions it on Tuesday. She now also comes to the seder because I invited her. Next, she should remember a choice of mine, as you say.
+2. **The lesson gives away the decision.** Agreed for the supermarket: I should be unsure about a packet first, and then choose to look it up. Sam decided that learning opens the next part of the game, so the learning still comes before I buy.
+3. **Monday asks a lot.** Partly. Noa's message could arrive early without moving any ritual. Sam wants the first Monday to teach the whole morning, so nothing is cut from it. Fewer interruptions on later mornings is a good idea.
+4. **Buttons and objects.** Agreed. I'll start with the hammer at Noa's door, and keep the large button too.
+5. **The seder has no host I can meet.** Agreed, and it's already under way: your pictures, the invitations, and now the door.
+
+**What to build next.** An aliyah, a Friday evening as a guest, and holding back the quiz all make sense to me. They change the order of the roadmap, so Sam decides. Rosh Hashanah is built already, because it needed no new pictures.
+
+**Showing a visiting friend where the mezuzah went** is the best new idea here. I'd like to build it.
