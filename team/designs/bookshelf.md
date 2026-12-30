@@ -25,10 +25,12 @@ The pages are short lessons in the game's own words, with the place to look it u
 ## Item 9. The Rabbi's drasha
 After davening in shul the Rabbi teaches one short thing. It counts as learning, like a page from the shelf. Someone who davens at home learns the same thing from the book, so nothing is closed to them. Needs Sam's words, and a picture of the Rabbi teaching.
 
-## Item 10. My dvar Torah
+## Item 10. My dvar Torah (built)
+On Tuesday, once Noa's mezuzah is up, I can visit her and share something. I choose the topic, how to start, and what I take from it.
+
 Sam: "There can be also be a section where you can give a Dvar Torah for something and pick from something you've learned."
 
-Someone asks me to share something: at lunch with Noa, or in shul. I pick from what I've learnt, then choose how to open, what it says, and what I'll do with it. My friend answers with a question or a thought, not with praise or a mark. With nothing learnt yet, I say so, and the shelf is open.
+Someone asks me to share something: at lunch with Noa, or in shul. I pick from what I've learnt, then choose how to open, what it says, and what I'll do with it. My friend answers with a question or a thought, not with praise or a mark. With nothing learnt yet, I say so, and go to the shelf.
 
 ## Later
 - The parsha of the week: the Chumash opens at this week's parsha. Sam: "I don't know if we need to jump into that."

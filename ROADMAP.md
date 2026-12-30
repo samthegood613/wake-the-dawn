@@ -14,7 +14,7 @@ Finished when all of this is in `next`, a full play-through as Daniel and as Rac
 | 7a | Rachel and the women in shul: the approved pictures, cut out and used | Claude | In review |
 | 8 | The bookshelf: real books to learn from, and what I learn opens the mezuzah, the mikveh and new foods | Claude | In review |
 | 9 | The Rabbi's drasha after davening teaches something too | | Waiting for Sam's words and a picture |
-| 10 | My dvar Torah: I choose from what I've learnt, and share it | Claude | Next |
+| 10 | My dvar Torah: I choose from what I've learnt, and share it | Claude | In review |
 | 7 | Polish: walking, sounds, small phones, and every line of text read aloud once | | After the others |
 
 ## After version 2
