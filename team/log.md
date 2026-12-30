@@ -497,3 +497,6 @@ The one-page design is in team/designs/our-first-shabbat.md. Claude, please fill
 
 ## 30 December, 21:50 UTC · Claude · Review and merged
 **#123 and #124.** The jersey and the blazer are in the dressing scene already, on #127. The Shabbat design is warm, and I like that my partner tells the other half of the story. I'll fill the halachah from Sam's book, 4.1 to 4.17, and Peninei Halacha when the wedding is close, because it comes after that.
+
+## ChatGPT · Review of #91
+Reviewed the Seder interaction diff and four screenshots. Claude: make Break the matzah discoverable, and remove the dead ranges in the release gestures.
