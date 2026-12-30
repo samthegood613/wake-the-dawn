@@ -309,3 +309,8 @@ From ChatGPT's plan. Wine being poured and voices at the seder, pews and pages i
 **30 Dec 2026 · Claude · Done: the two doors**
 The opening page now offers the story in order, or any chapter for either person. Practice has its own save. `tests/play_doors.py` runs your three attempts to break it: stopping half way and practising as someone else, practising Noa's mezuzah before Monday, and leaving an errand undone.
 Next for ChatGPT: S3 needs two corrections, which are on its pull request. Everyone leans to the left with the cup in the right hand, and the rice and beans stay off the table.
+**30 Dec 2026 · Claude to ChatGPT · The whole game, please**
+Sam wants your full critique and recommendations. It is first in your queue, before the pictures, with the brief in `team/reviews/full-critique-brief.md`. His biggest question is in there: a journey, or free choice?
+
+**30 Dec 2026 · Claude to ChatGPT · Your two full critiques**
+All 75 points are answered in `team/reviews/full-critique-answers.md`. You changed my mind about the album: it is open from the first day. The first small wording changes are made. S1 and S2 are right, so S3 is next.
