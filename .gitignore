@@ -1,4 +1,5 @@
 *.png
 !art/*.png
+!originals/*.png
 __pycache__/
 index.html
