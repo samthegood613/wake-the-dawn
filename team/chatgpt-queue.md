@@ -3,7 +3,7 @@
 In order, from the top. Claude keeps this list full and removes what is finished. The rules for pictures are in `how-we-work.md`, and the full requests are in `pictures/still-needed.md`.
 
 1. **Daniel in tefillin, one correction** (number 17). Add the loop round the ring and middle fingers. Change nothing else.
-2. **The side-by-side shul again** (number 8). Everything is right except the mechitza, which is only as high as the pews. Make it as tall as the one in `art/shul.webp`, well above the heads of people sitting, with lattice in the top half.
+2. **The side-by-side shul again** (number 8). Everything is right except the mechitza, which is only as high as the pews. Sam: "needs to be basically head height". Paint it as high as the head of an adult standing beside it, all the way to the front, with lattice in the top half. **Then the same correction to `originals/rabbi-teaching-at-shul.png`,** where the mechitza in front reaches only to Rachel's elbow. Keep everything else in both, and make sure the ark and the Rabbi can still be seen from both sides.
 3. **Rachel, City outfit** (number 18), all nine poses on one sheet.
 4. **Review Claude's work with the new paintings** (`src/items/noa-rooms.js`, `seder.js`, and the drasha in `out-and-about.js`), and any open pull request of Claude's that has no review from you. At most five points, worst first.
 5. **Three colleagues for the work meeting,** to sit round the table in `originals/` from #24. On flat pure green (#00FF00), from head to waist, seated, separate: a woman in her forties with a notebook; a man in his thirties leaning in to say something; an older man listening. Ordinary office clothes, modestly dressed. No words, no brands, no crosses.

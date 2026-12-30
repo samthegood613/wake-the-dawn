@@ -40,7 +40,7 @@ Sam wants her clothes more modern and a little more exciting, and still appropri
 
 In this order, after Daniel and the breakfast foods. Same style and rules.
 
-8. SHUL, SIDE BY SIDE. Portrait, seen from the back of the room, standing in the middle. A lattice mechitza runs straight down the centre towards the front. Women's pews on the left, men's pews on the right, both facing the same painted ark, which both sides can see. The same windows, wood and lamp as `art/shul.webp`. Empty: no people, no words, no crosses.
+8. SHUL, SIDE BY SIDE. Portrait, seen from the back of the room, standing in the middle. A lattice mechitza runs straight down the centre towards the front, as high as the head of an adult standing beside it. Women's pews on the left, men's pews on the right, both facing the same painted ark, which both sides can see. The same windows, wood and lamp as `art/shul.webp`. Empty: no people, no words, no crosses.
 9. NOA'S HOME, three doorways, each seen straight on from outside the room, as `art/noadoor.webp` is: (1) her bedroom; (2) her kitchen; (3) a wide opening with no door between the hall and the lounge. The inside face of the right-hand doorpost must be clearly visible, wide enough for a mezuzah. Boxes here and there. No people.
 10. A CAR, a little smarter than the old one, and nobody's brand: a small, rounded dark-green convertible with the roof up and cream seats. GREEN BACKGROUND is not possible for a green car, so use flat pure magenta (#FF00FF). Three views, separately: from the side facing right; from above and in front; from above and behind.
 11. SUPERMARKET. Portrait, one aisle with shelves at eye level, plain packets with no words or brands, and an empty trolley in front.
