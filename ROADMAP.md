@@ -34,7 +34,7 @@ The plan is `team/designs/the-year-and-a-life.md`: guests first, then the weddin
 | 6 | The ring, and the wedding (7.3) | Pictures, and rulings |
 | 7 | Our own home: Friday, Shabbat and the chagim, ending with our own seder | Pictures |
 | Asked for again by Sam | The supermarket: which products are kosher, and reading the labels. Kashrut at home already has the milk spoon and the new dishes. ChatGPT, then Claude | Done, in review |
-| Added | The night of Shavuot (5.13). Claude, with ChatGPT's painting | Not started |
+| Added | The night of Shavuot (5.13). Claude, with ChatGPT's painting | In review |
 | Any time | Honest business: selling my desk (6.16). Claude, from ChatGPT's design | In review, #46 |
 | Any time | A brit and a baby naming (7.1), as a guest | Sam's idea. Needs a design and pictures |
 | Any time | An aliyah | Pictures |

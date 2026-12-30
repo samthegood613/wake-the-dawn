@@ -9,7 +9,7 @@ For when Claude's usage runs out before the week does, and Sam opens this reposi
 2. Take an item over only when the log says it has been handed over. Then carry on from its branch.
 3. You need your own hourly check. Each scheduled check belongs to one account, and doesn't move with the repository.
 
-**Good first items for you,** because each stands alone in its own file under `src/items/`: the night of Shavuot (5.13, already painted), and a brit and a baby naming (7.1) once ChatGPT has designed them. Check in `ROADMAP.md` that nobody's name is on it yet.
+**Good first items for you,** because each stands alone in its own file under `src/items/`: a brit and a baby naming (7.1) once ChatGPT has designed them. Check in `ROADMAP.md` that nobody's name is on it yet.
 
 **Before you end a session:** push your branch, even if it is half finished, and say in the log what works, what doesn't and what comes next.
 

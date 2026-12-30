@@ -59,3 +59,6 @@ Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`
 
 ## Honest business (Claude, from ChatGPT's design, 30 December)
 `src/items/selling-my-desk.js`. Tuesday, after davening: Thandi asks about my old desk (`ASKS.desk`), which opens from the Shulchan Aruch, topic `desk`. A step with `say:1` always shows its thought above the replies. Item files load in alphabetical order, so a file that adds a message must sort after `phone-dilemmas.js`.
+
+## The night of Shavuot (Claude, with ChatGPT's painting, 30 December)
+`src/items/the-night-of-shavuot.js`, `YEAR.shav`, picture `shav` from `tools/prep28.py`, test `tests/play_shavuot.py`. `LEARN` holds the three things to learn; each is an async function, so another can be added there.
