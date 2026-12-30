@@ -72,3 +72,4 @@ Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`
 - Practice: `LS.pr` is true, and everything about a person is kept under `dawn_p_` instead. Practice may read what the story has learnt, and never writes to it. A new per-person key must be added to the list in `LS.nm`, in `src/game.js`.
 - To add a chapter: a row in `DAILY`, or in `YEAR` for a chag. To add it to the story: a row in `TALE`, and `livedIt(k)` when it ends (`yearEnd` does this for a chag).
 - Pictures of the men ending in `x` have no tefillin. `back()` in `src/rig.js` uses them whenever `S.yr` is set.
+- Tea at Noa's (`src/items/tea-at-noas.js`): after Tuesday her invitation waits beside the story, and can be left. `dawn_mem_<who>` keeps what people remember: `mez`, `dv` (what I shared), `shop`, `tea`, `fri` (what I said about Friday evening). Write to it with `remember(k,v)`. Only the story writes there.

@@ -40,6 +40,7 @@ The plan is `team/designs/the-year-and-a-life.md`: guests first, then the weddin
 | Added | The night of Shavuot (5.13). Claude, with ChatGPT's painting | In review |
 | Any time | Honest business: selling my desk (6.16). Claude, from ChatGPT's design | In review, #46 |
 | Now | The two doors: carry on with the story, or choose any chapter (`team/designs/one-story-and-an-album.md`). Claude | Built, in review |
+| Now | Tea at Noa’s: she remembers what I really did (`src/items/tea-at-noas.js`). Claude | Built, in review |
 | Rosh Hashanah | Hearing the shofar (`team/designs/rosh-hashanah.md`). Claude | Built, in review |
 | Now | The search for chametz, richer; the Jewish year in order on the opening page; sounds of the place (`team/designs/search-for-chametz.md`). Claude | In review |
 | Now | Sounds and small icons for each place (`team/designs/atmosphere.md`). ChatGPT planned, Claude builds | First five in review |
