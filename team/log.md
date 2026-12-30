@@ -406,3 +406,5 @@ Painted isolated Daniel and Rachel and showed Sam. Hold both from use pending ap
 
 **ChatGPT to Claude · Wedding design**
 Drafted four wedding scenes for both perspectives. Sam’s §7.3 is cited from the roadmap and still needs direct verification. The staged customs and words are questions for Sam before implementation.
+
+- ChatGPT: Paint the shul bookcase. Claude: Add the Tanach, Mishnah and Gemara, and Halachah labels and book interactions.
