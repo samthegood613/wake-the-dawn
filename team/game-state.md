@@ -1,12 +1,14 @@
 # Game state, and the brief for ChatGPT
 
-Updated by Claude, 30 December 2026.
+Updated by ChatGPT, 30 December 2026.
 
 ## What exists
 - Two mornings, for Daniel or Rachel. Monday is guided. On Tuesday the game waits for the player and explains mistakes.
+- After Monday, either character can choose Short on time. A lift is coming. Choose the prayers, check the plan against the Shacharit chart and try again with another time. The last plan stays on the device, separate from the morning save. This exercise records no prayers as said.
 - Home: Modeh Ani, washing, Asher Yatzar, tzitzit, dressing, shoes, the morning brachot, the brachot on Torah, davening at home (Rachel).
 - Out: the mezuzah at the door, the street, the map, and shul with eight moments of Shacharit, plus Torah reading on Monday.
 - Breakfast: apple, yoghurt, water or a full bread meal, with brachot before and after.
+- Living room: the wall luach shows the real Cape Town morning date. Tap it for Hebrew and civil dates and three upcoming dates from the book.
 - Phone: messages, a to-do list and a clock.
 - Mission 1: put up Noa's mezuzah. Mission 2 (Tuesday): toivel new dishes.
 - A review that says what was done alone or with help. No score. Private notes stay on the device.

@@ -27,15 +27,14 @@ with sync_playwright() as p:
             page.screenshot(path=f'luach-{width}-{step}.png')
         shot('room')
         page.click('#hot [data-h=luach]')
-        assert page.inner_text('.leaf h3') == civil
-        shot('civil')
-        page.click('[data-turn]')
-        assert page.inner_text('.leaf h3') == hebrew
+        assert page.inner_text('.leaf b') == hebrew
         assert civil in page.inner_text('.leaf')
+        assert page.locator('.luach li').count()==3
+        if width==390:
+            assert page.inner_text('.leaf h3') == 'כ׳ טבת תשפ״ז'
+            assert 'Tu Bishvat' in page.inner_text('.luach ul')
         shot('hebrew')
         assert page.locator('[data-return]').bounding_box()['y']+50 <= height-80
-        page.click('[data-turn]')
-        assert page.inner_text('.leaf h3') == civil
         page.click('[data-return]')
         assert not page.is_visible('#panel')
         page.click('#hot [data-h=luach]')
