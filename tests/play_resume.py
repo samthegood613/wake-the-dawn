@@ -16,7 +16,7 @@ def run(b,who,W,H):
     v('u');v('l');v('ok');pg.wait_for_selector('#panel [data-v=n]');q=cap();pg.click('#menu');pg.wait_for_timeout(500)
     ok(json.loads(pg.evaluate("k=>localStorage[k]",key))['l'][5:]==['u','l','ok'],'the trail is wrong');opened();v('on');pg.wait_for_selector('#panel [data-v=n]');ok(cap()==q,f'{q} became {cap()}');v('n');pg.wait_for_selector('#shul #hold');sh('karpas')
     # start again
-    opened();v('new');pg.wait_for_selector('#panel [data-v=ok]');ok('three weeks' in cap(),'start again: '+cap());sh('again')
+    opened();v('new');pg.wait_for_timeout(300);ok(pg.evaluate("k=>localStorage[k]",key) in('null',None),'start again kept the old trail');pg.wait_for_selector('#panel [data-v=ok]');ok('three weeks' in cap(),'start again: '+cap());sh('again')
     # from the last step to the end, and nothing is left behind
     pg.evaluate("([k,l])=>localStorage.setItem(k,JSON.stringify({a:0,n:2,l}))",[key,ALL]);opened();v('on');pg.wait_for_timeout(300)
     for _ in range(12):

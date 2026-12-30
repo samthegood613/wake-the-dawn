@@ -16,8 +16,8 @@ const SHOP=[
 const pack=(d,q,h,most)=>{const[w,H]=META[d.g];h=Math.min(h,most*H/w);return `<span class="pk" style="width:${h*w/H}px;height:${h}px"><img src="${IMG[d.g]}" alt=""><span style="left:${d.l[0]}%;top:${d.l[1]}%;width:${d.l[2]}%;height:${d.l[3]}%"><b style="font-size:${Math.min(h*w/H*d.l[2]/100/(q[0].length*.62),h*.1).toFixed(1)}px">${q[0]}</b>${mark(q[2],h*.17)}</span></span>`};
 /* the problem comes before the book: two packets with the same ingredients */
 function twoPackets(){const d=SHOP[0],P=shuffle([d.p[0],d.p[1]]),SEE={kite:'There’s a small blue mark on this one. What does it mean?','':'Nothing in here sounds wrong. Is that enough?'};
- panel(`<h2>A photo from Noa</h2><p>“I saw these at the shops yesterday. Which one should we buy?”</p><div class="two2 duo">${P.map((q,i)=>`<button data-k="${i}" aria-label="${q[0]}. ${MARK[q[2]][0]}">${pack(d,q,innerHeight<620?92:160,120)}<small>${q[1]}</small></button>`).join('')}</div><p class="soft" id="wt" role="status">They have the same ingredients.</p><button class="btn" data-a>Look it up</button>`,null,1);
- on('[data-k]',b=>{A.tick();$('#wt').textContent=SEE[P[+b.dataset.k][2]]});on('[data-a]',()=>{shut();walk(1740,()=>openBook('shop'))})}
+ panel(`<h2>A photo from Noa</h2><p>“I saw these at the shops yesterday. Which one should we buy?”</p><div class="two2 duo">${P.map((q,i)=>`<button data-k="${i}" aria-label="${q[0]}. ${MARK[q[2]][0]}">${pack(d,q,innerHeight<620?92:160,120)}<small>${q[1]}</small></button>`).join('')}</div><p class="soft" id="wt" role="status">They have the same ingredients.</p><button class="btn" data-a>I’m not sure. I’ll look it up</button>`,null,1);
+ on('[data-k]',b=>{A.tick();document.querySelectorAll('#panel [data-k]').forEach(q=>q.setAttribute('aria-pressed',q===b));$('#wt').textContent=SEE[P[+b.dataset.k][2]];$('#panel [data-a]').textContent='I’d guess this one. I’ll look it up'});on('[data-a]',()=>{shut();walk(1740,()=>openBook('shop'))})}
 /* turn a packet round, read it, and look in the guide. Both shopping trips use this */
 function packets(gone){
  const small=()=>innerHeight<620;
