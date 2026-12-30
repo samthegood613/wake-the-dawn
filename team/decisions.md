@@ -20,6 +20,7 @@ As of 30 December 2026.
 - New dishes: glass and metal are toivelled with a bracha. Everything else is not toivelled at all.
 - Mezuzah mission: Noa owns the home and asks the player to put the mezuzah up, so the player says the bracha.
 - Torah reading is on Monday and not on Tuesday. Later, Daniel could get an aliyah.
+- Short on time: Daniel and Rachel may both use all six columns of the chart in 6.8.
 
 ## Waiting for Sam
 1. A final read of the Hebrew against a printed siddur.
