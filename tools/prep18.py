@@ -2,7 +2,7 @@ import json,numpy as np
 from PIL import Image
 from scipy import ndimage as nd
 from prep import key
-U='/mnt/user-data/uploads/'
+U='originals/'
 O=lambda f:Image.open(U+f+'-image.jpg').convert('RGB')
 m=json.load(open('art/meta.json'))
 def save(i,n,q=82):i.save(f'art/{n}.webp',quality=q,method=6);m[n]=list(i.size)

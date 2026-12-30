@@ -1,6 +1,6 @@
 import json,numpy as np,cv2
 from PIL import Image,ImageDraw,ImageFilter
-U='/mnt/user-data/uploads/';m=json.load(open('art/meta.json'))
+U='originals/';m=json.load(open('art/meta.json'))
 def save(i,n,q=86):i.save(f'art/{n}.webp',quality=q,method=6);m[n]=list(i.size)
 c=Image.open('q.png').convert('RGB') if 0 else None
 k=Image.open(U+'c49ecc38-image.jpg').convert('RGB');s=k.width/1200;c=k.crop([int(v*s) for v in(975,440,1110,520)]).resize((1080,640),Image.LANCZOS)

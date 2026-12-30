@@ -1,0 +1,1 @@
+Each new item gets its own file here, named after it, such as `phone-dilemmas.js`. `build.sh` adds every `.js` file after `game.js`, inside the same block. Hook it into `game.js` with as few lines as possible, so that two items can be built at once.

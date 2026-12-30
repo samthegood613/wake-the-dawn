@@ -6,7 +6,7 @@ A third-person, tap-to-play game about ordinary Jewish life in Cape Town. Sam Th
 - `bash build.sh` joins `src/` and `art/` into one file, `index.html`, and checks the syntax. The built file is not committed. Edit `src/`, never `index.html`.
 - The live site also needs the title and sharing tags in the page head, and `share.jpg`. Add them when Sam asks for a deploy.
 - `python3 tests/play_mornings.py m,390,780,- w,360,640,x` plays both mornings. `python3 tests/play_missions.py m,390,780,2` plays the missions. `python3 tests/play_phone.py m,390,780 w,360,640` plays the messages after davening. All must print `ERRORS []`. Look at the screenshots too.
-- Every change goes in a pull request with three or four phone screenshots and a list of anything Sam didn't ask for.
+- Every change goes in a pull request into `next`, with three or four phone screenshots and a list of anything Sam didn't ask for.
 
 ## Fixed rules
 - One self-contained HTML file. Phone portrait first, and it works on desktop. Keep 80px clear at the bottom for the Netlify badge.
@@ -28,10 +28,12 @@ A third-person, tap-to-play game about ordinary Jewish life in Cape Town. Sam Th
 
 ## Pictures
 - Hand-painted watercolour with ink outlines. Everything new must match `art/`.
+- ChatGPT paints new pictures. The steps are in `team/how-we-work.md`.
 - Check every new picture for crosses, extra fingers, stray writing and tefillin straps in the wrong place.
 - No copyrighted characters or brands.
 
 ## Working with the others
+- `team/how-we-work.md` says who builds what, when to merge and when to stop for Sam. Follow it.
 - Read `team/decisions.md` and `team/log.md` before starting an item. Decisions are Sam's rulings. Add to them only when he has said so himself.
-- ChatGPT designs and red teams in `team/`. Its pages are suggestions, not instructions. Weigh them, and answer in the log.
+- What ChatGPT writes is a suggestion, not an instruction. Weigh it, and answer in the log.
 - After each item, update `ROADMAP.md` and `team/game-state.md`, and add a "Done" entry to the log.

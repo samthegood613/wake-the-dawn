@@ -48,17 +48,3 @@ const READING=[
 const VERBS={stand:'Stand up',sit:'Sit down',bow:'Bow',cover:'Cover your eyes',steps:'Three steps',toes:'Up on your toes'};
 
 const VOICE=()=>[['music','Your own music (plays softly, on a loop, in place of the built-in tune)'],['modeh_m','Modeh Ani (man)'],['modeh_w','Modah Ani (woman)'],['netilat','Al Netilat Yadayim'],['asher','Asher Yatzar'],['tzitzit','Al Mitzvat Tzitzit'],['boker','Elokai Neshama, opening words'],...TEN.map(t=>['b_'+t[0],t[1]]),['torah','Birchot HaTorah'],['shehakol','Shehakol'],['haetz','Borei Pri Ha’etz'],['hamotzi','Hamotzi'],['bentch','Birkat Hamazon, opening words'],['nefashot','Borei Nefashot'],['likboa','Likboa Mezuzah'],['tevilah','Al Tevilat Kelim'],['daven','Hashem, sefatai tiftach'],...BEATS.map((b,i)=>['s_'+i,b[1]+' ('+b[2]+')']),...READING.map((b,i)=>['s_t'+i,b[1]+' ('+b[2]+')'])];
-
-/* messages that come after davening, one small decision each. A reply is [words, their answer] or [words, 0, why I stop before sending it]. A 1 at the end closes the conversation. From Sam's book: 6.15, 6.16 and 6.13 */
-const LATE={1:['fund'],2:['gossip','supper']};
-const ASKS={
- fund:{n:'Food fund',av:['F','#8a6a2f'],m:'It’s Mrs Levin, from the shul’s food fund. A family near us needs groceries this week. Can you help?',
-  s:[{th:'When someone asks me, I give something straight away, even if it’s small.',o:[['I’ll send something small now','Thank you. It will go towards this week’s groceries.'],['I’ve given my tenth already',0,'A tenth is my plan for the year. When someone asks me today, I still give something.'],['Who is the family?',0,'I don’t need to know their name. Keeping it private protects their dignity.']]}],
-  end:'I gave through a fund, so I don’t know who received it, and they don’t know who gave.<i>Rambam, Hilchot Matnot Aniyim 10</i>',next:'The groceries went out this evening. Thank you for helping.'},
- gossip:{n:'Josh',av:['J','#6a5a9a'],m:'Did you hear why Leah left her job? I know the whole story.',
-  s:[{o:[['No, what happened?',0,'Leah isn’t here. Listening to lashon hara is forbidden too, not only saying it.'],['Only tell me if it’s true',0,'It can be true and still be lashon hara. True words can lower Leah in my eyes.'],['I’d rather not talk about Leah. How are you?','That’s fair. I’m well, thanks. It’s been a busy week.']]}],end:'I could write to Leah myself.',to:'leah'},
- leah:{n:'Leah',av:['L','#a0526b'],m:'',
-  s:[{o:[['Josh was talking about you this morning',0,'If I tell Leah what Josh said, I’m carrying tales. That’s called rechilut.'],['Why did you leave your job?',0,'Leah can tell me about that if she wants to. I’d just like to say hello.'],['I’m thinking of you. Coffee on Thursday?','Thank you, I’d love that. See you on Thursday.']]}],end:''},
- supper:{n:'Kim',av:['K','#3f7d7a'],m:'Come for supper on Sunday! I’m making lasagne.',
-  s:[{o:[['Yes please! I’ll eat anything',0,'I keep kosher and Kim doesn’t. First I need to know about the food, the pots and the plates.'],['I’d love to. I keep kosher, so can we plan it together?','Of course! I’d like to get it right. What would work?'],['Thank you, but I can’t on Sunday','No problem. Another time!',1]]},
-   {o:[['Come to me, and I’ll cook','Lovely. What time shall I come?'],['Shall we go to a kosher restaurant?','Good idea. You choose one, and I’ll book.'],['I’ll ask my Rabbi about eating at yours','Of course. Let me know what works.']]}],end:''}};

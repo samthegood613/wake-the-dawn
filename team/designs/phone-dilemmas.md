@@ -22,7 +22,7 @@ Kim's second question has three good answers: come to me, a kosher restaurant, o
 - The review names each message that was answered. It says nothing about messages that were ignored.
 
 ## Words on screen
-All in `ASKS` in `src/content.js`.
+All in `ASKS` in `src/items/phone-dilemmas.js`.
 
 ## Pictures missing
 None.
