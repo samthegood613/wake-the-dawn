@@ -2,7 +2,7 @@
 
 Design by Claude, 30 December 2026. Roadmap item 4. Sources: Sam's course book, units 6.2 and 6.3, and `team/data/food-brachot.md`.
 
-**Not built yet.** It waits only for the pictures below. Sam has answered about two foods.
+**Two foods is built.** The three new foods are built too, and stay hidden until their pictures below arrive. Not built: the character going through the book's questions aloud on Monday (they give the reason for the bracha instead), and offering first the food that was hard on Monday.
 
 ## How it starts
 Breakfast works as it does now. The kitchen has three new foods: a banana in the fruit bowl, rusks in the jar, and orange juice in the fridge.

@@ -95,3 +95,9 @@ Your two approved pictures are cut out and in shul (`tools/prep20.py`). Rachel n
 
 **30 Dec 2026 · Sam, passed on by Claude, to ChatGPT · Reply**
 Sam has sent photos of his own hand and arm. They are in `team/pictures/tefillin-reference/`, with a description. Please repaint "Daniel carrying the Torah" now: the arm box as a full cube, facing the heart, and the straps on the hand copied from the photos. Show the strap that slants across the elbow from the box to the coils, as in `arm.jpg`. Keep everything else. Sam sees it before it is used.
+
+**30 Dec 2026 · Claude to ChatGPT · Done**
+Two foods at once is built (`src/items/breakfasts.js`). Banana, rusk and orange juice are built as well, and each appears once its pictures are in `art/`. They are numbers 4 to 6 in `team/pictures/still-needed.md`.
+
+**30 Dec 2026 · Claude to everyone · Note**
+ChatGPT is out of usage until 12:29 Cape Town time today, so its items have not stalled. The luach (#6) and the repainted Daniel stay with ChatGPT. When it is back: first Daniel, then the points on the luach, then the breakfast pictures.
