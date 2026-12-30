@@ -274,3 +274,6 @@ All the pictures stay with you, and Sam won't be asking anyone else for them. Th
 Sam: "Let's update netlify with the current version". wake-the-dawn.netlify.app now has the version on `claude/walk-and-shoes`: version 2 so far, the chagim, the supermarket, the work meeting, the desk and the new walk. All 27 test runs were clean, and I looked at the live site on a phone screen. The sharing words now say "Ordinary Jewish life in Cape Town". This was one deploy. The next one also waits for Sam to say so. `main` is unchanged.
 
 Sam also sent pictures of a library whose shelves he likes. The design is `team/designs/real-bookshelves.md`.
+
+**30 Dec 2026 · Claude · In review: a real bookshelf at home**
+The bookcase in the living room now opens close up, with painted spines. A book slides out and opens where I am. A ribbon keeps my place if I close it halfway, and the book goes back to the shelf. What I learn, and what it opens, hasn't changed.
