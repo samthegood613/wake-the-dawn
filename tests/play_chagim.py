@@ -36,8 +36,11 @@ def run(b,who,w,h):
         pg.wait_for_timeout(300);r=pg.evaluate("()=>{const s=document.querySelector('#shul svg').getScreenCTM();return[206,774].map(x=>new DOMPoint(x-80,1000).matrixTransform(s).x)}");ok(w>h or(r[0]>0 and r[1]+18<w),f'menorah off the screen {r}');s('placed');g('s');v('ok');v('l');pg.wait_for_timeout(200);ok('brachot first' in cap(),'light first: '+cap());v('b');v('2' if k==1 else '3');pg.wait_for_timeout(200);ok('first night' in cap(),'how many: '+cap());v('3' if k==1 else '2')
         pg.wait_for_selector('#panel [data-n]');ok(pg.locator('#panel h2').inner_text().endswith('of 3' if k==1 else 'of 2'),'pages');say('brachot' if shots else '')
         if k>1:g(1);pg.wait_for_timeout(200);ok('new one first' in cap(),'oldest first: '+cap());s('first')
-        for i in range(k,0,-1):g(i);pg.wait_for_timeout(120)
-        s('lit');v('ok');say('neirot' if shots else '');v('r');pg.wait_for_timeout(200);ok('only for looking' in cap(),'read: '+cap());v('k');v('d');pg.click('#panel [data-s]');s('spin');pg.wait_for_timeout(1700);ok('stands for' in pan(),'dreidel');s('dreidel');pg.click('#panel [data-x]');v('m');say('maoz' if shots else '');v('x');s('look');v('ok');pg.wait_for_selector('#panel [data-b]');s('end')
+        g(k);v('ok');say('neirot' if shots else '')
+        for i in range(k-1,0,-1):g(i);pg.wait_for_timeout(120)
+        s('lit')
+        if k>1:v('ok')
+        v('r');pg.wait_for_timeout(200);ok('only for looking' in cap(),'read: '+cap());v('k');v('d');pg.click('#panel [data-s]');s('spin');pg.wait_for_timeout(1700);ok('stands for' in pan(),'dreidel');s('dreidel');pg.click('#panel [data-x]');v('m');say('maoz' if shots else '');v('x');s('look');v('ok');pg.wait_for_selector('#panel [data-b]');s('end')
     pg.click('.nights [data-n="1"]');night(1);pg.click('#panel [data-a]');pg.wait_for_timeout(400);ok('second' in cap() or 'nightfall' in cap(),'next night: '+cap());pg.click('#menu');pg.wait_for_timeout(500)
     def again(k):
         pg.click('[data-yr]');pg.click(f'#who [data-w={who}]');pg.click(f'[data-y={k}]')

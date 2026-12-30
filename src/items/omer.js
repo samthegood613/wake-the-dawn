@@ -1,5 +1,5 @@
 /* ===== THE OMER: a few evenings out of forty-nine, and two that go wrong =====
-   From Sam's book 5.11. The Hebrew is from Sefaria, Siddur Ashkenaz (the Metsudah siddur) */
+   From Sam's book 5.11, checked against Peninei Halacha, Zemanim 2 and 3. The Hebrew is from Sefaria, Siddur Ashkenaz (the Metsudah siddur) */
 SAY.omer={n:'The bracha for the Omer',he:'ספירת העומר',en:'Before counting',ph:[B1,K1,['עַל סְפִירַת הָעֹמֶר','al sefirat ha’omer','about counting the Omer.']]};
 /* night: [Hebrew, transliteration, English] */
 const COUNT={1:['הַיּוֹם יוֹם אֶחָד בָּעֹמֶר','Hayom yom echad ba’omer','Today is one day of the Omer.'],
@@ -25,18 +25,18 @@ function omer(){const my=++run,gone=()=>my!==run;(async()=>{const gaps=[],me=()=
  const night=async(n,br,c)=>{cap(c);if(n>6){await weeks(n,gaps);if(gone())return}if(br)await sayIt('omer');if(gone())return;cap(br?'And now I count.':'I count, without the bracha.');await countIt(n,gaps)};
  /* the first night */
  eve();await until('omer','It’s the second night of Pesach, after nightfall. How do I count?','',[['sit','Sitting comfortably'],['st','Standing up']],'st',{sit:'I stand up to count the Omer.'});if(gone())return;
- await until('omer','What comes first?','',[['c','Count the day'],['b','Say the bracha']],'b',{c:'I say the bracha first, and then I count.'});if(gone())return;await night(1,1,'I’m counting from one, and there are forty-nine to go.');if(gone())return;
- await okay('One day. I’ve set my phone to remind me every evening.','','A week later');if(gone())return;
+ await until('omer','What comes first?','',[['c','Count the day'],['b','Say the bracha']],'b',{c:'I say the bracha first, and then I count.'});if(gone())return;await night(1,1,'I check the number, but I don’t say it before the bracha.');if(gone())return;
+ await okay('One day. I’ve set my phone to remind me every evening.',S.who==='w'?'Women don’t have to count the Omer. I’ve chosen to, and by Ashkenazi custom I may say the bracha.':'','A week later');if(gone())return;
  /* the eighth */
- await next(eve);if(gone())return;A.buzz();await night(8,1,'My phone reminds me. It’s the eighth night.');if(gone())return;await okay('I count the days, and the weeks too.','','The next morning');if(gone())return;
+ await next(eve);if(gone())return;A.buzz();await night(8,1,'My phone reminds me. I work out the number in my head, and I don’t say it before the bracha.');if(gone())return;await okay('I count the days, and the weeks too.','','The next morning');if(gone())return;
  /* forgot at night */
  await next(()=>{S.t=465;easel(1200,800,560,roomPic('living','')+me());Z=[640,470,620];shulFit()});if(gone())return;
  await until('omer','It’s morning, and I fell asleep last night without counting day nine. What now?','',[['b','Count now, with the bracha'],['n','Count now, without the bracha'],['x','Leave it until tonight']],'n',{b:'The bracha is for counting at night. In the day I count without it.',x:'I can still count today. Then I haven’t missed the day.'});if(gone())return;await night(9,0,'I can still count it today.');if(gone())return;
  await okay('I didn’t miss it after all.','','That evening');if(gone())return;await next(eve);if(gone())return;
- await until('omer','It’s the tenth night. Do I say the bracha tonight?','',[['y','Yes'],['n','No']],'y',{n:'I counted in the day, so I haven’t missed any. I carry on with the bracha.'});if(gone())return;await night(10,1,'The tenth night.');if(gone())return;await okay('Back to the usual way.','','A week later');if(gone())return;
+ await until('omer','It’s evening again. Do I say the bracha tonight?','',[['y','Yes'],['n','No']],'y',{n:'I counted in the day, so I haven’t missed any. I carry on with the bracha.'});if(gone())return;await night(10,1,'I work out tonight’s number in my head.');if(gone())return;await okay('Back to the usual way.','','A week later');if(gone())return;
  /* a whole day missed */
  gaps.push(17);await next(eve);if(gone())return;await until('omer','I was away, and I forgot day seventeen: all night, and all day too. It’s now the eighteenth night. What do I do?','',shuffle([['x','Stop counting this year'],['b','Carry on, with the bracha'],['n','Carry on, without the bracha']]),'n',{x:'I don’t give up. I carry on counting to the end.',b:'I missed a whole day, so I carry on without the bracha.'});if(gone())return;await night(18,0,'The eighteenth night.');if(gone())return;
- await okay('I’ve missed one, and I’m still counting.','','Two weeks later');if(gone())return;
+ await okay('I’ve missed one, and I’m still counting.','When I’m in shul, I listen to the chazan’s bracha and have in mind that it’s for me too.','Two weeks later');if(gone())return;
  /* Lag BaOmer */
  await next(()=>eve(1110));if(gone())return;await night(33,0,'The thirty-third night. It’s Lag BaOmer!');if(gone())return;
  await next(()=>{S.t=1185;easel(1190,898,560,bonfire());Z=[595,640,600];shulFit()});if(gone())return;A.noise(500,1.8,.2,0,.6);await okay('We light a bonfire on Lag BaOmer. On this day the plague among Rabbi Akiva’s students stopped.','I can treat the people around me with respect.','Two weeks later');if(gone())return;

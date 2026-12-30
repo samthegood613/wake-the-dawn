@@ -55,6 +55,7 @@ As of 30 December 2026.
 - The Rabbi's first drasha, two or three sentences on why we put up a mezuzah: "That's great re Mezuzah."
 - When to build it: "Then start building the rest, Chagim etc."
 - The search for chametz: "Never thought of it, love that!" He asked, "Bedikat chametz - candle or torch?" and "Does Rabbi Melamed approve both?" He does (Peninei Halacha, Pesach 4:5), so the player chooses.
+- Where the halachah comes from: "Remember to draw all halacha from Rabbi Melamed."
 - Kitniyot at the Sephardi seder: "Kitniyot they wouldn't eat and the game will let you take other food but not that."
 
 ## After playing it with testers · 30 December 2026

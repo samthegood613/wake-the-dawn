@@ -54,8 +54,8 @@ async function light8(n){const my=++run,gone=()=>my!==run,who=S.who;let q;S.t=12
  await until('chan','How many brachot do I say tonight?','',[['2','Two'],['3','Three']],n===1?'3':'2',{2:'There’s one more on the first night: Shehecheyanu.',3:'The third one, Shehecheyanu, is only for the first night.'});if(gone())return;
  await sayIt(n===1?'ner1':'ner');if(gone())return;
  /* the newest first, then to the right */
- const lit=new Set();c=n===1?'Now I light it.':'Which one do I light first?';while(lit.size<n){windowScene(n,lit,2,[...Array(n)].map((_,j)=>j+1).filter(i=>!lit.has(i)).map(i=>cupTP(i,n,1)).join(''));q=+await pickOne(c,'',[]);if(gone())return;if(q===n-lit.size){lit.add(q);A.noise(3000,.2,.08,0,.7);A.good(lit.size);c='And the next?'}else{A.no();c=lit.size?'I move to the right, one at a time.':'I light tonight’s new one first. It’s the one on the left.'}}
- windowScene(n,lit,2);A.dawn();await okay(n===1?'One small light, in my window.':'Each night there’s one more light.','','Say Haneirot Halalu');if(gone())return;await sayIt('neirot');if(gone())return;
+ const lit=new Set();c=n===1?'Now I light it.':'Which one do I light first?';while(lit.size<n){windowScene(n,lit,2,[...Array(n)].map((_,j)=>j+1).filter(i=>!lit.has(i)).map(i=>cupTP(i,n,1)).join(''));q=+await pickOne(c,'',[]);if(gone())return;if(q===n-lit.size){lit.add(q);A.noise(3000,.2,.08,0,.7);A.good(lit.size);if(lit.size===1){windowScene(n,lit,2);await okay(n===1?'One small light, in my window.':'The first one is lit. Now I start Haneirot Halalu.','','Say Haneirot Halalu');if(gone())return;await sayIt('neirot');if(gone())return}c='And the next?'}else{A.no();c=lit.size?'I move to the right, one at a time.':'I light tonight’s new one first. It’s the one on the left.'}}
+ windowScene(n,lit,2);A.dawn();if(n>1){await okay('Each night there’s one more light.','','Look at them');if(gone())return}
  LS.set('chan_'+who,n);
  /* while they burn */
  c='They need to burn for at least half an hour. What shall I do?';const left={m:'Sing Ma’oz Tzur',d:'Spin the dreidel',k:'Make doughnuts in the kitchen',r:'Read my book by their light'};

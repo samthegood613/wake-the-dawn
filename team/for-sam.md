@@ -8,7 +8,7 @@ One list of what is waiting for you. Claude keeps it up to date. Rulings go into
 | 6. Tefillin | Nothing from you yet. ChatGPT repaints Daniel from your photos, then you see the picture before it is used |
 
 ## Questions
-None at the moment.
+1. **When to say Al Netilat Yadayim in the morning.** The game dries the hands first and then says the bracha, as you asked. Rabbi Melamed says to say it straight after washing, before drying (Peninei Halacha, Tefillah 8:4). Suggested answer: follow Rabbi Melamed, so that the morning matches washing for bread.
 
 ## Later
 - The page from Rabbi Sacks's *Essays in Ethics* quotes two sentences, with credit. Sefaria shares the book for non-commercial use (CC BY-NC). If the game is ever sold, the publisher must be asked first.
