@@ -35,6 +35,9 @@ As of 30 December 2026.
 ## Waiting for Sam
 1. A final read of the Hebrew against a printed siddur.
 
+## For later
+- "When we get Daniel and Rachel married, we'll make it that sometimes they're in the one big bed and sometimes in two separate beds."
+
 ## Parked
 - The season, and matching the light to real times. Sam: don't worry about it for now.
 
