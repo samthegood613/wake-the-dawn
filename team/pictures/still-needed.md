@@ -64,3 +64,9 @@ After numbers 1 to 11. Same style and rules. The game has drawn stand-ins for th
 Not urgent. The game works without them.
 
 17b. THE MEN IN SHUL, from behind, in tefillin: the head strap round the hair with the knot at the base of the skull, straps down the front out of sight, left sleeve rolled up. The same men, sizes and poses as the ones in the game now, on flat pure green. Sam sees these before they are used.
+
+# Tu Bishvat (30 December)
+
+21. NOA'S KITCHEN TABLE ON TU BISHVAT, for `team/designs/tu-bishvat.md`. As rich as `originals/noa-purim-table.png`.
+   (a) Portrait, 1024 by 1536: late summer light, Noa (the same woman, hair covered or not exactly as in her other pictures) on the far side of a wooden table, smiling at me, with an empty wooden board in the middle of the table, about a third of the way up from the bottom. The kitchen behind her is the one in `originals/noa-three-interior-doorways.png`. No words.
+   (b) On flat pure green (#00FF00), each thing separate, seen from the same height as the table: a small bowl of dates; a bunch of purple grapes; three fresh figs, one cut open; two apples; a banana; a small bowl of green olives; a pomegranate, cut open.
