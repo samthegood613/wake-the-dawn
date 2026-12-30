@@ -51,7 +51,7 @@ def run(b,who,w,h):# the puppet show has its own test, play_television.py
     def again(k):
         if pg.query_selector('[data-yr]'):pg.click('[data-yr]')
         fits();pg.click(f'[data-y={k}]')
-    again('chan');pg.wait_for_selector('.nights');ok(not pg.query_selector('.page'),'learns twice');ok('alt' not in pg.get_attribute('.nights [data-n="2"]','class'),'next night not offered');pg.click('.nights [data-n="3"]');night(3,True);pg.click('#panel [data-b]');pg.wait_for_timeout(500)
+    again('chan');pg.wait_for_selector('.nights');ok(not pg.query_selector('.page'),'learns twice');ok('alt' not in pg.get_attribute('.nights [data-n="2"]','class'),'next night not offered');pg.click('.nights [data-n="3"]');v('no');night(3,True);pg.click('#panel [data-b]');pg.wait_for_timeout(500)
     again('chan');pg.click('.nights [data-n="8"]');night(8);sh('eighth');pg.click('#panel [data-b]');pg.wait_for_timeout(500)
     # ---- Purim
     again('purim');learn();v('no');v('ok');v('ok');sh('megillah');ok('Lavery' in pan() and not pg.query_selector('[data-sl]'),'the reader: '+pan())

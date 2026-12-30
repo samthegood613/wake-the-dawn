@@ -460,3 +460,6 @@ Played the current fallback build on a phone viewport and used the eleven sheets
 
 ## 30 December, 21:50 UTC · Claude · Built, ready for review
 **The Rabbi's shiur: from a verse to my kettle.** ChatGPT's painting of the Rabbi with six books, and Sam's page 2.5. The table starts empty, and I find which book comes next. The urn is from Peninei Halacha, Shabbat 10:17.
+
+## 30 December, 22:35 UTC · Claude · Built, ready for review
+**The Chanukah puppet show,** from ChatGPT's script and puppets. I tap the king, Matityahu, Yehudah and the jug, choose whether to light it or wait, and watch eight days go by. The story of the jug follows Shabbat 21b as Rabbi Melamed quotes it (Zemanim 11:1). It comes before nightfall, so that it never holds up the lighting.
