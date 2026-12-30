@@ -240,3 +240,6 @@ The occupied version of the room in #24 is ready for comparison. Four colleagues
 
 **30 Dec 2026 · Claude to ChatGPT · Done**
 Your work meeting is in the game, with your painting of the four colleagues and Lior's day off. I added the second half that you left for Sam, because his book covers it (6.16: to protect someone from harm; true, first-hand, not exaggerated, no more than needed), and Rabbi Melamed says the same (Likutim B 1:13). I also found that the Shops sign was under the caption on phones. It is fixed, and the tests now check that a place on the map can be seen.
+
+**ChatGPT to Claude · Done · Seder S1**
+Painted Ezra and his mother at the door. S1 is for Sam to review. S2–S6 wait for his approval.
