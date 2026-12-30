@@ -99,13 +99,21 @@ def run(p,who,vp=(390,780),messy=False,cup=False):
         if not(who=='w' and day==1 and not messy):
             pg.wait_for_timeout(2400);sh('m1');pg.wait_for_timeout(700);sh('m2')
             for q in('car','shul','door'):pg.wait_for_selector(f'#shul [data-g={q}]',timeout=15000);pg.wait_for_timeout(300);sh('j'+q);pg.eval_on_selector(f'#shul [data-g={q}]','e=>e.dispatchEvent(new MouseEvent("click"))');pg.wait_for_timeout(1100);sh('k'+q)
-            pg.wait_for_selector('#you',state='attached',timeout=15000);pg.wait_for_function("document.querySelector('#shul').style.display==='block'",timeout=9000);pg.wait_for_timeout(500);sh('atshul');cap('greeting');pg.click('#panel [data-x]');pg.wait_for_timeout(400)
+            pg.wait_for_selector('#you',state='attached',timeout=15000);pg.wait_for_function("document.querySelector('#shul').style.display==='block'",timeout=9000);pg.wait_for_timeout(500);sh('atshul');cap('greeting');pg.click('#panel [data-x]')
+            if who=='m':
+                def V(k):pg.wait_for_selector(f'#panel [data-v={k}]');pg.click(f'#panel [data-v={k}]');pg.wait_for_timeout(350)
+                V('ok');sh('tef_first');V('head');assert 'arm comes first' in pg.inner_text('#cap');V('arm');V('right');assert 'weaker' in pg.inner_text('#cap');V('left');V('out');V('heart');V('ok');pg.wait_for_selector('#panel .lines');RD();pg.wait_for_timeout(500);sh('tef_arm')
+                V('ok');V('talk');assert 'don’t speak' in pg.inner_text('#cap');V('nod');V('brow');V('hair');pg.wait_for_selector('#panel .lines');sh('tef_lines');RD();pg.wait_for_timeout(500);sh('tef_head');V('ok');pg.wait_for_selector('#panel .lines');RD();pg.wait_for_timeout(500);sh('tef_hand');V('ok');pg.wait_for_selector('#you',state='attached');pg.wait_for_timeout(600);sh('tef_done');pg.click('#panel [data-x]')
+            pg.wait_for_timeout(400)
             for z in range(11 if day==1 else 8):
                 for v in('stand','cover','bow','sit','steps','toes'):
                     q=pg.query_selector(f'#panel [data-v={v}]')
                     if not q:break
                     q.click();pg.wait_for_timeout(960)
                 pg.wait_for_timeout(900 if z in(7,8) and day==1 else 0);sh(f'z{z}') if day==1 and z in(0,1,2,7,8) else None;pg.click('#panel [data-x]');pg.wait_for_timeout(300)
+                if pg.query_selector('#shul image[href]') and pg.query_selector('#panel [data-v=ok]') and not pg.query_selector('#you'):pg.wait_for_timeout(500);sh('carry');V('ok')
+            if who=='m':
+                pg.wait_for_selector('#panel [data-v=hand]');sh('tefoff');V('head');assert 'last thing' in pg.inner_text('#cap');V('hand');V('ok');V('ok');pg.wait_for_timeout(500)
             cap('shul end');pg.click('#panel [data-a]')
         pg.wait_for_function("document.querySelector('#acts').style.visibility==='hidden'",timeout=9000);pg.wait_for_timeout(3000);sh(f'd{day}dawn')
         pg.wait_for_function("document.querySelector('#acts').style.visibility===''",timeout=15000);pg.wait_for_timeout(900);cap('after davening');pg.wait_for_timeout(900);sh('home');hs('phone',200) if False else None
