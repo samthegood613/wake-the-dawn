@@ -27,7 +27,7 @@ async function atShop(gone){
  const IN=[],trolley=()=>IN.map((d,i)=>{const[w,h]=META[d.g],H=[190,190,104,130][SHOP.indexOf(d)],W=H*w/h;return pic(d.g,[378,548,398,488][i]-W/2,[968,955,1008,1000][i]-H,W,H)}).join('')+(IN.length?pic('trol',250,790,...META.trol):''),
   scene1=()=>view('aisle',450,`<g>${trolley()}</g>`);
  const choose=packets(gone);
- scene1();await okay('Noa needs crackers, grape juice, cheese and sweets.','I’ll check each packet before it goes into the trolley.','Take a trolley');if(gone())return;
+ scene1();await okay('Noa needs crackers, grape juice, cheese and sweets.','','Take a trolley');if(gone())return;
  for(const d of SHOP){cap(IN.length?`${IN.length} of 4 in the trolley.`:'');const q=await choose(d);if(gone())return;IN.push(d);scene1();lookAt(450,820,1000);
   await okay(q[2]==='sun'?'The orange sun is in the guide. The Beth Din approves it.':`I found the Beth Din’s stamp on the ${d.n}.`,`${IN.length} of 4 in the trolley.`,IN.length<4?`Find the ${SHOP[IN.length].n}`:'Pay and go');if(gone())return}
  A.tone(988,.1,.08);A.tone(1319,.2,.07,.12);

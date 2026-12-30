@@ -19,7 +19,7 @@ function megLine(k,gone){return new Promise(done=>{const w=MEG[k][0].split(' '),
   sp[i].className='on';if(!pace)A.tone([262,294,330,294][i%4],.4,.05,0,'triangle');if(w[i][0]==='*'){at=1;sp[i].className='on hm';b.classList.add('now');tm=setTimeout(()=>{if(at&&b.isConnected&&!gone())cap('That’s Haman’s name! I shake the gragger.')},2600)}else tm=setTimeout(step,pace?pace*w[i].length:LS.get('slow',0)?1150:560)};
  const sl=$('#panel [data-sl]'),lab=()=>sl.textContent=LS.get('slow',0)?'Read at the usual pace':'Read more slowly';if(sl){lab();sl.onclick=()=>{LS.set('slow',LS.get('slow',0)?0:1);A.tick();lab()}}
  b.onclick=()=>{if(shakes)return;if(!at){A.no();return cap('Not yet. We all want to hear every word.','I make a noise only at Haman’s name.')}
-  shakes=true;at=0;clearTimeout(tm);b.classList.remove('now');b.classList.add('sh');for(let q=0;q<11;q++)A.noise(1700,.05,.28,q*.085,3);tm=setTimeout(()=>{if(!b.isConnected)return;b.classList.remove('sh');shakes=false;cap('And quiet again, so that we hear the next word.');tm=setTimeout(step,500)},1050)};
+  shakes=true;at=0;clearTimeout(tm);b.classList.remove('now');b.classList.add('sh');for(let q=0;q<11;q++)A.noise(1700,.05,.28,q*.085,3);tm=setTimeout(()=>{if(!b.isConnected)return;b.classList.remove('sh');shakes=false;cap('And quiet again.');tm=setTimeout(step,500)},1050)};
  tm=setTimeout(step,900)})}
 const noaPic=(n,crown)=>{const[w,h]=META['noa'+n],W=600*w/h,x={1:385,2:345,3:420}[n],cx={1:x+W*.6,3:x+W*.47}[n];return pic('noa'+n,x,640,W,600)+(crown?`<g transform="translate(${cx} 652) rotate(4)"><path d="M-36 8L-42 -34L-20 -14L0 -44L20 -14L42 -34L36 8Q0 16 -36 8z" fill="#e9bf55" stroke="#4a2c14" stroke-width="4" stroke-linejoin="round"/><circle cy="-6" r="6" fill="#b8455a" stroke="#4a2c14" stroke-width="2.5"/><circle cx="-22" cy="-4" r="4" fill="#5b86b5" stroke="#4a2c14" stroke-width="2"/><circle cx="22" cy="-4" r="4" fill="#5b86b5" stroke="#4a2c14" stroke-width="2"/></g>`:'')};
 /* the parcel: at least two kinds of food, ready to eat */
@@ -37,7 +37,7 @@ function purim(){const my=++run,gone=()=>my!==run;(async()=>{let q;const read=as
  /* the night */
  S.t=1165;shulView(1);await okay('It’s Purim night. Everyone has come to hear the Megillah.','Tonight they’ll read the whole Megillah. I’ll follow a few lines here.','Sit down and listen');if(gone())return;
  await okay('The reader says three brachot for all of us: for the Megillah, for the miracles, and for reaching this day.','','Amen');if(gone())return;A.good(2);
- cap('I follow along. When I hear Haman’s name, I shake the gragger.');await read(['crown','angry','plan','esther','light']);if(gone())return;
+ cap('I follow along, with my gragger ready.');await read(['crown','angry','plan','esther','light']);if(gone())return;
  await until('purim','That was the whole story. Have I finished with the Megillah?','',[['y','Yes, I’ve heard it'],['n','No, I’ll hear it again by day']],'n',{y:'Not yet. I hear it at night, and again by day.'});if(gone())return;
  /* the day */
  $('#fade').style.opacity=1;await wait(700);if(gone())return;S.t=510;shulView();$('#fade').style.opacity=0;cap('Purim morning. We read it all again, after Shacharit.');await read(['plan','light']);if(gone())return;
