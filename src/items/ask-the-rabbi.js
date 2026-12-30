@@ -1,0 +1,12 @@
+/* ===== ASK THE RABBI: a milk spoon in the meat pot. From Sam's book, 6.13 =====
+   The game never says what the answer is. f.stir means both are put aside; the message to the Rabbi is ASKS.rabbi */
+const soup=()=>F().stir?['Write to my Rabbi','About the pot and the spoon']:['Make chicken soup for supper','In my kitchen'];
+const aside=()=>F().stir?im('k_spoon_b',2533+322,436,50,56,'','transform:rotate(38deg)')+im('k_pot_r',2533+892,440,78,52):'';
+const ASIDE=()=>cap(answered('rabbi')?'I’m leaving these where they are until I’ve spoken to my Rabbi.':'I’ve put these aside. I still need to write to my Rabbi.');
+function stir(){if(F().stir)return phone('rabbi');fast=true;walk(3240,()=>{fast=false;soupPot()})}
+function soupPot(){const WHY=['Rinsing the spoon doesn’t answer the question. First I need to stop.','I don’t throw anything away before I’ve asked my Rabbi.'],moved=new Set();
+ panel(`<h2>Chicken soup</h2><div class="big soup"><svg viewBox="0 0 360 190" role="img" aria-label="A pot with a red mark, and a wooden spoon with a blue mark"><defs><clipPath id="cS"><rect width="360" height="190" rx="18"/></clipPath></defs><g clip-path="url(#cS)"><image href="${IMG.view}" x="250" y="-70" width="190" height="190" preserveAspectRatio="xMidYMid slice"/><image href="${IMG.kit}" x="-610" y="-697" width="2160" height="1440"/><g data-m="pot"><image href="${IMG.k_pot_r}" x="112" y="62" width="168" height="112"/></g><g data-m="spoon"><image href="${IMG.k_spoon_b}" x="66" y="66" width="104" height="116" transform="rotate(14 118 124)"/></g></g></svg></div><p id="wt">I’ve just stirred my hot soup, and now I see the spoon. Blue is for milk. This is my meat pot. What do I do first?</p><div class="list" id="sq">${shuffle([['Rinse the spoon and carry on',0],['Throw everything away',1],['Stop, and put both aside',2]]).map(q=>`<button class="btn alt" data-q="${q[1]}">${q[0]}</button>`).join('')}</div>`,null,1);
+ on('[data-q]',b=>{const q=+b.dataset.q;if(q<2){A.no();helped('rabbi');shake(b);b.disabled=true;b.style.opacity=.45;$('#wt').textContent=WHY[q];return}
+  A.tick();$('#sq').remove();$('#wt').textContent='I’ll put each one aside. Tap the spoon, and tap the pot.';$('#panel .soup').classList.add('mv');
+  on('[data-m]',async g=>{const m=g.dataset.m;if(moved.has(m))return;moved.add(m);A.cloth();g.style.transform=`translate(${m==='pot'?84:-62}px,0)`;if(moved.size<2)return;
+   F().stir=1;save();$('#wt').textContent='Now I’ll ask my Rabbi.';$('#panel .cl')?.remove();await wait(1100);shut();objects();hots();phone('rabbi')})})}
