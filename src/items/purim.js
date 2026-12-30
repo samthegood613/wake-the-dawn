@@ -2,7 +2,7 @@
    From Sam's book 5.6. The verses are Esther 2:17, 3:5, 3:6, 7:6 and 8:16 (Sefaria, Tanach with Nikkud).
    The reading is Rabbi Hillel Ḥayyim Lavery-Yisraëli's (audio/README.md): keep his credit on the first line.
    Al Hanissim is from Sefaria, Daat Siddur Ashkenaz */
-SAY.hanis={n:'Al Hanissim, for Purim',he:'על הניסים',en:'In bentching',part:'These are the first lines of the part for Purim.',ph:[['בִּימֵי מָרְדְּכַי וְאֶסְתֵּר בְּשׁוּשַׁן הַבִּירָה','Bimei Mordechai ve’Esther beShushan habirah','In the days of Mordechai and Esther, in Shushan the capital,'],['כְּשֶׁעָמַד עֲלֵיהֶם הָמָן הָרָשָׁע','keshe’amad aleihem Haman harasha','when the wicked Haman rose up against them …'],['וְאַתָּה בְּרַחֲמֶיךָ הָרַבִּים, הֵפַרְתָּ אֶת עֲצָתוֹ','ve’atah berachamecha harabim, hefarta et atzato','And You, in Your great mercy, upset his plan.']]};
+SAY.hanis={n:'Al Hanissim, for Purim',he:'על הניסים',en:'In bentching',part:'These are the first lines of the part for Purim.',ph:[['בִּימֵי מָרְדְּכַי וְאֶסְתֵּר בְּשׁוּשַׁן הַבִּירָה','Bimei Mordechai ve’Ester beShushan habirah','In the days of Mordechai and Esther, in Shushan the capital,'],['כְּשֶׁעָמַד עֲלֵיהֶם הָמָן הָרָשָׁע','keshe’amad aleihem Haman harasha','when the wicked Haman rose up against them …'],['וְאַתָּה בְּרַחֲמֶיךָ הָרַבִּים, הֵפַרְתָּ אֶת עֲצָתוֹ','ve’atah berachamecha harabim, hefarta et atzato','And You, in Your great mercy, upset his plan.']]};
 /* he: the words the reader says. A word marked * is Haman's name */
 const MEG={crown:['וַיָּשֶׂם כֶּתֶר מַלְכוּת בְּרֹאשָׁהּ וַיַּמְלִיכֶהָ תַּחַת וַשְׁתִּי','The king put the royal crown on Esther’s head, and made her queen instead of Vashti.'],
  angry:['וַיַּרְא *הָמָן כִּי אֵין מָרְדֳּכַי כֹּרֵעַ וּמִשְׁתַּחֲוֶה לוֹ וַיִּמָּלֵא *הָמָן חֵמָה','Haman saw that Mordechai would not bow down to him, and he was filled with anger.'],
@@ -35,9 +35,10 @@ YEAR.purim={n:'Purim',s:'The four mitzvot',b:'Shulchan Aruch',src:'Orach Chaim 6
   {h:'The meal',t:['We eat a festive meal with bread, meat and wine. It usually starts in the afternoon.','The giving and the meal are on Purim day, not at night.']}],go:purim};
 function purim(){const my=++run,gone=()=>my!==run;(async()=>{let q;const read=async ks=>{for(const k of ks){await megLine(k,gone);if(gone())return}};
  /* the night */
+ S.tv=0;S.t=1065;await onTelevision('There’s a puppet show for Purim this evening.',estherShow,'Go to shul',gone);if(gone())return;
  S.t=1165;shulView(1);await okay('It’s Purim night. Everyone has come to hear the Megillah.','Tonight they’ll read the whole Megillah. I’ll follow a few lines here.','Sit down and listen');if(gone())return;
  await okay('The reader says three brachot for all of us: for the Megillah, for the miracles, and for reaching this day.','','Amen');if(gone())return;A.good(2);
- cap('I follow along, with my gragger ready.');await read(['crown','angry','plan','esther','light']);if(gone())return;
+ cap('I follow along, with my gragger ready.');await read(['crown','angry','plan']);if(gone())return;if(S.tv)cap('This is where she tells the king, as in the puppet show.');await read(['esther','light']);if(gone())return;
  await until('purim','That was the whole story. Have I finished with the Megillah?','',[['y','Yes, I’ve heard it'],['n','No, I’ll hear it again by day']],'n',{y:'Not yet. I hear it at night, and again by day.'});if(gone())return;
  /* the day */
  $('#fade').style.opacity=1;await wait(700);if(gone())return;S.t=510;shulView();$('#fade').style.opacity=0;cap('Purim morning. We read it all again, after Shacharit.');await read(['plan','light']);if(gone())return;

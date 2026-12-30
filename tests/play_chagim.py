@@ -2,7 +2,7 @@ import sys,os
 from playwright.sync_api import sync_playwright
 # plays the chagim: Chanukah on the first, third and eighth nights, Purim, the night before Pesach, the seder and the Omer.
 # python3 tests/play_chagim.py m,390,780 w,360,640
-def run(b,who,w,h):
+def run(b,who,w,h):# the puppet show has its own test, play_television.py
     t=f'c_{who}{w}';er=[];n=[0]
     c=b.new_context(viewport={'width':w,'height':h},has_touch=True,is_mobile=True);pg=c.new_page();pg.set_default_timeout(9000);pg.on('pageerror',lambda e:er.append(str(e)[:300]));pg.route('**/fonts.*/**',lambda r:r.abort())
     pg.goto('file://'+os.path.abspath('index.html'));pg.wait_for_selector('#who [data-w]')
@@ -54,7 +54,7 @@ def run(b,who,w,h):
     again('chan');pg.wait_for_selector('.nights');ok(not pg.query_selector('.page'),'learns twice');ok('alt' not in pg.get_attribute('.nights [data-n="2"]','class'),'next night not offered');pg.click('.nights [data-n="3"]');night(3,True);pg.click('#panel [data-b]');pg.wait_for_timeout(500)
     again('chan');pg.click('.nights [data-n="8"]');night(8);sh('eighth');pg.click('#panel [data-b]');pg.wait_for_timeout(500)
     # ---- Purim
-    again('purim');learn();v('ok');v('ok');sh('megillah');ok('Lavery' in pan() and not pg.query_selector('[data-sl]'),'the reader: '+pan())
+    again('purim');learn();v('no');v('ok');v('ok');sh('megillah');ok('Lavery' in pan() and not pg.query_selector('[data-sl]'),'the reader: '+pan())
     def read(ls,early=False):
         for k,hs in enumerate(ls):
             pg.wait_for_selector('#panel .grg',state='visible');

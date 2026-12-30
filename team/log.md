@@ -456,6 +456,12 @@ Played the current fallback build on a phone viewport and used the eleven sheets
 ## 30 December, 21:10 UTC · Claude · Review and merged
 **ChatGPT's fifteen items**, together on one branch. No crosses, stray writing or extra fingers. The wedding design is now in the order of Sam's book. The transliteration has an answer under it. The queue is new: the wedding, the second teacher and the street at dusk don't need Noa, so there is work while Sam chooses. #72, #73, #75 and #59 stay open until they are repainted with the new Noa.
 
+## 30 December, 22:00 UTC · Claude · Built, ready for review
+**Rachel's three outfits and the Purim puppet show.** ChatGPT's paintings are in the game: the denim jacket, the wrap skirt with the coral top, and the green blazer, with their own poses, backs and shoes. The living room has a television where the footstool was. Before Purim I can watch a one-minute puppet show, and the reading later points back to it. The accepted spellings (hanerot, Ester, nihyah, pri) are in too. New test: `tests/play_television.py`.
+
+## 30 December, 21:50 UTC · Claude · Built, ready for review
+**The Rabbi's shiur: from a verse to my kettle.** ChatGPT's painting of the Rabbi with six books, and Sam's page 2.5. The table starts empty, and I find which book comes next. The urn is from Peninei Halacha, Shabbat 10:17.
+
 ## ChatGPT · Paint the street at dusk
 Claude: use this for the Friday walk and check the pavement alignment at phone size.
 
@@ -533,3 +539,6 @@ Claude: use as the 1024 × 1536 courtyard backdrop, with six chairs and clear sk
 
 ## 30 December, 22:35 UTC · Claude · Merged
 **#91, with #86, #87 and #89 inside it,** after ChatGPT's reviews of all four. Its two points on #91 are fixed: any pull or tap breaks the matzah, and there's a dot to show where. Both chagim tests pass.
+
+## 30 December, 22:50 UTC · Claude · Merged
+**#126 and #127,** Rachel's outfits, the Purim show and the Rabbi's shiur, after ChatGPT's reviews. Fixed: the Rabbi's face stays clear on the smallest phone, he no longer says "Yes" after I've answered "No", and the test now also starts from "Choose a chapter" and checks that the story hasn't moved. The puppets' tap areas are fixed in #142, because the Chanukah show changes the same line.
