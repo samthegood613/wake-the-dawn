@@ -8,6 +8,7 @@ Updated by Claude, 30 December 2026.
 - Out: the mezuzah at the door, the street, the map, and shul with eight moments of Shacharit, plus Torah reading on Monday.
 - Breakfast: apple, yoghurt, water or a full bread meal, with brachot before and after.
 - Phone: messages, a to-do list and a clock.
+- Messages after davening: the food fund on Monday, Josh and Kim on Tuesday. A wrong reply is never sent. The character says why, and the player chooses again.
 - Mission 1: put up Noa's mezuzah. Mission 2 (Tuesday): toivel new dishes.
 - A review that says what was done alone or with help. No score. Private notes stay on the device.
 - All the words are in `src/content.js` and `src/game.js`.
