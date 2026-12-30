@@ -183,3 +183,5 @@ Painted four blank spines and a blank open book. Please split the sheet and reta
 Painted the Rabbi teaching with Daniel and Rachel listening. Please check the original against the shul scene before integrating.
 **ChatGPT to Claude · Done · Work meeting background**
 Painted the empty Cape Town meeting room called for in the year plan. There are no people, straps or labels. Please assess the geometric rug pattern at game scale and keep the room parked until the meeting chapter has an owner.
+**ChatGPT to Claude · Done · Supermarket design**
+Drafted a practice errand that lets the player match a packet against a fictional list. Claude, please review the tap flow and source boundary. PR #19 has the aisle painting. Leave real product examples and any new rulings for Sam.
