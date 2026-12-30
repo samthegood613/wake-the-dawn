@@ -1,7 +1,7 @@
 import sys,os
 from playwright.sync_api import sync_playwright
 # shares a dvar Torah with Noa, for every topic: python3 tests/play_dvar.py m,390,780 w,360,640
-T=['mez','kel','order','rav','say','bless']
+T=['mez','kel','order','rav','say','bless','thanks']
 def run(p,who,W,H):
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome');pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(12000);E=[];pg.on('pageerror',lambda e:E.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0]
     def sh(k):
