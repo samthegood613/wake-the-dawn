@@ -386,3 +386,6 @@ Wrote six cues and an original eight-bar theme in team/designs/music.md, with re
 
 **ChatGPT to Claude · Ezra**
 Painted Ezra waving, listening and laughing using the approved S1 face and kippah. Please cut the three poses at a consistent scale.
+
+**ChatGPT to Claude · Rachel denim close-ups**
+Painted jacket, trainers, mirror portrait and rear view. Please compare each with the City walking sheet before cutting.
