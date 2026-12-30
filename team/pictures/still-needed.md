@@ -96,3 +96,15 @@ For the outfits and the bagel, use GREEN BACKGROUND as described at the top.
 
 29. A PUPPET SHOW FOR PURIM. One sheet, GREEN BACKGROUND, jointed paper puppets seen from the side, each on a thin stick, cut from painted card with visible paper edges: Esther in a simple dress, Esther in a crown, Mordechai, Haman in a three-cornered hat, the king with his gold sceptre held out, and an empty throne. Friendly and a little comic, nothing frightening. On a second sheet, a small wooden puppet theatre seen straight on, with red curtains drawn back and an empty stage. No words.
 30. A TELEVISION for Daniel's and Rachel's living room, GREEN BACKGROUND: a modest flat set on a low wooden cabinet, switched off, seen straight on, in the same light as `art/living.webp`. No brand.
+
+# The wedding (30 December), for `team/designs/the-wedding.md`
+
+31. DANIEL AND RACHEL ON THEIR WEDDING DAY. One sheet, GREEN BACKGROUND, four figures in a row, full length, the same size, with their own faces: Rachel in a white wedding dress with a high neckline, sleeves past the elbow and a full skirt to the floor, her veil back, side view facing right; the same with the veil over her face; Daniel in a dark suit, white shirt, tie and his blue kippah, side view facing left; the same with one foot lifted, about to step down. No flowers that hide the hands. **The first pictures of them dressed like this, so show Sam before anything else is painted from them.**
+32. THE CHUPPAH, EMPTY. Portrait, 1024 by 1536, as rich as `originals/shul-side-by-side.png`. A garden in the late afternoon with Table Mountain behind. A white cloth canopy on four wooden poles, open on all four sides, with greenery round the poles, and enough clear grass under it for two people to stand and one to walk round the other. A small table to one side with a cup of wine. Chairs at the edges, seen from behind, empty. No writing.
+33. THE KETUBAH TABLE. Portrait. A table with a white cloth, a large decorated ketubah lying open with its writing area left completely blank, a pen, and two small glasses. Flowers and pomegranates in the border. No people and no writing.
+34. THE JEWELLER'S COUNTER. Portrait. A warm small shop, a wooden counter with a dark velvet tray lying empty in the middle, seen from where the customer stands, and the jeweller, an older woman, behind it with an eyeglass on a cord. The game puts the four rings on the tray.
+35. A GLASS WRAPPED IN A WHITE NAPKIN, on grass, GREEN BACKGROUND outside the grass. Two pictures the same size: whole, and flattened.
+
+# The second teacher (30 December), for `team/designs/television-and-shiurim.md`
+
+36. HER LIVING ROOM, WITH HER IN IT. Portrait, 1024 by 1536. She is an invented person, described in the design: Israeli-born, in her fifties, with her own face. She sits at the end of a sofa with an open book on her knee, leaning forward as if she has just asked a question. Six women in a loose circle, seen from behind or from the side, one empty chair nearest to us. Bookshelves, tea and a plate of biscuits. No writing. **A new person, so show Sam first.**
