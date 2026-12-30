@@ -29,4 +29,8 @@ for n,q in zip(('pp_est','pp_queen','pp_mord','pp_haman','pp_king','pp_throne'),
 a=key('originals/chanukah-paper-puppets.png');c,l,st,_=cv2.connectedComponentsWithStats((a[...,3]>90).astype('uint8'));I=sorted([i for i in range(1,c) if st[i,4]>4000],key=lambda i:st[i,0]);assert len(I)==6,len(I)
 for n,i,h in zip(('pp_yeh','pp_mat','pp_greek','pp_sol','pp_jug','pp_men'),I,(440,440,440,440,260,440)):
     x,y,w,H=st[i,:4];q=a[y:y+H,x:x+w].copy();q[l[y:y+H,x:x+w]!=i]=0;wide=(q[...,3]>90).sum(1);foot=np.where(wide>30)[0].max()/H;save(n,big(q,h),82);print(n,m[n],'foot',round(foot,3))
+# the Pesach puppets, in two rows of three
+a=key('originals/pesach-paper-puppets.png');c,l,st,_=cv2.connectedComponentsWithStats((a[...,3]>90).astype('uint8'));I=sorted([i for i in range(1,c) if st[i,4]>4000],key=lambda i:(st[i,1]>a.shape[0]*.45,st[i,0]));assert len(I)==6,len(I)
+for n,i,h in zip(('pp_mosh','pp_mir','pp_phar','pp_bas','pp_frog','pp_dough'),I,(440,400,440,320,300,300)):
+    x,y,w,H=st[i,:4];q=a[y:y+H,x:x+w].copy();q[l[y:y+H,x:x+w]!=i]=0;wide=(q[...,3]>90).sum(1);foot=np.where(wide>45)[0].max()/H;save(n,big(q,h),82);print(n,m[n],'foot',round(foot,3))
 json.dump(m,open('art/meta.json','w'),separators=(',',':'))
