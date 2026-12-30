@@ -1,0 +1,52 @@
+/* ===== PURIM: the four mitzvot, from nightfall to the afternoon =====
+   From Sam's book 5.6. The verses are Esther 2:17, 3:5, 3:6, 7:6 and 8:16 (Sefaria, Tanach with Nikkud).
+   Al Hanissim is from Sefaria, Daat Siddur Ashkenaz */
+SAY.hanis={n:'Al Hanissim, for Purim',he:'על הניסים',en:'In bentching',part:'These are the first lines of the part for Purim.',ph:[['בִּימֵי מָרְדְּכַי וְאֶסְתֵּר בְּשׁוּשַׁן הַבִּירָה','Bimei Mordechai ve’Esther beShushan habirah','In the days of Mordechai and Esther, in Shushan the capital,'],['כְּשֶׁעָמַד עֲלֵיהֶם הָמָן הָרָשָׁע','keshe’amad aleihem Haman harasha','when the wicked Haman rose up against them …'],['וְאַתָּה בְּרַחֲמֶיךָ הָרַבִּים, הֵפַרְתָּ אֶת עֲצָתוֹ','ve’atah berachamecha harabim, hefarta et atzato','And You, in Your great mercy, upset his plan.']]};
+/* he: the words the reader says. A word marked * is Haman's name */
+const MEG={crown:['וַיָּשֶׂם כֶּתֶר מַלְכוּת בְּרֹאשָׁהּ וַיַּמְלִיכֶהָ תַּחַת וַשְׁתִּי','The king put the royal crown on Esther’s head, and made her queen instead of Vashti.'],
+ angry:['וַיַּרְא *הָמָן כִּי אֵין מָרְדֳּכַי כֹּרֵעַ וּמִשְׁתַּחֲוֶה לוֹ וַיִּמָּלֵא *הָמָן חֵמָה','Haman saw that Mordechai would not bow down to him, and he was filled with anger.'],
+ plan:['וַיְבַקֵּשׁ *הָמָן לְהַשְׁמִיד אֶת כָּל הַיְּהוּדִים','Haman wanted to destroy all the Jews.'],
+ esther:['וַתֹּאמֶר אֶסְתֵּר אִישׁ צַר וְאוֹיֵב *הָמָן הָרָע הַזֶּה','Esther said, “An enemy who hates us: this wicked Haman!”'],
+ light:['לַיְּהוּדִים הָיְתָה אוֹרָה וְשִׂמְחָה וְשָׂשֹׂן וִיקָר','The Jews had light and gladness, joy and honour.']};
+const shulView=(night)=>{easel(1200,800,S.who==='w'?600:460,shulInner(S.who,F().out||'')+(night?'<rect x="-50" y="-50" width="1300" height="1000" fill="#0c1545" opacity=".36"/>':''));$$('#shul .bk').forEach(e=>e.setAttribute('class','bk po-sit'));Z=[S.who==='w'?600:480,600,400];shulFit()};
+/* one line of the Megillah. The reader stops at Haman's name until I've made my noise, and then goes on */
+function megLine(k,gone){return new Promise(done=>{const w=MEG[k][0].split(' ');let i=-1,at=0,shakes=false,tm;
+ panel(`<p class="he meg">${w.map(q=>`<span>${q.replace('*','')}</span>`).join(' ')}</p><p class="soft" style="text-align:center;margin:4px 0 0">${MEG[k][1]}</p><button class="grg" aria-label="Shake the gragger"><img src="${IMG.o_gragger}" alt=""></button><div class="mgf"></div>`,0);document.body.className='pan sh';shulFit();
+ const sp=$$('#panel .meg span'),b=$('#panel .grg'),step=()=>{if(gone()||!b.isConnected)return;i++;if(i>=w.length){b.style.display='none';$('#panel .mgf').innerHTML='<button class="btn" data-n>Go on</button>';return on('[data-n]',()=>{$('#panel').innerHTML='';done()})}
+  sp[i].className='on';A.tone([262,294,330,294][i%4],.4,.05,0,'triangle');if(w[i][0]==='*'){at=1;sp[i].className='on hm';b.classList.add('now');tm=setTimeout(()=>{if(at&&b.isConnected&&!gone())cap('That’s Haman’s name! I shake the gragger.')},2600)}else tm=setTimeout(step,560)};
+ b.onclick=()=>{if(shakes)return;if(!at){A.no();return cap('Not yet. We all want to hear every word.','I make a noise only at Haman’s name.')}
+  shakes=true;at=0;clearTimeout(tm);b.classList.remove('now');b.classList.add('sh');for(let q=0;q<11;q++)A.noise(1700,.05,.28,q*.085,3);tm=setTimeout(()=>{if(!b.isConnected)return;b.classList.remove('sh');shakes=false;cap('And quiet again, so that we hear the next word.');tm=setTimeout(step,500)},1050)};
+ tm=setTimeout(step,900)})}
+const noaPic=(n,crown)=>{const[w,h]=META['noa'+n],W=600*w/h,x={1:385,2:345,3:420}[n],cx={1:x+W*.6,3:x+W*.47}[n];return pic('noa'+n,x,640,W,600)+(crown?`<g transform="translate(${cx} 652) rotate(4)"><path d="M-36 8L-42 -34L-20 -14L0 -44L20 -14L42 -34L36 8Q0 16 -36 8z" fill="#e9bf55" stroke="#4a2c14" stroke-width="4" stroke-linejoin="round"/><circle cy="-6" r="6" fill="#b8455a" stroke="#4a2c14" stroke-width="2.5"/><circle cx="-22" cy="-4" r="4" fill="#5b86b5" stroke="#4a2c14" stroke-width="2"/><circle cx="22" cy="-4" r="4" fill="#5b86b5" stroke="#4a2c14" stroke-width="2"/></g>`:'')};
+/* the parcel: at least two kinds of food, ready to eat */
+const HAMAN='<svg viewBox="0 0 100 90"><path d="M50 8Q60 8 90 66Q92 82 78 82H22Q8 82 10 66Q40 8 50 8z" fill="#dca457" stroke="#5a3416" stroke-width="4" stroke-linejoin="round"/><path d="M50 34L68 66H32z" fill="#4c2036" stroke="#5a3416" stroke-width="3" stroke-linejoin="round"/><path d="M50 14L50 34M84 74L68 66M16 74L32 66" stroke="#a8702e" stroke-width="3"/></svg>',SPUD='<svg viewBox="0 0 100 90"><g stroke="#4c301a" stroke-width="4"><path d="M10 52q2 -28 30 -26q26 4 24 26q-4 24 -28 22q-26 0 -26 -22z" fill="#c39a63"/><path d="M46 60q4 -24 26 -20q22 6 18 26q-6 18 -24 16q-20 -2 -20 -22z" fill="#b1844d"/></g><path d="M24 44l4 3M44 38l4 2M34 62l4 -2M66 54l4 3M78 66l3 -3" stroke="#6b4526" stroke-width="3" stroke-linecap="round"/></svg>';
+function parcel(){const IT=[['ham','Hamantaschen',HAMAN],['apple','An apple',`<img src="${IMG.ap0}" alt="">`],['yo','Yoghurt',`<img src="${IMG.yo0}" alt="">`],['spud','Raw potatoes',SPUD],['toast','Toast',`<img src="${IMG.o_toast}" alt="">`],['scarf','A scarf',`<img src="${IMG.o_scarf}" alt="">`]],in1=new Set();
+ return new Promise(f=>{const draw=()=>{panel(`<h2>A parcel for Noa</h2><div class="prc">${IT.map(q=>`<button data-k="${q[0]}" class="${in1.has(q[0])?'in':''}" aria-pressed="${in1.has(q[0])}">${q[2]}<span>${q[1]}</span></button>`).join('')}</div><button class="btn" data-go>Close the parcel</button>`,0);document.body.className='pan sh';
+  on('[data-k]',b=>{const k=b.dataset.k;A.tick();in1.has(k)?in1.delete(k):in1.add(k);draw()});
+  on('[data-go]',()=>{const why=in1.has('spud')?'Noa would have to cook the potatoes. I send food that’s ready to eat.':in1.has('scarf')?'It’s a kind present, but this mitzvah is food.':in1.size<2?'I need at least two kinds of food.':'';if(why){A.no();return cap(why)}A.good(3);$('#panel').innerHTML='';f([...in1].map(k=>IT.find(q=>q[0]===k)[1].toLowerCase()))})};draw()})}
+
+YEAR.purim={n:'Purim',s:'The four mitzvot',b:'Shulchan Aruch',src:'Orach Chaim 687 to 695',c:'#2c4a7c',p:[
+  {h:'The Megillah',t:['I hear Megillat Esther read from a kosher scroll, at night and again by day.','I need to hear every word. Men and women are equally obligated.']},
+  {h:'Two kinds of giving',t:['I send at least two kinds of ready-to-eat food to at least one friend.','I give at least one gift to each of at least two poor people, enough for a meal.']},
+  {h:'The meal',t:['We eat a festive meal with bread, meat and wine. It usually starts in the afternoon.','The giving and the meal are on Purim day, not at night.']}],go:purim};
+function purim(){const my=++run,gone=()=>my!==run;(async()=>{let q;const read=async ks=>{for(const k of ks){await megLine(k,gone);if(gone())return}};
+ /* the night */
+ S.t=1165;shulView(1);await okay('It’s Purim night. Everyone has come to hear the Megillah.','We hear all of it. In this game I’ll follow a few of its lines.','Sit down and listen');if(gone())return;
+ await okay('The reader says three brachot for all of us: for the Megillah, for the miracles, and for reaching this day.','','Amen');if(gone())return;A.good(2);
+ cap('I follow along. When I hear Haman’s name, I shake the gragger.');await read(['crown','angry','plan','esther','light']);if(gone())return;
+ await until('purim','That was the whole story. Have I finished with the Megillah?','',[['y','Yes, I’ve heard it'],['n','No, I’ll hear it again by day']],'n',{y:'Not yet. I hear it at night, and again by day.'});if(gone())return;
+ /* the day */
+ $('#fade').style.opacity=1;await wait(700);if(gone())return;S.t=510;shulView();$('#fade').style.opacity=0;cap('Purim morning. We read it all again, after Shacharit.');await read(['plan','light']);if(gone())return;
+ const left={food:'Send food to a friend',poor:'Give to people who are poor'};let c='I’ve heard the Megillah twice. What next?',sent='';S.t=600;
+ while(Object.keys(left).length){easel(1200,800,560,roomPic('living',''));q=await pickOne(c,'',[...Object.entries(left),['meal','Sit down to the meal']]);if(gone())return;
+  if(q==='meal'){c='The meal is this afternoon. I’ll do my giving first.';continue}delete left[q];
+  if(q==='food'){cap('What shall I put in it?');const p=await parcel();if(gone())return;sent=p.length>1?p.slice(0,-1).join(', ')+' and '+p[p.length-1]:p[0];
+   view('noadoor',450,`<g id="noa">${noaPic(1,1)}</g>`);lookAt(450,860,1000);await okay('Noa: “Happy Purim! I’m Queen Esther. Can you tell?”','','Happy Purim! This is for you');if(gone())return;put('noa',noaPic(3,1));A.good(5);
+   await okay('Noa: “For me? Thank you! Will you come to us for the meal this afternoon?”','','I’d love to');if(gone())return;c='Mishloach manot is done. What next?'}
+  else{q=await until('purim','I give through the shul, and it reaches people today. How shall I give?','',shuffle([['one','One big gift, to one person'],['two','A gift for each of two people'],['wk','A gift next week']]),'two',{one:'That’s generous. Today I give to at least two people.',wk:'I give on Purim itself, so that they can celebrate today too.'});if(gone())return;
+   await okay('Each gift is enough for a meal. I send it from my phone.','','Send both gifts');if(gone())return;A.tone(880,.12,.08);A.tone(1175,.16,.07,.12);c='The shul has my gifts for two people. What next?'}}
+ /* the meal */
+ $('#fade').style.opacity=1;await wait(700);if(gone())return;S.t=930;view('noadoor',450,`<g id="noa">${noaPic(1,1)}</g>`);lookAt(450,860,1000);$('#fade').style.opacity=0;await okay('Noa: “Come in! There’s bread, there’s meat, and there’s wine.”','It’s half past three, and still Purim day.','Go in to the table');if(gone())return;put('noa','');lookAt(450,700,560);
+ await until('purim','Everyone is at the table. How do we start?','',[['eat','Start with the meat'],['wash','Wash, and say Hamotzi']],'wash',{eat:'There’s bread, so we wash and say Hamotzi first.'});if(gone())return;await sayIt('hamotzi');if(gone())return;
+ await until('purim','We’ve eaten and sung. What do we add in bentching today?','',[['h','Hallel'],['a','Al Hanissim'],['x','Nothing extra']],'a',{h:'We don’t say Hallel on Purim. Reading the Megillah is our Hallel.',x:'On Purim we thank Hashem for the miracle.'});if(gone())return;await sayIt('hanis');if(gone())return;
+ yearEnd('Purim',['I heard the Megillah at night and by day.',`I sent Noa ${sent}.`,'I gave to two people, and ate the Purim meal with friends.'],'Purim again',purim)})()}

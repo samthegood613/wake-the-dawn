@@ -16,7 +16,7 @@ The first time, I learn how from a book, three short pages. After that it opens 
 
 ## The night before Pesach (book 5.7)
 1. A bottle of whisky I'd like to keep: I sell it through my Rabbi.
-2. The bracha, then the search. The room is dark and the torch follows my finger. Kitchen, living room, bedroom: eight pieces, and the loaf I'm keeping for breakfast.
+2. A candle or a torch: I choose, and either is fine (book 5.7; Rabbi Melamed, Peninei Halacha, Pesach 4:5, says each person may choose). The game says “electric torch”, because a burning torch with several wicks may not be used. The bracha, then the search. The room is dark and the light follows my finger. Kitchen, living room, bedroom: eight pieces, and the loaf I'm keeping for breakfast.
 3. If I finish a room too early, I ask myself about a place I haven't looked.
 4. Kol Chamira. In the morning I burn it before the time on the shul's calendar, and say Kol Chamira again.
 
