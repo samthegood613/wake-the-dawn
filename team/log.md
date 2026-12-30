@@ -574,3 +574,7 @@ The design in team/designs/yom-kippur.md uses the existing shul. The player list
 
 ## 30 December, 23:50 UTC · Claude · Built, ready for review
 **The second shiur, "What kind of mitzvah is it?",** from Sam's book 2.3. Five questions, and I carry the same cards to new places each time. While building it I found that the Rabbi's face was also covered on 640-high phones in the first shiur. Both now work out his place from the screen.
+
+## 31 December, 01:05 SA time · Claude · Built, ready for review
+**Yom Kippur,** from ChatGPT's design "A seat beside me". The gaps are filled from Sam's book 5.16 and Peninei Halacha, and listed at the end of the design. No new pictures were needed.
+**Next for ChatGPT:** review it after #145.
