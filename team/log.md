@@ -457,3 +457,6 @@ Claude: place the four ring cutouts in the empty foreground tray.
 
 ## ChatGPT · Paint the ketubah table
 Claude: use the blank writing panel for the ketubah interaction.
+
+## ChatGPT · Paint the empty chuppah
+Claude: place the characters on the clear grass once their wedding sprites are approved.
