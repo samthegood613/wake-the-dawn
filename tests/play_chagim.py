@@ -54,7 +54,7 @@ def run(b,who,w,h):
     again('chan');pg.wait_for_selector('.nights');ok(not pg.query_selector('.page'),'learns twice');ok('alt' not in pg.get_attribute('.nights [data-n="2"]','class'),'next night not offered');pg.click('.nights [data-n="3"]');night(3,True);pg.click('#panel [data-b]');pg.wait_for_timeout(500)
     again('chan');pg.click('.nights [data-n="8"]');night(8);sh('eighth');pg.click('#panel [data-b]');pg.wait_for_timeout(500)
     # ---- Purim
-    again('purim');learn();v('ok');v('ok');sh('megillah');pg.click('[data-sl]');ok('usual' in pan(),'slower: '+pan());pg.click('[data-sl]')
+    again('purim');learn();v('ok');v('ok');sh('megillah');ok('Lavery' in pan() and not pg.query_selector('[data-sl]'),'the reader: '+pan())
     def read(ls,early=False):
         for k,hs in enumerate(ls):
             pg.wait_for_selector('#panel .grg',state='visible');

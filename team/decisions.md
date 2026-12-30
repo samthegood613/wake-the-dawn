@@ -151,4 +151,14 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 - **Rachel's Creative top is coral,** so that mustard belongs to Noa. Sam: "Yes".
 - **No "Try it at home" cards.** Sam: "I am not convinced. Think it makes it like homework".
 
+## Voices, the second teacher and the wedding · 30 December 2026
+- **The Megillah reading.** Sam heard Rabbi Hillel Ḥayyim Lavery-Yisraëli's reading: "Yes love it."
+- **The prayers.** Sam: "Also for the prayer audio can we try prayers pro by Rabbi gerson in my Google drive? ... He's happy for me to use."
+- **The second teacher is a woman who teaches a weekly class at home.** Sam: "Great." Sam: "I'm not asking for a digital avatar, just a type." So she is an invented person, with her own face and name, and nobody real is named or painted.
+- **The wedding is a major event.** Sam: "that must be a major event in the Game with the ketubah, walking around, sheva Brachot etc."
+- **Don't over-explain.** Sam, about a note that a recording doesn't count: "Don't add the note about the recording, people will know that and that's your default problem of over explaining how to use things." If the player can see it or already knows it, leave it out.
+- **Shopping for myself.** A tester would like to go shopping for himself, not only for Noa.
+- **Washing hands.** A tester noticed that the cup moves and the hands don't, so they slide off the handles.
+- **The nine Megillah pieces.** Sam listened to them: "Megillah cuts are good."
+
 - **The name of the game.** "Add to chat to workshop the name of the game now that it's well beyond the morning." Nothing is renamed until Sam chooses.

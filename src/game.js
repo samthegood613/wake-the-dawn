@@ -41,7 +41,7 @@ const muteIcon=()=>$('#mute').innerHTML=`<svg viewBox="0 0 24 24" fill="none" st
 const DB={db:null,open(){return new Promise(f=>{try{const q=indexedDB.open('dawn',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>{this.db=q.result;f()};q.onerror=()=>f()}catch(e){f()}})},
  put(k,v){if(this.db)try{this.db.transaction('f','readwrite').objectStore('f').put(v,k)}catch(e){}},del(k){if(this.db)try{this.db.transaction('f','readwrite').objectStore('f').delete(k)}catch(e){}},
  all(){return new Promise(f=>{if(!this.db)return f([]);const o=[];try{const c=this.db.transaction('f').objectStore('f').openCursor();c.onsuccess=()=>{const r=c.result;if(r){o.push([r.key,r.value]);r.continue()}else f(o)};c.onerror=()=>f(o)}catch(e){f(o)}})}};
-const FILES={};/* key -> object URL. A finished game would carry its own pictures and voices here instead. */
+const FILES={...VOX};/* key -> object URL. A finished game would carry its own pictures and voices here instead. */
 const voice=k=>new Promise(f=>{const u=FILES['v_'+k];if(!u||A.mute)return f(null);const a=new Audio(u);V.now=a;a.onloadedmetadata=()=>f(isFinite(a.duration)?a.duration:null);a.onerror=()=>f(null);a.play().catch(()=>f(null))});
 const V={now:null,stop(){if(this.now){this.now.pause();this.now=null}}};
 /* ===== STATE ===== */

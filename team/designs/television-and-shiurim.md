@@ -30,3 +30,14 @@ A television in the living room; a small puppet theatre with a red curtain; pupp
 ## Questions for Sam
 1. Who is the second teacher? Suggested answer: a woman who teaches a weekly class at home.
 2. What should the first shiur be about? Suggested answer: why Mordechai wouldn't bow, just before Purim, from a source Sam chooses.
+
+## The second teacher (30 December)
+An invented Israeli-born teacher in her fifties: warm, quick, and serious about the text. She has taught children and adults, and speaks to both in the same way. She teaches a small group round her table at home.
+
+**How she teaches: a second look.** Every shiur has the same four steps, and each is something I do.
+1. We read one short source that everyone thinks they know.
+2. She asks what doesn't quite fit. I choose the word or the detail that bothers me.
+3. We read it again with that question, beside a second source.
+4. She asks where I meet this in my own week. There is no right answer, and I can keep it for a dvar Torah.
+
+This makes her different from the Rabbi, who quotes a source and leaves it there. Suggested first shiur: "We will do and we will hear" (Shemot 24:7). Why does the doing come first? It suits someone who is learning by doing.
