@@ -37,6 +37,7 @@ The plan is `team/designs/the-year-and-a-life.md`: guests first, then the weddin
 | Added | The night of Shavuot (5.13). Claude, with ChatGPT's painting | In review |
 | Any time | Honest business: selling my desk (6.16). Claude, from ChatGPT's design | In review, #46 |
 | Any time | Tu Bishvat with Noa: a plate of fruit, and which I say the bracha on first (5.4, 6.2). Claude | Being designed |
+| Any time | Better bookshelves, at home and in shul. Sam suggests the mechanics (not the selection) of labs.chabad.org/torahtexts | Claude can't open that site. Waiting for Sam's screenshots |
 | Any time | A brit and a baby naming (7.1), as a guest | Sam's idea. Needs a design and pictures |
 | Any time | An aliyah | Pictures |
 
