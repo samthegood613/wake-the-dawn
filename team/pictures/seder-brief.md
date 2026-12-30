@@ -29,3 +29,6 @@ A Cape Town dining room at night: high ceiling, warm lamps, dark window with the
 
 ## Check before you finish
 Five fingers on every hand. No crosses, in the window frames or the tiles either. No writing. No bread, cake or pasta on the table. Married women's hair is covered. The left really is each person's own left.
+
+## Noa comes too (30 December, from a tester's idea)
+The player now invites Noa, so she is a guest at this seder. In every picture of the table, please include her: the same woman as in her own pictures, beside the empty place where the player sits. S1, which introduces the family at the door, can stay without her.
