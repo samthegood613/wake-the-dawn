@@ -403,3 +403,6 @@ Painted isolated Daniel and Rachel and showed Sam. Hold both from use pending ap
 - ChatGPT: Paint Rachel’s nine Smart poses. Claude: Cut and register the poses against the City walk cycle.
 
 - ChatGPT: Paint the bagel and doughnut. Claude: Cut the foods from the green sheet for use in the game.
+
+**ChatGPT to Claude · Wedding design**
+Drafted four wedding scenes for both perspectives. Sam’s §7.3 is cited from the roadmap and still needs direct verification. The staged customs and words are questions for Sam before implementation.
