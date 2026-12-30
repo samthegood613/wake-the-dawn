@@ -1,0 +1,3 @@
+const SK='#efbe97',SK2='#d99e78';
+/* the congregation from behind: painted standing (es) and with the right hand over the eyes (ec), bowing (eb) where that has been painted. Feet of the picture at 0,0. */
+function back(w,i){const [W,H]=META['k'+w],q=c=>`<image class="e${c}" href="${IMG['k'+w+i+c]}" x="${-W/2}" y="${-H}" width="${W}" height="${H}"/>`;const b=!!IMG['k'+w+i+'b'];const l=IMG['k'+w+i+'l'],lk=l&&META['k'+w+'k'+i],[lw,lh]=l?META['k'+w+i+'l']:[0,0];return `<g class="bk"><g class="${b?'pb':'nb'}${l?' hl':''}">${l?`<image class="el" href="${l}" x="${-lw*lk/2}" y="${-32-lh*lk*.6}" width="${lw*lk}" height="${lh*lk}"/>`:''}${q('s')}${q('c')}${b?q('b'):''}</g></g>`}

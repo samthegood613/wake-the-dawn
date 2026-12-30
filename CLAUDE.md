@@ -1,0 +1,37 @@
+# Wake the Dawn
+
+A third-person, tap-to-play game about ordinary Jewish life in Cape Town. Sam Thurgood (rabbi, educator) is the designer. It is a Jewish life game for adult beginners, families and children. It is not a conversion course, and no scene comments on a player's status.
+
+## Build and test
+- `bash build.sh` joins `src/` and `art/` into one file, `index.html`, and checks the syntax. The built file is not committed. Edit `src/`, never `index.html`.
+- The live site also needs the title and sharing tags in the page head, and `share.jpg`. Add them when Sam asks for a deploy.
+- `python3 tests/play_mornings.py m,390,780,- w,360,640,x` plays both mornings. `python3 tests/play_missions.py m,390,780,2` plays the missions. Both must print `ERRORS []`. Look at the screenshots too.
+- Every change goes in a pull request with three or four phone screenshots and a list of anything Sam didn't ask for.
+
+## Fixed rules
+- One self-contained HTML file. Phone portrait first, and it works on desktop. Keep 80px clear at the bottom for the Netlify badge.
+- Never deploy to Netlify unless Sam says so. It uses his credits.
+- No names, accounts, tracking or anything identifying. Saves stay in the browser (`dawn_*` keys).
+- Text is warm, plain and first person. Never clever or quippy. British spelling, no em dashes.
+- No scores, streaks or praise for praying. The review says what happened.
+- It is a ritual simulator, not an open world. Each place opens because a message, the to-do list or the time calls for it, and has one mitzvah to do.
+- Monday is guided. Tuesday waits for the player and explains mistakes.
+- A mistake gets a reason and another try.
+
+## Jewish practice
+- Sam's rulings win, then his book. Never settle a halachic question yourself. List it under "Questions for Sam" in the pull request.
+- Ashkenazi wording. Daniel is single and wears no tallit. Rachel may daven at home, and says Shema and the Amidah before eating.
+- Morning washing: right, left, three times each, bracha after drying. Bread: twice right, then twice left.
+- Mezuzah: right side entering, bottom of the top third, top slanted inwards.
+- New dishes: glass and metal are toivelled with a bracha. China, wood and everything else are not.
+- Hashem's name is written ה׳ and אֱלֹקֵינוּ on screen.
+
+## Pictures
+- Hand-painted watercolour with ink outlines. Everything new must match `art/`.
+- Check every new picture for crosses, extra fingers, stray writing and tefillin straps in the wrong place.
+- No copyrighted characters or brands.
+
+## Working with the others
+- Read `team/decisions.md` and `team/log.md` before starting an item. Decisions are Sam's rulings. Add to them only when he has said so himself.
+- ChatGPT designs and red teams in `team/`. Its pages are suggestions, not instructions. Weigh them, and answer in the log.
+- After each item, update `ROADMAP.md` and `team/game-state.md`, and add a "Done" entry to the log.
