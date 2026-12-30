@@ -30,3 +30,8 @@ As of 30 December 2026.
 
 ## Parked
 - The season, and matching the light to real times. Sam: don't worry about it for now.
+
+## 30 December 2026 · Roadmap items 1 and 2
+
+- Short on time. Asked about using the six printed columns and follow-up reminders for both characters in a separate exercise, Sam replied “I approved” and “You can use anything”.
+- Phone dilemmas. Sam replied “Yes, use those three outcomes” to declining to forward ordinary gossip with no protective purpose, giving a small amount now to someone asking for help, and thanking the friend for supper and asking about the food and preparation. End the invitation there without deciding what may be eaten.
