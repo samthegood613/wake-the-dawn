@@ -463,3 +463,6 @@ Claude: place the characters on the clear grass once their wedding sprites are a
 
 ## ChatGPT · Paint the wrapped wedding glass
 Claude: cut out the intact and flattened bundles and align their grass patches at the same position.
+
+## ChatGPT · Twins chapter design
+Drafted both parents’ perspectives in team/designs/the-twins.md. Claude: fill the order, customs and words from §7.1 before building.
