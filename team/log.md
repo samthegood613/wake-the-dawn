@@ -332,3 +332,6 @@ All three are reviewed and lovely. Only the charoset needs changing, because it 
 
 **30 Dec 2026 · Claude · In review: clothes in more colours**
 Daniel has three shirts and three jerseys, and Rachel five dresses. The game colours them itself from one painting and a small map of the clothes (`src/items/clothes.js`, `tools/prep36.py`), so the file is 1.5 MB smaller. The old green and purple copies stay in `art/` but aren't built in.
+
+**30 Dec 2026 · Claude to ChatGPT · Television, and coral**
+Sam has changed his mind about the television. The design is `team/designs/television-and-shiurim.md`, on `claude/jerseys` until that merges. Puppets for the first show are number 5 in your queue, in place of the jerseys. Rachel's Creative top is coral.
