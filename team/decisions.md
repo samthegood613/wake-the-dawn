@@ -122,3 +122,14 @@ Sam: "View of the shul, looks like from the men's side that the mechitza is more
 
 From a young tester, passed on by Sam: "It's amazing! But I don't want to immediately go to seder, I want to invite them to the seder. Also it shouldn't be that you only have your mom on chat or that every morning she sends the same message did you sleep nicely"
 - The seder begins with the invitations. The morning messages come from different people, and never the same one two mornings running.
+
+## The seder, the search for chametz and the opening page · 30 December 2026
+- On the seder: "I want to be in their home and meeting them and having the same rich visuals as other scenes. Looks too low value currently."
+- On the search: "The candle and torch should give different light. The fire the next day should be animated. The chametz should not be only crumbs but should be things like the foods that we've been eating, a snack that I left in my bag or jacket... Should be the option to check the bathroom but say that since I never bring food in there it's not necessary."
+- "Chagim should be organised by calendar cycle. Chagim option should be more prominent on opening page."
+- "I'm also thinking of more icons and sound effects. Ask chat but a real advantage of a game like this is creating the environment. Things like sound effects for the fire and icons for torch vs candle. Also I think the option of pouring out the whisky is acceptable if the person wants to."
+
+## How they meet, and what comes next · 30 December 2026
+- **How Daniel and Rachel meet.** They meet at Ezra's seder, where Noa introduces them. Then, on the night of Shavuot, they learn the book of Ruth together. The player sees it from the side of whichever one they play. Sam: "Yes".
+- **The seder welcome (S1).** The revised picture, with Ezra's embroidered blue kippah, is approved. Sam: "Yes".
+- **After the seder.** Sam: "Friday evening first. Baby naming and brit can come when they have twins after they're married". So the brit and the baby naming are no longer a visit as a guest: they are for Daniel and Rachel's own twins, after the wedding.
