@@ -21,7 +21,7 @@ def run(b,who,w,h):
     begin(1,430,davened=0,boker=0,torah=0);sh('table');ok(not pg.is_visible('#phb'),'phone button too early');pg.click('.hs[data-h=phone]');pg.wait_for_selector('#panel .dev',timeout=9000);pg.click('#panel [data-x]');pg.wait_for_timeout(500);ok(pg.is_visible('#phb') and not pg.query_selector('.hs[data-h=phone]'),'phone not carried');sh('carried')
     # all the foods, whichever is tapped first
     begin(1,3300,chat={'friend':0});sh('kitchen');ok(pg.is_visible('#nxt.on'),'no next note');pg.click('#nxt [data-no1]');pg.wait_for_timeout(400);ok(not pg.is_visible('#nxt'),'next note stays');ok('now' not in pg.get_attribute('#say','class').split() if pg.get_attribute('#say','class') else True,'say is lit')
-    pg.touchscreen.tap(*pg.evaluate("()=>{const r=document.querySelector('.hs[data-h=fruit]').getBoundingClientRect();return[r.left+r.width/2,r.top-14]}"));pg.wait_for_selector('#panel .btn');ok('apple' in pan(),'near tap: '+pan()[:40]);pg.click('#panel [data-cl]');pg.wait_for_timeout(300)
+    pg.touchscreen.tap(*pg.evaluate("()=>{const r=document.querySelector('.hs[data-h=fruit]').getBoundingClientRect();return[r.left+r.width/2,r.top-14]}"));pg.wait_for_selector('#panel [data-k=banana], #panel .btn');ok('apple' in pan().lower(),'near tap: '+pan()[:40]);pg.click('#panel [data-cl]');pg.wait_for_timeout(300)
     pg.locator('.hs[data-h=bread]').dispatch_event('click');pg.wait_for_selector('#panel [data-b]');pg.click('#panel [data-b]');pg.wait_for_timeout(300);ok(all(q in pan().lower() for q in('apple','yoghurt')),'smaller: '+pan()[:60]);sh('foods');pg.click('#panel [data-k=yoghurt]');pg.wait_for_timeout(300)
     def eat():
         for _ in range(30):
@@ -36,9 +36,9 @@ def run(b,who,w,h):
     pg.wait_for_selector('#panel .btn');[(pg.locator('#panel .btn:not(.alt)').first.dispatch_event('click'),pg.wait_for_timeout(350)) for _ in range(6) if 'Tap with' not in pan()]
     pg.wait_for_selector('#panel [data-v=ok]');clear('hammer','#shul #mz image');sh('hammer')
     for i in range(4):v('ok');pg.wait_for_timeout(700)
-    clear('up','#shul #mz image');sh('up');v('ok');v('ok');sh('noa3')
-    for a in'yn':v(a);v('ok')
-    v('q');pg.wait_for_selector('#panel [data-sd]');sh('photo');pg.click('#panel [data-sd]');pg.wait_for_selector('#panel [data-pd]',timeout=9000);sh('answer');pg.click('#panel [data-pd]');v('ok');v('ok');pg.wait_for_timeout(900);ok('front door' in cap(),'home: '+cap())
+    clear('up','#shul #mz image');sh('up');v('ok');pg.wait_for_selector('#shul [data-g=r]');pg.wait_for_timeout(600);sh('bedroom');g('l');pg.wait_for_timeout(200);ok('left' in cap(),'bed left: '+cap());g('w');pg.wait_for_timeout(200);ok('too low' in cap(),'bed low: '+cap());g('r');pg.wait_for_selector('#panel [data-v=ok]');sh('bed_up');v('ok');pg.wait_for_timeout(600);g('r');pg.wait_for_selector('#panel [data-v=ok]');sh('kit_up');v('ok');v('ok');sh('noa3')
+    v('n');v('ok')
+    v('q');pg.wait_for_selector('#panel [data-sd]');sh('photo');pg.click('#panel [data-sd]');pg.wait_for_selector('#panel [data-pd]',timeout=9000);sh('answer');pg.click('#panel [data-pd]');v('ok');v('ok');pg.wait_for_timeout(900);ok('first mezuzot' in cap(),'home: '+cap())
     # shul, just to visit
     pg.click('#go');pg.click('#panel [data-r=shul]');g('to');pg.wait_for_selector('#shul [data-g=ark]',timeout=20000);sh('visit')
     for q in('ark','lamp','win','mec'):g(q);pg.wait_for_selector('#panel [data-v=b]');sh('v_'+q);v('b')
@@ -66,7 +66,7 @@ def run(b,who,w,h):
             pg.click(f'#panel [data-v={k}]');pg.wait_for_timeout(1000)
         q=pg.query_selector('#panel [data-x]')
         if q:q.click();pg.wait_for_timeout(200)
-    pg.click('#panel [data-ds]');sh('drasha');ok('Rambam' in pan(),'no drasha')
+    pg.click('#panel [data-ds]');pg.wait_for_timeout(500);sh('rabbi');pg.click('#panel [data-ls]');pg.wait_for_timeout(500);sh('drasha');ok('Rambam' in pan(),'no drasha')
     print(t,'ERRORS',er);c.close()
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome')

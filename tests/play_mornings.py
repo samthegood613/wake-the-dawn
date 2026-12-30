@@ -30,12 +30,17 @@ def run(p,who,vp=(390,780),messy=False,cup=False):
     def RD():
         while pg.query_selector('#panel .lines'):(pg.query_selector('#panel [data-all]') or pg.query_selector('#panel [data-n]')).click();pg.wait_for_timeout(80)
         pg.wait_for_timeout(300)
-    def wash(shot=None):
+    def wash(shot=None,bed=False):
         pg.wait_for_selector('#panel [data-h="R"]');pg.wait_for_timeout(300)
         if shot:sh(shot)
         for i in range(6):
             pg.click(f'#panel [data-h="{"RL"[i%2]}"]');pg.wait_for_timeout(1150 if i==1 else 2650);(sh('pourin'),pg.wait_for_timeout(1400)) if i==1 else None
             if False:sh('drops')
+        pg.wait_for_selector('#panel [data-t],#panel [data-dr],#panel .lines')
+        if pg.query_selector('#panel [data-dr]'):
+            pg.click('#panel [data-dr]');assert 'bracha first' in pg.inner_text('#bw');sh('bedbracha');pg.click('#panel [data-br]');pg.wait_for_selector('#panel .lines')
+        if pg.query_selector('#panel .lines'):assert bed,'a bracha in the bathroom';sh('bedlines');RD()
+        else:assert not bed,'no bracha beside the bed'
         pg.wait_for_selector('#panel [data-t]');sh('towel');pg.click('#panel [data-t]');pg.wait_for_timeout(700);sh('dry');pg.wait_for_timeout(1400);cap('washed')
     def morning(day):
         pg.wait_for_selector('#panel [data-x]');pg.click('#panel [data-x]');pg.wait_for_timeout(1900);sh(f'd{day}wake');cap('wake')
@@ -44,7 +49,7 @@ def run(p,who,vp=(390,780),messy=False,cup=False):
             hs('getup',2300);sh('unmade');hs('x_bath',3800);say('modeh',False);hs('x_bed1',3000);say('asher',False);say('modeh');say('netilat',False);sh('need');pg.click('#panel [data-a]');cap('showme');hs('x_bath',3500);hs('wc',4300);hs('basin',2300);wash();hs('x_bed1',3000);say('netilat')
         else:
             say('modeh',shot=f'd{day}line')
-            if cup:hs('cup',500);wash(f'd{day}wash');say('netilat')
+            if cup:hs('cup',500);wash(f'd{day}wash',True)
             hs('getup',2300);sh('unmade');hs('x_bath',3800);hs('wc',4300);sh(f'd{day}bath');hs('basin',2300)
             if not cup:wash(f'd{day}wash')
             hs('x_bed1',3200)

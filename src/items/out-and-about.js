@@ -1,9 +1,9 @@
 /* ===== OUT AND ABOUT: the car, looking closely, the photo for the Rabbi, the yad, a visit to shul, and what's next ===== */
 
 /* the car drives along the painted road, smaller as it goes further away */
-const CAR=()=>`<g id="me">${pic('car_m',-83,-58,...META.car_m)}</g>`;
+const CAR=()=>`<g id="me">${pic('car2_f',-80,-62,160,121,'class="cf"')}${pic('car2_b',-80,-60,160,115,'class="cb" opacity="0"')}</g>`;
 function motor(t){A.noise(150,t,.3,0,.8,'lowpass',210);A.tone(62,t,.05,0,'triangle',74)}
-function carAt(me,q,ahead){const k=Math.max(.5,Math.min(1,.5+(q.y-700)/1500)),d=ahead?ahead.x-q.x:0;if(Math.abs(d)>1.5)me.flip=d<0?-1:1;me.setAttribute('transform',`translate(${q.x} ${q.y}) scale(${k*(me.flip||-1)} ${k})`)}
+function carAt(me,q,ahead){const k=Math.max(.5,Math.min(1,.5+(q.y-700)/1500)),d=ahead?ahead.x-q.x:0;if(Math.abs(d)>1.5)me.flip=d<0?-1:1;if(ahead&&Math.abs(ahead.y-q.y)>1.5){const up=ahead.y<q.y;$('#me .cf').setAttribute('opacity',up?0:1);$('#me .cb').setAttribute('opacity',up?1:0)}me.setAttribute('transform',`translate(${q.x} ${q.y}) scale(${k*(me.flip||-1)} ${k})`)}
 function follow(gone){const rd=$('#rd'),L=rd.getTotalLength(),me=$('#me'),T=Math.max(3000,L*4.2);rd.setAttribute('opacity','.55');$('#panel').innerHTML='';motor(T/1000);
  return new Promise(f=>{const t0=performance.now(),go=t=>{const p=Math.min(1,Math.max(0,(t-t0)/T)),e=p<.5?2*p*p:1-2*(1-p)*(1-p);carAt(me,rd.getPointAtLength(L*e),rd.getPointAtLength(Math.min(L,L*e+14)));p<1&&!gone()?requestAnimationFrame(go):f()};requestAnimationFrame(go)})}
 /* it pulls away from the house first */
@@ -27,7 +27,7 @@ function yad(){$$('#shul .tpic').forEach(e=>e.remove());$('#shul').insertAdjacen
  y.setAttribute('tabindex','0');y.setAttribute('role','application');y.setAttribute('aria-label','The yad. Move it with the arrow keys');y.onkeydown=e=>{const d={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[e.key];if(!d)return;e.preventDefault();at=[Math.max(330,Math.min(860,at[0]+d[0])),Math.max(170,Math.min(590,at[1]+d[1]))];put1()}}
 
 /* the Rabbi's drasha: he quotes, and leaves it there. Rambam, Hilchot Mezuzah 6:13, Sefaria Community Translation (CC0) */
-function drasha(after,pan2){A.page();cap('The Rabbi opens the Rambam.');pan2(`<div class="page"><small>Rambam · Hilchot Mezuzah 6:13</small><h3>The mezuzah on my door</h3><p class="he">כָל זְמַן שֶׁיִּכָּנֵס וְיֵצֵא יִפְגַּע בְּיִחוּד הַשֵּׁם… וְיִזְכֹּר אַהֲבָתוֹ וְיֵעוֹר מִשְּׁנָתוֹ</p><p>“Any time they go out or come in, they will brush against the unity of the name of the Holy Blessed One and remember God’s love and wake up from their sleep.”</p></div><button class="btn" style="margin-top:10px" data-a>Go home for breakfast</button>`);LS.set('drasha_'+S.who,1);on('[data-a]',after)}
+function drasha(after,pan2){view('rabbi',450,'');lookAt(450,560,800);cap('The Rabbi opens the Rambam.');pan2('<button class="btn" data-ls>Listen</button>');on('[data-ls]',()=>{A.page();lookAt(450,330,420);pan2(`<div class="page"><small>Rambam · Hilchot Mezuzah 6:13</small><h3>The mezuzah on my door</h3><p class="he">כָל זְמַן שֶׁיִּכָּנֵס וְיֵצֵא יִפְגַּע בְּיִחוּד הַשֵּׁם… וְיִזְכֹּר אַהֲבָתוֹ וְיֵעוֹר מִשְּׁנָתוֹ</p><p>“Any time they go out or come in, they will brush against the unity of the name of the Holy Blessed One and remember God’s love and wake up from their sleep.”</p></div><button class="btn" style="margin-top:10px" data-a>Go home for breakfast</button>`);LS.set('drasha_'+S.who,1);on('[data-a]',after)})}
 
 /* shul when nobody is davening: come in, look round, go home */
 async function visit(){const my=++run,gone=()=>my!==run,k=M()?'shul':'shul_w',P={ark:['The ark','The Torah scrolls are kept in here, behind the curtain. We face the ark when we daven.',[900,560,560]],lamp:['The light above the ark','This is the ner tamid, the light that always burns.',[900,280,330]],win:['The coloured windows','The morning sun comes through them and lands on the floor.',M()?[1280,520,420]:[520,520,420]],mec:['The mechitza',M()?'The women sit on the other side of it, and the men sit here.':'The men sit on the other side of it, and the women sit here.',M()?[440,860,700]:[900,920,520]]};

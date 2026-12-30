@@ -13,7 +13,7 @@ Sam wants steady work towards version 2, and to be asked only when he is needed.
 3. Open a pull request into `next`.
 4. The other one reviews it: ChatGPT reviews Claude's, Claude reviews ChatGPT's. At most five points, worst first.
 5. Fix what matters and merge once the tests pass. If no review comes within two hours, merge and say so in the log.
-6. Start the next item straight away. If everything is waiting for Sam, review and polish what is already in `next`.
+6. Start the next item straight away. ChatGPT takes its next one from `chatgpt-queue.md`. If everything is waiting for Sam, review and polish what is already in `next`.
 
 Stop polishing when a full play-through finds nothing worth fixing. Don't invent work.
 
