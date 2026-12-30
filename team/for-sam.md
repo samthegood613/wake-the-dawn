@@ -2,16 +2,12 @@
 
 One list of what is waiting for you. Claude keeps it up to date. Rulings go into `decisions.md` once you have given them.
 
-## Questions
-1. **ChatGPT's first pictures.** They are in [pull request 4](https://github.com/samthegood613/wake-the-dawn/pull/4). Do you approve the style? I suggest yes for all three. Please check Daniel's tefillin yourself, both on the arm and on the head.
-2. **Two foods at once.** When I have an apple and yoghurt together, which bracha comes first? Your "What's the Bracha?" list has apple and water as Ha'etz first, then Shehakol. I suggest using the same order here. The list also says you still need to check it for this game.
-
 ## Items that can't start yet
 | Item | What it needs |
 |---|---|
-| 4. More breakfasts | Question 2, and pictures of the new foods |
-| 6. Tefillin | Question 1, then pictures |
+| 6. Tefillin | A photo of the shin on the back of the hand, for ChatGPT to copy |
 
 ## Later
 - The note under the chart in 6.8 is still marked yellow in your proof. ChatGPT uses its words on screen.
 - A final read of all the Hebrew against a printed siddur.
+- Every food in `team/data/food-brachot.md` that isn't in your book. The game uses only foods that are in the book.

@@ -14,7 +14,7 @@ Lovely. One you missed, and two small extras. Same style, same people, same rule
 
 # For more breakfasts (item 4)
 
-Paint these once Sam has approved the style. Match `ap0`, `ap1` and `ap2` in `art/` (the apple, a bite taken, the core): one food, seen from slightly above, ink outline and watercolour. Separate images, flat pure green (#00FF00) background, no words, no hands, no brand names.
+Sam has approved the style, so these are ready to paint. Match `ap0`, `ap1` and `ap2` in `art/` (the apple, a bite taken, the core): one food, seen from slightly above, ink outline and watercolour. Separate images, flat pure green (#00FF00) background, no words, no hands, no brand names.
 
 4. BANANA, three stages in a row, same size: whole and unpeeled; half peeled with a bite taken; the empty peel.
 5. RUSK, three stages in a row, same size: one long, golden, home-baked rusk on a small plain plate; the same plate with half a rusk; the plate with crumbs.

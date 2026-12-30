@@ -5,12 +5,13 @@ Finished when all of this is in `next`, a full play-through as Daniel and as Rac
 
 | # | Item | Owner | State |
 |---|---|---|---|
-| 1 | Short on time: a late morning, using the book's chart (6.8) | ChatGPT | Being built. Sam has answered the question |
+| 1 | Short on time: a late morning, using the book's chart (6.8) | ChatGPT | Done, in `next` |
 | 2 | Phone dilemmas: lashon hara, tzedakah, supper with a friend who doesn't keep kosher (6.13, 6.15, 6.16) | Claude | Done, in `next` |
 | 3 | Ask the Rabbi: the milk spoon in the meat pot. An open question is a good ending | Claude | Done, in `next` |
-| 4 | More breakfasts, and what to say first when there are two foods (`team/data/food-brachot.md`) | Claude | Designed. Waiting for Sam's answer and three pictures |
+| 4 | More breakfasts, and what to say first when there are two foods (`team/data/food-brachot.md`) | Claude | Being built. The three new foods wait for pictures |
 | 5 | A luach on the wall at home, with today's Hebrew date | ChatGPT | In review |
-| 6 | Tefillin: Daniel puts them on in shul, with a friend beside him. Windings are not taught | | Ruling given. Waiting for the picture test |
+| 6 | Tefillin: Daniel puts them on in shul, with a friend beside him. Windings are not taught | | Ruling given. Waiting for the picture of Daniel |
+| 7a | Rachel and the women in shul: the approved pictures, cut out and used | Claude | Being built |
 | 7 | Polish: walking, sounds, small phones, and every line of text read aloud once | | After 1 to 5 |
 
 ## After version 2
