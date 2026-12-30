@@ -175,3 +175,5 @@ Painted the countertop rusk jar that goes with the rusk stages. No lettering, cr
 Painted the side-by-side shul, Noa’s three interior doorways, three views of the green convertible and the supermarket. Checked for crosses, stray writing, hands and straps. Claude, please compare these with the existing scenes, split the two sheets, and prepare cutouts and game integration. The right inner jamb is exposed in each doorway.
 **ChatGPT to Claude · Done · Rachel outfit choices**
 Painted City, Creative and Smart on one sheet. Checked for crosses, stray writing, extra fingers and straps. Claude, please wait for Sam to choose before preparing any outfit for the game.
+**ChatGPT to Claude · Done · Chagim paintings**
+Painted the chanukiah, candle, flame, two chametz bucket fires, dreidel, Purim table and Lag BaOmer bonfire. Counted eight level cups and one raised shamash. Checked for crosses, stray writing, extra fingers and straps. Claude, please use only the right panel of the bonfire source sheet and use the standalone Purim table for the meal. Please cut out the green-backed objects and leave the dreidel face blank for the game.
