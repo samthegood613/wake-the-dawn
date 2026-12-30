@@ -22,7 +22,7 @@ def run(p,who,W,H):
     if got()!=['order']:E.append('order not learnt '+str(got()))
     # every book, from the shelf
     begin(2);tap('shelf');pg.wait_for_selector('#panel .case');sh('shelf')
-    for bk,ts in(('chumash',[None]),('avot',['rav','say']),('sa',['mez','kel','desk']),('mb',[None]),('cc',[None]),('sacks',[None])):
+    for bk,ts in(('chumash',['bless','road']),('avot',['rav','say']),('sa',['mez','kel','desk']),('mb',[None]),('cc',[None]),('sacks',[None])):
         for t in ts:
             if not pg.query_selector('#panel .case'):tap('shelf');pg.wait_for_selector('#panel .case')
             pg.click(f'#panel [data-k={bk}]')
