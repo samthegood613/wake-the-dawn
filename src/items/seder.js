@@ -35,7 +35,7 @@ const TBL=(()=>{const I='stroke="#3a2417" stroke-width="4" stroke-linejoin="roun
  return{I,bowl,bits,leaf,matza,cup,F,plate}})();
 /* what's in my hand: it rocks a little until I pick it up. Then the places it could go */
 const HOLD={karpas:`<g id="hold" class="hold" role="img" aria-label="A piece of potato"><circle cx="500" cy="660" r="95" fill="#0000"/>${TBL.F.potato(500,660,46)}</g>`,maror:`<g id="hold" class="hold" role="img" aria-label="Maror"><circle cx="500" cy="660" r="95" fill="#0000"/>${TBL.leaf(490,660,-18,1.2)}${TBL.leaf(514,660,20,1.1)}</g>`,
- snap:`<g id="hold" class="hold" data-pull="1" role="img" aria-label="The middle matzah"><rect x="390" y="560" width="220" height="200" fill="#0000"/>${TBL.matza(500,660,190,180,-3)}</g>`};
+ snap:`<g id="hold" class="hold" data-pull="1" role="img" aria-label="The middle matzah"><rect x="390" y="560" width="220" height="200" fill="#0000"/>${TBL.matza(500,660,190,180,-3)}<circle cx="500" cy="660" r="9" fill="#fff" stroke="#ffffff66" stroke-width="8"/></g>`};
 const BOWLS=()=>TP('s',745,180,140,140,'The salt water')+TP('c',545,333,110,110,'The charoset')+TP('w',745,570,140,140,'My wine');
 /* o: step, cup (full?), mz (whole, broken, gone), meal (dishes in place of the seder plate), on (what's on my plate), tp */
 function sederTable(o){const T=TBL,[he,en]=SEDER15[o.step-1],dish={rice:[270,250],beans:[500,205],fish:[730,250],salad:[290,450],potato:[500,410],soup:[710,450]};
