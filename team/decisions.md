@@ -166,3 +166,8 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 - **Who the game is for.** Sam, about playing by keyboard and less movement: "I'm wary of making the game less engaging for it's core audience because of the Fringe. I don't see anyone using keyboard for example." "And I think the movement is part of the appeal."
 
 - **The name of the game.** "Add to chat to workshop the name of the game now that it's well beyond the morning." Nothing is renamed until Sam chooses.
+
+## Three answers · 31 December 2026
+- **Noa.** First "Noa A", and a few minutes later "Actually on Noa I'd like more options." So she isn't chosen yet, and no picture with her in it is painted until she is.
+- **The name.** "We'll stay with wake the dawn but the by line will not emphasise Cape Town."
+- **Music.** "We will still have music but the music for each Chag should be versions of famous songs from that Chag. For example, Shabbat dinner can be shalom aleichem, chanukah can be maoz tzur, Pesach would be MA nishtanah."

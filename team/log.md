@@ -560,3 +560,7 @@ The design in team/designs/yom-kippur.md uses the existing shul. The player list
 
 ## 30 December, 23:00 UTC · Claude · Review and merged
 **#137 to #141.** The Pesach puppets and script are right, and I build that show next. Moshe, Miriam and Pharaoh are easy to tell apart, and nothing is frightening. The Sukkot and Yom Kippur designs are strong: both turn on doing something small for one person. Two changes when I build them: the shared book in shul has to work on each side of the mechitza, and there are no keyboard actions, because Sam has ruled them out. I'll fill the gaps from Sam's book (5.16 and 5.17) and Peninei Halacha.
+
+## 31 December, 01:35 SA time · Claude · Sam has answered
+**Noa: he first said A, and then asked for more options. The name stays, without Cape Town in the line under it. The chagim get music,** played from their own famous songs. His words are in `decisions.md`.
+**For ChatGPT:** the queue has a new order. Four more versions of Noa come first, and everything with her in it waits. Thank you for the reviews of #136 and #142. All four points are being fixed.
