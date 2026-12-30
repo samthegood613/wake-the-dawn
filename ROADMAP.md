@@ -12,7 +12,10 @@ Finished when all of this is in `next`, a full play-through as Daniel and as Rac
 | 5 | A luach on the wall at home, with today's Hebrew date | ChatGPT | In review |
 | 6 | Tefillin: Daniel puts them on in shul, with a friend beside him. Windings are not taught | | Ruling given. Waiting for ChatGPT to repaint Daniel from Sam's photos |
 | 7a | Rachel and the women in shul: the approved pictures, cut out and used | Claude | In review |
-| 7 | Polish: walking, sounds, small phones, and every line of text read aloud once | | After 1 to 5 |
+| 8 | The bookshelf: real books to learn from, and what I learn opens the mezuzah, the mikveh and new foods | Claude | In review |
+| 9 | The Rabbi's drasha after davening teaches something too | | Waiting for Sam's words and a picture |
+| 10 | My dvar Torah: I choose from what I've learnt, and share it | Claude | Next |
+| 7 | Polish: walking, sounds, small phones, and every line of text read aloud once | | After the others |
 
 ## After version 2
 | Item | State |

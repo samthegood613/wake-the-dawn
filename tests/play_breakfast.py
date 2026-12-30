@@ -34,6 +34,7 @@ def run(p,who,W,H):
     def bite():
         pg.wait_for_selector('#panel [data-bt]');pg.wait_for_timeout(200);pg.click('#panel [data-bt]');pg.wait_for_timeout(200);pg.click('#panel [data-bt]');pg.wait_for_timeout(1200)
     pg.goto('file://'+os.path.abspath('index.html'))
+    pg.evaluate("w=>localStorage.setItem('dawn_learnt_'+w,'[\"order\"]')",who)
     for first in('yoghurt','apple'):
         begin(2);tap('fruit');pg.wait_for_selector('#panel [data-two]');sh('one');pg.click('#panel [data-two]');pg.wait_for_selector('#panel [data-k]');sh('two');pg.click(f'#panel [data-k={first}]');pg.wait_for_timeout(200);sh('first_'+first);print('  ',pg.inner_text('#wt'));pg.click('#panel [data-ok]')
         bracha('haetz','apple');say('Ha’etz');bite();bracha('shehakol','yoghurt');say('Shehakol');bite();bracha('nefashot','after');say('Nefashot');pg.wait_for_selector('#panel [data-a]');sh('end')

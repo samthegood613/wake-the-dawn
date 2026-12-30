@@ -116,7 +116,7 @@ const HS=[
  TRY('seat',1400,420,200,160,'Window seat',1560,()=>A.cloth(),['A place to sit and look out at the mountain.']),
  {id:'books',x:1690,y:372,w:80,h:76,sx:1740,n:'Siddur',go:()=>{const f=F();if(f.siddur)return putBack();f.siddur=1;A.cloth();objects();hots();if(S.day===1&&!f.boker&&f.dressed&&f.shoes&&f.wc)return trySay('boker');walk(1590,()=>{go1(S.day===1?'I’ve put my siddur by the window, ready for davening.':'I’ve put my siddur by the window.')})}},
  {id:'sid',x:1480,y:480,w:58,h:58,sx:1590,n:'My siddur',if:()=>F().siddur&&!reading,go:()=>F().davened?walk(1740,putBack):S.day===2?$('#say').onclick():davenNow()},
- {id:'shelf',x:1650,y:180,w:166,h:180,sx:1740,n:'Bookshelf',q:1,if:up,go:()=>{if(!F().torah)return cap('I say the brachot on Torah first. Then I can learn from these books.');const q=[['“Say little and do much.”','Shammai, Pirkei Avot 1:15'],['“In a place where there are no people, try to be a person.”','Hillel, Pirkei Avot 2:5'],['“Who is wise? One who learns from everyone.”','Ben Zoma, Pirkei Avot 4:1'],['“You don’t have to finish the work, but you aren’t free to walk away from it.”','Rabbi Tarfon, Pirkei Avot 2:16']],c=S.tr=S.tr||{};A.cloth();c.shelf=(c.shelf||0)+1;cap(...q[(c.shelf-1)%q.length])}},
+ {id:'shelf',x:1650,y:180,w:166,h:180,sx:1740,n:'Bookshelf',q:1,if:up,go:()=>{if(!F().torah)return cap('I say the brachot on Torah first. Then I can learn from these books.');shelf()}},
  {id:'light2',x:1880,y:220,w:106,h:80,sx:1900,n:'Light',q:1,if:up,go:()=>{A.tick();F().lamp2=!F().lamp2;glow();cap(F().lamp2?'The light is on.':'The light is off.')}},
  TRY('flowers',1884,366,94,86,'Flowers',1920,null,['Beautiful flowers, left over from Shabbat.']),
  {id:'chumash',x:1812,y:454,w:92,h:52,sx:1830,n:'Open Chumash',go:()=>F().torah?cap('You’ve learnt some Torah this morning.'):nudge('Before I learn Torah, I say the brachot on Torah.','Tap Say to find them.')},
@@ -126,7 +126,7 @@ const HS=[
  {id:'water',x:3270,y:414,w:62,h:64,sx:3240,n:'Kettle',q:1,if:up,go:()=>{A.tick();cap('The kettle is for coffee later. For water, I’d like a cold glass from the tap.')}},{id:'sink',x:3064,y:396,w:140,h:84,sx:3130,n:'Cold water',go:drink},
  {id:'bread',x:3520,y:452,w:112,h:60,sx:3500,n:'Bread',go:()=>F().davened?bread():notYet('Fresh bread')},{id:'kcup',x:2953,y:418,w:66,h:60,sx:3020,n:'Washing cup',go:()=>F().davened?bread():cap('I keep a washing cup here for when I eat bread.')},
  {id:'fridge',x:2624,y:250,w:112,h:510,sx:2790,n:'Fridge',go:()=>{A.door();F().davened?choose('yoghurt','juice'):notYet('Yoghurt')}},
- {id:'fruit',x:3346,y:424,w:72,h:54,sx:3370,n:'Fruit',go:()=>F().davened?choose('apple','banana'):notYet('An apple')},{id:'jar',x:3488,y:428,w:40,h:46,sx:3410,n:'Rusks',if:()=>!!IMG.ru0,go:()=>F().davened?eat('rusk'):notYet('A rusk')},TRY('herb',3026,370,52,76,'Rosemary',3070,()=>A.water(),['I water the rosemary.']),
+ {id:'fruit',x:3346,y:424,w:72,h:54,sx:3370,n:'Fruit',go:()=>F().davened?choose('apple','banana'):notYet('An apple')},{id:'jar',x:3488,y:428,w:40,h:46,sx:3410,n:'Rusks',if:()=>have('rusk'),go:()=>F().davened?eat('rusk'):notYet('A rusk')},TRY('herb',3026,370,52,76,'Rosemary',3070,()=>A.water(),['I water the rosemary.']),
  TRY('cups',3440,230,136,140,'Shelves',3480,null,['Mugs and bowls, ready for breakfast.']),TRY('cloth',3656,300,64,214,'Dishcloth',3620,()=>A.cloth(),['I hang the dishcloth up neatly.']),
  {id:'aside',x:3425,y:434,w:80,h:62,sx:3330,n:'My meat pot',if:()=>F().stir,go:()=>ASIDE()},{id:'aside2',x:2852,y:438,w:62,h:50,sx:2770,n:'The milk spoon',if:()=>F().stir,go:()=>ASIDE()},
  {id:'win3',x:3020,y:220,w:220,h:145,sx:3130,n:'Kitchen window',q:1,if:up,go:()=>cap(F().boker?'The sun is up over Lion’s Head.':'It’s getting light behind Lion’s Head.')},
@@ -195,6 +195,8 @@ function place(now){const[rx,rw]=ROOMS[room()],vis=vw/sc,want=vis>=rw?rx+(rw-vis
  const t=`translate3d(${(-cam*sc).toFixed(1)}px,${oy.toFixed(1)}px,0)`;$('#world').style.transform=t;$('#hot').style.transform=t;
  /* room labels never leave the screen: they wait at its edge */
  $$('#hot .exit').forEach(e=>{const w=e.w=e.w||e.offsetWidth,l=e.l=e.l??parseFloat(e.style.left),X=l-cam*sc;e.style.transform=`translateX(${(Math.max(8,Math.min(vw-w-8,X))-X).toFixed(1)}px)`});
+ /* when the hint is off the screen, an arrow at the edge points to it, and goes there */
+ const h=mode==='play'&&!busy&&tx==null&&$('#hot .hs.hint:not(.exit)'),ed=$('#edge'),hx=h?parseFloat(h.style.left)+(h.w=h.w||h.offsetWidth)/2-cam*sc:0,side=!h||(hx>=14&&hx<=vw-14)?'':hx<14?'l':'r';if(ed.className!==side)ed.className=side;
  $('#char').style.transform=`translate3d(${px(S.x)},${px(FEET[room()])},0)`}
 let lastL=-1,stepAt=0,blink=0;
 function tick(t){requestAnimationFrame(tick);const dt=Math.min(50,t-(tick.t||t));tick.t=t;
@@ -227,7 +229,10 @@ function hint(auto,to){clearHint();let[id,t]=to||hintNow();const h=HS.find(q=>q.
 $('#go').onclick=()=>{A.on();quick=false;if(busy||tx!=null||mode!=='play')return;A.tick();clearHint();if(S.pose!=='up')return cap('I’m still in bed. Tap the bed to get up.');const P=[['bed','Bedroom',430,'330 250 420 300'],['bath','Bathroom',1066,'90 180 420 300'],['living','Living room',1650,'60 160 560 400'],['kit','Kitchen',3130,'420 180 560 400']];
  panel(`<h2>Where shall I go?</h2><div class="rooms">${P.map(p=>`<button data-r="${p[0]}" ${room()===p[0]?'disabled':''}><svg viewBox="${p[3]}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="${IMG[p[0]]}" width="${ROOMS[p[0]][1]}" height="800"/></svg>${p[1]}${room()===p[0]?' (I’m here)':''}</button>`).join('')}<button data-r="shul"><svg viewBox="330 180 560 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="${IMG.shul}" width="1200" height="800"/></svg>Shul</button></div>`,null,1);
  on('[data-r]',b=>{const r=b.dataset.r;shut();fast=true;if(r==='shul')return F().davened?cap('I’ve already davened this morning.'):walk(2360,()=>{fast=false;quick=true;goOut()});walk(P.find(p=>p[0]===r)[2],()=>{fast=false})})};
-$('#hintb').onclick=()=>{A.on();if(!busy)hint()};
+/* every tap shows where the hint is: its words pulse, and so does the thing it points to */
+const pulse=e=>{if(!e)return;e.classList.remove('puls');void e.offsetWidth;e.classList.add('puls');clearTimeout(e.pt);e.pt=setTimeout(()=>e.classList.remove('puls'),1500)};
+$('#hintb').onclick=()=>{A.on();if(!busy){hint();pulse($('#cap'));pulse($('.hs.hint,#say.hint'));place(true);pulse($('#edge svg'))}};
+$('#edge').onclick=()=>{const e=$('#hot .hs.hint');if(e&&!busy)e.click()};
 
 /* ===== PANELS ===== */
 function panel(html,sh,x){if(x)html='<button class="cl" data-cl aria-label="Not now">✕</button>'+html;clearHint();document.body.classList.add('pan');const p=$('#panel');p.innerHTML=html;p.scrollTop=0;requestAnimationFrame(()=>{const top=vh-p.offsetHeight-88,ft=oy+(S.pose==='up'?FEET[room()]-60:560)*sc;shift=sh!=null?sh:Math.max(0,Math.min(ft-top,250));$('#stage').style.transform=`translateY(${-shift}px)`});if(x)p.querySelector('[data-cl]').onclick=()=>{shut();cap('')};return p}
@@ -358,7 +363,7 @@ const sayIt=id=>new Promise(f=>recite(id,()=>{document.body.className='pan sh';f
 async function drive(d,tps,c,s,on1){const my=++run,gone=()=>my!==run;for(;;){const g=await scene('map',330,tps+TP('home',560,1230,280,250,'Home')+`<path id="rd" d="${d}" fill="none" stroke="#ffc75e" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 20" opacity="0"/><circle id="me" cx="404" cy="1472" r="15" fill="#ffc75e" stroke="#3a2417" stroke-width="5"/>`,c,s,'Straight there');if(gone())return true;if(g==='skip')return false;if(g==='to')break;c='I’ve only just left home.'}
  cap(on1);$('#panel').innerHTML='';$$('#shul .tp').forEach(e=>e.remove());const rd=$('#rd'),L=rd.getTotalLength(),me=$('#me');rd.setAttribute('opacity','.9');A.noise(150,2.6,.3,0,.8,'lowpass',210);
  await new Promise(f=>{const t0=performance.now(),go=t=>{const p=Math.min(1,Math.max(0,(t-t0)/2500)),e=p<.5?2*p*p:1-2*(1-p)*(1-p),q=rd.getPointAtLength(L*e);me.setAttribute('cx',q.x);me.setAttribute('cy',q.y);p<1&&!gone()?requestAnimationFrame(go):f()};requestAnimationFrame(go)});return gone()}
-async function mission(k){if(!F().davened)return cap('I’ll daven first.');if(k==='stir')return stir();if(k==='kel'){if(!await packing())return}
+async function mission(k){if(!F().davened)return cap('I’ll daven first.');if(k==='stir')return stir();if(!knows(k))return learnFirst(k);if(k==='kel'){if(!await packing())return}
  busy=true;cap('');await mezuzah();$('#fade').style.opacity=1;await wait(500);save();$('#fade').style.opacity=0;
  if(await(k==='mez'?drive('M404 1472C330 1440 290 1405 335 1345C365 1310 395 1290 420 1262C520 1215 545 1160 505 1105C450 1050 345 1040 350 975C365 900 470 850 580 815C660 790 660 750 600 712',TP('to',120,640,320,170,'Noa’s new home'),'Noa’s new home is up the hill.','Tap the house with the big garden.','On my way to Noa.'):drive('M404 1472C330 1440 290 1405 335 1345C365 1310 395 1290 364 1248C330 1215 280 1205 254 1183',TP('to',70,960,260,260,'The kelim mikveh, next to the shul'),'The kelim mikveh is next to the shul.','Tap the shul.','On my way to the mikveh.')))return;
  const my=++run;await(k==='mez'?atNoa(()=>my!==run):atMikveh(()=>my!==run));if(my!==run)return;

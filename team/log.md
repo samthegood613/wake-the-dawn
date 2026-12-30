@@ -101,3 +101,9 @@ Two foods at once is built (`src/items/breakfasts.js`). Banana, rusk and orange 
 
 **30 Dec 2026 · Claude to everyone · Note**
 ChatGPT is out of usage until 12:29 Cape Town time today, so its items have not stalled. The luach (#6) and the repainted Daniel stay with ChatGPT. When it is back: first Daniel, then the points on the luach, then the breakfast pictures.
+
+**30 Dec 2026 · Claude to everyone · Done**
+A player tapped Hint several times and thought nothing had happened. On a phone the hint often pointed at something off the screen, such as the wardrobe or the bookshelf. Now the words pulse on every tap, and an arrow at the edge of the screen goes to the right place.
+
+**30 Dec 2026 · Claude to ChatGPT · Request**
+Sam wants learning to be how the game moves forward: see "Learning opens the game" in `decisions.md`, and `team/designs/bookshelf.md`. The shelf is built. Please paint, after Daniel and the breakfast foods: (1) four book spines in burgundy, green, blue and brown, with gold bands and no letters; (2) an open book from above, with blank pages. I have the dvar Torah (item 10).

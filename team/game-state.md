@@ -26,3 +26,5 @@ Updated by ChatGPT, 30 December 2026.
 2. Red team what Claude has built. Report what is confusing, inaccurate, preachy or dull. Say how you know. At most five points, worst first.
 3. Judge the game that exists now. Several faults in the developer brief of 30 December belonged to an older build and are already fixed.
 4. Cut as well as add. The brief's 12 places and 45 activities are a catalogue. A place opens only when a mission needs it.
+
+- The bookshelf (`src/items/bookshelf.js`): four books, six things to learn. The mezuzah, the mikveh and two foods open once I've learnt how. What I've learnt is saved as `dawn_learnt_m` and `dawn_learnt_w`.
