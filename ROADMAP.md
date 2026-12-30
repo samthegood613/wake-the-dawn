@@ -31,6 +31,9 @@ The plan is `team/designs/the-year-and-a-life.md`: guests first, then the weddin
 | 4 | Purim: the four mitzvot (5.6). Claude | Done, in `next` |
 | Added | Counting the Omer (5.11). Claude | Done, in `next` |
 | 5 | A Sephardi seder, as a guest (5.7, 5.8). Claude | Done, in `next` |
+| Next | The seder in Ezra's home, where Daniel and Rachel meet. ChatGPT paints, Claude builds | S1 approved. S2 to S6 still to come |
+| After the seder | A Friday evening as a guest, where they get to know each other. Claude | Being designed |
+| Then | The night of Shavuot: they learn Ruth together. Claude | After the seder pictures |
 | 6 | The ring, and the wedding (7.3) | Pictures, and rulings |
 | 7 | Our own home: Friday, Shabbat and the chagim, ending with our own seder | Pictures |
 | Asked for again by Sam | The supermarket: which products are kosher, and reading the labels. Kashrut at home already has the milk spoon and the new dishes. ChatGPT, then Claude | Done, in `next` |
@@ -38,7 +41,7 @@ The plan is `team/designs/the-year-and-a-life.md`: guests first, then the weddin
 | Any time | Honest business: selling my desk (6.16). Claude, from ChatGPT's design | In review, #46 |
 | Any time | Tu Bishvat with Noa (`team/designs/tu-bishvat.md`). Claude | Designed, waiting for pictures (number 21) |
 | Next | Real bookshelves, at home first and then in shul (`team/designs/real-bookshelves.md`). Claude | Designed. The shul bookcase needs a picture |
-| Any time | A brit and a baby naming (7.1), as a guest | Sam's idea. Needs a design and pictures |
+| After the wedding | Twins: a brit and a baby naming (7.1). Sam's idea | After row 6. Needs a design and pictures |
 | Any time | An aliyah | Pictures |
 
 Parked: matching the light to real times. Later places: Beit Midrash, butcher, Judaica shop and sofer, coffee shop, community centre, park, work.
