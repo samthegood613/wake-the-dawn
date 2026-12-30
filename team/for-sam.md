@@ -12,7 +12,7 @@ One list of what is waiting for you. Claude keeps it up to date. Rulings go into
 
 **The second teacher** at home (`originals/second-teacher.png`). Suggested answer: yes.
 
-**Coming to you next: more versions of Noa.** You asked for more to choose from. ChatGPT is painting four, C to F, and A and B stay in the running. Nothing with Noa in it is painted until you choose.
+**Noa.** Sam is choosing from versions made with Gemini. Nothing with her in it is painted until he does.
 
 ## Next in line, once those are answered
 - **Daniel and Rachel at the seder table** (`originals/seder-daniel-rachel-seated.png`). Suggested answer: yes.

@@ -179,3 +179,4 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 - **Hebrew terms.** "Stuff like chavruta instead of partner. Introduce the term once and then use it. Glossary?"
 - **The night of Shavuot.** "Idea is right... The gameplay is too limited, it's text boxes on what to learn. Should be able to do more but I'm not sure what yet."
 - **One day, not now.** "Eventually we should go to Israel where the seasons are the opposite and one day Yom Tov, put that somewhere to think about."
+- **What Noa looks like.** Gemini painted some versions for Sam, and he is choosing between those. "I think more classically Jewish in appearance is easier than the racial diversity which could just be distracting in this context, although we could definitely bring that in a little bit in the community crowd scenes like Shavuot in shul."
