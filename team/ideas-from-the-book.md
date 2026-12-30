@@ -14,5 +14,5 @@ Unit numbers refer to his book. Not approved unless they are in `ROADMAP.md`.
 - Searching for chametz (5.7): by torch, with the bracha before and the declaration after.
 - Chanukah in the front window (5.18): place from the right, light from the left.
 - An aliyah (6.11): the direct way there, the longer way back.
-- A shiva call (7.6): enter quietly, let the mourner speak first, never say "it was for the best".
+- ~~A shiva call (7.6).~~ Sam took this out on 30 December. A brit and a baby naming instead.
 - A guest at a brit or a wedding (7.1, 7.3).

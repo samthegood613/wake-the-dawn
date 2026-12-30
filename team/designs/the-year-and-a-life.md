@@ -51,8 +51,7 @@ These turn up on ordinary days, in any part.
 | **A work meeting** | Lashon hara, tale-bearing, and speaking up for a real purpose | Someone talks about a colleague who isn't there. Some of it is gossip. Some of it may protect someone. I choose what to say, and when to stop listening | 6.16 |
 | Honest business | False impressions, and paying a worker on the day | I'm selling a car, or paying the gardener | 6.16 |
 | Supermarket | How to check a product | Find the exact product on the Beth Din's list | 6.12 |
-| A shiva visit | Enter quietly. Let the mourner speak first | Sit, listen, say the words of comfort | 7.6 |
-| A brit, a naming, a bar or bat mitzvah | What a guest does | Stand, answer, stay for the meal | 7.1, 7.2 |
+| A brit and a baby naming (Sam's choice, first), a bar or bat mitzvah | What a guest does | Stand, answer, stay for the meal | 7.1, 7.2 |
 | Tzedakah account | A tenth, and how to give | A page that fills over the year | 6.15 |
 | An aliyah | The brachot | The direct way up, the longer way back | 6.11 |
 

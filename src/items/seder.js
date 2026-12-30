@@ -7,7 +7,7 @@ Object.assign(SAY,{
   ['שֶׁבְּכָל הַלֵּילוֹת אָנוּ אוֹכְלִין שְׁאָר יְרָקוֹת, הַלַּיְלָה הַזֶּה מָרוֹר','Shebechol haleilot anu ochlin she’ar yerakot, halailah hazeh maror.','On other nights we eat all kinds of vegetables. Tonight, maror.'],
   ['שֶׁבְּכָל הַלֵּילוֹת אֵין אָנוּ מַטְבִּילִין אֲפִילוּ פַּעַם אֶחָת, הַלַּיְלָה הַזֶּה שְׁתֵּי פְעָמִים','Shebechol haleilot ein anu matbilin afilu pa’am echat, halailah hazeh shtei fe’amim.','On other nights we don’t dip even once. Tonight, twice.'],
   ['שֶׁבְּכָל הַלֵּילוֹת אָנוּ אוֹכְלִין בֵּין יוֹשְׁבִין וּבֵין מְסֻבִּין, הַלַּיְלָה הַזֶּה כֻּלָּנוּ מְסֻבִּין','Shebechol haleilot anu ochlin bein yoshvin uvein mesubin, halailah hazeh kulanu mesubin.','On other nights we eat sitting up or leaning. Tonight, we all lean.']]},
- maror:{n:'Al Achilat Maror',he:'על אכילת מרור',en:'Before the maror',ph:[B1,K1,['עַל אֲכִילַת מָרוֹר','al achilat maror','about eating maror.']]},
+ maror:{n:'Al Achilat Maror',he:'על אכילת מרור',en:'Before the maror',ph:[B1,K1,['עַל אֲכִילַת מָרוֹר','al achilat maror','concerning the eating of maror.']]},
  hillel:{n:'Like Hillel',he:'זכר למקדש כהלל',en:'Before the sandwich',ph:[['זֵכֶר לַמִּקְדָּשׁ כְּהִלֵּל','Zecher lamikdash keHillel','To remember the Beit Hamikdash, as Hillel did.'],['הָיָה כּוֹרֵךְ מַצָּה וּמָרוֹר וְאוֹכֵל בְּיַחַד','hayah korech matzah umaror ve’ochel beyachad','He would wrap matzah and maror and eat them together.']]},
  nextyear:{n:'Next year in Yerushalayim',he:'לשנה הבאה',en:'At the end of the seder',ph:[['לְשָׁנָה הַבָּאָה בִּירוּשָׁלַיִם הַבְּנוּיָה','Leshanah haba’ah biYerushalayim habenuyah','Next year in rebuilt Yerushalayim!']]}});
 Object.assign(PAGES,{nishtanah:[1,2,2]});

@@ -94,3 +94,12 @@ As of 30 December 2026.
 ## Phone dilemmas · 30 December 2026
 
 Sam replied “Yes, use those three outcomes” to declining to forward ordinary gossip with no protective purpose, giving a small amount now to someone asking for help, and thanking the friend for supper and asking about the food and preparation. End the invitation there without deciding what may be eaten.
+
+## Life events, and other answers · 30 December 2026
+
+- The shiva visit is out. Sam: "I don't think that's necessarily appropriate for a game like this. If we want to include life cycle events, we'd rather do things like a bris, a baby naming, those kinds of things."
+- In shul: "I'm happy with women on the left and men on the right."
+- The two old shul paintings stay in `art/` for now.
+- Claude checks the English against Sefaria, and ChatGPT checks the transliteration.
+- Nothing commercial is planned, so Sefaria's non-commercial licence is fine. Ask again if that changes.
+- Another Claude account may help with the building. Sam has cleared it, and the work is his.

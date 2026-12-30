@@ -54,7 +54,7 @@ From the "In practice" boxes in Sam's book, and the Beth Din's outline (0.3). Fo
 | 7.2 | At a bar or bat mitzvah | Planned |
 | 7.3 | At a wedding: stand, answer amen, dance | Planned |
 | 7.4 | The laws of family purity | No: learnt privately |
-| 7.6 | A shiva visit | Planned |
+| 7.6 | A shiva visit | Not in the game. Sam: not right for a game like this |
 | 7.7 | Mourning a parent who isn't Jewish | No: speak to your Rabbi |
 
 Left out as class work: 3.1, 3.5, and the reading set in 4.1 to 4.15.

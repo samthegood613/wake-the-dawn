@@ -1,6 +1,6 @@
 /* ===== THE OMER: a few evenings out of forty-nine, and two that go wrong =====
    From Sam's book 5.11, checked against Peninei Halacha, Zemanim 2 and 3. The Hebrew is from Sefaria, Siddur Ashkenaz (the Metsudah siddur) */
-SAY.omer={n:'The bracha for the Omer',he:'ספירת העומר',en:'Before counting',ph:[B1,K1,['עַל סְפִירַת הָעֹמֶר','al sefirat ha’omer','about counting the Omer.']]};
+SAY.omer={n:'The bracha for the Omer',he:'ספירת העומר',en:'Before counting',ph:[B1,K1,['עַל סְפִירַת הָעֹמֶר','al sefirat ha’omer','concerning the counting of the Omer.']]};
 /* night: [Hebrew, transliteration, English] */
 const COUNT={1:['הַיּוֹם יוֹם אֶחָד בָּעֹמֶר','Hayom yom echad ba’omer','Today is one day of the Omer.'],
  8:['הַיּוֹם שְׁמוֹנָה יָמִים שֶׁהֵם שָׁבוּעַ אֶחָד וְיוֹם אֶחָד בָּעֹמֶר','Hayom shemonah yamim, shehem shavua echad veyom echad ba’omer','Today is eight days, which are one week and one day of the Omer.'],
