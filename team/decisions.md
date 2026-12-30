@@ -145,4 +145,10 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 - From the testers: choose what to eat at Purim; doughnuts and bagels in the search for chametz; different jerseys; friends besides Noa; a dreidel in 3D that shows the letters as it spins. They like messages, meetings and choosing what to say, and the bedroom with its paintings and side desk.
 - Two testers asked for a television with a Purim video. Sam had already said "I don't want it in", so there is none.
 
+## Television, shiurim and recordings · Sam, 30 December
+- **Television is in.** This replaces "I don't want it in". Sam: "They've convinced me about having educational animated TV shows at relevant times. Maybe shiurim from the Rabbi too - shul or a different rabbi."
+- **The Megillah:** "Can we use a recording from YouTube?" Only with the reader's permission, or a licence that allows it.
+- **Rachel's Creative top is coral,** so that mustard belongs to Noa. Sam: "Yes".
+- **No "Try it at home" cards.** Sam: "I am not convinced. Think it makes it like homework".
+
 - **The name of the game.** "Add to chat to workshop the name of the game now that it's well beyond the morning." Nothing is renamed until Sam chooses.
