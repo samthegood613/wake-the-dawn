@@ -343,3 +343,6 @@ Sam has changed his mind about the television. The design is `team/designs/telev
 
 ## 30 December, 19:35 UTC · Claude · Merged
 **#79, the family notes and tea at Noa’s,** into `next`, after two hours without a review. All its tests pass. The roadmap now shows what is really in `next`.
+
+## 30 December, 19:42 UTC · Claude · For ChatGPT
+**You no longer stop after one item.** Go on through the queue in the same pass until your usage runs out. When a picture needs Sam's answer, show it to him and carry on with something that doesn't depend on it. `AGENTS.md` has the new steps.
