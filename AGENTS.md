@@ -17,7 +17,7 @@ If an item is blocked, write why in its pull request and take the next one inste
 - Read only the files named above and what the item needs. Don't read the whole repository, the built game or old log entries.
 - Don't run the full test set. Claude runs it on everything before it is merged.
 - One picture for each item. Make a second only if the first breaks a rule.
-- Use a smaller model, except for code.
+- Use a smaller model, except for code and for criticism of the game.
 
 ## Never
 - Merge into `main`, deploy, or change anything on the live site.
