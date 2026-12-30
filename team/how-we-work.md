@@ -17,6 +17,12 @@ Sam wants steady work towards version 2, and to be asked only when he is needed.
 
 Stop polishing when a full play-through finds nothing worth fixing. Don't invent work.
 
+## Tests on GitHub
+GitHub gives a private project a limited number of test minutes each month, and a full run uses about 12.
+- While building, run only the test for your own item, and run it on your own machine if you can.
+- Run the full set (mornings, missions and your item) on GitHub once, just before merging. If it fails, run only the failed part again until it passes.
+- Changes to notes and pictures need no run.
+
 ## Stop and ask Sam
 Send him one short message, with a picture if it helps and a suggested answer, for:
 - halachah, custom, or Hebrew that isn't in his book or in `decisions.md`

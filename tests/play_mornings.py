@@ -113,7 +113,9 @@ def run(p,who,vp=(390,780),messy=False,cup=False):
         if day==1:
             if not messy:pg.click('#panel [data-b]')
             pg.wait_for_timeout(300);pg.keyboard.press('Escape');pg.click('#go');pg.wait_for_timeout(500);sh('go');pg.click('#panel [data-r="bath"]');pg.wait_for_timeout(2600);hs('mirror',1200);sh('mirror');pg.click('#panel [data-x]');hs('x_bed1',2600);hs('phone',1500);sh('phone');pg.click('#panel [data-ck]');sh('clockapp');pg.click('#panel [data-hm]');pg.click('#panel [data-td]');sh('todo');pg.click('#panel [data-hm]');pg.click('#panel [data-ms]');sh('list');pg.click('#panel [data-c="friend"]');sh('thread');pg.click('#panel [data-r="0"]');pg.wait_for_timeout(300);sh('typing');pg.wait_for_timeout(1300);pg.click('#panel [data-bk]');pg.click('#panel [data-c="shul"]');pg.click('#panel [data-r="0"]');pg.wait_for_timeout(300);sh('chat');pg.click('#panel [data-bk]');pg.click('#panel [data-x]');pg.click('#go');pg.click('#panel [data-r="living"]');pg.wait_for_timeout(1800);hs('door',3000)
-        pg.click('#panel [data-a]');pg.wait_for_selector('#panel [data-g]');pg.wait_for_timeout(400);sh(f'd{day}review');print(pg.inner_text('#panel'))
+        pg.click('#panel [data-a]');pg.wait_for_timeout(400)
+        if pg.query_selector('#panel [data-ph]'):sh(f'd{day}waiting');pg.click('#panel [data-a]')# unread messages: the door mentions them first
+        pg.wait_for_selector('#panel [data-g]',timeout=25000);pg.wait_for_timeout(400);sh(f'd{day}review');print(pg.inner_text('#panel'))
     pg.wait_for_timeout(200)
     if flip:pg.evaluate(f"localStorage.setItem('dawn_cup_{who}','{str(cup).lower()}')")
     if 1:

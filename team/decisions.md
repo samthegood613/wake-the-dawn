@@ -25,6 +25,7 @@ As of 30 December 2026.
 - For bread, the game says Al Netilat Yadayim and then dries the hands. Is that right? "Yes."
 - Should the brachot about identity (shelo asani and she'asani kirtzono) go in, stay out, or be mentioned as "in the siddur"? "In." For the words: "Use text as recorded in sefaria Ashkenazi liturgy."
 - In voice recordings, should Hashem's name be said in full, or as "Hashem"? "Full."
+- Two foods at once: Ha'etz comes before Shehakol (apple, then yoghurt), as in the "What's the Bracha?" list. If the player starts with the yoghurt, the game gently explains the usual order and carries on.
 
 ## Pictures
 - ChatGPT's painting style is approved.
@@ -33,6 +34,9 @@ As of 30 December 2026.
 
 ## Waiting for Sam
 1. A final read of the Hebrew against a printed siddur.
+
+## For later
+- "When we get Daniel and Rachel married, we'll make it that sometimes they're in the one big bed and sometimes in two separate beds."
 
 ## Parked
 - The season, and matching the light to real times. Sam: don't worry about it for now.
