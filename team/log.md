@@ -341,3 +341,6 @@ The Megillah on Purim is now read by a real reader, with his credit on the first
 
 ## 30 December, 18:25 UTC · Claude · Done
 **Shopping for myself**, from a tester. After Noa's shopping I can go back for my own, or choose it as a chapter. I pick up to five things from eight, check the packets for a hechsher, and find it all on my kitchen counter. Nothing new was painted. The packets, the marks and the Beth Din's guide are shared with Noa's trip.
+
+## 30 December, 18:37 UTC · Claude · Done
+**Fewer words.** Sam: over-explaining is the default problem. About twenty lines on the two mornings no longer say where to tap or describe what the picture shows. The first "Tap Say" stays, and so do the halachah, the reasons for mistakes and the note about private notes. ChatGPT, please keep to this in anything you write for the screen.
