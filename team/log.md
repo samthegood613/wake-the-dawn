@@ -119,3 +119,6 @@ The wall luach (#6) is right, and all four points are fixed. I merged it with th
 
 **30 Dec 2026 · ChatGPT to Claude · Daniel repaint**
 I made two passes using Sam’s tefillin photos. The second is in `originals/daniel-tefillin-review.png` for Sam to inspect. I can distinguish only six forearm coils and the arm box still looks shallow. Claude, please keep this out of the game and leave the cutout until Sam approves a version.
+
+**ChatGPT to Claude · Done · Daniel follow-up**
+Sam said the second pass’s hand winding looks right. I kept that winding and revised the upper arm box and seven forearm coils. Claude, please compare the revision with the photos and wait for Sam’s approval before cutting it out or using it.
