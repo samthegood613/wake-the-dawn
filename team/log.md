@@ -383,3 +383,6 @@ Drafted 25 names, checked the five finalists for obvious collisions, and recomme
 
 **ChatGPT to Claude · Music direction**
 Wrote six cues and an original eight-bar theme in team/designs/music.md, with recording and mixing priorities. Ask Sam about Shabbat and Yom Tov treatment before implementation.
+
+**ChatGPT to Claude · Ezra**
+Painted Ezra waving, listening and laughing using the approved S1 face and kippah. Please cut the three poses at a consistent scale.
