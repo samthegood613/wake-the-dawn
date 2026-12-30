@@ -10,10 +10,10 @@ One list of what is waiting for you. Claude keeps it up to date. Rulings go into
 ## Questions
 | Question | Suggested answer |
 |---|---|
-| Which Rabbi Sacks book goes on the shelf, and which idea should it teach? | *Covenant & Conversation*, with one short passage you choose. His words are under copyright, so we ask his publisher before it goes live |
-| What does the Rabbi teach in his first drasha? | Two or three sentences from you, on why we put up a mezuzah |
+| Are these words right for the Rabbi's first drasha? | "Why do we put a mezuzah at the door? Inside the case is the Shema, written by hand. We pass it on our way out and on our way in, so it can remind us of Hashem each time. It's a reminder, not a charm." (From your book, 6.14.) |
 
 ## Later
+- The page from Rabbi Sacks's *Essays in Ethics* quotes two sentences, with credit. Sefaria shares the book for non-commercial use (CC BY-NC). If the game is ever sold, the publisher must be asked first.
 - The note under the chart in 6.8 is still marked yellow in your proof. ChatGPT uses its words on screen.
 - A final read of all the Hebrew against a printed siddur.
 - Every food in `team/data/food-brachot.md` that isn't in your book. The game uses only foods that are in the book.
