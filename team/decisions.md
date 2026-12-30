@@ -162,3 +162,5 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 - **The nine Megillah pieces.** Sam listened to them: "Megillah cuts are good."
 - **Rabbi Gerson's recordings.** He is happy for them to be on a public website. Every track includes explanations, so the prayer has to be cut out of it. Track 1 is the bracha on a tallit, track 2 is tefillin, track 5 is the korban tamid.
 - **What the shiurim teach.** "Stick to things covered in the course. Maybe explaining written Torah and oral or different categories of Mitzvot."
+
+- **The name of the game.** "Add to chat to workshop the name of the game now that it's well beyond the morning." Nothing is renamed until Sam chooses.
