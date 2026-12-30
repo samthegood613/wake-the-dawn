@@ -13,7 +13,7 @@ def run(b,who,W,H):
         if not x:E.append(m)
     def v(k):pg.wait_for_selector(f'[data-v={k}]',timeout=40000);pg.wait_for_timeout(200);pg.click(f'[data-v={k}]');pg.wait_for_timeout(200)
     def nx():pg.wait_for_selector('#panel [data-n]');pg.wait_for_timeout(200);pg.click('#panel [data-n]')
-    pg.click('[data-skip]');pg.click('[data-yr]');pg.click(f'#who [data-w={who}]');pg.click('[data-y=rosh]')
+    pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');pg.click('[data-y=rosh]')
     for i in range(3):pg.wait_for_selector('.page');sh(f'learn{i}');nx()
     for k in('tek','shev','ter'):
         pg.click(f'[data-s={k}]')

@@ -133,3 +133,7 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 - **How Daniel and Rachel meet.** They meet at Ezra's seder, where Noa introduces them. Then, on the night of Shavuot, they learn the book of Ruth together. The player sees it from the side of whichever one they play. Sam: "Yes".
 - **The seder welcome (S1).** The revised picture, with Ezra's embroidered blue kippah, is approved. Sam: "Yes".
 - **After the seder.** Sam: "Friday evening first. Baby naming and brit can come when they have twins after they're married". So the brit and the baby naming are no longer a visit as a guest: they are for Daniel and Rachel's own twins, after the wedding.
+
+## Two doors · 30 December 2026
+- **The opening page has two doors, both open from the first day.** "Carry on" is the story, in order. "Choose a chapter" is everything, any time, as Daniel or as Rachel, and it never changes the story. Sam: "Yes".
+- **Chanukah, Tu Bishvat and Purim** are only in "Choose a chapter", so the story reaches the seder without a long wait. Sam: "Yes".

@@ -24,10 +24,10 @@ def run(b,who,w,h):
     def learn():
         for i in range(3):pg.wait_for_selector('.page');sh('learn') if i==1 else 0;pg.click('#panel [data-n]');pg.wait_for_timeout(200)
     old=pg.evaluate("localStorage.getItem('dawn_save5')")
-    # the first time there's only the morning
-    ok(not pg.query_selector('[data-yr]'),'the year is open too early');sh('first');pg.click('[data-skip]');pg.wait_for_selector('[data-yr]')
+    # from the first day there are two doors: a story for each of them, and every chapter
+    ok(not pg.query_selector('[data-go]'),'carry on before anything has begun');sh('first')
     r=pg.evaluate("()=>{const a=document.querySelector('[data-yr]').getBoundingClientRect(),h=document.querySelector('#title h1');return[a.bottom,innerHeight,h.scrollWidth-h.clientWidth]}");ok(r[0]<=r[1]-20 and r[2]<=0,f'the opening page does not fit {r}')
-    sh('title');pg.click('[data-yr]');sh('who');pg.click(f'#who [data-w={who}]');sh('chagim')
+    pg.click('[data-yr]');sh('daily');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');sh('chagim')
     ok(pg.eval_on_selector_all('[data-y]','b=>b.map(q=>q.dataset.y).join()')=='rosh,chan,purim,cham,seder,omer,shav','not in the order of the year')
     # ---- Chanukah
     pg.click('[data-y=chan]');learn();sh('which')
@@ -49,7 +49,8 @@ def run(b,who,w,h):
     def fits():
         r=pg.evaluate("()=>{const b=document.querySelector('#who [data-bk]').getBoundingClientRect();return[b.top,b.bottom,innerHeight]}");ok(r[1]<=r[2]-20 or w>h,f'the menu runs off the screen {r}')
     def again(k):
-        pg.click('[data-yr]');pg.click(f'#who [data-w={who}]');fits();pg.click(f'[data-y={k}]')
+        if pg.query_selector('[data-yr]'):pg.click('[data-yr]')
+        fits();pg.click(f'[data-y={k}]')
     again('chan');pg.wait_for_selector('.nights');ok(not pg.query_selector('.page'),'learns twice');ok('alt' not in pg.get_attribute('.nights [data-n="2"]','class'),'next night not offered');pg.click('.nights [data-n="3"]');night(3,True);pg.click('#panel [data-b]');pg.wait_for_timeout(500)
     again('chan');pg.click('.nights [data-n="8"]');night(8);sh('eighth');pg.click('#panel [data-b]');pg.wait_for_timeout(500)
     # ---- Purim

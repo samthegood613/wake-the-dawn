@@ -68,5 +68,7 @@ Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`
 ## Rosh Hashanah, and a gentler start (30 December, `claude/rosh-hashanah`)
 - `src/items/rosh-hashanah.js`: hearing the shofar. `A.horn` makes the sound.
 - `src/items/morning-messages.js`: whose turn it is to write (`FAMILY`, `OTHERS`), and `chatWith`, a chat inside a chag.
-- `opened()` in `src/game.js` decides whether the Jewish year and Tuesday show. `dawn_open` is set by "I've played before".
+- The opening page has two doors (`src/items/two-doors.js`). `TALE` is the story in order, `carryOn(who)` opens what is next, and `chapters()` lists everything. `dawn_story_m` and `dawn_story_w` keep the chapters lived through, and `dawn_kept_m` or `dawn_kept_w` keeps one person's morning while the other is played.
+- Practice: `LS.pr` is true, and everything about a person is kept under `dawn_p_` instead. Practice may read what the story has learnt, and never writes to it. A new per-person key must be added to the list in `LS.nm`, in `src/game.js`.
+- To add a chapter: a row in `DAILY`, or in `YEAR` for a chag. To add it to the story: a row in `TALE`, and `livedIt(k)` when it ends (`yearEnd` does this for a chag).
 - Pictures of the men ending in `x` have no tefillin. `back()` in `src/rig.js` uses them whenever `S.yr` is set.

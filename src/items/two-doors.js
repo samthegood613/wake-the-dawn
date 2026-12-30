@@ -1,0 +1,48 @@
+/* ===== TWO DOORS: the story, and every chapter =====
+   Sam, 30 December: "on the one hand I want it to be a cohesive journey step by step and on the other to give the player automony to choose
+   and replay whichever levels they like". Carry on is the story, in order. Choose a chapter is practice: open from the first day, with its own
+   save (LS.pr in game.js), so it never changes the story. Daniel and Rachel each have a story of their own. */
+const TALE=[
+ {k:'d1',t:'Monday, with help',go:k=>start(k,1)},
+ {k:'d2',t:'Tuesday, on my own',go:k=>start(k,2)},
+ {k:'seder',t:'Ezra has sent me a message',s:'It’s three weeks before Pesach.',go:k=>openYear(k,'seder',1)},
+ {k:'shav',t:'The night of Shavuot',s:'Shul is open all night, and I’d like to learn.',go:k=>openYear(k,'shav',1)}];
+const lived=(k,q)=>q==='d1'||q==='d2'?LS.get('done_'+k+q[1],false):LS.get('story_'+k,[]).includes(q),
+ stopped=k=>{const s=LS.get('save5',null);return s&&s.who===k?s:LS.get('kept_'+k,null)},
+ nextIn=k=>TALE.find(q=>!lived(k,q.k)),
+ begun=k=>!!stopped(k)||lived(k,'d1'),
+ lastWho=()=>{const s=LS.get('save5',null),l=s?s.who:LS.get('last',null);return l&&begun(l)?l:['w','m'].find(begun)},
+ namedW=k=>k==='m'?'Daniel':'Rachel';
+/* what happens next, in a few words */
+function whatNext(k){const s=stopped(k),n=nextIn(k);return s?`${s.day===1?'Monday':'Tuesday'}, where I stopped`:n?n.t:'The story so far'}
+/* the other person's morning is put away safely before this one opens */
+function switchTo(k){LS.pr=false;const s=LS.get('save5',null);if(s&&s.who!==k){LS.set('kept_'+s.who,s);LS.set('save5',null)}LS.set('last',k)}
+function carryOn(k){const s=stopped(k),n=nextIn(k);switchTo(k);
+ if(s){LS.set('kept_'+k,null);LS.set('save5',s);return resume(s)}
+ if(n&&(n.k==='d1'||n.k==='d2'))return n.go(k);
+ $('#title').classList.add('on');document.body.className='titl';$('#whoq').textContent=n?n.s:'The story has come this far.';$('#who').className='who one';
+ $('#who').innerHTML=pickWho.fig(k)+(n?`<button class="btn" data-nx1>${n.t}</button>`:'<p class="far">Next is Friday evening at Noa’s. It’s still being made.</p>')+`<button class="btn alt" data-an>Another day at home</button><button class="btn alt" data-bk>Back</button>`;
+ if(n)$('#who [data-nx1]').onclick=()=>{A.on();A.tick();n.go(k)};$('#who [data-an]').onclick=()=>{A.on();A.tick();start(k,2)};$('#who [data-bk]').onclick=pickWho}
+/* a chapter of the story ends here */
+function livedIt(q){if(!LS.pr)LS.set('story_'+S.who,[...new Set([...LS.get('story_'+S.who,[]),q])])}
+
+/* ----- every chapter ----- */
+/* a morning that has already been lived, so that I can go straight to one thing in it */
+function atHome(who,day,f,x,go){run++;S={...fresh(who,day),x:x||2200,pose:'up',L:1,t:480};S.f={modeh:1,washed:1,netilat:1,wc:1,rinsed:1,asher:1,kippah:1,corners:1,tz:1,dressed:1,shoes:1,boker:1,torah:1,davened:1,made:1,ph:1,...f,chat:{shul:1,mom:0,pal:0,friend:0,...(f.chat||{})}};S.Ls=1;busy=false;tx=null;begin();$('#lids').className='open';cap('');wait(450).then(go)}
+const asks=(k,d=2)=>w=>atHome(w,d,{},0,()=>phone(k)),out=(k,d,f={})=>w=>atHome(w,d,f,0,()=>mission(k));
+const DAILY=[
+ ['At home',[['mon','Monday morning','From waking up to going out, with help','bed','40% 60%',w=>start(w,1)],['tue','Tuesday morning','The same morning, on my own','bath','50% 40%',w=>start(w,2)],['late','Short on time','What to daven when I’m late','o_siddur','hk',0],
+  ['food','Two foods together','Which bracha comes first','yo0','hk',w=>atHome(w,2,{},3370,()=>twoFoods())],['stir','A milk spoon in the soup','What I do, and what I ask my Rabbi','kit','70% 60%',out('stir',2)]]],
+ ['With friends',[['mez','Noa’s mezuzot','Putting them up in her new home','noadoor','50% 60%',out('mez',1)],['dvar','A dvar Torah for Noa','Sharing something I’ve learnt','noa1','50% 12%',out('dvar',2,{mz:1})],['gossip','A message about Leah','Lashon hara on my phone','phone','hk',asks('gossip')],['supper','Supper at Kim’s','Asking about the food','phone','hk',asks('supper')],['fund','The food fund','Giving tzedakah','phone','hk',asks('fund',1)]]],
+ ['Out and about',[['davened','Shacharit in shul','When to stand, sit and bow','shul2','50% 40%',w=>{S=fresh(w);S.t=420;shul()}],['visit','A visit to shul','The ark, the bimah and the seats','out','50% 60%',w=>atHome(w,2,{},0,()=>goVisit())],['kel','New dishes','Taking them to the kelim mikveh','mikveh','50% 60%',out('kel',2)],['shop','The supermarket','Which food is kosher?','trol','hk',out('shop',2,{chat:{shop:0}})],['work','A meeting at work','When someone isn’t there','work','50% 50%',out('work',2,{chat:{work:0}})],['desk','Selling my desk','Honest buying and selling','phone','hk',asks('desk')]]]];
+const row1=([k,n,s,p,at])=>`<button ${k==='late'?'data-late':`data-c1="${k}"`}><i><img src="${IMG[p]}" alt="" ${at==='hk'?'class="hk"':`style="object-position:${at}"`}></i><span><b>${n}</b><small>${s}</small></span></button>`;
+/* everything there is, for either of them, on one page with two parts */
+function chapters(w=LS.get('chw','w'),tab=LS.get('cht','day')){LS.pr=false;LS.set('chw',w);LS.set('cht',tab);$('#who').className='who one yrs';$('#whoq').textContent='Choose a chapter';
+ const seg=(a,v,l)=>`<div class="seg" role="group">${l.map(([k,t])=>`<button data-${a}="${k}" aria-pressed="${k===v}">${t}</button>`).join('')}</div>`;
+ $('#who').innerHTML=seg('pw',w,[['m','As Daniel'],['w','As Rachel']])+seg('tb',tab,[['day','Everyday life'],['year','The Jewish year']])+(tab==='day'?`<div class="yr days" tabindex="0" role="region" aria-label="Everyday life">${DAILY.map(([h,l])=>`<p><b>${h}</b></p>${l.map(row1).join('')}`).join('')}</div>`:yearList())+'<button class="btn alt" data-bk>Back</button>';
+ $$('#who [data-pw]').forEach(b=>b.onclick=()=>{A.on();A.tick();chapters(b.dataset.pw,tab);$(`#who [data-pw=${b.dataset.pw}]`).focus()});$$('#who [data-tb]').forEach(b=>b.onclick=()=>{A.on();A.tick();chapters(w,b.dataset.tb);$(`#who [data-tb=${b.dataset.tb}]`).focus()});
+ $$('#who [data-y]').forEach(b=>b.onclick=()=>{A.on();A.tick();LS.pr=true;openYear(w,b.dataset.y)});$('#who [data-bk]').onclick=pickWho;
+ $$('#who [data-c1]').forEach(b=>b.onclick=()=>{A.on();A.tick();LS.pr=true;/* practice always starts clean */['save5','msgs_'+w,'fund_'+w,'mz_'+w].forEach(k=>LS.set(k,null));DAILY.flatMap(q=>q[1]).find(q=>q[0]===b.dataset.c1)[5](w)});
+ const l=$('#who [data-late]');if(l)l.onclick=()=>{A.on();shortMorning(w)}}
+/* out of a practice chapter, and back to the page it came from */
+function toChapters(){title();chapters()}
