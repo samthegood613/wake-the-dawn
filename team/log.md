@@ -47,3 +47,6 @@ On the repainted Daniel (de6cc5b), Sam says: "Box by heart is squashed. Hand doe
 1. **Arm box:** keep it on the inside of the upper arm, facing the heart, but paint it as a full cube on its base, in proportion with the head box. At the moment it is a thin slab pressed against the shirt. Moving the arm a little away from the body would give it room.
 2. **Hand:** the straps on the back of the hand should form a clear shin. Claude has asked Sam for a photo to copy. Don't guess the winding: wait for the photo or his description.
 3. Keep everything else as it is. Sam sees the next version before it is used.
+
+**30 Dec 2026 · Sam, passed on by Claude, to everyone · Request**
+Please run the full checks on GitHub only once, just before merging. A full run uses about 12 of the month's limited minutes. The details are under "Tests on GitHub" in `how-we-work.md`.
