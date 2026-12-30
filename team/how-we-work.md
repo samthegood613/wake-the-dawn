@@ -20,12 +20,24 @@ Stop polishing when a full play-through finds nothing worth fixing. Don't invent
 ## Stop and ask Sam
 Send him one short message, with a picture if it helps and a suggested answer, for:
 - halachah, custom, or Hebrew that isn't in his book or in `decisions.md`
-- new pictures (collect them into one list)
+- the first new pictures, to approve the style (see Pictures)
 - changing the roadmap order or something he already decided
 - anything that costs money, goes on the live site, or touches privacy
 - version 2 ready to play
 
 While waiting, work on something else. Ask at most three things at a time. Write his answer in `decisions.md`, in his words.
+
+## Pictures
+ChatGPT paints them now. Gemini painted everything up to 30 December.
+
+1. Work from the real paintings in `originals/`, not from a description. `originals/README.md` names the best ones to match. Send the reference picture with every request.
+2. Match the ink outline, watercolour texture, warm light, faces, clothes and proportions. Daniel, Rachel and Noa must be recognisably the same people.
+3. People and objects go on flat pure green (#00FF00), full length, evenly spaced, with nothing cut off. No letters or writing.
+4. Check for crosses, extra fingers, and tefillin straps in the wrong place. Head tefillin sit above the hairline.
+5. Save the full-size original in `originals/`, with a name that says what it is. If ChatGPT can't save pictures to the repository, it shows them to Sam in its chat.
+6. Claude puts each one beside its reference, cuts it out, and accepts it or says exactly what is wrong. Two tries, then ask Sam.
+
+**First test:** the three pictures in `team/pictures/still-needed.md`. Sam approves the style once. After that, matching pictures don't need him.
 
 ## Never
 Merge into `main`, deploy, delete another's branch, or treat agreement between us as Sam's approval.

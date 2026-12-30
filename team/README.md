@@ -5,9 +5,8 @@ Wake the Dawn is a warm, hand-painted game about ordinary Jewish life in Cape To
 | Who | Job | Writes in |
 |---|---|---|
 | Sam | Rulings, taste and the final yes | Anywhere |
-| ChatGPT | Game design, red team, and building the items it owns | Its own branches, `team/designs/` and `team/log.md` |
-| Claude | Builds and tests, reviews ChatGPT's work, orders the pictures | Its own branches, and the roadmap |
-| Gemini | Paints | Nothing |
+| ChatGPT | Game design, red team, pictures, and building the items it owns | Its own branches, `team/designs/` and `team/log.md` |
+| Claude | Builds and tests, reviews ChatGPT's work, checks and cuts the pictures | Its own branches, and the roadmap |
 
 ## Rules
 1. Read `decisions.md` first. It changes only when Sam gives a ruling, and Claude records it in his words.

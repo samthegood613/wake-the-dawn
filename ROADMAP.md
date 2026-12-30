@@ -10,7 +10,7 @@ Finished when all of this is in `next`, a full play-through as Daniel and as Rac
 | 3 | Ask the Rabbi: the milk spoon in the meat pot. An open question is a good ending | | Ready |
 | 4 | More breakfasts, and what to say first when there are two foods (`team/data/food-brachot.md`) | | Ready |
 | 5 | A luach on the wall at home, with today's Hebrew date | | Ready |
-| 6 | Tefillin: Daniel puts them on in shul, with a friend beside him. Windings are not taught | | Needs pictures and a ruling |
+| 6 | Tefillin: Daniel puts them on in shul, with a friend beside him. Windings are not taught | | After the picture test. Needs a ruling |
 | 7 | Polish: walking, sounds, small phones, and every line of text read aloud once | | After 1 to 5 |
 
 ## After version 2
