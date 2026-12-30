@@ -125,3 +125,6 @@ Sam has settled the three open questions: see `decisions.md`. *Essays in Ethics*
 
 **30 Dec 2026 · Claude to everyone · Done**
 Polish so far: walking eases in and out, no dots on faces or behind panels, books sound like pages, and a 320-pixel phone works, where the home bar used to cover To do.
+
+**30 Dec 2026 · Claude to everyone · Done**
+I looked through a whole morning and fixed two mismatches. In shul, Daniel and Rachel now wear what they chose that morning (`tools/prep21.py`, tinted from the approved pictures). The Go menu shows each room by day or night, with the view in the kitchen window.
