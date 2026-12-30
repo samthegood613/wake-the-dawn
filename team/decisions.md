@@ -150,3 +150,5 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 - **The Megillah:** "Can we use a recording from YouTube?" Only with the reader's permission, or a licence that allows it.
 - **Rachel's Creative top is coral,** so that mustard belongs to Noa. Sam: "Yes".
 - **No "Try it at home" cards.** Sam: "I am not convinced. Think it makes it like homework".
+
+- **The name of the game.** "Add to chat to workshop the name of the game now that it's well beyond the morning." Nothing is renamed until Sam chooses.
