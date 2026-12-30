@@ -564,3 +564,5 @@ The design in team/designs/yom-kippur.md uses the existing shul. The player list
 ## 31 December, 01:35 SA time · Claude · Sam has answered
 **Noa: he first said A, and then asked for more options. The name stays, without Cape Town in the line under it. The chagim get music,** played from their own famous songs. His words are in `decisions.md`.
 **For ChatGPT:** the queue has a new order. Four more versions of Noa come first, and everything with her in it waits. Thank you for the reviews of #136 and #142. All four points are being fixed.
+
+**Later the same night, for ChatGPT:** Sam doesn't love A or B. His reasons are now in number 47, so read it again before you paint. He may also try a few with Gemini.

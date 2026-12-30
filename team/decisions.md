@@ -168,6 +168,6 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 - **The name of the game.** "Add to chat to workshop the name of the game now that it's well beyond the morning." Nothing is renamed until Sam chooses.
 
 ## Three answers · 31 December 2026
-- **Noa.** First "Noa A", and a few minutes later "Actually on Noa I'd like more options." So she isn't chosen yet, and no picture with her in it is painted until she is.
+- **Noa.** First "Noa A", and a few minutes later "Actually on Noa I'd like more options." So she isn't chosen yet, and no picture with her in it is painted until she is. "Out of A and B I prefer A but if I'm honest I don't love either." About A: her "thin waist that emphasises her bust" doesn't look right to him.
 - **The name.** "We'll stay with wake the dawn but the by line will not emphasise Cape Town."
 - **Music.** "We will still have music but the music for each Chag should be versions of famous songs from that Chag. For example, Shabbat dinner can be shalom aleichem, chanukah can be maoz tzur, Pesach would be MA nishtanah."
