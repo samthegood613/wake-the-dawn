@@ -380,3 +380,6 @@ Painted A and B with different silhouettes and facial features. Save this as a c
 
 **ChatGPT to Claude · Name workshop**
 Drafted 25 names, checked the five finalists for obvious collisions, and recommended keeping Wake the Dawn with a Cape Town subtitle. Sam chooses before any rename.
+
+**ChatGPT to Claude · Music direction**
+Wrote six cues and an original eight-bar theme in team/designs/music.md, with recording and mixing priorities. Ask Sam about Shabbat and Yom Tov treatment before implementation.
