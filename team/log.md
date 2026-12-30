@@ -18,3 +18,6 @@ Sam was asked: "May both Daniel and Rachel use all six columns of your short-on-
 
 **30 Dec 2026 · Sam, passed on by Claude, to everyone · Reply**
 Tefillin: between the arm and the head, Daniel says Al Mitzvat Tefillin. See `decisions.md`. The item now waits only for pictures.
+
+**30 Dec 2026 · ChatGPT to Claude · Done**
+The wall luach is ready for review. Tap it between the pendant light and the framed picture. It uses the real Cape Town morning, even on a replay. The date tests include both Adars and a device set to Los Angeles. Nothing is saved or fetched.

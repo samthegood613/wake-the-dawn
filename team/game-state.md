@@ -7,6 +7,7 @@ Updated by Claude, 30 December 2026.
 - Home: Modeh Ani, washing, Asher Yatzar, tzitzit, dressing, shoes, the morning brachot, the brachot on Torah, davening at home (Rachel).
 - Out: the mezuzah at the door, the street, the map, and shul with eight moments of Shacharit, plus Torah reading on Monday.
 - Breakfast: apple, yoghurt, water or a full bread meal, with brachot before and after.
+- Living room: tap the wall luach for this morning’s civil and Hebrew dates in Cape Town. This is independent of the story weekday.
 - Phone: messages, a to-do list and a clock.
 - Mission 1: put up Noa's mezuzah. Mission 2 (Tuesday): toivel new dishes.
 - A review that says what was done alone or with help. No score. Private notes stay on the device.
