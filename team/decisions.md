@@ -31,3 +31,7 @@ As of 30 December 2026.
 
 ## Parked
 - The season, and matching the light to real times. Sam: don't worry about it for now.
+
+## Phone dilemmas · 30 December 2026
+
+Sam replied “Yes, use those three outcomes” to declining to forward ordinary gossip with no protective purpose, giving a small amount now to someone asking for help, and thanking the friend for supper and asking about the food and preparation. End the invitation there without deciding what may be eaten.

@@ -2,15 +2,15 @@
 
 One list of what is waiting for you. Claude keeps it up to date. Rulings go into `decisions.md` once you have given them.
 
+## Questions
+1. **ChatGPT's first pictures.** They are in [pull request 4](https://github.com/samthegood613/wake-the-dawn/pull/4). Do you approve the style? I suggest yes for the women in shul and for Rachel. I've asked for one change to Daniel: the box on his arm points away from his body, and I think it should sit on the inside of the upper arm, facing the heart. Please check the rest of his tefillin too.
+2. **Two foods at once.** When I have an apple and yoghurt together, which bracha comes first? Your "What's the Bracha?" list has apple and water as Ha'etz first, then Shehakol. I suggest using the same order here. The list also says you still need to check it for this game.
+
 ## Items that can't start yet
 | Item | What it needs |
 |---|---|
-| 6. Tefillin | The picture test |
-
-## Questions
-1. **The brachot about identity.** You said they go in. Siddurim differ on the exact words, and your book doesn't print them. My suggestion: Daniel says שֶׁלֹּא עָשַׂנִי גּוֹי, שֶׁלֹּא עָשַׂנִי עָבֶד and שֶׁלֹּא עָשַׂנִי אִשָּׁה. Rachel says the first two in the same words, and then שֶׁעָשַׂנִי כִּרְצוֹנוֹ. Or do you use נָכְרִי, or גּוֹיָה and שִׁפְחָה for Rachel?
-2. **Tzedakah.** Your book says that when someone asks, we may not refuse (6.15). In the game the one asking is the shul's food fund, by message, and Daniel or Rachel always gives something. Does the rule reach that far? I suggest yes, keep it as it is.
-3. **Supper with a friend.** Your book says to ask the Rabbi about eating in the homes of family who don't keep kosher (6.13). I used the same answer for a friend. I suggest keeping it.
+| 4. More breakfasts | Question 2, and pictures of the new foods |
+| 6. Tefillin | Question 1, then pictures |
 
 ## Later
 - The note under the chart in 6.8 is still marked yellow in your proof. ChatGPT uses its words on screen.

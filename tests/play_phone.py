@@ -1,7 +1,7 @@
 import sys,os
 from playwright.sync_api import sync_playwright
 # plays the messages that come after davening: python3 tests/play_phone.py m,390,780 w,360,640
-# add 1, 2, 3 or 4 to play one part only (m,390,780,2), so the parts can run side by side
+# add 1, 2 or 3 to play one part only (m,390,780,2), so the parts can run side by side
 # every wrong reply first (it must not be sent), then the right one. Prints ERRORS [] if all is well
 def run(p,who,W,H,part=0):
     on=lambda k:part in(0,k)
@@ -32,22 +32,17 @@ def run(p,who,W,H,part=0):
     def has(s,x):
         if x not in s:E.append('missing: '+x)
     if on(1):begin(1);door();sh('door');pg.click('#panel [data-ph]');msgs();sh('home');pg.click('#panel [data-c=fund]');sh('fund');reply(0,(1,2));has(todo(),'Tzedakah');has(end(),'food fund')
-    for pick,word in((0,'Cook supper'),(1,'kosher restaurant'),(2,'Ask my Rabbi')):
-        if not on(3 if pick else 2):continue
-        pg.evaluate(f"localStorage.setItem('dawn_fund_{who}','1')");begin(2)
-        if pick==0:
-            door();sh('door2');pg.click('#panel [data-ph]');msgs();pg.click('#panel [data-ms]');sh('list')
-            pg.click('#panel [data-c=fund]');sh('fund2');has(pg.inner_text('#panel .ms1'),'went out');pg.click('#panel [data-bk]')
-            pg.click('#panel [data-c=gossip]');sh('gossip');reply(2,(0,1));pg.click('#panel [data-c=leah]');sh('leah');reply(2,(0,1));pg.click('#panel [data-bk]')
-        else:door();pg.click('#panel [data-ph]');msgs();pg.click('#panel [data-ms]')
-        pg.click('#panel [data-c=supper]');sh('supper');reply(1,(0,));reply(pick);has(todo(),word)
-        if pick==0:s=end();[has(s,x) for x in('Josh','Leah','Kim')]
-    # saying no to supper is allowed, and closes the conversation. Leaving mid-way keeps your place
-    if on(4):
+    if on(2):
+        pg.evaluate(f"localStorage.setItem('dawn_fund_{who}','1')");begin(2);door();sh('door2');pg.click('#panel [data-ph]');msgs();pg.click('#panel [data-ms]');sh('list')
+        pg.click('#panel [data-c=fund]');sh('fund2');has(pg.inner_text('#panel .ms1'),'went out');pg.click('#panel [data-bk]')
+        pg.click('#panel [data-c=gossip]');sh('gossip');reply(2,(0,1));pg.click('#panel [data-c=leah]');sh('leah');reply(2,(0,1));pg.click('#panel [data-bk]')
+        pg.click('#panel [data-c=supper]');sh('supper');reply(1,(0,));has(pg.inner_text('#panel'),'before I eat there');has(todo(),'Ask my Rabbi');s=end();[has(s,x) for x in('Josh','Leah','Kim')]
+    # saying no to supper is allowed, and closes the conversation
+    if on(3):
         begin(2);door();pg.click('#panel [data-ph]');msgs();pg.click('#panel [data-ms]');pg.click('#panel [data-c=supper]');reply(2)
         if pg.query_selector('#panel [data-r]'):E.append('supper stayed open')
+        if 'before I eat' in pg.inner_text('#panel'):E.append('the Rabbi line shows after no')
         if 'Kim' in todo():E.append('supper on the list after no')
-        begin(2,{'ask':{'supper':[1]}});door();pg.click('#panel [data-ph]');msgs();pg.click('#panel [data-ms]');pg.click('#panel [data-c=supper]');sh('half');has(pg.inner_text('#panel'),'kosher restaurant')
         # nothing arrives before davening
         begin(2,{'davened':0});pg.locator('.hs[data-h=phone]').dispatch_event('click') if pg.query_selector('.hs[data-h=phone]') else (pg.click('#go'),pg.click('#panel [data-r=bed]'),pg.wait_for_timeout(3500),pg.locator('.hs[data-h=phone]').dispatch_event('click'))
         msgs();pg.click('#panel [data-ms]')
