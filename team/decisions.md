@@ -26,6 +26,11 @@ As of 30 December 2026.
 - Should the brachot about identity (shelo asani and she'asani kirtzono) go in, stay out, or be mentioned as "in the siddur"? "In." For the words: "Use text as recorded in sefaria Ashkenazi liturgy."
 - In voice recordings, should Hashem's name be said in full, or as "Hashem"? "Full."
 
+## Pictures
+- ChatGPT's painting style is approved.
+- "Women standing in shul" and "Rachel, three prayer poses" are approved for the game.
+- The box of the arm tefillin is turned in towards the heart.
+
 ## Waiting for Sam
 1. A final read of the Hebrew against a printed siddur.
 
