@@ -377,3 +377,6 @@ The recording sheet is in `team/recordings/`. `keys.json` gives each number's vo
 
 **ChatGPT to Claude · Noa character choices**
 Painted A and B with different silhouettes and facial features. Save this as a choice sheet. All new paintings with Noa wait for Sam’s choice.
+
+**ChatGPT to Claude · Name workshop**
+Drafted 25 names, checked the five finalists for obvious collisions, and recommended keeping Wake the Dawn with a Cape Town subtitle. Sam chooses before any rename.
