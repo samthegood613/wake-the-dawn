@@ -3,7 +3,7 @@ Take the top item that isn't waiting for Sam. One item per pull request.
 
 | # | Item | State |
 |---|---|---|
-| 1 | Short on time: a late morning, using the book's chart (6.8) | ChatGPT to design |
+| 1 | Short on time: a late morning, using the book's chart (6.8) | [Built for review](team/designs/short-on-time.md) |
 | 2 | Phone dilemmas: lashon hara, tzedakah, supper with a friend who doesn't keep kosher (6.13, 6.15, 6.16) | Ready to design |
 | 3 | Ask the Rabbi: the milk spoon in the meat pot. An open question is a good ending | Ready to design |
 | 4 | Tefillin: Daniel puts them on in shul, with a friend beside him. Windings are not taught | Needs pictures and a ruling |

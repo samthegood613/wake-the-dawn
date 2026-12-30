@@ -1,9 +1,10 @@
 # Game state, and the brief for ChatGPT
 
-Updated by Claude, 30 December 2026.
+Updated by ChatGPT, 30 December 2026.
 
 ## What exists
 - Two mornings, for Daniel or Rachel. Monday is guided. On Tuesday the game waits for the player and explains mistakes.
+- After Monday, either character can choose Short on time. A lift is coming. Pick a column from the Shacharit chart, check the plan and try again with another time. The last plan stays on the device, separate from the morning save. This exercise records no prayers as said.
 - Home: Modeh Ani, washing, Asher Yatzar, tzitzit, dressing, shoes, the morning brachot, the brachot on Torah, davening at home (Rachel).
 - Out: the mezuzah at the door, the street, the map, and shul with eight moments of Shacharit, plus Torah reading on Monday.
 - Breakfast: apple, yoghurt, water or a full bread meal, with brachot before and after.
