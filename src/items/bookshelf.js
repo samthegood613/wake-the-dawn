@@ -19,7 +19,7 @@ const TOPIC=k=>BOOKS.flatMap(b=>b.l.map(l=>({...l,b}))).find(l=>l.id===k),learnt
 /* what I can do once I know it */
 const OPENS={mez:{w:'I’d like to help Noa, but I haven’t put up a mezuzah before.',go:'Go to Noa now',f:()=>mission('mez'),if:()=>F().davened&&going('mez')},kel:{w:'I’m not sure which dishes to take, or what to do at the mikveh.',go:'Pack the dishes',f:()=>mission('kel'),if:()=>F().davened&&going('kel')},order:{w:'With two foods in front of me, I’m not sure which bracha comes first.',go:'Back to the kitchen',f:()=>walk(3370,()=>twoOk()?twoFoods():cap('')),if:()=>F().davened&&twoOk()}};
 /* I want to do something I haven't learnt yet: the book is on my shelf */
-function learnFirst(k){const t=TOPIC(k);panel(`<h2>First I’ll learn how</h2><p>${OPENS[k].w} It’s in the ${t.b.n}, on my bookshelf.</p><div class="list"><button class="btn" data-a>Get the book</button><button class="btn alt" data-b>Not now</button></div>`,null,1);
+function learnFirst(k){if(k==='shop')return twoPackets();const t=TOPIC(k);panel(`<h2>First I’ll learn how</h2><p>${OPENS[k].w} It’s in the ${t.b.n}, on my bookshelf.</p><div class="list"><button class="btn" data-a>Get the book</button><button class="btn alt" data-b>Not now</button></div>`,null,1);
  on('[data-a]',()=>{shut();walk(1740,()=>openBook(k))});on('[data-b]',()=>{shut();cap('')})}
 /* the real shelf, close up. Each book has its place; the gaps wait for more books */
 const SHELF=[['chumash','red'],['avot','green'],['sa','blue'],['mb','brown'],['cc','green'],['sacks','blue']],SHELVES=[['chumash','avot'],['sa','mb','cc'],['sacks']],

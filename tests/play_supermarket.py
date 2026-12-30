@@ -24,7 +24,9 @@ def run(p,who,W,H,part=0):
         if not r[1]<r[0]<r[2]:E.append(k+' out of sight '+str(r))
     begin(2);messages();click=pg.click
     click('.ln[data-c=shop]');click('#panel [data-r="0"]');sh('message');pg.wait_for_selector('#panel [data-ms2=shop]');click('#panel [data-ms2=shop]')
-    pg.wait_for_selector('#panel [data-a]');sh('learn');click('#panel [data-a]');pg.wait_for_selector('[data-n]');sh('book');click('[data-n]');pg.wait_for_timeout(300);sh('book2');click('[data-n]');click('#panel [data-a]')
+    pg.wait_for_selector('#panel [data-a]');sh('learn');click('#panel [data-k="0"]');t0=pg.inner_text('#wt');click('#panel [data-k="1"]');sh('puzzle')
+    if t0==pg.inner_text('#wt'):E.append('both packets say the same')
+    click('#panel [data-a]');pg.wait_for_selector('[data-n]');sh('book');click('[data-n]');pg.wait_for_timeout(300);sh('book2');click('[data-n]');click('#panel [data-a]')
     pg.wait_for_selector('#shul .tp[aria-label="The shops"]',state='attached',timeout=30000);pg.wait_for_timeout(600);sh('map');seen('the shops');pg.locator('#shul .tp[aria-label="The shops"]').dispatch_event('click');pg.wait_for_timeout(2500);sh('drive')
     pg.wait_for_selector('#panel [data-v=ok]',timeout=60000);sh('aisle');click('#panel [data-v=ok]')
     WRONG=[('No mark','equipment'),('No mark','always needs'),('A plain K','reliable'),('A green leaf','find a leaf')]

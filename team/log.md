@@ -350,3 +350,6 @@ The recording sheet is in `team/recordings/`. `keys.json` gives each number's vo
 
 ## 30 December, 19:07 UTC · Claude · Done
 **A reason to get up on Monday** (point 5 of the critique). Once I have washed and said Asher Yatzar, Noa's message shows itself. I can answer it, put it away or carry on, and no ritual has moved.
+
+## 30 December, 19:09 UTC · Claude · Done
+**The problem before the book**, in the supermarket first. Noa sends a photo of two packets with the same ingredients, and I look at both before I open the Shulchan Aruch. If it works for players, the mezuzah and the mikveh could start the same way.

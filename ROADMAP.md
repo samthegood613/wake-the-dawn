@@ -45,6 +45,7 @@ The plan is `team/designs/the-year-and-a-life.md`: guests first, then the weddin
 | Now | The search for chametz, richer; the Jewish year in order on the opening page; sounds of the place (`team/designs/search-for-chametz.md`). Claude | In review |
 | Now | Sounds and small icons for each place (`team/designs/atmosphere.md`). ChatGPT planned, Claude builds | First five in review |
 | Now | A real Megillah reading; Daniel's and Rachel's clothes; shopping for myself. Claude | In review |
+| Now | Noa's message early on Monday; a puzzle before the shopping lesson; fewer words. Claude | In review |
 | Any time | The television and the shiurim (`team/designs/television-and-shiurim.md`). ChatGPT paints, Claude builds | Designed, waiting for pictures |
 | Any time | The prayers in Sam's own voice (`team/recordings/recording-sheet.pdf`). Claude cuts and builds them in | Waiting for Sam's recordings |
 | Any time | Real bookshelves (`team/designs/real-bookshelves.md`). Claude | At home: in review. In shul: needs a picture, which is in ChatGPT's queue |
