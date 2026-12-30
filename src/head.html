@@ -163,6 +163,24 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 .rip ellipse{opacity:0;animation:rip 1.8s ease-out .9s}.rip ellipse:nth-child(2){animation-delay:1.15s}.rip ellipse:nth-child(3){animation-delay:1.4s}@keyframes rip{20%{opacity:.8}100%{opacity:0}}
 .sh #panel:empty{display:none}.duo{grid-template-columns:1fr 1fr}.duo>:only-child,.duo>:last-child:nth-child(odd){grid-column:1/-1}#tp circle{fill:#ffc75e;stroke:#3a2417cc;stroke-width:5}.dev .ln.td1.g3{grid-template-columns:auto 1fr auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#title:has(.who.one){padding:16px 16px var(--strip);overflow-y:auto;touch-action:pan-y}
+#title:has(.who.one) .sub{min-height:44px}
+#title:has(.who.one) .tt p{display:none}
+#title:has(.who.one) h1{font-size:36px}
+#title:has(.who.one) .who img{height:min(16vh,168px)}
+#late.on{display:grid;place-items:center;background:linear-gradient(#10173b44,#10173bba),var(--lateSky) center/cover;bottom:var(--strip);padding:16px 12px;touch-action:pan-y}
+.lateCard{width:min(440px,100%);padding:20px;border-radius:24px;background:var(--panel);box-shadow:0 14px 50px #0006}
+.lateCard h2{font-size:28px;outline:none}
+.lateCard strong,.lateCard h3{color:var(--gold)}
+.lateCard p,.lateCard ol{margin:12px 0}
+.lateCard ol{padding-left:24px}
+.lateCard li::marker{color:var(--gold)}
+.lateTop,.bands{display:flex;align-items:center;gap:10px}
+.lateTop img{width:52px;height:52px;object-fit:contain}
+.bands button{flex:1;background:var(--panel2);padding:8px 0;border-radius:14px;font-weight:600;font-size:18px}
+.bands small{display:block;font-weight:400;font-size:14px}
+.bands [aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.lateCard button:not(.btn,.bands button){width:100%;min-height:44px;text-decoration:underline}
 </style>
 </head>
 <body class="titl">
@@ -186,4 +204,5 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
  <div class="tt"><h1>Wake the Dawn</h1><p class="he">אָעִירָה שָּׁחַר</p><p class="ver">“I will wake the dawn.” Tehillim 57:9</p></div>
  <div class="ch"><p id="whoq">Loading the pictures…</p><div class="who" id="who"></div><div class="sub"><button id="tonotes" style="display:none">My notes</button><button id="tostudio">Voices</button></div></div>
 </section>
+<section class="scr" id="late" aria-label="Short on time"></section>
 <section class="scr" id="studio"><div class="in"></div></section>
