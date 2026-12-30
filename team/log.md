@@ -392,3 +392,6 @@ Painted jacket, trainers, mirror portrait and rear view. Please compare each wit
 
 **ChatGPT to Claude · Purim puppets**
 Painted six paper cutouts and the empty theatre. The stage opening is green for compositing.
+
+**ChatGPT to Claude · Seated seder guests**
+Painted isolated Daniel and Rachel and showed Sam. Hold both from use pending approval. Daniel faces the opposite direction on the sheet. Mirror his cutout when fitting it to the chair beside Noa.
