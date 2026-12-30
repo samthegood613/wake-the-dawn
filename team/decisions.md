@@ -105,3 +105,10 @@ Sam replied “Yes, use those three outcomes” to declining to forward ordinary
 - **How Daniel and Rachel meet.** They meet at Ezra's seder, where Noa introduces them. Then, on the night of Shavuot, they learn the book of Ruth together. The player sees it from the side of whichever one they play. Sam: "Yes".
 - **The seder welcome (S1).** The revised picture, with Ezra's embroidered blue kippah, is approved. Sam: "Yes".
 - **After the seder.** Sam: "Friday evening first. Baby naming and brit can come when they have twins after they're married". So the brit and the baby naming are no longer a visit as a guest: they are for Daniel and Rachel's own twins, after the wedding.
+
+## After the family played again · Sam, 30 December
+- On Noa and Rachel: "I think we need more visual differences between noa and Rachel than just Hair style and clothing?"
+- On sound: "How are we for background music? Sound design etc? Wanna ask chat when it emerges from its sarcophagus?"
+- "we want Audio for like Megillat Esther and haman"
+- From the testers: choose what to eat at Purim; doughnuts and bagels in the search for chametz; different jerseys; friends besides Noa; a dreidel in 3D that shows the letters as it spins. They like messages, meetings and choosing what to say, and the bedroom with its paintings and side desk.
+- Two testers asked for a television with a Purim video. Sam had already said "I don't want it in", so there is none.
