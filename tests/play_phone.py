@@ -36,7 +36,15 @@ def run(p,who,W,H,part=0):
         pg.evaluate(f"localStorage.setItem('dawn_fund_{who}','1')");begin(2);door();sh('door2');pg.click('#panel [data-ph]');msgs();pg.click('#panel [data-ms]');sh('list')
         pg.click('#panel [data-c=fund]');sh('fund2');has(pg.inner_text('#panel .ms1'),'went out');pg.click('#panel [data-bk]')
         pg.click('#panel [data-c=gossip]');sh('gossip');reply(2,(0,1));pg.click('#panel [data-c=leah]');sh('leah');reply(2,(0,1));pg.click('#panel [data-bk]')
-        pg.click('#panel [data-c=supper]');sh('supper');reply(1,(0,));has(pg.inner_text('#panel'),'then decide');has(todo(),'Ask Kim');s=end();[has(s,x) for x in('Josh','Leah','Kim')]
+        pg.click('#panel [data-c=supper]');sh('supper');reply(1,(0,));has(pg.inner_text('#panel'),'then decide');has(todo(),'Ask Kim');
+        # the desk: the message sends me to the book first, and the book brings me back to it
+        pg.click('#panel [data-hm]');pg.click('#panel [data-ms]');pg.click('#panel [data-c=desk]');pg.wait_for_selector('#panel [data-a]');pg.wait_for_timeout(300);sh('desk_learn');pg.click('#panel [data-a]')
+        for _ in range(9):
+            pg.wait_for_timeout(900)
+            if pg.query_selector('#panel .app'):break
+            sh('desk_book');pg.locator('#panel .btn:not(.alt)').last.click()
+        sh('desk');reply(2,(0,1));has(pg.inner_text('#panel .ms1'),'before I drove');has(pg.inner_text('#panel'),'knows what');pg.click('#panel [data-hm]')
+        s=end();[has(s,x) for x in('Josh','Leah','Kim','drawer')]
     # saying no to supper is allowed, and closes the conversation
     if on(3):
         begin(2);door();pg.click('#panel [data-ph]');msgs();pg.click('#panel [data-ms]');pg.click('#panel [data-c=supper]');reply(2)
