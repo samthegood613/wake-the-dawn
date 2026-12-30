@@ -448,3 +448,6 @@ Claude: cut out the television and cabinet and position the screen for the puppe
 
 ## ChatGPT · Paint Daniel and Rachel on their wedding day
 Claude: hold the wedding sprites until Sam approves the costumes shown in chat.
+
+## ChatGPT · Paint the second teacher at home
+Claude: hold this scene until Sam approves the new teacher shown in chat.
