@@ -1,6 +1,6 @@
 import sys,os
 from playwright.sync_api import sync_playwright
-# plays the chagim: Chanukah on the first, third and eighth nights, Purim, and the night before Pesach.
+# plays the chagim: Chanukah on the first, third and eighth nights, Purim, the night before Pesach, and the Omer.
 # python3 tests/play_chagim.py m,390,780 w,360,640
 def run(b,who,w,h):
     t=f'c_{who}{w}';er=[];n=[0]
@@ -80,6 +80,24 @@ def run(b,who,w,h):
             pg.wait_for_timeout(200);ok('Found' in cap() or 'bread' in cap(),f'{r} {i} not found: '+cap())
         ok('done' in pan(),f'{r}: '+pan());pg.click('#panel [data-nx]')
     v('ok');say('chamira');pg.wait_for_timeout(1500);sh('morning');v('l');pg.wait_for_timeout(200);ok('too late' in cap(),'late: '+cap());v('n');v('ok');pg.wait_for_timeout(1000);sh('fire');v('ok');say();pg.wait_for_selector('#panel [data-b]');ok('8 pieces' in pan(),'end: '+pan());sh('ready');pg.click('#panel [data-b]');pg.wait_for_timeout(400)
+    # ---- the Omer
+    again('omer');learn();v('sit');pg.wait_for_timeout(200);ok('stand' in cap(),'sitting: '+cap());sh('omer');v('st');v('c');pg.wait_for_timeout(200);ok('bracha first' in cap(),'count first: '+cap());v('b');say('omer_bracha')
+    def cnt(n,br):
+        if n>6:
+            pg.wait_for_selector('[data-u=w]');pg.wait_for_timeout(400)
+            if n==8:
+                for _ in range(8):pg.click('[data-u=d]')
+                pg.click('[data-ok]');pg.wait_for_timeout(200);ok('another week' in cap(),'eight days: '+cap());sh('weeks')
+                for _ in range(8):pg.click('[data-m=d]')
+            if n==18:pg.click('[data-u=w]');pg.click('[data-ok]');pg.wait_for_timeout(200);ok('makes 7' in cap(),'sum: '+cap())
+            for _ in range(n//7-(n==18)):pg.click('[data-u=w]')
+            for _ in range(n%7):pg.click('[data-u=d]')
+            r=pg.evaluate("()=>{const a=document.querySelector('[data-ok]').getBoundingClientRect(),b=document.querySelector('#panel .pscr').getBoundingClientRect(),c=document.querySelector('#cap').getBoundingClientRect(),d=document.querySelector('#panel').getBoundingClientRect();return[b.bottom-a.bottom,d.top-c.bottom]}");ok(min(r)>=-1,f'night {n} weeks do not fit {r}')
+            pg.click('[data-ok]')
+        if br:pg.wait_for_timeout(200);ok('bracha for the Omer' in pan(),f'night {n}, no bracha: '+pan()[:40]);say()
+        elif n>1:pg.wait_for_timeout(200);ok('I’ve counted' in pan(),f'night {n}: '+pan()[:40])
+        pg.wait_for_selector('.omc');sh(f'count{n}');r=pg.evaluate("()=>{const c=document.querySelector('#cap').getBoundingClientRect(),d=document.querySelector('#panel').getBoundingClientRect();return[d.top-c.bottom,innerHeight-d.bottom-60]}");ok(min(r)>=-1,f'count {n} does not fit {r}');pg.click('#panel [data-ct]')
+    cnt(1,0);v('ok');cnt(8,1);v('ok');v('b');pg.wait_for_timeout(200);ok('without it' in cap(),'by day: '+cap());v('x');v('n');cnt(9,0);v('ok');v('n');v('y');cnt(10,1);v('ok');v('x');v('b');sh('missed');v('n');cnt(18,0);v('ok');cnt(33,0);pg.wait_for_selector('#panel [data-v=ok]');pg.wait_for_timeout(700);sh('bonfire');v('ok');cnt(49,0);pg.wait_for_selector('#panel [data-b]');sh('omer_end');pg.click('#panel [data-b]');pg.wait_for_timeout(400)
     ok(pg.evaluate("localStorage.getItem('dawn_save5')")==old,'the morning save changed')
     c.close();return er
 with sync_playwright() as p:
