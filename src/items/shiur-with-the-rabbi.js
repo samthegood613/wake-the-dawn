@@ -15,8 +15,8 @@ const ROAD6=[['The Torah','','',4,894],
  ['Peninei Halacha','from our own time','“And this one was written in our own time. It talks about electric urns.”',798,824]];
 function shiurAt(who,tale){run++;S=fresh(who,2);S.yr='shiur';S.tale=tale;S.pose='up';S.t=1185;F().dressed=1;busy=false;tx=null;clearHint();$('#title').classList.remove('on');$('#lids').className='open';shiur6()}
 function shiur6(){const my=++run,gone=()=>my!==run;(async()=>{let q;const k=900/1024,small=innerHeight<640,
- land=i=>{const[,,,x,y]=ROAD6[i],[w,h]=META['bk6_'+i];$('#shul #bks').insertAdjacentHTML('beforeend',`<g class="lnd">${pic('bk6_'+i,450+(x*k-450)*.84,y*k,w*k*.84,h*k*.84)}</g>`);A.cloth();A.tone(140,.12,.12)};
- view6();function view6(){easel(900,1350,450,`<g transform="translate(0 ${small?190:130})"><g transform="scale(1 -1)">${pic('rabbi6',0,-2,900,1350)}</g>${pic('rabbi6',0,0,900,1350)}<g id="bks"></g></g>`)}
+ land=i=>{const[,,,x,y]=ROAD6[i],[w,h]=META['bk6_'+i];$('#shul #bks').insertAdjacentHTML('beforeend',`<g class="lnd">${pic('bk6_'+i,450+(x*k-450)*.84,y*k-(small?60:0),w*k*.84,h*k*.84)}</g>`);A.cloth();A.tone(140,.12,.12)};
+ view6();function view6(){easel(900,1350,450,`<g transform="translate(0 ${small?460:130})"><g transform="scale(1 -1)">${pic('rabbi6',0,-2,900,1350)}</g>${pic('rabbi6',0,0,900,1350)}<g id="bks"></g></g>`)}
  await okay('The Rabbi: “Come and sit. There’s tea. What’s your question?”','','May I boil my kettle on Shabbat?');if(gone())return;
  land(0);await okay('“Good. We start here. ‘You shall not do any melachah.’”','Shemot 20:10','It doesn’t mention a kettle');if(gone())return;
  for(let i=1;i<6;i++){const later=ROAD6.slice(i+1).map((_,j)=>i+1+j),opt=shuffle([i,...shuffle(later).slice(0,2)]);let c=i===1?'“It doesn’t. So which book do we open next?”':'“And after that?”';
@@ -24,7 +24,7 @@ function shiur6(){const my=++run,gone=()=>my!==run;(async()=>{let q;const k=900/
   land(i);if(i===1){await okay(ROAD6[1][2],'From more than 1,500 years ago','When is water cooked?');if(gone())return;await okay('“The Gemara asks that too. When it’s so hot that you pull your hand away.”','Shabbat 40b','What comes next?');if(gone())return;continue}
   await okay(ROAD6[i][2],ROAD6[i][0]+', '+ROAD6[i][1],i<5?'What comes next?':'So what about my kettle?');if(gone())return}
  await until('shiur','“You tell me. May you boil it on Shabbat?”','',shuffle([['urn','No, I boil the water before Shabbat'],['no','Yes, the Torah doesn’t mention kettles'],['ask','Yes, if I don’t cook anything in it']]),'urn',{no:'“It says ‘melachah’, and the Mishnah and Gemara tell us what that is. Boiling water is cooking.”',ask:'“The water itself is what gets cooked.”'});if(gone())return;A.good(4);
- await okay('“Yes. Boil it before Shabbat, and an electric urn can keep it hot.”','Peninei Halacha, Shabbat 10:17','I can still have tea');if(gone())return;
+ await okay('“Boil it before Shabbat, and an electric urn can keep it hot.”','Peninei Halacha, Shabbat 10:17','I can still have tea');if(gone())return;
  q=await pickOne('“Now ask me something.”','',[['dis','What if two books disagree?'],['me','Which one do I follow?']]);if(gone())return;
  await okay(q==='dis'?'“They do! The same question can have different answers in different communities. Your Rabbi gives the ruling for you.”':'“The Torah says, ‘According to the teaching they teach you, and the ruling they tell you, you shall act.’ So ask your Rabbi.”',q==='dis'?'':'Devarim 17:11','Thank you');if(gone())return;
  if(!knows('road'))LS.set('learnt_'+S.who,[...learnt(),'road']);
