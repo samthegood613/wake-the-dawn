@@ -103,3 +103,6 @@ Sam replied “Yes, use those three outcomes” to declining to forward ordinary
 - Claude checks the English against Sefaria, and ChatGPT checks the transliteration.
 - Nothing commercial is planned, so Sefaria's non-commercial licence is fine. Ask again if that changes.
 - Another Claude account may help with the building. Sam has cleared it, and the work is his.
+
+## The first page · 30 December 2026
+- Daniel and Rachel stand in proportion, and face inwards. Sam: "he's facing from the outside in and she's facing from the outside in." Rachel is a little shorter than Daniel.
