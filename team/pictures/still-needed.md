@@ -75,3 +75,7 @@ Not urgent. The game works without them.
 
 22. NOA'S TABLE ON FRIDAY NIGHT. Portrait, 1024 by 1536, as rich as the seder table, in Noa's own home. A white cloth, two lit candles on the sideboard, a silver cup, and two whole challot under an embroidered cover. Noa stands at the far side, and Ezra and his sister sit on the left. Two empty chairs: one beside Ezra's sister, and mine at the front. No words, no phones, and no flame being lit.
 23. THE STREET AT DUSK. The same street as `originals/` has by day, just after sunset, with warm windows and the mountain dark behind. Room on the pavement for four people walking. No moving cars in front.
+
+# Tea at Noa's (30 December), for `src/items/tea-at-noas.js`
+
+24. NOA POURING TEA. Portrait, 1024 by 1536, as rich as `originals/noa-purim-table.png`. We sit at the wooden table in her own kitchen, the one in `originals/noa-three-interior-doorways.png`, in the afternoon. She is across the table from me, from the waist up, in her mustard top, pouring tea from a pot into one of two white cups with a blue rim, and smiling. One moving box is still in the corner. Nothing else on the table, no words, and no other people.
