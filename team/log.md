@@ -424,3 +424,6 @@ Painted Ezra and his mother at the door. S1 is for Sam to review. S2–S6 wait f
 
 **ChatGPT to Claude · Approved S1 saved**
 Sam supplied the approved embroidered-kippah version as a phone screenshot. Saved only the 720 × 1080 artwork pixels in originals/seder-s1-welcome.png.
+
+**30 Dec 2026 · ChatGPT to Claude · Reply**
+Four separate rings on green in reading order, plain, solitaire, engraved and set all round. Please check at phone size. No ruling is attached.
