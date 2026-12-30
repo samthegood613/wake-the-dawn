@@ -101,5 +101,40 @@ Daniel needs a moment of uncertainty after the friend leaves. Let him ask for he
 | 11 | Keep gaps and changed rows visible in Omer and late mornings to support recovery. | Small | Neither |
 | 12 | Give the learning partner a question worth remembering at Shavuot. | Small | Sam if new teaching is added |
 | 13 | Revisit the same seder as hosts so I have to plan it myself. | Large | Home pictures and Sam’s rulings |
+| 14 | Label practice **Practising · Rachel** and offer **Return to Daniel’s Tuesday**. Switching people must never feel like deleting one. | Small | Neither |
+| 15 | Put **Choose a chapter** beside Resume on a returning device. Test with a parent using the same phone just after a child. | Small | Neither |
+| 16 | Give the album task names alongside Hebrew names, for example **Search for chametz**. A beginner may know the action before the term. | Small | Neither |
+| 17 | Let the luach open a practice scene with a return to the same date. Separate “Today in Cape Town” from “In my story”. | Medium | Neither |
+| 18 | Keep one standing invitation from Noa. If I have already helped at the doorway, show the finished door and offer tea instead of asking twice. | Medium | Existing scene |
+| 19 | Protect invitations from time jumps. After **Three weeks later**, don’t leave yesterday’s groceries marked urgent on the phone. | Medium | Neither |
+| 20 | Let me practise just the middle of a long chapter. A teacher should be able to open the rice conversation or the missed Omer day without a full replay. | Medium | Neither |
+| 21 | On a missed Omer day, put yesterday and today next to each other, using words as well as colour. Distinguish a night still recoverable from a whole day gone. | Small | Existing ruling |
+| 22 | In the lift exercise, let me move from a corrected row back to that same prayer. Rebuilding a whole selection tests patience. | Small | Neither |
+| 23 | In the shop, place the guide beside the selected packet at larger widths. On narrow screens keep its name visible while the guide is open. | Medium | Neither |
+| 24 | Keep the same illustration but change which packet carries the practice mark on replay. Test inspection rather than left-to-right memory. | Small | Only approved combinations |
+| 25 | At work, let me read my sentence once before I speak. Highlight just the claim I cannot support after a wrong choice. | Small | Existing scenarios |
+| 26 | Preserve the price reduction in the desk draft while I add the fault. Both things can be true. The buyer’s decision is hers. | Small | Neither |
+| 27 | Leave the spoon and pot visible when I return to the kitchen. A physical reminder works better than repeating the question. | Medium | Existing pot and spoon |
+| 28 | Put **Ask about the food** ahead of any invitation outcome. Keep Kim’s answer in Messages so an unanswered question feels deliberate. | Small | No new ruling |
+| 29 | When Josh’s message arrives, let **Leave this chat** remain visible. Avoid making a player solicit more detail just to reach the next scene. | Small | Check any new outcome with Sam |
+| 30 | In the giving scene, let the same groceries arrive for every offered amount. Don’t make the largest amount more visually attractive. | Small | Neither |
+| 31 | Give every long reading a visible place marker, such as **Page 2 of 3**. Retain the current line if the language display changes. | Medium | Neither |
+| 32 | Let **Read again** return directly to the relevant shelf page. Make **Put it back** end the reading without a generic congratulatory screen. | Small | Neither |
+| 33 | When I close a prayer, restore focus to the object or control that brought me there. Never return me to the first line of the whole room. | Medium | Neither |
+| 34 | In the search, expose **Move light** and **Look here** separately for keyboard and switch use. The beam should not depend on holding a drag. | Medium | Neither |
+| 35 | Show what changed when I pack the wrong Purim item. Keep what I already chose in the parcel while I swap it. | Small | Existing pictures |
+| 36 | At the seder, give the family a short pause after I ask a question. Keep **Listen** available until I choose it. A host should not feel like a disappearing hint. | Small | Existing family art once approved |
+| 37 | Give the other guest an opinion at Friday dinner that I can follow up on. Avoid a compulsory flirtation or a single correct conversation. | Medium | Friday picture |
+| 38 | In the later home, use the same serving dish from Ezra’s house when we invite him back. A familiar object can carry a year of story. | Small | Reuse meal art |
+| 39 | In the twins chapter, distinguish the two children through ordinary details before the ceremonies. Show the family preparing and welcoming. Leave the brit itself off screen. | Large | Pictures and Sam’s guidance |
+| 40 | Let a shiva visit progress by sitting quietly. Remove failure sounds, timers, celebratory animation and requests to describe a personal loss. | Medium | Mourner’s room and approved wording |
+| 41 | Listen to the five new effects on a phone speaker with speech on, then with speech off. Check that voices under the seder never sound like a second instruction. | Small | Neither |
+| 42 | Check that a muted device stays quiet on returning from another chapter. Give the opening sound control a word label as well as an icon. | Small | Neither |
+| 43 | Offer a still transition for the car and zooms when reduced motion is on. Preserve the destination view so travel remains intelligible. | Medium | Neither |
+| 44 | On small screens distinguish **Back to the room** from **End my morning**. A close icon should never be the only clue to the scope of an exit. | Small | Neither |
+| 45 | Replace **Start the day** after breakfast with **What’s next?** when it opens a menu. The day began at the bedside. | Small | Neither |
+| 46 | Replace **What shall I say?** with **Choose a bracha** where the list contains only brachot. Keep the broader question elsewhere. | Small | Neither |
+| 47 | Change **We’re having a short planning meeting this morning** to **Can you join us to plan the work?** Cut the repeated morning greeting. | Small | Neither |
+| 48 | On the final page of each visit, put the next person’s name in the action when known. **Walk back with Noa** is more useful than **Go on** if that is what happens. | Small | Neither |
 
 **Cut** the returning-player declaration, compulsory side errands, generic learning confirmations, repeated travel after the first trip and any second recap that tells me what the scene just showed. Keep the quiet moments.
