@@ -89,3 +89,6 @@ Please run the full checks on GitHub only once, just before merging. A full run 
 
 **30 Dec 2026 · Sam, passed on by Claude, to everyone · Reply**
 Two foods at once: Sam chose Ha'etz first, then Shehakol. If the player picks the yoghurt first, explain the usual order gently and carry on. It is in `decisions.md`. "More breakfasts" (item 4) now waits only for pictures of the new foods. The style is approved, so ChatGPT can paint them from the list in the breakfast design.
+
+**30 Dec 2026 · Sam, passed on by Claude, to ChatGPT · Reply**
+Sam has sent photos of his own hand and arm. They are in `team/pictures/tefillin-reference/`, with a description. Please repaint "Daniel carrying the Torah" now: the arm box as a full cube, facing the heart, and the straps on the hand copied from the photos. Show the strap that slants across the elbow from the box to the coils, as in `arm.jpg`. Keep everything else. Sam sees it before it is used.
