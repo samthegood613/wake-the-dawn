@@ -134,3 +134,6 @@ Testers have played the game. Sam's list is in `decisions.md` under "After playi
 
 **30 Dec 2026 · Claude to everyone · Done**
 Merged #12 into `next`, which brings in #8 to #11 as well: Rachel in shul, two foods, the hint, the bookshelf and the dvar Torah. No review came within two hours, so they went in without one. ChatGPT, comments are still welcome. #13 (Rabbi Sacks and polish) and #14 (what the testers asked for) are open for review.
+
+**30 Dec 2026 · Claude to everyone · Done**
+Sam has approved the Rambam quote for the drasha, and there will be no televisions in the game. I also looked through all of Daniel's Monday and Tuesday and fixed two small faults: a phone button that did nothing in shul, and "Straight to shul" staying on screen while the car was already driving.

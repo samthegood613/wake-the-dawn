@@ -72,6 +72,8 @@ As of 30 December 2026.
 - Food: "As you learn more about brachot, your kitchen will get more and more food."
 - Kashrut: a level at the shops, and in the kitchen.
 - The Rabbi's drasha, on Claude's draft: "Words are not right, don't match my tone. Better would be to get a sefaria quote from Rabbi Sacks, Rambam or someone else, and have the Rabbi quote it."
+- Rambam, Hilchot Mezuzah 6:13, as the Rabbi's first drasha: "Yes."
+- Televisions: "I don't want it in."
 
 ## For later
 - "When we get Daniel and Rachel married, we'll make it that sometimes they're in the one big bed and sometimes in two separate beds."
