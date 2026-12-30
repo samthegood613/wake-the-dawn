@@ -26,7 +26,7 @@ function shelf(){A.page();panel(`<h2>My bookshelf</h2><p class="soft">Which one 
   panel(`<h2>${b.n}</h2><p class="soft">What shall I learn?</p><div class="list">${b.l.map(l=>`<button class="btn alt" data-t="${l.id}">${l.t}</button>`).join('')}</div>`,null,1);on('[data-t]',q=>openBook(q.dataset.t))})}
 function openBook(k){const t=TOPIC(k);let i=0;read(true);
  const done=()=>{if(!knows(k))LS.set('learnt_'+S.who,[...learnt(),k]);F().learnt=[...new Set([...(F().learnt||[]),k])];save();A.good(4);const o=OPENS[k],now=o&&o.if();
-  if(!now){shut();read(false);return cap('I’ve learnt something new.',o||k==='say'?'':'I’ll remember it when I need it.')}
+  if(!now){shut();read(false);return cap('I’ve learnt something new.',o||k==='say'?'':'I can come back to this page.')}
   panel(`<h2>Now I know what to do</h2><p>I’ll put the ${t.b.n} back on the shelf.</p><div class="list"><button class="btn" data-a>${o.go}</button><button class="btn alt" data-b>Stay here</button></div>`);on('[data-a]',()=>{shut();read(false);o.f()});on('[data-b]',()=>{shut();read(false);cap('')})},
  draw=()=>{const p=t.p[i],end=i===t.p.length-1;panel(`<div class="page" style="--c:${t.b.c}"><small>${t.b.n} · ${t.src}</small><h3>${p.h||t.t}</h3>${p.he?`<p class="he">${p.he}</p><p class="tr">${p.en}</p>`:''}${(p.t||[]).map(q=>`<p>${q}</p>`).join('')}${p.q?`<ol>${p.q.map(q=>`<li><span>${q[0]}</span><b>${q[1]}</b></li>`).join('')}</ol>`:''}${p.cr?`<small>${p.cr}</small>`:''}</div><div class="list${i?' duo':''}">${i?'<button class="btn alt" data-p>Back</button>':''}<button class="btn" data-n>${end?'Close the book':'Turn the page'}</button></div>`);
   on('[data-p]',()=>{i--;A.page();draw()});on('[data-n]',()=>{A.page();end?done():(i++,draw())})};draw()}

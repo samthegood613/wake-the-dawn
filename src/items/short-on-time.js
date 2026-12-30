@@ -79,7 +79,7 @@ function shortMorning(who, target=4, review=false) {
       const wrong=lateRows.findIndex((_,i)=>has(i)!==picked.has(i));
       if(wrong!==-1){
         const name=lateRows[wrong][0].split(' (')[0];
-        return chart(`For ${minutes} minutes, my chart ${has(wrong)?'includes':'leaves out'} “${name}”. I’ll look again.`);
+        return chart(`I’ve got ${minutes} minutes. My chart ${has(wrong)?'includes':'leaves out'} “${name}”. I’ll look again.`);
       }
       LS.set(key,target);
       result();

@@ -39,7 +39,7 @@ function omer(){const my=++run,gone=()=>my!==run;(async()=>{const gaps=[],me=()=
  await okay('I’ve missed one, and I’m still counting.','When I’m in shul, I listen to the chazan’s bracha and have in mind that it’s for me too.','Two weeks later');if(gone())return;
  /* Lag BaOmer */
  await next(()=>eve(1110));if(gone())return;await night(33,0,'The thirty-third night. It’s Lag BaOmer!');if(gone())return;
- await next(()=>{S.t=1185;easel(...META.bonf,310,bonfire());Z=[310,1350,940];shulFit()});if(gone())return;A.noise(500,1.8,.2,0,.6);await okay('We light a bonfire on Lag BaOmer. On this day the plague among Rabbi Akiva’s students stopped.','I can treat the people around me with respect.','Two weeks later');if(gone())return;
+ await next(()=>{S.t=1185;easel(...META.bonf,310,bonfire());Z=[310,1350,940];shulFit()});if(gone())return;A.noise(500,1.8,.2,0,.6);await okay('We light a bonfire on Lag BaOmer. On this day the plague among Rabbi Akiva’s students stopped.','I’m thinking about how I spoke to my friend this morning.','Two weeks later');if(gone())return;
  /* the last night */
  await next(()=>eve(1110));if(gone())return;await night(49,0,'The last night.');if(gone())return;
  yearEnd('Seven whole weeks',['I counted from Pesach to Shavuot.','I forgot one night, and counted in the day. I missed one whole day, and I carried on.','Tomorrow night is Shavuot, when we received the Torah.'],'Count again',omer)})()}

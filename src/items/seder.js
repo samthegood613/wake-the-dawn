@@ -61,7 +61,7 @@ async function seder(){const my=++run,gone=()=>my!==run,w=S.who==='w';let q;
  await until('seder','Which piece do we put away for the afikoman?','',[['b','The bigger piece'],['s','The smaller piece']],'b',{s:'The smaller piece stays here with us. We put away the bigger one.'});if(gone())return;T({af:1});await okay('We wrap it in a napkin, and keep it for the end.','Our ancestors left Egypt with their dough wrapped in their clothes.','Next');if(gone())return;
  /* 5 Maggid */
  T({step:5,cup:1,af:0});await okay('We fill the second cup. Now we tell the story, and it starts with questions.','','Sing Mah Nishtanah');if(gone())return;await sayIt('nishtanah');if(gone())return;
- await until('seder','Why do we eat matzah tonight?','',shuffle([['h','Our dough had no time to rise'],['c','It keeps for a long time'],['w','Moshe liked it']]),'h',{c:'It does keep well, but that isn’t the reason.',w:'The Haggadah doesn’t say that! We left Egypt so quickly that the dough had no time to rise.'});if(gone())return;
+ await until('seder','Why do we eat matzah tonight?','',shuffle([['h','Our dough had no time to rise'],['c','It keeps for a long time']]),'h',{c:'It does keep well, but that isn’t the reason.'});if(gone())return;
  await okay('“We were slaves to Pharaoh in Egypt, and Hashem our God took us out.”','We read, ask and talk about it for a long time. Then we begin Hallel.','Lift the second cup');if(gone())return;S.t+=75;await sip();if(gone())return;
  /* 6 to 8 */
  T({step:6});await okay('We wash our hands for the matzah, and this time I say the bracha.','','Say the bracha');if(gone())return;await sayIt('netilat');if(gone())return;
