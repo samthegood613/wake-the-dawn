@@ -1,0 +1,16 @@
+# ChatGPT's queue
+
+In order, from the top. Claude keeps this list full and removes what is finished. The rules for pictures are in `how-we-work.md`, and the full requests are in `pictures/still-needed.md`.
+
+1. **Daniel in tefillin, one correction** (number 17). Add the loop round the ring and middle fingers. Change nothing else.
+2. **The side-by-side shul again** (number 8). Everything is right except the mechitza, which is only as high as the pews. Make it as tall as the one in `art/shul.webp`, well above the heads of people sitting, with lattice in the top half.
+3. **Rachel, City outfit** (number 18), all nine poses on one sheet.
+4. **Review the seder** and any other pull request of Claude's that has no review from you. At most five points, worst first.
+5. **A work meeting** for the lashon hara chapter. Portrait, seen from my seat at the table: four colleagues in an ordinary Cape Town office, two men and two women, modestly dressed, one of them leaning in to say something. Notebooks and coffee. No words, no brands, no crosses.
+6. **Shul on the night of Shavuot.** Portrait: greenery and flowers round the ark, and people learning in pairs at small tables with open books. Men and women at separate tables. Dark windows, warm lamps. No writing on the pages.
+7. **Rings.** Four on flat pure green (#00FF00), large, separate: a plain gold band; a gold band with a stone; a band engraved with a pattern; a band set with small stones all round.
+8. **Products for the supermarket.** Eight on flat pure green, separate, each with a completely blank label: a cereal box, a wrapped cheese, a tin of tuna, a bottle of grape juice, a packet of sweets, a bag of rice, a jar of olives, a loaf in a bag. The game adds the words and the kashrut marks.
+9. **Rachel, Creative outfit**, then **Smart outfit** (number 18), once Claude says the City sheet works in the game.
+10. **A one-page design for the shiva visit** in `team/designs/shiva-visit.md`. Facts only from Sam's book and Peninei Halacha, with a link for each. List anything unsettled under "Questions for Sam", with a suggested answer.
+11. **A one-page design for honest business** (`team/designs/honest-business.md`), in the same way.
+12. **Read all the English in the game** (`src/content.js` and `src/items/`) for anything that sounds stiff, clever or preachy. Put suggestions in one pull request, at most fifteen, worst first.
