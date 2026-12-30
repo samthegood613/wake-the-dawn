@@ -150,3 +150,12 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 - **The Megillah:** "Can we use a recording from YouTube?" Only with the reader's permission, or a licence that allows it.
 - **Rachel's Creative top is coral,** so that mustard belongs to Noa. Sam: "Yes".
 - **No "Try it at home" cards.** Sam: "I am not convinced. Think it makes it like homework".
+
+## Voices, the second teacher and the wedding · 30 December 2026
+- **The Megillah reading.** Sam heard Rabbi Hillel Ḥayyim Lavery-Yisraëli's reading: "Yes love it."
+- **The prayers.** Sam: "Also for the prayer audio can we try prayers pro by Rabbi gerson in my Google drive? ... He's happy for me to use."
+- **The second teacher is a woman who teaches a weekly class at home.** Sam: "Great." He'd like her to resemble someone he knows. Nobody's name goes in the repository, and nothing that looks like her is painted until Sam says she has agreed.
+- **The wedding is a major event.** Sam: "that must be a major event in the Game with the ketubah, walking around, sheva Brachot etc."
+- **Don't over-explain.** Sam, about a note that a recording doesn't count: "Don't add the note about the recording, people will know that and that's your default problem of over explaining how to use things." If the player can see it or already knows it, leave it out.
+- **Shopping for myself.** A tester would like to go shopping for himself, not only for Noa.
+- **Washing hands.** A tester noticed that the cup moves and the hands don't, so they slide off the handles.

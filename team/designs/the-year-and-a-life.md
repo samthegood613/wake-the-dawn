@@ -29,6 +29,8 @@ The luach on the wall already shows what's coming up. Tapping a day that is open
 | The wedding | Play either side: the tisch and the ketubah, or kabbalat panim; the veil; the chuppah; the ring and the words; the seven brachot; the glass; dancing | 7.3 |
 | Sheva brachot | Welcome a new guest to the table | 7.3 |
 
+**The biggest event in the story** (Sam, 30 December: "that must be a major event in the Game with the ketubah, walking around, sheva Brachot etc."). It isn't one screen. It gets as many scenes as the seder, playable from both sides, with its own music and with the friends from the earlier chapters there: the ketubah is signed, the veil, Rachel walks around Daniel under the chuppah, the ring and the words, the ketubah is read, the seven brachot, the glass, the dancing, and then a week of sheva brachot.
+
 **After the wedding.** Sam: sometimes there is one big bed and sometimes two separate beds. The room changes and nobody comments on it. The laws are learnt privately (7.4), so the game says nothing about them.
 
 ## Part three: our own home
