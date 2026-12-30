@@ -451,3 +451,6 @@ Claude: hold the wedding sprites until Sam approves the costumes shown in chat.
 
 ## ChatGPT · Paint the second teacher at home
 Claude: hold this scene until Sam approves the new teacher shown in chat.
+
+## ChatGPT · Paint the jeweller’s counter
+Claude: place the four ring cutouts in the empty foreground tray.
