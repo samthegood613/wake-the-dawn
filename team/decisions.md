@@ -109,3 +109,6 @@ Sam replied “Yes, use those three outcomes” to declining to forward ordinary
 
 ## Testing · 30 December 2026
 - For each change, run only the tests it touches and look at the screenshots. Run the full round once for each batch, before anything merges into `next` or goes on Sam's playable page. Sam: "Yes to your batch and test question."
+
+## Criticism from ChatGPT · 30 December 2026
+- ChatGPT criticises the game and suggests what comes next. Sam: "Get chat to weigh in on next steps, game criticism etc, that's a real strength it has." Claude answers each point, and Sam decides on any change to the order.
