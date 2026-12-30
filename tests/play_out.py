@@ -66,7 +66,7 @@ def run(b,who,w,h):
             pg.click(f'#panel [data-v={k}]');pg.wait_for_timeout(1000)
         q=pg.query_selector('#panel [data-x]')
         if q:q.click();pg.wait_for_timeout(200)
-    pg.click('#panel [data-ds]');sh('drasha');ok('Rambam' in pan(),'no drasha')
+    pg.click('#panel [data-ds]');pg.wait_for_timeout(500);sh('rabbi');pg.click('#panel [data-ls]');pg.wait_for_timeout(500);sh('drasha');ok('Rambam' in pan(),'no drasha')
     print(t,'ERRORS',er);c.close()
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
