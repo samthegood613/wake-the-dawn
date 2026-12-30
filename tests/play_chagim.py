@@ -24,7 +24,9 @@ def run(b,who,w,h):
     def learn():
         for i in range(3):pg.wait_for_selector('.page');sh('learn') if i==1 else 0;pg.click('#panel [data-n]');pg.wait_for_timeout(200)
     old=pg.evaluate("localStorage.getItem('dawn_save5')")
+    r=pg.evaluate("()=>{const a=document.querySelector('[data-yr]').getBoundingClientRect(),h=document.querySelector('#title h1');return[a.bottom,innerHeight,h.scrollWidth-h.clientWidth]}");ok(r[0]<=r[1]-20 and r[2]<=0,f'the opening page does not fit {r}')
     sh('title');pg.click('[data-yr]');sh('who');pg.click(f'#who [data-w={who}]');sh('chagim')
+    ok(pg.eval_on_selector_all('[data-y]','b=>b.map(q=>q.dataset.y).join()')=='chan,purim,cham,seder,omer,shav','not in the order of the year')
     # ---- Chanukah
     pg.click('[data-y=chan]');learn();sh('which')
     def night(k,shots=False):
@@ -64,14 +66,14 @@ def run(b,who,w,h):
     v('food');pg.wait_for_selector('.prc');z=lambda k:pg.click(f'.prc [data-k={k}]');go=lambda:(pg.click('#panel [data-go]'),pg.wait_for_timeout(200));z('ham');go();ok('two kinds' in cap(),'one food: '+cap());z('spud');go();ok('cook' in cap(),'raw: '+cap());z('spud');z('scarf');go();ok('food' in cap(),'scarf: '+cap());z('scarf');z('apple');sh('parcel');go()
     sh('noa');v('ok');sh('noa_glad');v('ok');v('poor');v('one');pg.wait_for_timeout(200);ok('two people' in cap(),'one gift: '+cap());v('wk');v('two');sh('gifts');v('ok');pg.wait_for_timeout(1500);v('ok');sh('table');v('eat');v('wash');say();v('h');pg.wait_for_timeout(200);ok('our Hallel' in cap(),'hallel: '+cap());v('a');say('hanissim');pg.wait_for_selector('#panel [data-b]');ok('hamantaschen and an apple' in pan(),'end: '+pan());sh('purim_end');pg.click('#panel [data-b]');pg.wait_for_timeout(400)
     # ---- the night before Pesach
-    again('cham');learn();sh('sell');v('h');pg.wait_for_timeout(200);ok('own' in cap(),'hide: '+cap());v('s');sh('with');v('candle' if who=='w' else 'torch');v('l');v('b');say('biur')
-    IT={'kit':[(672,468),(352,662),(946,300),(1075,478)],'living':[(150,506),(566,684),(885,498)],'bed':[(252,524),(738,372)]}
+    again('cham');learn();sh('sell');v('h');pg.wait_for_timeout(200);ok('own' in cap(),'hide: '+cap());v('p' if who=='w' else 's');pg.wait_for_selector('[data-v=ok]');sh('whisky');v('ok');pg.wait_for_selector('[data-v=candle]');sh('with');v('candle' if who=='w' else 'torch');v('l');v('b');say('biur')
+    IT={'kit':[(672,462),(352,662),(946,284),(1075,478)],'living':[(150,500),(566,684),(885,470)],'bed':[(252,524),(738,372)]}
     for r,its in IT.items():
         pg.wait_for_selector('#shul #th',state='attached');pg.wait_for_timeout(400);sh(r)
         for i,(x,y) in enumerate(its):
             if i==1:pg.click('#panel [data-nx]');pg.wait_for_timeout(150);ok('Have I looked' in cap(),'left some: '+cap())
             if r=='bed' and i==1:  # still can't find it: the light goes there, and the keys work
-                pg.click('#panel [data-nx]');pg.wait_for_timeout(150);ok('There it is' in cap(),'shown: '+cap());sh('shown');pg.focus('#shul svg');pg.keyboard.press('ArrowLeft');pg.keyboard.press('ArrowRight');pg.keyboard.press('Enter');pg.wait_for_timeout(200);ok('Found' in cap(),'by keyboard: '+cap());continue
+                pg.click('#panel [data-nx]');pg.wait_for_timeout(150);ok('There it is' in cap(),'shown: '+cap());sh('shown');pg.focus('#shul svg');pg.keyboard.press('ArrowLeft');pg.keyboard.press('ArrowRight');pg.keyboard.press('Enter');pg.wait_for_timeout(200);ok('found' in cap(),'by keyboard: '+cap());continue
             for _ in range(200):  # hold the torch at the edge until the room has moved along
                 q=pg.evaluate("([x,y])=>{const m=document.querySelector('#shul svg').getScreenCTM(),p=new DOMPoint(x,y).matrixTransform(m);return[p.x,p.y]}",[x,y])
                 if w*.17<q[0]<w*.83:break
@@ -82,11 +84,14 @@ def run(b,who,w,h):
             c0=pg.evaluate("()=>[document.querySelector('#cap').getBoundingClientRect().bottom,document.querySelector('#panel button').getBoundingClientRect().top]");ok(c0[0]<q[1]<c0[1] and 0<q[0]<w,f'{r} {i} covered {q} {c0}')
             pg.mouse.move(q[0]+30,q[1]+10);pg.mouse.down();pg.mouse.move(q[0],q[1]);pg.mouse.up();pg.wait_for_timeout(150)
             if i==0:
-                pg.mouse.move(q[0],q[1]);pg.mouse.down();pg.wait_for_timeout(100);sh(r+'_see');pg.mouse.up()
+                pg.mouse.move(q[0],q[1]);pg.mouse.down();pg.wait_for_timeout(500);sh(r+'_see');pg.mouse.up()
             else:pg.mouse.move(q[0],q[1]);pg.mouse.down();pg.mouse.up()
-            pg.wait_for_timeout(200);ok('Found' in cap() or 'bread' in cap(),f'{r} {i} not found: '+cap())
+            pg.wait_for_timeout(200);ok('found' in cap() or 'bread' in cap(),f'{r} {i} not found: '+cap())
         ok('done' in pan(),f'{r}: '+pan());pg.click('#panel [data-nx]')
-    v('ok');say('chamira');pg.wait_for_timeout(1500);sh('morning');v('l');pg.wait_for_timeout(200);ok('too late' in cap(),'late: '+cap());v('n');v('ok');pg.wait_for_timeout(1000);sh('fire');v('ok');say();pg.wait_for_selector('#panel [data-b]');ok('8 pieces' in pan(),'end: '+pan());sh('ready');pg.click('#panel [data-b]');pg.wait_for_timeout(400)
+    pg.wait_for_selector('[data-v=look]');sh('bathroom')
+    if who=='w':v('look');pg.wait_for_selector('#shul #th',state='attached');pg.wait_for_timeout(300);sh('bath_look');ok('nothing here' in cap(),'bath: '+cap());pg.click('#panel [data-nx]')
+    else:v('no')
+    v('ok');say('chamira');pg.wait_for_timeout(1500);sh('morning');v('l');pg.wait_for_timeout(200);ok('too late' in cap(),'late: '+cap());v('n');v('ok');pg.wait_for_timeout(1050);pg.screenshot(path=f'{t}_burning.png');pg.wait_for_selector('[data-v=ok]');pg.wait_for_timeout(700);sh('fire');v('ok');say();pg.wait_for_selector('#panel [data-b]');ok('8 pieces' in pan(),'end: '+pan());sh('ready');ok(('poured' if who=='w' else 'sold') in pan(),'whisky: '+pan());pg.click('#panel [data-b]');pg.wait_for_timeout(400)
     # ---- the seder
     again('seder');learn();sh('seder');v('ok');v('ok');v('u');pg.wait_for_timeout(200);ok('free person' in cap(),'upright: '+cap());v('l');pg.wait_for_timeout(1000);sh('lean');pg.wait_for_timeout(2800);v('ok');v('y');pg.wait_for_timeout(200);ok('Not this time' in cap(),'urchatz: '+cap());v('n')
     v('c');pg.wait_for_timeout(200);ok('maror' in cap(),'charoset: '+cap());sh('karpas');v('s');say();v('ok');pg.wait_for_timeout(300);g('1');pg.wait_for_timeout(200);ok('middle' in cap(),'top matzah: '+cap());sh('yachatz');g('2');v('s');v('b');sh('afikoman');v('ok');v('ok');say('nishtanah');v('c');v('h');v('ok');pg.wait_for_timeout(2800);v('ok');say();v('ok');v('ok');v('u');pg.wait_for_timeout(200);ok('freedom' in cap(),'matzah: '+cap());v('l');pg.wait_for_timeout(2800)

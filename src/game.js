@@ -369,7 +369,7 @@ async function journey(){const my=++run,gone=()=>my!==run;let g,c='It’s a quie
 /* ===== MISSIONS ===== */
 const put=(id,s)=>{const e=$('#shul #'+id);if(e)e.innerHTML=s},pic=(n,x,y,w,h,x2='')=>`<image href="${IMG[n]}" x="${x}" y="${y}" width="${w}" height="${h}" ${x2}/>`;
 /* one question at a time, under the picture. Resolves with the button or the place that was tapped */
-function pickOne(c,sub,b){document.body.className='pan sh';cap(c,sub);$('#panel').innerHTML=b.length?`<div class="list${b.length>1&&b.every(q=>q[1].length<17)?' duo':''}">${b.map((q,i)=>`<button class="btn${q[2]?'':' alt'}" data-v="${q[0]}">${q[1]}</button>`).join('')}</div>`:'';if(Z&&shulFit)shulFit();
+function pickOne(c,sub,b){document.body.className='pan sh';cap(c,sub);$('#panel').innerHTML=b.length?`<div class="list${b.length>1&&b.every(q=>q[1].length<17)?' duo':''}">${b.map((q,i)=>`<button class="btn${q[2]?'':' alt'}" data-v="${q[0]}">${ICON[q[3]]||''}${q[1]}</button>`).join('')}</div>`:'';if(Z&&shulFit)shulFit();
  return new Promise(f=>{on('[data-v]',q=>{A.tick();f(q.dataset.v)});$$('#shul .tp').forEach(e=>{e.onclick=()=>f(e.dataset.g);e.onkeydown=q=>q.key==='Enter'&&f(e.dataset.g)})})}
 const okay=(c,sub,t)=>pickOne(c,sub,[['ok',t||'Go on',1]]);
 /* keep asking until it is right, and say why each time */
@@ -472,7 +472,7 @@ function title(){run++;mode='title';busy=false;tx=null;shut();cap('');document.b
  const w=S.who;S=fresh(w);S.Ls=.12;S.L=.12;lastL=-1;build();place(true);
  pickWho()}
 function pickWho(){const sv=LS.get('save5',null),nm=k=>k==='m'?'Daniel':'Rachel';$('#whoq').textContent='Whose morning?';const fig=(k,b)=>`<button data-w="${k}"><img src="${IMG[k+'_stand']}" alt=""><span>${nm(k)}</span></button>`;pickWho.fig=fig;$('#who').className='who';if(!$('#sky').innerHTML)$('#sky').innerHTML=`<img src="${IMG.view}" alt=""><img class="nt1" src="${IMG.view_n}" alt="">`;
- $('#who').innerHTML=fig('m')+fig('w')+(sv?`<button class="btn" data-go>Carry on with ${nm(sv.who)}’s ${sv.day===1?'Monday':'Tuesday'}</button>`:'')+'<button class="btn alt" data-yr>The chagim</button>';$('#who [data-yr]').onclick=()=>{A.on();A.tick();whoYear()};
+ $('#who').innerHTML=fig('m')+fig('w')+(sv?`<button class="btn" data-go>Carry on with ${nm(sv.who)}’s ${sv.day===1?'Monday':'Tuesday'}</button>`:'')+yearCard();$('#who [data-yr]').onclick=()=>{A.on();A.tick();whoYear()};
  $$('#who [data-w]').forEach(b=>b.onclick=()=>{A.on();A.tick();const k=b.dataset.w;LS.get('done_'+k+1,false)?pickDay(k):start(k,1)});if(sv)$('#who [data-go]').onclick=()=>{A.on();resume(sv)};
  $('#tonotes').style.display=notes().length?'':'none'}
 function pickDay(k){$('#whoq').textContent='Which morning?';$('#who').className='who one';$('#who').innerHTML=pickWho.fig(k)+'<button class="btn" data-d="1">Monday, with help</button><button class="btn" data-d="2">Tuesday, on my own</button><button class="btn" data-late>Short on time</button><button class="btn alt" data-bk>Back</button>';

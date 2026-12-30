@@ -277,3 +277,6 @@ Sam also sent pictures of a library whose shelves he likes. The design is `team/
 
 **30 Dec 2026 · Claude · In review: a real bookshelf at home**
 The bookcase in the living room now opens close up, with painted spines. A book slides out and opens where I am. A ribbon keeps my place if I close it halfway, and the book goes back to the shelf. What I learn, and what it opens, hasn't changed.
+
+**30 Dec 2026 · Claude · In review: the search for chametz, the Jewish year, and the sounds of a place**
+Sam's notes from today. The candle and the torch give different light, I find real food, the fire burns, and pouring out the whisky is allowed. The chagim have a painted panel on the opening page, and are listed month by month from Tishrei. Sounds now follow the scene. Buttons can carry a small picture: add its name as the fourth part of a `pickOne` choice.
