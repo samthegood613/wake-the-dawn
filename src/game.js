@@ -203,6 +203,8 @@ function place(now){const[rx,rw]=ROOMS[room()],vis=vw/sc,want=vis>=rw?rx+(rw-vis
  const t=`translate3d(${(-cam*sc).toFixed(1)}px,${oy.toFixed(1)}px,0)`;$('#world').style.transform=t;$('#hot').style.transform=t;
  /* room labels never leave the screen: they wait at its edge */
  $$('#hot .exit').forEach(e=>{const w=e.w=e.w||e.offsetWidth,l=e.l=e.l??parseFloat(e.style.left),X=l-cam*sc;e.style.transform=`translateX(${(Math.max(8,Math.min(vw-w-8,X))-X).toFixed(1)}px)`});
+ /* when the hint is off the screen, an arrow at the edge points to it, and goes there */
+ const h=mode==='play'&&!busy&&tx==null&&$('#hot .hs.hint:not(.exit)'),ed=$('#edge'),hx=h?parseFloat(h.style.left)+(h.w=h.w||h.offsetWidth)/2-cam*sc:0,side=!h||(hx>=14&&hx<=vw-14)?'':hx<14?'l':'r';if(ed.className!==side)ed.className=side;
  $('#char').style.transform=`translate3d(${px(S.x)},${px(FEET[room()])},0)`}
 let lastL=-1,stepAt=0,blink=0;
 function tick(t){requestAnimationFrame(tick);const dt=Math.min(50,t-(tick.t||t));tick.t=t;
@@ -235,7 +237,10 @@ function hint(auto,to){clearHint();let[id,t]=to||hintNow();const h=HS.find(q=>q.
 $('#go').onclick=()=>{A.on();quick=false;if(busy||tx!=null||mode!=='play')return;A.tick();clearHint();if(S.pose!=='up')return cap('I’m still in bed. Tap the bed to get up.');const P=[['bed','Bedroom',430,'330 250 420 300'],['bath','Bathroom',1066,'90 180 420 300'],['living','Living room',1650,'60 160 560 400'],['kit','Kitchen',3130,'420 180 560 400']];
  panel(`<h2>Where shall I go?</h2><div class="rooms">${P.map(p=>`<button data-r="${p[0]}" ${room()===p[0]?'disabled':''}><svg viewBox="${p[3]}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="${IMG[p[0]]}" width="${ROOMS[p[0]][1]}" height="800"/></svg>${p[1]}${room()===p[0]?' (I’m here)':''}</button>`).join('')}<button data-r="shul"><svg viewBox="330 180 560 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><image href="${IMG.shul}" width="1200" height="800"/></svg>Shul</button></div>`,null,1);
  on('[data-r]',b=>{const r=b.dataset.r;shut();fast=true;if(r==='shul')return F().davened?cap('I’ve already davened this morning.'):walk(2360,()=>{fast=false;quick=true;goOut()});walk(P.find(p=>p[0]===r)[2],()=>{fast=false})})};
-$('#hintb').onclick=()=>{A.on();if(!busy)hint()};
+/* every tap shows where the hint is: its words pulse, and so does the thing it points to */
+const pulse=e=>{if(!e)return;e.classList.remove('puls');void e.offsetWidth;e.classList.add('puls');clearTimeout(e.pt);e.pt=setTimeout(()=>e.classList.remove('puls'),1500)};
+$('#hintb').onclick=()=>{A.on();if(!busy){hint();pulse($('#cap'));pulse($('.hs.hint,#say.hint'));place(true);pulse($('#edge svg'))}};
+$('#edge').onclick=()=>{const e=$('#hot .hs.hint');if(e&&!busy)e.click()};
 
 /* ===== PANELS ===== */
 function panel(html,sh,x){if(x)html='<button class="cl" data-cl aria-label="Not now">✕</button>'+html;clearHint();document.body.classList.add('pan');const p=$('#panel');p.innerHTML=html;p.scrollTop=0;requestAnimationFrame(()=>{const top=vh-p.offsetHeight-88,ft=oy+(S.pose==='up'?FEET[room()]-60:560)*sc;shift=sh!=null?sh:Math.max(0,Math.min(ft-top,250));$('#stage').style.transform=`translateY(${-shift}px)`});if(x)p.querySelector('[data-cl]').onclick=()=>{shut();cap('')};return p}

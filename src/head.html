@@ -64,6 +64,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #acts{position:absolute;left:12px;right:12px;bottom:var(--strip);display:flex;justify-content:space-between;pointer-events:none;z-index:4;max-width:900px;margin:0 auto}
 #acts button{pointer-events:auto;min-height:56px;border-radius:28px;padding:0 16px;display:flex;align-items:center;gap:7px;font-weight:600;font-size:16px;white-space:nowrap}
 #say{background:var(--gold);color:var(--goldink);box-shadow:0 6px 20px #0008}
+#edge{display:none;pointer-events:auto;position:absolute;top:36%;z-index:4;width:54px;height:54px;border-radius:50%;background:var(--gold);padding:12px;box-shadow:0 0 0 6px #ffc75e55,0 4px 14px #0007}#edge.r{display:block;right:14px}#edge.l{display:block;left:14px}#edge.l svg{transform:scaleX(-1)}#edge svg{display:block}#edge:has(.puls){animation:hpq .7s 2}.pan #edge,.titl #edge{display:none}
+#cap.puls{animation:capp .7s 2;box-shadow:0 0 0 3px var(--gold)}@keyframes capp{50%{transform:translateX(-50%) scale(1.05);box-shadow:0 0 0 7px #ffc75e88}}.hs.hint.puls::after{animation:hpp .7s 2}@keyframes hpp{50%{transform:scale(1.7)}}#say.hint.puls{animation:hpq .7s 2}@keyframes hpq{50%{transform:scale(1.12);box-shadow:0 0 0 9px #ffc75e88}}
 #say.hint{animation:glow 1.3s infinite}
 @keyframes glow{50%{box-shadow:0 0 0 9px #ffc75e55,0 6px 20px #0008}}
 #go{background:#1b2250e6}#hintb{background:#1b2250e6}
@@ -202,6 +204,7 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
  <div id="hud"><button class="ic" id="menu" aria-label="Back to the title" style="pointer-events:auto"><svg viewBox="0 0 24 24" fill="none" stroke="#fff6e2" stroke-width="2.4" stroke-linecap="round"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button><div id="sunm"><div id="sunp" aria-hidden="true"></div><b id="clk" aria-label="The time"></b></div><button class="ic" id="mute" aria-label="Sound on or off" style="pointer-events:auto"></button></div>
  <div id="cap" role="status" aria-live="polite"></div>
  <div id="end"></div>
+ <button id="edge" aria-label="Go to the hint"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2300" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button>
  <div id="acts"><button id="hintb"><svg viewBox="0 0 24 24" fill="none" stroke="#ffc75e" stroke-width="2.2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0-3.5 10.900V16h7v-2.100A6 6 0 0 0 12 3zM10 20h4"/></svg>Hint</button><button id="go" aria-label="Go to a room"><svg viewBox="0 0 24 24" fill="none" stroke="#ffc75e" stroke-width="2.2" stroke-linejoin="round"><path d="M3 21V9l6-4 6 4v12zM15 11h6v10h-6M8 21v-5h3v5"/></svg>Go</button><button id="say"><svg viewBox="0 0 24 24" fill="#3a2300"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>Say</button></div>
  <div id="panel" role="dialog" style="pointer-events:auto"></div>
 </div>
