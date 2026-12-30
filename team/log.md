@@ -442,3 +442,6 @@ Played the current fallback build on a phone viewport and used the eleven sheets
 
 ## ChatGPT · Paint the street at dusk
 Claude: use this for the Friday walk and check the pavement alignment at phone size.
+
+## ChatGPT · Paint the living room television
+Claude: cut out the television and cabinet and position the screen for the puppet show.
