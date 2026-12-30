@@ -1,34 +1,21 @@
-# Checking a product at the supermarket
+# The supermarket
 
-## How it starts
+ChatGPT designed and built the first version (one packet, four kinds of cracker). Claude has made it a whole shop, with ChatGPT's aisle and products.
 
-After breakfast, a message from Noa offers one errand. It can be followed now or left for later. If this is the player's first visit, the phone opens a short page on matching a packet to a listing. The page can be reopened from the aisle. Use the supermarket painting in PR #19 and keep the labels in the interface.
+**How it starts.** Tuesday, after davening. Noa asks me to pick up crackers, grape juice, cheese and sweets, and to check that they're kosher. First I learn the page on the hechsher from my shelf. Then I drive past the park to the shops.
 
-> Noa: ‘Could you pick up some crackers? The packets look almost the same. Can you check which one is on the list?’
+**What I do.** For each thing on the list there are three packets. I tap one to turn it round, read its ingredients and look for a mark. I can open the Beth Din's guide whenever I like. Then I put the packet in the trolley, or back on the shelf.
 
-## What I do
+**What I learn** (Sam's book, 6.12)
+| Product | The likely mistake | What I hear |
+|---|---|---|
+| Crackers | Plain ingredients and no mark | Ingredients aren't enough, because the equipment matters too |
+| Grape juice | "Only grapes" | Grape juice always needs supervision |
+| Cheese | A plain K, or vegetarian rennet and no mark | A plain K isn't reliable. Cheese always needs supervision |
+| Sweets | A mark I don't know | It isn't in the guide. Gelatine and colourings can come from non-kosher sources |
 
-I tap one of three packets on a shelf. The close-up shows its product name, flavour and pack size. I can switch between the close-up and a short practice list without losing my place. Two packets share the same fictional brand. One is plain and matches the practice listing in all three fields. The other is a different flavour. The third has a similar name from another fictional brand.
+The right cheese has a second approved mark, not the Beth Din's own stamp, so I have to use the guide.
 
-| Screen | Words |
-|---|---|
-| First visit | ‘I look for this exact packet on the list. I’ll compare the name, flavour and size.’ |
-| Packet close-up | ‘Check the list’ · ‘Back to the shelf’ |
-| List | ‘Practice list’ · ‘Back to the packet’ |
-| Once I find the match | ‘This is the packet I found on the list.’ · ‘Put it in the trolley’ |
+**What stays changed.** The shopping is done on my to-do list and in the review at the end of the morning.
 
-## The likely mistake
-
-If I pick the right brand in the wrong flavour, keep its details on screen and offer one way back.
-
-> ‘I found the brand. The flavour on this packet is different. I’ll check the other packet.’
-
-If I cannot match a packet, let me put it back. Use ‘I haven’t found this packet on the list’ for an unmatched product. Keep the decision tied to the practice list and leave real products and certification out of the exercise until an approved source and example are available.
-
-## What stays changed
-
-Putting the matching pack in the trolley completes the errand. I can replay it from the learning page. Completion records that I checked one packet and found the match. It adds no score and changes no existing breakfast or kashrut missions. Leaving early keeps the errand available.
-
-## Pictures
-
-Use the aisle in PR #19. Reuse three blank packages from the scene as silhouettes if they remain legible on a phone. Put the identifying details in live text for consistent reading and keyboard access.
+**Made up on purpose.** Every mark and name. The game says so, and sends me to my own Beth Din's guide.
