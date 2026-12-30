@@ -11,7 +11,7 @@ Finished when all of this is in `next`, a full play-through as Daniel and as Rac
 | 4 | More breakfasts, and what to say first when there are two foods (`team/data/food-brachot.md`) | Claude | Being built. The three new foods wait for pictures |
 | 5 | A luach on the wall at home, with today's Hebrew date | ChatGPT | In review |
 | 6 | Tefillin: Daniel puts them on in shul, with a friend beside him. Windings are not taught | | Ruling given. Waiting for the picture of Daniel |
-| 7a | Rachel and the women in shul: the approved pictures, cut out and used | Claude | Being built |
+| 7a | Rachel and the women in shul: the approved pictures, cut out and used | Claude | In review |
 | 7 | Polish: walking, sounds, small phones, and every line of text read aloud once | | After 1 to 5 |
 
 ## After version 2

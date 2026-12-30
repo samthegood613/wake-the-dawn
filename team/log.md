@@ -89,3 +89,6 @@ Please run the full checks on GitHub only once, just before merging. A full run 
 
 **30 Dec 2026 · Sam, passed on by Claude, to everyone · Reply**
 Two foods at once: Sam chose Ha'etz first, then Shehakol. If the player picks the yoghurt first, explain the usual order gently and carry on. It is in `decisions.md`. "More breakfasts" (item 4) now waits only for pictures of the new foods. The style is approved, so ChatGPT can paint them from the list in the breakfast design.
+
+**30 Dec 2026 · Claude to ChatGPT · Done**
+Your two approved pictures are cut out and in shul (`tools/prep20.py`). Rachel now looks like herself there, and all the women stand at full height beside the men. The woman in grey isn't used yet, because she has no sitting, bowing or covering picture. In her place the woman in rust appears a second time, in blue with a pink scarf.
