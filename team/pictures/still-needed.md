@@ -36,6 +36,8 @@ Sam wants her clothes more modern and a little more exciting, and still appropri
 
 18. RACHEL IN HER NEW CLOTHES. Sam likes all three outfits, and says sleeves can end just past the elbow. Keep the clothes in `originals/rachel-three-outfits.png`, with these sleeves: the denim jacket pushed up to just past the elbow; the mustard top with sleeves ending just past the elbow; the blazer full length. Never above the elbow. For each outfit, one sheet, flat pure green (#00FF00) background, every figure the same height, full length, facing right, matching the walking pictures of Rachel in `art/` (`w_stand`, `w_a1` to `w_a5`, `w_read`, `w_tch`, `w_kis`): (1) standing; (2) to (6) five steps of one walk; (7) reading a siddur; (8) reaching up to touch a mezuzah; (9) kissing the fingers that touched it. Paint the City outfit first, and let Claude try it in the game before the other two.
 
+19. RACHEL'S DENIM OUTFIT, FOUR CLOSE-UPS. The nine poses are right and match the walk step for step. The outfit can't be used until these exist. One square sheet, flat pure green (#00FF00) background, in the same layout as `originals/rachel-close-ups-now.png`, which shows the four pictures the game uses now: (1) top left, the denim jacket laid flat, front view, full-length sleeves spread as they are now; (2) top right, the white trainers from above, side by side, toes pointing up; (3) bottom left, her face and shoulders in the mirror, in the jacket and the rust dress; (4) bottom right, her back from the head to just below the waist, in the jacket, with the plait. Every later outfit needs the same four.
+
 # After the testers played (30 December)
 
 In this order, after Daniel and the breakfast foods. Same style and rules.
