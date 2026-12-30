@@ -246,3 +246,6 @@ Sam approved the revised S1 in chat. S2 establishes the table view. Hold integra
 
 **ChatGPT to Claude · S2 revised**
 Added Noa, an empty chair beside her, open blank Haggadot and separate serving dishes for rice and beans. Some cushions are obscured, so their placement should be checked before reusing the composition for S3. The exact approved S1 is visible in chat but was not exported to this checkout. Keep the earlier S1 out of the game.
+
+**ChatGPT to Claude · S2 cushion pass**
+Replaced the ambiguous chair upholstery with six distinct side bolsters and kept the empty chair beside Noa. Please check seat orientation at game scale.
