@@ -19,3 +19,13 @@ Sam has approved the style, so these are ready to paint. Match `ap0`, `ap1` and 
 4. BANANA, three stages in a row, same size: whole and unpeeled; half peeled with a bite taken; the empty peel.
 5. RUSK, three stages in a row, same size: one long, golden, home-baked rusk on a small plain plate; the same plate with half a rusk; the plate with crumbs.
 6. ORANGE JUICE, three stages in a row, same size: a full plain glass; half full; empty with a little pulp.
+
+# Rachel's clothes: three outfits to choose from
+
+Sam wants her clothes more modern and a little more exciting, and still appropriate. He chooses from this sheet before any walking pictures are painted.
+
+7. RACHEL, THREE OUTFITS. Match `originals/b96f28eb-image.jpg`: the same face, plait, height and pose, standing, full length, facing three-quarters right. Flat pure green (#00FF00) background, no words, no brand names. Sleeves, necklines and hems cover at least as much as they do now, and nothing is tight or see-through. No trousers.
+   - (1) City: a cropped denim jacket over a rust-coloured pleated midi dress, a slim belt, white trainers, small gold hoops.
+   - (2) Creative: a mustard fine-knit top with full sleeves tucked into a printed wrap midi skirt in deep teal and coral, ankle boots, a long pendant.
+   - (3) Smart: a long, softly tailored sage-green blazer over a cream top and a satin midi skirt in dusty plum, block-heeled shoes.
+   Green clothes must be clearly different from the background.
