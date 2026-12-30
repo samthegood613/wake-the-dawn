@@ -80,7 +80,7 @@ function objects(){const f=F(),k=room();let s='';
  if(k==='bed')s=(S.pose==='up'&&!f.made?(b=>im('unm',b[0],b[1],b[2]-b[0],b[3]-b[1])+im('unm_n',b[0],b[1],b[2]-b[0],b[3]-b[1],'nite'))(META.unm_box):'')+(S.cup?(f.washed?'':im('o_natla',107,436,50,44))+im('o_basin',86,462,88,62):'')+(M()&&!f.kippah?im('o_kippah',232,484,44,29,'','filter:drop-shadow(0 0 5px #fff0c0)'):'')+im('phone',408,462,52,38,'','filter:drop-shadow(0 0 5px #b9d0ff)');
  if(k==='bath')s=im('o_natla',800+302,404,60,53);
  if(k==='kit')s=im('o_natla',2533+425,424,56,49)+(f.kel?im('k_bowl',2533+676,434,60,43):'')+aside();
- if(k==='living')s=(f.siddur?reading?'':im('o_siddur',1333+150,484,50,48):im('o_siddur',1333+372,384,50,48))+(f.bag?'':im('o_bag',1333+836,428,96,72));
+ if(k==='living')s=(f.siddur?reading?'':im('o_siddur',1333+150,484,50,48):im('o_siddur',1333+372,384,50,48))+(f.bag?'':im('o_bag',1333+836,428,96,72))+luachPic();
  if(objects.s!==s||$('#fd')){objects.s=s;$('#objs').innerHTML=s}}
 let frames=[],reading=false,act=null,quick=false;
 const read=on=>{if(reading!==on){reading=on;objects();people();hots()}};
@@ -118,6 +118,7 @@ const HS=[
  {id:'sid',x:1480,y:480,w:58,h:58,sx:1590,n:'My siddur',if:()=>F().siddur&&!reading,go:()=>F().davened?walk(1740,putBack):S.day===2?$('#say').onclick():davenNow()},
  {id:'shelf',x:1650,y:180,w:166,h:180,sx:1740,n:'Bookshelf',q:1,if:up,go:()=>{if(!F().torah)return cap('I say the brachot on Torah first. Then I can learn from these books.');const q=[['“Say little and do much.”','Shammai, Pirkei Avot 1:15'],['“In a place where there are no people, try to be a person.”','Hillel, Pirkei Avot 2:5'],['“Who is wise? One who learns from everyone.”','Ben Zoma, Pirkei Avot 4:1'],['“You don’t have to finish the work, but you aren’t free to walk away from it.”','Rabbi Tarfon, Pirkei Avot 2:16']],c=S.tr=S.tr||{};A.cloth();c.shelf=(c.shelf||0)+1;cap(...q[(c.shelf-1)%q.length])}},
  {id:'light2',x:1880,y:220,w:106,h:80,sx:1900,n:'Light',q:1,if:up,go:()=>{A.tick();F().lamp2=!F().lamp2;glow();cap(F().lamp2?'The light is on.':'The light is off.')}},
+ {id:'luach',x:1994,y:258,w:80,h:196,sx:1960,n:'Luach',go:()=>luach()},
  TRY('flowers',1884,366,94,86,'Flowers',1920,null,['Beautiful flowers, left over from Shabbat.']),
  {id:'chumash',x:1812,y:454,w:92,h:52,sx:1830,n:'Open Chumash',go:()=>F().torah?cap('You’ve learnt some Torah this morning.'):nudge('Before I learn Torah, I say the brachot on Torah.','Tap Say to find them.')},
  TRY('kettle',1966,418,58,66,'Coffee pot',2010,()=>A.tick(),['The coffee pot is empty.']),

@@ -11,6 +11,7 @@ Updated by Claude, 30 December 2026.
 - Messages after davening: the food fund on Monday, Josh and Kim on Tuesday. A wrong reply is never sent. The character says why, and the player chooses again.
 - Mission 1: put up Noa's mezuzah. Mission 2 (Tuesday): toivel new dishes.
 - Ask the Rabbi (Tuesday, after davening): a milk spoon in the meat pot. Stop, put both aside, throw nothing away, and write to my Rabbi. The game gives no answer.
+- A luach on the living room wall, with today's real Hebrew date and the next three days to look forward to.
 - A review that says what was done alone or with help. No score. Private notes stay on the device.
 - All the words are in `src/content.js` and `src/game.js`.
 

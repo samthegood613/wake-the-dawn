@@ -13,5 +13,6 @@ One list of what is waiting for you. Claude keeps it up to date. Rulings go into
 | 6. Tefillin | Question 1, then pictures |
 
 ## Later
+- The luach leaves out the fasts and the modern days, because some move in some years. If you'd like them on it, please say which days they move to.
 - The note under the chart in 6.8 is still marked yellow in your proof. ChatGPT uses its words on screen.
 - A final read of all the Hebrew against a printed siddur.
