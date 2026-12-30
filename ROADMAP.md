@@ -47,7 +47,7 @@ The plan is `team/designs/the-year-and-a-life.md`: guests first, then the weddin
 | Now | A real Megillah reading; Daniel's and Rachel's clothes; shopping for myself. Claude | Done, in `next` |
 | Now | Noa's message early on Monday; a puzzle before the shopping lesson; fewer words; the seder with my own hands. Claude | Done, in `next` |
 | Now | Rachel's three painted outfits; a painted bagel and doughnut. ChatGPT painted, Claude built | Done, in `next` |
-| Any time | The television and the shiurim (`team/designs/television-and-shiurim.md`). ChatGPT paints, Claude builds | The television, the Purim show and the first shiur (2.5) are in `next`. The Chanukah and Pesach shows are in review. The shiur on kinds of mitzvah (2.3) comes next |
+| Any time | The television and the shiurim (`team/designs/television-and-shiurim.md`). ChatGPT paints, Claude builds | The television, the Purim show and the first shiur (2.5) are in `next`. The Chanukah and Pesach shows are in review. The shiur on kinds of mitzvah (2.3) is in review |
 | Any time | The prayers in Sam's own voice (`team/recordings/recording-sheet.pdf`). Claude cuts and builds them in | Waiting for Sam's recordings |
 | Any time | Real bookshelves (`team/designs/real-bookshelves.md`). Claude | At home: done, in `next`. In shul: needs a picture, which is in ChatGPT's queue |
 | Any time | Tu Bishvat with Noa (`team/designs/tu-bishvat.md`). Claude | Designed, the fruit is painted; the table waits for Noa (number 21) |

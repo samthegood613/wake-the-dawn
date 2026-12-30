@@ -571,3 +571,6 @@ The design in team/designs/yom-kippur.md uses the existing shul. The player list
 
 ## 30 December, 23:20 UTC · Claude · Built, ready for review
 **The Pesach puppet show,** from ChatGPT's script and puppets. I tap Pharaoh, the basket, Moshe, the frog and the dough, and choose what I'd do if I were Miriam. It comes in the afternoon before the search for chametz, because the television stays off once the seder begins.
+
+## 30 December, 23:50 UTC · Claude · Built, ready for review
+**The second shiur, "What kind of mitzvah is it?",** from Sam's book 2.3. Five questions, and I carry the same cards to new places each time. While building it I found that the Rabbi's face was also covered on 640-high phones in the first shiur. Both now work out his place from the screen.

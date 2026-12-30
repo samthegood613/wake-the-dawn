@@ -50,3 +50,4 @@ This makes her different from the Rabbi, who quotes a source and leaves it there
 ## As built (30 December)
 - **The first shiur** is with the Rabbi, because the second teacher is waiting for Sam's yes. It is number 1 above: the kettle, and six books that I put in order.
 - The dates and the steps are from Sam's page 2.5. The urn is Peninei Halacha, Shabbat 10:17. I can ask one of two questions at the end, and both answers are on Sam's page.
+- **The second shiur** is number 2 above, also with the Rabbi for now (`TEACH` in `src/items/shiur-what-kind.js` changes the teacher). I carry five cards to their places, and each question moves them. Tefillin and pork stand where Sam's page 2.3 puts them. The other placements follow from his headings and are listed in the pull request.

@@ -85,3 +85,4 @@ Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`
 - The Chanukah show (`jugShow` in `src/items/television.js`) is offered once each time the game is opened, late in the afternoon, before I light. `PUPPET` can hold a height and a foot for each puppet. `card(2)` is night without a moon.
 - The bookcase in shul is `src/items/shul-bookcase.js` (`SHULB`). To add a book, add a row there and its `DV` lines. `TOPIC` looks on both shelves.
 - The Pesach show (`basketShow` in `src/items/television.js`) is offered once each time the game is opened, on the afternoon before the search for chametz.
+- The second shiur is `src/items/shiur-what-kind.js`, topic `kinds` in the Chumash, story chapter `kinds` after `shiur`. `fit6()` in `shiur-with-the-rabbi.js` works out where the Rabbi sits on any screen.
