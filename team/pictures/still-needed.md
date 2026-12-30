@@ -127,7 +127,7 @@ For the outfits and the bagel, use GREEN BACKGROUND as described at the top.
 # More versions of Noa (31 December)
 
 47. NOA, FOUR MORE TO CHOOSE FROM. One sheet, GREEN BACKGROUND, four women side by side, labelled C, D, E and F in small plain letters below their feet. Each is full length, facing three-quarters left with one hand raised in a wave, with a small close-up of her face beside her, laid out like `originals/noa-character-choices.png`. The same style and ink line as `art/w_stand.webp`, at the same scale, so that their heights can be compared.
-   She is Noa: about thirty, warm, quick to laugh, a little disorganised, and she has just moved into her first home. Someone you'd want as a friend. She must look at home beside Daniel, Rachel and Ezra, with the same natural proportions and faces as theirs. 
+   She is Noa: about 25, the same age as Daniel, Rachel and all their friends, warm, quick to laugh, a little disorganised, and she has just moved into her first home. Someone you'd want as a friend. She must look at home beside Daniel, Rachel and Ezra, with the same natural proportions and faces as theirs. 
    **Sam doesn't love A or B, so don't start from them.** What to change:
    - **Loose clothes.** In A, the clinging top and the tightly pulled-in waist draw the eye to her figure. Her clothes should hang loosely, with no tight waistband and no shaping round the bust. A long cardigan, an open overshirt or a straight dress all help.
    - **Small, quiet features,** like Rachel's: small eyes, a soft closed or gentle smile, and light shading. No big round eyes, wide grin or hard outline.

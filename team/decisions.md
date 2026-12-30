@@ -171,3 +171,11 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 - **Noa.** First "Noa A", and a few minutes later "Actually on Noa I'd like more options." So she isn't chosen yet, and no picture with her in it is painted until she is. "Out of A and B I prefer A but if I'm honest I don't love either." About A: her "thin waist that emphasises her bust" doesn't look right to him.
 - **The name.** "We'll stay with wake the dawn but the by line will not emphasise Cape Town."
 - **Music.** "We will still have music but the music for each Chag should be versions of famous songs from that Chag. For example, Shabbat dinner can be shalom aleichem, chanukah can be maoz tzur, Pesach would be MA nishtanah."
+
+## Notes after Shavuot, and the line under the name · 31 December 2026
+- **Ages.** "I'm making Noa around 25. That's the age of our playable characters and their friend group."
+- **The line under the name.** "A Jewish life is good but not day by day." So it is "A Jewish life".
+- **Seasons.** "For now don't organise by season because that's not how we think in South Africa." The year goes by the Jewish months only.
+- **Hebrew terms.** "Stuff like chavruta instead of partner. Introduce the term once and then use it. Glossary?"
+- **The night of Shavuot.** "Idea is right... The gameplay is too limited, it's text boxes on what to learn. Should be able to do more but I'm not sure what yet."
+- **One day, not now.** "Eventually we should go to Israel where the seasons are the opposite and one day Yom Tov, put that somewhere to think about."

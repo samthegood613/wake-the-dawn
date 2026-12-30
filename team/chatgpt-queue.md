@@ -6,6 +6,8 @@ Your usage is small and Claude's is larger, so **save yours for what only you ca
 
 **Sam would like more versions of Noa to choose from.** That is item 1, and it comes before everything else. Until he chooses, skip the items marked "after Noa".
 
+**Your weekly limit is 63% used, with six days left (31 December).** Until Sam decides how to spend the rest, do items 1, 3 and 4 only, then stop. Leave every review, design and piece of writing. Paint each picture once, and don't try variations unless the item asks for them.
+
 1. **Four more versions of Noa, C, D, E and F** (number 47 in `team/pictures/still-needed.md`). Show the sheet to Sam in the chat, save it as `originals/noa-more-choices.png`, and carry on with item 2 while he decides.
 2. **A review of #144, then #145, then #146.** At most five points each, worst first. Read the diff and the screenshots only.
 3. **The courtyard before the sukkah is built** (number 45), so that the player can put it up.
