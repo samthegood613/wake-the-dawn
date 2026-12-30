@@ -65,7 +65,8 @@ async function basketShow(gone){let q;theatre();const cord=async t=>{$('#cord').
  for(const x of[300,390,480,430]){move('frog',x,-90);A.tone(150+x/4,.09,.08,0,'triangle');await wait(260);if(gone())return;move('frog',x);await wait(260);if(gone())return}await okay('There are frogs in the houses, and even in Pharaoh’s bed.');if(gone())return;
  cast([['mosh',300],['dough',610]]);await tapPuppet('dough',610,'At last he tells them to go. They leave so fast that their dough has no time to rise.','Tap the dough.',gone);if(gone())return;move('dough',1080);await wait(350);if(gone())return;move('mosh',1080);A.good(5);await okay('They bake it on the way, and it’s matzah.');if(gone())return;
  curtain(false);await wait(900);if(gone())return;await okay('Tonight I’ll search for chametz.','','Switch it off');if(gone())return;A.tick();S.tv=1}
-let seenJug=0,seenBasket=0;
+/* which shows I've already answered yes or no to since the game was opened. Practice and the story, and each person, are kept apart */
+const seenShow=new Set(),showKey=n=>`${LS.pr?'p':'s'}_${S.who}_${n}`;
 /* before a chapter's evening begins: the set is lit, and I can watch or go on */
 async function onTelevision(what,show,on_,gone,n='_n'){easel(1200,800,890,roomPic('living',n)+`<rect x="798" y="399" width="170" height="88" fill="#e9b15a"/><rect x="798" y="399" width="170" height="88" fill="#b5303a" opacity=".75"/><g transform="translate(815 397) scale(.136 .118)">${pic('theatre',0,0,...META.theatre)}</g><rect class="glow" x="776" y="380" width="214" height="128" rx="10" fill="#ffcf7a" opacity=".16"/>`);lookAt(883,470,430);
  const q=await pickOne(what,'',[['tv','Watch it',1],['no',on_]]);if(gone()||q!=='tv')return;await show(gone)}
