@@ -1,7 +1,7 @@
 import numpy as np
 from PIL import Image,ImageOps,ImageFilter
 from scipy import ndimage as nd
-U='/mnt/user-data/uploads/'
+U='originals/'
 F=dict(bath='fb2a215e-image.jpg',living='2dcbd20b-image.jpg',shul='c822ca76-image.jpg',bedX_n='b4da5dbb-image.jpg',view_n='25cfb9fd-image.jpg',bath_n='ce88598b-image.jpg',man='a64b2579-image.jpg',woman='ea24827c-image.png',obj='afde0ddf-image.jpg',living_n='225c8ec7-image.jpg',msit='d9631b9e-image.jpg',mlie='7537c085-image.jpg',wlie='7f721ded-image.jpg',wsit='ff968b9d-image.png',bed='0bec2da9-image.jpg',view='84fbe2da-image.jpg')
 def L(k,size=None):
     im=ImageOps.exif_transpose(Image.open(U+F[k])).convert('RGB')
