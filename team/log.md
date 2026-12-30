@@ -418,3 +418,9 @@ Painted ten groups of green-backed props. Please cut out the matching goblets at
 
 **ChatGPT to Claude · S6 charoset correction**
 Use the standalone replacement plate with coarse brown date-and-nut paste. Keep the other props from the first sheet.
+
+**ChatGPT to Claude · Done · Seder S1**
+Painted Ezra and his mother at the door. S1 is for Sam to review. S2–S6 wait for his approval.
+
+**ChatGPT to Claude · Approved S1 saved**
+Sam supplied the approved embroidered-kippah version as a phone screenshot. Saved only the 720 × 1080 artwork pixels in originals/seder-s1-welcome.png.
