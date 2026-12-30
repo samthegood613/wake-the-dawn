@@ -34,7 +34,7 @@ Someone asks me to share something: at lunch with Noa, or in shul. I pick from w
 
 ## Later
 - The parsha of the week: the Chumash opens at this week's parsha. Sam: "I don't know if we need to jump into that."
-- More to open the same way: tefillin, candles before Friday, bedikat chametz before the torch, what to say to a mourner before a shiva visit, tzitzit.
+- More to open the same way: tefillin, candles before Friday, bedikat chametz before the torch, tzitzit.
 
 ## Pictures wanted
 Book spines and an open page, painted. The ones in the game now are drawn in code.

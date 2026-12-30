@@ -26,3 +26,6 @@ Sam's idea, 30 December 2026, from labs.chabad.org/torahtexts: "More for the mec
 
 ## Tests
 Every book can be opened and closed at 320, 360 and 390 wide. Learning from a book still opens the mezuzah, the mikveh, two foods, the desk and the work meeting.
+
+## Built at home, 30 December
+The bookcase is our own painting from the living room, close up, with its old books painted out (`tools/prep30.py`). Six books stand on three shelves, so there is nothing to drag yet. The shelf will scroll sideways once it holds more than fits. There is no separate cover: the spine slides out and the book opens. Books that arrive as gifts come later, with the shul.

@@ -1,6 +1,6 @@
 /* ===== THE OMER: a few evenings out of forty-nine, and two that go wrong =====
    From Sam's book 5.11, checked against Peninei Halacha, Zemanim 2 and 3. The Hebrew is from Sefaria, Siddur Ashkenaz (the Metsudah siddur) */
-SAY.omer={n:'The bracha for the Omer',he:'ספירת העומר',en:'Before counting',ph:[B1,K1,['עַל סְפִירַת הָעֹמֶר','al sefirat ha’omer','about counting the Omer.']]};
+SAY.omer={n:'The bracha for the Omer',he:'ספירת העומר',en:'Before counting',ph:[B1,K1,['עַל סְפִירַת הָעֹמֶר','al sefirat ha’omer','concerning the counting of the Omer.']]};
 /* night: [Hebrew, transliteration, English] */
 const COUNT={1:['הַיּוֹם יוֹם אֶחָד בָּעֹמֶר','Hayom yom echad ba’omer','Today is one day of the Omer.'],
  8:['הַיּוֹם שְׁמוֹנָה יָמִים שֶׁהֵם שָׁבוּעַ אֶחָד וְיוֹם אֶחָד בָּעֹמֶר','Hayom shemonah yamim, shehem shavua echad veyom echad ba’omer','Today is eight days, which are one week and one day of the Omer.'],
@@ -39,7 +39,7 @@ function omer(){const my=++run,gone=()=>my!==run;(async()=>{const gaps=[],me=()=
  await okay('I’ve missed one, and I’m still counting.','When I’m in shul, I listen to the chazan’s bracha and have in mind that it’s for me too.','Two weeks later');if(gone())return;
  /* Lag BaOmer */
  await next(()=>eve(1110));if(gone())return;await night(33,0,'The thirty-third night. It’s Lag BaOmer!');if(gone())return;
- await next(()=>{S.t=1185;easel(...META.bonf,310,bonfire());Z=[310,1350,940];shulFit()});if(gone())return;A.noise(500,1.8,.2,0,.6);await okay('We light a bonfire on Lag BaOmer. On this day the plague among Rabbi Akiva’s students stopped.','I can treat the people around me with respect.','Two weeks later');if(gone())return;
+ await next(()=>{S.t=1185;easel(...META.bonf,310,bonfire());Z=[310,1350,940];shulFit()});if(gone())return;A.noise(500,1.8,.2,0,.6);await okay('We light a bonfire on Lag BaOmer. On this day the plague among Rabbi Akiva’s students stopped.','I’m thinking about how I spoke to my friend this morning.','Two weeks later');if(gone())return;
  /* the last night */
  await next(()=>eve(1110));if(gone())return;await night(49,0,'The last night.');if(gone())return;
  yearEnd('Seven whole weeks',['I counted from Pesach to Shavuot.','I forgot one night, and counted in the day. I missed one whole day, and I carried on.','Tomorrow night is Shavuot, when we received the Torah.'],'Count again',omer)})()}

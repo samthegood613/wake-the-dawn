@@ -95,6 +95,34 @@ As of 30 December 2026.
 
 Sam replied “Yes, use those three outcomes” to declining to forward ordinary gossip with no protective purpose, giving a small amount now to someone asking for help, and thanking the friend for supper and asking about the food and preparation. End the invitation there without deciding what may be eaten.
 
+## Life events, and other answers · 30 December 2026
+
+- The shiva visit is out. Sam: "I don't think that's necessarily appropriate for a game like this. If we want to include life cycle events, we'd rather do things like a bris, a baby naming, those kinds of things."
+- In shul: "I'm happy with women on the left and men on the right."
+- The two old shul paintings stay in `art/` for now.
+- Claude checks the English against Sefaria, and ChatGPT checks the transliteration.
+- Nothing commercial is planned, so Sefaria's non-commercial licence is fine. Ask again if that changes.
+- Another Claude account may help with the building. Sam has cleared it, and the work is his.
+
+## The first page · 30 December 2026
+- Daniel and Rachel stand in proportion, and face inwards. Sam: "he's facing from the outside in and she's facing from the outside in." Rachel is a little shorter than Daniel.
+
+## Testing · 30 December 2026
+- For each change, run only the tests it touches and look at the screenshots. Run the full round once for each batch, before anything merges into `next` or goes on Sam's playable page. Sam: "Yes to your batch and test question."
+
+## Criticism from ChatGPT · 30 December 2026
+- ChatGPT criticises the game and suggests what comes next. Sam: "Get chat to weigh in on next steps, game criticism etc, that's a real strength it has." Claude answers each point, and Sam decides on any change to the order.
+
+## The first time, the shul and the seder · 30 December 2026
+Sam: "Also the game should always on board you for the first time with the morning routine, and then gradually open up, but for someone familiar they should be able to skip ahead somehow."
+- The first time, there is only Monday morning. Finishing it opens Tuesday and the Jewish year. "I've played before" opens everything at once.
+
+Sam: "View of the shul, looks like from the men's side that the mechitza is more than halfway such that the Aron Kodesh is on the women side. Also if it's Rosh Hashana the men won't be wearing Tefillin"
+- The mechitza meets the ark in the middle. In every chag scene, and in the evening, the men wear no tefillin.
+
+From a young tester, passed on by Sam: "It's amazing! But I don't want to immediately go to seder, I want to invite them to the seder. Also it shouldn't be that you only have your mom on chat or that every morning she sends the same message did you sleep nicely"
+- The seder begins with the invitations. The morning messages come from different people, and never the same one two mornings running.
+
 ## The seder, the search for chametz and the opening page · 30 December 2026
 - On the seder: "I want to be in their home and meeting them and having the same rich visuals as other scenes. Looks too low value currently."
 - On the search: "The candle and torch should give different light. The fire the next day should be animated. The chametz should not be only crumbs but should be things like the foods that we've been eating, a snack that I left in my bag or jacket... Should be the option to check the bathroom but say that since I never bring food in there it's not necessary."

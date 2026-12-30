@@ -9,7 +9,7 @@ Updated by ChatGPT, 30 December 2026.
 - Out: the mezuzah at the door, the street, the map, and shul with eight moments of Shacharit, plus Torah reading on Monday.
 - Breakfast: apple, yoghurt, water or a full bread meal, with brachot before and after. On Tuesday I can have the apple and yoghurt together, and choose which to say a bracha on first (`src/items/breakfasts.js`).
 - Banana, rusk and orange juice are built and hidden. Each appears once its pictures are in `art/`: `ba0` to `ba2`, `ru0` to `ru2`, `oj0` to `oj2`. The rusk also needs a jar people can see on the counter.
-- The bookshelf (`src/items/bookshelf.js`): four books, six things to learn. The mezuzah, the mikveh and two foods open once I've learnt how. What I've learnt is saved as `dawn_learnt_m` and `dawn_learnt_w`.
+- The bookshelf (`src/items/bookshelf.js`): six books on a painted shelf (`shelf`, `contents`, `openBook`), nine things to learn. `dawn_ribbon_m` and `dawn_ribbon_w` keep the page where I stopped. The mezuzah, the mikveh and two foods open once I've learnt how. What I've learnt is saved as `dawn_learnt_m` and `dawn_learnt_w`.
 - My dvar Torah (`src/items/dvar-torah.js`): on Tuesday, once Noa's mezuzah is up, I share something I've learnt with her.
 - Living room: the wall luach shows the real Cape Town morning date. Tap it for Hebrew and civil dates and three upcoming dates from the book.
 - Phone: messages, a to-do list and a clock.
@@ -56,3 +56,17 @@ Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`
 ## The work meeting (Claude, from ChatGPT's design and painting, 30 December)
 `src/items/work-meeting.js`. Tuesday, after davening: Megan's message, the Chafetz Chaim (a sixth book on the shelf, topic `work`), a short drive, and the meeting. Saved as `F().work`. The meeting has two halves, both from Sam's book, 6.16: turning gossip aside, and warning the others about a painter who took my deposit.
 `aim()` in `out-and-about.js` brings a place into view when the words would cover it on the map, and the map now follows the car.
+
+## Honest business (Claude, from ChatGPT's design, 30 December)
+`src/items/selling-my-desk.js`. Tuesday, after davening: Thandi asks about my old desk (`ASKS.desk`), which opens from the Shulchan Aruch, topic `desk`. A step with `say:1` always shows its thought above the replies. Item files load in alphabetical order, so a file that adds a message must sort after `phone-dilemmas.js`.
+
+## The night of Shavuot (Claude, with ChatGPT's painting, 30 December)
+`src/items/the-night-of-shavuot.js`, `YEAR.shav`, picture `shav` from `tools/prep28.py`, test `tests/play_shavuot.py`. `LEARN` holds the three things to learn; each is an async function, so another can be added there.
+- Sounds and small pictures (`src/items/sounds-and-icons.js`): `hearing()` decides what I hear from the picture on the screen. `ICON` holds the small pictures for buttons.
+- The Jewish year (`MONTHS` and `THUMB` in `src/items/chagim.js`): the chagim in order. A new chag needs its key in `MONTHS` and a picture in `THUMB`.
+
+## Rosh Hashanah, and a gentler start (30 December, `claude/rosh-hashanah`)
+- `src/items/rosh-hashanah.js`: hearing the shofar. `A.horn` makes the sound.
+- `src/items/morning-messages.js`: whose turn it is to write (`FAMILY`, `OTHERS`), and `chatWith`, a chat inside a chag.
+- `opened()` in `src/game.js` decides whether the Jewish year and Tuesday show. `dawn_open` is set by "I've played before".
+- Pictures of the men ending in `x` have no tefillin. `back()` in `src/rig.js` uses them whenever `S.yr` is set.

@@ -36,7 +36,15 @@ def run(p,who,W,H,part=0):
         pg.evaluate(f"localStorage.setItem('dawn_fund_{who}','1')");begin(2);door();sh('door2');pg.click('#panel [data-ph]');msgs();pg.click('#panel [data-ms]');sh('list')
         pg.click('#panel [data-c=fund]');sh('fund2');has(pg.inner_text('#panel .ms1'),'went out');pg.click('#panel [data-bk]')
         pg.click('#panel [data-c=gossip]');sh('gossip');reply(2,(0,1));pg.click('#panel [data-c=leah]');sh('leah');reply(2,(0,1));pg.click('#panel [data-bk]')
-        pg.click('#panel [data-c=supper]');sh('supper');reply(1,(0,));has(pg.inner_text('#panel'),'then decide');has(todo(),'Ask Kim');s=end();[has(s,x) for x in('Josh','Leah','Kim')]
+        pg.click('#panel [data-c=supper]');sh('supper');reply(1,(0,));has(pg.inner_text('#panel'),'then decide');has(todo(),'Ask Kim');
+        # the desk: the message sends me to the book first, and the book brings me back to it
+        pg.click('#panel [data-hm]');pg.click('#panel [data-ms]');pg.click('#panel [data-c=desk]');pg.wait_for_selector('#panel [data-a]');pg.wait_for_timeout(300);sh('desk_learn');pg.click('#panel [data-a]')
+        for _ in range(9):
+            pg.wait_for_timeout(900)
+            if pg.query_selector('#panel .app'):break
+            sh('desk_book');pg.locator('#panel .btn:not(.alt)').last.click()
+        sh('desk');reply(2,(0,1));has(pg.inner_text('#panel .ms1'),'before I drove');has(pg.inner_text('#panel'),'knows what');pg.click('#panel [data-hm]')
+        s=end();[has(s,x) for x in('Josh','Leah','Kim','drawer')]
     # saying no to supper is allowed, and closes the conversation
     if on(3):
         begin(2);door();pg.click('#panel [data-ph]');msgs();pg.click('#panel [data-ms]');pg.click('#panel [data-c=supper]');reply(2)
@@ -47,6 +55,20 @@ def run(p,who,W,H,part=0):
         begin(2,{'davened':0});pg.locator('.hs[data-h=phone],#phb:visible').first.dispatch_event('click')
         msgs();pg.click('#panel [data-ms]')
         if pg.query_selector('#panel [data-c=gossip]'):E.append('messages came before davening')
+    # someone different writes each morning, and yesterday's message is only shown if the same person writes again
+    if on(4):
+        pg.evaluate("Object.keys(localStorage).filter(k=>k.startsWith('dawn_')).forEach(k=>localStorage.removeItem(k))");seen=[]
+        for i in range(7):
+            begin(1+i%2);door();pg.click('#panel [data-ph]');msgs();pg.click('#panel [data-ms]');sh(f'list{i}');m=[]
+            for k in('mom','pal'):
+                pg.click(f'#panel [data-c={k}]');nm=pg.inner_text('#panel .phd b');q=pg.locator('#panel .bub').last.inner_text();m.append(nm+': '+q)
+                if i%2 and pg.locator('#panel .dy').count()>1:E.append('yesterday from someone else: '+nm)
+                if i==0:sh('chat_'+k)
+                pg.click(f'#panel [data-r="{(i//2)%2}"]');pg.wait_for_timeout(1600);pg.click('#panel [data-bk]')
+            pg.click('#panel [data-hm]');pg.click('#panel [data-td]');print('  ',m,pg.inner_text('#panel .app').replace('\n',' | ')[-90:])
+            if seen and(m[0]==seen[-1][0] or m[1]==seen[-1][1] or m[0][:3]==seen[-1][0][:3]):E.append('the same again: '+str(m))
+            seen.append(m)
+        if len({x[0] for x in seen})<6:E.append('too few family messages')
     print(t,'ERRORS',E);b.close()
 with sync_playwright() as p:
     for a in sys.argv[1:]:

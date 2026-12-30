@@ -20,6 +20,7 @@ Stop polishing when a full play-through finds nothing worth fixing. Don't invent
 ## Tests on GitHub
 GitHub gives a private project a limited number of test minutes each month, and a full run uses about 12.
 - While building, run only the test for your own item, and run it on your own machine if you can.
+- Claude runs the full round once for each batch, on the newest branch, before anything in the batch merges into `next` or goes on Sam's playable page.
 - Run the full set (mornings, missions and your item) on GitHub once, just before merging. If it fails, run only the failed part again until it passes.
 - Changes to notes and pictures need no run.
 
