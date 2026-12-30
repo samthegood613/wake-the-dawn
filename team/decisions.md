@@ -163,3 +163,4 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 - **Rabbi Gerson's recordings.** He is happy for them to be on a public website. Every track includes explanations, so the prayer has to be cut out of it. Track 1 is the bracha on a tallit, track 2 is tefillin, track 5 is the korban tamid.
 - **What the shiurim teach.** "Stick to things covered in the course. Maybe explaining written Torah and oral or different categories of Mitzvot."
 - **The prayers.** Instead of Rabbi Gerson's recordings, Sam will record them: "I think will be easier to record the davening myself."
+- **Who the game is for.** Sam, about playing by keyboard and less movement: "I'm wary of making the game less engaging for it's core audience because of the Fringe. I don't see anyone using keyboard for example."

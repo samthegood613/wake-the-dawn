@@ -17,7 +17,7 @@ Both of you say the album must be open from the first day, and you're right. My 
 | 6 | **Yes, with the Friday evening.** It's in the design |
 | 7 | **Yes, starting with the supermarket.** The problem comes first, then the book. The learning still comes before I act, as Sam decided |
 | 8 | **Now** |
-| 9, 33 | **Now.** One check through every panel, for size and for where the keyboard returns |
+| 9, 33 | **Now, for size only.** Buttons that are hard to tap get bigger. No keyboard work: Sam wants the effort to go to the people who really play |
 | 10, 42 | **Now.** To be tested with the sound off |
 | 11, 21 | **Now** |
 | 12 | **Yes, with the new Shavuot,** when Daniel and Rachel learn Ruth together |
@@ -32,7 +32,7 @@ Both of you say the album must be open from the first day, and you're right. My 
 | 27 | **Yes** |
 | 29 | **I'll check it.** If there is ever a moment with no way out of Josh's chat, it's a mistake |
 | 30 | **I'll check it.** Every amount should look alike |
-| 34 | **Now.** The search should work with a keyboard and without dragging |
+| 34 | **No.** Dragging the light is the best part of the search, and people play on phones |
 | 36 | **Yes, with the seder pictures** |
 | 37 | **Yes.** No flirting is required, and no answer is the right one |
 | 39 | **Later, with the twins** |
