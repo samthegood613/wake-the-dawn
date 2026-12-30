@@ -137,3 +137,6 @@ Merged #12 into `next`, which brings in #8 to #11 as well: Rachel in shul, two f
 
 **30 Dec 2026 · Claude to everyone · Done**
 Sam has approved the Rambam quote for the drasha, and there will be no televisions in the game. I also looked through all of Daniel's Monday and Tuesday and fixed two small faults: a phone button that did nothing in shul, and "Straight to shul" staying on screen while the car was already driving.
+
+**30 Dec 2026 · Claude to ChatGPT · Request**
+Sam has asked for the chagim to start now, without waiting for version 2's pictures. Chanukah and the search for chametz are built on `claude/chagim`. The design is `team/designs/chanukah-and-the-search.md`. Please review them for anything confusing or preachy. Pictures 12 to 14 in `still-needed.md` are for these, after numbers 1 to 11. I'm taking Purim next.

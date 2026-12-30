@@ -50,7 +50,7 @@ let S=fresh('m');S.Ls=.04;
 let fast=false,went=null,vw=0,vh=0,sc=1,oy=0,cam=0,tx=null,then=null,face=1,phase=0,busy=false,idle=0,shift=0,mode='title';
 const M=()=>S.who==='m',F=()=>S.f,roomAt=x=>x<800?'bed':x<1333?'bath':x<2533?'living':'kit',room=()=>roomAt(S.x),PLAN={bed:{bath:'bath',living:'living',kit:'living'},bath:{bed:'bed',living:'bed',kit:'bed'},living:{bed:'bed',bath:'bed',kit:'kit'},kit:{bed:'living',bath:'living',living:'living'}},NEXTDOOR=(a,b)=>PLAN[a][b],/* the bathroom and living room open off the bedroom, the kitchen off the living room */
  RIGHT={bed:1,kit:1}/* rooms you leave by the right-hand side */;
-const save=()=>LS.set('save5',{who:S.who,day:S.day,cup:S.cup,f:S.f,x:S.x,pose:S.pose,log:S.log,help:S.help,got:S.got,L:S.L,t:S.t,forgot:S.forgot,defer:S.defer,want:S.want});
+const save=()=>S.yr||LS.set('save5',{who:S.who,day:S.day,cup:S.cup,f:S.f,x:S.x,pose:S.pose,log:S.log,help:S.help,got:S.got,L:S.L,t:S.t,forgot:S.forgot,defer:S.defer,want:S.want});
 const NAME=()=>M()?'Daniel':'Rachel',DAY=()=>S.day===1?'Monday':'Tuesday',MA=()=>M()?'Modeh Ani':'Modah Ani';
 const STEPS=()=>['modeh','wash','netilat','asher',...(M()?['tzitzit']:[]),'dress','shoes','boker','torah',...(F().home?['daven']:[]),...(F().davened?['eat']:[]),...(F().mz||going('mez')?['mez']:[]),...(F().kel||going('kel')?['kel']:[]),...Object.keys(ASKS).filter(k=>S.log[k]),...(S.log.dvar?['dvar']:[])];
 const TAKES={dvar:45,modeh:1,wash:3,netilat:1,asher:2,tzitzit:1,dress:6,shoes:2,boker:8,torah:5,daven:25,eat:10,mez:50,kel:55,fund:2,gossip:2,leah:1,supper:2,rabbi:5},clock=()=>String(S.t/60|0).padStart(2,'0')+':'+String(S.t%60).padStart(2,'0');
@@ -342,8 +342,9 @@ async function leave(){busy=true;cap('');await mezuzah();$('#fade').style.opacit
  S.t=Math.max(S.t+10,420);save();$('#fade').style.opacity=0;if(quick){quick=false;return shul(home)}journey()}
 /* one painted place at a time. Each has one thing to do, and nowhere to wander */
 const TP=(g,x,y,w,h,n)=>`<g class="tp" data-g="${g}" tabindex="0" role="button" aria-label="${n}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#0000"/><circle cx="${x+w/2}" cy="${y+h/2}" r="${h>400?12:9}" fill="#fff" stroke="#ffffff66" stroke-width="8"/></g>`;
-function view(k,cx,inner){Z=null;const[W,H0]=META[k];mode='shul';busy=false;tx=null;document.body.className='pan sh';$('#shul').style.display='block';$('#stage').style.visibility='hidden';
- $('#shul').innerHTML=`<svg viewBox="0 0 ${W} ${H0}"><image href="${IMG[k]}" width="${W}" height="${H0}"/>${inner}</svg>`;const sv=$('#shul svg');
+const view=(k,cx,inner)=>easel(...META[k],cx,`<image href="${IMG[k]}" width="${META[k][0]}" height="${META[k][1]}"/>`+inner);
+function easel(W,H0,cx,inner){Z=null;mode='shul';busy=false;tx=null;document.body.className='pan sh';$('#shul').style.display='block';$('#stage').style.visibility='hidden';
+ $('#shul').innerHTML=`<svg viewBox="0 0 ${W} ${H0}">${inner}</svg>`;const sv=$('#shul svg');
  shulFit=()=>{if(Z)return closer(W,H0,sv);const room=vh-165,s=H0>W&&vw>vh?room/H0:Math.max(room/H0,vw/W),x=W*s<vw?(vw-W*s)/2:Math.min(0,Math.max(vw-W*s,vw/2-cx*s));sv.style.cssText=`width:${W*s}px;height:${H0*s}px;left:${x}px;top:${Math.min(0,room-H0*s)}px`};shulFit();$('#clk').textContent=clock()}
 function scene(k,cx,inner,c,sub,skip){view(k,cx,inner);cap(c,S.day===1?sub:'');
  return new Promise(f=>{$$('#shul .tp').forEach(e=>{e.onclick=()=>f(e.dataset.g);e.onkeydown=q=>q.key==='Enter'&&f(e.dataset.g)});$('#panel').innerHTML=`<button class="btn alt" data-g2>${skip}</button>`;on('[data-g2]',()=>f('skip'))})}
@@ -461,7 +462,7 @@ function title(){run++;mode='title';busy=false;tx=null;shut();cap('');document.b
  const w=S.who;S=fresh(w);S.Ls=.12;S.L=.12;lastL=-1;build();place(true);
  pickWho()}
 function pickWho(){const sv=LS.get('save5',null),nm=k=>k==='m'?'Daniel':'Rachel';$('#whoq').textContent='Whose morning?';const fig=(k,b)=>`<button data-w="${k}"><img src="${IMG[k+'_stand']}" alt=""><span>${nm(k)}</span></button>`;pickWho.fig=fig;$('#who').className='who';if(!$('#sky').innerHTML)$('#sky').innerHTML=`<img src="${IMG.view}" alt=""><img class="nt1" src="${IMG.view_n}" alt="">`;
- $('#who').innerHTML=fig('m')+fig('w')+(sv?`<button class="btn" data-go>Carry on with ${nm(sv.who)}’s ${sv.day===1?'Monday':'Tuesday'}</button>`:'');
+ $('#who').innerHTML=fig('m')+fig('w')+(sv?`<button class="btn" data-go>Carry on with ${nm(sv.who)}’s ${sv.day===1?'Monday':'Tuesday'}</button>`:'')+'<button class="btn alt" data-yr>The chagim</button>';$('#who [data-yr]').onclick=()=>{A.on();A.tick();whoYear()};
  $$('#who [data-w]').forEach(b=>b.onclick=()=>{A.on();A.tick();const k=b.dataset.w;LS.get('done_'+k+1,false)?pickDay(k):start(k,1)});if(sv)$('#who [data-go]').onclick=()=>{A.on();resume(sv)};
  $('#tonotes').style.display=notes().length?'':'none'}
 function pickDay(k){$('#whoq').textContent='Which morning?';$('#who').className='who one';$('#who').innerHTML=pickWho.fig(k)+'<button class="btn" data-d="1">Monday, with help</button><button class="btn" data-d="2">Tuesday, on my own</button><button class="btn" data-late>Short on time</button><button class="btn alt" data-bk>Back</button>';

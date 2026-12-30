@@ -1,0 +1,79 @@
+import sys,os
+from playwright.sync_api import sync_playwright
+# plays the chagim: Chanukah on the first, third and eighth nights, and the night before Pesach.
+# python3 tests/play_chagim.py m,390,780 w,360,640
+def run(b,who,w,h):
+    t=f'c_{who}{w}';er=[];n=[0]
+    c=b.new_context(viewport={'width':w,'height':h},has_touch=True,is_mobile=True);pg=c.new_page();pg.set_default_timeout(9000);pg.on('pageerror',lambda e:er.append(str(e)[:300]));pg.route('**/fonts.*/**',lambda r:r.abort())
+    pg.goto('file://'+os.path.abspath('index.html'));pg.wait_for_selector('#who [data-w]')
+    cap=lambda:pg.inner_text('#cap');pan=lambda:pg.inner_text('#panel')
+    def ok(x,k):
+        if not x:er.append(k)
+    def sh(k):
+        n[0]+=1;pg.wait_for_timeout(500);pg.screenshot(path=f'{t}_{n[0]:02}_{k}.png')
+        r=pg.evaluate("()=>[...document.querySelectorAll('#panel button,#panel p,#cap')].filter(e=>e.offsetParent).map(e=>[e.innerText.slice(0,20),e.getBoundingClientRect()]).filter(([,q])=>q.width&&(q.left<-1||q.right>innerWidth+1||q.top<-1)).map(q=>q[0])");ok(not r,f'{k} off the screen {r}')
+    def g(q):pg.wait_for_selector(f'#shul [data-g="{q}"]',timeout=20000,state='attached');pg.wait_for_timeout(200);pg.eval_on_selector(f'#shul [data-g="{q}"]','e=>e.dispatchEvent(new MouseEvent("click",{bubbles:true}))')
+    def v(q):pg.wait_for_selector(f'#panel [data-v="{q}"]',timeout=20000);pg.wait_for_timeout(120);pg.click(f'#panel [data-v="{q}"]')
+    def say(k=''):
+        pg.wait_for_selector('#panel [data-n]')
+        if k:sh(k)
+        for _ in range(9):
+            q=pg.query_selector('#panel [data-n]')
+            if not q:return
+            q.dispatch_event('click');pg.wait_for_timeout(180)
+    def learn():
+        for i in range(3):pg.wait_for_selector('.page');sh('learn') if i==1 else 0;pg.click('#panel [data-n]');pg.wait_for_timeout(200)
+    old=pg.evaluate("localStorage.getItem('dawn_save5')")
+    sh('title');pg.click('[data-yr]');sh('who');pg.click(f'#who [data-w={who}]');sh('chagim')
+    # ---- Chanukah
+    pg.click('[data-y=chan]');learn();sh('which')
+    def night(k,shots=False):
+        s=sh if shots else (lambda _:0)
+        for a,q in(('shelf','miracle'),('tab','street'),('door','window')):g(a);pg.wait_for_timeout(250);ok(q in cap(),f'{a}: {cap()}')
+        s('where');g('win');pg.wait_for_timeout(300)
+        if k<8:g(8);pg.wait_for_timeout(200);ok('far right' in cap(),'first place: '+cap())
+        for i in range(1,k+1):g(i);pg.wait_for_timeout(120)
+        pg.wait_for_timeout(300);r=pg.evaluate("()=>{const s=document.querySelector('#shul svg').getScreenCTM();return[206,774].map(x=>new DOMPoint(x-80,1000).matrixTransform(s).x)}");ok(w>h or(r[0]>0 and r[1]+18<w),f'menorah off the screen {r}');s('placed');g('s');v('ok');v('l');pg.wait_for_timeout(200);ok('brachot first' in cap(),'light first: '+cap());v('b');v('2' if k==1 else '3');pg.wait_for_timeout(200);ok('first night' in cap(),'how many: '+cap());v('3' if k==1 else '2')
+        pg.wait_for_selector('#panel [data-n]');ok(pg.locator('#panel h2').inner_text().endswith('of 3' if k==1 else 'of 2'),'pages');say('brachot' if shots else '')
+        if k>1:g(1);pg.wait_for_timeout(200);ok('new one first' in cap(),'oldest first: '+cap());s('first')
+        for i in range(k,0,-1):g(i);pg.wait_for_timeout(120)
+        s('lit');v('ok');say('neirot' if shots else '');v('r');pg.wait_for_timeout(200);ok('only for looking' in cap(),'read: '+cap());v('k');v('d');pg.click('#panel [data-s]');s('spin');pg.wait_for_timeout(1700);ok('stands for' in pan(),'dreidel');s('dreidel');pg.click('#panel [data-x]');v('m');say('maoz' if shots else '');v('x');s('look');v('ok');pg.wait_for_selector('#panel [data-b]');s('end')
+    pg.click('.nights [data-n="1"]');night(1);pg.click('#panel [data-a]');pg.wait_for_timeout(400);ok('second' in cap() or 'nightfall' in cap(),'next night: '+cap());pg.click('#menu');pg.wait_for_timeout(500)
+    def again(k):
+        pg.click('[data-yr]');pg.click(f'#who [data-w={who}]');pg.click(f'[data-y={k}]')
+    again('chan');pg.wait_for_selector('.nights');ok(not pg.query_selector('.page'),'learns twice');ok('alt' not in pg.get_attribute('.nights [data-n="2"]','class'),'next night not offered');pg.click('.nights [data-n="3"]');night(3,True);pg.click('#panel [data-b]');pg.wait_for_timeout(500)
+    again('chan');pg.click('.nights [data-n="8"]');night(8);sh('eighth');pg.click('#panel [data-b]');pg.wait_for_timeout(500)
+    # ---- the night before Pesach
+    again('cham');learn();sh('sell');v('h');pg.wait_for_timeout(200);ok('own' in cap(),'hide: '+cap());v('s');v('l');v('b');say('biur')
+    IT={'kit':[(672,468),(352,662),(946,300),(1075,478)],'living':[(150,506),(566,684),(885,498)],'bed':[(252,524),(738,372)]}
+    for r,its in IT.items():
+        pg.wait_for_selector('#shul #th',state='attached');pg.wait_for_timeout(400);sh(r)
+        for i,(x,y) in enumerate(its):
+            if i==1:pg.click('#panel [data-nx]');pg.wait_for_timeout(150);ok('Have I looked' in cap(),'left some: '+cap())
+            for _ in range(200):  # hold the torch at the edge until the room has moved along
+                q=pg.evaluate("([x,y])=>{const m=document.querySelector('#shul svg').getScreenCTM(),p=new DOMPoint(x,y).matrixTransform(m);return[p.x,p.y]}",[x,y])
+                if w*.17<q[0]<w*.83:break
+                pg.mouse.move(3 if q[0]<w/2 else w-3,q[1]);pg.mouse.down();pg.wait_for_timeout(60);pg.mouse.up()
+            else:
+                # some things sit at the very edge of the room
+                pass
+            c0=pg.evaluate("()=>[document.querySelector('#cap').getBoundingClientRect().bottom,document.querySelector('#panel button').getBoundingClientRect().top]");ok(c0[0]<q[1]<c0[1] and 0<q[0]<w,f'{r} {i} covered {q} {c0}')
+            pg.mouse.move(q[0]+30,q[1]+10);pg.mouse.down();pg.mouse.move(q[0],q[1]);pg.mouse.up();pg.wait_for_timeout(150)
+            if i==0:
+                pg.mouse.move(q[0],q[1]);pg.mouse.down();pg.wait_for_timeout(100);sh(r+'_see');pg.mouse.up()
+            else:pg.mouse.move(q[0],q[1]);pg.mouse.down();pg.mouse.up()
+            pg.wait_for_timeout(200);ok('Found' in cap() or 'bread' in cap(),f'{r} {i} not found: '+cap())
+        ok('done' in pan(),f'{r}: '+pan());pg.click('#panel [data-nx]')
+    v('ok');say('chamira');pg.wait_for_timeout(1500);sh('morning');v('l');pg.wait_for_timeout(200);ok('too late' in cap(),'late: '+cap());v('n');v('ok');pg.wait_for_timeout(1000);sh('fire');v('ok');say();pg.wait_for_selector('#panel [data-b]');ok('8 pieces' in pan(),'end: '+pan());sh('ready');pg.click('#panel [data-b]');pg.wait_for_timeout(400)
+    ok(pg.evaluate("localStorage.getItem('dawn_save5')")==old,'the morning save changed')
+    c.close();return er
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);E=[]
+    for a in sys.argv[1:] or['m,390,780','w,360,640']:
+        k,w,h=a.split(',')
+        try:E+=run(b,k,int(w),int(h))
+        except Exception as x:
+            E.append(f'{a} stopped: {str(x)[:600]}')
+            for c in b.contexts:
+                for q in c.pages:q.screenshot(path=f'c_stop_{k}{w}.png')
+    print('ERRORS',E);b.close()

@@ -26,8 +26,8 @@ The plan is `team/designs/the-year-and-a-life.md`: guests first, then the weddin
 | Order | Chapter | Needs |
 |---|---|---|
 | 1 | A work meeting: lashon hara, and when to speak up (6.16) | One picture |
-| 2 | Chanukah in the front window (5.18) | Pictures of the chanukiah |
-| 3 | Bedikat chametz by torchlight (5.7) | Rooms already painted |
+| 2 | Chanukah in the front window (5.18). Claude | In review, with a drawn chanukiah until the painted one comes |
+| 3 | Bedikat chametz by torchlight (5.7). Claude | In review, with a drawn fire until the painted one comes |
 | 4 | Purim: the four mitzvot (5.6) | Pictures |
 | 5 | A Sephardi seder, as a guest (5.7, 5.8) | Pictures, kitniyot settled |
 | 6 | The ring, and the wedding (7.3) | Pictures, and rulings |

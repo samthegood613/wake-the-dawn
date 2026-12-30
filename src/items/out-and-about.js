@@ -11,7 +11,7 @@ async function pullOff(gone){const c=$('#shul #car');if(!c)return;$$('#shul .tp 
 
 /* look closely: keep one part of the picture in the space between the words and the buttons */
 let Z=null;
-function closer(W,H,sv){const c=$('#cap').getBoundingClientRect(),p=$('#panel').innerHTML?$('#panel').getBoundingClientRect():null,t=c.height?c.bottom+6:62,b=p&&p.height?p.top-6:vh-90,[cx,cy,h]=Z,s=Math.max(vw/W,Math.min((b-t)/h,3)),x=Math.min(0,Math.max(vw-W*s,vw/2-cx*s)),y=Math.min(W*s>vw+1?t:0,(t+b)/2-cy*s);sv.style.cssText=`width:${W*s}px;height:${H*s}px;left:${x}px;top:${Math.min(y,Math.max(0,t))}px;transition:.45s ease`}
+function closer(W,H,sv){const c=$('#cap').getBoundingClientRect(),p=$('#panel').innerHTML?$('#panel').getBoundingClientRect():null,t=c.height?c.bottom+6:62,b=p&&p.height?p.top-6:vh-90,[cx,cy,h]=Z,s=vw>vh?(b-t)/h:Math.max(vw/W,Math.min((b-t)/h,3)),x=W*s<vw?(vw-W*s)/2:Math.min(0,Math.max(vw-W*s,vw/2-cx*s)),y=Math.min(W*s>vw+1?t:0,(t+b)/2-cy*s);sv.style.cssText=`width:${W*s}px;height:${H*s}px;left:${x}px;top:${Math.min(y,Math.max(0,t))}px;transition:.45s ease`}
 const lookAt=(...z)=>{Z=z.length?z:null;shulFit&&shulFit()};
 
 /* a question for the Rabbi, with a photo, sent there and then */

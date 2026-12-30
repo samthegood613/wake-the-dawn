@@ -53,6 +53,8 @@ As of 30 December 2026.
 
 - Which Rabbi Sacks book: "Any are good. I have the files shared with me by the Rabbi Sacks Legacy."
 - The Rabbi's first drasha, two or three sentences on why we put up a mezuzah: "That's great re Mezuzah."
+- When to build it: "Then start building the rest, Chagim etc."
+- The search for chametz: "Never thought of it, love that!"
 - Kitniyot at the Sephardi seder: "Kitniyot they wouldn't eat and the game will let you take other food but not that."
 
 ## After playing it with testers · 30 December 2026
