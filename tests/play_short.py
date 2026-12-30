@@ -33,7 +33,7 @@ with sync_playwright() as p:
             if i == 4:
                 shot('choose')
             pg.click('[data-check]')
-            assert 'look again' in pg.inner_text('[role=status]')
+            assert 'look again' in pg.inner_text('#late [role=status]')
             if i == 4:
                 shot('retry')
             expected = [rows[int(j)] for j in columns[i]]
