@@ -1,6 +1,6 @@
 import sys,os
 from playwright.sync_api import sync_playwright
-# plays the chagim: Chanukah on the first, third and eighth nights, Purim, the night before Pesach, and the Omer.
+# plays the chagim: Chanukah on the first, third and eighth nights, Purim, the night before Pesach, the seder and the Omer.
 # python3 tests/play_chagim.py m,390,780 w,360,640
 def run(b,who,w,h):
     t=f'c_{who}{w}';er=[];n=[0]
@@ -42,8 +42,10 @@ def run(b,who,w,h):
         if k>1:v('ok')
         v('r');pg.wait_for_timeout(200);ok('only for looking' in cap(),'read: '+cap());v('k');v('d');pg.click('#panel [data-s]');s('spin');pg.wait_for_timeout(1700);ok('stands for' in pan(),'dreidel');s('dreidel');pg.click('#panel [data-x]');v('m');say('maoz' if shots else '');v('x');s('look');v('ok');pg.wait_for_selector('#panel [data-b]');s('end')
     pg.click('.nights [data-n="1"]');night(1);pg.click('#panel [data-a]');pg.wait_for_timeout(400);ok('second' in cap() or 'nightfall' in cap(),'next night: '+cap());pg.click('#menu');pg.wait_for_timeout(500)
+    def fits():
+        r=pg.evaluate("()=>{const b=document.querySelector('#who [data-bk]').getBoundingClientRect();return[b.top,b.bottom,innerHeight]}");ok(r[1]<=r[2]-20 or w>h,f'the menu runs off the screen {r}')
     def again(k):
-        pg.click('[data-yr]');pg.click(f'#who [data-w={who}]');pg.click(f'[data-y={k}]')
+        pg.click('[data-yr]');pg.click(f'#who [data-w={who}]');fits();pg.click(f'[data-y={k}]')
     again('chan');pg.wait_for_selector('.nights');ok(not pg.query_selector('.page'),'learns twice');ok('alt' not in pg.get_attribute('.nights [data-n="2"]','class'),'next night not offered');pg.click('.nights [data-n="3"]');night(3,True);pg.click('#panel [data-b]');pg.wait_for_timeout(500)
     again('chan');pg.click('.nights [data-n="8"]');night(8);sh('eighth');pg.click('#panel [data-b]');pg.wait_for_timeout(500)
     # ---- Purim
@@ -83,6 +85,13 @@ def run(b,who,w,h):
             pg.wait_for_timeout(200);ok('Found' in cap() or 'bread' in cap(),f'{r} {i} not found: '+cap())
         ok('done' in pan(),f'{r}: '+pan());pg.click('#panel [data-nx]')
     v('ok');say('chamira');pg.wait_for_timeout(1500);sh('morning');v('l');pg.wait_for_timeout(200);ok('too late' in cap(),'late: '+cap());v('n');v('ok');pg.wait_for_timeout(1000);sh('fire');v('ok');say();pg.wait_for_selector('#panel [data-b]');ok('8 pieces' in pan(),'end: '+pan());sh('ready');pg.click('#panel [data-b]');pg.wait_for_timeout(400)
+    # ---- the seder
+    again('seder');learn();sh('seder');v('ok');v('ok');v('u');pg.wait_for_timeout(200);ok('free person' in cap(),'upright: '+cap());v('l');pg.wait_for_timeout(1000);sh('lean');pg.wait_for_timeout(2800);v('ok');v('y');pg.wait_for_timeout(200);ok('Not this time' in cap(),'urchatz: '+cap());v('n')
+    v('c');pg.wait_for_timeout(200);ok('maror' in cap(),'charoset: '+cap());sh('karpas');v('s');say();v('ok');pg.wait_for_timeout(300);g('1');pg.wait_for_timeout(200);ok('middle' in cap(),'top matzah: '+cap());sh('yachatz');g('2');v('s');v('b');sh('afikoman');v('ok');v('ok');say('nishtanah');v('c');v('h');v('ok');pg.wait_for_timeout(2800);v('ok');say();v('ok');v('ok');v('u');pg.wait_for_timeout(200);ok('freedom' in cap(),'matzah: '+cap());v('l');pg.wait_for_timeout(2800)
+    v('m');v('s');say();v('y');pg.wait_for_timeout(200);ok('slavery' in cap(),'maror: '+cap());v('n');v('ok');sh('korech');v('ok');say();pg.wait_for_timeout(2800)
+    pg.wait_for_selector('[data-v=ask]');pg.wait_for_timeout(300);g('rice');pg.wait_for_timeout(250);ok('Ashkenazi custom' in cap(),'rice: '+cap());sh('rice');r=pg.evaluate("()=>[...document.querySelectorAll('#shul .tp')].map(e=>e.getBoundingClientRect()).concat(document.querySelector('#cap').getBoundingClientRect(),document.querySelector('#panel').getBoundingClientRect()).map(b=>[b.left,b.right,b.top,b.bottom])");d,c0,p0=r[:-2],r[-2],r[-1]
+    ok(all(b[0]>-8 and b[1]<w+8 for b in d) or w>h,f'dishes off the side {d}');ok(all((b[2]+b[3])/2>c0[3] and (b[2]+b[3])/2<p0[2] for b in d) or w>h,f'a dish is covered {r}')
+    g('fish');pg.wait_for_timeout(250);g('salad');pg.wait_for_timeout(250);ok(pg.locator('[data-v=x]').count()==0 and pg.locator('#shul [data-g=fish]').count()==0,'meal');v('ask');v('ok');sh('ask');v('ok');v('ok');pg.wait_for_timeout(300);g('beans');pg.wait_for_timeout(250);ok('something else' in cap(),'beans: '+cap());sh('meal');v('x');v('ok');pg.wait_for_timeout(2800);v('y');pg.wait_for_timeout(200);ok('taste of the matzah' in cap(),'sweet: '+cap());v('n');v('ok');pg.wait_for_timeout(2800);v('ok');pg.wait_for_timeout(2800);sh('nirtzah');v('ok');sh('nextyear');say();pg.wait_for_selector('#panel [data-b]');sh('seder_end');pg.click('#panel [data-b]');pg.wait_for_timeout(400)
     # ---- the Omer
     again('omer');learn();v('sit');pg.wait_for_timeout(200);ok('stand' in cap(),'sitting: '+cap());sh('omer');v('st');v('c');pg.wait_for_timeout(200);ok('bracha first' in cap(),'count first: '+cap());v('b');say('omer_bracha')
     def cnt(n,br):
