@@ -208,7 +208,7 @@ function dots(){const r=room(),k=[S.x|0,S.pose,hots.s].join();if(dots.k===k)retu
 let lastL=-1,stepAt=0,blink=0;
 function tick(t){requestAnimationFrame(tick);const dt=Math.min(50,t-(tick.t||t));tick.t=t;
  if(mode==='shul'||mode==='studio')return;
- if(tx!=null){const d=tx-S.x;pace=Math.min(1,pace+dt/260);const ease=Math.min(pace,.35+Math.abs(d)/70),v=fast?1e6:dt*.4*ease;if(Math.abs(d)<=v){S.x=tx;tx=null;phase=0;pace=.35;const g=then;then=null;save();g&&g()}else{face=d>0?1:-1;S.x+=face*v;phase+=dt*ease*(frames.length>1?.4*6.283/(326*TALL[room()]/440):.0135);if(phase>stepAt+Math.PI){stepAt=phase;A.step(room()==='bath')}got('walk')}}
+ if(tx!=null){const d=tx-S.x;pace=Math.min(1,pace+dt/260);const ease=Math.min(pace,.35+Math.abs(d)/70),v=fast?1e6:dt*.4*ease;if(Math.abs(d)<=v){S.x=tx;tx=null;phase=stepAt=0;pace=.35;const g=then;then=null;save();g&&g()}else{face=d>0?1:-1;S.x+=face*v;phase+=dt*ease*(frames.length>1?.4*6.283/(326*TALL[room()]/440):.0135);if(phase>stepAt+Math.PI){stepAt=phase;A.step(room()==='bath')}got('walk')}}
  else if(phase)phase=stepAt=0;
  if(frames.length>1&&$('#bod')){const w=tx!=null,five=frames.length>4,n=!w?0:five?1+Math.floor(phase/6.283*5)%5:1+Math.floor(phase/3.1416*3)%3;if(frames.n!==n){frames.n=n;frames.forEach((e,i)=>e.classList.toggle('off',i!==n));frames.sk.forEach((e,i)=>e.classList.toggle('off',i!==n))}
   $('#bod').style.transform=`scaleX(${face}) translateY(${(w?0:Math.sin(t*.002)*.8).toFixed(1)}px)`}

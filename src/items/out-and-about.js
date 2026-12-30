@@ -23,7 +23,8 @@ function yad(){$$('#shul .tpic').forEach(e=>e.remove());$('#shul').insertAdjacen
  const s=$('.yadp'),y=$('#yad');let at=[745,215],from=null;const put1=()=>y.setAttribute('transform',`translate(${at[0].toFixed(1)} ${at[1].toFixed(1)})`),pt=e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse());return[q.x,q.y]};put1();
  s.onpointerdown=e=>{const q=pt(e);s.setPointerCapture(e.pointerId);from=[q[0]-at[0],q[1]-at[1]];if(Math.abs(from[0]-90)>190||Math.abs(from[1]-130)>220)from=[0,0];s.onpointermove(e)};
  s.onpointermove=e=>{if(!from)return;const q=pt(e);at=[Math.max(330,Math.min(860,q[0]-from[0])),Math.max(170,Math.min(590,q[1]-from[1]))];put1()};
- s.onpointerup=s.onpointercancel=()=>from=null}
+ s.onpointerup=s.onpointercancel=()=>from=null;
+ y.setAttribute('tabindex','0');y.setAttribute('role','application');y.setAttribute('aria-label','The yad. Move it with the arrow keys');y.onkeydown=e=>{const d={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[e.key];if(!d)return;e.preventDefault();at=[Math.max(330,Math.min(860,at[0]+d[0])),Math.max(170,Math.min(590,at[1]+d[1]))];put1()}}
 
 /* the Rabbi's drasha: he quotes, and leaves it there. Rambam, Hilchot Mezuzah 6:13, Sefaria Community Translation (CC0) */
 function drasha(after,pan2){A.page();cap('The Rabbi opens the Rambam.');pan2(`<div class="page"><small>Rambam · Hilchot Mezuzah 6:13</small><h3>The mezuzah on my door</h3><p class="he">כָל זְמַן שֶׁיִּכָּנֵס וְיֵצֵא יִפְגַּע בְּיִחוּד הַשֵּׁם… וְיִזְכֹּר אַהֲבָתוֹ וְיֵעוֹר מִשְּׁנָתוֹ</p><p>“Any time they go out or come in, they will brush against the unity of the name of the Holy Blessed One and remember God’s love and wake up from their sleep.”</p></div><button class="btn" style="margin-top:10px" data-a>Go home for breakfast</button>`);LS.set('drasha_'+S.who,1);on('[data-a]',after)}
@@ -33,12 +34,12 @@ async function visit(){const my=++run,gone=()=>my!==run,k=M()?'shul':'shul_w',P=
  let c='Davening has finished, and the shul is quiet. I can look round for as long as I like.',s='Tap something to look closely.';
  for(;;){view(k,900,TP('ark',790,440,220,390,'The ark')+TP('lamp',835,150,130,200,'The light above the ark')+(M()?TP('win',1190,330,180,390,'The windows')+TP('mec',270,600,340,440,'The mechitza'):TP('win',430,330,180,390,'The windows')+TP('mec',300,820,1200,190,'The mechitza')));roam();
   const g=await pickOne(c,s,[['home','Go home']]);if(gone())return;if(g==='home')break;const q=P[g];$$('#shul .tp').forEach(e=>e.remove());lookAt(...q[2]);A.good(1);await pickOne(q[0]+'.',q[1],[['b','Step back',1]]);if(gone())return;c='What else is here?';s=''}
- indoors('I’m home from shul.')}
+ S.t+=15;indoors('I’m home from shul.')}
 /* wide pictures can be pushed left and right with a finger */
 function roam(){const sv=$('#shul svg');let x0=null,l0=0,mv=false;sv.style.touchAction='none';sv.onpointerdown=e=>{x0=e.clientX;l0=parseFloat(sv.style.left)||0;mv=false};sv.onpointermove=e=>{if(x0==null||Z)return;const d=e.clientX-x0;if(Math.abs(d)>8)mv=true;if(mv){sv.style.transition='none';sv.style.left=Math.min(0,Math.max(vw-parseFloat(sv.style.width),l0+d))+'px'}};sv.onpointerup=sv.onpointerleave=()=>x0=null;sv.addEventListener('click',e=>{if(mv){e.stopPropagation();mv=false}},true)}
 /* back through my own front door */
 function indoors(c){run++;mode='play';document.body.className='';shut();$('#shul').style.display='none';$('#stage').style.visibility='';$('#char').style.opacity=1;S.x=2360;face=-1;busy=false;objects.s='';build();place(true);door(1,true);door(0);save();cap(c)}
-async function goVisit(){if(S.pose!=='up'||busy)return;walk(2360,async()=>{fast=false;busy=true;cap('');await mezuzah();$('#fade').style.opacity=1;await wait(500);S.t+=30;save();$('#fade').style.opacity=0;if(await drive(ROAD.shul,TP('to',70,960,260,260,'The shul'),'I’d like to see the shul.','Tap the shul.','On my way to shul.'))return;visit()})}
+async function goVisit(){if(S.pose!=='up'||busy)return;walk(2360,async()=>{fast=false;busy=true;cap('');await mezuzah();$('#fade').style.opacity=1;await wait(500);$('#fade').style.opacity=0;if(await drive(ROAD.shul,TP('to',70,960,260,260,'The shul'),'I’d like to see the shul.','Tap the shul.','On my way to shul.'))return;S.t+=15;save();visit()})}
 const ROAD={shul:'M404 1491C330 1450 290 1405 335 1345C365 1310 395 1290 364 1248C330 1215 280 1205 254 1183'};
 
 /* the phone stays with me once I leave the bedroom, or once I've picked it up */

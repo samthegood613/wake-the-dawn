@@ -78,6 +78,10 @@ As of 30 December 2026.
 - Rambam, Hilchot Mezuzah 6:13, as the Rabbi's first drasha: "Yes."
 - Televisions: "I don't want it in."
 
+## The new pictures · 30 December 2026
+- Daniel in tefillin: "Tefillin needs to go one extra loop - ring and middle finger." Not to be used until he has seen the next version.
+- Rachel's three outfits: "very cute but can be just past her elbow too, doesn't have to go to wrist."
+
 ## For later
 - "When we get Daniel and Rachel married, we'll make it that sometimes they're in the one big bed and sometimes in two separate beds."
 
