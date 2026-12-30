@@ -297,8 +297,8 @@ async function getUp(){const f=F(),early=!f.modeh;cover();
 
 function dressed(t){const f=F();f.dressed=1;did('dress');A.cloth();got('clothes');light(.44);save();people();hots();cap(t);if(S.day===2)return;busy=true;wait(2400).then(()=>{busy=false;shoes()})}
 /* something different to wear each day */
-function outfit(){const worn=LS.get('worn_'+S.who,null),N=M()?['White shirt','Blue shirt','Green shirt']:['Blue dress','Green dress','Plum dress'];panel(`<h2>What shall I wear today?</h2>${worn!=null?'<p class="soft">Yesterday’s clothes are in the wash.</p>':''}<div class="fits">${['','_g','_p'].map((o,i)=>o===worn?'':`<button data-o="${i}"><img src="${IMG[S.who+'_stand'+o]}" alt="">${N[i]}</button>`).join('')}</div>`,0,1);
- on('[data-o]',b=>{F().out=['','_g','_p'][+b.dataset.o];A.cloth();save();shut();M()?corners():sleeves()})}
+function outfit(){const worn=LS.get('worn_'+S.who,null),L=Object.entries(CLOTHES[S.who]);dye(S.who,null,['stand']).then(()=>L.forEach(([o])=>{const e=$(`#panel [data-o="${o}"] img`);if(e)e.src=IMG[S.who+'_stand'+o]}));panel(`<h2>What shall I wear today?</h2>${worn!=null?'<p class="soft">Yesterday’s clothes are in the wash.</p>':''}<div class="fits">${L.map(([o,c])=>o===worn?'':`<button data-o="${o}"><img src="${IMG[S.who+'_stand'+o]}" alt="">${c.n}</button>`).join('')}</div>`,0,1);
+ on('[data-o]',async b=>{const o=b.dataset.o,my=run;A.cloth();b.classList.add('pick');await dye(S.who,o);if(my!==run||!b.isConnected)return;F().out=o;save();shut();M()?corners():sleeves()})}
 /* tzitzit: check the four corners before the bracha */
 function corners(){if(F().corners)return go1('I’ve checked my tzitzit.');let n=0;
  const c=[[77,254,20,196,64,120],[102,284,84,226,76,96],[260,288,202,226,74,96],[285,262,276,196,64,120]],t=(x,y)=>ln(`M${x} ${y-10}c-13 6 12 11 -3 18s-17 -6 -3 -10 18 8 7 17 -20 -3 -8 -10 21 11 5 15`,'#fff8e6',4)+ln(`M${x} ${y-10}c-13 6 12 11 -3 18s-17 -6 -3 -10 18 8 7 17 -20 -3 -8 -10 21 11 5 15`,'#8b7c66',1.2);
@@ -484,4 +484,4 @@ function resume(sv){S={...fresh(sv.who,sv.day),...sv};S.Ls=S.L;begin();$('#lids'
 $('#menu').onclick=()=>{A.on();LS.pr?toChapters():title()};$('#mute').onclick=()=>{A.on();A.toggle()};$('#tostudio').onclick=studio;if(/netlify\.app$/.test(location.hostname)&&location.hash!=='#voices'){$('#tostudio').style.display='none'}$('#tonotes').onclick=()=>{$('#title').classList.remove('on');document.body.className='';look(()=>title())};
 addEventListener('resize',()=>{clearTimeout(resize.t);resize.t=setTimeout(()=>{if(mode!=='studio'&&mode!=='shul')resize();vw=innerWidth;vh=innerHeight;if(mode==='shul'&&shulFit)shulFit()},120)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&mode==='play'&&!busy)shut()});
-muteIcon();DB.open().then(()=>DB.all()).then(a=>{a.forEach(([k,b])=>{try{FILES[k]=URL.createObjectURL(b)}catch(e){}});vw=innerWidth;vh=innerHeight;resize();title();requestAnimationFrame(tick)});
+muteIcon();DB.open().then(()=>DB.all()).then(a=>{a.forEach(([k,b])=>{try{FILES[k]=URL.createObjectURL(b)}catch(e){}});vw=innerWidth;vh=innerHeight;resize();dyeAll();title();requestAnimationFrame(tick)});

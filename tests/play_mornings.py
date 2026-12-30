@@ -55,7 +55,7 @@ def run(p,who,vp=(390,780),messy=False,cup=False):
             hs('x_bed1',3200)
             if not cup:say('netilat')
         pg.click('#say');pg.wait_for_timeout(400);sh(f'd{day}saymenu');pg.click('#panel .foot [data-x]')
-        say('asher');hs('wardrobe',1300);sh(f'd{day}outfit');pg.click('#panel [data-o]:last-child');pg.wait_for_timeout(400)
+        say('asher');hs('wardrobe',1300);sh(f'd{day}outfit');pg.click('#panel [data-o]:last-of-type');pg.wait_for_selector('#panel [data-c], #panel [data-h]',timeout=15000);pg.wait_for_timeout(400)
         if who=='m':
             for i in range(4):pg.click(f'#panel [data-c="{i}"]');pg.wait_for_timeout(120)
             pg.wait_for_timeout(900);cap('corners');say('tzitzit')

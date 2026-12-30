@@ -32,7 +32,7 @@ No other game turned up that takes a player through an ordinary Jewish day and y
 
 ## What I would change because of this
 1. **Prove that it teaches.** Ask ten beginners to do one thing before and after playing, such as the order of washing or the brachot on two foods, and again a week later. Almost nobody has done this for a religious game.
-2. **Play it together.** A short "Try it at home" card after a chapter: one thing to do for real, and one question to ask each other. This also answers the worry that the app replaces the practice.
+2. *(Sam said no to this one: it feels like homework.)* **Play it together.** A short "Try it at home" card after a chapter: one thing to do for real, and one question to ask each other. This also answers the worry that the app replaces the practice.
 3. **Come back to things.** What I learnt on Monday should be needed again in a later chapter, without a reminder at first.
 4. **People and choices before information.** Keep working on questions with more than one good answer.
 5. **Keep refusing scores and streaks for praying.**

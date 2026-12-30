@@ -1,0 +1,32 @@
+# Television, and shiurim from the Rabbi
+
+Sam, 30 December 2026: "They've convinced me about having educational animated TV shows at relevant times. Maybe shiurim from the Rabbi too - shul or a different rabbi."
+
+## The television
+- **Where.** A modest set in the living room, off unless there's something on. A small light shows when there is.
+- **When.** Only at its moment, one show for each: Chanukah before I light, Purim before the reading, the afternoon before the search for chametz, Lag BaOmer. **Never on Shabbat or Yom Tov.** The set is off then, and nothing mentions it.
+- **What.** A paper-puppet theatre, about a minute, in five short scenes. The puppets are painted and cut out, and move on sticks. That suits the watercolours, needs no video file, and takes little room.
+- **What I do.** Watching alone is dull, so I have a hand in it. I pull the string that opens the curtain, tap a puppet to make it speak, and once in each show I choose what happens next. A wrong guess gets a funny wobble and the story goes on as it really happened. I can stop at any time, and it's never required.
+- **What comes of it.** Something from the show turns up later that day. After the Purim show I know why Esther was afraid to go to the king, and the line in the reading means more.
+
+### First show: Esther goes to the king (five scenes)
+1. Esther is made queen, and tells nobody that she's Jewish (Esther 2:17, 2:20).
+2. Mordechai won't bow, and Haman is angry (3:5).
+3. Mordechai sends word: "Who knows whether you became queen for a time like this?" (4:14). **I choose:** does she go, or stay quiet? Either way I hear why it was dangerous (4:11).
+4. "Gather all the Jews, and fast for me" (4:16). She goes, and the king holds out his sceptre (5:2).
+5. Two dinners later, she tells him who the enemy is (7:6). The curtain falls, and the reading in shul tells the rest.
+
+Words come from the Megillah, in the translation on Sefaria. Nothing frightening is shown.
+
+## Shiurim
+- **In shul:** a few minutes with the Rabbi after davening, or in the evening. One question, one source on the table, and what the people round it say. I can ask something back, and choose which of two questions to ask.
+- **A second teacher,** so the Rabbi isn't the only voice: a woman who teaches a weekly class at her dining table, or on a video call. Sam to choose.
+- **What they say** is a real, short quotation with its source, as the drasha on the mezuzah is. No invented Torah.
+- Each shiur opens something, as the bookshelf does.
+
+## Pictures
+A television in the living room; a small puppet theatre with a red curtain; puppets of Esther, Mordechai, Haman, the king and Vashti's empty chair; the Rabbi at a table with five people learning.
+
+## Questions for Sam
+1. Who is the second teacher? Suggested answer: a woman who teaches a weekly class at home.
+2. What should the first shiur be about? Suggested answer: why Mordechai wouldn't bow, just before Purim, from a source Sam chooses.
