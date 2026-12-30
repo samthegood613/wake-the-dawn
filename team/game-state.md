@@ -9,6 +9,7 @@ Updated by ChatGPT, 30 December 2026.
 - Out: the mezuzah at the door, the street, the map, and shul with eight moments of Shacharit, plus Torah reading on Monday.
 - Breakfast: apple, yoghurt, water or a full bread meal, with brachot before and after. On Tuesday I can have the apple and yoghurt together, and choose which to say a bracha on first (`src/items/breakfasts.js`).
 - Banana, rusk and orange juice are built and hidden. Each appears once its pictures are in `art/`: `ba0` to `ba2`, `ru0` to `ru2`, `oj0` to `oj2`. The rusk also needs a jar people can see on the counter.
+- The bookshelf (`src/items/bookshelf.js`): four books, six things to learn. The mezuzah, the mikveh and two foods open once I've learnt how. What I've learnt is saved as `dawn_learnt_m` and `dawn_learnt_w`.
 - Phone: messages, a to-do list and a clock.
 - Messages after davening: the food fund on Monday, Josh and Kim on Tuesday. A wrong reply is never sent. The character says why, and the player chooses again.
 - Mission 1: put up Noa's mezuzah. Mission 2 (Tuesday): toivel new dishes.
@@ -26,5 +27,3 @@ Updated by ChatGPT, 30 December 2026.
 2. Red team what Claude has built. Report what is confusing, inaccurate, preachy or dull. Say how you know. At most five points, worst first.
 3. Judge the game that exists now. Several faults in the developer brief of 30 December belonged to an older build and are already fixed.
 4. Cut as well as add. The brief's 12 places and 45 activities are a catalogue. A place opens only when a mission needs it.
-
-- The bookshelf (`src/items/bookshelf.js`): four books, six things to learn. The mezuzah, the mikveh and two foods open once I've learnt how. What I've learnt is saved as `dawn_learnt_m` and `dawn_learnt_w`.
