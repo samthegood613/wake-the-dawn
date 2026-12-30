@@ -17,8 +17,8 @@ const cast=L=>{$('#shul #pps').innerHTML=L.map(([k,x,l])=>{const[w,h]=META[PUPPE
 const move=(k,x,y=0)=>{const e=$(`#shul .pp[data-p=${k}]`);if(e)e.style.transform=`translate(${x}px,${topOf(k)+y}px)`};
 const wobble=(k,c='sp')=>{const e=$(`#shul .pp[data-p=${k}] .bob`);if(!e)return;e.classList.remove('sp','cross');void e.getBoundingClientRect();e.classList.add(c);[0,.13,.26].forEach((t,i)=>A.tone(({haman:170,king:210,greek:200,sol:180,mord:260,mat:220,yeh:280}[k]||390)*[1,1.12,.94][i],.1,.05,t,'triangle'))};
 /* wait for me to tap the right puppet. Another puppet only wobbles */
-async function tapPuppet(k,x,c,s,gone){const others=$$('#shul .pp').map(e=>e.dataset.p).filter(q=>q!==k&&q!=='throne');
- $('#shul #thr').insertAdjacentHTML('beforeend',`<g id="tps">${others.map(q=>{const m=+$(`#shul .pp[data-p=${q}]`).style.transform.match(/\((-?[\d.]+)/)[1];return TP(q,m-75,630,150,330,PUPPET[q][0])}).join('')}${TP(k,x-80,620,160,340,PUPPET[k][0])}</g>`);
+async function tapPuppet(k,x,c,s,gone){const wide=q=>{const[w,h]=META[PUPPET[q][1]];return Math.max(160,tall(q)*w/h+10)};const others=$$('#shul .pp').map(e=>e.dataset.p).filter(q=>q!==k&&q!=='throne');
+ $('#shul #thr').insertAdjacentHTML('beforeend',`<g id="tps">${others.map(q=>{const m=+$(`#shul .pp[data-p=${q}]`).style.transform.match(/\((-?[\d.]+)/)[1];return TP(q,m-wide(q)/2,620,wide(q),340,PUPPET[q][0])}).join('')}${TP(k,x-wide(k)/2,620,wide(k),340,PUPPET[k][0])}</g>`);
  for(;;){const q=await pickOne(c,s,[]);if(gone())return;if(q===k)break;wobble(q)}$('#shul #tps').remove();wobble(k)}
 async function estherShow(gone){let q;theatre();
  $('#cord').innerHTML=`<g class="crd1"><path d="M756 470V716" stroke="#d9a441" stroke-width="7"/><path d="M742 716h28l8 60h-44z" fill="#d9a441" stroke="#5a3a24" stroke-width="3"/></g>`+TP('cord',690,600,140,200,'The curtain cord');
@@ -30,7 +30,7 @@ async function estherShow(gone){let q;theatre();
  cast([['queen',300],['mord',590,1]]);wobble('mord');q=await pickOne('Mordechai sends word to Esther: “Who knows? Perhaps you became queen for a time like this.”','What should she do?',shuffle([['go','Go to the king'],['wait','Wait until he calls her']]));if(gone())return;
  wobble('queen');await okay(q==='go'?'It’s dangerous. Nobody may go in without being called, unless the king holds out his sceptre.':'He hasn’t called her for thirty days, and nobody may go in without being called. But the Jews can’t wait.');if(gone())return;
  await okay('Esther answers: “Gather all the Jews, and fast for me for three days. Then I’ll go to the king.”');if(gone())return;
- $('#shul #card').innerHTML=card(1);cast([['queen',215],['king',620,1]]);move('king',760);await tapPuppet('king',700,'On the third day she stands in the courtyard. Will he hold out his sceptre?','Tap the king.',gone);if(gone())return;
+ $('#shul #card').innerHTML=card(1);cast([['queen',215],['king',620,1]]);move('king',760);await tapPuppet('king',760,'On the third day she stands in the courtyard. Will he hold out his sceptre?','Tap the king.',gone);if(gone())return;
  move('king',590);await wait(700);if(gone())return;move('queen',335);A.good(5);await okay('He does, and Esther touches the tip of it.');if(gone())return;
  $('#shul #card').innerHTML=card();cast([['queen',250],['haman',450],['king',655,1]]);await tapPuppet('haman',450,'At her second dinner, the king asks, “Who has done this?”','Whom does Esther point to?',gone);if(gone())return;
  wobble('haman','cross');await wait(500);if(gone())return;move('haman',450,420);A.noise(300,.3,.2);await okay('“This wicked Haman!”');if(gone())return;
