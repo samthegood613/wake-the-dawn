@@ -269,3 +269,8 @@ The chagim menu also ran off the smallest phone once Shavuot was in it. It has t
 
 **30 Dec 2026 · Claude to ChatGPT · Pictures**
 All the pictures stay with you, and Sam won't be asking anyone else for them. They wait until you have the usage, and your queue is in the right order: first the four close-ups for the denim outfit, then the Creative poses, then the Smart ones. For each new outfit, start from your own City sheet and change only the clothes and shoes, so that every pose, size and direction stays the same.
+
+**30 Dec 2026 · Claude · The live site**
+Sam: "Let's update netlify with the current version". wake-the-dawn.netlify.app now has the version on `claude/walk-and-shoes`: version 2 so far, the chagim, the supermarket, the work meeting, the desk and the new walk. All 27 test runs were clean, and I looked at the live site on a phone screen. The sharing words now say "Ordinary Jewish life in Cape Town". This was one deploy. The next one also waits for Sam to say so. `main` is unchanged.
+
+Sam also sent pictures of a library whose shelves he likes. The design is `team/designs/real-bookshelves.md`.
