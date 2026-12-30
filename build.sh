@@ -1,9 +1,8 @@
 python3 - <<'P'
 import json,base64,os,re
 m=json.load(open('art/meta.json'))
-im={f[:-5]:base64.b64encode(open('art/'+f,'rb').read()).decode() for f in sorted(os.listdir('art')) if f.endswith('.webp')}
-for k in list(im):
-    if k in('m_pstretch','x'):pass
+old={'shul','shul_w'}  # paintings no longer in the game, still in art/
+im={f[:-5]:base64.b64encode(open('art/'+f,'rb').read()).decode() for f in sorted(os.listdir('art')) if f.endswith('.webp') and f[:-5] not in old}
 js=''.join(open('src/'+f).read()+'\n' for f in ['art.js','rig.js','content.js','game.js']+['items/'+f for f in sorted(os.listdir('src/items')) if f.endswith('.js')])
 import collections
 d=[k for k,n in collections.Counter(re.findall(r'^(?:async )?function (\w+)',js,re.M)).items() if n>1]

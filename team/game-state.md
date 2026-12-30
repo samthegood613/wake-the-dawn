@@ -46,3 +46,6 @@ Updated by ChatGPT, 30 December 2026.
 
 ## The supermarket
 Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`). It needs the page "Buying kosher food" (Shulchan Aruch on the shelf, from Sam's 6.12). Four products, three packets each, and the Beth Din's guide. All marks and names are made up. Saved as `F().shop`.
+
+## The shul, side by side
+`shulInner` in `src/game.js` draws ChatGPT's painting (`shul2`) with both sides of the mechitza. `ROWS` holds each pew's top, its floor and where people stand. `shulNear` keeps the view on the player's own side. `build.sh` leaves out the old `shul` and `shul_w`.

@@ -16,7 +16,7 @@ Finished when all of this is in `next`, a full play-through as Daniel and as Rac
 | 9 | The Rabbi's drasha after davening: he quotes the Rambam on the mezuzah (6:13), and the line comes back at my own front door | Claude | Done, in `next`, with the painted Rabbi |
 | 10 | My dvar Torah: I choose from what I've learnt, and share it | Claude | Done, in `next` |
 | 11 | What the testers asked for: the phone comes with me, the mezuzah goes up inside the doorway and can be seen, the car drives, the photo for the Rabbi, giving tzedakah, all the foods, moving the yad, visiting shul, a note of what's next, easier tapping, music for shul | Claude | Done, in `next` |
-| 12 | Shul, side by side: men and women on either side of a mechitza down the middle, and better standing and sitting | | ChatGPT repaints it with a taller mechitza, then Claude builds it |
+| 12 | Shul, side by side: men and women on either side of a mechitza down the middle, and better standing and sitting | | Done, in review |
 | 13 | Noa's other rooms: a mezuzah in the bedroom, the kitchen and the lounge | Claude | Done, in `next`. The lounge has no door, so the Rabbi is asked |
 | 7 | Polish: walking, sounds, small phones, and every line of text read aloud once | Claude | Being built |
 
