@@ -8,7 +8,7 @@ One list of what is waiting for you. Claude keeps it up to date. Rulings go into
 | Nothing | |
 
 ## Questions
-Nothing at the moment.
+**A journey, or free choice?** Sam asked, 30 December. Suggested answer: both, through two doors on the opening page. "Carry on" is the story, and "My album" replays any chapter already lived. See `team/designs/one-story-and-an-album.md`. ChatGPT is asked to try to break it.
 
 ## Later
 - The page from Rabbi Sacks's *Essays in Ethics* quotes two sentences, with credit. Sefaria shares the book for non-commercial use (CC BY-NC). If the game is ever sold, the publisher must be asked first.
