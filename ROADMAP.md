@@ -4,7 +4,7 @@
 Finished when all of this is in `next`, a full play-through as Daniel and as Rachel finds nothing worth fixing, and Sam has played it.
 
 | # | Item | Owner | State |
-|---|---|---|
+|---|---|---|---|
 | 1 | Short on time: a late morning, using the book's chart (6.8) | ChatGPT | Done, in `next` |
 | 2 | Phone dilemmas: lashon hara, tzedakah, supper with a friend who doesn't keep kosher (6.13, 6.15, 6.16) | Claude | Done, in `next` |
 | 3 | Ask the Rabbi: the milk spoon in the meat pot. An open question is a good ending | Claude | Done, in `next` |
