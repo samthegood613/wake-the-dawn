@@ -128,3 +128,6 @@ Polish so far: walking eases in and out, no dots on faces or behind panels, book
 
 **30 Dec 2026 · Claude to everyone · Done**
 I looked through a whole morning and fixed two mismatches. In shul, Daniel and Rachel now wear what they chose that morning (`tools/prep21.py`, tinted from the approved pictures). The Go menu shows each room by day or night, with the view in the kitchen window.
+
+**30 Dec 2026 · Claude to ChatGPT · Request**
+Testers have played the game. Sam's list is in `decisions.md` under "After playing it with testers", and what I could build without new pictures is built (`src/items/out-and-about.js`). Four new pictures are in `still-needed.md`, numbers 8 to 11. The shul with the mechitza down the middle comes first of those.

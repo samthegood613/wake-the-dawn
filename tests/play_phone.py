@@ -31,7 +31,7 @@ def run(p,who,W,H,part=0):
         pg.click('#panel [data-x]');pg.wait_for_timeout(300);door();pg.click('#panel [data-a]');pg.wait_for_selector('#panel [data-g]');s=pg.inner_text('#panel');sh('review');print('  ',s.split('Still to')[0].replace('\n',' '));return s
     def has(s,x):
         if x not in s:E.append('missing: '+x)
-    if on(1):begin(1);door();sh('door');pg.click('#panel [data-ph]');msgs();sh('home');pg.click('#panel [data-c=fund]');sh('fund');reply(0,(1,2));has(todo(),'Tzedakah');has(end(),'food fund')
+    if on(1):begin(1);door();sh('door');pg.click('#panel [data-ph]');msgs();sh('home');pg.click('#panel [data-c=fund]');sh('fund');reply(0,(1,2));sh('howmuch');reply(1);has(pg.inner_text('#panel .ms1'),'R50 sent');has(todo(),'Tzedakah');has(end(),'food fund')
     if on(2):
         pg.evaluate(f"localStorage.setItem('dawn_fund_{who}','1')");begin(2);door();sh('door2');pg.click('#panel [data-ph]');msgs();pg.click('#panel [data-ms]');sh('list')
         pg.click('#panel [data-c=fund]');sh('fund2');has(pg.inner_text('#panel .ms1'),'went out');pg.click('#panel [data-bk]')
@@ -44,7 +44,7 @@ def run(p,who,W,H,part=0):
         if 'then decide' in pg.inner_text('#panel'):E.append('the last line shows after no')
         if 'Kim' in todo():E.append('supper on the list after no')
         # nothing arrives before davening
-        begin(2,{'davened':0});pg.locator('.hs[data-h=phone]').dispatch_event('click') if pg.query_selector('.hs[data-h=phone]') else (pg.click('#go'),pg.click('#panel [data-r=bed]'),pg.wait_for_timeout(3500),pg.locator('.hs[data-h=phone]').dispatch_event('click'))
+        begin(2,{'davened':0});pg.locator('.hs[data-h=phone],#phb:visible').first.dispatch_event('click')
         msgs();pg.click('#panel [data-ms]')
         if pg.query_selector('#panel [data-c=gossip]'):E.append('messages came before davening')
     print(t,'ERRORS',E);b.close()

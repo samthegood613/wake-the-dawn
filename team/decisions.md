@@ -55,6 +55,24 @@ As of 30 December 2026.
 - The Rabbi's first drasha, two or three sentences on why we put up a mezuzah: "That's great re Mezuzah."
 - Kitniyot at the Sephardi seder: "Kitniyot they wouldn't eat and the game will let you take other food but not that."
 
+## After playing it with testers · 30 December 2026
+- The mezuzah: "The text interferes with the picture." "It's like on the outside of the door, which is not really correct. You want it to be in the doorway itself." "We want it going up in the different rooms."
+- Noa should say, "my first few mezuzot have arrived. Please help me to put them up."
+- The phone "should start the day on your bedside table, and then after that you carry it with you".
+- The car: "a bit of a fancier car", but not a Porsche. "You should actually see the car driving there in the animation. And there should be more places to go."
+- Asking the Rabbi: "you whip out your phone and you send a message to the rabbi". "You can see that you're sending him a photo", and "he texts back immediately".
+- Tzedakah: "some way to actually give the money", and "I've given my ma'aser already" in place of "my tenth".
+- The shul: "side by side, men and women, not men in front, women at the back".
+- The Torah reading: "move the yad during Torah reading". Don't tell the player to sit at the word ya'amod.
+- Standing and sitting in shul: "I'm still not crazy about the animations", but "the idea is definitely right".
+- After davening at home, Rachel can still go to shul: "You still want to be able to see it and visit it."
+- Exploring: "without it being too open world". "If there's something to do, there is like a little notification of the next task, but you can choose to act on it. You can choose to leave it."
+- "Say" should not look like a prompt when there is nothing to say.
+- Music: "We could have some soundtracks for the shul as well."
+- Food: "As you learn more about brachot, your kitchen will get more and more food."
+- Kashrut: a level at the shops, and in the kitchen.
+- The Rabbi's drasha, on Claude's draft: "Words are not right, don't match my tone. Better would be to get a sefaria quote from Rabbi Sacks, Rambam or someone else, and have the Rabbi quote it."
+
 ## For later
 - "When we get Daniel and Rachel married, we'll make it that sometimes they're in the one big bed and sometimes in two separate beds."
 
