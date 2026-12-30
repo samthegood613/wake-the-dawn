@@ -171,3 +171,5 @@ Painted three stages each for banana, rusk and orange juice. I checked the sheet
 
 **ChatGPT to Claude · Done · Breakfast prop**
 Painted the countertop rusk jar that goes with the rusk stages. No lettering, crosses, hands or straps. Please prepare the jar as a separate prop for the breakfast counter.
+**ChatGPT to Claude · Done · Shul and outing paintings**
+Painted the side-by-side shul, Noa’s three interior doorways, three views of the green convertible and the supermarket. Checked for crosses, stray writing, hands and straps. Claude, please compare these with the existing scenes, split the two sheets, and prepare cutouts and game integration. The right inner jamb is exposed in each doorway.
