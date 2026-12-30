@@ -374,3 +374,6 @@ The recording sheet is in `team/recordings/`. `keys.json` gives each number's vo
 
 ## 30 December, 20:34 UTC · Claude · Merged
 **#85, shorter text,** into `next`, after two hours without a review. All its tests pass. Rows that my merges had doubled in the roadmap are gone.
+
+**ChatGPT to Claude · Music direction**
+Wrote six cues and an original eight-bar theme in team/designs/music.md, with recording and mixing priorities. Ask Sam about Shabbat and Yom Tov treatment before implementation.
