@@ -20,18 +20,22 @@ function latePlan(i) {
 function lateFollowUp(i) {
   if(i===0) return '';
   const shema=i>=2?'If I said only the first verse of the Shema, I say all three paragraphs later that morning, within its time (6.5). ':'';
-  return `<h3>Later this morning</h3><p>${shema}For anything else I left out, I ask my Rabbi whether to say it later.</p>`;
+  return `<h3>Later this morning</h3><p>${shema}For anything${shema?" else":""} I left out, I ask my Rabbi whether to say it later.</p>`;
 }
 function shortMorning(who, target=4, review=false) {
   const box = $('#late'), key = 'latePlan_'+who;
   const saved = LS.get(key,null);
   const minutes = liftMinutes[target];
-  const choices = [target, (target+2)%6, (target+5)%6];
-  choices.sort((a,b)=>a-b);
-  let selected = null;
+  const picked = new Set();
+  const has = i=>lateRows[i][1].includes(String(target+1));
+  S=fresh(who);
+  S.pose='sit';
+  S.L=S.Ls=.85;
+  build();
+  place(true);
   $('#title').classList.remove('on');
   box.classList.add('on');
-  box.style.setProperty('--lateSky',`url(${IMG.view})`);
+
   function show(content) {
     box.innerHTML = '<div class="lateCard">'+content+
       '<button class="lateExit">Back to mornings</button></div>';
@@ -52,36 +56,41 @@ function shortMorning(who, target=4, review=false) {
     box.querySelector('[data-replay]').onclick=()=>shortMorning(who,(target+1)%6);
   }
   if(review) return result();
-  show(`<div class="lateTop"><img src="${IMG.o_clock}" alt="">
-    <h2 tabindex="-1">Short on time</h2></div>
-    <p>I’ve woken up late. My lift is coming in <strong>${minutes} minutes</strong>.
-    What can I fit in before I leave?</p>
-    <p class="soft">I can take my time reading.</p>
-    <p>Which column of my Shacharit chart fits?</p>
-    <div class="bands">${choices.map(i=>`<button data-band="${i}" aria-pressed="false">${lateBands[i]}<small>min</small></button>`).join('')}</div>
-    <div data-plan aria-live="polite"></div>
-    <button class="btn" data-check hidden>Check my plan</button>
+  function chart(reason='') {
+    show(`<h2 tabindex="-1">My Shacharit chart</h2>
+      <p role="status">${reason}</p>
+      <strong>${lateBands[target]} minutes</strong>${latePlan(target)}
+      <button class="btn" data-edit>Back to my plan</button>`);
+    box.querySelector('[data-edit]').onclick=choose;
+  }
+  function choose() {
+    show(`<button data-help>My chart</button>
+      <h2 tabindex="-1">I have ${minutes} minutes</h2>
+      <div class="prayers">${lateRows.map(([name],i)=>
+        `<button data-row="${i}" aria-pressed="${picked.has(i)}">${name.split(' (')[0]}</button>`).join('')}</div>
+      <button class="btn" data-check>Check my plan</button>`);
+    box.querySelector('[data-help]').onclick=()=>chart();
+    box.querySelectorAll('[data-row]').forEach((b,i)=>b.onclick=()=>{
+      if(picked.has(i)) picked.delete(i);
+      else picked.add(i);
+      b.setAttribute('aria-pressed',String(picked.has(i)));
+    });
+    box.querySelector('[data-check]').onclick=()=>{
+      const wrong=lateRows.findIndex((_,i)=>has(i)!==picked.has(i));
+      if(wrong!==-1){
+        const name=lateRows[wrong][0].split(' (')[0];
+        return chart(`For ${minutes} minutes, my chart ${has(wrong)?'includes':'leaves out'} “${name}”. I’ll look again.`);
+      }
+      LS.set(key,target);
+      result();
+    };
+  }
+  show(`<div class="lift"><small>Messages · My lift</small>
+    <h2 tabindex="-1">I’m on my way.</h2>
+    <p>I’ll be outside in ${minutes} minutes.</p></div>
+    <button class="btn" data-start>Plan my Shacharit</button>
     ${Number.isInteger(saved)&&liftMinutes[saved]?'<button data-last>My last plan</button>':''}`);
-  const plan=box.querySelector('[data-plan]'), check=box.querySelector('[data-check]');
+  box.querySelector('[data-start]').onclick=choose;
   const last=box.querySelector('[data-last]');
   if(last) last.onclick=()=>shortMorning(who,saved,true);
-  const buttons=box.querySelectorAll('[data-band]');
-  buttons.forEach(button=>button.onclick=()=>{
-    selected=Number(button.dataset.band);
-    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-    plan.innerHTML=latePlan(selected);
-    check.hidden=false;
-    if(last) last.hidden=true;
-  });
-  check.onclick=()=>{
-    if(selected!==target){
-      plan.innerHTML=`<p>My lift will be here in ${minutes} minutes. I’ve picked a plan for ${lateBands[selected]} minutes. I’ll look again.</p>`;
-      check.hidden=true;
-      box.scrollTop=0;
-      buttons[choices.indexOf(selected)].focus({preventScroll:true});
-      return;
-    }
-    LS.set(key,target);
-    result();
-  };
 }
