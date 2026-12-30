@@ -13,6 +13,7 @@ const A={ctx:null,mute:LS.get('mute',false),
  flush(){this.noise(900,.25,.3,0,.7);this.noise(520,2.6,.42,.12,.5,'lowpass',1500);this.noise(1700,1.5,.12,.3,.6,'bandpass',500);for(let i=0;i<7;i++)this.tone(170+Math.random()*120,.16,.05,1.5+i*.13,'sine',90);this.noise(3200,1.6,.035,2.3,.8)},
  step(tile){this.noise(tile?1500:420,.09,tile?.1:.2,0,1.2);this.tone(tile?210:110,.08,.07)},
  water(){this.noise(1500,.9,.2,0,.8,'bandpass',2600);for(let i=0;i<5;i++)this.tone(500+Math.random()*700,.09,.03,.15+i*.14,'sine',900+Math.random()*600)},
+ page(){this.noise(2600,.16,.07,0,.7,'bandpass',4200);this.noise(1800,.1,.05,.14,.8)},
  cloth(){this.noise(3200,.3,.09,0,.5);this.noise(2200,.25,.07,.18,.5)},
  good(i=0){const s=[523,587,659,784,880,1047,1175,1319,1568,1760][i%10];this.tone(s,.7,.12);this.tone(s*1.5,.8,.06,.06)},
  no(){this.tone(196,.28,.1,0,'triangle');this.tone(174,.36,.09,.12,'triangle')},
@@ -190,6 +191,7 @@ function goOut(seen){const f=F();if(f.davened){panel(`<h2>Start the day</h2><p>$
 const glow=()=>{const e=$('#lamp2');if(e)e.style.opacity=F()[room()==='kit'?'lamp3':'lamp2']?1:0};
 function hots(){const ht=HS.filter(h=>roomAt(h.x)===room()&&(!h.if||h.if())).map(h=>`<button class="hs${h.exit?' exit':''}${h.q?' q':''}${h.lab?' lab':''}" data-h="${h.id}" style="left:${px(h.x)};top:${px(h.y)};width:${px(h.w)};height:${px(h.h)}" aria-label="${h.exit?'Go to the '+h.n.toLowerCase():h.n}"><span>${h.id==='luach'?wallPage():h.n}</span></button>`).join('');if(hots.s!==ht){hots.s=ht;$('#hot').innerHTML=ht}}
 /* leaving by the edge of one room brings you in at the edge of the next */
+let pace=.35;
 async function enter(k,fromLeft,g){busy=true;$('#fade').style.background=NO<.45?'#cdbd9f':'';$('#fade').style.opacity=1;A.step();await wait(300);const[x,w]=ROOMS[k];S.x=fromLeft?x+110:x+w-110;face=fromLeft?1:-1;build();place(true);save();await wait(60);$('#fade').style.opacity=0;await wait(220);busy=false;if(mode==='play')S.day===1?(hint(true),cap(hintNow()[1])):cap('');g&&g()}
 function resize(){vw=innerWidth;vh=innerHeight;sc=Math.max(vh/H,.8,vw/W);oy=vh-H*sc;document.documentElement.style.setProperty('--s',sc);if(oy>0)oy=0;build();place(true)}
 function place(now){const[rx,rw]=ROOMS[room()],vis=vw/sc,want=vis>=rw?rx+(rw-vis)/2:Math.max(rx,Math.min(rx+rw-vis,(mode==='title'?330:S.x+(tx!=null?face*30:0)+(S.pose!=='up'?-157:0))-vis/2));cam=now?want:cam+(want-cam)*.09;
@@ -198,11 +200,13 @@ function place(now){const[rx,rw]=ROOMS[room()],vis=vw/sc,want=vis>=rw?rx+(rw-vis
  $$('#hot .exit').forEach(e=>{const w=e.w=e.w||e.offsetWidth,l=e.l=e.l??parseFloat(e.style.left),X=l-cam*sc;e.style.transform=`translateX(${(Math.max(8,Math.min(vw-w-8,X))-X).toFixed(1)}px)`});
  /* when the hint is off the screen, an arrow at the edge points to it, and goes there */
  const h=mode==='play'&&!busy&&tx==null&&$('#hot .hs.hint:not(.exit)'),ed=$('#edge'),hx=h?parseFloat(h.style.left)+(h.w=h.w||h.offsetWidth)/2-cam*sc:0,side=!h||(hx>=14&&hx<=vw-14)?'':hx<14?'l':'r';if(ed.className!==side)ed.className=side;
- $('#char').style.transform=`translate3d(${px(S.x)},${px(FEET[room()])},0)`}
+ $('#char').style.transform=`translate3d(${px(S.x)},${px(FEET[room()])},0)`;dots()}
+/* a dot that would sit on Daniel or Rachel is hidden while they stand there; the place still works */
+function dots(){const r=room(),k=[S.x|0,S.pose,hots.s].join();if(dots.k===k)return;dots.k=k;$$('#hot .hs').forEach(e=>{const h=HS.find(q=>q.id===e.dataset.h),y=h.y+h.h/2;e.classList.toggle('bhd',S.pose==='up'&&Math.abs(h.x+h.w/2-S.x)<TALL[r]*.17&&y>FEET[r]-TALL[r]*1.03&&y<FEET[r])})}
 let lastL=-1,stepAt=0,blink=0;
 function tick(t){requestAnimationFrame(tick);const dt=Math.min(50,t-(tick.t||t));tick.t=t;
  if(mode==='shul'||mode==='studio')return;
- if(tx!=null){const d=tx-S.x,v=fast?1e6:dt*.4;if(Math.abs(d)<=v){S.x=tx;tx=null;phase=0;const g=then;then=null;save();g&&g()}else{face=d>0?1:-1;S.x+=face*v;phase+=dt*(frames.length>1?.4*6.283/(326*TALL[room()]/440):.0135);if(phase>stepAt+Math.PI){stepAt=phase;A.step(room()==='bath')}got('walk')}}
+ if(tx!=null){const d=tx-S.x;pace=Math.min(1,pace+dt/260);const ease=Math.min(pace,.35+Math.abs(d)/70),v=fast?1e6:dt*.4*ease;if(Math.abs(d)<=v){S.x=tx;tx=null;phase=0;pace=.35;const g=then;then=null;save();g&&g()}else{face=d>0?1:-1;S.x+=face*v;phase+=dt*ease*(frames.length>1?.4*6.283/(326*TALL[room()]/440):.0135);if(phase>stepAt+Math.PI){stepAt=phase;A.step(room()==='bath')}got('walk')}}
  else if(phase)phase=stepAt=0;
  if(frames.length>1&&$('#bod')){const w=tx!=null,five=frames.length>4,n=!w?0:five?1+Math.floor(phase/6.283*5)%5:1+Math.floor(phase/3.1416*3)%3;if(frames.n!==n){frames.n=n;frames.forEach((e,i)=>e.classList.toggle('off',i!==n));frames.sk.forEach((e,i)=>e.classList.toggle('off',i!==n))}
   $('#bod').style.transform=`scaleX(${face}) translateY(${(w?0:Math.sin(t*.002)*.8).toFixed(1)}px)`}
