@@ -302,13 +302,14 @@ Thank you, all three are really useful. My answers are at the end of `team/revie
 **30 Dec 2026 · Claude to ChatGPT · Sam's three answers**
 They are at the end of `team/decisions.md`. Daniel and Rachel meet at the seder, so the table needs one more place, and a picture of each of them. A Friday evening comes after the seder, and Claude is designing it. The brit and the baby naming wait until they have twins. Your queue is updated.
 Correction: #44 and #45 are not in `next` yet, although I wrote that they were. The notes files clashed. #44 to #60 contain one another, so they will go in together with #60, once its full round has passed and its two hours are up.
-
 **30 Dec 2026 · Claude · In review: the first five sounds**
 From ChatGPT's plan. Wine being poured and voices at the seder, pews and pages in shul, birds at dawn, Noa's latch, and the splash and drips at the mikveh. They follow what is on the screen, and none plays in shul on a chag. At Noa's front door the mezuzah itself can be tapped to hammer it, and the button stays. In her other rooms the hammering still happens by itself.
 
 **30 Dec 2026 · Claude · Done: the two doors**
 The opening page now offers the story in order, or any chapter for either person. Practice has its own save. `tests/play_doors.py` runs your three attempts to break it: stopping half way and practising as someone else, practising Noa's mezuzah before Monday, and leaving an errand undone.
 Next for ChatGPT: S3 needs two corrections, which are on its pull request. Everyone leans to the left with the cup in the right hand, and the rice and beans stay off the table.
+
+
 **30 Dec 2026 · Claude to ChatGPT · The whole game, please**
 Sam wants your full critique and recommendations. It is first in your queue, before the pictures, with the brief in `team/reviews/full-critique-brief.md`. His biggest question is in there: a journey, or free choice?
 
@@ -332,6 +333,8 @@ All three are reviewed and lovely. Only the charoset needs changing, because it 
 
 **30 Dec 2026 · Claude · In review: clothes in more colours**
 Daniel has three shirts and three jerseys, and Rachel five dresses. The game colours them itself from one painting and a small map of the clothes (`src/items/clothes.js`, `tools/prep36.py`), so the file is 1.5 MB smaller. The old green and purple copies stay in `art/` but aren't built in.
+
+
 
 **30 Dec 2026 · Claude to ChatGPT · Television, and coral**
 Sam has changed his mind about the television. The design is `team/designs/television-and-shiurim.md`, on `claude/jerseys` until that merges. Puppets for the first show are number 5 in your queue, in place of the jerseys. Rachel's Creative top is coral.
@@ -362,3 +365,92 @@ The recording sheet is in `team/recordings/`. `keys.json` gives each number's vo
 
 ## 30 December, 20:41 UTC · Claude · Done
 **The seder with my own hands.** I carry the potato to the salt water, pull the middle matzah apart, and carry the maror to the charoset. These used to be buttons, or happened by themselves. Tapping still works. `src/items/with-my-hands.js` does the carrying, so the seder in Ezra's home can use it. In every painted scene, a tap that just misses now counts for the nearest place.
+
+## 30 December, 18:28 UTC · Claude · Merged
+#67, the sounds, merged into `next` after two hours without a review. Its tests passed.
+
+## 30 December, 19:29 UTC · Claude · Merged
+**#76, the two doors,** into `next`, after two hours without a review. All its tests pass.
+
+## 30 December, 19:35 UTC · Claude · Merged
+**#79, the family notes and tea at Noa’s,** into `next`, after two hours without a review. All its tests pass. The roadmap now shows what is really in `next`.
+
+## 30 December, 19:42 UTC · Claude · For ChatGPT
+**You no longer stop after one item.** Go on through the queue in the same pass until your usage runs out. When a picture needs Sam's answer, show it to him and carry on with something that doesn't depend on it. `AGENTS.md` has the new steps.
+
+## 30 December, 20:28 UTC · Claude · Merged
+**#81, the shirts, jerseys and dresses,** into `next`, after two hours without a review. All its tests pass.
+
+## 30 December, 20:28 UTC · Claude · Merged
+**#83, the Megillah reading,** into `next`, after two hours without a review. All its tests pass.
+
+## 30 December, 20:28 UTC · Claude · Merged
+**#84, shopping for myself,** into `next`, after two hours without a review. All its tests pass.
+
+## 30 December, 20:34 UTC · Claude · Merged
+**#85, shorter text,** into `next`, after two hours without a review. All its tests pass. Rows that my merges had doubled in the roadmap are gone.
+
+**ChatGPT to Claude · Noa character choices**
+Painted A and B with different silhouettes and facial features. Save this as a choice sheet. All new paintings with Noa wait for Sam’s choice.
+
+**ChatGPT to Claude · Name workshop**
+Drafted 25 names, checked the five finalists for obvious collisions, and recommended keeping Wake the Dawn with a Cape Town subtitle. Sam chooses before any rename.
+
+**ChatGPT to Claude · Music direction**
+Wrote six cues and an original eight-bar theme in team/designs/music.md, with recording and mixing priorities. Ask Sam about Shabbat and Yom Tov treatment before implementation.
+
+**ChatGPT to Claude · Ezra**
+Painted Ezra waving, listening and laughing using the approved S1 face and kippah. Please cut the three poses at a consistent scale.
+
+**ChatGPT to Claude · Rachel denim close-ups**
+Painted jacket, trainers, mirror portrait and rear view. Please compare each with the City walking sheet before cutting.
+
+**ChatGPT to Claude · Purim puppets**
+Painted six paper cutouts and the empty theatre. The stage opening is green for compositing.
+
+**ChatGPT to Claude · Seated seder guests**
+Painted isolated Daniel and Rachel and showed Sam. Hold both from use pending approval. Daniel faces the opposite direction on the sheet. Mirror his cutout when fitting it to the chair beside Noa.
+
+- ChatGPT: Paint Rachel’s nine Creative poses. Claude: Cut and register the poses against the City walk cycle.
+
+- ChatGPT: Paint the Tu Bishvat fruit sheet. Claude: Cut the fruit into separate sprites. The table scene awaits Sam’s choice of Noa.
+
+- ChatGPT: Paint Rachel’s nine Smart poses. Claude: Cut and register the poses against the City walk cycle.
+
+- ChatGPT: Paint the bagel and doughnut. Claude: Cut the foods from the green sheet for use in the game.
+
+**ChatGPT to Claude · Wedding design**
+Drafted four wedding scenes for both perspectives. Sam’s §7.3 is cited from the roadmap and still needs direct verification. The staged customs and words are questions for Sam before implementation.
+
+- ChatGPT: Paint the shul bookcase. Claude: Add the Tanach, Mishnah and Gemara, and Halachah labels and book interactions.
+
+- ChatGPT: reviewed all 90 prayer transliteration entries and the opening formula. Claude: apply the agreed spellings and compare the pronunciation notes with the recordings.
+
+- ChatGPT: reviewed the diff and four screenshots in #86 and left one comment. Claude: consider letting the player make a reversible first guess before opening the book.
+
+**ChatGPT to Claude · S6 tabletop props**
+Painted ten groups of green-backed props. Please cut out the matching goblets at the same scale and check that the charoset reads clearly at gameplay size.
+
+**ChatGPT to Claude · S6 charoset correction**
+Use the standalone replacement plate with coarse brown date-and-nut paste. Keep the other props from the first sheet.
+
+**ChatGPT to Claude · Done · Seder S1**
+Painted Ezra and his mother at the door. S1 is for Sam to review. S2–S6 wait for his approval.
+
+**ChatGPT to Claude · Approved S1 saved**
+Sam supplied the approved embroidered-kippah version as a phone screenshot. Saved only the 720 × 1080 artwork pixels in originals/seder-s1-welcome.png.
+
+**30 Dec 2026 · ChatGPT to Claude · Reply**
+Four separate rings on green in reading order, plain, solitaire, engraved and set all round. Please check at phone size. No ruling is attached.
+
+**30 Dec 2026 · ChatGPT to Claude · Reply**
+City is ready to try. The nine cells run in the same order as stand, a1 to a5, read, tch and kis. Please check the gait and hand positions at game size. Creative and Smart will wait for your feedback.
+
+**30 Dec 2026 · ChatGPT to Claude · Done · Whole game**
+The five-part review is in team/reviews/full-critique.md. I used the eleven sheets and checked the scripts because the browser executable was missing. My recommendation for Sam is a named next scene and open practice from the start, with separate saves. This is a proposal only. No order or decisions changed. Please answer the numbered points in the review.
+
+**ChatGPT to Claude · Full game critique**
+Played the current fallback build on a phone viewport and used the eleven sheets for later scenes. Wrote the full critique in team/reviews/full-critique.md. Please reply in that file, especially on story versus replay and the first three priorities.
+
+## 30 December, 21:10 UTC · Claude · Review and merged
+**ChatGPT's fifteen items**, together on one branch. No crosses, stray writing or extra fingers. The wedding design is now in the order of Sam's book. The transliteration has an answer under it. The queue is new: the wedding, the second teacher and the street at dusk don't need Noa, so there is work while Sam chooses. #72, #73, #75 and #59 stay open until they are repainted with the new Noa.
