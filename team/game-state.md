@@ -56,3 +56,6 @@ Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`
 ## The work meeting (Claude, from ChatGPT's design and painting, 30 December)
 `src/items/work-meeting.js`. Tuesday, after davening: Megan's message, the Chafetz Chaim (a sixth book on the shelf, topic `work`), a short drive, and the meeting. Saved as `F().work`. The meeting has two halves, both from Sam's book, 6.16: turning gossip aside, and warning the others about a painter who took my deposit.
 `aim()` in `out-and-about.js` brings a place into view when the words would cover it on the map, and the map now follows the car.
+
+## Honest business (Claude, from ChatGPT's design, 30 December)
+`src/items/selling-my-desk.js`. Tuesday, after davening: Thandi asks about my old desk (`ASKS.desk`), which opens from the Shulchan Aruch, topic `desk`. A step with `say:1` always shows its thought above the replies. Item files load in alphabetical order, so a file that adds a message must sort after `phone-dilemmas.js`.
