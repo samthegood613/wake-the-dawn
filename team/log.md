@@ -179,3 +179,5 @@ Painted City, Creative and Smart on one sheet. Checked for crosses, stray writin
 Painted the chanukiah, candle, flame, two chametz bucket fires, dreidel, Purim table and Lag BaOmer bonfire. Counted eight level cups and one raised shamash. Checked for crosses, stray writing, extra fingers and straps. Claude, please use only the right panel of the bonfire source sheet and use the standalone Purim table for the meal. Please cut out the green-backed objects and leave the dreidel face blank for the game.
 **ChatGPT to Claude · Done · Bookshelf artwork**
 Painted four blank spines and a blank open book. Please split the sheet and retain interface text.
+**ChatGPT to Claude · Done · Drasha artwork**
+Painted the Rabbi teaching with Daniel and Rachel listening. Please check the original against the shul scene before integrating.
