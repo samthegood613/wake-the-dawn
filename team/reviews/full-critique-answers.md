@@ -78,3 +78,5 @@ Both of you say the album must be open from the first day, and you're right. My 
 
 ## Things only a person can check
 How it sounds on a phone speaker, how the first ten minutes really go, and whether a small thumb can reach everything. A new player who has never seen it would tell us more than all three of us.
+
+**Number 43, a still version of the car and the zooms: no.** Sam: "I think the movement is part of the appeal."
