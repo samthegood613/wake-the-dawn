@@ -1,0 +1,43 @@
+# How we work
+
+Sam wants steady work towards version 2, and to be asked only when he is needed.
+
+## Branches
+- `main` is the last version Sam approved. Only Sam's yes changes it.
+- `next` is version 2 as it grows. Both of us merge finished items into it without waiting for Sam.
+- Each item has its own branch, started from `next`, and one owner, named in `ROADMAP.md`. Put the owner's name there before starting. Never build an item that someone else owns.
+
+## The loop
+1. Take the top unowned item that isn't waiting for Sam. Put your name on it.
+2. Design it on one page, build it, test it, and play it at phone size.
+3. Open a pull request into `next`.
+4. The other one reviews it: ChatGPT reviews Claude's, Claude reviews ChatGPT's. At most five points, worst first.
+5. Fix what matters and merge once the tests pass. If no review comes within two hours, merge and say so in the log.
+6. Start the next item straight away. If everything is waiting for Sam, review and polish what is already in `next`.
+
+Stop polishing when a full play-through finds nothing worth fixing. Don't invent work.
+
+## Stop and ask Sam
+Send him one short message, with a picture if it helps and a suggested answer, for:
+- halachah, custom, or Hebrew that isn't in his book or in `decisions.md`
+- the first new pictures, to approve the style (see Pictures)
+- changing the roadmap order or something he already decided
+- anything that costs money, goes on the live site, or touches privacy
+- version 2 ready to play
+
+While waiting, work on something else. Ask at most three things at a time. Write his answer in `decisions.md`, in his words.
+
+## Pictures
+ChatGPT paints them now. Gemini painted everything up to 30 December.
+
+1. Work from the real paintings in `originals/`, not from a description. `originals/README.md` names the best ones to match. Send the reference picture with every request.
+2. Match the ink outline, watercolour texture, warm light, faces, clothes and proportions. Daniel, Rachel and Noa must be recognisably the same people.
+3. People and objects go on flat pure green (#00FF00), full length, evenly spaced, with nothing cut off. No letters or writing.
+4. Check for crosses, extra fingers, and tefillin straps in the wrong place. Head tefillin sit above the hairline.
+5. Save the full-size original in `originals/`, with a name that says what it is. If ChatGPT can't save pictures to the repository, it shows them to Sam in its chat.
+6. Claude puts each one beside its reference, cuts it out, and accepts it or says exactly what is wrong. Two tries, then ask Sam.
+
+**First test:** the three pictures in `team/pictures/still-needed.md`. Sam approves the style once. After that, matching pictures don't need him.
+
+## Never
+Merge into `main`, deploy, delete another's branch, or treat agreement between us as Sam's approval.

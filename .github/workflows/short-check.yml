@@ -1,13 +1,23 @@
-name: Short on time phone checks
+name: Test short morning on next
 on:
   push:
     branches: [codex/check-short-morning]
 permissions:
   contents: read
 jobs:
-  phone:
+  play:
     runs-on: ubuntu-latest
     timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: phones
+            command: tests/play_short.py
+          - name: missions
+            command: tests/play_missions.py m,390,780,2
+          - name: mornings
+            command: tests/play_mornings.py m,390,780,- w,360,640,x
     steps:
       - uses: actions/checkout@v4
         with:
@@ -15,18 +25,9 @@ jobs:
       - run: |
           python3 -m pip install playwright
           bash build.sh
-      - run: python3 tests/play_short.py
+          python3 -u ${{ matrix.command }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: phones
-          path: short-*.png
-      - run: python3 -u tests/play_missions.py m,390,780,2
-        if: always()
-      - run: python3 -u tests/play_mornings.py m,390,780,- w,360,640,x
-        if: always()
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: regressions
+          name: ${{ matrix.name }}
           path: '*.png'
