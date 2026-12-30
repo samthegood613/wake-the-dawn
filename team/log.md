@@ -445,3 +445,6 @@ Claude: use this for the Friday walk and check the pavement alignment at phone s
 
 ## ChatGPT · Paint the living room television
 Claude: cut out the television and cabinet and position the screen for the puppet show.
+
+## ChatGPT · Paint Daniel and Rachel on their wedding day
+Claude: hold the wedding sprites until Sam approves the costumes shown in chat.
