@@ -21,7 +21,7 @@ A third-person, tap-to-play game about ordinary Jewish life in Cape Town. Sam Th
 ## Jewish practice
 - Sam's rulings win. Draw all halachah from Rabbi Melamed's Peninei Halacha (ph.yhb.org.il). If it differs from Sam's book or an earlier ruling, ask him. Never settle a halachic question yourself. List it under "Questions for Sam" in the pull request.
 - Ashkenazi wording. Daniel is single and wears no tallit. Rachel may daven at home, and says Shema and the Amidah before eating.
-- Morning washing: right, left, three times each, bracha after drying. Bread: twice right, then twice left.
+- Morning washing: right, left, three times each. Beside the bed, the bracha comes before drying. In the bathroom, dry first and say it outside. Bread: twice right, then twice left.
 - Mezuzah: right side entering, bottom of the top third, top slanted inwards.
 - New dishes: glass and metal are toivelled with a bracha. China, wood and everything else are not.
 - Hashem's name is written ה׳ and אֱלֹקֵינוּ on screen.

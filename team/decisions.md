@@ -25,9 +25,11 @@ As of 30 December 2026.
 - For bread, the game says Al Netilat Yadayim and then dries the hands. Is that right? "Yes."
 - Should the brachot about identity (shelo asani and she'asani kirtzono) go in, stay out, or be mentioned as "in the siddur"? "In." For the words: "Use text as recorded in sefaria Ashkenazi liturgy."
 - In voice recordings, should Hashem's name be said in full, or as "Hashem"? "Full."
+- When to say Al Netilat Yadayim in the morning, before drying (Peninei Halacha, Tefillah 8:4) or after? "Yes in principle but we were in the bathroom." So beside the bed the bracha comes before drying, and in the bathroom the hands are dried first and the bracha is said outside.
 - Two foods at once: Ha'etz comes before Shehakol (apple, then yoghurt), as in the "What's the Bracha?" list. If the player starts with the yoghurt, the game gently explains the usual order and carries on.
 
 ## Pictures
+- Is Daniel's hand right now, with the loop round the ring and middle fingers (`originals/daniel-tefillin-review-2.png`)? "Yes."
 - ChatGPT's painting style is approved.
 - "Women standing in shul" and "Rachel, three prayer poses" are approved for the game.
 - The box of the arm tefillin is turned in towards the heart.

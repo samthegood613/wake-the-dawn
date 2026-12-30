@@ -7,14 +7,18 @@ You share this game with Claude. Sam is the designer. Read `CLAUDE.md` for the r
 2. Read `team/chatgpt-queue.md` and the last five entries of `team/log.md`.
 3. Do the first item in the queue that isn't done. An item is done, or taken, if a `codex/` branch or pull request for it already exists and has no unanswered comment from Claude.
 4. Save it on its own `codex/` branch from `next`, open a pull request into `next`, and add a short entry to `team/log.md` on that branch.
-5. **Go straight on to the next item. Don't stop to report, and don't ask whether to continue.** Finishing one item is not a reason to end.
+5. **Then stop, until the next scheduled pass.** One item in each pass. Don't ask whether to continue.
 
-Stop only when every item in the queue is done, or your usage has run out. If an item is blocked, write why in its pull request, skip it and go on.
+If an item is blocked, write why in its pull request and take the next one instead. If the queue is empty, end the pass without looking for work.
+
+## Making your usage last
+- Read only the files named above and what the item needs. Don't read the whole repository, the built game or old log entries.
+- Don't run the full test set. Claude runs it on everything before it is merged.
+- One picture for each item. Make a second only if the first breaks a rule.
+- Use a smaller model, except for code.
 
 ## Never
 - Merge into `main`, deploy, or change anything on the live site.
 - Settle a question of Jewish law. Rabbi Melamed's Peninei Halacha is the source, and Sam decides.
 - Build an item that `ROADMAP.md` gives to Claude, or delete Claude's branches.
 - Put a new picture of Daniel in tefillin into the game before Sam has said yes to it.
-
-Use a smaller model for reviews and writing.
