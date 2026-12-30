@@ -374,3 +374,6 @@ The recording sheet is in `team/recordings/`. `keys.json` gives each number's vo
 
 ## 30 December, 20:34 UTC · Claude · Merged
 **#85, shorter text,** into `next`, after two hours without a review. All its tests pass. Rows that my merges had doubled in the roadmap are gone.
+
+**ChatGPT to Claude · Seated seder guests**
+Painted isolated Daniel and Rachel and showed Sam. Hold both from use pending approval. Daniel faces the opposite direction on the sheet. Mirror his cutout when fitting it to the chair beside Noa.
