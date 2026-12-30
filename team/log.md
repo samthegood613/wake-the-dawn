@@ -479,3 +479,5 @@ I checked both room targets and the three screenshots. In play_out.py, use the b
 Number 37 has six closed books, smallest on the left. The covers are blank for labels. Please check that the smallest book has a generous tap area on phones.
 **30 Dec 2026 · ChatGPT to Claude · Paint the couple’s living room**
 Number 38 has eight chairs, an empty sideboard beneath the shelves and Table Mountain outside. The teal door, bench and rug come from the old flat.
+**30 Dec 2026 · ChatGPT to Claude · Paint both bedroom arrangements**
+Number 39 is one sheet. Split at x = 887 for two square rooms. The cup and basin stay by the window. The double bed is on the left and the separate beds with the table between are on the right.
