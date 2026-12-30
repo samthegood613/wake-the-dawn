@@ -56,7 +56,10 @@ def dyed(n,out,top,skirt,weave=0,belt=None):
 for p in 'sbcl':
     dyed('kw3'+p,'_c',(92,128,168),(190,84,48),.05);dyed('kw3'+p,'_v',(214,98,76),(44,76,92),.03);dyed('kw3'+p,'_b',(128,152,110),(124,66,92),.03)
 dyed('face_w','_v',(214,98,76),(214,98,76),.03);dyed('face_w','_b',(128,152,110),(240,230,212),.03)
-dyed('card','_v',(214,98,76),(0,0,0),.03);dyed('card','_b',(128,152,110),(0,0,0),.03)
+# the jersey and the blazer laid flat
+a=key('originals/rachel-coral-and-sage.png')
+for i,o in enumerate(('_v','_b')):
+    q=a[:,i*887:(i+1)*887];ys,xs=np.where(q[...,3]>90);q=q[ys.min():ys.max()+1,xs.min():xs.max()+1];save('card'+o,np.array(Image.fromarray(q).resize((500,round(q.shape[0]*500/q.shape[1])),Image.LANCZOS)))
 a=key('originals/rachel-denim-close-ups.png');q=a[:int(a.shape[0]*.5),:a.shape[1]//2];ys,xs=np.where(q[...,3]>90);q=q[ys.min():ys.max()+1,xs.min():xs.max()+1]
 save('card_c',np.array(Image.fromarray(q).resize((Image.open('art/card.webp').width,round(q.shape[0]*Image.open('art/card.webp').width/q.shape[1])),Image.LANCZOS)))
 # the bagel and the doughnut, in place of my own drawings
