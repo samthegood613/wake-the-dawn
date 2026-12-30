@@ -137,3 +137,10 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 ## Two doors · 30 December 2026
 - **The opening page has two doors, both open from the first day.** "Carry on" is the story, in order. "Choose a chapter" is everything, any time, as Daniel or as Rachel, and it never changes the story. Sam: "Yes".
 - **Chanukah, Tu Bishvat and Purim** are only in "Choose a chapter", so the story reaches the seder without a long wait. Sam: "Yes".
+
+## After the family played again · Sam, 30 December
+- On Noa and Rachel: "I think we need more visual differences between noa and Rachel than just Hair style and clothing?"
+- On sound: "How are we for background music? Sound design etc? Wanna ask chat when it emerges from its sarcophagus?"
+- "we want Audio for like Megillat Esther and haman"
+- From the testers: choose what to eat at Purim; doughnuts and bagels in the search for chametz; different jerseys; friends besides Noa; a dreidel in 3D that shows the letters as it spins. They like messages, meetings and choosing what to say, and the bedroom with its paintings and side desk.
+- Two testers asked for a television with a Purim video. Sam had already said "I don't want it in", so there is none.

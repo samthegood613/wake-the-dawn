@@ -15,8 +15,8 @@ Sources: Sam's book 4.1 to 4.5. Peninei Halacha, Shabbat, chapters 4, 6 and 7, t
 3. **Candles.** I use long candles, because I'm eating out and sleeping at home. I light, cover my eyes, say the bracha, and look at the lights. My phone goes into a drawer.
 4. **The walk.** The street at dusk. X is walking the same way, with Ezra and his sister.
 5. **The table.** Noa asks me to help. I put out two whole challot, cover them, and set the cup in front of her. We sing Shalom Aleichem.
-6. **Kiddush.** Noa makes it for all of us. I listen. X whispers something funny at the wrong moment, and I smile and wait. Then we wash, and she says Hamotzi over the two challot.
-7. **Talking.** The heart of the chapter. I choose what to ask X, and every choice is a good one: what they learnt this week, how they came to know Noa, or what they love about the mountain. X remembers something I did in an earlier chapter. I can share something I've learnt, as I did with Noa.
+6. **Kiddush.** Noa makes it for all of us. I listen until she has drunk. Then we wash, and she says Hamotzi over the two challot.
+7. **Talking.** The heart of the chapter. Noa does what I suggested over tea: she asked people first, kept it small, or cooked the one thing she does well (`dawn_mem_<who>`, `fri`). I choose what to ask X, and every choice is a good one: what they learnt this week, how they came to know Noa, or what they love about the mountain. X remembers something I did in an earlier chapter. I can share something I've learnt, as I did with Noa.
 8. **Bentching,** with Retzeh for Shabbat.
 9. **Home.** We all walk back together. My candles are still burning.
 
