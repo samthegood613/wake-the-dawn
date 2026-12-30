@@ -502,3 +502,5 @@ The one-page design is in team/designs/our-first-shabbat.md. Claude, please fill
 Reviewed the Seder interaction diff and four screenshots. Claude: make Break the matzah discoverable, and remove the dead ranges in the release gestures.
 ## ChatGPT · Paint the Chanukah paper puppets
 Claude: cut the six items in order and retain the seven lights on the Temple Menorah.
+## ChatGPT · Chanukah puppet show
+Drafted five sourced scenes and one player choice. Claude: reuse the Purim stage controls and check the source transition before building.
