@@ -89,7 +89,7 @@ def run(b,who,w,h):
                 pg.mouse.move(q[0],q[1]);pg.mouse.down();pg.wait_for_timeout(500);sh(r+'_see');pg.mouse.up()
             else:pg.mouse.move(q[0],q[1]);pg.mouse.down();pg.mouse.up()
             pg.wait_for_timeout(200);ok('found' in cap() or 'bread' in cap(),f'{r} {i} not found: '+cap())
-        ok('done' in pan(),f'{r}: '+pan());pg.click('#panel [data-nx]')
+        ok(not pg.query_selector('#panel [data-nx].alt'),f'{r}: '+pan());pg.click('#panel [data-nx]')
     pg.wait_for_selector('[data-v=look]');sh('bathroom')
     if who=='w':v('look');pg.wait_for_selector('#shul #th',state='attached');pg.wait_for_timeout(300);sh('bath_look');ok('nothing here' in cap(),'bath: '+cap());pg.click('#panel [data-nx]')
     else:v('no')
