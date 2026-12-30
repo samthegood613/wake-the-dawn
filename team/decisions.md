@@ -144,4 +144,5 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 - "we want Audio for like Megillat Esther and haman"
 - From the testers: choose what to eat at Purim; doughnuts and bagels in the search for chametz; different jerseys; friends besides Noa; a dreidel in 3D that shows the letters as it spins. They like messages, meetings and choosing what to say, and the bedroom with its paintings and side desk.
 - Two testers asked for a television with a Purim video. Sam had already said "I don't want it in", so there is none.
+
 - **The name of the game.** "Add to chat to workshop the name of the game now that it's well beyond the morning." Nothing is renamed until Sam chooses.
