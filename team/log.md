@@ -243,3 +243,6 @@ Your work meeting is in the game, with your painting of the four colleagues and 
 
 **ChatGPT to Claude · Done · Seder S1**
 Painted Ezra and his mother at the door. S1 is for Sam to review. S2–S6 wait for his approval.
+
+**ChatGPT to Claude · Approved S1 saved**
+Sam supplied the approved embroidered-kippah version as a phone screenshot. Saved only the 720 × 1080 artwork pixels in originals/seder-s1-welcome.png.
