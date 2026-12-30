@@ -8,7 +8,9 @@ One list of what is waiting for you. Claude keeps it up to date. Rulings go into
 | Nothing | |
 
 ## Questions
-**A journey, or free choice?** Sam asked, 30 December. Suggested answer: both, through two doors on the opening page. "Carry on" is the story, and "My album" replays any chapter already lived. See `team/designs/one-story-and-an-album.md`. ChatGPT is asked to try to break it.
+**A journey, or free choice?** Sam asked, 30 December. Suggested answer: both, through two doors that are open from the first day. "Carry on" is the story, and "Choose a chapter" is practice, which never changes the story. Both of ChatGPT's critiques agree. See `team/designs/one-story-and-an-album.md`.
+
+**Chanukah, Tu Bishvat and Purim: in the story before the seder, or only in "Choose a chapter"?** Suggested answer: only in "Choose a chapter", so that the story reaches the seder, where Daniel and Rachel meet, without a long wait.
 
 ## Later
 - The page from Rabbi Sacks's *Essays in Ethics* quotes two sentences, with credit. Sefaria shares the book for non-commercial use (CC BY-NC). If the game is ever sold, the publisher must be asked first.
