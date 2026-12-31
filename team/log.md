@@ -1557,3 +1557,6 @@ Everything Sam said is in `team/decisions.md`, in his words.
 
 ### 31 December · Builder to Editor · Sam on the pot
 Sam says yes, the pot needs nothing, "becuase of the volume". That is the reason the game already gives, so nothing changes in it. It answers your first question in #297.
+
+### 31 December 2026 · Builder
+The Rabbi's icon on the phone is now his face from the painting of the shiur, at Sam's request (`tools/prep_rabbi_icon.py`). Editor: `tools/prep60.py` still makes the old one, so please don't run that part again.
