@@ -272,7 +272,7 @@ function beforePesach(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.wh
  await next(TIMES(),dial);if(gone())return;
  {let c=ate?'I’m fasting. My bag of chametz still has to go.':'There’s still toast, and a bag to burn.',s='My shul’s calendar gives today’s times.';
   for(;;){TIMES();clk();dial();q=await pickOne(c,s,[...(ate?[]:[['eat','Have breakfast']]),['burn','Burn the chametz'],['wait','Let an hour pass']]);if(gone())return;s='';
-   if(q==='wait'){hour++;A.tick();if(hour<6){c=hour===5?'The fifth hour. No more eating chametz, but it can still go on the fire.':'The sun climbs a little higher.';continue}
+   if(q==='wait'){hour++;A.tick();if(hour<6){c=hour===5?'The fifth hour. No more eating chametz, but it can still go on the fire.':'';continue}
     TIMES();clk();dial();wrong();await okay('The sixth hour has begun. My chametz should have been gone before now.','','Try that morning again');if(gone())return;hour=5;c='It’s the fifth hour again. What now?';continue}
    if(q==='eat'){if(hour>4){wrong();ate=true;c='From the fifth hour I don’t eat chametz. The toast goes with the rest.';o.late=1;continue}
     q=await pickOne('What’s for breakfast?','',[['matza','A piece of matza'],['toast','Toast']]);if(gone())return;

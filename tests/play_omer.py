@@ -81,7 +81,7 @@ def run(b,who,w,h,way):
             pg.mouse.move(*q,steps=6)
             if i==6:sh('halfway')
         pg.mouse.up()
-    see('ok','movie_star');v('ok');see('ok','noa_photo');v('ok')
+    see('ok','movie_star');v('ok')
     cnt(49,not miss);pg.wait_for_selector('.lg6');sh('mine')
     if miss:
         ok(pg.locator('.omb .gap').count()==1 and pg.locator('.omb .hf').count()>30,'the missed day is not on the calendar');day(5);day(9);chat(0);v('stay');cnt(9,1);v('ok')

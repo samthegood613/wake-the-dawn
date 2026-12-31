@@ -55,7 +55,7 @@ def run(b,who,W,H):
     else:
         till('men are in shul');sh('hr_home');ok(not pg.query_selector('[data-up],[data-bt]'),'Rachel is in shul on Hoshana Rabbah');v('ok')
     till('Shemini Atzeret');sh('sukkah');v('ok');v('say');ok('don’t say Leishev' in cap(),'leishev: '+cap());sh('leishev');v('eat');v('ok');v('take');ok('no lulav today' in cap(),'lulav: '+cap());v('leave')
-    till('announces Yizkor');sh('yizkor');v('in');ok('both living, so in our shul' in cap(),'yizkor: '+cap());sh('yizkor_why');v('out');till('go quiet');sh('outside');v('ok')
+    till('announces Yizkor');sh('yizkor');v('in');ok('both living, so in our shul' in cap(),'yizkor: '+cap());sh('yizkor_why');v('out');till('until it’s over');sh('outside');v('ok')
     till('asking for rain');v('ok');pg.wait_for_selector('[data-ln=chai]');pg.click('[data-ln=chai]');ok('wind and the rain' in pan(),'line: '+pan());sh('rain');pg.click('[data-ln=rain]');till('hageshem');v('ok')
     till('every scroll');sh('ark');tap('s0');tap('s1');sh('two_out');tap('s2');till('ark is empty');sh('empty');v('ok')
     if who=='m':
@@ -65,7 +65,7 @@ def run(b,who,W,H):
             if shot:pg.wait_for_timeout(1500);pg.mouse.up();sh(shot);down('[data-d="1"]')
             pg.wait_for_function('()=>!document.querySelector("#panel [data-d]")',timeout=40000);pg.mouse.up()
         pg.wait_for_selector('#panel [data-d="-1"]');hold('#panel [data-d="-1"]',600);ok('hakafot go anticlockwise' in pan() and 'Seven hakafot to dance' not in pan(),'clockwise dance: '+pan());sh('wrongdance')
-        dance(3,'dancing');till('Ari is clapping');sh('ari');v('keep');till('from the wall');v('ok');dance(5);till('still by the wall');v('give');till('might break');sh('gave');v('ok');dance(7);till('Seven hakafot.');sh('after');v('ok')
+        dance(3,'dancing');till('Ari is clapping');sh('ari');v('keep');till('from the wall');v('ok');dance(5);till('still by the wall');v('give');pg.wait_for_timeout(900);pg.wait_for_selector('#panel [data-v=ok]');sh('gave');v('ok');dance(7);till('Seven hakafot.');sh('after');v('ok')
     else:
         till('Tali squeezes');sh('women');v('ok')
         def clap(to,shot=''):
@@ -75,7 +75,7 @@ def run(b,who,W,H):
                 if i==2 and shot:sh(shot)
                 if i>60:E.append('the clapping never ends');break
         clap(2,'clap');till('close to the screen');sh('reach');v('sef');till('kiss them');sh('kiss');v('ok')
-        clap(4);till('can’t see');v('lift');till('heavier');sh('lifted');v('ok');clap(6);till('white scroll');v('clap');clap(7);till('Seven hakafot.');sh('asleep');v('ok')
+        clap(4);till('can’t see');v('lift');till('over everyone');sh('lifted');v('ok');clap(6);till('white scroll');v('clap');clap(7);till('Seven hakafot.');sh('asleep');v('ok')
     till('very end of it');v('ok');till('last words');sh('last');v('week');ok('don’t wait' in pan(),'week: '+pan());v('now');till('second scroll');v('ok')
     pg.wait_for_selector('[data-rb]');pg.wait_for_timeout(500);sh('end_of_scroll')
     bx=box('#shul svg');x,y=W*.8,H*.4;pg.mouse.move(x,y);pg.mouse.down();pg.mouse.move(x-W*.6,y,steps=8);pg.mouse.up();sh('rolling')
@@ -85,7 +85,7 @@ def run(b,who,W,H):
         hold('[data-th]',700);ok('drooping' in pan(),'let go early: '+pan());sh('droop')
         down('[data-th]');pg.wait_for_timeout(900);sh('tallit_up');till('Amen');pg.mouse.up();v('ok')
     else:
-        till('Hane’arim');sh('children');v('ok');till('waves');sh('wave');v('wave');till('harder');sh('waved');v('ok')
+        till('Hane’arim');sh('children');v('ok');till('waves');sh('wave');v('wave');till('Amen');sh('waved');v('ok')
     pg.wait_for_selector('#panel [data-b]');sh('end');t=pan()
     ok(('Ari held it too' if who=='m' else 'touched a Torah') in t,'end: '+t);ok(('beat the willows' in t)==(who=='m'),'willows at the end: '+t)
     pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E

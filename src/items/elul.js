@@ -4,7 +4,7 @@
    Halachah: Peninei Halacha, Yamim Nora'im (book 15), each section read on ph.yhb.org.il/en and noted beside its rule.
    The verses are from Sefaria: Psalms 27:1, 24:1, 145:1 and 65:3, Daniel 9:7, Micah 7:19. The translations are ours.
    Left open for Sam: whether women say Tashlich (3:15). Left out: going back again and again to a Torah teacher (5:5) */
-YEAR.elul={n:'Elul',s:'The shofar, saying sorry and the sea',b:'Peninei Halacha',src:'Days of Awe 2, 3 and 5',c:'#5a4a7c',own:1,p:[],go:elulMonth};
+YEAR.elul={n:'Elul',s:'The shofar, asking forgiveness, Selichot and Tashlich',b:'Peninei Halacha',src:'Days of Awe 2, 3 and 5',c:'#5a4a7c',own:1,p:[],go:elulMonth};
 MONTHS.push(['Elul','',['elul']]);
 THUMB.elul=()=>`<img src="${IMG.shul3}" alt="" style="object-position:50% 58%;filter:brightness(.55) sepia(.3)"><svg viewBox="-60 -70 120 120"><circle r="52" fill="#fdf7e8cc"/><image href="${IMG.o_shofar}" x="-46" y="-25" width="92" height="50"/></svg>`;
 
@@ -44,12 +44,12 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
  await okay('It’s the first morning of Elul, the month before Rosh Hashanah.','Shacharit is nearly over, and somebody is taking out a shofar.','Go on');if(gone())return;
  /* a custom, not an obligation, and someone who didn't hear it needn't go looking (2:1) */
  q=await pickOne('What do I do while it’s blown?','Blowing it in Elul is a custom, and not an obligation.',[['stay','Stand still and listen'],['pack','Listen while I pack my bag'],['go','Slip out and go to work']]);if(gone())return;
- if(q==='go'){o.heard=0;A.door();await okay('I slip out. I don’t have to go looking for somebody to blow it for me.','Behind me it begins, and the door closes on the sound.','Walk on');if(gone())return}
+ if(q==='go'){o.heard=0;A.door();await okay('I slip out. I don’t have to go looking for somebody to blow it for me.','','Walk on');if(gone())return}
  else{if(q==='stay')standUp();A.cloth();
   put('rings',[0,1,2].map(i=>`<circle cx="512" cy="930" r="20" fill="none" stroke="#ffc75e" stroke-width="7" opacity="0"><animate attributeName="r" values="20;230" dur="2.1s" begin="${i*.7}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".85;0" dur="2.1s" begin="${i*.7}s" repeatCount="indefinite"/></circle>`).join(''));
   cap(q==='stay'?'I stand still.':'I listen, with one hand in my bag.','Four blasts, the Ashkenazi way.');
   for(const k of['tek','shev','ter','tek'])if(!await blow(k,gone,1))return;
-  put('rings','');await okay(q==='stay'?'The last sound goes all the way down the shul, and stops.':'By the time my bag is zipped, it’s over.','It’s there to wake us, and to turn us back.','Go on');if(gone())return}
+  put('rings','');await okay('It’s there to wake us, and to turn us back.','','Go on');if(gone())return}
 
  await next(455,()=>{if(o.heard)shulView();else art('street',me(520,860,330),560,700,620,420)});if(gone())return;
  const psalm=(he,tr)=>two(`<span class="he" style="font-size:21px">${he}</span>`,tr);
@@ -67,7 +67,7 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
 
  /* ---- Imma: I go myself (5:5), and I name it (5:5) ---- */
  const MUM=[['any','“Imma, I’m sorry for anything I’ve done.”',0,'That doesn’t say what I did. I name it.'],['name','“I’m sorry I was short with you. Please forgive me.”'],['but','“Sorry, but you did phone at a bad time.”',0,'That’s about what she did. I’m asking about what I did.']],
-  HERS='Oh, my love. I did wonder what was wrong. Of course I forgive you.';
+  HERS='Of course I forgive you.';
  const goMum=async night=>{
   if(night){const L=shuffle(MUM);await ask('I find Imma on the way out. What do I say?','',L.map(m=>[m[0],m[1]]),'name',{any:MUM[0][3],but:MUM[2][3]});if(gone())return;
    await okay(`Imma: “${HERS}”`,'','Kiss her goodnight')}
@@ -103,13 +103,13 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
   for(;;){q=await several(c,'I choose three.',PEOPLE.map(p=>[p[0],p[1]]),set,'These are my three',0,null);if(gone())return;if(set.size===3)break;wrong();c=set.size<3?'I ask three people to come with me.':'Three people come with me.'}
   const w=[...set];o.with=w;await next(1070,()=>atDoor(2,w));if(gone())return;A.latch();
   await okay(`In front of all three I say it again. “I’m sorry I kept you waiting, and said nothing. Please forgive me.”`,'','Wait');if(gone())return;
-  await okay(`${pal} looks at the ground for a long while. “I’m still not there.”`,'','Nod');if(gone())return;
+  await okay(`${pal}: “I’m still not there.”`,'','Nod');if(gone())return;
   await ask('If the answer stays no, how many times do I come back like this?','',[['one','This once'],['three','Three times'],['ever','Until the answer is yes']],'three',{one:'There’s more than once. Three times, with three people, and this was the first.',ever:'It does end. After the third time I’ve done my part, and I don’t have to do anything more.'});if(gone())return;
   q=await pickOne('That was the first time. There are two more, if I need them.','',[['go','I’ll come again next week'],['later','I’ll leave it for now']]);if(gone())return;
   if(q==='later'){o.peace='open';await okay('I walk home. I haven’t finished my part yet.','','Go on');return}
   await next(1080,()=>atDoor(2,w));if(gone())return;
   await okay(`The next week the four of us are at the door again. I ask once more.`,'','Wait');if(gone())return;
-  atDoor(3,w);A.good(5);o.peace='yes';await okay(`${pal}: “You came back.” A long breath. “All right. I forgive you.”`,'','Thank you')};
+  atDoor(3,w);A.good(5);o.peace='yes';await okay(`${pal}: “You came back. All right. I forgive you.”`,'','Thank you')};
  const stand3=()=>me(600,752,430);
 
  /* ---- what I said about someone: ask without saying what would hurt (5:5), and speak well of them to those who heard (5:4 and 5:5) ---- */
@@ -117,7 +117,7 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
   const two1=x=>{if(night)art('out',me(500,775,330)+man(W?'fw2':'fm2',720,775,330,1)+dim(.34),600,600,520,380);else art('shul3',me(390,1420,620)+man(W?'fw2':'fm2',650,1420,620,1)+x,520,1140,620,720)};
   await next(night?S.t:540,()=>two1(''));if(gone())return;
   await ask(`${other} doesn’t know what I said. What do I tell ${him}?`,'',shuffle([['all','Exactly what I said, word for word'],['some','“I spoke about you in a way I shouldn’t have. Please forgive me.”'],['none',`Nothing. If ${he} doesn’t know, there’s no harm`]]),'some',{all:`Hearing it would only hurt ${him}. When the details would cause pain, it’s better to leave them out.`,none:`Not knowing doesn’t undo it. I still go to ${him} and ask.`});if(gone())return;
-  await okay(`${other} is quiet for a moment. “I don’t know what it was. Thank you for coming to me. I forgive you.”`,'','Go on');if(gone())return;
+  await okay(`${other}: “I don’t know what it was. Thank you for coming to me. I forgive you.”`,'','Go on');if(gone())return;
   await ask('Other people heard what I said. What about them?','',shuffle([['well',`Speak well of ${him} to the same people`],['quiet',`Just never mention ${him} again`]]),'well',{quiet:`That leaves my words where they are. I speak well of ${him} to the people who heard me.`});if(gone())return;
   A.glug();o.asked.talk=1;await okay(`At lunch, with the same people round the table, I say what I got wrong, and what is good about ${him}.`,'','Go on')};
 
@@ -134,9 +134,9 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
  /* ======== 4. Someone asks me (5:5): not cruel; asking a few times to teach is allowed; no anger kept in my heart ======== */
  await next(1200,()=>room('_n',me(600,752,430)));if(gone())return;
  A.tone(880,.12,.08);await okay('My phone buzzes. It’s Thandi from work.','','Read it');if(gone())return;
- q=await chatWith('Thandi',['T','#4b6f8c','thandi'],'I was rude to you in front of everyone on Monday. Will you forgive me?',[{th:'What do I answer?',o:[['Of course. I forgive you.','Thank you. I’ve been dreading this all week.'],['Ask me again in a few days.','I will. I want you to see I mean it.'],['No. It’s too late for that.',0,'I shouldn’t be cruel and refuse. When we let go of what was done to us, Heaven lets go for us too.']]}],'Put my phone down');if(gone())return;
+ q=await chatWith('Thandi',['T','#4b6f8c','thandi'],'I was rude to you in front of everyone on Monday. Will you forgive me?',[{th:'What do I answer?',o:[['Of course. I forgive you.','Thank you.'],['Ask me again in a few days.','I will. I want you to see I mean it.'],['No. It’s too late for that.',0,'I shouldn’t be cruel and refuse. When we let go of what was done to us, Heaven lets go for us too.']]}],'Put my phone down');if(gone())return;
  o.thandi=String(q).startsWith('Of')?'yes':'later';
- await okay(o.thandi==='yes'?'It’s done. I find I’m lighter as well.':'I may ask her to come again, to help her take care. But I let go of the anger now, in my heart.','','Go on');if(gone())return;
+ if(o.thandi!=='yes'){await okay('I may ask her to come again, to help her take care. But I let go of the anger now, in my heart.','','Go on');if(gone())return}
 
  /* ======== 5. Selichot: which night (2:5), what time (2:6), standing (2:7), what is said (2:4) ======== */
  await next(1170,()=>room('_n',''));if(gone())return;
@@ -151,13 +151,13 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
  /* the walk. I take it a few steps at a time */
  const morning=o.when==='shach';
  await next({mid:30,dawn:300,shach:390}[o.when],()=>art('street',`${morning?dim(.14,'#c8641e'):dim(.5)}${morning?'':[...Array(18)].map((_,i)=>`<circle cx="${(i*173)%1150+20}" cy="${(i*61)%250+20}" r="${2+i%2}" fill="#fff" opacity=".85"/>`).join('')}<g id="walker" style="transition:transform .7s">${me(300,860,310)}</g>`,595,640,900,520));if(gone())return;
- await kept(()=>new Promise(f=>{let n=0;const L=[morning?'The sky is just getting light.':'The street is dark and quiet.','A window is lit across the road.','I can see the light from the shul.'];
+ await kept(()=>new Promise(f=>{let n=0;const L=['','',''];
   sheet('<button class="btn" data-w>Walk on</button>',L[0]);on('[data-w]',()=>{A.step();n++;const w=$('#walker');if(w)w.style.transform=`translateX(${n*190}px)`;if(n<3)return cap(L[n]);$('#panel').innerHTML='';A.door();f(1)})}));if(gone())return;
 
  /* in shul */
  await next(S.t+15,()=>{shulView();$('#shul svg').insertAdjacentHTML('beforeend',dim(morning?.1:.3))});if(gone())return;
  const skipped=KEYS.filter(k=>!o.asked[k]||k==='pal'&&o.peace==='open'),names=skipped.map(k=>WHO[k][0]);
- await okay(o.when==='mid'?'The shul is full of people in coats, rubbing their eyes. I’m one of them.':morning?'The shul is busy before the day begins.':'It’s still dark outside, and every light in the shul is on.',names.length?`Across the shul I see ${names.length>2?names[0]+', '+names[1]+' and '+names[2]:names.join(' and ')}.`:'','Find my place');if(gone())return;
+ await okay(names.length?`Across the shul I see ${names.length>2?names[0]+', '+names[1]+' and '+names[2]:names.join(' and ')}.`:'','','Find my place');if(gone())return;
  q=await pickOne('Ashkenazim stand for Selichot. Those who find it hard may sit.','',[['stand','Stand all the way through'],['some','Sit when I need to, and stand for the confession']]);if(gone())return;
  if(q==='stand')standUp();A.cloth();
  const page=(he,en,src)=>`<div class="page mz5" style="--c:#5a4a7c"><p class="he">${he}</p><p class="tr">${en}</p><p class="tr" style="opacity:.7;font-size:.86em">${src}</p></div>`;
@@ -180,12 +180,12 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
  /* women: historically most did not, and those who wish to may (3:15). Both ways are left open */
  const shore=()=>scene1(900,1350,450,860,620,640,`${o.water==='sea'?seaS():streamS()}${(W?[['fw0',180],['fw2',720]]:[['fm0',170],['fm2',730]]).map(([k,x])=>man(k,x,1020,250,x>450)).join('')}<g id="me">${me(450,1140,400)}</g><g id="drops"/>`);
  await next(1000,shore);if(gone())return;
- await okay(o.water==='sea'?'The sea is loud, and the wind smells of salt.':'The stream is small and clear, and I can hear it over the stones.',W?'Most women didn’t say Tashlich in the past. Those who wish to may.':'Others from shul are here already.','Stand by the water');if(gone())return;
+ await okay(W?'Most women didn’t say Tashlich in the past. Those who wish to may.':'','','Stand by the water');if(gone())return;
  o.say=1;if(W){q=await pickOne('What would I like to do?','',[['say','Say it'],['watch','Stand here and watch']]);if(gone())return;o.say=q==='say'?1:0}
  if(o.say){await read('I read the verse slowly.',page('יָשׁוּב יְרַחֲמֵנוּ יִכְבֹּשׁ עֲוֺנֹתֵינוּ וְתַשְׁלִיךְ בִּמְצֻלוֹת יָם כָּל־חַטֹּאותָם','He will have compassion on us again, and tread down our wrongs. You will throw all their sins into the depths of the sea.','Michah 7:19'),'Look at the water');if(gone())return;
   q=await pickOne('Some people shake out their clothes, to show what they’re shaking off.','',[['shake','Shake out my pockets and hem'],['still','Just watch the water']]);if(gone())return;
   if(q==='shake'){o.shook=1;A.cloth();put('drops',[...Array(16)].map((_,i)=>`<circle cx="${400+(i*37)%100}" cy="${950+(i*29)%90}" r="${4+i%3}" fill="#6b5a7a" opacity="0"><animate attributeName="cy" to="${700+(i*13)%80}" dur="1.8s" fill="freeze" begin="indefinite"/><animate attributeName="cx" to="${250+(i*89)%400}" dur="1.8s" fill="freeze" begin="indefinite"/><animate attributeName="opacity" values="1;1;0" dur="1.8s" fill="freeze" begin="indefinite"/></circle>`).join(''));$$('#drops animate').forEach(a=>a.beginElement&&a.beginElement());A.noise(900,.2,.12,0,.6);await wait(900);if(gone())return}}
- await okay(o.say?'I watch the water for a while. I don’t have to hurry.':'I watch the others, and the water moving.','','Walk home');if(gone())return;
+ await okay('','','Walk home');if(gone())return;
 
  /* ======== 7. The Ten Days: the Amidah's words (5:2). Ashkenazim do not repeat for the other changes ======== */
  await next(450,()=>room('',me(600,752,430)));if(gone())return;
@@ -200,7 +200,7 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
  await ask('Another day I finish, and I can’t remember which words I said.','',shuffle([['again','Say the Amidah again'],['fine','It was probably right']]),'again',{fine:'Habit is strong. If I’m not sure, I take it that I said the old words.'});if(gone())return;
  await okay('I daven it again, and think “HaMelech” before I get there.','If I remember thinking that just before the bracha, I needn’t repeat it.','Go on');if(gone())return;
  if(o.thandi==='later'){await okay('My phone buzzes. It’s Thandi again, as I asked.','','Read it');if(gone())return;A.tone(880,.12,.08);
-  await chatWith('Thandi',['T','#4b6f8c','thandi'],'I’ve thought about how I spoke to you. Will you forgive me?',[{th:'What do I answer?',o:[['Yes. I forgive you.','Thank you for waiting for me to mean it.']]}],'Put my phone down');if(gone())return}
+  await chatWith('Thandi',['T','#4b6f8c','thandi'],'I’ve thought about how I spoke to you. Will you forgive me?',[{th:'What do I answer?',o:[['Yes. I forgive you.','Thank you.']]}],'Put my phone down');if(gone())return}
 
  /* ======== kapparot: Sam's ruling is that I choose a chicken or money. How each is done is from Yamim Nora'im 5:8 ======== */
  q=await pickOne('In the days before Yom Kippur comes kapparot.','Some use a chicken, and many today use money. I choose.',[['chick','A chicken'],['money','Money']]);if(gone())return;o.kap=q;

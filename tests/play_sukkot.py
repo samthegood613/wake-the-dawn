@@ -51,7 +51,7 @@ def run(b,who,W,H):
     if who=='m':
         ok('beside the neighbours' in t and 'little of a third' in t and 'very thick' in t and 'Canvas' in t,'rabbi: '+t);press('[data-pd]')
         pg.wait_for_selector('[data-less]');sh('thinning');press('[data-less]');press('[data-done]');ok('still very thick' in cap(),'still thick: '+cap());press('[data-less]');press('[data-done]')
-        press('[data-sd]');pg.wait_for_selector('[data-pd]');ok('fixed it' in pan(),'fixed: '+pan());press('[data-pd]')
+        press('[data-sd]');pg.wait_for_selector('[data-pd]');ok('It’s a kosher sukkah' in pan() and 'fixed it' not in pan(),'fixed: '+pan());press('[data-pd]')
     else:ok('Open lawn' in t and 'Four walls' in t and 'kosher sukkah' in t,'rabbi: '+t);press('[data-pd]')
     till('Judaica shop');sh('shop');v('ok')
     till('tap an etrog');sh('etrogim')
