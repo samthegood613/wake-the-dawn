@@ -216,3 +216,6 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 - "I'm thinking to make myself the Rabbi, for the wedding as well as the teaching. I think it's less a vanity and more a signature, like Rabbi alkabetz and lecha dodi." His photos aren't in this repository, because it is public. He gives them to the painter himself.
 - "Should Daniel and Rachel have different apartments? For continuity and story yes, but for practicality and familiarity no. Maybe when they get married we change the furniture?" Suggested: the same flat for both, a few things of their own in it, and new furniture after the wedding.
 - "Other Claude should note what it checked and when new things come in it should check those but park what's already done."
+
+## The shiur · 31 December
+- "No mechitza for the shiur."

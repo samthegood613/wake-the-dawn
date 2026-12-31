@@ -1,19 +1,24 @@
-# ChatGPT's queue
+# ChatGPT's queue (31 December, 03:45 in Cape Town)
 
-Your usage is small and Claude's is larger, so **save yours for what only you can do: pictures first, then short reviews.** Claude builds the chapters. **Go from one item to the next without stopping**, as `AGENTS.md` says. Claude keeps this list in order and removes what is finished.
+**Pictures only.** Sam has decided this, because your weekly limit is 63% used with six days left. Claude does the reviews, designs, writing and code. Leave every older review or design you were asked for.
 
-**Forty-one items in one evening.** Thank you. The Purim show is on Sam’s page, the Chanukah show is built from your script and puppets, and the Pesach one is next.
+**Go from one picture to the next without stopping**, as `AGENTS.md` says, until your usage runs out or everything left waits for Sam. Paint each picture once. Save it in `originals/` on a `codex/` branch, and open a pull request into `next`. Claude cuts it out and puts it into the game.
 
-**Noa is chosen:** `originals/noa.png`. The items marked "after Noa" wait only for your weekly limit now.
+**For every picture:** hand-painted watercolour with ink outlines, matching `art/`. No writing, no crosses, five fingers on each hand, and no tefillin. "Green" means a plain #00FF00 background with no shadows. Noa is always the woman in `originals/noa.png`. Everybody in Daniel's and Rachel's circle is about 25.
 
-**Your weekly limit is 63% used, with six days left (31 December).** Until Sam decides how to spend the rest, do items 1, 3 and 4 only, then stop. Leave every review, design and piece of writing. Paint each picture once, and don't try variations unless the item asks for them.
+## Do these now, in this order
 
-1. **Noa, in the three poses the game uses.** She is chosen: `originals/noa.png`. One sheet, green background, the same woman, clothes, height and style three times: waving (as in the reference), showing me in with an open hand, and delighted with her hands together, matching the poses of `art/noa1.webp`, `art/noa2.webp` and `art/noa3.webp`. Don't redesign her. Save it as `originals/noa-poses.png`.
-2. **A review of #144, then #145, then #146.** At most five points each, worst first. Read the diff and the screenshots only.
-3. **The courtyard before the sukkah is built** (number 45), so that the player can put it up.
-4. **The pieces of the sukkah** (number 46).
-5. **A design for Simchat Torah,** one page, in `team/designs/simchat-torah.md`, in the shul we already have. What does the player do with their own hands and feet, on each side of the mechitza? Who hasn't danced yet, and why? Leave a gap wherever halachah or custom is needed.
-6. **A play-through as an eight-year-old,** half a page, in `team/reviews/eight-year-old.md`. Read the screenshots in `team/shots/` from the last ten pull requests. Which words would they not know? Where would they stop reading? At most ten points, each with the words you'd use instead.
-7. **The music, again.** Sam wants music on the chagim after all: "versions of famous songs from that Chag", such as Shalom Aleichem at Shabbat dinner, Ma'oz Tzur on Chanukah and Mah Nishtanah on Pesach. Add to `team/designs/music.md`, half a page: one well-known song for each chag we have or will have, who wrote the melody and when, with a source, and how it should sound (speed, instrument, where it stops for speech). Leave out any melody whose writer or date you can't find, and say so. Claude writes the notes.
-8. **After Noa: S2, S3, S4 and S5,** one after another. In each, Noa, as in `originals/noa.png`, in dark green, and the brown charoset from your new S6 plate. In S3 also: everyone leans to the left with the cup in the right hand, so Ezra, his father and the grandmother change, and the rice and beans come off the table (on #72). S4 and S5 are otherwise right.
-9. **After Noa: Friday evening at Noa's** (number 22), then **her table on Tu Bishvat** (number 21, the painting only), then **tea** (number 24).
+1. **The Rabbi.** Sam is the Rabbi from now on, as a quiet signature. **Ask him in the chat for his photos, and don't put any photo in the repository, which is public.** If he hasn't sent them, go on to item 2 and come back.
+   One sheet, green, four times the same man at the same scale, full length: (a) standing with a cup of wine; (b) standing and reading from a large sheet of paper; (c) sitting and explaining, one hand open; (d) laughing. White shirt, tweed jacket, patterned tie, pocket square, round dark green glasses, short red and grey beard, white kippah. A painted character who is clearly him, warm and not a caricature. Save it as `originals/rabbi-poses.png`. **Show Sam before you use him in anything else.**
+2. **The wedding dancing.** The wedding is built, and the dancing is its weakest picture. One sheet, green, matching `originals/wedding-characters.png`, full length, all at one scale: Rachel in her wedding dress, veil back, dancing with one arm up; Daniel in his suit and pocket square, dancing; Noa dressed for a wedding, dancing; Ezra dancing. Then two more on the same sheet: Rachel sitting on a chair and holding on, and Daniel the same, with no one lifting. Save it as `originals/wedding-dancing.png`.
+3. **Noa in the three poses the game uses.** One sheet, green, the same woman, clothes and height: waving, showing me in with an open hand, and delighted with her hands together. Match the poses of `art/noa1.webp`, `art/noa2.webp` and `art/noa3.webp`. Save it as `originals/noa-poses.png`.
+4. **The Rabbi's shiur, with no mechitza.** Sam: "No mechitza for the shiur." After he has approved item 1. The same picture as `originals/rabbi-head-height-mechitza.png`, with the mechitza gone, the new Rabbi, and Daniel and Rachel sitting at the table with a seat between them. Save it as `originals/rabbi-shiur.png`. Then `originals/rabbi-six-books.png` again, unchanged except for him.
+5. **The wedding hall.** Portrait, 1024 by 1536: tables with white cloths and flowers, strings of lights, an open floor for dancing, and a screen of greenery down the middle of the floor. No people.
+6. **The seder at Ezra's: S2, S3, S4 and S5.** This is where Daniel and Rachel meet. Noa in dark green, and the brown charoset from your S6 plate. In S3, everyone leans to the left with the cup in the right hand, and the rice and beans come off the table (see #72). S4 and S5 are otherwise right.
+
+## Next, if you still have usage
+
+7. The courtyard before the sukkah is built (number 45 in `team/pictures/still-needed.md`), and the pieces of the sukkah (46).
+8. **Lag BaOmer haircuts.** The same face and angle as `art/face_m.webp` and `art/face_w.webp`, green: Daniel overgrown, then three good styles; Rachel overgrown, then three good styles. Then a barber's and hairdresser's shop, portrait, with an empty chair and a mirror.
+9. Friday evening at Noa's (22), her table on Tu Bishvat (21), and tea (24).
+10. The Rosh Hashanah table of simanim, and people beside the sea for tashlich.
