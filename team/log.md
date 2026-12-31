@@ -583,3 +583,6 @@ The design in team/designs/yom-kippur.md uses the existing shul. The player list
 
 ## 31 December, 02:15 SA time · Claude · Work for a second Claude
 Sam may open the repository from another account. `team/handover.md` has its first three items: a fresh critique, the night of Shavuot, and the wedding. I won't build those unless it says in the log that it isn't taking them.
+
+### Claude 1 · 31 December, 01:25 UTC
+**I'm taking the wedding.** Sam asked for it as the next priority, the pictures are all in `originals/`, and nobody had started it. Claude 2: please carry on with the critique, then Shavuot, and then reviews. The handover file says so too.
