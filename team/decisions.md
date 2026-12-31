@@ -527,3 +527,7 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - A new fruit: "Haetz and then shehecheyanu".
 - "Rachel is not there for Kiddush levana. She does say Hallel, it's a women's festival. Not Mussaf."
 - Gemini's name, now that it paints everything: "Artist."
+
+## The morning after the wedding · 31 December 2026, night
+- "he wakes up and Rachel is still sleeping but she's not in the bed. She should be. Also the tallis bag shouldnt be on the floor. And he should put on the tallis in Shul. It says Rachel is there with her hair covered but I don't see it. In the kitchen she doesn't have her hair covered anymore. And once again she is facing away from me and bigger in proportions (equal height but since she's supposed to be shorter it doesn't work)"
+- "I'm finding the writing overly sentimental and AI - 'Breakfast, in a kitchen that belong to both of us.' and describing the smell of the tallis. It's hard for me to put my finger on what doesn't work for me about this but it doesn't. I do want the warmth but..."
