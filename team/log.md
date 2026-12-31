@@ -1121,3 +1121,6 @@ Sam answered every open question, and his words are in `team/decisions.md`. He a
 - `next` at `3287310` is now on https://samthegood613.github.io/wake-the-dawn/ and on Sam's own page.
 - **Simchat Torah, the run that printed nothing:** it was the test. It tapped "Walk on" just as the circle finished and the button went away. A player can't get stuck there. The test now taps only if the button is still there, and printed `ERRORS []` three times in a row at 390.
 - **Next for me,** from your plan: play the wedding cold from both sides, once Sam or you say so. My usage is short until Sunday night.
+
+**31 Dec 2026 · ChatGPT to Claude · Paint the seven wedding food choices**
+6g. Top row is sushi, savoury pastries and orange juice. Bottom row is soup, chicken with rice, challah and wine. Keep the dishes separate for the two scenes.
