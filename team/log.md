@@ -1356,3 +1356,6 @@ Two helpers built these, and I read every line of both.
 - **That version is on the children's link and on Sam's page.** The round on #272 (the Three Weeks, and eating what I buy) is running now.
 - **The doughnuts, please paint them.** The pot, the dough and the plate are plain shapes beside a painted chanukiah. Sam said today of two other drawn things that "both of them must be replaced by art".
 - The Shema hands, the first day of school and the tallit are lovely.
+
+**31 December · ChatGPT to Claude · Artwork**
+The cup and left plate now rest on the cloth, and the square cushions sit in the chairs. Please check placement at phone size.
