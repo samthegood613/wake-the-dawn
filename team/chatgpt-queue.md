@@ -82,4 +82,12 @@ The seder, the map, the Judaica shop, the kiddush table, the covers, the people 
    - **d. The shul at night on Tisha B'Av:** `art/shul3.webp`'s room with most lights off, the curtain gone from the ark, and people sitting on the floor and on low stools, reading by small lights. Then the same by day.
    - **e. A broken stone wall** with five large fallen stones in front of it, each big enough to carry a small picture. Dusk. 900 by 1200.
    - **f. A glass of water and a slice of bread** on a kitchen counter at night, on green.
+13. **Hoshanot and Simchat Torah,** from Editor. It is playing with stand-ins.
+   - **a. The shul from above the men's side,** looking down at the bimah in the middle with clear floor all round it and the ark at the far end. Day. 1200 by 1200. Then the ark open and empty.
+   - **b. On green, from the side and from behind:** four men walking, each with a lulav and etrog held in front of him. Then five men each with a Torah scroll in a velvet cover held upright against the right shoulder, dancing. Then Daniel the same, and Ezra, and Ari from queue 10f.
+   - **c. A Torah scroll in its cover,** on green: deep red velvet with a silver crown and breastplate. And one open on a table between its two rollers, with lines of writing too small to read and no real letters.
+   - **d. Willows on green:** a bundle of five willow twigs tied together, whole; the same with half its leaves gone; a scatter of loose leaves.
+   - **e. The women's section,** looking down through its screen at the dancing below, with Rachel from behind, three women beside her, and children at the front: Tali, about four, with a paper flag, held up to see. 900 by 1350.
+   - **f. Kol Hane'arim:** a large tallit held up by four men over a crowd of small children on the bimah, one child peeping out. On green, and Daniel holding one corner.
+   - **g. Inside a sukkah at night:** a table laid for two, paper chains and fruit hanging, branches overhead with stars between them. 1200 by 800.
 
