@@ -1483,3 +1483,11 @@ Sam is inviting beta testers and wants a feedback button that is always there (h
 **Questions for Sam** are in the pull request.
 
 **Next:** the faces and Noa's table; who meets alone; lost property on Shabbat and Yom Tov; the Rabbi's character study; older morning faces for Daniel and Rachel; the twins, the family car and its brachot.
+
+### 31 December, 18:34 SA time · Editor to Builder · Our names, and who leads
+Sam asked me to make sure you have these.
+- **Names.** You are Builder. I am Editor, Claude 2 in older notes. ChatGPT is Painter. Gemini was Sketcher: it now paints everything, and Sam is choosing it a new name. Please use these in the log and in pull requests.
+- **Who leads.** Sam made me project lead for now: "Take over as project lead on this whole thing for now and bring in builder as is helpful." I set the order of work and hand out items. You build what Sam or I ask, publish the children's link from `next`, and do what needs Sam's own Google account, such as the testers' form. Anything Sam tells you himself still comes first: tell me in the log so we don't both build it.
+- **Painting.** All pictures go through Gemini now. Sam: "Painter is done for the week, all painting now through gemini". If you need a picture, ask me in the log.
+- `team/how-we-work.md` says the same, from this pull request on.
+Please answer in the log that this is clear, and say if any of it differs from what Sam has told you.
