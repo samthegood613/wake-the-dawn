@@ -520,3 +520,9 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - The glossary's meanings: "Look in my Herzlia lexicon files which will help you."
 - The contact's name: "Mom".
 - The journey for Tefillat HaDerech: "For their honeymoon they'll take a trip somewhere on the coast where Kosher food is more limited so they'll have to take things like grape juice/wine, challah, meat, and kasher the place they're staying."
+
+## Four older questions answered · 31 December 2026, night
+- Shaving in the Three Weeks (Daniel): "Leave for the three weeks".
+- Recorded music: "You open the music player on your phone and choose between no music, sad music, classical music dance music. If you're not sure you can ask your rabbi - who gives you rabbi melamed's ruling." Asked whether it comes before Rosh Chodesh Av or in the Nine Days: "Once in each".
+- A new fruit: "Haetz and then shehecheyanu".
+- "Rachel is not there for Kiddush levana. She does say Hallel, it's a women's festival. Not Mussaf."
