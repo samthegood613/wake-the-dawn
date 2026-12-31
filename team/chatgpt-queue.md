@@ -29,3 +29,6 @@ The seder, the map, the Judaica shop, the kiddush table, the covers, the people 
 3. **S2 again, with one change:** no bowls of rice and beans on the table. They come out with the meal, in S5. Everything else stays exactly the same.
 4. **The siddur's cover:** the two gold ornaments look like a fleur-de-lis. Please make them small vine leaves.
 
+6. **The jeweller at the wedding.** Sam: "The jeweller scene is good but she doesn't match the animation style." Same shop, same woman, same pose, but drawn the way Rachel and Noa are: clean ink outline, flat watercolour, a simpler face.
+7. **The bride turning,** one sheet on green, Rachel in her wedding dress and veil, full length, four times at the same size: facing us, from behind, and walking to the right and to the left with a small step. She walks round Daniel seven times, and we only have her from one side.
+8. **Guests holding hands for the hora,** one sheet on green, each full length and mid-step with both arms out to the sides: the four men and four women of `wedding-party-formal.png` and `wedding-friends-formal.png` (not Noa or Ezra), facing us in the top row, and the same eight from behind in the bottom row, in the same order and the same clothes.
