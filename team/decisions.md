@@ -566,3 +566,4 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - "For the pot, the lid needs to come off. Do a proper illustration of me toivelling it so that someone can see how to actually do it."
 - "A lot of these chapters are too granular and speak to what we've dealt with already, that chapters should be more substantial. Work on what else can and should be grouped together as a unit."
 - Supper at Kim's: "With the Kim kosher I'm uneasy about it. He shouldn't ask someone who keeps kosher to just do it. Check if it's kosher and what they mean by that. If they ordered it in from a kosher caterer, that's different to if she looked up online how to do kosher in her non kosher kitchen. And you learn nothing from saying no to Sunday."
+- "several of these phone conversations end unresolved and that should never be the case."
