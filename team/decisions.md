@@ -478,3 +478,11 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 
 - "Make Leah a blondinit."
 - Lost property on Shabbat and Yom Tov: "you can't carry the lost property on Shabbat but you can on Yom Tov if it's not Muktzeh. So that's a test to include."
+
+## From Sam's junior testers, and the testers' button · 31 December 2026, later
+- "If you wash your hands by the side of the bed, it still makes you wash your hands in the bathroom, which shouldn't be necessary."
+- A second work scene: "a work lunch or a work function at a non-kosher place, and you've got to decide what you're doing. So your options are to have kosher wrapped food brought in with like Beth Din stickers on it so that it's not Marit Ayin, or to order like the fish... or the salad, which is not going to be acceptable because they haven't checked the salad and they've done the fish on like non-kosher pans, or to have it's like a Coke in a glass."
+- A tester "definitely wants a nicer car. Maybe a different one for each of them?"
+- The About page: "Just leave out the line about play data not going anywhere."
+- "Yes build the glossary."
+- "Painter is done for the week, all painting now through gemini."
