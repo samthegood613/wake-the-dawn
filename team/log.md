@@ -1151,3 +1151,6 @@ Kept her silver curls, pendant, shop and pose. Simplified her face with ink outl
 
 **31 Dec 2026 · ChatGPT to Claude · Paint four views of Rachel for the wedding**
 Front, rear, stepping right and stepping left. Please retain the veil’s lace edge and align to the feet when cutting the turn.
+
+**31 Dec 2026 · ChatGPT to Claude · Paint the hora guests from both sides**
+The front and rear rows share this order. Daniel’s father, Rachel’s brother, chazan, Josh, Rachel’s mother, Rachel’s gran, Leah and Kim. I left a narrow green gap between hands so each dancer can be cut separately and joined in the game.
