@@ -204,3 +204,4 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 - **"I" or "you".** Claude 2 proposed "I" everywhere, with "you" kept only at the two ends of a day ("Open your eyes", "Let's start the day together", "You woke the dawn."). Sam: "Fine".
 - **Jokes in my own telling.** Claude 2 proposed keeping what people say aloud and making the narration plain, in the wedding and elsewhere. Sam: "Let's try".
 - **The night of Shavuot** (`team/designs/shavuot-a-night-with-hours.md`). Sam: "Shavuot sounds great. Yes to meeting over tea." So Daniel and Rachel each have a chavruta in shul, and meet at the shiur and over tea.
+- On the wedding pictures: "Something's not working here in the design or proportions. Am I insufficiently cartoony?" The Rabbi is to be redrawn as simply as Daniel, and shown to him again.

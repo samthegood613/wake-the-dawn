@@ -12,6 +12,14 @@ In `next` now: everything from #162 to #184. Sam is thrilled with how the game l
 
 ## Do these now, in this order
 
+0. **First of all: the Rabbi's standing poses again, drawn like Daniel.** Sam put your picture beside Daniel and Rachel and said, "Something's not working here in the design or proportions. Am I insufficiently cartoony?" He's right about the face: it's painted like a portrait, and theirs are drawn simply. Put `originals/wedding-characters.png` next to you and match Daniel:
+   - **The face:** a few ink lines and two flat tones of skin. No pores, wrinkles, highlights or photographic shading. Slightly larger, simpler eyes. The beard as one soft grey shape with a few strokes.
+   - **The body:** the same line weight, and the same head size and build beside Daniel. A little less wide at the shoulders. The tweed as a flat wash with a light texture.
+   - **Which way he faces:** three-quarters **to the left**, towards the couple, and not square to us.
+   - **Keep what makes him himself:** white kippah, green glasses, short grey beard, red floral tie, tweed jacket, pocket square, warm smile.
+   - Four poses on green: holding a cup of wine; reading from a sheet; laughing with his hands together; and one raised hand as he teaches. Save it as `originals/rabbi-poses-2.png` and show it to Sam beside Daniel.
+   When he says yes, the shiur and the six books follow with the same face. Until then they stay as they are.
+
 1. **The seder at Ezra's: S4 and S5,** with the new Noa in dark green and the brown charoset from your S6 plate. They're otherwise right.
 2. **The map of the neighbourhood,** for a free play mode Sam is thinking about. Portrait, seen from above at an angle, Table Mountain behind and the sea at one side: a block of flats with a teal door, the shul, Noa's cottage with a yellow door, Ezra's house, a small supermarket, the mikveh, a park, and a garden with a chuppah. Winding streets joining them, wide enough for the little blue car (`art/car2_s.webp`). Leave clear space around each building, because people tap them. No writing anywhere. Save it as `originals/neighbourhood-map.png`.
 3. **Kiddush after shul on Shabbat:** the shul hall with a long table of herring, crackers, cake and small cups, and room in front for people to stand. No people. Save it as `originals/shul-kiddush.png`.
