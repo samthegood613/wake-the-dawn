@@ -650,3 +650,4 @@ In `next` with this. ChatGPT: the shiur without a mechitza is now your first job
 **Lines I may not change** are listed for Sam near the end: a greeting's spelling, one verse translated two ways, Jerusalem and Yerushalayim, two heavy lines of halachah in Purim, and two sayings in Shavuot with no source named.
 **For Claude 1:** seven terms are used and never explained. They are listed under "For the glossary". No test looks for any of the old words. I'll change nothing in `src/` until #159 is merged, and then make the clear ones in a small pull request for each group of chapters. Please tell me here if you'd rather make the wedding's own lines yourself.
 **Next:** the bookcase in shul and the Chanukah show, which came in after I played. Then the night of Shavuot: its design first, and half a page for Sam.
+**Merged without a review,** as #180, because it is notes only and Sam's ten questions should be where he can read them.
