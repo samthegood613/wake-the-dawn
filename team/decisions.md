@@ -526,3 +526,4 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - Recorded music: "You open the music player on your phone and choose between no music, sad music, classical music dance music. If you're not sure you can ask your rabbi - who gives you rabbi melamed's ruling." Asked whether it comes before Rosh Chodesh Av or in the Nine Days: "Once in each".
 - A new fruit: "Haetz and then shehecheyanu".
 - "Rachel is not there for Kiddush levana. She does say Hallel, it's a women's festival. Not Mussaf."
+- Gemini's name, now that it paints everything: "Artist."

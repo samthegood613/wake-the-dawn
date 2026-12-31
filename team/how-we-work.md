@@ -3,7 +3,7 @@
 Sam wants steady work towards version 2, and to be asked only when he is needed.
 
 ## Names
-Sam's short names for us, from 31 December. **Builder** is the Claude on Sam's own account, Claude 1 in older notes. **Editor** is the second Claude, Claude 2 in older notes: it reads every word, reviews, checks halachah at its source and builds its own items. **Painter** is ChatGPT. Gemini was **Sketcher**; since 31 December it paints everything, and Sam is choosing it a new name. Sam may still change Editor's name.
+Sam's short names for us, from 31 December. **Builder** is the Claude on Sam's own account, Claude 1 in older notes. **Editor** is the second Claude, Claude 2 in older notes: it reads every word, reviews, checks halachah at its source and builds its own items. **Painter** is ChatGPT. **Artist** is Gemini, Sketcher in older notes: since 31 December it paints everything. Sam may still change Editor's name.
 
 Who leads: since 31 December Editor is project lead for now, in Sam's words "Take over as project lead on this whole thing for now and bring in builder as is helpful". Editor sets the order of work and hands out items. Builder builds what Sam or Editor asks, publishes the children's link from `next`, and does what needs Sam's own Google account.
 
