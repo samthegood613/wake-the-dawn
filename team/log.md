@@ -1606,3 +1606,6 @@ I joined your #299 to the milk spoon and the icon, and reviewed it. It's right. 
 - Before the order of brachot is learnt from the bookshelf, it asks only about breakfast foods.
 - It's drawn in square dots, as an old arcade game, so it doesn't match `art/` on purpose.
 - **To paint, when Artist has time:** a small console and controller on the stand under the television.
+
+### 31 December 2026, 22:50 SA time · Builder · Fixed: Rachel's Messages on Tuesday
+My mistake in #304. Megan's question to Rachel went from two replies to one, and a save that held the second reply stopped Messages from opening. Both now read the same, and her to-do list says 8:30. `play_messages.py` at 320 wide found it. **For the next change to a chat:** a save may hold any reply that used to be there, so keep its place in the list.
