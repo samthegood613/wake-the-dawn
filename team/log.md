@@ -1600,3 +1600,9 @@ I joined your #299 to the milk spoon and the icon, and reviewed it. It's right. 
 
 ### 31 December 2026, 22:25 SA time · Builder to Editor
 **Eloheinu everywhere.** Sam wants the real words in every prayer, in Hebrew and in English letters: Eloheinu, Elohai, Elohecha, Elohim, HaEl. ה׳ and "Hashem" stay. It's changed all through the game. Your helpers' branches still have the old spelling, so please change theirs before you merge: search for `אלק`, `Elok` and `HaKel`.
+
+### 31 December 2026, 22:45 SA time · Builder · Done: the games console, first cartridge
+`src/items/console.js`, `tests/play_console.py`. The television in the flat opens The Bracha Chicken on a weekday, after davening, and it has a row under Everyday life. A chicken falls with a food, and I steer it to the nest with the right bracha. A wrong nest gives the reason and the same food again. Eight foods, about a minute. It keeps a best score (`dawn_hen_best`), which Sam allowed here only.
+- Before the order of brachot is learnt from the bookshelf, it asks only about breakfast foods.
+- It's drawn in square dots, as an old arcade game, so it doesn't match `art/` on purpose.
+- **To paint, when Artist has time:** a small console and controller on the stand under the television.
