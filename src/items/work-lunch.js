@@ -1,4 +1,5 @@
-/* a team lunch at a restaurant that isn't kosher. It comes after the work meeting.
+/* Sam, on Peninei Halacha, Kashrut 38:10 (avoid going into a restaurant that isn't kosher; abroad, at a meeting with non-Jews, one may be lenient when there is a need): "He's writing in Israel, we're all abroad. Make it that you suggest a kosher place but they are not available."
+   a team lunch at a restaurant that isn't kosher. It comes after the work meeting.
    Sam's ruling, the four choices: a sealed kosher meal brought in, double wrapped with the Beth Din's seal (yes);
    the restaurant's grilled fish (no); its salad (no); a cold drink in a glass (yes).
    Peninei Halacha, Kashrut, in Hebrew:
@@ -8,7 +9,7 @@
    33:11 non-kosher utensils aren't used for hot food; in a pressing need, clean ones may be used for cold food and drink, "cups for a cold drink".
    23:10 leaf vegetables are washed well and looked over before they're eaten.
    No bracha is shown here: it depends on what is in the meal. */
-const lunchMessage=['Megan · Team lunch','Team lunch today, one o’clock, at the restaurant round the corner. I know it isn’t a kosher place. Will you join us?',[['I’d love to. I’ll order in a kosher meal','Perfect. I’ll tell them you’re having it brought in.'],['Count me in. I’ll bring my own food','Great! It’ll be good to have you there.']]];
+const lunchMessage=['Megan · Team lunch','Team lunch today, one o’clock, at the restaurant round the corner. Will you join us?',[['Could we go to the kosher place instead?','I tried them first. They’re full today, so it has to be this one. Please still come. Shall I tell them you’re having a meal brought in?'],['Is the kosher place free? If not, I’ll have a meal sent','I asked them first, and they’re full today. Do that. It’ll be good to have you there.']]];
 /* it comes once the meeting has been lived, today or on an earlier day */
 const lunchOn=()=>S.day===2&&!!(F().work||LS.get('worked_'+S.who,0)||(F().chat||{}).lunch!=null);
 MISS.lunch=['A team lunch','At a restaurant, at one o’clock'];TAKES.lunch=60;STEPN.lunch='keeping kosher at a team lunch';
@@ -60,7 +61,7 @@ async function luDrink(gone){const at=(l,up)=>put('lu_drink',`<g style="transfor
  const g=$('#shul #lu_drink');g.style.transform='translate(-135px,-190px)';A.good(2);await wait(900);if(gone())return;for(let i=0;i<3;i++)A.noise(420,.12,.12,i*.22,.7,'lowpass',700);await wait(500);if(gone())return;g.style.transform='';at(.5)}
 
 async function atLunch(gone){S.t=Math.max(S.t,780);luRoom();
- await okay('Sipho and Leila have saved me a seat.','Coming along and being part of the team is good, and a normal part of working life.','Sit down');if(gone())return;
+ await okay('Sipho and Leila have saved me a seat.','I asked for the kosher place first, and it was full. This lunch is part of my work, so I’ve come, and I’ve had a kosher meal sent here.','Sit down');if(gone())return;
  let meal=0,drink=0,c='The waiter asks, “What can I get you?”',s='The kosher meal I ordered is waiting at the front.';
  for(;;){const q=await pickOne(c,s,[...(meal?[]:[['meal','Sealed meal'],['fish','Grilled fish'],['salad','Salad']]),...(drink?[]:[['cola','Cola']]),...(meal?[['done','Nothing else']]:[])]);if(gone())return;
   if(q==='fish'||q==='salad'){A.no();helped('lunch');s='The waiter doesn’t mind. I choose again.';c=q==='fish'?'Not the fish. It’s cooked on the restaurant’s pans and grill, used for food that isn’t kosher.':'Not the salad. Nobody here has checked the leaves for insects, and it’s made with the kitchen’s knives and boards.';continue}
