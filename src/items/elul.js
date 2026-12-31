@@ -62,17 +62,17 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
   on('[data-n]',b=>{if(i<4){$('#vw'+i).style.opacity=1;$('#vt').innerHTML=`${V[i][1]}<br>${V[i][2]}`;A.tone([262,294,330,392][i],.45,.07,0,'triangle');if(++i===4)b.textContent='Close the siddur'}else{$('#panel').innerHTML='';A.page();f(1)}})}));if(gone())return;
 
  /* ======== 2. Who have I hurt this year? (5:4 and 5:5) ======== */
- const WHO={mum:['Mom','I was short with her on the phone.'],pal:[pal,`I borrowed R200, and never gave it back.`],talk:[other,`I said something about ${him} behind ${him==='her'?'her':'his'} back.`]},KEYS=['mum','pal','talk'];
+ const WHO={mum:['Imma','I was short with her on the phone.'],pal:[pal,`I borrowed R200, and never gave it back.`],talk:[other,`I said something about ${him} behind ${him==='her'?'her':'his'} back.`]},KEYS=['mum','pal','talk'];
  const book1=()=>room('',notebookS(KEYS.map(k=>[WHO[k][0],o.asked[k]])),600,540,440,330);
 
- /* ---- Mom: I go myself (5:5), and I name it (5:5) ---- */
- const MUM=[['any','“Mom, I’m sorry for anything I’ve done.”',0,'That doesn’t say what I did. I name it.'],['name','“I’m sorry I was short with you. Please forgive me.”'],['but','“Sorry, but you did phone at a bad time.”',0,'That’s about what she did. I’m asking about what I did.']],
+ /* ---- Imma: I go myself (5:5), and I name it (5:5) ---- */
+ const MUM=[['any','“Imma, I’m sorry for anything I’ve done.”',0,'That doesn’t say what I did. I name it.'],['name','“I’m sorry I was short with you. Please forgive me.”'],['but','“Sorry, but you did phone at a bad time.”',0,'That’s about what she did. I’m asking about what I did.']],
   HERS='Oh, my love. I did wonder what was wrong. Of course I forgive you.';
  const goMum=async night=>{
-  if(night){const L=shuffle(MUM);await ask('I find Mom on the way out. What do I say?','',L.map(m=>[m[0],m[1]]),'name',{any:MUM[0][3],but:MUM[2][3]});if(gone())return;
-   await okay(`Mom: “${HERS}”`,'','Kiss her goodnight')}
-  else{await ask('Mom lives across town. How will she hear it?','',shuffle([['me','From me'],['sis','I’ll ask someone else to tell her']]),'me',{sis:'It’s best to ask myself. Someone can go for me if I’m too ashamed, or if she’d take it better from them.'});if(gone())return;
-   A.tone(880,.12,.08);cap('');await chatWith('Mom',['M','#b8674b'],'Hello, my love. How are you?',[{th:'What do I write?',o:shuffle(MUM).map(m=>m[2]===0?[m[1].slice(1,-1),0,m[3]]:[m[1].slice(1,-1),HERS])}],'Put my phone down')}
+  if(night){const L=shuffle(MUM);await ask('I find Imma on the way out. What do I say?','',L.map(m=>[m[0],m[1]]),'name',{any:MUM[0][3],but:MUM[2][3]});if(gone())return;
+   await okay(`Imma: “${HERS}”`,'','Kiss her goodnight')}
+  else{await ask('Imma lives across town. How will she hear it?','',shuffle([['me','From me'],['sis','I’ll ask someone else to tell her']]),'me',{sis:'It’s best to ask myself. Someone can go for me if I’m too ashamed, or if she’d take it better from them.'});if(gone())return;
+   A.tone(880,.12,.08);cap('');await chatWith('Imma',['I','#b8674b'],'Hello, my love. How are you?',[{th:'What do I write?',o:shuffle(MUM).map(m=>m[2]===0?[m[1].slice(1,-1),0,m[3]]:[m[1].slice(1,-1),HERS])}],'Put my phone down')}
   if(gone())return;o.asked.mum=1;A.good(3)};
 
  /* ---- the friend: the money first (5:4), then the words (5:5), and if not yet, three more times with three people (5:5) ---- */
