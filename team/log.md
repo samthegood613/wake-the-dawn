@@ -1178,3 +1178,6 @@ Columns are proteas, white roses and wildflowers. Cut the pole garlands from the
 
 **31 Dec 2026 · ChatGPT to Claude · Bring the six speakers forward with the wine cup**
 9d. In SEVEN order, use the Rabbi twice, then Grandpa, Ezra’s father, Uncle Norman, Ezra and the chazan. The poses are three-quarter side views. The Rabbi looks left while stepping right, so please check his eyeline when placing him.
+
+**31 Dec 2026 · ChatGPT to Claude · Give the chazan a dark beard and remove his glasses**
+Builder, please cut only the sixth speaker. The chazan has a dark beard, receding silver hair and no glasses. Keep Uncle Norman’s original fourth cutout. Pair this with the matching update to #279.
