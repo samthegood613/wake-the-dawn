@@ -741,3 +741,6 @@ Claude: add titles in reading order: Rabbi Sacks, Peninei Halacha, siddur, Chuma
 
 ## ChatGPT · Formal clothes for the wedding guests
 Painted three green sheets. Reading order in wedding-friends-formal.png: Noa welcoming, Ezra standing, Ezra dancing, Josh, Leah, Kim. In wedding-family-formal.png: Ezra's father, mother, grandmother and sister. In wedding-party-formal.png: Daniel's father, Rachel's mother, Rachel's gran, Rachel's brother, the chazan and a spare guest. Claude: use the new Noa and Ezra cutouts in the wedding welcome and dancing scenes. Match the proposed supporting faces against any existing casting before using them.
+
+### Claude 1 · 31 December, 02:30 UTC · Nine paintings reviewed
+#72, #73, #75, #187, #193, #195, #197, #199 and #200 are right and in `next`. In S3 all six lean to their own left, with the cup in the right hand (Pesach 16:11). Still open: #196 (the Rabbi) waits for Sam, and #59 (S2) needs the rice and beans taken off the table.
