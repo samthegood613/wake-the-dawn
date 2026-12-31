@@ -21,7 +21,8 @@ const shadeW=(x,y,r)=>`<ellipse cx="${x}" cy="${y-3}" rx="${r}" ry="${r*.15}" fi
 /* the guests stand, and I see them from the back. Women on the left, men on the right */
 /* no tallit at a wedding, and the men who come are in a dark jacket or a plain one */
 const guestW=(w,i,x,y,h)=>figW('g'+w+i%4,x,y,h*.97,0);
-const guestsW=()=>[[1135,330,[60,165,272],[628,735,842]],[1310,430,[10,150],[750,890]]].map(([y,h,a,b],r)=>a.map((x,i)=>guestW('w',r*3+i,x,y+i%2*8,h)).join('')+b.map((x,i)=>guestW('m',r*3+i,x,y+i%2*8,h)).join('')).join('');
+/* whoever is nearer to us is bigger: the guests at the two sides, seen over their shoulders */
+const guestsW=()=>[['w',0,215,1120,500],['w',3,88,1150,520],['m',0,800,1120,500],['m',1,915,1155,520],['w',2,20,1335,640],['m',3,905,1345,650]].map(q=>guestW(...q)).join('');
 const FLW={p:['Proteas','#d9788a','#8c3b52'],r:['White roses','#fffaf0','#c9b98f'],w:['Wild flowers','#8d7cc9','#e0a63c']};
 const petalsW=(f,n=34)=>`<g class="ptw" aria-hidden="true">${[...Array(n)].map((_,i)=>`<ellipse cx="${(i*137)%900}" cy="-20" rx="9" ry="5.5" fill="${FLW[f][1+i%2]}" stroke="#5a3a3a55" stroke-width="1" style="animation-delay:-${((i*.37)%4).toFixed(2)}s;animation-duration:${3+i%4*.6}s"/>`).join('')}</g>`;
 /* seven lights along the canopy. One is lit for each circle, and later for each bracha */
@@ -54,7 +55,7 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
   /* the garden. mid is drawn under the canopy, and top over everyone */
   garden=(t,mid,{crowd=1,lamps=0,z=[450,790,900],top=''}={})=>{S.t=t;view('chup',450,lampsW(lamps)+mid+(crowd?guestsW():'')+top);Z=z;if(crowd)dressAll();shulFit()},
   /* the Rabbi is Sam */
-  rabbiW=(n='rb_cup')=>shadeW(655,917,48)+figW(n,655,917,372,0),
+  rabbiW=(n='rb_cup')=>shadeW(668,907,46)+figW(n,668,905,356,0),
   pair=(v=1,x2='',rb='rb_cup')=>rabbiW(rb)+shadeW(385,935,60)+shadeW(520,935,42)+figW(v?'wd_wv':'wd_w',385,935,372,0)+figW('wd_m',520,935,385,0)+x2;
  a=await pickUp('wed','I stopped halfway through the wedding.',a);if(gone())return;
 
@@ -153,10 +154,10 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
  /* ---- the dancing: men with him, women with her, on two sides of the flowers ---- */
 /* the flowers run down the middle of the hall: women on the left, men on the right, and each side can see the other */
  const bride=S.who==='w',shd=(x,y,r)=>`<ellipse cx="${x}" cy="${y-3}" rx="${r}" ry="${r*.15}" fill="#4a230c" opacity=".34"/>`,
-  ring=(w,x0)=>`<g class="rnd">${[0,1,2].map(i=>`<g class="bbw" style="animation-delay:${i*.13}s">${guestW(w,i+(w==='m'),x0+i*150,1335+(i%2)*14,410)}</g>`).join('')}</g>`,
-  chairW=(n,x)=>`<g class="chw">${figW(n,x,1010,500,0)}</g>`,
+  ring=(w,x0)=>`<g class="rnd">${[0,1,2].map(i=>`<g class="bbw" style="animation-delay:${i*.13}s">${guestW(w,i+(w==='m'),x0+i*172,1505+(i%2)*22,610)}</g>`).join('')}</g>`,
+  chairW=(n,x)=>`<g class="chw">${figW(n,x,960,395,0)}</g>`,
   side=(me,cls,up,n,x,f,fx)=>up?`<g class="bbw">${shd(fx,900,60)}${figW(f,fx,900,330,0)}</g>`+chairW(n==='dn_w'?'ch_w':'ch_m',x):`${shd(fx,985,70)}<g class="${me?cls:'swy'} b2">${figW(f,fx,985,385,0)}</g>${shd(x,1045,85)}<g class="${me?cls:'swy'}">${figW(n,x,1045,405,0)}</g>`,
-  dance=(cls,up)=>{S.t=1210;view('hall',450,'<rect width="900" height="1350" fill="#2a1430" opacity=".2"/>'+`<g class="bbw">${shd(655,800,42)}${figW('rb_laugh',655,800,285,0)}</g>`+side(bride,cls,up,'dn_w',bride?200:170,'dn_n',bride?345:330)+side(!bride,cls,up,'dn_m',bride?740:715,'dn_e',bride?580:560)+ring('w',45)+ring('m',555)+petalsW(o.fl,16));Z=bride?[340,850,1000]:[560,850,1000];dressAll();shulFit()};
+  dance=(cls,up)=>{S.t=1210;view('hall',450,'<rect width="900" height="1350" fill="#2a1430" opacity=".2"/>'+`<g class="bbw">${shd(655,800,42)}${figW('rb_laugh',655,800,285,0)}</g>`+side(bride,cls,up,'dn_w',bride?200:170,'dn_n',bride?345:330)+side(!bride,cls,up,'dn_m',bride?740:715,'dn_e',bride?580:560)+ring('w',20)+ring('m',545)+petalsW(o.fl,16));Z=bride?[340,850,1000]:[560,850,1000];dressAll();shulFit()};
  await next(()=>dance('swy',0));if(gone())return;A.hora();const D={spin:'Spin',jump:'Jump',chair:'Up on a chair!'},did=[];let c=W?'The women pull me into their circle, and Noa takes my hands.':'The men pull me into their circle, and Ezra takes my hands.',s='Making us happy is their mitzvah, and they’re very good at it.';
  while(did.length<3){q=await under(c,s,Object.entries(D).filter(([k])=>!did.includes(k)));if(gone())return;did.push(q);if(!rewinding()){dance({spin:'spw',jump:'jpw',chair:''}[q],q==='chair');A.hora()}
   c=q==='spin'?(W?'Round and round! My veil flies out behind me.':'Round and round! I’m holding on to my kippah.'):q==='jump'?(W?'Noa jumps higher than anyone. Her shoe nearly comes off.':'Ezra jumps higher than anyone. His shoe nearly comes off.'):`They lift me up, and over the flowers I can see ${W?'Daniel on his chair':'Rachel on her chair'}.`;s=q==='chair'?'We wave. Then we both hold on very tightly.':''}
