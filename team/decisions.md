@@ -430,3 +430,12 @@ Typed by Sam, in his words, against the numbered list in the log.
 
 ## The bear's pages · 31 December
 Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikaron-album-pages.png`) are right for Yom HaShoah: "Yes."
+
+## Painting with Gemini, and the family's extras · 31 December 2026
+- Sam on who paints while ChatGPT is short of usage: "Let's do gemini, I started with it and think nano banana is actually great".
+- On the test picture of Daniel in a tallit: "Tzitzit in front need to be more distinctly from the corners", and "Draping length etc are correct".
+- Shema: "they cover both eyes with the right hand". He sent a photograph of the hand, and allowed it to be used as the painter's reference.
+- Gelt: "The gelt is supposed to be part of the game mechanics. You gain and lose it as you play dreidel".
+- "The gelt, doughnut baking etc, those are all the semi open world optional extras, not the main learning of the game".
+- Under the chuppah, for Daniel: "more options. Daven for the marriage. Thanks to Hashem for this moment. Etc".
+

@@ -40,6 +40,7 @@ Updated by ChatGPT, 30 December 2026.
 - "Say" is gold only on Monday, when there is something to say.
 
 ## The chagim (30 December, `claude/chagim`)
+- At home, Shema begins with covering my eyes myself (`shemaEyes` in `src/game.js`). While the Chanukah lights burn I can make doughnuts by hand and play dreidel for gelt, which I keep from night to night. Mom's photo arrives in her thread when I ask for it. These three are extras: nothing waits for them.
 - The title screen has "The chagim". Five are built: Chanukah, any of the eight nights, and the night before Pesach, by candle or electric torch (`src/items/chagim.js`), Purim (`src/items/purim.js`), the whole Omer period (`src/items/omer.js`: what I choose marks the calendar, and I can go back to four of its days), and a seder as a guest of Ezra's Sephardi family (`src/items/seder.js`).
 - Each is learnt from a book first, once, and then played. They never touch the morning's save.
 - The chanukiah, dreidel and fire are drawn in code until they are painted.

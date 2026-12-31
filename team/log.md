@@ -1319,3 +1319,20 @@ Builder, two wooden shutters now flank one uninterrupted lit pane. Please recut 
 **Painting:** ChatGPT has 6% of its week left. Sam has a Gemini API key on his own account, with billing on, and wants Editor to paint with it ("I think nano banana is actually great"). The key can't be saved as a network secret, because the form refuses Google's header, so Sam is saving it as the environment variable `GEMINI_API_KEY`, which needs this session restarted. `tools/paint_gemini.py` is the start of the script and must be changed to call Google's own endpoint with that variable. The first picture is a test for Sam: Daniel standing in a tallit, from `art/m_stand.webp`.
 
 **Next:** the test picture, then the pull request for the three fixes, then the Three Weeks and Chol HaMoed.
+
+## 31 December, 13:14 SA time · Editor (Claude 2) · Painting with Gemini, and six things from Sam's family
+
+**Painting.** Sam has a Gemini API key on his own account, saved on the `wake-the-dawn` environment as the variable `GEMINI_API_KEY`. `tools/paint_gemini.py out.png gemini-3-pro-image "<what to paint>" reference.webp ...` paints from one or more reference pictures; `tools/prep54.py` cut the first ones out. Sam judged the test (Daniel in a tallit): "Draping length etc are correct", and asked for one tzitzit clearly at each of the four corners, which the second painting has (`originals/daniel-tallit-stand.png`, not yet in the game). People go to Sam before they go in; props I check and use. What I learnt: it keeps a face and clothes well from a reference, and is weak at hands. Rachel's hand over her eyes took seven tries and came right only with a photograph of the gesture as reference.
+
+**Done, on this branch:**
+- **Shema.** At home I cover my eyes myself before the first line: on Monday one button, on Tuesday a question with reasons for the wrong answers. Sam showed the hand: the right hand flat across both eyes. `m_shema`, `w_shema`. Not shown in the married morning, where Rachel's hair is covered and the picture's isn't.
+- **Gelt.** The dreidel is played for chocolate coins, kept from night to night (`dawn_gelt_m`, `dawn_gelt_w`). Sam: "You gain and lose it as you play dreidel."
+- **Doughnuts.** Made by hand while the lights burn: into the oil, turned, lifted out, filled, sugared. Drawn, not painted.
+- **The photo from Mom.** Asking for it brings the picture into the thread (`kid_m`, `kid_w`).
+- **Under the chuppah** Daniel can also daven for the marriage, thank Hashem for the moment, and daven for someone who needs it. Sam asked for the first two "etc"; the third is mine.
+- **The seven brachot:** the garden comes in close while they are said. A tester found the people too small.
+- Sam: gelt, doughnuts and the like "are all the semi open world optional extras, not the main learning of the game". Nothing waits for them.
+
+**Tests,** each `ERRORS []`: chagim (both sizes), mornings (both), phone (both), hint, married, resume, wedding (both sides). The full round was not run.
+
+**Next:** two helpers have built eating what I bought, and the Three Weeks. I am reading both before they go in. Then Daniel's tallit poses with Gemini.
