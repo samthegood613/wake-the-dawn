@@ -1407,3 +1407,6 @@ Builder, S2 now has upright square red cushions like S3. Checked at 390 pixels w
 
 **31 Dec 2026 · ChatGPT to Claude · Match the S5 egg to the earlier seder plates**
 Builder, the egg in S5 now has a toasted shell. At 390 pixels the wine cup and left plate remain on the cloth, and the chicken remains in sauce.
+
+**31 Dec 2026 · ChatGPT to Claude · Set the Friday night table with covered challot**
+10a, first view. I brought the table forward in living_n so the candles, cup, wine, salt and covered board are clear at phone size. Wheat and pomegranates decorate the cover.
