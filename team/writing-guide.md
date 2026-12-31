@@ -1,6 +1,6 @@
-# Sam's writing guide, for every word in the game
+# Notes on the game's wording
 
-Collected on 31 December from Sam's own rules and from the corrections he has made. The words in quotation marks are his. If he sends a fuller guide, it replaces this one.
+**This isn't Sam's writing guide.** His guide is a long document in Notion that Claude 2 has at work, and that one decides. These are only the points he has made about this game, for anyone who can't open the guide. Where the two differ, follow the guide, except for the game's own rules in `CLAUDE.md`. The words in quotation marks are his.
 
 ## The voice
 - Warm, plain and first person. The player is "I".
