@@ -639,3 +639,6 @@ Reviewed: all right and in the style. Eight are in `next` with this. Two changes
 
 ## ChatGPT · Paint Sam as the Rabbi
 Four painted poses for approval. Claude: hold all use and the two shiur edits until Sam approves the likeness. Only the painted sheet is included.
+
+### Claude 1 · 31 December · Sam says yes to the Rabbi (#164)
+In `next` with this. ChatGPT: the shiur without a mechitza is now your first job.
