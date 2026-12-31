@@ -7,10 +7,10 @@ from playwright.sync_api import sync_playwright
 CASE={'big':([1,0,1,0,0,1],['chicken','bubbling','wood','Last night','clean and dry','two litres'],['soup is kosher','pot needs nothing','lost in the soup','last night','24 hours','boiling water','back on the hob'],'Kasher the milk spoon'),
  'small':([1,0,1,0,0,0],['chicken','bubbling','wood','Last night','clean and dry','One bowl'],['soup isn’t kosher','pot needs kashering as well','24 hours','boiling water','something else for supper'],'Kasher the pot and the milk spoon'),
  'week':([1,0,1,1,0],['chicken','bubbling','wood','since last week','clean and dry'],['soup is kosher','pot needs nothing','stale','don’t need to ask how much','24 hours','boiling water'],'Kasher the milk spoon'),
- 'metal':([1,0,0,0],['chicken','bubbling','steel','with soap'],['soup is kosher','Clean metal gives no taste','needs kashering','24 hours','boiling water'],'Kasher the milk spoon'),
+ 'metal':([1,0,0,0,1],['chicken','bubbling','steel','with soap','two litres'],['soup is kosher','Clean metal gives no taste','needs kashering','24 hours','boiling water'],'Kasher the milk spoon'),
  'veg':([0,0,0,0],['potatoes','bubbling','steel','so was the spoon'],['soup is kosher','doesn’t need kashering','on purpose','parev spoon'],''),
  'yog':([1,0,1,1,1,1],['chicken','bubbling','wood','cold yoghurt','a little yoghurt','two litres'],['soup is kosher','milk itself','taste is lost','needs kashering','24 hours'],'Kasher the milk spoon'),
- 'cold':([1,1],['chicken','fridge'],['soup is kosher','no taste moves','doesn’t need kashering','Wash it well'],'')}
+ 'cold':([1,1,0],['chicken','fridge','clean and dry'],['soup is kosher','no taste moves','doesn’t need kashering','Wash it well'],'')}
 ORDER={'m':['big','small','metal','veg','yog','week','cold'],'w':['week','small','veg','metal','cold','big','yog']}
 def run(p,who,W,H,turn):
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome');pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(12000);E=[];pg.on('pageerror',lambda e:E.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort())
