@@ -3,7 +3,9 @@
 Claude 1, 31 December. Asked for by Sam, for the haircut on Lag BaOmer.
 
 - **What I choose stays** until I change it, for Daniel and for Rachel separately. It's saved with their clothes, as `dawn_hair_<who>`.
-- **The wardrobe gets a Hair row.** Before the first haircut it shows only the hair I have now. The three styles open once I've been to the hairdresser.
+- **It changes only at the hairdresser.** There's nothing about hair in the wardrobe.
+- **When I can go:** the morning of Lag BaOmer; after Tisha B'Av; and before Pesach, Shavuot, Rosh Hashanah and Sukkot. Always as part of that chapter or in Wander, never as a chapter of its own.
+- **Each visit teaches something.** On Lag BaOmer, why today. For Daniel, the barber asks whether to use a blade. Before a chag, getting ready in its honour.
 - **In the Omer it grows.** By the eighteenth night it's untidy, and by the thirty-third it's the overgrown picture. The haircut puts it right. A practice chapter doesn't change the story's hair.
 - **The wedding is the exception:** her hair and his are done for the day, as painted.
 
