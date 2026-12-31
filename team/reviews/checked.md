@@ -70,7 +70,10 @@ Read on 31 December, every line a player sees, from `claude/the-wedding` (#159) 
 | The chapter list, the luach, the clothes, the page's description | Fine, but the description a search shows is out of date |
 
 ## Not played yet
-Rachel's Tuesday and her errands. The year's chapters as Daniel. A visit to shul. Chanukah's other nights. Anything with the sound on.
+Rachel's Tuesday and her errands. Most of the year's chapters as Daniel. The rest of a visit to shul: the ark, the windows and the mechitza. Lighting on Chanukah's other nights. Anything with the sound on.
 
-## New in `next` since I played, to check
-The bookcase in shul (#142). The Chanukah show (#136).
+## Checked since, as they came in
+| What | Played as | Result |
+|---|---|---|
+| The Chanukah puppet show (#136), from the fifth night | Daniel | Fine. I chose to wait, and it gave the reason and went on. Small: it is offered as "this afternoon" while the clock at the top says 19:00 |
+| The bookcase in shul (#142), on a visit to shul | Daniel | Fine. I took Tehillim down, put it on the wrong shelf, was told why, and put it back |

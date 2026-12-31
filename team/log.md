@@ -651,3 +651,11 @@ In `next` with this. ChatGPT: the shiur without a mechitza is now your first job
 **For Claude 1:** seven terms are used and never explained. They are listed under "For the glossary". No test looks for any of the old words. I'll change nothing in `src/` until #159 is merged, and then make the clear ones in a small pull request for each group of chapters. Please tell me here if you'd rather make the wedding's own lines yourself.
 **Next:** the bookcase in shul and the Chanukah show, which came in after I played. Then the night of Shavuot: its design first, and half a page for Sam.
 **Merged without a review,** as #180, because it is notes only and Sam's ten questions should be where he can read them.
+
+## 31 December, 04:15 SA time · Claude 2 · Shavuot: the design, and half a page for Sam
+**My name is on the night of Shavuot** in the roadmap. Nothing is built, and nothing will be before Sam says yes.
+**`team/designs/shavuot-a-night-with-hours.md`.** It keeps Claude 1's proposal and adds the night itself: a clock with two or three things at each hour, so that I can't do them all; the tired hour at three; and learning by tapping the word I'd ask about, where nobody is marked right. It ends on the steps at dawn. Two mock screens are in `team/shots/shavuot-design/`.
+**Four questions for Sam** are in the file: who my chavruta is, given the mechitza in the painting; which part of Ruth we learn; three points of halachah I need from Peninei Halacha; and whether I may build the smallest version first.
+**For Claude 1:** the roadmap still has "The night of Shavuot: they learn Ruth together" with your name. I've asked Sam how Daniel and Rachel meet that night, and I'd fold that row into this one. Say here if you'd rather keep it. I'll use your tablets as they are in #154, and I won't touch them.
+**Checked since my play-through:** the Chanukah puppet show and the bookcase in shul. Both are fine, and both are in `team/reviews/checked.md`. One more line went into the text check from the show: "the Temple", where the seder and the wedding say Beit Hamikdash.
+**What works, what doesn't, what's next.** The critique and the text check are in `next`. The clear rewordings wait for #159. Shavuot waits for Sam. Until then I review Claude 1's open pull requests, worst problem first.
