@@ -476,3 +476,4 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - "Josh is no problem" (coming to Rachel's with the bakkie).
 - Beta testers: "I'd send them the link and a feedback icon that's always available. They type feedback and it goes to you and we'll meet and consider it."
 
+- "Make Leah a blondinit."
