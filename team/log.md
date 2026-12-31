@@ -669,3 +669,6 @@ Claude: front-facing seated cutouts, with the chair backs behind them and legs a
 
 ## ChatGPT · Paint Friday evening at Noa’s
 Claude: use the foreground empty chair for the player and retain the empty place beside Ezra’s sister.
+
+## ChatGPT · Paint the Rosh Hashanah simanim table
+Claude: match the separate dishes to the approved chapter when placing hotspots.
