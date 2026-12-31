@@ -76,7 +76,7 @@ async function teaTime(){let drink='';const my=++run,gone=()=>my!==run,m=mem(),D
  easel(1200,800,330,roomPic('living',''));cap('');clk();A.buzz();
  await chatWith('Noa',AV.friend,D?'I’ve found the kettle and my cups! I’m making dough for Shabbat, and Leah and Josh are coming. Will you come too, this afternoon?':'I’ve found the kettle and my cups! I’m making dough for Shabbat. Will you come this afternoon?',[{th:'',o:[['I’d love to','I’ll put the kettle on.'],['Yes please. Shall I bring something?','Only yourself. I’ll put the kettle on.']]}],'Go to Noa');if(gone())return;
  S.t=1005;hall(1);clk();A.latch();
- if(m.mez){put('noa',N(1,385,640,600)+TP('ok',596,560,140,150,'The mezuzah I put up'));let q=pickOne('Noa: “Come in! Look, it’s still there.”','I touch the mezuzah and kiss my fingers.',[['ok','Touch the mezuzah',1]]);lookAt(450,860,1000);await q;if(gone())return;put('noa',N(3,420,640,600));A.good(3);await okay('Noa: “I think of you when I come home.”','','Go in');if(gone())return}
+ if(m.mez){put('noa',N(1,385,640,600)+TP('ok',596,560,140,150,'The mezuzah I put up'));let q=pickOne('Noa: “Come in! Look, it’s still there.”','I touch the mezuzah and kiss my fingers.',[['ok','Touch the mezuzah',1]]);lookAt(450,860,1000);await q;if(gone())return;put('noa',N(3,420,640,600));A.good(3);await okay('','','Go in');if(gone())return}
  else{await okay('Noa: “Come in! Mind the boxes.”','“My mezuzot are still in their box. When you have a morning, will you help me put them up?”','I’d like that');if(gone())return}
  /* Daniel and Noa meet with friends. Sam */
  if(D){await okay('Leah and Josh are already in the kitchen.','Josh: “Good, another pair of hands.”','Wash my hands and help');if(gone())return}
@@ -142,7 +142,7 @@ async function teaTime(){let drink='';const my=++run,gone=()=>my!==run,m=mem(),D
  /* chicken is waited after like meat (Kashrut 26:2); my family's hours, counted in full by the clock (26:3) */
  S.t=1040;A.cloth();
  /* someone there to remind me, so I may eat before Mincha (Tefila 24:6) */
- table(1,1);await okay('Noa: “While it rises: tea with milk? And I’ve made cheesecake.”',D?'“Eat something. I’ll remind you about Mincha.”':'It smells wonderful.','Think about lunch');if(gone())return;
+ table(1,1);await okay('Noa: “While it rises: tea with milk? And I’ve made cheesecake.”',D?'“Eat something. I’ll remind you about Mincha.”':'','Think about lunch');if(gone())return;
  /* first what we do at home: said once, kept, and said back the next time */
  let fam=LS.get('wait_'+S.who,0);table(1,1);
  if(TN_CUSTOMS.includes(fam))await okay(`In my family we wait ${fam} hours after meat before milk.`,'','Look at the clock');
@@ -158,7 +158,7 @@ async function teaTime(){let drink='';const my=++run,gone=()=>my!==run,m=mem(),D
  /* tea, and the bracha before it */
  table(may,1);const t=await pickOne('Noa: “Which tea?”','',[['roo','Rooibos'],['mint','Mint from the garden']]);if(gone())return;drink=t;const same=m.tea===t;remember('tea',t);
  const served=(cake=may)=>table(cake,0,1,may&&t==='roo'?milk:'');
- served();A.pour();await okay((same?'Noa: “The same as last time.” ':'')+(t==='roo'?(may?'Noa pours the rooibos, with a splash of milk.':'Noa pours the rooibos, black. It smells like home.'):'Noa picks a few mint leaves and pours the water over them.'),may?'The cheesecake has a thin base. Its bracha is Shehakol too.':'','Say Shehakol');if(gone())return;
+ served();A.pour();await okay((same?'Noa: “The same as last time.” ':'')+(t==='roo'?(may?'Noa pours the rooibos, with a splash of milk.':'Noa pours the rooibos, black.'):'Noa picks a few mint leaves and pours the water over them.'),may?'The cheesecake has a thin base. Its bracha is Shehakol too.':'','Say Shehakol');if(gone())return;
  /* cheese is Shehakol (Berakhot 8:3); one bracha covers what else of its kind I have in mind (9:5). The cake is the food, so I hold it */
  await sayIt('shehakol');if(gone())return;
  /* afterwards Borei Nefashot for the cheesecake, and nothing more for tea that was sipped (Sam, 31 December) */
@@ -180,6 +180,6 @@ async function teaTime(){let drink='';const my=++run,gone=()=>my!==run,m=mem(),D
   cap('');await sayIt('tnMincha');if(gone())return;
   kit();await okay('I finish Mincha with the sun still up.','','Say goodbye');if(gone())return}
 
- hall(1);clk();const out=[m.mez?'My mezuzah is in her doorway.':'Her mezuzot are waiting for a morning.',`I took challah from her dough, ${o.br?'with':'without'} a bracha.`,may?'My wait after chicken was over, so I had cheesecake.':`After my chicken, milk waits until ${tn_hm(free)}.`,...(D?['I davened Mincha before sunset.']:[]),'I’m invited for a Friday evening.'];
+ hall(1);clk();const out=[m.mez?'My mezuzah is in her doorway.':'Her mezuzot are still in their box.',`I took challah from her dough, ${o.br?'with':'without'} a bracha.`,may?'My wait after chicken was over, so I had cheesecake.':`After my chicken, milk waits until ${tn_hm(free)}.`,...(D?['I davened Mincha before sunset.']:[]),'I’m invited for a Friday evening.'];
  yearEnd('Tea with Noa',out,'Have tea again',()=>teaAt(S.who))}
 function teaAt(who,tale){run++;S=fresh(who,2);S.yr='tea';S.tale=tale;S.pose='up';F().dressed=1;busy=false;tx=null;clearHint();$('#title').classList.remove('on');$('#lids').className='open';teaTime()}

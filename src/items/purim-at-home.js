@@ -16,7 +16,7 @@ async function beforePurim(gone){const P=S.pu={book:'shul'},did={},n=S.who+'_sta
  let c='It’s five o’clock, and I’m still fasting. Today is the Fast of Esther.',s='Purim starts tonight. What shall I get ready?';
  for(;;){flat();const p=under(c,s,[...ALL.filter(q=>!did[q[0]]),['go','Go to shul',1]]);$$('#panel .list').forEach(e=>e.classList.add('g2'));
   const q=await p;if(gone())return P;s='';if(q==='go')return P;did[q]=1;S.t+=20;
-  if(q==='crown'){P.crown=1;flat(660,540,460);A.good(3);c='My crown is a little crooked. I like it.'}
+  if(q==='crown'){P.crown=1;flat(660,540,460);A.good(3);c=''}
   if(q==='tv'){await onTelevision('There’s a puppet show for Purim.',estherShow,'Not now',gone,'');if(gone())return P;c=S.tv?'Now I know how the story starts.':'Maybe another time.'}
   if(q==='book'){flat(406,330,420);P.book=await pickOne('My own Megillah is on the shelf.','There are copies in shul too.',[['mine','Take my own'],['shul','Borrow one in shul']]);if(gone())return P;c=P.book==='mine'?'My Megillah is in my bag.':'I’ll take one from the shelf in shul.'}
   if(q==='noise'){flat(430,480,460);const g=await pickOne('What shall I shake when I hear Haman’s name?','',[['grag','My gragger'],['pasta','A box of pasta, to give away tomorrow']]);if(gone())return P;P.pasta=g==='pasta';shakeIt(P.pasta);c=P.pasta?'That’s loud enough.':'It still works.'}

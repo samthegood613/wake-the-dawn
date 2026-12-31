@@ -30,7 +30,7 @@ const LEARN={
   await okay('“They’ll be read from the Torah in the morning,” my chavruta says.','')}},
  avot:{n:'Pirkei Avot',did:'the first mishnah of Pirkei Avot',go:async gone=>{
   await leaf('Pirkei Avot 1:1','From Sinai to us','מֹשֶׁה קִבֵּל תּוֹרָה מִסִּינַי, וּמְסָרָהּ לִיהוֹשֻׁעַ','“Moshe received the Torah from Sinai, and passed it on to Yehoshua.”','Who came next?');if(gone())return;
-  await passOn();if(gone())return;await okay('“And teachers have passed it on ever since,” my chavruta says.','I think of someone who taught me.')}}};
+  await passOn();if(gone())return;await okay('“And teachers have passed it on ever since,” my chavruta says.')}}};
 /* one sitting: my chavruta reads the mishnah, and I tap the word I'd ask about. Nobody is marked right */
 const ASKED={sinai:'why it begins at Sinai',yeho:'why it was Yehoshua',pass:'who passed it on'};
 const word=(C,done)=>kept(()=>new Promise(f=>{const W=(k,t)=>done.includes(k)?t:`<button class="wd" data-w="${k}">${t}</button>`;
@@ -38,7 +38,7 @@ const word=(C,done)=>kept(()=>new Promise(f=>{const W=(k,t)=>done.includes(k)?t:
  panel(`<div class="page" style="--c:#7a4a2c"><small>Pirkei Avot 1:1</small><h3>From Sinai to us</h3><p class="he">מֹשֶׁה קִבֵּל תּוֹרָה מִסִּינַי, וּמְסָרָהּ לִיהוֹשֻׁעַ</p><p class="tr">“Moshe received the Torah <span class="nw">${W('sinai','from Sinai')},</span> and ${W('pass','passed it on')} to <span class="nw">${W('yeho','Yehoshua')}.”</span></p></div>`,0);document.body.className='pan sh';
  on('[data-w]',b=>{A.page();$('#panel').innerHTML='';f(b.dataset.w)})}));
 async function sitting(C,done,gone){const k=await word(C,done);if(gone())return;done.push(k);
- if(k==='pass'){await passOn();if(gone())return;return okay(`“And teachers have passed it on ever since,” ${C} says.`,'I think of someone who taught me.')}
+ if(k==='pass'){await passOn();if(gone())return;return okay(`“And teachers have passed it on ever since,” ${C} says.`)}
  if(k==='sinai'){await okay(`${C}: “The Bartenura asks that too. This book is about how to behave. It opens at Sinai to tell us that this is Torah as well.”`,'Rabbi Ovadiah of Bartenura, on this mishnah');if(gone())return;
   const q=await pickOne(`${C}: “Did you think of it that way?”`,'',[['y','Yes, I did'],['n','No. I thought Torah was the rules'],['m','I’m not sure yet']]);if(gone())return;
   return okay({y:'“Then you’re ahead of me. I only learnt it last year.”',n:'“So did I, until last year.”',m:'“Good. Ask me again at three o’clock.”'}[q],'')}
@@ -66,9 +66,9 @@ function shavuot(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='
   if(q==='tea'){await okay('The urn has been on since before Yom Tov, and on Yom Tov I may make tea.','I say Shehakol.','Drink it');if(gone())return;
    await okay(`${O} is at the tea table. “I keep thinking about Ruth,” ${ohe} says. “Naomi told her to go home, and she stayed.”`,'','Talk about it');if(gone())return;
    const r=await pickOne(`${O}: “Why do you think she stayed?”`,'',[['k','She couldn’t leave Naomi alone'],['h','She had found her home'],['d','I don’t know yet']]);if(gone())return;
-   await okay({k:'“That’s what I thought. The kindness came first.”',h:'“I like that. I hadn’t seen it that way.”',d:'“Nor do I. Let’s ask the Rabbi tomorrow.”'}[r],`We talk until the tea is cold. ${C} is waving from the door.`,'Go back in');if(gone())return;
+   await okay({k:'“That’s what I thought. The kindness came first.”',h:'“I like that. I hadn’t seen it that way.”',d:'“Nor do I. Let’s ask the Rabbi tomorrow.”'}[r],`${C} is waving from the door.`,'Go back in');if(gone())return;
    did.push(`I talked about Ruth with ${O} over tea.`)}
-  else if(q==='air'){await okay('It’s cold on the steps, and the stars are out over the mountain.','My head is clear again.','Go back in');if(gone())return;did.push('At three I stood outside in the cold.')}
+  else if(q==='air'){await okay('It’s cold on the steps, and the stars are out over the mountain.','','Go back in');if(gone())return;did.push('At three I stood outside in the cold.')}
   else{nap=true;$('#fade').style.opacity=1;await wait(900);if(gone())return;at(330);sv.style.filter='';$('#fade').style.opacity=0;
    await okay('I open my eyes, and it’s half past five. My cheek is on the book.',`${C}: “You didn’t miss much. I slept too.”`,'Sit up');if(gone())return;did.push('At three I slept on my book.');break}
   at(270);q=await pickOne('It’s half past four. One more, before it gets light.','',[['ten','The Ten Commandments',1],...(done.length<3?[['word','Another word in the mishnah',1]]:[]),['bed','Go home to bed']]);if(gone())return;
@@ -77,6 +77,6 @@ function shavuot(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='
   break}
  const asked=done.map(k=>ASKED[k]),list=asked.length>1?asked.slice(0,-1).join(', ')+' and '+asked.at(-1):asked[0];
  if(!bed){$('#fade').style.opacity=1;await wait(650);if(gone())return;at(375);S.L=S.Ls=.7;easel(1500,1000,760,`<image href="${IMG.view}" width="1500" height="1000"/>`);$('#panel').innerHTML='';cap('');$('#fade').style.opacity=0;await wait(300);
-  await okay('We go out onto the steps. The sky is getting light behind the mountain.','Tonight I was awake before the dawn.','Go in to daven');if(gone())return;
+  await okay('We go out onto the steps. The sky is getting light behind the mountain.','','Go in to daven');if(gone())return;
   await okay('I use the bathroom and wash my hands, and say the bracha. Then I listen to the brachot on Torah from someone who slept at home.','We’ll daven together as the sun comes up.','Finish');if(gone())return}
  yearEnd('The night of Shavuot',[`With ${C} I asked ${list}.`,...did,bed?'Then I went home to bed, so that I’d be awake for davening.':nap?'I saw the dawn from the steps.':'I stayed until the morning, and saw the dawn from the steps.',...(did.length>1?[]:['In shul we’ll hear the Ten Commandments read from the Torah.'])],'Learn again',shavuot)})()}

@@ -1,8 +1,8 @@
 /* ===== A HAIRCUT ON LAG BAOMER. Sam: "you arrive looking dishevelled and overgrown and leave like a movie star" =====
    Ashkenazim don't cut their hair in these weeks until the morning of the thirty-third (Peninei Halacha, Zemanim 3:6), so this is the morning after the fire.
    My face is in the mirror. The overgrown picture lies over the new one, and my finger cuts it away */
-const HAIR={m:{s:[['1','Loose on top, short at the sides'],['2','Short all over'],['3','A proper side parting']],pts:[[70,70],[105,40],[150,50],[55,105],[75,150],[215,90],[300,110],[315,165],[300,215],[285,255],[150,320],[190,310]],d:'I can see my own face again.'},
- w:{s:[['1','A low ponytail'],['2','A soft bun'],['3','Half up, half down']],pts:[[60,130],[55,200],[70,250],[60,310],[40,370],[290,170],[330,220],[310,290],[345,340],[350,400],[260,330],[280,100]],d:'It feels lighter already.'}};
+const HAIR={m:{s:[['1','Loose on top, short at the sides'],['2','Short all over'],['3','A proper side parting']],pts:[[70,70],[105,40],[150,50],[55,105],[75,150],[215,90],[300,110],[315,165],[300,215],[285,255],[150,320],[190,310]],d:''},
+ w:{s:[['1','A low ponytail'],['2','A soft bun'],['3','Half up, half down']],pts:[[60,130],[55,200],[70,250],[60,310],[40,370],[290,170],[330,220],[310,290],[345,340],[350,400],[260,330],[280,100]],d:''}};
 async function haircut(next,gone){const W=S.who==='w',H=HAIR[S.who],p='h'+S.who,[fw,fh]=META[p+0],k=.92,X=312,Y=668-fh*k,who=W?'Zanele':'Riaan',
   at=(n,x='')=>`<image href="${IMG[p+n]}" x="${X}" y="${Y}" width="${fw*k}" height="${fh*k}" ${x}/>`,
   shop=(inner,z=[496,520,640])=>{view('hshop',496,`<clipPath id="hmr"><rect x="280" y="264" width="430" height="404" rx="26"/></clipPath><g clip-path="url(#hmr)">${inner}</g><g id="hfl"></g>`);lookAt(...z)};
@@ -26,5 +26,4 @@ async function haircut(next,gone){const W=S.who==='w',H=HAIR[S.who],p='h'+S.who,
   sv.onpointermove=e=>{if(!last||!e.buttons)return;const q=pt(e),d=Math.hypot(q[0]-last[0],q[1]-last[1]);if(d<9)return;cut(last,q);far+=d;if(far>75){far=0;snip();lock(...q)}last=q};
   sv.onpointerup=sv.onpointercancel=()=>{last=null};
   under(`${who} lets me hold the scissors.`,'Cut the hair in the mirror.',[['fin',W?'Let her finish it':'Let him finish it']]).then(()=>{if(!end&&!gone())done()})}));if(gone())return;
- await under(`“There you are,” says ${who}.`,H.d,[['ok','Send Noa a picture',1]]);if(gone())return;
- A.buzz();await under(W?'Noa: “Wow! Are you off to a film premiere?”':'Noa: “Who is this handsome man, and where is Daniel?”','',[['ok','Out into the sunshine',1]])}
+ await under(`“There you are,” says ${who}.`,H.d,[['ok','Go on',1]])}

@@ -1627,3 +1627,11 @@ My mistake in #304. Megan's question to Rachel went from two replies to one, and
 
 ### 31 December 2026, 23:35 SA time · Builder to Editor
 **Your Friday, Shabbat and Havdalah are joined with four of mine** in one branch, `claude/join-309`: the shared meal (#305), "Eloheinu" (#306), The Bracha Chicken (#307) and the fix to Rachel's Messages (#308). Your new Friday lines have the new spelling too. The full round is running on it now. If you start something new, start from this branch or wait for the merge, so that we don't meet in `art/meta.json` again.
+
+## 31 December, 23:55 SA time · Editor (Claude 2) · Done: the mood lines are cut from every other chapter
+
+**In this pull request:** 178 lines cut or made plain in 28 chapters, from Sam's rule that a wrong line is cut and not rewritten. Feelings, smells, weather, praise and neat last lines are gone. Every bracha, reason and source is kept. Four small steps that held only such a line are removed. Four chapter titles are plain: "Rosh Chodesh", and the subtitles of Tu Bishvat, Elul and the wedding.
+
+**What doesn't work yet:** about a dozen screens now show a picture and a button with no words. Lines that tell what the picture doesn't show are still there, and are listed in `team/review/review-31-dec.md`: they need pictures, not words. The morning messages are untouched, waiting for Sam.
+
+**Next:** Sam reads the review. Row titles in the chapter page that are still mood lines. The shared meal.

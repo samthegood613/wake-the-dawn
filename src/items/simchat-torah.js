@@ -54,7 +54,7 @@ function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kis
  /* ======== 1. Hoshanot, on one of the middle days ======== */
  S.L=S.Ls=1;NO=0;
  await next(540,()=>shulView());if(gone())return;
- await okay('It’s one of the middle days of Sukkot. The shul smells of willow and etrog.','We’ve said the whole of Hallel, waving the lulav.','Stay for Hoshanot');if(gone())return;
+ await okay('It’s one of the middle days of Sukkot.','We’ve said the whole of Hallel, waving the lulav.','Stay for Hoshanot');if(gone())return;
  await next(550,()=>show(circle(4,lulav)+(W?railS(CY+165)+me(230,CY+385,300)+pic('o_lulav',270,CY+160,90,114,'id="mine"')+pic('bw1',540,CY+100,110,290)+pic('bw3',690,CY+105,110,290):''),[450,CY-30,W?900:1000]));if(gone())return;
  let R=turning(.05,0);
  if(!W){await until('simt','The Torah is held on the bimah. Ezra has come without a lulav. “Shall I walk round with you?”','',[['join','“Come, walk beside me”'],['stay','“Without one we don’t circle. Stand here and say the words”']],'stay',{join:'Those who are holding the four species walk round. Without a lulav I don’t circle, and nor does he.'});if(gone())return;
@@ -67,11 +67,11 @@ function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kis
    sv.onpointermove=e=>{if(last==null||!e.buttons)return;const a=ang(e),d=Math.atan2(Math.sin(a-last),Math.cos(a-last));last=a;if(d<0){wrong=0;R.go=Math.min(1.2,R.go-d)}else if((wrong+=d)>.5){wrong=0;A.no();helped('simt');st('The other way.','We go round anticlockwise.')}};
    on('[data-wk]',()=>{A.step();R.go=Math.min(1.6,R.go+.8)});
    R.seen=()=>{if(fin)return;if(R.tot>=6.28){fin=1;R.go=0;stop();A.good(4);setTimeout(()=>!gone()&&f('round'),rewinding()?0:700)}else st(R.tot<3?'“Hoshana!” Please save us.':'Past the ark, and nearly round.','I drag myself on, or press Walk on.')};sheet()}));if(gone())return;
-  await okay('Once round, and I’m back where I began.','Each of us asking the same thing, one behind the other.','Put the lulav down');if(gone())return}
+  await okay('Once round, and I’m back where I began.','','Put the lulav down');if(gone())return}
  else{await okay('I took the lulav this morning, with its bracha. Now the Torah is held on the bimah.','I watch from the women’s section.','Watch');if(gone())return;
   q=await und('The men with lulavim are about to walk round it.','What do I hold while they go?',[['lul','My lulav and etrog'],['sid','My siddur, and follow']]);if(gone())return;o.held=q;if(q==='sid'){const e=$('#shul #mine');if(e)e.style.display='none'}
   R.seen=null;await kept(()=>new Promise(f=>{let n=0;cap('');panel('<p class="und" role="status">The chazan calls, and we answer.<small>I say it with them as they go round.</small></p><button class="btn" data-hn>“Hoshana!”</button>',0);sheet();
-   on('[data-hn]',()=>{if(n>=4)return;n++;R.go+=Math.PI/2;A.tone([330,392,440,523][n-1],.6,.08,0,'triangle');st(['','“Hoshana!” Please save us.','The woman beside me sings it too.','I hear my own voice with theirs.','And they’re back where they began.'][n]);if(n===4)setTimeout(()=>!gone()&&f('round'),rewinding()?0:1500)})}));if(gone())return;
+   on('[data-hn]',()=>{if(n>=4)return;n++;R.go+=Math.PI/2;A.tone([330,392,440,523][n-1],.6,.08,0,'triangle');st(['','“Hoshana!” Please save us.','“Hoshana!” Please save us.','“Hoshana!” Please save us.','And they’re back where they began.'][n]);if(n===4)setTimeout(()=>!gone()&&f('round'),rewinding()?0:1500)})}));if(gone())return;
   await okay(o.held==='lul'?'I hold my lulav close until the last man has come round.':'I find the place again, and close my siddur.','','Go home');if(gone())return}
 
  /* ======== 2. Hoshana Rabbah: seven times round, and the willows ======== */
@@ -91,7 +91,7 @@ function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kis
  await kept(()=>new Promise(f=>{let n=0;cap('');panel('<p class="und" role="status">I hold the willows.<small>I beat them on the ground.</small></p><button class="btn" data-bt>Beat the ground</button>',0);sheet();
   const hit=()=>{if(n>=5)return;n++;const w=$('#wil');w.style.transform='translate(0,90px) rotate(62deg)';setTimeout(()=>{w.style.transform='';const g=w.querySelector('g');if(g)g.innerHTML=willowS(30-n*4)},rewinding()?0:170);A.noise(2600,.16,.16,0,1);A.noise(500,.1,.2,.02,1);
    $('#lvs').insertAdjacentHTML('beforeend',[...Array(5)].map((_,i)=>{const x=480+((n*83+i*67)%300),y=930+((n*31+i*47)%150);return`<g class="lfl"><path transform="translate(${x} ${y}) rotate(${(n*70+i*55)%180})" d="M0 0Q12 -26 0 -56Q-12 -26 0 0z" fill="${i%2?'#6f9a46':'#86ae55'}" stroke="#3d5a26" stroke-width="2"/></g>`}).join(''));
-   st(['','Once.','A leaf comes off.','More leaves, all over the floor.','The sound goes all round the shul.','That’s enough. The floor is green.'][n]);if(n===5){A.good(3);setTimeout(()=>!gone()&&f('beat'),rewinding()?0:1200)}};
+   st(['','Once.','Twice.','Three times.','Four times.','That’s enough.'][n]);if(n===5){A.good(3);setTimeout(()=>!gone()&&f('beat'),rewinding()?0:1200)}};
   on('[data-bt]',hit);$('#wil').onclick=hit}));if(gone())return;
  await okay('I leave the willows where they are, a little battered.','','Go home');if(gone())return}
 
@@ -100,7 +100,7 @@ function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kis
  await next(1170,sukkah);if(gone())return;
  await okay('Tonight is Shemini Atzeret. Outside Israel we still eat in the sukkah.',`${pal} is here. We make Kiddush, with Shehecheyanu, the bracha for reaching this time.`,'Amen');if(gone())return;
  await until('simt','I sit down in the sukkah to eat, as I have all week. Do I say Leishev basukkah tonight?','',[['say','Say Leishev basukkah'],['eat','Eat without saying it']],'eat',{say:'Outside Israel we eat in the sukkah on Shemini Atzeret, and we don’t say Leishev.'});if(gone())return;
- await okay(`${pal}: “It feels odd, not saying it.” We eat, and stay out until it gets cold.`,'','Clear the table');if(gone())return;
+ await okay('','','Clear the table');if(gone())return;
  await until('simt','My lulav is leaning in the corner. In the morning, do I take it to shul?','',[['take','Put it by the door to take'],['leave','Leave it at home']],'leave',{take:'There’s no lulav today. The days for it are over.'});if(gone())return;
  await next(660,()=>shulView());if(gone())return;
  await yizkor('simt',next,gone,()=>shulView());if(gone())return;
@@ -120,7 +120,7 @@ function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kis
  let done=0;const NH=['','One hakafah','Two hakafot','Three hakafot','Four hakafot','Five hakafot','Six hakafot','Seven hakafot'],count=()=>`${done?NH[done]:'Seven hakafot'}${done?' of seven.':' to dance.'}`;
  if(!W){await next(1190,()=>show(circle(4,i=>seferS(i?28:-30,i?-70:-105,i?150:140,['#7a1f3d','#274a86','#f4ead2','#2f6b57'][i]),1),[450,CY-30,1000]));if(gone())return;
   R=turning(.14,1);
-  await und('The Rabbi puts a scroll into my arms. It’s heavier than I expected.','The man beside me shows me how: upright, against his right shoulder.',[['copy','Hold it as he does'],['ask','Ask him to help me']]).then(v=>q=v);if(gone())return;
+  await und('The Rabbi puts a scroll into my arms.','The man beside me shows me how: upright, against his right shoulder.',[['copy','Hold it as he does'],['ask','Ask him to help me']]).then(v=>q=v);if(gone())return;
   await okay(q==='copy'?'Upright, against my right shoulder, with both arms round it.':'He lifts it higher for me: upright, against my right shoulder, both arms round it.','Then the men close in, and the circle starts to move.','Dance');if(gone())return;
   const dance=to=>kept(()=>new Promise(f=>{cap('');panel(`<p class="und" role="status">${count()}<small>I hold an arrow to dance round.</small></p><div class="two"><button class="btn sbt" data-d="-1">◀ This way</button><button class="btn sbt" data-d="1">That way ▶</button></div>`,0);sheet();
     let tm=0,fin=0;const stop=()=>{clearInterval(tm);tm=0};$$('#panel [data-d]').forEach(b=>held(b,()=>{stop();const d=+b.dataset.d;if(d<0){A.no();helped('simt');return st('The other way.','The hakafot go anticlockwise.')}tm=setInterval(()=>{if(gone()||!b.isConnected)return stop();R.go=d*.28},30)},()=>{stop();R.go=0}));
@@ -129,14 +129,14 @@ function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kis
   const pass=()=>{const e=$('#shul .wk[data-me] > g:last-child');if(e&&e.tagName==='g'&&!e.classList.contains('mf'))e.style.display='none'},
    ask=(c,s,k)=>und(c,s,[['give','Give it to Ari'],['keep',k]]);
   q=await ask('Three times round. Ari is clapping by the wall. He hasn’t held one yet.','','Hold it a bit longer');if(gone())return;
-  if(q==='give'){o.gave=1;pass();A.good(4);await okay('I show him: upright, against the right shoulder. He holds on very tight.','Then I take his place, and clap.','Back into the circle');if(gone())return}
+  if(q==='give'){o.gave=1;pass();A.good(4);await okay('I show him: upright, against the right shoulder.','Then I take his place, and clap.','Back into the circle');if(gone())return}
   else{await okay('I hold on. Ari claps along from the wall.','','Back into the circle');if(gone())return}
   await dance(5);if(gone())return;
-  if(!o.gave){q=await ask('Five times round, and my arms are aching. Ari is still by the wall.','','Keep it to the end');if(gone())return;
-   if(q==='give'){o.gave=1;pass();A.good(4);await okay('Ari takes it as if it might break. Then he starts to dance.','','Back into the circle');if(gone())return}
+  if(!o.gave){q=await ask('Five times round. Ari is still by the wall.','','Keep it to the end');if(gone())return;
+   if(q==='give'){o.gave=1;pass();A.good(4);await okay('','','Back into the circle');if(gone())return}
    else{await okay('I shift it on my shoulder and hold on.','','Back into the circle');if(gone())return}}
   A.hora();await dance(7);if(gone())return;
-  await okay('Seven hakafot. My shirt is stuck to my back and my voice has nearly gone.',o.gave?'Ari is still dancing with the scroll.':'I hand it back to the Rabbi. I can still feel the weight of it.','Put them back in the ark');if(gone())return}
+  await okay('Seven hakafot.',o.gave?'Ari is still dancing with the scroll.':'I hand it back to the Rabbi.','Put them back in the ark');if(gone())return}
  else{const herS=()=>show(circle(4,i=>seferS(28,-70,150,['#7a1f3d','#274a86','#f4ead2','#2f6b57'][i]),1)+railS(CY+165)+me(215,CY+385,300)+`<g id="tali">${childS(345,CY+385,190,'#c5503f','#5a3416',0)}${flagS(378,CY+292,.9)}</g>`+pic('bw1',520,CY+100,110,290)+pic('bw3',660,CY+105,110,290)+childS(805,CY+385,165,'#3f7a6a','#2a1a10',1)+`<g id="near"></g>`,[450,CY+20,700]);
   await next(1190,herS);if(gone())return;R=turning(.09,1);
   await okay('The women’s section is packed. A little girl called Tali squeezes in beside me with a paper flag.','Beyond the screen the circle begins to move.','Sing');if(gone())return;
@@ -150,10 +150,10 @@ function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kis
   await clap(4);if(gone())return;
   q=await und('Tali tugs my sleeve. “I can’t see!”','',[['lift','Lift her up'],['front','Make room for her at the front']]);if(gone())return;o.tali=q;
   {const t=$('#tali');if(t)t.setAttribute('transform',q==='lift'?'translate(-30 -120)':'translate(60 -12)')}
-  await okay(q==='lift'?'She’s heavier than she looks. She waves her flag over everyone’s heads.':'She holds the screen with one hand and waves her flag with the other.','','Keep singing');if(gone())return;
+  await okay(q==='lift'?'She waves her flag over everyone’s heads.':'She holds the screen with one hand and waves her flag with the other.','','Keep singing');if(gone())return;
   A.hora();await clap(6);if(gone())return;await reach('The white scroll is coming past, very close.');if(gone())return;
   await clap(7);if(gone())return;
-  await okay('Seven hakafot. My hands are stinging and my voice has nearly gone.','Tali has fallen asleep on her mom’s shoulder, still holding the flag.','Watch the scrolls go home');if(gone())return}
+  await okay('Seven hakafot.','','Watch the scrolls go home');if(gone())return}
 
  /* ======== 5. Simchat Torah morning: the end, and straight back to the beginning ======== */
  await next(600,()=>shulView());if(gone())return;
@@ -186,12 +186,12 @@ function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kis
   await kept(()=>new Promise(f=>{let lv=0,dn=0,fin=0,tm=0;const stop=()=>{clearInterval(tm);tm=0};cap('');panel('<p class="und" role="status">All the small children go up together, under a tallit.<small>One corner is mine. I hold the button to hold it up.</small></p><button class="btn sbt" data-th>Hold my corner up</button>',0);sheet();
    let up=0;const tick=()=>{if(gone()||!$('#tal'))return stop();if(dn){lv=Math.min(1,lv+.08);if(lv>=1&&++up>=45&&!fin){fin=1;stop();A.good(4);st('They all shout “Amen!”');setTimeout(()=>!gone()&&f('held'),rewinding()?0:900)}}else{lv=Math.max(0,lv-.08);if(!lv)stop()}put('tal',tal(lv))};
    held($('#panel [data-th]'),()=>{if(fin)return;dn=1;st('I hold it over their heads.','Until they’ve finished.');if(!tm)tm=setInterval(tick,40)},()=>{dn=0;if(fin)return;up=0;A.no();helped('simt');st('My corner is drooping on somebody’s head.','I hold it up until they’ve finished.')})}));if(gone())return;
-  await okay('This is called Kol Hane’arim: all the young ones.','One of them peeps out and grins at me.','Let the tallit down');if(gone())return}
+  await okay('This is called Kol Hane’arim: all the young ones.','','Let the tallit down');if(gone())return}
  else{await next(670,()=>under1(1));if(gone())return;
   await okay('All the small children go up together, under a tallit.','This is Kol Hane’arim.','Watch them');if(gone())return;
   q=await und('One little boy finds me through the screen, and waves.','',[['wave','Wave back'],['flag','Hold Tali’s flag up for him']]);if(gone())return;o.wave=q;A.good(4);
   if(q==='flag')$('#shul svg').insertAdjacentHTML('beforeend',flagS(330,1010,1.3));
-  await okay(q==='wave'?'He waves harder, and bumps the tallit. Somebody pulls him gently back under.':'His whole face lights up. He forgets to look at anything else.','Then all the children shout “Amen!”','Amen');if(gone())return}
+  await okay('Then all the children shout “Amen!”','','Amen');if(gone())return}
 
  yearEnd('Simchat Torah',[W?'I answered “Hoshana!” from the women’s section.':'I circled the bimah, and beat the willows.','We began asking for rain.',
   W?`I clapped for seven hakafot with Tali${o.kiss?', and touched a Torah':''}.`:`I danced seven hakafot with a Torah${o.gave?', and Ari held it too':''}.`,

@@ -62,12 +62,12 @@ function omer(a){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who=
   if(q==='stay'){await next(()=>home(1130));if(gone())return;await night(9,1,'I wait until it’s dark.');if(gone())return;o.nine='c';await next(()=>sup(1185,1));if(gone())return;await okay(pal+': “There you are. I kept you a plate.”','I missed the beginning, and the soup.','Sit down');return}
   if(q==='bag'){await next(()=>sup(1135,1));if(gone())return;await okay(pal+': “Is that a calendar? It’s dark already, and I haven’t counted either.”','We stand up between the soup and the chicken.','Count together');if(gone())return;await night(9,1);if(gone())return;o.nine='c';await okay(pal+': “I’m putting mine on the fridge tomorrow.”','','Sit down again');return}
   await next(()=>sup(1215,3));if(gone())return;
-  if(o.rem==='card')await okay('We talk until the candles are nearly out.','There was something I wanted to do tonight. What was it?','I’ll remember later');
+  if(o.rem==='card')await okay('There was something I wanted to do tonight. What was it?','','I’ll remember later');
   else{if(o.rem==='alarm')A.buzz();q=await pickOne(o.rem==='alarm'?'My phone buzzes in my bag. “Count the Omer.”':pal+': “We said we’d remind each other. Have you counted?”','',[['now','Count here'],['no','I’ll do it at home']]);if(gone())return;
-   if(q==='now'){await night(9,1,W?'We all go quiet for a moment.':'We both go quiet for a moment.');if(gone())return;o.nine='c';await okay(W?'Noa: “Now, who’s having pudding?”':'Ezra: “Now, will you have some pudding?”','','I am');return}}
+   if(q==='now'){await night(9,1,'');if(gone())return;o.nine='c';await okay(W?'Noa: “Now, who’s having pudding?”':'Ezra: “Now, will you have some pudding?”','','I am');return}}
   if(gone())return;await next(()=>home(1405));if(gone())return;
-  q=await pickOne('I’m home, and I can hardly keep my eyes open.',o.rem==='card'?'The calendar is by the kettle. Day nine is still empty.':'',[['now','Count before I lie down'],['bed','Just lie down for a minute']]);if(gone())return;
-  if(q==='now'){await night(9,1,'It’s late, but it’s still night.');if(gone())return;o.nine='c';await okay('Done. And now I can sleep.','','Good night');return}
+  q=await pickOne('I’m home, and it’s late.',o.rem==='card'?'The calendar is by the kettle. Day nine is still empty.':'',[['now','Count before I lie down'],['bed','Just lie down for a minute']]);if(gone())return;
+  if(q==='now'){await night(9,1,'It’s late, but it’s still night.');if(gone())return;o.nine='c';return}
   await next(bed);if(gone())return;A.bird();
   q=await pickOne('It’s light outside. I fell asleep in my clothes.','Day nine is still empty.',[['day','Count now'],['later','Later. I’m late for work']]);if(gone())return;
   if(q==='day'){await night(9,0,'The night has gone, but the day hasn’t.');if(gone())return;o.nine='h';await okay('I counted it in the day, so I haven’t missed it.','','Off to work');return}
@@ -79,7 +79,7 @@ function omer(a){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who=
   if(o.sho==='com'){await next(memorial);if(gone())return;
    await under('The whole community has come together to remember the victims of the Holocaust, and to honour its heroes.','Survivors and their families light six flames.',[['ok','I watch them light',1]]);if(gone())return;
    q=await under('Someone begins to read names.','',[['nam','I listen to each name'],['ppl','I look at who’s around me']]);if(gone())return;
-   await under(q==='nam'?'They read them slowly. Some of the names have the same surname, one after another.':'The boy in front of me is holding his grandfather’s hand.',q==='nam'?'A family.':'Neither of them lets go.',[['ok','We go out quietly',1]]);if(gone())return}
+   await under(q==='nam'?'They read them slowly. Some of the names have the same surname, one after another.':'The boy in front of me is holding his grandfather’s hand.',q==='nam'?'A family.':'',[['ok','We go out quietly',1]]);if(gone())return}
   else{await next(()=>{S.t=1155;view('nr_kit',450,'<rect width="900" height="1350" fill="#0d1236" opacity=".5"/><path d="M-10 1130H910V1370H-10z" fill="#8a6440" stroke="#3a2417" stroke-width="5"/><path d="M-10 1146H910" stroke="#b98e5c" stroke-width="7"/><circle class="gl7" cx="450" cy="960" r="330" fill="#ffc75e"/><g transform="translate(450 1010)"><ellipse cy="142" rx="64" ry="14" fill="#c9ccd6" stroke="#4a4d5c" stroke-width="4"/>'+`<image href="${IMG.cand}" x="-19" y="-28" width="38" height="196"/><image href="${IMG.flame}" x="-20" y="-104" width="40" height="88"/>`+'</g>');lookAt(450,860,1100)});if(gone())return;
    /* a true story. Fred Lessing and his bear: yadvashem.org/artifacts/featured/teddy-bear-fred-lessing. Only what the sources agree on */
    await okay('Ten of us are sitting close together, with one candle.','Zikaron BaSalon means “remembrance in the living room”. Tonight Noa tells us about a real boy.','I listen');if(gone())return;
@@ -88,7 +88,7 @@ function omer(a){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who=
     for(;;){q=await pickOne(c,'',[...Object.keys(Q).map(k=>[k,Q[k][0]]),...(n?[['sit','I sit quietly']]:[])]);if(gone())return;if(q==='sit')break;c='Noa: '+Q[q][1];delete Q[q];n++;if(n===3){await okay(c,'','I sit quietly');if(gone())return;break}}}
    await okay('About a million and a half Jewish children were killed.','We each say one name before we go home.','Thank you, Noa');if(gone())return}
   await next(()=>home(480,''));if(gone())return;A.buzz();
-  await okay(o.sho==='com'?'Noa: “There were ten of us, and one candle. I’ll never forget that bear.”':'Ezra: “There were hundreds of us, standing outside in the cold. They lit six flames, and then they read the names.”','They were at the other one. I ask, and I hear a little about it.','The days go on')};
+  await okay(o.sho==='com'?'Noa: “There were ten of us, and one candle.”':'Ezra: “There were hundreds of us, standing outside in the cold. They lit six flames, and then they read the names.”','They were at the other one. I ask, and I hear a little about it.','The days go on')};
 
  /* ---- Yom HaAtzmaut. Three friends ask me, and each of them means it. Each one speaks for what they do, and nobody speaks about the others.
     The game shows how communities keep the day, and doesn't tell anyone which to choose (team/designs/the-omer-lived.md, book 5.12, Zemanim 4:1) ---- */
@@ -99,13 +99,13 @@ function omer(a){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who=
    await under('We sing our thanks to Hashem for the State of Israel, and we ask Him to look after it.',`${W?'Leah':'Ezra'}: “In the morning we say Hallel. My grandfather was there in 1948. He never missed it.”`,[['ok','Sing with them',1]])}
   else if(o.atz==='learn'){await next(()=>{S.t=1150;shulView()});if(gone())return;await under('We’ve davened Ma’ariv as usual, and opened our books. The Ramban says that living in the Land is a mitzvah in every generation.','On Bamidbar 33:53',[['ok','Learn with Dovi',1]]);if(gone())return;
    await under('We close the books and say Tehillim. “Pray for the peace of Jerusalem.”','Dovi: “My sister’s in Bnei Brak, with six children. I say this one every day.”',[['ok','Say it with him',1]])}
-  else{await next(()=>noas(1170,1));if(gone())return;await okay('Noa has made falafel, and most of it stayed round.','Many who keep this day put the sad customs aside for it, so tonight there’s music.','Have another one')}
+  else{await next(()=>noas(1170,1));if(gone())return;await okay('Noa has made falafel.','Many who keep this day put the sad customs aside for it, so tonight there’s music.','Have another one')}
   if(gone())return;o.day19=1};
 
  /* ---- the bonfire. Josh remembers how I answered him ---- */
  const fire6=async()=>{await next(()=>{S.t=1185;easel(...META.bonf,310,bonfire()+`<g id="sp6"></g>`+TP('fire',190,760,260,480,'The fire'));$$('#shul .tp').forEach(e=>e.classList.add('quiet'));Z=[310,1010,940];shulFit()});if(gone())return;
   const flare=n=>{A.fire(1);A.noise(1400,.12,.2,0,.8);$('#sp6').innerHTML=`<ellipse class="gl6" cx="325" cy="1030" rx="${200+n*50}" ry="${260+n*60}" fill="#ffb347"/>`+[...Array(14+n*8)].map((_,i)=>`<circle class="spk" cx="${325+(Math.random()-.5)*150}" cy="${930+Math.random()*90}" r="${3+Math.random()*4}" style="--dx:${((Math.random()-.5)*280).toFixed(0)}px;animation-delay:${(i*.05).toFixed(2)}s"/>`).join('')};
-  for(let n=0;n<3;n++){q=await under(['Lag BaOmer! On this day Rabbi Akiva’s students stopped dying.','The branch cracks, and everyone steps back.','Now I can feel it on my face.'][n],'',[['fire',n?'Another branch':'Throw on a branch',1],...(n?[['josh','Go over to Josh']]:[])]);if(gone())return;if(q==='josh')break;flare(n)}
+  for(let n=0;n<3;n++){q=await under('Lag BaOmer! On this day Rabbi Akiva’s students stopped dying.','',[['fire',n?'Another branch':'Throw on a branch',1],...(n?[['josh','Go over to Josh']]:[])]);if(gone())return;if(q==='josh')break;flare(n)}
   if(q!=='josh'){q=await under('Josh is on the other side of the fire.','',[['josh','Go over to him'],['stay','Stay where I am']]);if(gone())return}
   o.met=q==='josh';if(!o.met){q=await under({cross:'He looks at me once across the flames. When I look up again, he’s gone.',ask:'He lifts his hand and smiles. His father is standing next to him.',fine:'He’s laughing with somebody. The boxes are still in my hall.'}[o.josh],'',[...(o.josh==='ask'?[['dad','Go over and meet his father',1]]:[]),['ok','Stay until the fire is low',o.josh!=='ask']]);if(gone())return;if(q!=='dad')return;o.met=true}
   if(o.josh==='ask'){await under('Josh: “This is my father. He came home on Sunday.”','“You were the only one who asked.” Asking was my part of these weeks.',[['ok','Shake his father’s hand',1]]);return}
@@ -137,8 +137,8 @@ function omer(a){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who=
  /* the eighteenth */
  await next(()=>home());if(gone())return;await night(18,markOf(o,18)==='c','Two weeks have gone, and a bit.');if(gone())return;
  A.buzz();q=await pickOne('My cousin Tal rings from Haifa. It’s Yom HaZikaron, the day for Israel’s fallen soldiers and victims of terror.','“The siren’s about to start,” she says. “Everyone stands still.”',[['st','Stand still with her'],['who','“Who are you thinking of?”']]);if(gone())return;
- if(q==='st'){A.siren();cap('I stand up in my living room, and I hear it down the phone.','');$('#panel').innerHTML='';await kept(()=>wait(5200));if(gone())return;await okay('Then the traffic starts again, all at once.','','Thank you, Tal')}
- else await okay('“A boy from my class,” she says. “He used to copy my maths.”','','I’m glad you told me');if(gone())return;
+ if(q==='st'){A.siren();cap('I stand up in my living room, and I hear it down the phone.','');$('#panel').innerHTML='';await kept(()=>wait(5200));if(gone())return;await okay('','','Thank you, Tal')}
+ else await okay('“A boy from my class,” she says.','','I’m glad you told me');if(gone())return;
  await atz();if(gone())return;
  /* the two parts of the Omer, and a day for a wedding */
  await next(()=>home(620,''));if(gone())return;A.buzz();
@@ -147,7 +147,7 @@ function omer(a){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who=
  const d2=await findDay(`Day ${d1} for Shira. Dina’s community keeps the second part. Which day for her?`,['b'],'a');if(gone())return;
  A.buzz();await okay('Noa: “They’ve just had a better idea. One big wedding! Is there a day that works for both?”','','Look again');if(gone())return;
  o.day=await findDay('One day that’s free for both communities.',['a','b'],'a');if(gone())return;
- await okay(o.day===33?'Noa: “Lag BaOmer! Of course. With a bonfire.”':`Noa: “Day ${o.day}! That’s nearly Shavuot. I’ll tell them to cook fast.”`,'','Mazal tov!');if(gone())return;
+ await okay(o.day===33?'Noa: “Lag BaOmer! Of course. With a bonfire.”':`Noa: “Day ${o.day}! That’s nearly Shavuot.”`,'','Mazal tov!');if(gone())return;
  /* Lag BaOmer */
  await next(()=>home(1110));if(gone())return;await night(33,markOf(o,33)==='c','The thirty-third night.');if(gone())return;
  await fire6();if(gone())return;

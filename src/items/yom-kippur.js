@@ -27,7 +27,7 @@ function kippur(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='w
  await until('kip',`It’s the afternoon before Yom Kippur. I promised ${pal} I’d help put the chairs away after lunch on Rosh Hashanah, and I went home early.`,'What do I do about it?',shuffle([['go','Go and speak to '+them],['pray','Ask Hashem to forgive me'],['all','Send everyone a message that says sorry']]),'go',{pray:`That comes after. First I make peace with ${pal}.`,all:`That won’t tell ${pal} what I’m sorry for.`});if(gone())return;
  await fade(950,()=>door(1));if(gone())return;A.latch();
  await okay(pal+': “Hello! I thought you’d be getting ready.”','','I’m sorry I left you with all those chairs');if(gone())return;put('noa',palPic(2));
- q=await pickOne((w?'She':'He')+' thinks about it for a moment.','',[['ask','What happened after I left?'],['help','Next time I’ll stay until the end']]);if(gone())return;
+ q=await pickOne('','',[['ask','What happened after I left?'],['help','Next time I’ll stay until the end']]);if(gone())return;
  await okay(pal+(q==='ask'?': “It took ages, and I missed my lift. I was upset with you.”':': “Thank you. I missed my lift that day, and I was upset with you.”'),'',q==='ask'?'I didn’t know. Next time I’ll stay':'I didn’t know. I’m sorry');if(gone())return;put('noa',palPic(3));
  await okay(pal+': “I’m glad you came to tell me. Now go and eat!”','','Go home and eat');if(gone())return;
  await fade(1030,home);if(gone())return;
@@ -35,7 +35,7 @@ function kippur(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='w
  await okay('I davened Mincha earlier, and said the confession then. Now it’s the last meal before the fast.','Eating well today is a mitzvah too.','Lay the table');if(gone())return;
  await until('kip','What do I put on the table?','',shuffle([['light','Challah, chicken soup and plenty of water'],['heavy','A big spicy curry and coffee'],['none','Nothing. I’ll start the fast early']]),'light',{heavy:'That will leave me thirsty all day tomorrow. Tonight the food is light.',none:'Not today. On the day before Yom Kippur, eating and drinking is the mitzvah.'});if(gone())return;
  q=await pickOne(w?'Noa has sent a message: “Come and eat with us before the fast?”':'Ezra has sent a message: “Come and eat with us before the fast?”','',[['go','I’d love to'],['home','Thank you, I’ll eat at home tonight']]);if(gone())return;
- await okay(q==='go'?'The table is full and noisy. Somebody passes me the challah, and we wish each other an easy fast.':'I eat at my own table, and take my time over it.','This meal is a happy one.','Have one more glass of water');if(gone())return;
+ await okay(q==='go'?'The table is full and noisy. Somebody passes me the challah, and we wish each other an easy fast.':'I eat at my own table.','This meal is a happy one.','Have one more glass of water');if(gone())return;
  await until('kip','There are a few minutes left before sunset.','',[['stop','Stop now'],['tea','One more cup of tea']],'stop',{tea:'I stop a few minutes before sunset, so the fast begins a little early.'});if(gone())return;
  await until('kip','Which shoes do I put on?','',shuffle([['lea','My leather shoes'],['slip','My cloth slippers']]),'slip',{lea:'On Yom Kippur we don’t wear leather shoes.'});if(gone())return;A.cloth();
  await okay('The sun is nearly down. The meal is over.','','Light the candles');if(gone())return;A.noise(3000,.35,.06,0,.8);
@@ -51,8 +51,8 @@ function kippur(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='w
  await okay('In the morning we’re back. In every Amidah we say vidui, the confession.','I say it quietly. It’s between me and Hashem.','Sit down');if(gone())return;
  await yizkor('kip',fade,gone,()=>shul5(0));if(gone())return;
  await fade(990,()=>shul5(.06));if(gone())return;
- q=await pickOne('It’s late afternoon, and we read the book of Yonah. Hashem sends him to a city that has gone wrong. What would I have done?','',[['go','Gone straight away'],['run','Wanted to run away']]);if(gone())return;
- await okay(q==='run'?'So did Yonah. He got on a ship going the other way.':'Yonah didn’t. He got on a ship going the other way.','In the end he went, and the people listened to him.','What happened to them?');if(gone())return;
+ q=await pickOne('It’s late afternoon, and we read the book of Yonah. Hashem sends him to a city that has gone wrong. What does Yonah do?','',[['go','He goes straight away'],['run','He runs away']]);if(gone())return;
+ await okay(q==='run'?'Yes. He got on a ship going the other way.':'No. He got on a ship going the other way.','In the end he went, and the people listened to him.','What happened to them?');if(gone())return;
  await machzor('They changed what they did.','וַיַּרְא הָאֱלֹהִים אֶת מַעֲשֵׂיהֶם כִּי שָׁבוּ מִדַּרְכָּם הָרָעָה','God saw what they did, how they were turning back from their evil ways.','Yonah 3:10','Close the book');if(gone())return;
  await fade(1095,()=>shul5(.2));if(gone())return;
  await okay('The windows are getting dark. This is Ne’ilah, the closing of the gates.','','Stand up');if(gone())return;standUp();A.cloth();
@@ -60,7 +60,7 @@ function kippur(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='w
  await saying('Baruch shem, three times.','בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד','baruch shem kevod malchuto le’olam va’ed',3,gone);if(gone())return;
  await saying('And seven times, everyone together.','ה׳ הוּא הָאֱלֹהִים','Hashem hu ha’Elohim',7,gone);if(gone())return;
  S.t=1147;$('#clk').textContent=clock();shul5(.42,1);cap('It’s dark outside. Tekiah gedolah.','');if(!await blow('ged',gone,1))return;
- await okay('“Leshanah haba’ah biYerushalayim!” Next year in Jerusalem.','','Sit here a little longer');if(gone())return;shul5(.42);
+ await okay('“Leshanah haba’ah biYerushalayim!” Next year in Jerusalem.','','Go on');if(gone())return;shul5(.42);
  cap('','');await wait(2600);if(gone())return;
  yearEnd('After Yom Kippur',[`I told ${pal} what I was sorry for, and I listened to ${them}.`,'I heard Kol Nidrei, Yonah and Ne’ilah, and the last shofar.','Next time we put the chairs away, I’ll stay. And tonight I can start on the sukkah.'],'Go back to the day before',kippur)})()}
 /* Yizkor. Sam: it's said on Yom Kippur, the second day of Shavuot, Shemini Atzeret and the last day of Pesach. In his community those whose parents
@@ -68,7 +68,7 @@ function kippur(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='w
 async function yizkor(k,to,gone,back){
  await until(k,'The Rabbi announces Yizkor. In our shul, those whose parents are both living step outside, and the others stay.','Imma and Dad are both living. What do I do?',shuffle([['out','Step outside'],['in','Stay in my seat']]),'out',{in:'My parents are both living, so in our shul I step outside until it’s over.'});if(gone())return;
  await to(S.t,()=>{const n=S.who+'_stand',[w,h]=META[n];view('out',600,pic(n,600-150*w/h,440,300*w/h,300))});if(gone())return;
- await okay('From outside I hear the shul go quiet.','I wait until it’s over.','Go back in');if(gone())return;
+ await okay('I wait until it’s over.','','Go back in');if(gone())return;
  await to(S.t,back)}
 /* the whole shul says a line again and again, and each tap is one of them */
 const saying=(c,he,tr,n,gone)=>new Promise(f=>{let i=0;cap(c,'');panel(`<div class="page" style="--c:#59636f"><p class="he">${he}</p><p class="tr">${tr}</p></div><div class="dots7" aria-hidden="true">${'<i></i>'.repeat(n)}</div><button class="btn" data-n>Say it with everyone</button>`,0);document.body.className='pan sh';shulFit();

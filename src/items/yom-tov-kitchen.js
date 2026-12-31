@@ -151,7 +151,7 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
  const rabbi=async()=>{q=await step_(bub('Chag sameach in advance! Anything before Yom Tov?'),[['eruv','“I’m only cooking for me. Do I need an eruv?”'],...(W?[['sheh','“When do I say Shehecheyanu?”']]:[]),['no','“Only chag sameach!”']]);if(gone())return;
   if(q==='eruv'){/* 08-02, 08-03 */await step_(bub('I’m only cooking for me. Do I need an eruv?',1)+bub('Yes, do set one aside, even if you’re not sure you’ll cook. A cooked food you’d eat with bread, and some bread.'),[['ok','Thank you']])}
   else if(q==='sheh')await askS();
-  else await step_(bub('Only chag sameach!',1)+bub('Chag sameach! Enjoy your kitchen.'),[['ok','Put the phone away']])};
+  else await step_(bub('Only chag sameach!',1)+bub('Chag sameach!'),[['ok','Put the phone away']])};
 
  {let c='It isn’t Yom Tov yet. What shall I see to?';const DO={eruv,flame:fire,phone:rabbi};
   for(;;){wed();q=await pickOne(c,'I tap things in my kitchen.',[['light','Time to light the candles',o.d_eruv&&o.d_flame?1:0]]);if(gone())return;
@@ -166,7 +166,7 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
  table(new Set(['c0','c1']));A.good(3);
  await until('yomtov','Both are burning, and the match is still alight in my hand.','What do I do with it?',[['blow','Blow it out'],['shake','Shake it out'],['down','Set it down to burn out']],'down',{blow:'I’m careful not to blow it out. It goes down where it can burn out by itself.',shake:'Shaking it out puts it out just the same. I set it down to burn out.'});if(gone())return;
  if(W){await whenSheh();if(gone())return;if(o.sheh==='light'){await sayIt('ytSheh');if(gone())return}}
- await okay('Yom Tov. The room is quiet and gold.','','Chag sameach');if(gone())return;
+ await okay('Yom Tov.','','Chag sameach');if(gone())return;
  await next(LIGHT+110,()=>table(new Set(['c0','c1']),1));if(gone())return;
  await sheh();if(gone())return;
 
@@ -181,7 +181,7 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
  /* what may be cooked: 03-04, 09-05; nothing picked: 03-02 */
  await next(700,()=>cook(atHob([0,0,0,0])));if(gone())return;
  await until('yomtov','What goes in my pot?','',[['today','Vegetable soup for today’s lunch'],['fri','Tomorrow’s soup, to save time'],['week','Lentils for next week']],'today',{fri:'Tomorrow is Yom Tov too, but I don’t cook on the first day for the second.',week:'On Yom Tov I cook for Yom Tov. Next week’s food waits until after.'});if(gone())return;
- await until('yomtov','A lemon would be lovely in it.','',[['tree','Pick one off my tree'],['bowl','Take one from the fruit bowl']],'bowl',{tree:'Picking fruit isn’t done on Yom Tov, even for today’s meal. There’s one in the bowl.'});if(gone())return;
+ await until('yomtov','I’d like a lemon in it.','',[['tree','Pick one off my tree'],['bowl','Take one from the fruit bowl']],'bowl',{tree:'Picking fruit isn’t done on Yom Tov, even for today’s meal. There’s one in the bowl.'});if(gone())return;
  /* 03-04: more may go in before the pot is on the fire, not after */
  await until('yomtov','If some soup is left after Yom Tov, I won’t mind. When can I make it a big pot?','',[['after','Add more once it’s cooking'],['before','Fill it before it goes on']],'before',{after:'Once the pot is on the fire I don’t add more for after Yom Tov. It all goes in at the start.'});if(gone())return;
  const kettle=()=>o.flame==='gas'?pot(BURN[2],'Kettle','#7fc1e8'):'',
@@ -224,7 +224,7 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
    if(!got.has('key')){wrong();c='I’ll need to get back in. My key is useful today, so it comes.';continue}
    break}}
  await next(905,()=>scene(1190,898,`<image href="${IMG.street}" width="1190" height="898"/><g><animateTransform attributeName="transform" type="translate" from="-260 0" to="240 0" dur="3.2s" fill="freeze"/>${me(450,880,440)}<g transform="translate(505 690) scale(1.3)">${S_('M-44 -4h88l-10 28h-68z','#3f7fc4')+S_('M-36 -26h72v22h-72z','#f5e2b0')}</g></g>`,[200,400,700,500]));if(gone())return;
- await okay(`${pal}: “Chag sameach! You carried it over!”`,'We eat it in the winter sun, and talk until the afternoon is nearly gone.','Walk home');if(gone())return;
+ await okay(`${pal}: “Chag sameach! You carried it over!”`,'','Walk home');if(gone())return;
 
  /* two things lost on the way home (lost-property.js; Moadim 6:1, 6:5): the toy comes with me, the money stays where it is.
     Shabbat follows this Yom Tov, so both notices wait for Saturday night */
@@ -267,7 +267,7 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
  {const stew=lit=>atHob([lit.has('a')?1:0,0,0,0],pot(BURN[0],'Stew','#a3603c',lit.has('a')));
   await carry('I put the pot on, turn on the gas, and take a light to it.','',stew,SRC(),{a:[300,135,'The big ring']},[],0,HBOX);if(gone())return;
   cook(stew(new Set(['a'])))}
- await okay('The stew is on for Shabbat, and it smells of home.','','Get ready for Shabbat');if(gone())return;
+ await okay('The stew is on for Shabbat.','','Get ready for Shabbat');if(gone())return;
  /* Shabbat candles, from the flame. Ashkenazi women light first (02-02); Sam: Daniel says the bracha first */
  await next(LIGHT-8,()=>table(new Set(),0,1));if(gone())return;
  if(W){await until('yomtov','Shabbat candles, lit from the flame. It’s not like the Yom Tov ones. What do I do first?','',[['bracha','Say the bracha'],['light','Light the candles']],'light',{bracha:'On Shabbat, saying the bracha is how I take Shabbat on. So I light first, and then say it.'});if(gone())return;

@@ -5,7 +5,7 @@
    The order the tefillin come off is the game's own (tefOff in tefillin.js). The Hebrew is from Sefaria (Siddur Ashkenaz; Psalms 118:1-4).
    The translations are ours. Sam has ruled: Rachel says Hallel, as Rosh Chodesh is a women's festival. She does not say Musaf,
    and she is not there for Kiddush Levanah, so her chapter ends after supper */
-YEAR.rc={n:'A new month',s:'Rosh Chodesh and the moon',b:'Peninei Halacha',src:'Zemanim 1',c:'#2b3a6b',own:1,p:[],go:roshChodesh};
+YEAR.rc={n:'Rosh Chodesh',s:'The new month, and the blessing on the moon',b:'Peninei Halacha',src:'Zemanim 1',c:'#2b3a6b',own:1,p:[],go:roshChodesh};
 MONTHS.splice(1,0,['Every month','',['rc']]);
 
 /* ---- the drawings ---- */
@@ -71,7 +71,7 @@ function roshChodesh(){const my=++run,gone=()=>my!==run;(async()=>{const o={brea
  if(W){q=await pickOne('Monday evening. Rosh Chodesh is beginning. Where shall I daven Ma’ariv?','',[['shul','In shul'],['home','At home']]);if(gone())return;o.home=q==='home'?1:0}
  else{await okay('Monday evening. Rosh Chodesh is beginning, and I go to shul for Ma’ariv.','','Walk to shul');if(gone())return}
  await next(1175,()=>{if(o.home)room('_n',me(600,752,430));else atShul(1)});if(gone())return;
- await okay(o.home?'I open my siddur by the lamp and begin the Amidah. It’s been a long day.':'The gabbai calls out “Ya’aleh veYavo!” to remind us. My mind is still on work.',o.home?'':'I begin the Amidah.','Daven');if(gone())return;
+ await okay(o.home?'I open my siddur and begin the Amidah.':'The gabbai calls out “Ya’aleh veYavo!” to remind us.',o.home?'':'I begin the Amidah.','Daven');if(gone())return;
  A.page();await okay('Retzeh… Modim… Sim Shalom. I take my three steps back. Then it comes to me: I left out Ya’aleh veYavo.','','What now?');if(gone())return;
  await ask('This is Ma’ariv. What do I do?','',shuffle([['on','Leave it. I don’t go back'],['retz','Go back to Retzeh'],['all','Say the whole Amidah again']]),'on',{retz:'At Shacharit or Mincha I’d have to. At Ma’ariv I don’t go back, because the new month wasn’t declared at night.',all:'Not at Ma’ariv. I don’t repeat the Amidah, or even one bracha, for it.'});if(gone())return;
  await okay('I leave it, and I’ll listen for it in the morning.','Had I caught it before saying Hashem’s name at the end of Retzeh, I’d have said it there.','Go home');if(gone())return;
@@ -86,7 +86,7 @@ function roshChodesh(){const my=++run,gone=()=>my!==run;(async()=>{const o={brea
   await okay({knit:'The needles go back into the basket until the day is over.',sew:'The button can wait in its saucer until the day is over.',paint:'The paint stays in the cupboard. A big job isn’t even planned for Rosh Chodesh.'}[q],'Some women leave every kind of work that isn’t done on Chol HaMo’ed, such as sewing, knitting and mending. Going out to earn a living is allowed.','Put the washing on')}
  else{await next(1230,()=>room('_n',me(600,752,430)));if(gone())return;
   A.tone(880,.12,.08);await okay('Home again. My phone buzzes. It’s Noa.','','Read it');if(gone())return;
-  await chatWith('Noa',['N','#8c5a7a','noa'],'Chodesh tov! My knitting stays in the basket tonight. It’s our custom for Rosh Chodesh. The washing machine’s still going, that one’s fine.',[{th:'What do I write?',o:[['Chodesh tov! Enjoy the quiet.','I will. No big jobs for me until it’s over.'],['Is supper allowed?','It is! Cooking and baking are fine. Come hungry one of these days.']]}],'Put my phone down')}
+  await chatWith('Noa',['N','#8c5a7a','noa'],'Chodesh tov! My knitting stays in the basket tonight. It’s our custom for Rosh Chodesh. The washing machine’s still going, that one’s fine.',[{th:'What do I write?',o:[['Chodesh tov!','I will. No big jobs for me until it’s over.'],['Is supper allowed?','It is! Cooking and baking are fine.']]}],'Put my phone down')}
  if(gone())return;
 
  /* ======== 3. Shacharit: a knock as the reminder (1:10), Ya'aleh veYavo in Retzeh (1:10) ======== */
@@ -147,20 +147,20 @@ function roshChodesh(){const my=++run,gone=()=>my!==run;(async()=>{const o={brea
 
  /* ======== 6. No fasting (1:6). A special dish is the main way; bread is a mitzvah, not a duty; a respectful table (1:6). Bentching (1:11) ======== */
  await next(1000,()=>drawing(rc_tableS({}),660,900,420));if(gone())return;
- await ask('The afternoon has run away with me, and it’s still Rosh Chodesh. What about food?','',shuffle([['make','Make an early supper while it’s still day'],['fast','Make it a fast until tonight']]),'make',{fast:'It’s a day for being glad. We don’t fast on Rosh Chodesh, even for a few hours on purpose.'});if(gone())return;
+ await ask('It’s afternoon, and still Rosh Chodesh. What about food?','',shuffle([['make','Make an early supper while it’s still day'],['fast','Make it a fast until tonight']]),'make',{fast:'It’s a day for being glad. We don’t fast on Rosh Chodesh, even for a few hours on purpose.'});if(gone())return;
  {let c='What’s for supper?',sub='I usually have eggs and vegetables.';
   for(;;){q=await pickOne(c,sub,[['usual','Just my usual'],['chick','My usual, and roast chicken'],['fish','My usual, and a piece of fish'],['pud','My usual, and chocolate pudding']]);if(gone())return;if(q!=='usual')break;wrong();c='The main way to honour the day is to add a special dish to what I usually eat. What’s for supper?';sub=''}}
  o.treat=q;const T={treat:q,plate:1};drawing(rc_tableS(T),660,900,420);
  q=await pickOne('Bread too?','On Rosh Chodesh bread is a mitzvah, but I don’t have to.',[['yes','A roll, with bread’s washing and bentching'],['no','No bread tonight']]);if(gone())return;o.bread=T.bread=q==='yes'?1:0;drawing(rc_tableS(T),660,900,420);
  {const set=new Set();await kept(()=>new Promise(f=>{sheet(`<div class="list duo sm6"><button class="btn alt" data-it="cloth" aria-pressed="false">Spread a cloth</button><button class="btn alt" data-it="flowers" aria-pressed="false">Add flowers</button></div><button class="btn" data-go style="margin-top:8px">Sit down to eat</button>`,'I set the table nicely, for the day.');
   on('[data-it]',b=>{const k=b.dataset.it;set.has(k)?set.delete(k):set.add(k);b.setAttribute('aria-pressed',set.has(k));T[k]=set.has(k);A.tick();drawing(rc_tableS(T),660,900,420)});on('[data-go]',()=>{A.tick();$('#panel').innerHTML='';f(1)})}))}if(gone())return;
- if(o.bread){await okay('I wash, say hamotzi and eat. The sun is still up.','','Bentch');if(gone())return;
+ if(o.bread){await okay('I wash, say hamotzi and eat.','','Bentch');if(gone())return;
   await ask('In bentching, where does today’s Ya’aleh veYavo go?','',[['first','In the first bracha, about food'],['rachem','In Rachem, asking for mercy'],['good','In the last one, HaTov vehameitiv']],'rachem',{first:'That one thanks for the food. Ya’aleh veYavo is a request, so it joins Rachem, which is one too.',good:'That one is about Hashem’s goodness. Ya’aleh veYavo is a request, so it joins Rachem, which is one too.'});if(gone())return;
   await ask('Another time I finish bentching, and see I left it out. Do I say it all again?','',shuffle([['no','No'],['yes','Yes']]),'no',{yes:'On Rosh Chodesh I don’t have to eat bread, so I don’t repeat bentching for it. Shabbat and Yom Tov are different.'});if(gone())return}
- else{await okay('I enjoy it slowly. With no bread there’s no bentching, and the day is honoured all the same.','','Clear the table');if(gone())return}
+ else{await okay('With no bread there’s no bentching, and the day is honoured all the same.','','Clear the table');if(gone())return}
 
  /* ======== what happened. Rachel's chapter ends here; moon is Daniel's line ======== */
- const done=moon=>yearEnd('A new month',[
+ const done=moon=>yearEnd('Rosh Chodesh',[
   o.home?'I davened at home on Rosh Chodesh.':'I was in shul for Rosh Chodesh.',
   o.bread?'Supper had a special dish, and bread.':'I added a special dish to my supper.',
   ...(moon?[moon]:[])],
@@ -182,7 +182,7 @@ function roshChodesh(){const my=++run,gone=()=>my!==run;(async()=>{const o={brea
  const thick=rc_cloudS(560,640,1);
  await next(1240,()=>yard(AT[0],thick,0,0));if(gone())return;
  await stepOut(thick,0);if(gone())return;yard(AT[3],thick,0,1);
- await okay('The sky is wide, and a fat cloud is sitting right where the moon should be.','We wait in our nice clothes, looking up.','Look again');if(gone())return;
+ await okay('','','Look again');if(gone())return;
  yard(AT[3],rc_cloudS(540,635,1)+rc_cloudS(690,665,.9),0,1);
  await ask('Still nothing of the moon at all. What do we do?','',shuffle([['wait','Wait for another night'],['say','Say it now, we know it’s up there']]),'wait',{say:'Said with the moon covered, it doesn’t count. I need to see it and get something from its light.'});if(gone())return;
  await next(1250,()=>room('_n',me(600,752,430)));if(gone())return;
@@ -196,7 +196,7 @@ function roshChodesh(){const my=++run,gone=()=>my!==run;(async()=>{const o={brea
  await stepOut(thick,full);if(gone())return;yard(AT[3],thick,full,weekend?1:0);
  await press('Cloud again. I wait and watch it move.','','Look again');if(gone())return;yard(AT[3],thin,full,weekend?1:0);A.cloth();
  q=await pickOne('A thin veil is left. I can see the whole outline of the moon.','It may be said like this. Clear is better still.',[['now','Begin now'],['clear','Wait for it to clear']]);if(gone())return;
- if(q==='clear'){yard(AT[3],'',full,weekend?1:0);await okay('A minute later the veil slides off, and there it is, bright.','','Go on');if(gone())return}else yard(AT[3],thin,full,weekend?1:0);
+ if(q==='clear'){yard(AT[3],'',full,weekend?1:0);await okay('','','Go on');if(gone())return}else yard(AT[3],thin,full,weekend?1:0);
  await ask('How do I say it?','',shuffle([['stand','Standing'],['sit','Sitting on the low wall']]),'stand',{sit:'It’s said standing. Someone who finds that hard may lean on a stick or a friend, or sit.'});if(gone())return;
  await press('First I look at the moon for a moment, and enjoy its light. While I say the words, the custom is not to stare at it.','','Look at the moon');if(gone())return;A.good(3);
  cap('');await sayIt('rcmoon');if(gone())return;
@@ -208,7 +208,7 @@ function roshChodesh(){const my=++run,gone=()=>my!==run;(async()=>{const o={brea
  await ask('Then Josh turns to me. “Shalom aleichem!”','',shuffle([['back','“Aleichem shalom”'],['night','“Good night”']]),'back',{night:'The answer turns his words round, and gives the peace back to him.'});if(gone())return;
  q=await pickOne('Somebody starts to sing, and arms go round shoulders. It’s a custom to dance after the blessing.','',[['dance','Join the circle'],['watch','Stand and sing along']]);if(gone())return;
  if(q==='dance'){A.good(5);yard(470,'',full,0,`<g>${[['fm0',250],['fm1',660],['fm3',350]].map(([k,x],i)=>`<g>${man(k,x+i*30,1085,330,i===1)}<animateTransform attributeName="transform" type="translate" values="0 0;26 -26;0 0;-26 -20;0 0" dur="${1.3+i*.1}s" repeatCount="indefinite"/></g>`).join('')}</g>`)}
- await okay(q==='dance'?'Round we go, laughing, under the moon.':'I sing from the side, and watch them go round under the moon.','','Walk home');
+ await okay('','','Walk home');
  if(gone())return;
 
  done(weekend?'I blessed the moon the next Saturday night.':'I blessed the moon on a weeknight.')})()}

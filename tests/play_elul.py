@@ -65,7 +65,8 @@ def run(b,who,W,H):
     else:
         v('mum');mum();see('talk');v('talk');talk();see('done');v('done')
     nxt('buzz');chat('too late');has('shouldn’t be cruel','refuse');sh('thandi')
-    chat('in a few days' if who=='m' else 'Of course');done();nxt('after_thandi')
+    chat('in a few days' if who=='m' else 'Of course');done()
+    if who=='m':nxt('after_thandi')
     pg.wait_for_selector('[data-d="06"]');sh('calendar')
     def day(d,t,m):press(f'[data-d="{d}"]');has(t,m)
     day('02','Saturday night','weeknight');day('11','at least four days','too late');day('16','has come','after');sh('calendar_no');press('[data-d="06"]');nxt('four_days')

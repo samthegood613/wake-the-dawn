@@ -30,7 +30,7 @@ async function luChoose(){let asked=0;
    $('#panel [data-cl]').onclick=()=>f('');on('[data-lu]',b=>{A.tick();f(b.dataset.lu)})});
   if(!q){shut();return false}
   if(q==='ask'){shut();await luAsk();shut();asked=1;continue}
-  const[h,go,p]=LU_WHY[q],yes=await new Promise(f=>{panel(`<h2>${h}</h2><p>This is a good choice.</p>${p.map(t=>`<p>${t}</p>`).join('')}<div class="list"><button class="btn" data-yes>${go}</button><button class="btn alt" data-again>Think again</button></div>`);on('[data-yes]',()=>{A.tick();f(1)});on('[data-again]',()=>{A.tick();f(0)})});
+  const[h,go,p]=LU_WHY[q],yes=await new Promise(f=>{panel(`<h2>${h}</h2>${p.map(t=>`<p>${t}</p>`).join('')}<div class="list"><button class="btn" data-yes>${go}</button><button class="btn alt" data-again>Think again</button></div>`);on('[data-yes]',()=>{A.tick();f(1)});on('[data-again]',()=>{A.tick();f(0)})});
   shut();if(!yes)continue;
   F().lunchHow=q;if(q!=='stay'){save();return true}
   await chatWith('Megan · Team lunch',['M','#4b6f8c','megan'],'',[{th:'What do I write?',o:[['I’ll miss lunch today. Coffee at work tomorrow?','Of course, I understand. Coffee tomorrow, then. I’ll look forward to it.'],['I’ll miss lunch. May I bring in something kosher tomorrow?','Of course, I understand. We’d all love that. Thank you!']]}],'Put my phone down');shut();
@@ -95,5 +95,5 @@ async function atLunch(gone){S.t=Math.max(S.t,780);luRoom();const eat=F().lunchH
  if(eat){await okay('Leila: “I’ve never seen a lunch wrapped up like that! What’s the seal for?”','','Tell her');if(gone())return;
   await okay('“It shows the food is kosher, and that nobody has opened it on the way.” Leila: “Oh, that makes sense. Enjoy it!”');if(gone())return}
  else{await okay('Leila: “Only a drink? Aren’t you eating?”','','Tell her');if(gone())return;
-  await okay('“I keep kosher, and a cold drink is fine. I wanted to be here.” Leila: “I’m glad you came.”');if(gone())return}
- A.good(4);await okay('It was a good lunch. We talked and laughed, and I was glad to be there.','','Go home')}
+  await okay('“I keep kosher, and a cold drink is fine. I wanted to be here.”');if(gone())return}
+ A.good(4);await okay('','','Go home')}
