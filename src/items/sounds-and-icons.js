@@ -29,7 +29,7 @@ Object.assign(A,{
  glug(){for(let i=0;i<9;i++)this.tone(230+Math.random()*90+i*16,.12,.075,i*.17,'sine',150+i*12);this.noise(1700,1.7,.07,0,.7,'bandpass',2300)}});
 /* what I'd hear where I am now */
 const hearing=()=>{if(mode==='play'&&!document.hidden&&A.ctx&&!A.mute&&!V.now&&room()==='bed'&&S.t<720&&(S.Ls||0)>.12)return'dawn';if(mode!=='shul'||document.hidden||!A.ctx||A.mute)return'';const q=s=>$('#shul '+s),has=k=>q(`image[href="${IMG[k]}"]`);
- if(q('#blaze.big'))return'fire';if(q('#blaze'))return'low';if(has('bonf'))return'bonfire';if(has('bath_n'))return'bath';if(has('street'))return'street';if(has('mikveh'))return'mikveh';if(has('shul2')&&!V.now&&!S.yr)return'shul';
+ if(q('#blaze.big'))return'fire';if(q('#blaze'))return'low';if(has('bonf'))return'bonfire';if(has('bath_n'))return'bath';if(has('street'))return'street';if(has('mikveh'))return'mikveh';if(has('shul3')&&!V.now&&!S.yr)return'shul';
  return(has('living_n')||has('kit_n')||has('bed_n'))?'night':''};
 let beat=0;setInterval(()=>{const h=hearing(),i=beat++;if(!h)return;
  if(h==='fire')A.fire(1);else if(h==='low')A.fire(.4);else if(h==='bonfire')A.fire(.85);

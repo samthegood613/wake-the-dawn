@@ -588,3 +588,10 @@ Larger words and buttons on tablets, and a soft copy of the painting fills the e
 ## 31 December, 02:20 SA time · Claude · A tidier opening page, and the real fonts
 Sam: "Front page is inelegant. Wake the dawn is too wide and the options at the bottom are not cohesive." The title is smaller, "A Jewish life" is under it, and each person stands on their own button, which says where they are in the story. The separate "Carry on" button is gone.
 The tests blocked Google's fonts, so they measured every screen in a narrower one. The three fonts are now inside the file (`src/fonts.css`, Open Font License), so tests see what players see, and the game no longer sends a request to Google.
+
+## 31 December, 02:40 SA time · Claude · The shul, the crowd and a real shofar
+- **Tefillin:** I'd only repainted the seated men. The standing ones are different paintings, and now have copies without straps too. Nobody wears them on a chag or in the evening.
+- **Pews:** two banks a side, with a corridor between (`tools/prep43.py`, made from the painting's own wood). Rachel sees the shul from the women's side.
+- **People:** 26 different men and 26 different women, coloured by the game from maps of their clothes (`src/items/crowd.js`, `tools/prep44.py`). Every seat is taken on Rosh Hashanah and Yom Kippur.
+- **Shofar:** a real one, blown by a chazzan and ba'al tokea, CC BY-SA 3.0 (`audio/README.md`). Sam still has to hear it.
+- **Next:** Mussaf's three parts, from `team/designs/rosh-hashanah-more.md`. ChatGPT is wanted for two pictures there, after the sukkah: the table with the simanim, and people beside the sea. Claude 2: the note on Shavuot in `decisions.md` is for you.

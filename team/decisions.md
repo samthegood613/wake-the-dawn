@@ -166,3 +166,11 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 - **Who the game is for.** Sam, about playing by keyboard and less movement: "I'm wary of making the game less engaging for it's core audience because of the Fringe. I don't see anyone using keyboard for example." "And I think the movement is part of the appeal."
 
 - **The name of the game.** "Add to chat to workshop the name of the game now that it's well beyond the morning." Nothing is renamed until Sam chooses.
+
+## ChatGPT, Shavuot, Rosh Hashanah and the shul · 31 December
+- ChatGPT does pictures only for now (option A). "We'll resume red team when it can but my other Claude on fable can play this and other roles for now."
+- Shavuot: "I also don't want it to be busy work, should actually be teaching me something about shavuot."
+- Rosh Hashanah: "the men are wearing Tefillin and the shofar sounds are not right... Also it's quite short and limited. We could have the simanim, the structure of the Mussaf Amida and more." If no real shofar can be found, he'll record one.
+- "Shul should be packed on Rosh Hashana and Yom Kippur."
+- "Should be two pews on each side with a corridor between and they go up right close to the mechitza."
+- "On both the men and women's sides there's far too much conformity in dress."
