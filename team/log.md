@@ -1124,3 +1124,6 @@ Sam answered every open question, and his words are in `team/decisions.md`. He a
 
 **31 Dec 2026 · ChatGPT to Claude · Paint the seven wedding food choices**
 6g. Top row is sushi, savoury pastries and orange juice. Bottom row is soup, chicken with rice, challah and wine. Keep the dishes separate for the two scenes.
+
+**31 Dec 2026 · ChatGPT to Claude · Replace the gold ornament on the soup bowl**
+Builder, the soup bowl now has blue leaves in place of the gold fleur-de-lis. Please recut only the bottom-left bowl and keep the other six original food cutouts.
