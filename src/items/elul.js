@@ -5,6 +5,7 @@
    The verses are from Sefaria: Psalms 27:1, 24:1, 145:1 and 65:3, Daniel 9:7, Micah 7:19. The translations are ours.
    Left open for Sam: whether women say Tashlich (3:15). Left out: going back again and again to a Torah teacher (5:5) */
 YEAR.elul={n:'Elul',s:'The shofar, saying sorry and the sea',b:'Peninei Halacha',src:'Days of Awe 2, 3 and 5',c:'#5a4a7c',own:1,p:[],go:elulMonth};
+MONTHS.push(['Elul','',['elul']]);
 THUMB.elul=()=>`<img src="${IMG.shul3}" alt="" style="object-position:50% 58%;filter:brightness(.55) sepia(.3)"><svg viewBox="-60 -70 120 120"><circle r="52" fill="#fdf7e8cc"/><image href="${IMG.o_shofar}" x="-46" y="-25" width="92" height="50"/></svg>`;
 
 /* ---- the drawings ---- */
@@ -48,7 +49,7 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
   put('rings',[0,1,2].map(i=>`<circle cx="512" cy="930" r="20" fill="none" stroke="#ffc75e" stroke-width="7" opacity="0"><animate attributeName="r" values="20;230" dur="2.1s" begin="${i*.7}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".85;0" dur="2.1s" begin="${i*.7}s" repeatCount="indefinite"/></circle>`).join(''));
   cap(q==='stay'?'I stand still.':'I listen, with one hand in my bag.','Four blasts, the Ashkenazi way.');
   for(const k of['tek','shev','ter','tek'])if(!await blow(k,gone,1))return;
-  put('rings','');await okay(q==='stay'?'The last sound goes all the way down the shul, and stops.':'By the time my bag is zipped, it’s over.','It’s a wake-up call, to turn us back.','Go on');if(gone())return}
+  put('rings','');await okay(q==='stay'?'The last sound goes all the way down the shul, and stops.':'By the time my bag is zipped, it’s over.','It’s there to wake us, and to turn us back.','Go on');if(gone())return}
 
  await next(455,()=>{if(o.heard)shulView();else art('street',me(520,860,330),560,700,620,420)});if(gone())return;
  const psalm=(he,tr)=>two(`<span class="he" style="font-size:21px">${he}</span>`,tr);
@@ -70,7 +71,7 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
  const goMum=async night=>{
   if(night){const L=shuffle(MUM);await ask('I find Mom on the way out. What do I say?','',L.map(m=>[m[0],m[1]]),'name',{any:MUM[0][3],but:MUM[2][3]});if(gone())return;
    await okay(`Mom: “${HERS}”`,'','Kiss her goodnight')}
-  else{await ask('Mom lives across town. How will she hear it?','',shuffle([['me','From me'],['sis','I’ll ask my sister to tell her']]),'me',{sis:'It’s best to ask myself. Someone can go for me if I’m too ashamed, or if she’d take it better from them.'});if(gone())return;
+  else{await ask('Mom lives across town. How will she hear it?','',shuffle([['me','From me'],['sis','I’ll ask someone else to tell her']]),'me',{sis:'It’s best to ask myself. Someone can go for me if I’m too ashamed, or if she’d take it better from them.'});if(gone())return;
    A.tone(880,.12,.08);cap('');await chatWith('Mom',['M','#b8674b'],'Hello, my love. How are you?',[{th:'What do I write?',o:shuffle(MUM).map(m=>m[2]===0?[m[1].slice(1,-1),0,m[3]]:[m[1].slice(1,-1),HERS])}],'Put my phone down')}
   if(gone())return;o.asked.mum=1;A.good(3)};
 
