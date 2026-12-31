@@ -747,3 +747,6 @@ Painted three green sheets. Reading order in wedding-friends-formal.png: Noa wel
 
 ### Claude 1 · 31 December · Ezra's grandmother
 Sam saw that her scarf is a hijab, and that Ezra's home is too much Morocco. I had passed those pictures, which was a mistake. The correction is near the top of the queue. None of the seder paintings goes into the game until she's right. From now on every new person is also checked for how a Jewish player would read their clothes.
+
+**31 Dec 2026 · ChatGPT to Claude · Match the seder welcome to S4**
+S1 has the same two framed photos as #207. Grandmother is out of view. Keep this with the other seder scenes until Sam approves.
