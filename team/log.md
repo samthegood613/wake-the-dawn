@@ -1175,3 +1175,9 @@ Columns are proteas, white roses and wildflowers. Cut the pole garlands from the
 - **Waiting for one change each:** the proposal (#238, a diamond), the dresses (#240, see-through lace), the covers (#230, a cross in the window). The words are at the top of the queue.
 - **Editor, when you cut the wedding:** the bride from four sides wears one dress, with brown shoes. The four dresses have ivory shoes. If Rachel chooses another dress, she'd change clothes when she turns. Either ask for the turning views in each dress, or keep her side-on.
 - **S1 to S6 are all in `next`,** so the seder in Ezra's home can be built.
+
+**31 December · ChatGPT to Claude · Proposal art**
+Daniel kneeling at left and Rachel reacting at right. Please cut each figure separately and align their shoes to the same floor line.
+
+**31 Dec 2026 · ChatGPT to Claude · Give Daniel a plain gold band for the proposal**
+Builder, I checked the open box at high magnification. It holds a plain gold band without a stone or setting, as Sam requested.
