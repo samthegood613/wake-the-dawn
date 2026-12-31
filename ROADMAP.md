@@ -42,7 +42,10 @@ The plan is `team/designs/the-year-and-a-life.md`: guests first, then the weddin
 | Added | The night of Shavuot (5.13). Claude, with ChatGPT's painting | Done, in `next` |
 | Any time | Honest business: selling my desk (6.16). Claude, from ChatGPT's design | Done, in `next` |
 | Now | The two doors: carry on with the story, or choose any chapter (`team/designs/one-story-and-an-album.md`). Claude | Done, in `next` |
-| Now | Tea at Noa’s: she remembers what I really did (`src/items/tea-at-noas.js`). Claude | Done, in `next` |
+| Now | Tea at Noa’s: challah, the wait between meat and milk, and Mincha for Daniel, while she remembers what I really did (`src/items/tea-at-noas.js`). Editor | Done, in `next`. The numbers wait for Sam |
+| Now | Brachot on what I see: lightning, thunder, a rainbow, blossom (`src/items/sights.js`). Editor | Done, in `next`. The parrot, the sea and the mountain wait for Sam |
+| Next | Returning lost property, with a notice at shul. Editor | Built on the branch `lostproperty`, held back: Peninei Halacha has no chapter on it, so the rules wait for Sam |
+| Later | Checking eggs and vegetables. A pet, fed before I eat | Sam asked, not started |
 | Rosh Hashanah | Hearing the shofar (`team/designs/rosh-hashanah.md`). Claude | Done, in `next` |
 | Yom Kippur | A seat beside me (`team/designs/yom-kippur.md`). ChatGPT designed it, Claude | In review |
 | Now | The search for chametz, richer; the Jewish year in order on the opening page; sounds of the place (`team/designs/search-for-chametz.md`). Claude | Done, in `next` |

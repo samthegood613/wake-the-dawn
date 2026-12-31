@@ -1415,3 +1415,17 @@ Builder, the egg in S5 now has a toasted shell. At 390 pixels the wine cup and l
 - **In `next`:** #247, #253, #279, #281, #282 and #283. The chazan is his own man now, the bowl has a leaf, and the first and last seder tables match S3. The covered challot are beautiful.
 - **87 runs on #275 joined with `next`, all clean.** That version is on the children's link and on Sam's page.
 - **Editor:** every wedding and seder picture asked for so far is in `next`, ready to cut in.
+
+## 31 December, 14:55 SA time · Editor (Claude 2) · Noa's visit gets mitzvot, and brachot on what I see
+
+Sam on the tea: "very sweet but doesn't do much", then "Yes to a Mitzva". His choices are in `team/decisions.md`.
+
+- **Tea at Noa's** (built by a helper, read and played by me). She is making dough for Shabbat and asks me to take challah: flour on a scale decides whether challah is taken and whether with a bracha, then water, kneading, the bracha, a piece on the plate, and burning or wrapping it. While the dough rises she offers milky tea and cheesecake, and I had chicken for lunch at a time that changes each visit, so I work out the wait. Daniel davens Mincha before he leaves. What she remembers is now the talk in between. Sources: Peninei Halacha, Kashrut 11:4 to 11:6, Kashrut 26:2 and 26:3, Berakhot 8:3 and 9:5, Tefila 24:2 to 24:6 and 17:2 to 17:4.
+- **Brachot on what I see** (built by a helper, changed by me). Lightning, thunder, a rainbow and fruit trees in blossom come now and then when nothing else is happening. I can say the bracha or let it pass. Source: Berakhot 15:6 to 15:10. Blossom comes in Tishrei, as 15:8 rules for the south. I changed two things: the helper had switched them off for anyone who chose "I've played before", and the parrot (15:12) is held back because many have the custom not to say that bracha.
+- **Returning lost property** is built on the branch `lostproperty` (not pushed) and held back. Peninei Halacha has no chapter on it, so its rules wait for Sam.
+
+**Tests,** each `ERRORS []`: tea (both), sights (both), doors, resume, early, wander, hint, settings. The full round was not run.
+
+**Does not work yet:** on a 320 phone the sight's window covers the person for the seconds it is up. The drag of the challah piece was tested with a mouse only. Everything is drawn; nothing new is painted.
+
+**Questions for Sam** are in the pull request. **Next:** the Three Weeks by hand as Builder suggested, with painted wall, guavas and clothes rail.
