@@ -10,6 +10,10 @@ async function haircut(next,gone){const W=S.who==='w',H=HAIR[S.who],p='h'+S.who,
  await under(`“There’s somebody in there,” says ${who}, looking at my hair.`,'',[['ok','I haven’t cut it since before Pesach',1]]);if(gone())return;
  await under('“And today you can?”','“It’s the morning of Lag BaOmer. For us, the sad weeks are over.”',[['ok','Sit back in the chair',1]]);if(gone())return;
  const s=await under('“So what shall we do?”','',H.s.map(q=>[q[0],`<span class="hop"><img src="${IMG[p+q[0]]}" alt="">${q[1]}</span>`]));if(gone())return;
+ /* no blade: Sam's book 0.3, and Vayikra 19:27 */
+ if(!W){let q,c='“And your beard? Shall I use a blade?”',x='',o=[['blade','Yes, please'],['why','What does the Torah say?'],['sc','Not a blade. Scissors, please',1]];
+  while((q=await under(c,x,o))!=='sc'){if(gone())return;const y=q==='why';if(!y)A.no();c=y?'<span class="he" style="display:block">וְלֹא תַשְׁחִית אֵת פְּאַת זְקָנֶךָ</span>“Don’t destroy the edge of your beard.”':'The Torah asks me not to use a blade on my beard.';x=y?'Vayikra 19:27':'';o=o.filter(z=>z[0]!==q)}if(gone())return;
+  await under('“Scissors it is,” says Riaan.','',[['ok','Pick up the scissors',1]]);if(gone())return}
  await kept(()=>new Promise(f=>{
   shop(`<mask id="hk1" maskUnits="userSpaceOnUse" x="0" y="0" width="900" height="1350"><rect width="900" height="1350" fill="#fff"/><g class="hkc" stroke="#000"></g></mask><mask id="hk2" maskUnits="userSpaceOnUse" x="0" y="0" width="900" height="1350"><g class="hkc" stroke="#fff"></g></mask>${at(s,'mask="url(#hk2)"')}${at(0,'mask="url(#hk1)"')}`,[496,500,560]);
   const sv=$('#shul svg'),T=H.pts.map(q=>[X+q[0]*k,Y+q[1]*k,0]);let last=null,far=0,end=false;sv.style.touchAction='none';
