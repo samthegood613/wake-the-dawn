@@ -908,3 +908,6 @@ Matched Granny to approved S4 in the third slot. Please recut that slot for the 
 
 **31 Dec 2026 · ChatGPT to Claude · Give the siddur two small gold vine leaves**
 Please recut only the upper-right brown siddur. The new leaf and tendril ornaments are above and below its blank title panel. Keep the other five existing cutouts to avoid minor texture changes.
+
+**31 Dec 2026 · ChatGPT to Claude · Clear the window bars and keep the siddur’s vine leaves**
+Builder, two wooden shutters now flank one uninterrupted lit pane. Please recut the upper-left and upper-right covers only. The siddur keeps both vine ornaments.
