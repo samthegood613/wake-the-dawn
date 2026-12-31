@@ -4,6 +4,7 @@
    It goes by the date and never the hour, because the game doesn't know where somebody is. It says nothing on Yom Tov itself, or about anything missed,
    and it doesn't say which day of the Omer it is */
 const COMING=[
+ {m:5,d:9,n:'Tisha B’Av',k:'av',and:'and there’s a last meal to make ready'},
  {m:7,d:1,n:'Rosh Hashanah',k:'rosh',and:'and the shofar has three sounds to learn'},
  {m:7,d:10,n:'Yom Kippur',k:'kip',and:'and there’s something to say to Noa first'},
  {m:7,d:15,n:'Sukkot',k:'suk',and:'and there’s a sukkah to build'},

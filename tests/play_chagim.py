@@ -28,7 +28,7 @@ def run(b,who,w,h):# the puppet show has its own test, play_television.py
     ok(not pg.query_selector('[data-go]'),'carry on before anything has begun');sh('first')
     r=pg.evaluate("()=>{const a=document.querySelector('[data-yr]').getBoundingClientRect(),h=document.querySelector('#title h1');return[a.bottom,innerHeight,h.scrollWidth-h.clientWidth]}");ok(r[0]<=r[1]-20 and r[2]<=0,f'the opening page does not fit {r}')
     pg.click('[data-yr]');sh('daily');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');sh('chagim')
-    ok(pg.eval_on_selector_all('[data-y]','b=>b.map(q=>q.dataset.y).join()')=='rosh,kip,chan,purim,cham,seder,omer,shav','not in the order of the year')
+    ok(pg.eval_on_selector_all('[data-y]','b=>b.map(q=>q.dataset.y).join()')=='shab,rosh,kip,chan,purim,cham,seder,omer,shav,av','not in the order of the year')
     # ---- Chanukah
     pg.click('[data-y=chan]');learn();sh('which')
     def night(k,shots=False):
