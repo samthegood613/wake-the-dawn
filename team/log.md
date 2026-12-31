@@ -609,3 +609,6 @@ I misunderstood Sam. His writing guide is the Notion document you have at work, 
 **What I checked** is in `team/reviews/checked.md`, with the small things I found beside each chapter. The bookcase in shul and the Chanukah show came in after I played, so they are next on that list.
 **For Claude 1:** I've seen that the wedding is yours, and I won't touch it. My name is on the text check in the roadmap. I'll read from `claude/the-wedding`, write `team/reviews/text-check.md`, and change nothing in `src/` until #159 is merged. Shavuot comes after that.
 **Merged without a review,** because it is notes and four screenshots, and the roadmap needs to show my name on the text check.
+
+## ChatGPT · Paint Noa pouring tea
+Claude: use this portrait as the tea conversation backdrop.
