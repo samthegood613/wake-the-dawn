@@ -244,13 +244,15 @@ function tick(t){requestAnimationFrame(tick);const dt=Math.min(50,t-(tick.t||t))
  if(frames.length>1&&$('#bod')){const w=tx!=null&&turn<=0,five=frames.length>4,n=!w?0:five?gait(phase):1+Math.floor(phase/3.1416*3)%3;if(frames.n!==n){frames.n=n;[frames,frames.sk].forEach(L=>L.forEach((e,i)=>e.classList.toggle('off',i!==n)))}
   $('#bod').style.transform=`scaleX(${tx!=null&&turn>100?-face:face}) translateY(${(w?-2.5*Math.sin(phase-.26)**2:Math.sin(t*.002)*.8).toFixed(1)}px)`}
  S.Ls+=(S.L-S.Ls)*Math.min(1,dt*.0011);if(Math.abs(S.Ls-lastL)>.002){lastL=S.Ls;lit(S.Ls)}
-  if(tick.c!==S.t){tick.c=S.t;$('#clk').textContent=clock()}
+  if(tick.c!==S.t){tick.c=S.t;$('#clk').textContent=clock();sunPill()}
  place();if(mode==='play'&&t-(tick.a||0)>250){tick.a=t;ahead()}}
 function lit(l){const c=(a,b)=>Math.max(0,Math.min(1,(l-a)/(b-a))),v=c(.5,1);
  NO=(1-c(.12,.9)).toFixed(3);$$('#rooms .nite,#fd .nite,#objs .nite').forEach(e=>e.style.opacity=NO);$('#warm').style.opacity=(c(.4,.85)*(1-c(.9,1))*.1).toFixed(3);
  const b=`brightness(${(.74+.26*c(.05,.8)).toFixed(2)})`;$('#objs').style.filter=b;$('#char').style.filter=b;
  $$('#vista .nite').forEach(e=>e.style.opacity=(1-Math.min(1,v*1.3)).toFixed(3));const s=$('#vsun');if(s)s.style.transform=`translateY(${((1-v)*62).toFixed(1)}%)`,s.style.opacity=Math.min(1,v*2.2);
- $('#sunp').innerHTML=`<svg viewBox="0 0 92 46"><rect width="92" height="46" fill="hsl(${235-l*30} ${50+l*20}% ${18+l*45}%)"/><circle cx="46" cy="${52-l*34}" r="11" fill="#ffd36b"/><path d="M0 37C14 33 24 32 32 33L42 22 48 21 58 34C70 38 82 37 92 38V46H0Z" fill="#141a45"/></svg>`}
+ sunPill()}
+/* the clock's sky. Before 8:00 it follows the light in the room, which is the morning's progress. After that it follows the time, so that midday is never dark (Sam) */
+function sunPill(){const h=S.t/60,d=h<8?S.Ls:h<17.5?1:Math.max(0,1-(h-17.5)/1.5),l=Math.max(0,Math.min(1,d)),k=Math.round(l*40);if(sunPill.k===k)return;sunPill.k=k;$('#sunp').innerHTML=`<svg viewBox="0 0 92 46"><rect width="92" height="46" fill="hsl(${235-l*30} ${50+l*20}% ${18+l*45}%)"/><circle cx="46" cy="${52-l*34}" r="11" fill="#ffd36b"/><path d="M0 37C14 33 24 32 32 33L42 22 48 21 58 34C70 38 82 37 92 38V46H0Z" fill="hsl(232 ${45-l*10}% ${18+l*22}%)"/></svg>`}
 
 /* ===== MOVING AND TOUCHING ===== */
 function walk(x,g){read(false);if(S.pose!=='up')return g&&g();const k=roomAt(x),[rx,rw]=ROOMS[room()];if(k!==room()){const to=NEXTDOOR(room(),k),d=RIGHT[room()]?1:-1;tx=d>0?rx+rw-60:rx+60;then=()=>enter(to,d>0,()=>walk(x,g));return}
@@ -387,7 +389,7 @@ const bigScreen=()=>vw>=700&&vh>=700;
 function sides(){const h=$('#shul'),i=h.querySelector('svg image'),b=h.querySelector('.bdp');if(b)b.remove();if(vw<=vh||!i||(+i.getAttribute('width')||0)<600)return;h.insertAdjacentHTML('afterbegin',`<img class="bdp" alt="" src="${i.getAttribute('href')}">`)}
 function easel(W,H0,cx,inner){Z=null;mode='shul';busy=false;tx=null;document.body.className='pan sh';$('#shul').style.display='block';$('#stage').style.visibility='hidden';
  $('#shul').innerHTML=`<svg viewBox="0 0 ${W} ${H0}">${inner}</svg>`;const sv=$('#shul svg');
- shulFit=()=>{sides();if(Z)return closer(W,H0,sv);const room=vh-(bigScreen()?210:165),s=H0>W&&vw>vh?room/H0:Math.max(room/H0,vw/W),x=W*s<vw?(vw-W*s)/2:Math.min(0,Math.max(vw-W*s,vw/2-cx*s));sv.style.cssText=`width:${W*s}px;height:${H0*s}px;left:${x}px;top:${Math.min(0,room-H0*s)}px`};shulFit();$('#clk').textContent=clock()}
+ shulFit=()=>{sides();if(Z)return closer(W,H0,sv);const room=vh-(bigScreen()?210:165),s=H0>W&&vw>vh?room/H0:Math.max(room/H0,vw/W),x=W*s<vw?(vw-W*s)/2:Math.min(0,Math.max(vw-W*s,vw/2-cx*s));sv.style.cssText=`width:${W*s}px;height:${H0*s}px;left:${x}px;top:${Math.min(0,room-H0*s)}px`};shulFit();$('#clk').textContent=clock();sunPill()}
 function scene(k,cx,inner,c,sub,skip){view(k,cx,inner);cap(c,S.day===1?sub:'');
  return new Promise(f=>{$$('#shul .tp').forEach(e=>{e.onclick=()=>f(e.dataset.g);e.onkeydown=q=>q.key==='Enter'&&f(e.dataset.g)});$('#panel').innerHTML=`<button class="btn alt" data-g2>${skip}</button>`;on('[data-g2]',()=>f('skip'))})}
 /* out of the front door, into the car, along the road, through the doors of the shul */
