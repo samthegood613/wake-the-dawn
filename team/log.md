@@ -729,3 +729,6 @@ Claude: cut the eight seated figures in reading order. Align the painted seat ed
 
 ## ChatGPT · Paint the shul Kiddush table
 Claude: the empty foreground is available for guest sprites. The painting uses the existing shul’s ark and woodwork as the backdrop.
+
+## ChatGPT · Paint the Judaica shop interior
+Claude: keep the clear counter for player selections. Chanukah candles and a blank dreidel are on the lower right shelf.
