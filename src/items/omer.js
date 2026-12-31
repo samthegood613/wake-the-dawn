@@ -117,7 +117,7 @@ function omer(a){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who=
  o.rem=await pickOne('One day, and forty-eight to go. The first days of Pesach are over. How will I remember every evening?','',[['alarm','An alarm on my phone'],['card','A calendar by the kettle'],['noa','Noa and I will remind each other']]);if(gone())return;
  /* the eighth: a question that's easy to answer too quickly (Zemanim 2:10) */
  await next(()=>home());if(gone())return;A.buzz();
- const say8=await chatWith('Ezra',['E','#7a4a2c'],'Quick question! Which day of the Omer is it tonight?',[{th:'I haven’t counted yet.',o:[['Tonight is eight days: one week and one day','Thanks! Going to count now.'],['Last night was seven','Clever! So tonight I know.'],['I’ll tell you in a minute','I’m waiting!']]}],'Put it away');if(gone())return;
+ const say8=await chatWith('Ezra',['E','#7a4a2c','ezra'],'Quick question! Which day of the Omer is it tonight?',[{th:'I haven’t counted yet.',o:[['Tonight is eight days: one week and one day','Thanks! Going to count now.'],['Last night was seven','Clever! So tonight I know.'],['I’ll tell you in a minute','I’m waiting!']]}],'Put it away');if(gone())return;
  o.trap=/^Tonight/.test(say8);
  if(o.trap){await okay('Oh. I’ve just told Ezra the days and the weeks, so I’ve already counted.','I can’t say the bracha tonight any more. People often say last night’s number instead. Tomorrow I say the bracha as usual.','I’ll remember that')}
  else await night(8,1,'I work out the number in my head before I say the bracha.');if(gone())return;
@@ -127,7 +127,7 @@ function omer(a){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who=
  await shoah();if(gone())return;
  /* a message on an ordinary morning */
  await next(()=>home(500,''));if(gone())return;A.buzz();
- const j=await chatWith('Josh',['J','#4b5fb5'],'Sorry, I can’t help you with those boxes today after all.',[{th:'It’s the third time he’s cancelled. In these weeks we remember students who didn’t treat one another with respect.',o:[['That’s the third time. Forget it.','OK.'],['I was counting on you. Is everything all right?','Not really. My father’s in hospital. I should have told you.'],['No problem!','You’re a star.']]}],'Put it away');if(gone())return;
+ const j=await chatWith('Josh',['J','#4b5fb5','josh'],'Sorry, I can’t help you with those boxes today after all.',[{th:'It’s the third time he’s cancelled. In these weeks we remember students who didn’t treat one another with respect.',o:[['That’s the third time. Forget it.','OK.'],['I was counting on you. Is everything all right?','Not really. My father’s in hospital. I should have told you.'],['No problem!','You’re a star.']]}],'Put it away');if(gone())return;
  o.josh=/^That/.test(j)?'cross':/^I was/.test(j)?'ask':'fine';
  /* the eighteenth */
  await next(()=>home());if(gone())return;await night(18,markOf(o,18)==='c','Two weeks have gone, and a bit.');if(gone())return;

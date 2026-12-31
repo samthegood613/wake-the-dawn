@@ -42,7 +42,7 @@ const tw_drag=(e,drop)=>{const sv=$('#shul svg'),pt=v=>new DOMPoint(v.clientX,v.
  return()=>moved};
 THUMB.weeks=()=>`<svg viewBox="0 0 800 660" preserveAspectRatio="xMidYMid slice"><rect x="-200" y="-200" width="1200" height="1100" fill="#e8b878"/>${tw_wallS(1)}<rect x="-200" y="580" width="1200" height="300" fill="#8d6a4a"/></svg>`;
 
-function threeWeeks(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==='w',pal=W?'Noa':'Ezra',face=W?['N','#8c5a7a']:['E','#3f6f5a'],top=W?'top':'shirt',o={};let q;
+function threeWeeks(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==='w',pal=W?'Noa':'Ezra',face=W?['N','#8c5a7a','noa']:['E','#3f6f5a','ezra'],top=W?'top':'shirt',o={};let q;
  const L='stroke="#3a2417" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"',
   wrong=()=>{A.no();helped('weeks')},
   clk=()=>$('#clk').textContent=clock(),
@@ -133,20 +133,20 @@ function threeWeeks(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who=
  /* ================= 4. Daniel: a haircut (8:10, 8:11). Rachel: a class (8:2) ================= */
  A.tone(880,.12,.08);
  if(!W){await okay('Another message. It’s Riaan, who cuts my hair, and I’m looking shaggy.','','Read it');if(gone())return;
-  cap('');await chatWith('Riaan',['R','#5a4a7a'],'I’ve had a cancellation on Thursday. Shall I put you in for a haircut?',[{th:'What do I write?',o:[
+  cap('');await chatWith('Riaan',['R','#5a4a7a','riaan'],'I’ve had a cancellation on Thursday. Shall I put you in for a haircut?',[{th:'What do I write?',o:[
    ['Yes please, I need it.','','Ashkenazim don’t cut their hair from 17 Tammuz until after Tisha B’Av. It waits.'],
    ['Just a quick tidy, then.','','A tidy is still a haircut. It waits until after Tisha B’Av.'],
    ['After Tisha B’Av, please.','No problem. I’ll save you a chair.']]}],'Put my phone down');if(gone())return;
   await okay('I’ll stay shaggy for a while. I can still comb my hair.','I may trim my moustache if it gets in the way of eating.','Go on');if(gone())return}
  else{await okay('Another message. It’s from the studio where I go on weekdays.','','Read it');if(gone())return;
-  cap('');await chatWith('The studio',['S','#5a4a7a'],'This week there’s a dance class and an exercise class. Which shall I put you down for?',[{th:'What do I write?',o:[
+  cap('');await chatWith('The studio',['S','#5a4a7a','studio'],'This week there’s a dance class and an exercise class. Which shall I put you down for?',[{th:'What do I write?',o:[
    ['The dance class.','','Dancing, and dance classes, wait until after Tisha B’Av.'],
    ['Exercise, with the music up loud!','','Exercise is fine until Av, but I ask for the music to be turned down.'],
    ['Exercise, please. Music down low?','Sure. We’ll turn it right down.']]}],'Put my phone down');if(gone())return;
   await okay('An exercise class is for my health and not a celebration. It’s fine until Rosh Chodesh Av.','','Go on');if(gone())return;
   /* Sam, 31 December: Rachel's haircut waits as Daniel's does (8:10) */
   A.tone(880,.12,.08);await okay('And one more. It’s Lerato, who cuts my hair.','','Read it');if(gone())return;
-  cap('');await chatWith('Lerato',['L','#5a4a7a'],'I’ve had a cancellation on Thursday. Shall I put you in for a cut?',[{th:'What do I write?',o:[
+  cap('');await chatWith('Lerato',['L','#5a4a7a','lerato'],'I’ve had a cancellation on Thursday. Shall I put you in for a cut?',[{th:'What do I write?',o:[
    ['Yes please, I need it.','','Ashkenazim don’t cut their hair from 17 Tammuz until after Tisha B’Av. It waits.'],
    ['Just a trim, then.','','A trim is still a haircut. It waits until after Tisha B’Av.'],
    ['After Tisha B’Av, please.','No problem. I’ll save you a chair.']]}],'Put my phone down');if(gone())return}

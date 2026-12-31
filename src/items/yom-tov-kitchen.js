@@ -40,7 +40,7 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
   several=(c,sub,items,on1,label,show=()=>{})=>kept(()=>new Promise(f=>{cap(c,sub);panel(`<div class="list duo sm6">${items.map(([k,t])=>`<button class="btn alt" data-it="${k}" aria-pressed="${on1.has(k)}">${t}</button>`).join('')}</div><button class="btn" data-go style="margin-top:8px">${label}</button>`,0);show();sh();
    on('[data-it]',b=>{const k=b.dataset.it;on1.has(k)?on1.delete(k):on1.add(k);b.setAttribute('aria-pressed',on1.has(k));A.tick();show()});on('[data-go]',()=>f([...on1].join(',')||'none'))})),
   /* my phone, before Yom Tov */
-  phone_=(body,btns)=>{cap('');panel(`<div class="dev"><div class="pscr">${bar()}<div class="app th"><div class="phd"><span class="av" style="background:${ASKS.rabbi.av[1]}">${ASKS.rabbi.av[0]}</span><b>${ASKS.rabbi.n}</b></div><div class="ms1">${body}${btns.map(([k,t])=>`<button class="btn alt" data-v="${k}" style="margin-top:8px;flex:none;background:#3a4a7a">${t}</button>`).join('')}</div></div></div></div>`,0);document.body.className='pan sh';$('#panel .ms1').scrollTop=9999},
+  phone_=(body,btns)=>{cap('');panel(`<div class="dev"><div class="pscr">${bar()}<div class="app th"><div class="phd">${avDot(ASKS.rabbi.av)}<b>${ASKS.rabbi.n}</b></div><div class="ms1">${body}${btns.map(([k,t])=>`<button class="btn alt" data-v="${k}" style="margin-top:8px;flex:none;background:#3a4a7a">${t}</button>`).join('')}</div></div></div></div>`,0);document.body.className='pan sh';$('#panel .ms1').scrollTop=9999},
   step_=(body,btns)=>kept(()=>new Promise(f=>{phone_(body,btns);on('[data-v]',b=>{A.tick();f(b.dataset.v)})})),
   bub=(t,me)=>`<p class="bub${me?' me':''}" style="flex:none">${t}</p>`,
 

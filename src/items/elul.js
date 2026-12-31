@@ -72,7 +72,7 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
   if(night){const L=shuffle(MUM);await ask('I find Imma on the way out. What do I say?','',L.map(m=>[m[0],m[1]]),'name',{any:MUM[0][3],but:MUM[2][3]});if(gone())return;
    await okay(`Imma: “${HERS}”`,'','Kiss her goodnight')}
   else{await ask('Imma lives across town. How will she hear it?','',shuffle([['me','From me'],['sis','I’ll ask someone else to tell her']]),'me',{sis:'It’s best to ask myself. Someone can go for me if I’m too ashamed, or if she’d take it better from them.'});if(gone())return;
-   A.tone(880,.12,.08);cap('');await chatWith('Imma',['I','#b8674b'],'Hello, my love. How are you?',[{th:'What do I write?',o:shuffle(MUM).map(m=>m[2]===0?[m[1].slice(1,-1),0,m[3]]:[m[1].slice(1,-1),HERS])}],'Put my phone down')}
+   A.tone(880,.12,.08);cap('');await chatWith('Imma',['I','#b8674b','imma'],'Hello, my love. How are you?',[{th:'What do I write?',o:shuffle(MUM).map(m=>m[2]===0?[m[1].slice(1,-1),0,m[3]]:[m[1].slice(1,-1),HERS])}],'Put my phone down')}
   if(gone())return;o.asked.mum=1;A.good(3)};
 
  /* ---- the friend: the money first (5:4), then the words (5:5), and if not yet, three more times with three people (5:5) ---- */
@@ -134,7 +134,7 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
  /* ======== 4. Someone asks me (5:5): not cruel; asking a few times to teach is allowed; no anger kept in my heart ======== */
  await next(1200,()=>room('_n',me(600,752,430)));if(gone())return;
  A.tone(880,.12,.08);await okay('My phone buzzes. It’s Thandi from work.','','Read it');if(gone())return;
- q=await chatWith('Thandi',['T','#4b6f8c'],'I was rude to you in front of everyone on Monday. Will you forgive me?',[{th:'What do I answer?',o:[['Of course. I forgive you.','Thank you. I’ve been dreading this all week.'],['Ask me again in a few days.','I will. I want you to see I mean it.'],['No. It’s too late for that.',0,'I shouldn’t be cruel and refuse. When we let go of what was done to us, Heaven lets go for us too.']]}],'Put my phone down');if(gone())return;
+ q=await chatWith('Thandi',['T','#4b6f8c','thandi'],'I was rude to you in front of everyone on Monday. Will you forgive me?',[{th:'What do I answer?',o:[['Of course. I forgive you.','Thank you. I’ve been dreading this all week.'],['Ask me again in a few days.','I will. I want you to see I mean it.'],['No. It’s too late for that.',0,'I shouldn’t be cruel and refuse. When we let go of what was done to us, Heaven lets go for us too.']]}],'Put my phone down');if(gone())return;
  o.thandi=String(q).startsWith('Of')?'yes':'later';
  await okay(o.thandi==='yes'?'It’s done. I find I’m lighter as well.':'I may ask her to come again, to help her take care. But I let go of the anger now, in my heart.','','Go on');if(gone())return;
 
@@ -200,7 +200,7 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
  await ask('Another day I finish, and I can’t remember which words I said.','',shuffle([['again','Say the Amidah again'],['fine','It was probably right']]),'again',{fine:'Habit is strong. If I’m not sure, I take it that I said the old words.'});if(gone())return;
  await okay('I daven it again, and think “HaMelech” before I get there.','If I remember thinking that just before the bracha, I needn’t repeat it.','Go on');if(gone())return;
  if(o.thandi==='later'){await okay('My phone buzzes. It’s Thandi again, as I asked.','','Read it');if(gone())return;A.tone(880,.12,.08);
-  await chatWith('Thandi',['T','#4b6f8c'],'I’ve thought about how I spoke to you. Will you forgive me?',[{th:'What do I answer?',o:[['Yes. I forgive you.','Thank you for waiting for me to mean it.']]}],'Put my phone down');if(gone())return}
+  await chatWith('Thandi',['T','#4b6f8c','thandi'],'I’ve thought about how I spoke to you. Will you forgive me?',[{th:'What do I answer?',o:[['Yes. I forgive you.','Thank you for waiting for me to mean it.']]}],'Put my phone down');if(gone())return}
 
  /* ======== kapparot: Sam's ruling is that I choose a chicken or money. How each is done is from Yamim Nora'im 5:8 ======== */
  q=await pickOne('In the days before Yom Kippur comes kapparot.','Some use a chicken, and many today use money. I choose.',[['chick','A chicken'],['money','Money']]);if(gone())return;o.kap=q;

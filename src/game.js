@@ -155,14 +155,37 @@ const CH2=()=>{const f=F(),l=f.mz0=f.mz0!=null?f.mz0:LS.get('mz_'+S.who,0);retur
 /* missions come from the phone. Each is one place and one mitzvah */
 const going=k=>{const f=F(),s=f.chat||{};return k==='dvar'?dvarOpen():k==='mez'?s.friend===0&&!f.mz&&!(S.day===2&&f.mz0):k==='mine'?S.day===2&&!!f.shop&&!f.mine:k==='shop'||k==='work'?S.day===2&&s[k]!=null&&!f[k]:S.day===2&&(k==='stir'?!answered('rabbi'):!f.kel)},MISS={mine:['Do my own shopping','At the shops, past the park'],mez:['Help Noa put up her mezuzot','At Noa’s new home'],kel:['Toivel the new dishes','The kelim mikveh, next to the shul'],get stir(){return soup()},work:['A planning meeting','At work, this morning'],shop:['Pick up food for Noa','At the shops, past the park'],dvar:['Share something I’ve learnt','With Noa, at her new home']},open2=()=>['mez','kel','work','shop','mine','stir','dvar'].filter(going);
 const chat=k=>k==='mom'||k==='pal'?morningChat(k):k==='shop'?shopMessage:k==='work'?workMessage:ASKS[k]?[ASKS[k].n,ASKS[k].m]:S.day===2?CH2()[k]:k==='shul'&&!M()?['Shul group','Good morning! Shacharit is at 7:00. Everyone is welcome.',[['See you there','See you soon!'],['I’m davening at home','Have a good davening.']]]:CHATS[k];
-const AV={shul:['ש','#3d6b8f'],friend:['N','#5b7f56']};
+/* ----- the little round picture beside a name on the phone -----
+   A contact is [letter, colour, key]. When IMG['av_'+key] is painted (art/av_<key>.webp, about 96 square) the circle shows it, and the letter is the fallback.
+   key      name                       who they are                                          file
+   shul     Shul group                 the group that makes up the minyan                    game.js
+   noa      Noa (also Noa · Shopping)  my friend who has just moved                          game.js, items/: tea-at-noas, tu-bishvat, omer, seder, rosh-chodesh, three-weeks
+   imma     Imma                       my mother                                             items/: morning-messages, elul
+   dad      Dad                        my father                                             items/morning-messages
+   sister   My sister                  my sister, with a job interview                       items/morning-messages
+   gran     Gran                       my grandmother                                        items/morning-messages
+   ezra     Ezra                       my friend                                             items/: morning-messages, seder, omer, three-weeks
+   abrahams Mrs Abrahams               my neighbour                                          items/morning-messages
+   thandi   Thandi (from work)         a colleague at the office                             items/: morning-messages, elul
+   megan    Work · Megan               the person at work who plans the meeting              game.js
+   levin    Food fund (Mrs Levin)      from the shul's food fund                             items/phone-dilemmas
+   josh     Josh                       a friend with a voice note, and boxes to help with    items/: phone-dilemmas, omer
+   leah     Leah                       the friend the gossip is about                        items/phone-dilemmas
+   kim      Kim                        a friend who asks me to supper                        items/phone-dilemmas
+   rabbi    My Rabbi                   my Rabbi                                              items/phone-dilemmas (out-and-about, pesach and yom-tov use it)
+   desk     Thandi                     a stranger in Muizenberg buying my desk (not from work)  items/selling-my-desk
+   riaan    Riaan                      cuts Daniel's hair                                    items/three-weeks
+   lerato   Lerato                     cuts Rachel's hair                                    items/three-weeks
+   studio   The studio                 where Rachel goes to classes                          items/three-weeks */
+const avDot=([ltr,col,key])=>`<span class="av" style="background:${col}">${IMG['av_'+key]?`<img src="${IMG['av_'+key]}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;min-width:0;min-height:0">`:ltr}</span>`;
+const AV={shul:['ש','#3d6b8f','shul'],friend:['N','#5b7f56','noa']};
 const bar=d=>`<div class="sb${d?' dk':''}"><span>${clock()}</span><i class="cam"></i><svg viewBox="0 0 46 12" width="46" height="12" fill="currentColor" aria-hidden="true"><path d="M0 9h2.4v3H0zM3.6 6H6v6H3.6zM7.2 3h2.4v9H7.2zM10.8 0h2.4v12h-2.4z"/><rect x="21" y="1" width="20" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="23" y="3" width="13" height="6" rx="1.2"/><rect x="42.4" y="4" width="2" height="4" rx="1"/></svg></div>`;
 /* the phone: a home screen with two apps. It has messages and the time, and no games */
 function phone(open){const f=F(),said=f.chat=f.chat||{},K=[...late(),'shul','mom','friend','pal',...(S.day===2&&f.davened?['work','shop']:[]),...(given()?['fund']:[])],old=S.day===2?LS.get('msgs_'+S.who,{}):{};
  const show=(inner,d)=>panel(`<div class="dev"><div class="pscr">${bar(d)}${inner}<button class="pill${d?' dk':''}" data-hm aria-label="Home screen"></button></div></div>`,null);
  if(f.davened&&!f.lt)f.lt=clock();
- const isNew=k=>k==='fund'&&given()?false:ASKS[k]&&!ASKS[k].m?false:ASKS[k]?!answered(k):said[k]==null,AVS=k=>k==='mom'||k==='pal'?morningOf(k)[1]:k==='shop'?AV.friend:k==='work'?['M','#4b6f8c']:ASKS[k]?ASKS[k].av:AV[k];
- const last=k=>ASKS[k]?k==='fund'&&given()?ASKS.fund.next:sent(k).length?ASKS[k].s[sent(k).length-1].o[sent(k).at(-1)][1]:ASKS[k].m||'Write a message':said[k]!=null?chat(k)[2][said[k]][1]:chat(k)[1],av=k=>`<span class="av" style="background:${AVS(k)[1]}">${AVS(k)[0]}</span>`;
+ const isNew=k=>k==='fund'&&given()?false:ASKS[k]&&!ASKS[k].m?false:ASKS[k]?!answered(k):said[k]==null,AVS=k=>k==='mom'||k==='pal'?morningOf(k)[1]:k==='shop'?AV.friend:k==='work'?['M','#4b6f8c','megan']:ASKS[k]?ASKS[k].av:AV[k];
+ const last=k=>ASKS[k]?k==='fund'&&given()?ASKS.fund.next:sent(k).length?ASKS[k].s[sent(k).length-1].o[sent(k).at(-1)][1]:ASKS[k].m||'Write a message':said[k]!=null?chat(k)[2][said[k]][1]:chat(k)[1],av=k=>avDot(AVS(k));
  const home=()=>{const n=K.filter(isNew);show(`<div class="wp" style="background-image:linear-gradient(#0d133766,#0d133700 55%,#0d133799),url('${IMG[NO>.5?'view_n':'view']}')"><div class="big1">${clock()}</div><div class="dt">${DAY()}</div>${n.length?`<button class="nt" data-c="${n[0]}">${av(n[0])}<span><b>${chat(n[0])[0]}</b><span>${chat(n[0])[1]}</span></span></button>`:''}<div class="dock"><button data-ms><span class="ap ms"><svg viewBox="0 0 24 24" fill="#fff"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>${n.length?`<em>${n.length}</em>`:''}</span>Messages</button><button data-td><span class="ap td"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l2 2 3-4M4 16l2 2 3-4M12.500 7.500H20M12.500 16.500H20"/></svg></span>To do</button><button data-ck><span class="ap ck"><svg viewBox="0 0 24 24" fill="none" stroke="#1b2250" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.4 2"/></svg></span>Clock</button></div></div>`);on('[data-ms]',()=>{A.tick();list()});on('[data-ck]',()=>{A.tick();face()});on('[data-td]',()=>{A.tick();todo()});wire()};
  const wire=()=>{on('[data-hm]',home);on('[data-x]',()=>{shut();cap('')});on('[data-c]',b=>{A.tick();thread(b.dataset.c)});on('[data-bk]',list);const e=$('#panel .dev');e.insertAdjacentHTML('afterend','<button class="btn alt off1" data-x>Put the phone down</button>');on('[data-x]',()=>{shut();cap('')})};
  const list=()=>{show(`<div class="app"><div class="phd"><b>Messages</b></div>${K.map(k=>`<button class="ln" data-c="${k}">${av(k)}<span><b>${chat(k)[0]}</b><span class="${isNew(k)?'nw':''}">${last(k)}</span></span><small>${isNew(k)?'<em></em>':''}${{shul:'05:58',mom:'06:02',friend:'06:04',pal:'06:11'}[k]||(k==='fund'&&given()?'Yesterday':ASKS[k]&&!ASKS[k].m&&!answered(k)?'':f.lt)}</small></button>`).join('')}</div>`,1);wire()};
