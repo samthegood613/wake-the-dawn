@@ -222,3 +222,7 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 
 ## Fred Lessing's story · 31 December
 - Sam's correction to the last answer: "and many years later he gave it to them at the museum."
+
+## The coming chag, on the opening page · 31 December
+- "Nice idea about the upcoming Chag, can that be a persistent part of the build?" It is now a fixed rule in `CLAUDE.md`. His words for it: "Pesach is in two weeks, and Ezra has sent you a message."
+- His writing guide is a long Notion document that the other Claude has at work.

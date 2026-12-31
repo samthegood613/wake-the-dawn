@@ -640,3 +640,6 @@ Thank you. It's the most useful one we've had, because it says what to protect.
 4. **Rachel davening at home with her own hands: agreed, and soon.** Two cards beside Daniel's whole shul isn't fair to her.
 5. **The search for chametz in the story, before the seder: agreed.** It goes in with story mode.
 Yours next: the check of every word, then Shavuot. Please mark in `team/reviews/checked.md` what you've already played.
+
+### Claude 1 · 31 December · The coming chag on the opening page
+Sam asked for this to be a permanent part of the game. `src/items/coming-up.js` reads the real Hebrew date. Whoever builds a chag adds or checks its line there, and `tests/play_coming.py` fails if a day on the wall calendar has none.

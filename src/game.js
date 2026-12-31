@@ -484,8 +484,8 @@ function title(){LS.pr=false;run++;mode='title';busy=false;tx=null;shut();cap(''
  pickWho()}
 /* the opening page has two doors: carry on with the story, or choose any chapter (src/items/two-doors.js) */
 function pickWho(){const fig=(k,b)=>`<button data-w="${k}"><img src="${IMG[k+'_stand']}" alt=""><span>${namedW(k)}</span></button>`,l=lastWho();pickWho.fig=fig;$('#whoq').textContent=l?'':'Whose story shall I follow?';$('#who').className='who two6';if(!$('#sky').innerHTML)$('#sky').innerHTML=`<img src="${IMG.view}" alt=""><img class="nt1" src="${IMG.view_n}" alt="">`;
- $('#who').innerHTML=['m','w'].map(k=>`<button data-w="${k}"${k===l?' data-go':''}><img src="${IMG[k+'_stand']}" alt=""><i class="pl6${!l||k===l?' nx6':''}"><b>${namedW(k)}</b><small>${whatNext(k)}</small></i></button>`).join('')+yearCard();
- $$('#who [data-w]').forEach(b=>b.onclick=()=>{A.on();A.tick();carryOn(b.dataset.w)});$('#who [data-yr]').onclick=()=>{A.on();A.tick();chapters()};
+ $('#who').innerHTML=comingCard()+['m','w'].map(k=>`<button data-w="${k}"${k===l?' data-go':''}><img src="${IMG[k+'_stand']}" alt=""><i class="pl6${!l||k===l?' nx6':''}"><b>${namedW(k)}</b><small>${whatNext(k)}</small></i></button>`).join('')+yearCard();
+ $$('#who [data-w]').forEach(b=>b.onclick=()=>{A.on();A.tick();carryOn(b.dataset.w)});$('#who [data-yr]').onclick=()=>{A.on();A.tick();chapters()};const cm=$('#who [data-cm]');if(cm)cm.onclick=()=>{A.on();A.tick();goComing()};
  $('#tonotes').style.display=notes().length?'':'none'}
 function begin(){clearHint();mode='play';document.body.className='';$('#title').classList.remove('on');$('#shul').style.display='none';$('#stage').style.visibility='';$('#lamp').style.opacity=F().lamp?1:0;lastL=-1;build();place(true);setTimeout(warmShul,5000)}
 function start(who,day){clearHint();S=fresh(who,day);S.Ls=.04;busy=true;$('#lids').className='';begin();cap(`${NAME()}’s home in Cape Town. ${DAY()}, early in the morning.`);wait(700).then(()=>A.bird());

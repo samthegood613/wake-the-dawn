@@ -134,7 +134,7 @@ textarea{width:100%;box-sizing:border-box;background:#fffaf0;color:#2a2050;borde
 .ch{width:min(440px,94vw)}#whoq{margin:0 0 6px;font-weight:600;font-size:18px;text-shadow:0 1px 8px #0b1140}
 .who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}.who [data-w]{padding:0 0 4px;font-weight:600;font-size:19px;border-radius:22px}.who [data-w] img{display:block;height:min(330px,37vh);margin:0 auto;filter:drop-shadow(0 6px 14px #0b1140aa);transition:transform .25s}.who [data-w]:hover img,.who [data-w]:focus-visible img{transform:translateY(-6px)}.who [data-w] span{display:inline-block;background:#fff6e2;color:var(--goldink);border-radius:20px;padding:7px 22px;margin-top:-8px;position:relative}
 /* on the first page they stand facing each other, and Rachel is a little shorter */
-.who:not(.one){--h:min(330px,37vh)}.who:not(.one) [data-w=m] img{height:var(--h)}.who:not(.one) [data-w=w] img{height:calc(var(--h)*.91);margin-top:calc(var(--h)*.09);transform:scaleX(-1)}.who:not(.one) [data-w=w]:hover img,.who:not(.one) [data-w=w]:focus-visible img{transform:translateY(-6px) scaleX(-1)}@media (max-height:560px){.who:not(.one){--h:30vh}}
+.who:not(.one){--h:min(330px,37vh)}.who:not(.one) :is([data-w=m],[data-cw=m]) img{height:var(--h)}.who:not(.one) :is([data-w=w],[data-cw=w]) img{height:calc(var(--h)*.91);margin-top:calc(var(--h)*.09);transform:scaleX(-1)}.who:not(.one) [data-w=w]:hover img,.who:not(.one) [data-w=w]:focus-visible img{transform:translateY(-6px) scaleX(-1)}@media (max-height:560px){.who:not(.one){--h:30vh}}
 .who.one [data-w]{grid-column:1/-1;pointer-events:none}.who.one [data-w] img{height:min(200px,20vh)}
 #who .btn{background:var(--gold);color:var(--goldink);grid-column:1/-1;margin-top:8px}#who .btn.alt{background:var(--panel2);color:var(--ink)}
 .sub{display:flex;justify-content:center;gap:22px;min-height:78px;align-items:center}.sub button{min-height:44px;padding:0 8px;text-decoration:underline;text-underline-offset:4px;text-shadow:0 1px 6px #0b1140}
@@ -311,6 +311,13 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 .spw{animation:spw 1.1s linear infinite}@keyframes spw{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}}.jpw{animation:jpw .42s ease-out infinite alternate}@keyframes jpw{to{transform:translateY(-62px)}}.b2{animation-delay:.2s}.chw{animation:chw .8s ease-in-out infinite alternate}@keyframes chw{from{transform:translateY(8px) rotate(-3deg)}to{transform:translateY(-24px) rotate(3deg)}}
 .wdp{padding:12px 16px!important}.wdp .he{font-size:25px;margin:4px 0}.wdp p{margin:3px 0}
 #panel .duo [aria-pressed=true]{background:#ffc75e;color:#1c2050}
+/* what is coming, on the opening page */
+.who.two6 .cmg{grid-column:1/-1;margin:0 0 8px;padding:10px 14px;border-radius:16px;background:#1c2050e6;color:#fff6e2;box-shadow:0 4px 14px #0b114099,0 0 0 2px #ffc75e;font-size:16px;line-height:1.3;font-weight:400;text-align:left;min-height:48px;width:auto}
+.who.two6 .cmg b{font-weight:600;color:#ffd98a}
+@media (max-height:600px){.who.two6 .cmg{font-size:14px;padding:6px 12px;margin-bottom:5px;min-height:44px}.who.two6:has(.cmg){--h:20vh!important}}
+@media (min-height:601px) and (max-height:720px){.who.two6:has(.cmg){--h:24vh!important}}
+.who.two6:has([data-cw]){--h:32vh!important}
+@media (min-width:700px) and (min-height:900px){.who.two6 .cmg{font-size:20px;padding:14px 20px}}
 </style>
 </head>
 <body class="titl">
