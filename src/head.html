@@ -217,14 +217,23 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 .lateCard .lateExit{width:100%}
 .lateCard .lift{background:#f8f3ea;color:#1d2140;padding:12px;border-radius:15px;margin-bottom:12px}
 .lateCard .lift small{display:block;color:#386450;font-weight:600}
-.lateCard .lift p{margin:4px 0 0}
+.lateCard .lift h2{font-size:21px;line-height:1.3;margin:4px 0 0}
+@media(max-width:350px){.lateCard .lift h2{font-size:18px}}
 .lateCard:has(.prayers){padding:10px 14px}
 .lateCard:has(.prayers) h2{font-size:22px}
 .lateCard [data-help]{float:right;color:var(--gold)}
+.lateCard .tally{clear:both;position:sticky;top:-8px;z-index:1;background:var(--panel);margin:0 -14px;padding:8px 14px;border-bottom:1px solid #ffffff30}
+.lateCard .tally h2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-size:17px}
+.lateCard .tally h2 span:first-child{color:var(--gold)}
+.lateCard .tally p{margin:6px 0 0;font-size:15px;line-height:1.3}
+.lateCard .tally p:empty{display:none}
+.lateCard .tefNote{font-size:14px;margin:8px 0 0}
+@media(max-width:350px){.lateCard .tally h2{font-size:15px}}
 .prayers{clear:both;display:grid;margin:4px 0 8px}
 .prayers button{display:flex;align-items:center;text-align:left;min-height:44px;gap:10px;border-bottom:1px solid #ffffff30;font-size:15px}
 .prayers button::before{content:"";flex:none;width:20px;height:20px;border:1px solid var(--soft);border-radius:6px;text-align:center;line-height:20px}
 .prayers [aria-pressed=true]::before{content:"✓";background:var(--gold);color:var(--goldink)}
+.prayers small{display:block;color:var(--gold);font-size:13px}
 #hot [data-h="luach"]{background:#fff2d2;border:2px solid #8a5932;border-top:17px solid #854637;border-radius:3px;box-shadow:2px 4px 5px #4d2d1d55;transform:rotate(-2deg)}
 #hot [data-h="luach"] span{opacity:1;background:none;color:#452a1d;top:50%;transform:translate(-50%,-50%);font:600 31px Georgia,serif}
 #hot [data-h="luach"] small{display:block;font:600 14px system-ui}
