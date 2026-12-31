@@ -3,7 +3,7 @@
    The halachah is Sam's: his book 6.2 and 6.14, and his rulings on dishes and on two foods. he: the source, t: what I learn */
 const BOOKS=[
  {id:'chumash',n:'Chumash',he:'חומש',c:'#7a2f35',l:[
-  {id:'bless',t:'Thank You for food',src:'Devarim 8:10',p:[{he:'וְאָכַלְתָּ וְשָׂבָעְתָּ וּבֵרַכְתָּ אֶת ה׳ אֱלֹקֶיךָ',en:'You shall eat and be satisfied, and bless Hashem your God.'},{t:['Birkat Hamazon comes from this verse.','I say it after a meal with bread.']}]}]},
+  {id:'bless',t:'Thank You for food',src:'Devarim 8:10',p:[{he:'וְאָכַלְתָּ וְשָׂבָעְתָּ וּבֵרַכְתָּ אֶת ה׳ אֱלֹהֶיךָ',en:'You shall eat and be satisfied, and bless Hashem your God.'},{t:['Birkat Hamazon comes from this verse.','I say it after a meal with bread.']}]}]},
  {id:'avot',n:'Pirkei Avot',he:'פרקי אבות',c:'#2f5d50',l:[
   {id:'rav',t:'A Rabbi, a friend and a kind eye',src:'1:6',p:[{he:'עֲשֵׂה לְךָ רַב, וּקְנֵה לְךָ חָבֵר, וֶהֱוֵי דָן אֶת כָּל הָאָדָם לְכַף זְכוּת',en:'Make yourself a Rabbi, find yourself a friend, and judge every person favourably.'},{t:['When I’m not sure what to do, I have someone to ask.','When I hear something about a person, I may not know the whole story.']}]},
   {id:'say',t:'Four short sayings',src:'1:15, 2:5, 2:16, 4:1',p:[{t:['“Say little and do much.” Shammai','“In a place where there are no people, try to be a person.” Hillel']},{t:['“You don’t have to finish the work, but you aren’t free to walk away from it.” Rabbi Tarfon','“Who is wise? One who learns from everyone.” Ben Zoma']}]}]},

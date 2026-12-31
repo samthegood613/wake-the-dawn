@@ -34,7 +34,7 @@ A third-person, tap-to-play game about ordinary Jewish life in Cape Town. Sam Th
 - Morning washing: right, left, three times each. Beside the bed, the bracha comes before drying. In the bathroom, dry first and say it outside. Bread: twice right, then twice left.
 - Mezuzah: right side entering, bottom of the top third, top slanted inwards.
 - New dishes: glass and metal are toivelled with a bracha. China, wood and everything else are not.
-- Hashem's name is written ה׳ and אֱלֹקֵינוּ on screen.
+- Hashem's name is written ה׳ and Hashem on screen. Every other name is written in full, as in the siddur: אֱלֹהֵינוּ, Eloheinu (Sam, 31 December 2026).
 
 ## Pictures
 - Hand-painted watercolour with ink outlines. Everything new must match `art/`.

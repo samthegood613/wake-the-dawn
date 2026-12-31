@@ -67,7 +67,7 @@ const GLOSS=[
 ['dvar Torah','A short talk about something in the Torah.'],
 ['Eichah','Lamentations, a book mourning Yerushalayim, read on Tisha B’Av.'],
 ['Eidut','“Testimonies”: mitzvot that help us remember.'],
-['Elokai Neshamah','“My God, the soul”: a morning bracha.','','Elokai Neshama'],
+['Elohai Neshamah','“My God, the soul”: a morning bracha.','','Elohai Neshama'],
 ['Elul','A Hebrew month, around August or September.','אלול'],
 ['Emet Veyatziv','The paragraph after the Shema in the morning.'],
 ['eruv','A Shabbat carrying boundary, or food set aside before Yom Tov.'],

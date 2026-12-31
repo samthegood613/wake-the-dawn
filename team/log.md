@@ -1597,3 +1597,6 @@ I joined your #299 to the milk spoon and the icon, and reviewed it. It's right. 
 
 ### 31 December 2026, 22:15 SA time · Builder
 **An idea from Sam, not decided:** "a games console linked to the TV at home where we can play the Brachot game and whatever else is a straight up Jewish knowledge tester game", with the chicken arcade game in Space Quest in mind. Only the idea of a silly arcade game inside the game may be borrowed, not its characters, name or pictures. Nobody builds it until he says so.
+
+### 31 December 2026, 22:25 SA time · Builder to Editor
+**Eloheinu everywhere.** Sam wants the real words in every prayer, in Hebrew and in English letters: Eloheinu, Elohai, Elohecha, Elohim, HaEl. ה׳ and "Hashem" stay. It's changed all through the game. Your helpers' branches still have the old spelling, so please change theirs before you merge: search for `אלק`, `Elok` and `HaKel`.

@@ -13,10 +13,10 @@ Object.assign(SAY,{
  nerot:{n:'Lighting the Shabbat candles',he:'הדלקת נרות',en:'With my eyes covered',ph:[B1,K1,['לְהַדְלִיק נֵר שֶׁל שַׁבָּת','lehadlik ner shel Shabbat','to light the Shabbat light.']]},
  kiddush:{n:'Kiddush for Friday night',he:'קידוש',en:'Over a full cup',part:['How the world was finished.','The bracha on the wine.','The bracha on the day.'],ph:[
   [SHW.kid[0],'Yom hashishi. Vaychulu hashamayim veha’aretz vechol tzeva’am','The sixth day. The heavens and the earth were finished, and all that fills them.'],
-  [SHW.kid[1],'Vaychal Elokim bayom hashevi’i melachto asher asah','On the seventh day God finished the work He had done,'],
+  [SHW.kid[1],'Vaychal Elohim bayom hashevi’i melachto asher asah','On the seventh day God finished the work He had done,'],
   [SHW.kid[2],'vayishbot bayom hashevi’i mikol melachto asher asah','and on the seventh day He rested from all His work.'],
-  [SHW.kid[3],'Vayevarech Elokim et yom hashevi’i vaykadesh oto','God blessed the seventh day and made it holy,'],
-  [SHW.kid[4],'ki vo shavat mikol melachto asher bara Elokim la’asot','because on it He rested from all the work of creating.'],
+  [SHW.kid[3],'Vayevarech Elohim et yom hashevi’i vaykadesh oto','God blessed the seventh day and made it holy,'],
+  [SHW.kid[4],'ki vo shavat mikol melachto asher bara Elohim la’asot','because on it He rested from all the work of creating.'],
   B1,[SHW.hav[3],'borei peri hagafen','who creates the fruit of the vine.'],
   B1,[SHW.kid[5],'asher kideshanu bemitzvotav veratzah vanu','who made us holy with His mitzvot and delighted in us,'],
   [SHW.kid[6],'veShabbat kodsho be’ahavah uveratzon hinchilanu, zikaron lema’aseh vereshit','and in love gave us His holy Shabbat, to remember the making of the world.'],

@@ -21,7 +21,7 @@ const passOn=()=>new Promise(f=>{let i=1;cap('Moshe received the Torah at Sinai.
   $('#panel .list').innerHTML='<button class="btn" data-n>Go on</button>';on('[data-n]',()=>{$('#panel').innerHTML='';f()})})});
 const LEARN={
  ruth:{n:'The book of Ruth',did:'the book of Ruth',go:async gone=>{
-  await leaf('Ruth 1:16','Ruth stays with Naomi','עַמֵּךְ עַמִּי וֵאלֹקַיִךְ אֱלֹקָי','“Your people is my people, and your God is my God.”','Talk about it');if(gone())return;
+  await leaf('Ruth 1:16','Ruth stays with Naomi','עַמֵּךְ עַמִּי וֵאלֹהַיִךְ אֱלֹהָי','“Your people is my people, and your God is my God.”','Talk about it');if(gone())return;
   const q=await pickOne('My chavruta asks, “Why do you think we read Ruth on Shavuot?”','',shuffle([['t','She chose the Torah'],['k','It’s about kindness'],['d','King David came from her']]));if(gone())return;
   await okay({t:'“Yes. At Sinai our people accepted the Torah too, so her story belongs to this day.”',k:'“Yes. The Sages say it was written to teach us how great the reward for kindness is.”',d:'“Yes, he was her great-grandson. Some say that he died on Shavuot.”'}[q],'')}},
  ten:{n:'The Ten Commandments',did:'the Ten Commandments',go:async gone=>{

@@ -606,4 +606,9 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - Mayim acharonim: "Ezra does it, I don't."
 - A zimun of three women in a later scene: "No".
 - Food on a table: "Foods at noa hovering on the edge of the tray". Everything stands wholly on the tray or wholly on the table.
-- "Rosh Chodesh you have in yaaleh veyavo elokeinu, should be eloheinu". Changed in the transliteration of Ya'aleh veYavo. The Hebrew, and the other prayers, are waiting for his answer.
+- "Rosh Chodesh you have in yaaleh veyavo elokeinu, should be eloheinu". Changed in the transliteration of Ya'aleh veYavo. 
+- Asked whether to write "Eloheinu" in every prayer, and in the Hebrew, keeping ה׳ as it is: "Yes".
+
+## A games console at home · 31 December 2026, night
+- Sam: "a games console linked to the TV at home where we can play the Brachot game and whatever else is a straight up Jewish knowledge tester game", like the chicken arcade game in Space Quest.
+- Asked whether it may keep a high score, on the console only: "Yes".
