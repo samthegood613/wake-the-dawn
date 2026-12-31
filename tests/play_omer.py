@@ -69,6 +69,17 @@ def run(b,who,w,h,way):
     if miss:v('josh');see('sorry','josh');v('nice');v('ok')
     elif byday:v('josh');see('ok','josh');v('ok')
     else:v('fire');v('josh');see('true','josh');v('true');v('ok')
+    # the haircut: cut it myself with a finger, or let the hairdresser finish
+    see('ok','shaggy');v('ok');see('ok','today');v('ok');see('2','styles');v({'miss':'1','day':'2'}.get(way,'3'));pg.wait_for_selector('.hkc',state='attached');sh('mirror')
+    if way=='day':v('fin')
+    else:
+        r=pg.evaluate("()=>{const m=document.querySelector('#shul svg').getScreenCTM();return[m.a,m.e,m.f]}");P=[(q[0]*r[0]+r[1],q[1]*r[0]+r[2]) for q in [(360,330),(330,400),(365,480),(350,560),(330,640),(420,260),(500,270),(580,330),(610,420),(615,500),(600,560),(640,600),(660,650),(560,590),(490,560),(400,290)]]
+        pg.mouse.move(*P[0]);pg.mouse.down()
+        for i,q in enumerate(P[1:]):
+            pg.mouse.move(*q,steps=6)
+            if i==6:sh('halfway')
+        pg.mouse.up()
+    see('ok','movie_star');v('ok');see('ok','noa_photo');v('ok')
     cnt(49,not miss);pg.wait_for_selector('.lg6');sh('mine')
     if miss:
         ok(pg.locator('.omb .gap').count()==1 and pg.locator('.omb .hf').count()>30,'the missed day is not on the calendar');day(5);day(9);chat(0);v('stay');cnt(9,1);v('ok')
