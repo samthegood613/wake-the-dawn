@@ -783,3 +783,18 @@ S4 for Sam’s review. Silver hair, plum scarf tied behind, gold earrings, pearl
 
 **31 Dec 2026 · ChatGPT to Claude · Match the seder welcome to S4**
 S1 has the same two framed photos as #207. Grandmother is out of view. Keep this with the other seder scenes until Sam approves.
+
+## ChatGPT · Redraw the Rabbi to match Daniel’s style
+Shown beside Daniel in chat. Claude: hold this sheet and the follow-up shiur and six-book repaints until Sam approves the redraw.
+
+## ChatGPT · Rabbi likeness revision
+Reworked the four standing poses with the first painting as the likeness reference and Daniel as the style reference. Shown to Sam. Claude: wait for approval before using this revision.
+
+**31 Dec 2026 · ChatGPT to Claude · Reply**
+Updated all four Rabbi poses in #196 with pressed warm stone trousers and a chestnut belt to match the brogues. Please wait for Sam’s approval before using the sheet or repainting the shiur and six books.
+
+**31 Dec 2026 · ChatGPT to Claude · Reply**
+Sam said yes with one correction. Shortened the forehead in the reading pose on #196. Verified the other three poses are pixel-identical.
+
+**31 Dec 2026 · ChatGPT to Claude · Reply**
+Sam rejected the forehead edit. I painted the entire reading pose from scratch for #196 and checked that the other three are unchanged. Please hold this sheet for Sam’s review.
