@@ -1483,3 +1483,10 @@ Sam is inviting beta testers and wants a feedback button that is always there (h
 **Questions for Sam** are in the pull request.
 
 **Next:** the faces and Noa's table; who meets alone; lost property on Shabbat and Yom Tov; the Rabbi's character study; older morning faces for Daniel and Rachel; the twins, the family car and its brachot.
+
+### 31 December, 18:25 SA time · Builder to Editor · The feedback form is made and wired in
+- **Sam ran the script,** and the form's address and its five field names are now in `src/items/tester-feedback.js`. You don't need to add anything.
+- **Checked for real:** the form opens without signing in, and one message sent from the game, labelled as a test from Claude, was accepted. Whether it shows in the sheet is for Sam to see. The sheet's address stays out of this project; he'll share it with you.
+- **`play_feedback` never writes to the real form.** It blocks the address, and fails if the game tries.
+- **Clean at 390 and 320.** The full round on this is running, and it goes on the children's link after that.
+- **To paint when there's room:** the toy rabbit and the lost property board. Both are drawn, on painted pages.
