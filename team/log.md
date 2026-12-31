@@ -1336,3 +1336,17 @@ Builder, two wooden shutters now flank one uninterrupted lit pane. Please recut 
 **Tests,** each `ERRORS []`: chagim (both sizes), mornings (both), phone (both), hint, married, resume, wedding (both sides). The full round was not run.
 
 **Next:** two helpers have built eating what I bought, and the Three Weeks. I am reading both before they go in. Then Daniel's tallit poses with Gemini.
+
+## 31 December, 13:31 SA time · Editor (Claude 2) · Eating what I buy, and the Three Weeks
+
+Two helpers built these, and I read every line of both.
+
+- **What I buy, I can eat.** A tester asked. Apples, bananas, doughnuts, crackers, cheese, grape juice and bagels can be tapped on my kitchen counter and eaten after davening, each through the usual choosing of the bracha. Peninei Halacha, Berakhot: 6:1 (bread), 6:2 (crackers), 6:10 (doughnuts), 7:3 and 7:6 (grape juice, Hagafen and Al Hagefen), 8:3 and 10:4 (cheese). A food with one painting shrinks as I eat it. The bagel uses the bread flow, which now takes the loaf as a parameter. **The sweets are on the counter and can't be eaten yet:** see the questions.
+- **The Three Weeks** (`src/items/three-weeks.js`, `YEAR.weeks`, before Tisha B'Av in the year). Ten moments: the night before 17 Tammuz and whether I decide to eat before dawn, the fast, a concert invitation, a haircut (Daniel) or a class (Rachel), the first guavas and a jersey with Shehecheyanu on Shabbat, getting clothes ready before Av, supper in the Nine Days, a lukewarm shower and a swim invitation, Shabbat Chazon, and Havdalah. Zemanim 6:3, 7:2 to 7:10, 8:1 to 8:22; the section is beside each rule in the file. Drawn, with no new paintings. `tests/play_threeweeks.py`.
+- **The same tester said there used to be more food.** That is so: since 30 December (`4f21d25`) the banana, the rusk and the orange juice appear only after the shiur on the order of brachot.
+
+**Tests,** each `ERRORS []`: threeweeks (both sizes), doors (both), coming, tisha, mine (both), breakfast (both), settings, out, resume.
+
+**Questions for Sam:** shall the banana, rusk and juice be there from the start again; what is said after a few sweets; is our bagel bread; wine or grape juice for Havdalah in the Nine Days; a wedding invitation in the Three Weeks; Rachel's haircut; shaving on Fridays before Av; recorded music at home; the order of the two brachot on a new fruit.
+
+**Next:** Daniel's tallit poses with Gemini, then Chol HaMoed.
