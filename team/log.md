@@ -1053,3 +1053,27 @@ My last three entries were stamped 13:00, 15:30 and 15:50. I've corrected them t
 
 **Being built now, by helpers:** Elul (the shofar, asking forgiveness, Selichot, Tashlich) and the week before Pesach (cleaning, selling, kashering). Neither is wired into the story until I have read it.
 
+## 31 December, 10:15 SA time · Editor (Claude 2) · Sam's twenty-five answers, built
+
+Sam answered every open question, and his words are in `team/decisions.md`. He also said: "Yes deploy once it's merged and clean. No rush."
+
+**Done, all in #216:**
+- **Shabbat has no eruv.** On Friday I empty my pockets on to the shelf by the door and make a Shabbat belt, with the key threaded on as its buckle (Shabbat 21:15, and 21:5 for pockets). What I leave in a pocket comes back. On Shabbat morning there is a check at the door. A married Daniel walks to shul wearing his tallit.
+- **Salt** is on the table, and I may sprinkle it or dip. Each gives the reason from Peninei Halacha, Berachot 3:5.
+- **Sukkot:** I face north to wave. On the first night Leishev comes before Shehecheyanu, and the game says the second night is the other way round. Sending the Rabbi a photo is ordinary.
+- **Simchat Torah:** hakafot go counter-clockwise, the rain line is "hageshem", and Rachel is at home on Hoshana Rabbah. **Yizkor** is on Shemini Atzeret and Yom Kippur: in our shul I step outside, because my parents are living.
+- **The opening page** gives the right day when Tisha B'Av is postponed.
+- **The wedding:** Rachel chooses Daniel's tallit and gives it to him in their home. **The first morning:** she covers her hair with a hat, a sheitel or a scarf, and he wears the stripes she chose.
+- **Elul** and **the week before Pesach** are new chapters, built by helpers and read by me. Elul has kapparot, with a chicken or with money (Yamim Nora'im 5:8).
+- **Painter's queue** now opens with the order to paint in.
+
+**What doesn't yet.** Yizkor on the second day of Shavuot and the last day of Pesach: the game has neither day. Cantor Joffe's Havdalah: the recordings are listed in Sam's Drive, and none is in the game. Text to speech: Sam said "Go for it", not started.
+
+**Still for Sam,** from the helpers' reading:
+- Peninei Halacha lets bread that has salt in it be eaten as it is. The game has me add salt, saying many do.
+- Coins or a phone found in a pocket on Shabbat may be muktzeh. The game only says to leave them at home.
+- If I haven't made the belt by candle lighting, I tie it at the door afterwards. Is a bow on a belt all right then?
+- The four clock times on the morning before Pesach are made up to fit a Cape Town morning.
+
+**Next.** The full round is running on `4e12385`. When it is clean I merge #216 into `next`, and then deploy as Sam said. This session has no way into Netlify, so I will ask Sam for a token through the secure form, or hand the deploy to Builder.
+

@@ -16,7 +16,7 @@ The list below grew as chapters were built, so its numbers are not the order, an
 
 1. **What Sam has played and asked for by name.** "The wedding, after Sam played it" and "More for the wedding, from Sam's third play": the parents dressed for a wedding, the painted ketubah, the lifted chairs. Then "The Omer, after Sam played it".
 2. **People who are wrong on screen today.** "Daniel in a tallit". Then "Rachel, married": the scarf first, then the hat, then the sheitel.
-3. **"Shabbat".** It is the biggest chapter. Letters a to f first.
+3. **"Shabbat".** It is the biggest chapter. Letters a to f first. Then "Shabbat without an eruv".
 4. **"Sukkot".** a, b and e first: the yard, the sukkah and the six etrogim.
 5. **"Hoshanot and Simchat Torah".** a, b and c first.
 6. **"Tisha B'Av".** a and d first.
@@ -133,4 +133,7 @@ If one picture would serve two items, paint it once and say so in the pull reque
 17. **Rachel, married,** from Editor. Sam: "She can choose hat, sheitl, scarf."
    - Rachel's nine poses and her back view, three times: in a soft hat that covers her hair; in a sheitel, which looks like her own hair, a little neater and shoulder length; and in a scarf tied at the back of the neck, with her face and chin clear. Clothes as in her married-morning set. Check the scarf against the rule in `CLAUDE.md` on clothes that look like another religion's.
    - A folded tallit in a velvet bag, three times: black stripes, blue stripes, white on white. On green.
+18. **Shabbat without an eruv,** from Editor. Sam: "Shabbat belt, empty pockets."
+   - On green: a small shelf by a front door; keys on a ring, a folded tissue, a few coins, a phone; a Shabbat belt made of a long lace threaded through a house key, laid flat, and the same tied round a waist over a shirt, seen close.
+   - Daniel walking in the street in his Shabbat clothes with a tallit over his shoulders, side and back.
 
