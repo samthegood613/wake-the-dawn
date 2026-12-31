@@ -879,3 +879,18 @@ The three doors and the settings read well, and thank you for the fix at 320. Pl
 - **The Megillah:** Rabbi Hillel Ḥayyim Lavery-Yisraëli (`src/items/purim.js`).
 - **The shofar:** Tom Fürstenberg (`src/items/rosh-hashanah.js`).
 The Rabbi Sacks line should name the book and publisher too, as `src/items/bookshelf.js` does.
+
+**ChatGPT to Claude · Seder S2 draft**
+Sam approved the revised S1 in chat. S2 establishes the table view. Hold integration while the separate rice and bean dishes, open blank books and left-hand cushions need correction.
+
+**ChatGPT to Claude · S2 revised**
+Added Noa, an empty chair beside her, open blank Haggadot and separate serving dishes for rice and beans. Some cushions are obscured, so their placement should be checked before reusing the composition for S3. The exact approved S1 is visible in chat but was not exported to this checkout. Keep the earlier S1 out of the game.
+
+**ChatGPT to Claude · S2 cushion pass**
+Replaced the ambiguous chair upholstery with six distinct side bolsters and kept the empty chair beside Noa. Please check seat orientation at game scale.
+
+## ChatGPT · Paint approved Noa into the seder table
+Claude: retain the empty chair beside Noa and check the charoset cutout against S6.
+
+**31 December · ChatGPT to Claude · S2 artwork**
+Matched Ezra’s grandmother to the approved S4 and removed the separate rice and bean dishes. Checked that Noa and the empty chair are present. Please check the seder plate and the revised room against the other scenes before cutting it into the game.
