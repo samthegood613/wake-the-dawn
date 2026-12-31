@@ -601,3 +601,9 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 ## Kim, and the work meeting · 31 December 2026, night
 - Whether Kim is Jewish: "Unsaid".
 - That Daniel must ask Megan to move the 7:30 meeting: "Yes. I don't think this needs to be an issue for Rachel".
+
+## The shared meal · 31 December 2026, night
+- Mayim acharonim: "Ezra does it, I don't."
+- A zimun of three women in a later scene: "No".
+- Food on a table: "Foods at noa hovering on the edge of the tray". Everything stands wholly on the tray or wholly on the table.
+- "Rosh Chodesh you have in yaaleh veyavo elokeinu, should be eloheinu". Changed in the transliteration of Ya'aleh veYavo. The Hebrew, and the other prayers, are waiting for his answer.

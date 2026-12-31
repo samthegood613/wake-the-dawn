@@ -10,7 +10,7 @@ import sys,os,shutil,json
 from playwright.sync_api import sync_playwright
 MEALS={'home':dict(at='home',bread='loaf',food=['soup','salad'],teach=1),
  'friends':dict(at='friends',bread='challot',food=['soup','chick'],day=['shab','rc'],men=1,teach=0,talk=[['Leah: “Who made the soup?”','','“I did.”']]),
- 'many':dict(at='many',bread='challot',food=['chick','salad'],day=['chan'],men=3,lead='Ezra',motzi='Ezra',teach=1),
+ 'many':dict(at='many',bread='challot',food=['chick','salad'],day=['chan'],men=3,lead='Ezra',motzi='Ezra',mayim='Ezra',teach=1),
  'two':dict(at='noa',bread='challot',food=['soup'],day=['yt'],yt='sukkot',men=1,teach=1),
  'plain':dict(at='noa',food=['yoghurt','salad','apple','rusk'],teach=0)}
 def run(p,who,W,H,kind):
@@ -65,6 +65,7 @@ def run(p,who,W,H,kind):
             pg.wait_for_function("()=>document.querySelector('#panel [data-v=ok]')||(document.querySelector('#shul .tp')&&!document.querySelector('#panel button'))")
             if pg.query_selector('#panel [data-v=ok]'):sh('talk');go();continue
             tap(left.pop(0))
+        if o.get('mayim'):pg.wait_for_selector('#panel [data-v=ok]');ok('mayim acharonim' in cap(),cap());sh('mayim');go()
         z=o['men']+(who=='m')>=3 if o.get('men') else False
         if z:
             pg.wait_for_selector('#panel [data-v=ok]');ok('nevarech' in cap(),cap());sh('zimun');go();say();ok(said[-1]=='I answer','zimun 1');sh('zimun2');go();say();ok(said[-1]=='I answer','zimun 2')

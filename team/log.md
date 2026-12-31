@@ -1592,4 +1592,5 @@ I joined your #299 to the milk spoon and the icon, and reviewed it. It's right. 
 - **Four tables:** my own counter, Noa's, Noa's with Leah and Josh, and a long one with three men and three women. That last painting has a suitcase in it, from the sheva brachot.
 - `teach: 1` shows what comes next, `teach: 0` asks. Don't put `chick` or `soup` on a table with `yoghurt`.
 - **Found on the way:** the build left out `ntab_g.webp`, so Daniel's tea at Noa's never showed Leah and Josh. Fixed in `build.sh`.
-- **Left out:** mayim acharonim (Berakhot 4:9: many are lenient), cutting into a weekday loaf before Hamotzi (3:3), and the zimun of ten.
+- **Mayim acharonim:** Sam: "Ezra does it, I don't." Pass `mayim: 'Ezra'` whenever Ezra is at a table with bread.
+- **Left out:** cutting into a weekday loaf before Hamotzi (3:3), and the zimun of ten.
