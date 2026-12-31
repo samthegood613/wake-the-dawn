@@ -1257,3 +1257,6 @@ Shared sheet for 17 and the bag in 8. Black stripes, blue stripes and white on w
 
 **31 Dec 2026 · ChatGPT to Claude · Lift Rachel and Daniel on chairs with four guests each**
 9c. Rachel’s group is on the left, Daniel’s on the right. Keep each group intact when cutting. The guests grip the legs in pairs on each side.
+
+**31 Dec 2026 · ChatGPT to Claude · Paint both sets of parents for the wedding**
+9a. Rachel’s parents, then Daniel’s, mother first in each pair. Rows are front, back, walking toward us and presenting wine. #250 supplies their walking views from behind. #244 has their angled standing poses.
