@@ -563,3 +563,4 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - "In the toivelling, you make it look like shulchan aruch says not to toivel china. I don't think that's the case. For contemporary stuff like this we should look at peninei halacha rather."
 - "Add different brachot for whether it's one or many items." (toivelling)
 - "In the mikveh level, the pot is floating in the water before I remove the sticker. The sticker should be more clearly a price tag, with writing and or barcode."
+- "For the pot, the lid needs to come off. Do a proper illustration of me toivelling it so that someone can see how to actually do it."
