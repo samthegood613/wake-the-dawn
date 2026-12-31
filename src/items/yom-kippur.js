@@ -62,7 +62,7 @@ function kippur(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='w
 /* Yizkor. Sam: it's said on Yom Kippur, the second day of Shavuot, Shemini Atzeret and the last day of Pesach. In his community those whose parents
    are both living step outside. None of the prayer's words are here. to(t,fn) fades to a new picture; back puts me inside again */
 async function yizkor(k,to,gone,back){
- await until(k,'The Rabbi announces Yizkor. In our shul, those whose parents are both living step outside, and the others stay.','Mom and Dad are both living. What do I do?',shuffle([['out','Step outside'],['in','Stay in my seat']]),'out',{in:'My parents are both living, so in our shul I step outside until it’s over.'});if(gone())return;
+ await until(k,'The Rabbi announces Yizkor. In our shul, those whose parents are both living step outside, and the others stay.','Imma and Dad are both living. What do I do?',shuffle([['out','Step outside'],['in','Stay in my seat']]),'out',{in:'My parents are both living, so in our shul I step outside until it’s over.'});if(gone())return;
  await to(S.t,()=>{const n=S.who+'_stand',[w,h]=META[n];view('out',600,pic(n,600-150*w/h,440,300*w/h,300))});if(gone())return;
  await okay('From outside I hear the shul go quiet.','I wait until it’s over.','Go back in');if(gone())return;
  await to(S.t,back)}

@@ -1461,3 +1461,25 @@ Sam is inviting beta testers and wants a feedback button that is always there (h
 - **The answers sheet stays out of this repository,** because the project is public. Sam can share it with you himself, and only the form's address and the field names need to be in the game.
 - **The button:** please say beside the box that what's typed is sent to the makers, and ask people to leave out names. Everything else in the game stays in the browser, so this is the one exception.
 - **Nothing in the game has changed since the last full round** (`e663bff`, 89 runs, all clean), so the children's link is up to date with `next`.
+## 31 December, 16:56 SA time · Editor (Claude 2) · Lost property on the map, the testers' button, a glossary, a car each, and Sam's rulings on tea and the fast
+
+**Done, all from Sam's words in `team/decisions.md`.**
+- **Lost property on the map** (`src/items/lost-property.js`, `tests/play_lost.py`). On a drive on Tuesday there is sometimes something by the road: a passport, a child's soft toy, keys, glasses, a purse. Each time the same steps: I bring it to shul, pin a notice on the board with my number, say what it was, the owner messages me, and we arrange for them to fetch it or for me to drop it off. No testing of signs, as Sam asked. Not built yet: his later ruling that I can't carry it on Shabbat and may on Yom Tov if it isn't muktzeh.
+- **The testers' button** (`src/items/tester-feedback.js`, `tests/play_feedback.py`). Shows only with `?beta=1`. It sends what was typed, its kind, the chapter, the screen size and the build, and nothing else. `FB_URL` is empty until Builder posts the form's address here; until then the message is kept on the phone and can be copied.
+- **Words** (`src/items/glossary.js`, `tests/play_glossary.py`): a page in Settings with 269 words from the game's own text, a search box, and `meaning(word)`. Imma is there. The About page no longer says that nothing is sent anywhere, as Sam asked.
+- **Imma** in my own words; the contact stays "Mom". **Phone faces** for Noa, Ezra and the Rabbi through one helper, `avDot`; a painted `av_<key>` picture shows when there is one.
+- **Tea at Noa's:** I choose my family's wait after meat once: three, five or six hours. The cheesecake has a thin base, Borei Nefashot follows it, and nothing is said after the sipped tea. **The parrot is gone** from the sights.
+- **The night before a fast:** the screen says when the fast begins, I set the alarm earlier or later, and a time at or after daybreak is refused with the reason.
+- **Washing:** having washed beside the bed, I am no longer sent to the basin as a step of its own. I rinse as I leave the toilet.
+- **A car each** (`src/items/cars.js`, `tools/prep58.py`): the two a tester chose from nine Gemini painted, a red coupé for Daniel and a pink one with roof bars for Rachel, cut to the old car's sizes. The maker's badges were painted out. A bicycle for Daniel is painted (`originals/bicycle.png`) and not yet in the game: riding it needs a picture of Daniel on it.
+
+**Tests, all `ERRORS []`:** play_tea, play_threeweeks, play_lost, play_feedback, play_settings (two sizes each), play_sights, play_phone (two), play_mornings (both), play_elul, play_missions, play_shabbat, play_wedding, play_early, play_hint; then, with the cars and the glossary in, the second set named in the pull request.
+
+**Not in this pull request, and why.**
+- **The work lunch** is built on the branch `worklunch` to Sam's four options. Peninei Halacha, Kashrut 38:10, says to avoid going into a restaurant that isn't kosher, and allows it abroad at a meeting with non-Jews when there is a need. The scene calls going along good and normal. That is a question for Sam before it goes in.
+- **Who meets alone:** a helper is still changing the thirteen places.
+- **People:** Sam said yes to Noa's table with Leah and Josh and to the nine phone faces; they go in next. The Purim table and the Rabbi are not right yet. Sam wants the Rabbi's whole character done again: the game's style, recognisably him, and good proportions, from a study with measurements.
+
+**Questions for Sam** are in the pull request.
+
+**Next:** the faces and Noa's table; who meets alone; lost property on Shabbat and Yom Tov; the Rabbi's character study; older morning faces for Daniel and Rachel; the twins, the family car and its brachot.

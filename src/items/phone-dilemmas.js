@@ -2,16 +2,16 @@
 /* messages that come after davening, one small decision each. A reply is [words, their answer] or [words, 0, why I stop before sending it]. A 1 at the end closes the conversation. From Sam's book: 6.15, 6.16 and 6.13 */
 const LATE={1:['fund'],2:['gossip','supper']};
 const ASKS={
- fund:{n:'Food fund',av:['F','#8a6a2f'],m:'It’s Mrs Levin, from the shul’s food fund. A family near us needs groceries this week. Can you help?',
+ fund:{n:'Food fund',av:['F','#8a6a2f','levin'],m:'It’s Mrs Levin, from the shul’s food fund. A family near us needs groceries this week. Can you help?',
   s:[{th:'When someone asks me, I give something straight away, even if it’s small.',o:[['I’ll send something small now','Thank you. The fund’s details are here in the chat.'],['I’ve given my ma’aser already',0,'My ma’aser is my plan for the year. When someone asks me today, I still give something.'],['Who is the family?',0,'I don’t need to know their name. Keeping it private protects their dignity.']]},{th:'How much shall I send? Even a small amount is tzedakah.',o:[['R20 sent to the food fund','It’s arrived, thank you. It will go towards this week’s groceries.'],['R50 sent to the food fund','It’s arrived, thank you. It will go towards this week’s groceries.'],['R100 sent to the food fund','It’s arrived, thank you. It will go towards this week’s groceries.']],pay:1}],
   end:'I gave through a fund, so I don’t know who received it, and they don’t know who gave.<i>Rambam, Hilchot Matnot Aniyim 10</i>',next:'The groceries went out this evening. Thank you for helping.'},
- gossip:{n:'Josh',av:['J','#6a5a9a'],m:'Have you heard why Leah left her job? I’ll send you the voice note. Can you forward it to the group?',
+ gossip:{n:'Josh',av:['J','#6a5a9a','josh'],m:'Have you heard why Leah left her job? I’ll send you the voice note. Can you forward it to the group?',
   s:[{o:[['No, what happened?',0,'Leah isn’t here. Listening to lashon hara is forbidden too, not only saying it.'],['Only tell me if it’s true',0,'It can be true and still be lashon hara. Even a true story could change how I see Leah.'],['I’d rather not hear it, or pass it on. How are you?','That’s fair. I’m well, thanks. It’s been a busy week.']]}],end:'I could write to Leah myself.',to:'leah'},
- leah:{n:'Leah',av:['L','#a0526b'],m:'',
+ leah:{n:'Leah',av:['L','#a0526b','leah'],m:'',
   s:[{o:[['Josh was talking about you this morning',0,'If I tell Leah what Josh said, I’m carrying tales. That’s called rechilut.'],['Why did you leave your job?',0,'Leah can tell me about that if she wants to. I’d just like to say hello.'],['I’m thinking of you. Coffee on Thursday?','Thank you, I’d love that. See you on Thursday.']]}],end:''},
- supper:{n:'Kim',av:['K','#3f7d7a'],m:'Come for supper on Sunday! I’m making lasagne.',
+ supper:{n:'Kim',av:['K','#3f7d7a','kim'],m:'Come for supper on Sunday! I’m making lasagne.',
   s:[{o:[['Yes please! I’ll eat anything',0,'I keep kosher. First I need to know about the food, the pots and the plates.'],['I’d love that! I keep kosher. May I ask what’s in the food, and how you’ll make it?','Of course! Ask me anything. I’d like to get it right.'],['Thank you, but I can’t on Sunday','No problem. Another time!',1]]}],end:'I’ll find out first, and then decide.'},
- rabbi:{n:'My Rabbi',av:['R','#3a4a7a'],m:'',
+ rabbi:{n:'My Rabbi',av:['R','#3a4a7a','rabbi'],m:'',
   s:[{o:[['Is my kitchen still kosher?',0,'My Rabbi can’t tell from this. I’ll say what happened.'],['I stirred hot chicken soup with my milk spoon. I’ve put the pot and the spoon aside. What should I do?','Thank you for asking, and for waiting. I have a few questions. I’ll phone you this evening.'],['I used the wrong spoon. Sorry!',0,'I don’t need to say sorry. My Rabbi needs to know which spoon, and what was in the pot.']]}],end:'I’ll leave them both where they are until we’ve spoken. I’ll make something else for supper.'}};
 
 /* the messages that come after davening. f.ask keeps the replies that were sent */

@@ -23,7 +23,8 @@ const townCar=(x,y)=>`<g id="tcar" transform="translate(${x} ${y})" pointer-even
 function townRide(a,b,gone){let i=0;const x=WAY[a],y=WAY[b];while(x[i]&&x[i]===y[i])i++;
  const legs=[...[...x.slice(i)].reverse().map(k=>[k,1]),...[...y.slice(i)].map(k=>[k,0])].map(([k,back])=>{const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('d',LANE[k]);return[e,e.getTotalLength(),back]}),
   L=legs.reduce((n,q)=>n+q[1],0),T=Math.max(2200,L*3.6),at=d=>{for(let j=0;;j++){const[e,l,back]=legs[j];if(d<=l||j===legs.length-1){const v=Math.min(d,l);return e.getPointAtLength(back?l-v:v)}d-=l}};motor(T/1000);
- return new Promise(f=>{let t0=0;const go=t=>{const c=$('#tcar');if(gone()||!c)return f();t0=t0||t;const p=Math.min(1,(t-t0)/T),e=p<.5?2*p*p:1-2*(1-p)*(1-p),q=at(e*L),n=at(Math.min(L,e*L+6));c.setAttribute('transform',`translate(${q.x} ${q.y})`);if(Math.abs(n.x-q.x)>1)$('#tcf').setAttribute('transform',`scale(${n.x<q.x?-1:1} 1)`);p<1?requestAnimationFrame(go):f()};requestAnimationFrame(go)})}
+ const ride=lostRide(b,q=>at(q*L),T);
+ return new Promise(f=>{let t0=0;const go=t=>{const c=$('#tcar');if(gone()||!c)return ride&&ride.end(),f();t0=t0||t;const p=Math.min(1,Math.max(0,ride?ride.time(Math.max(0,t-t0)):t-t0)/T),e=p<.5?2*p*p:1-2*(1-p)*(1-p),q=at(e*L),n=at(Math.min(L,e*L+6));c.setAttribute('transform',`translate(${q.x} ${q.y})`);if(Math.abs(n.x-q.x)>1)$('#tcf').setAttribute('transform',`scale(${n.x<q.x?-1:1} 1)`);p<1?requestAnimationFrame(go):(ride&&ride.end(),f())};requestAnimationFrame(go)})}
 /* the whole town, between the words and the button */
 function townFit(){Z=[0];shulFit=()=>{sides();const sv=$('#shul svg'),c=$('#cap').getBoundingClientRect(),p=$('#panel').innerHTML?$('#panel').getBoundingClientRect():null,t=c.height?c.bottom+6:62,b=p&&p.height?p.top-6:vh-90,
   s=vw>vh?(b-t)/760:Math.max(vw/900,Math.min((b-t)/740,vw/770)),y=Math.min((t+b)/2-520*s,Math.max(0,t-150*s),b-915*s);sv.style.cssText=`width:${900*s}px;height:${1350*s}px;left:${(vw-900*s)/2}px;top:${y}px`};shulFit()}
@@ -31,7 +32,7 @@ async function town(){const my=++run,gone=()=>my!==run;let here='home',c='Where 
  for(;;){const cup=jud().cup,open=k=>k!=='mik'||cup===1,can=k=>open(k)&&(k!==here||k==='home');
   view('town',450,Object.entries(SPOT).map(([k,q])=>sign(q[5],q[6],q[7],open(k))).join('')+townCar(...END[here])
    +Object.entries(SPOT).map(([k,q])=>{const z=TP(k,...q.slice(0,5));return can(k)?z:z.replace(/<circle[^>]*>/,'')}).join(''));$('#clk').textContent=clock();townFit();
-  const q=await pickOne(c,s??(cup===1?'My new cup still needs the mikveh.':'I can tap a place to drive there.'),[['home',here==='home'?'Go back inside':'Drive home']]);if(gone())return;
+  const q=await pickOne(c,s??(lostU().st==='bag'?'I have something to put up on the board at shul.':cup===1?'My new cup still needs the mikveh.':'I can tap a place to drive there.'),[['home',here==='home'?'Go back inside':'Drive home']]);if(gone())return;
   if(!can(q)){A.no();s='';c=open(q)?'I’m here already.':cup===2?'My cup has been to the mikveh. Nothing else needs it today.':'I’ve nothing to take to the mikveh just now.';continue}
   $$('#shul .tp').forEach(e=>e.remove());$('#panel').innerHTML='';cap('');if(q!==here)await townRide(here,q,gone);if(gone())return;here=q;S.t+=10;A.door();$('#fade').style.opacity=1;await wait(400);if(gone())return;$('#fade').style.opacity=0;
   if(q==='home')break;

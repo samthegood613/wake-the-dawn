@@ -30,7 +30,7 @@ def run(b,who,W,H):
 
     def mum():
         see('sis');sh('mum_how');v('sis');has('best to ask myself','sister');v('me')
-        chat('anything I’ve done');has('doesn’t say what I did','general to Mom');chat('bad time');has('asking about what I did','about her');sh('mum_chat');chat('short with you');pg.wait_for_selector('#panel [data-r=x]',state='visible');sh('mum_yes');done()
+        chat('anything I’ve done');has('doesn’t say what I did','general to Imma');chat('bad time');has('asking about what I did','about her');sh('mum_chat');chat('short with you');pg.wait_for_selector('#panel [data-r=x]',state='visible');sh('mum_yes');done()
     def friend(night,again):
         see('pay');sh('door');v('sorry');has('paid back first','sorry before money');v('pay')
         pg.wait_for_selector('[data-it=a]');sh('notes');notes('a','b');has('I owe R200','too little');sh('too_little');notes('c','d');has('only owe R200','too much');notes('d');
@@ -93,7 +93,7 @@ def run(b,who,W,H):
     if who=='m':nxt();chat('I forgive you');done()
     v('chick' if who=='m' else 'money');has('my atonement','kapparot');nxt('kapparot')
     pg.wait_for_selector('#panel [data-b]');sh('end');t=pan()
-    for want in (('paid Ezra back','asked Mom and Ari') if who=='m' else ('paid Noa. I have more','asked Mom and Leah')):ok(want in t,'end: '+t)
+    for want in (('paid Ezra back','asked Imma and Ari') if who=='m' else ('paid Noa. I have more','asked Imma and Leah')):ok(want in t,'end: '+t)
     lines=pg.eval_on_selector_all('#panel p','e=>e.map(x=>x.innerText)');ok(len(lines)==3 and all(len(x)<=45 for x in lines),f'lines {lines}')
     pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
 with sync_playwright() as p:

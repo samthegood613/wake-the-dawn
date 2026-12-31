@@ -26,8 +26,8 @@ def run(b,who,W,H):
             if shot:sh(f'{shot}{i}')
             pg.click('#panel [data-n]');pg.wait_for_timeout(300)
             if not pg.query_selector('#panel h2 >> text='+name):return
-    def visit(m,rep,tea,fri,shots,lunch=0,tips=3,dispose='bin',drag=False):
-        pg.evaluate("([w,m])=>{localStorage.clear();localStorage.setItem('dawn_done_'+w+1,'true');localStorage.setItem('dawn_done_'+w+2,'true');if(m)localStorage.setItem('dawn_mem_'+w,JSON.stringify(m))}",[who,m]);pg.reload();pg.click('#who [data-go]');ok(pg.query_selector('[data-nx1]'),'the story is hidden')
+    def visit(m,rep,tea,fri,shots,lunch=0,tips=3,dispose='bin',drag=False,fam=6,told=0):
+        pg.evaluate("([w,m,f])=>{localStorage.clear();if(f)localStorage.setItem('dawn_wait_'+w,f);localStorage.setItem('dawn_done_'+w+1,'true');localStorage.setItem('dawn_done_'+w+2,'true');if(m)localStorage.setItem('dawn_mem_'+w,JSON.stringify(m))}",[who,m,told]);pg.reload();pg.click('#who [data-go]');ok(pg.query_selector('[data-nx1]'),'the story is hidden')
         pg.evaluate("r=>{Math.random=()=>r}",(lunch+.5)/4)
         if shots:sh('invite')
         pg.click('[data-tea]');pg.wait_for_selector('#panel [data-r]');shots and sh('phone');pg.click(f'#panel [data-r="{rep}"]');pg.wait_for_selector('#panel [data-r=x]',state='visible');pg.wait_for_timeout(1500);pg.click('#panel [data-r=x]')
@@ -63,14 +63,21 @@ def run(b,who,W,H):
         pg.wait_for_selector('#panel [data-v=say]');sh('onplate');v('say')
         pg.wait_for_selector('#panel [data-v=bin]');sh('dispose');q('eat','isn’t eaten','eating it');q('leave','by mistake','leaving it');v(dispose);sh('gone');v('ok')
         # meat and milk
-        may=lunch<2;at=[660,675,720,780][lunch];free=at+360
+        may=lunch<2;fam=told or fam;at={3:[720,780,870,885],5:[660,720,780,810],6:[660,675,720,780]}[fam][lunch];free=at+fam*60
         pg.wait_for_selector('#panel [data-v=ok]');ok(('remind you' in cap()+pg.inner_text('#cap'))==(who=='m'),'the reminder: '+cap());sh('offer');v('ok')
-        pg.wait_for_selector(f'#panel [data-v="{free}"]');ok(f'at {at//60:02d}:{at%60:02d}' in cap(),'lunch: '+cap());sh('clock');q(str(at+180),'6 full hours','three hours');v(str(free))
+        if told:pg.wait_for_selector('#panel [data-v=ok]');ok(f'In my family we wait {fam} hours' in cap(),'said back: '+cap());sh('family_said');v('ok')
+        else:
+            pg.wait_for_selector('#panel [data-v="5"]');ok('In my family we wait' in cap() and all(has(k) for k in '356'),'the custom: '+cap());sh('family');v(str(fam))
+        ok(pg.evaluate(f"localStorage.getItem('dawn_wait_{who}')")==str(fam),'custom not kept')
+        pg.wait_for_selector(f'#panel [data-v="{free}"]');ok(f'at {at//60:02d}:{at%60:02d}' in cap(),'lunch: '+cap());sh('clock');q(str(at+60),f'{fam} full hours','one hour');v(str(free))
         q('no' if may else 'yes','I may' if may else 'I wait until','now');v('yes' if may else 'no')
         if not may:pg.wait_for_selector('#panel [data-v=ok]');sh('black');v('ok')
         pg.wait_for_selector(f'[data-v={tea}]');shots and sh('kitchen');v(tea);sh('cups');ok(('last time' in cap())==(m.get('tea')==tea),'the tea: '+cap());ok(('milk' in cap())==(may and tea=='roo'),'the milk: '+cap());v('ok')
         recite('Shehakol')
-        if may:pg.wait_for_selector('#panel [data-v=ok]');sh('cake');v('ok')
+        if may:
+            pg.wait_for_selector('#panel [data-v=ok]');sh('cake');v('ok')
+            pg.wait_for_selector('#panel [data-q=nefashot]');sh('after');pg.click('#panel [data-q=x]');pg.wait_for_timeout(300);ok('short bracha' in pg.inner_text('#wt'),'no reason');pg.click('#panel [data-q=nefashot]');pg.wait_for_selector('#panel h2 >> text=Borei Nefashot');pg.wait_for_timeout(300);pg.screenshot(path=f'e_{who}{W}_nefashot.png');recite('Borei Nefashot')
+            pg.wait_for_selector('#panel [data-v=ok]');ok('sipped' in cap(),'the tea after: '+cap());sh('sipped');v('ok')
         pg.wait_for_selector('[data-v=few]');sh('friday');v(fri);sh('answer');v('ok')
         if who=='m':
             pg.wait_for_selector('#panel [data-v=ok]');ok('Mincha' in cap(),'mincha: '+cap());sh('remind');v('ok')
@@ -81,9 +88,9 @@ def run(b,who,W,H):
     s=visit({'mez':1,'dv':'say','tea':'roo'},1,'roo','few',True,drag=True);ok('one box every day' in s,'she forgot what I shared: '+s)
     g=json.loads(pg.evaluate(f"localStorage.getItem('dawn_mem_{who}')"));ok(g=={'mez':1,'dv':'say','tea':'roo','fri':'few'},f'kept {g}')
     pg.click('#panel [data-on]');pg.wait_for_selector('[data-nx1]');ok(not pg.query_selector('[data-tea]'),'she asks twice')
-    s=visit({'shop':1},0,'mint','ask',False,lunch=2,tips=2,dispose='burn');ok('crackers' in s,'the food: '+s)
-    s=visit({},0,'roo','food',False,lunch=3,tips=0);ok('neighbours' in s,'nothing to remember: '+s);ok('help you' not in s,'told off')
-    pg.click('#panel [data-b]');s=visit({},0,'roo','food',False,lunch=1,tips=1)
+    s=visit({'shop':1},0,'mint','ask',False,lunch=2,tips=2,dispose='burn',fam=3);ok('crackers' in s,'the food: '+s)
+    s=visit({},0,'roo','food',False,lunch=3,tips=0,fam=5);ok('neighbours' in s,'nothing to remember: '+s);ok('help you' not in s,'told off')
+    pg.click('#panel [data-b]');s=visit({},0,'roo','food',False,lunch=1,tips=1,told=3)
     # practice sees what the story remembers, and never writes there
     pg.evaluate("w=>localStorage.setItem('dawn_mem_'+w,'{\"mez\":1}')",who);pg.click('#panel [data-b]');pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=day]');pg.click('[data-c1=tea]');pg.wait_for_selector('#panel [data-r]');pg.click('#panel [data-r="0"]');pg.wait_for_timeout(1600);pg.click('#panel [data-r=x]');pg.wait_for_selector('#panel [data-v=ok]');ok('still there' in cap(),'practice forgets: '+cap());v('ok');v('ok');pg.wait_for_selector('#panel [data-v=ok]');v('ok');pg.wait_for_selector('#panel [data-v=none]');pg.wait_for_timeout(300)
     ok(pg.evaluate(f"localStorage.getItem('dawn_mem_{who}')")=='{"mez":1}','practice changed what she remembers')

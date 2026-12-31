@@ -6,17 +6,14 @@
    15:1 "when there's a doubt whether a sight is one the Sages meant, we don't say it", so the sea and the mountain are not here: someone who lives in
    Cape Town may see them all the time (15:4). That is a question for Sam.
    The Hebrew of each bracha is the Koren Shalem Siddur, Ashkenaz (Sefaria), with PH's words.
-   sight(k) shows one at once, for tests: lightning, thunder, rainbow, blossom, parrot */
+   sight(k) shows one at once, for tests: lightning, thunder, rainbow, blossom */
 const BLESSED=[BA,BAt,'Blessed are You, Hashem our God, King of the universe,'];
 Object.assign(SAY,{
  maaseh:{plain:1,n:'Oseh Ma’aseh Vereshit',he:'עושה מעשה בראשית',ph:[BLESSED,['עוֹשֶׂה מַעֲשֵׂה בְרֵאשִׁית.','oseh ma’aseh vereshit.','who does the work of creation.']]},
  koach:{plain:1,n:'Shekocho Ugevurato',he:'שכוחו וגבורתו',ph:[BLESSED,['שֶׁכֹּחוֹ וּגְבוּרָתוֹ מָלֵא עוֹלָם.','shekocho ugevurato male olam.','whose power and might fill the world.']]},
  keshet:{plain:1,n:'Zocher Habrit',he:'זוכר הברית',ph:[BLESSED,['זוֹכֵר הַבְּרִית וְנֶאֱמָן בִּבְרִיתוֹ וְקַיָּם בְּמַאֲמָרוֹ.','zocher habrit vene’eman bivrito vekayam bema’amaro.','who remembers the covenant, is faithful to it, and keeps His word.']]},
- ilanot:{plain:1,n:'Birkat Ha’ilanot, on blossoming trees',he:'ברכת האילנות',ph:[BLESSED,['שֶׁלֹּא חִסַּר בְּעוֹלָמוֹ כְּלוּם','shelo chiser be’olamo kelum,','who has left nothing lacking in His world,'],['וּבָרָא בוֹ בְּרִיּוֹת טוֹבוֹת וְאִילָנוֹת טוֹבִים','uvara vo briyot tovot ve’ilanot tovim','and made in it good creatures and good trees,'],['לְהַנּוֹת בָּהֶם בְּנֵי אָדָם.','lehanot bahem benei adam.','for people to enjoy.']]},
- shekacha:{plain:1,n:'Shekacha Lo',he:'שככה לו בעולמו',ph:[BLESSED,['שֶׁכָּֽכָה לּוֹ בְּעוֹלָמוֹ.','shekacha lo be’olamo.','who has such things in His world.']]}});
-const BIRDS=[['blue and gold','#2e74c9','#f2b51d'],['red','#d63b2f','#2e74c9'],['green','#3f9a4a','#e2503a']];
-const today=()=>new Date().toDateString(),skyLog=()=>LS.get('sights',{}),skySet=o=>LS.set('sights',{...skyLog(),...o}),parrot=()=>BIRDS[(skyLog().parrot||{}).n||0]||BIRDS[0],
- lately=()=>Date.now()-((skyLog().parrot||{}).at||0)<30*864e5,daylight=()=>S.t>=360&&S.t<1080;
+ ilanot:{plain:1,n:'Birkat Ha’ilanot, on blossoming trees',he:'ברכת האילנות',ph:[BLESSED,['שֶׁלֹּא חִסַּר בְּעוֹלָמוֹ כְּלוּם','shelo chiser be’olamo kelum,','who has left nothing lacking in His world,'],['וּבָרָא בוֹ בְּרִיּוֹת טוֹבוֹת וְאִילָנוֹת טוֹבִים','uvara vo briyot tovot ve’ilanot tovim','and made in it good creatures and good trees,'],['לְהַנּוֹת בָּהֶם בְּנֵי אָדָם.','lehanot bahem benei adam.','for people to enjoy.']]}});
+const today=()=>new Date().toDateString(),skyLog=()=>LS.get('sights',{}),skySet=o=>LS.set('sights',{...skyLog(),...o}),daylight=()=>S.t>=360&&S.t<1080;
 /* b: the bracha. no: the other choices, and why not. may: whether it can come by itself. done: I've said it, and wouldn't say it again just now, and said is why */
 const SIGHTS={
  /* 15:7 lightning first gets Oseh Ma'aseh Vereshit and thunder Shekocho. Once a day each. It's said straight away. 15:6 either bracha counts */
@@ -28,17 +25,12 @@ const SIGHTS={
   may:L=>L.thunder!==today(),done:L=>L.thunder===today(),said:'I’ve already said the bracha on thunder today. Once covers the whole day.'},
  /* 15:10 every rainbow, even within thirty days. A short look is enough */
  rainbow:{b:'keshet',t:'A rainbow over the mountain.',h:'A rainbow',s:14,why:'A rainbow is a sign of Hashem’s promise to Noach that there won’t be another flood. Its bracha is Zocher Habrit, each time I see one. Then I don’t go on staring.',
-  no:[['maaseh','That’s for lightning, seas and mountains. A rainbow has a bracha of its own, about the promise.'],['shekacha','That’s for an especially beautiful creature or tree. A rainbow has a bracha of its own.']],
+  no:[['maaseh','That’s for lightning, seas and mountains. A rainbow has a bracha of its own, about the promise.'],['koach','That’s for thunder and other frightening things. A rainbow has a bracha of its own.']],
   may:()=>daylight()},
  /* 15:8 fruit trees in blossom, better two than one. South of the equator they blossom in Tishrei, and that is when it's said */
  blossom:{b:'ilanot',t:'The fruit trees are in blossom.',h:'Blossom',s:14,why:'These are fruit trees, in flower after the winter. There’s a bracha for seeing them. Here in the south that’s in Tishrei, in our spring.',
-  no:[['haetz','That’s for eating the fruit. These are still flowers, and there’s a bracha for seeing them.'],['shekacha','That’s for an especially beautiful creature or tree. Fruit trees in blossom have a bracha of their own.']],
-  may:L=>daylight()&&hebrew(capeMorning()).m===7&&L.blossom!==hebrew(capeMorning()).y},
- /* 15:12 and 15:13 an especially beautiful creature. A large bright parrot is PH's own kind of example. Never twice on the same one, and another only after thirty days */
- parrot:{b:'shekacha',get t(){return`A big ${parrot()[0]} parrot is in the tree.`},h:'A parrot',s:14,why:'That’s an especially beautiful bird. For a creature like that the bracha is Shekacha Lo.',
-  no:[['maaseh','That’s for lightning, seas and mountains. A beautiful creature has a bracha of its own.'],['ilanot','That one is for fruit trees in blossom.']],
-  may:()=>false, /* 15:12: many have the custom not to say this one. It waits for Sam, and comes only when a test asks for it */
-  done:()=>lately(),said:'I’ve said it for a parrot in the last thirty days. This one I can just enjoy.'}};
+  no:[['haetz','That’s for eating the fruit. These are still flowers, and there’s a bracha for seeing them.'],['keshet','That’s for a rainbow. Fruit trees in blossom have a bracha of their own.']],
+  may:L=>daylight()&&hebrew(capeMorning()).m===7&&L.blossom!==hebrew(capeMorning()).y}};
 
 /* ----- what it looks like: a window on what's outside ----- */
 const HILL='<path d="M0 120L40 112 78 70 96 66 190 66 208 74 232 98 262 86 300 108V170H0Z" fill="#41506e" stroke="#1d1830" stroke-width="2"/><path d="M0 140Q80 120 160 138T300 132V170H0Z" fill="#4f7048" stroke="#1d1830" stroke-width="2"/>';
@@ -52,14 +44,12 @@ const skyArt=k=>{const storm=k==='lightning'||k==='thunder';let s=storm?skyOf('#
  if(k==='lightning')s+='<path d="M182 20L158 70h18l-24 52 52-66h-20l22-36z" fill="#fff6b8" stroke="#e0a63c" stroke-width="2.5" stroke-linejoin="round"/>';
  if(k==='thunder')s+='<g fill="none" stroke="#f2ead2" stroke-width="4" stroke-linecap="round" opacity=".9"><path d="M106 62q-10 14 0 28M90 54q-18 22 0 44M194 62q10 14 0 28M210 54q18 22 0 44"/></g>';
  if(k==='blossom')s+=tree(70,96,1.2)+tree(216,100,1.1);
- if(k==='parrot'){const[,a,b]=parrot();s+=`<path d="M0 128Q120 112 300 134" fill="none" stroke="#5a3a22" stroke-width="10" stroke-linecap="round"/><g stroke="#1d1830" stroke-width="2.5" stroke-linejoin="round"><path d="M140 108L112 166 128 168 158 118Z" fill="${a}"/><path d="M134 74Q136 40 164 40Q188 42 184 72Q184 112 156 122Q132 118 134 74Z" fill="${a}"/><path d="M146 66Q132 92 142 120Q170 108 170 76Q160 64 146 66Z" fill="${b}"/><path d="M180 52Q200 52 196 74Q190 68 180 68Z" fill="#2b2430"/><circle cx="170" cy="55" r="8" fill="#fff"/><circle cx="171" cy="55" r="3" fill="#1d1830"/><path d="M148 122v8M162 120v8" stroke-width="5"/></g>`}
  return`<svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}<path d="M150 0V170M0 85H300" stroke="#8a5a34" stroke-width="3" opacity=".35"/></svg>`};
 document.head.insertAdjacentHTML('beforeend',`<style>#sight{pointer-events:auto;position:absolute;left:50%;transform:translateX(-50%);z-index:4;width:min(300px,calc(100% - 48px));padding:7px;border-radius:18px;background:#8a5a34;border:2px solid #3a2210;box-shadow:0 10px 30px #000a;animation:sgin .5s}#sight svg{display:block;width:100%;height:min(150px,19vh);border-radius:11px}#sight b{display:block;color:#fff6e2;font-size:15px;line-height:1.25;padding:6px 2px 0}#sight span{display:block;margin:5px 0 1px;background:var(--gold);color:var(--goldink);border-radius:12px;padding:10px;font-weight:600;font-size:15px}@keyframes sgin{from{opacity:0}}
 #sight.thunder{animation:sgin .3s,sgsh .38s .3s 3}@keyframes sgsh{25%,75%{transform:translateX(calc(-50% - 7px))}50%{transform:translateX(calc(-50% + 7px))}}#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:3;animation:flash 1.1s}@keyframes flash{6%,30%{opacity:.75}18%,100%{opacity:0}}</style>`);
 const skySound=k=>{if(A.mute)return;
  if(k==='thunder'){A.noise(140,2.6,.6,0,.5,'lowpass',70);A.noise(90,1.8,.5,.5,.5,'lowpass',60);A.noise(600,.3,.2,0,.7)}
  else if(k==='lightning')A.noise(3000,.25,.1,0,.6);
- else if(k==='parrot'){A.tone(900,.18,.07,0,'sawtooth',1500);A.tone(1300,.2,.06,.22,'sawtooth',800)}
  else if(k==='rainbow')[523,659,784].forEach((f,i)=>A.tone(f,.9,.05,i*.18));
  else A.bird()};
 
@@ -93,7 +83,7 @@ function skyOpen(k){const q=SIGHTS[k],p=$('#panel'),was={cls:document.body.class
  SKY.open=my;busy=true;p.replaceChildren();$('#shul').style.pointerEvents='none';if(!was.town)cap('');
  const back=c=>{if(run!==my)return;SKY.open=null;shut();document.body.className=was.cls;p.replaceChildren(...was.nodes);$('#shul').style.pointerEvents='';busy=was.busy;$('#cap').innerHTML=c||was.cap;was.town&&shulFit&&shulFit()};
  if(q.done&&q.done(skyLog()))return back(q.said);
- const say=()=>{shut();recite(q.b,()=>{skySet(k==='parrot'?{parrot:{n:((skyLog().parrot||{}).n||0)+1,at:Date.now()}}:k==='blossom'?{blossom:hebrew(capeMorning()).y}:{[k]:today()});A.good(3);back(`${q.h}, and I’ve said its bracha.`)},1)};
+ const say=()=>{shut();recite(q.b,()=>{skySet(k==='blossom'?{blossom:hebrew(capeMorning()).y}:{[k]:today()});A.good(3);back(`${q.h}, and I’ve said its bracha.`)},1)};
  const no='<button class="lk" data-no>Not this time</button>';
  if(S.day===1){panel(`<h2>${q.h}</h2><p>${q.why}</p><button class="btn" data-x>Say the bracha</button>${no}`,null);on('[data-x]',say)}
  else{panel(`<h2>${q.h}</h2><p class="soft" id="wt" role="status">Which bracha do I say?</p><div class="list">${shuffle([q.b,...q.no.map(n=>n[0])]).map(b=>`<button class="btn alt" data-q="${b}">${SAY[b].n}</button>`).join('')}</div>${no}`,null);

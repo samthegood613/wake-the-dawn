@@ -120,3 +120,8 @@ Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`
 
 - **The visit to Noa has things to do** (`src/items/tea-at-noas.js`): challah (flour on a scale, water, kneading, the bracha, a piece dragged to a plate, burning or wrapping it), the wait after a chicken lunch whose time changes each visit, and Mincha for Daniel only. The numbers a custom could change are constants at the top: `TN_WAIT`, `TN_NOBRACHA`, `TN_BRACHA`, `TN_NUSACH`, `TN_SUNSET`.
 - **Brachot on what I see** (`src/items/sights.js`): a small window appears when I'm free at home after davening, or in town on a free afternoon. At most one in a sitting, after 90 to 270 free seconds. `dawn_sights` keeps what was said. `sight(k)` shows one at once. Under automated tests none comes by itself unless `SKY.auto` is set. A bracha marked `plain` in `SAY` shows its lines on Tuesday too.
+- **Lost property** (`src/items/lost-property.js`): on a Tuesday drive there is sometimes something by the road. I bring it to shul, pin a notice with my number, the owner messages me, and it goes back. Random; off under test unless `LOSTS.auto` is set.
+- **The testers' button** (`src/items/tester-feedback.js`): only with `?beta=1`. `FB_URL` is empty until the form exists.
+- **Words** (`src/items/glossary.js`): Settings, then Words. 269 entries and a search box. `meaning(word)` gives one.
+- **Cars** (`src/items/cars.js`): `car2_s`, `car2_f` and `car2_b` answer with the car of whoever I am.
+- **Phone faces:** `avDot` in `src/game.js` shows `av_<key>` when it is painted, and the letter otherwise. Imma is what I call her; the contact is still Mom.
