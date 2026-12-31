@@ -492,3 +492,8 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - The Purim table: "too cramped with everyone close one side and then empty chairs in front". The two at the top of the table "are kind of looking lovingly at one another, which I think is not the vibe that we're going for". "Leah looks very young here."
 - The Rabbi at the shiur "looks terrible... in many of these photos, you're just not getting me right. I just don't look like a normally proportioned human. I think we actually need to go back to the drawing board on this character design to get a comprehensive set of good character assets for me."
 - From a tester: "both Rachel and Daniel, but especially Rachel, look very young when they wake up in the morning. They look younger than they are the rest of the day."
+
+## Cars and the twins · 31 December 2026, night
+- "Give me some car options and I'll ask [a tester] to choose."
+- "Once they have their twins they'll buy a new family car and say shehecheyanu on the car. Also say hatov on the birth of the twins."
+- The cars chosen: for Daniel the sporty two-door coupé, "in red"; for Rachel the little adventure car with roof bars, "in pink". "Also give Daniel a bicycle he can use when he wants."
