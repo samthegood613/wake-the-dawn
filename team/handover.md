@@ -9,7 +9,12 @@ For when Claude's usage runs out before the week does, and Sam opens this reposi
 2. Take an item over only when the log says it has been handed over. Then carry on from its branch.
 3. You need your own hourly check. Each scheduled check belongs to one account, and doesn't move with the repository.
 
-**Good first items for you,** because each stands alone in its own file under `src/items/`: a brit and a baby naming (7.1) once ChatGPT has designed them. Check in `ROADMAP.md` that nobody's name is on it yet.
+**Your first items, in this order** (31 December). They're chosen to use a stronger model well, and to stay out of the files Claude 1 is working in.
+1. **Play the whole game from scratch and say what you'd change.** At phone size, both people, story and chapters. Not a list of faults: what makes it feel like a set of lessons, and what would make someone come back? Two pages at most, in `team/reviews/claude-2.md`, with your three strongest changes first. Read the two earlier critiques only after you've written yours.
+2. **The night of Shavuot, rebuilt as something to do.** `team/designs/shavuot-more-to-do.md`, on the branch `claude/tablets` until it is merged. Sam: "it's text boxes on what to learn. Should be able to do more but I'm not sure what yet." Improve the design first, show Sam half a page, and build after he says yes.
+3. **The wedding.** `team/designs/the-wedding.md`. Plan the scenes in detail, and build the ones that don't need new pictures. This will be the biggest chapter in the game.
+
+Claude 1 keeps: everything in review, tablets, the music, the glossary, Sukkot, and anything with Noa in it.
 
 **Before you end a session:** push your branch, even if it is half finished, and say in the log what works, what doesn't and what comes next.
 
