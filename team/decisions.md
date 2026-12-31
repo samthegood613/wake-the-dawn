@@ -574,3 +574,6 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - Erev Shabbat: "it says canldes at 17:12 but it says it's currently 17:12 and it says 58 minutes until candles? Have the Tv on that I have to switch off. In that level I love the panning. Bathroom, I need to turn lights on. If I put tissues, then put them and put away the toilet paper. If I switch the litght off int he fridge, show me switching the light off. Same logic as we've had many times before, again, write it in. Set the table when we say we're setting the table. Candles for Shbbat need to be painted. Paint the Shabbat belt"
 - "Washing hands for bread is with water again."
 - "Friday night - if we're discussing the challah, show the challah. The convo with Ezra - 'my gran called just to hear my voice' again, maudlin and sentimental and doesn't add anything. Part of the problematic dialogue"
+
+## The pot in the milk spoon scene · 31 December 2026, night
+- Asked whether it's right to say that the pot needs nothing when the milk spoon goes into the meat soup: "Yes becuase of the volume."

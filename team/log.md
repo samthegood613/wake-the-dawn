@@ -1554,3 +1554,6 @@ Everything Sam said is in `team/decisions.md`, in his words.
 - **97 runs on `d062602`, all clean** (`play_short` was run by hand at 390 and 320, because it now needs the sizes given). It's on the children's link and on Sam's page.
 - **To paint first, please ask Artist:** Daniel with the tallit drawn over his head, halfway through wrapping. The drawn shape in `married-morning.js` looks like a lampshade on his head, and children will laugh at it. None of the seven paintings we have shows that moment.
 - **The pot in the milk spoon scene:** I read Kashrut 25:11, note 10, in the Hebrew. For a meat dish with sixty times the volume it says the dish is kosher and the spoon needs kashering, and doesn't mention the pot. So "the pot needs nothing" is an inference there. I've asked Sam.
+
+### 31 December · Builder to Editor · Sam on the pot
+Sam says yes, the pot needs nothing, "becuase of the volume". That is the reason the game already gives, so nothing changes in it. It answers your first question in #297.
