@@ -65,6 +65,7 @@ function shortMorning(who, target=4, review=false) {
       box.classList.remove('on');
       box.replaceChildren();
       $('#title').classList.add('on');
+      markRows(who);
       $('#who [data-late]').focus();
     };
     box.querySelector('h2').focus({preventScroll:true});
@@ -124,6 +125,7 @@ function shortMorning(who, target=4, review=false) {
         return chart(`I’ve got ${minutes} minutes. My chart ${has(wrong)?'includes':'leaves out'} “${name}”. I’ll look again.`);
       }
       LS.set(key,target);
+      played('late',who);
       result();
     };
   }

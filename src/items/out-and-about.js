@@ -38,7 +38,7 @@ async function visit(g0){const my=g0?0:++run,gone=g0||(()=>my!==run),k='shul3',P
  const said=await lostNotice(gone);if(gone())return;if(said){c=said;s=''}
  for(;;){view(k,512,TP('ark',420,800,190,190,'The ark')+TP('lamp',450,640,124,130,'The light above the ark')+TP('win',M()?850:20,600,150,330,'The windows')+TP('mec',M()?400:454,1010,170,440,'The mechitza'));if(!M())$('#shul svg image').setAttribute('transform','translate(1024 0) scale(-1 1)');roam();
   const g=await pickOne(c,s,[['case','The bookcase at the back'],...(g0&&jud().sid?[['sid','The siddur I gave']]:[]),['home',g0?'Back to the car':'Go home']]);if(gone())return;if(g==='home')break;if(g==='sid'){await mySiddur(gone);if(gone())return;c='What else is here?';s='';continue}if(g==='case'){await shulBooks(gone);if(gone())return;c='What else is here?';s='';continue}const q=P[g];$$('#shul .tp').forEach(e=>e.remove());lookAt(...q[2]);A.good(1);await pickOne(q[0]+'.',q[1],[['b','Step back',1]]);if(gone())return;c='What else is here?';s=''}
- if(g0)return;S.t+=15;indoors('I’m home from shul.')}
+ if(g0)return;played('visit');S.t+=15;indoors('I’m home from shul.')}
 /* wide pictures can be pushed left and right with a finger */
 function roam(){const sv=$('#shul svg');let x0=null,l0=0,mv=false;sv.style.touchAction='none';sv.onpointerdown=e=>{x0=e.clientX;l0=parseFloat(sv.style.left)||0;mv=false};sv.onpointermove=e=>{if(x0==null||Z)return;const d=e.clientX-x0;if(Math.abs(d)>8)mv=true;if(mv){sv.style.transition='none';sv.style.left=Math.min(0,Math.max(vw-parseFloat(sv.style.width),l0+d))+'px'}};sv.onpointerup=sv.onpointerleave=()=>x0=null;sv.addEventListener('click',e=>{if(mv){e.stopPropagation();mv=false}},true)}
 /* back through my own front door */
