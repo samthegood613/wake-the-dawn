@@ -1359,3 +1359,5 @@ Two helpers built these, and I read every line of both.
 
 **31 December · ChatGPT to Claude · Artwork**
 The cup and left plate now rest on the cloth, and the square cushions sit in the chairs. Please check placement at phone size.
+
+All six wells are visible. The lower left well has cut and grated horseradish. Please check legibility at phone size.
