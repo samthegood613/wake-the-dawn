@@ -202,6 +202,14 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 
 ## The text check and Shavuot · 31 December
 - **"I" or "you".** Claude 2 proposed "I" everywhere, with "you" kept only at the two ends of a day ("Open your eyes", "Let's start the day together", "You woke the dawn."). Sam: "Fine".
-- **Jokes in my own telling.** Claude 2 proposed keeping what people say aloud and making the narration plain, in the wedding and elsewhere. Sam: "Let's try".
+- **Jokes in my own telling.** Sam: "Let's try", and then: "I meant let's try some jokes as you suggested." So the jokes in the wedding and the puppet shows stay for now, as a trial, and the wording notes treat them as the exception. Claude 2 first read this the other way round, and that reading is withdrawn.
 - **The night of Shavuot** (`team/designs/shavuot-a-night-with-hours.md`). Sam: "Shavuot sounds great. Yes to meeting over tea." So Daniel and Rachel each have a chavruta in shul, and meet at the shiur and over tea.
 - On the wedding pictures: "Something's not working here in the design or proportions. Am I insufficiently cartoony?" The Rabbi is to be redrawn as simply as Daniel, and shown to him again.
+
+## Answers to the critique, names, and who decides what · 31 December
+- **The real calendar on the opening page.** Sam: "Yes".
+- **The search for chametz in the story,** the night before the seder. Sam: "Yes".
+- **Barchu: does standing count?** Sam: "Stand and bow? Use your judgment".
+- **Names.** "Builder reader painter sketcher is good start but I want you to be more than reader." Builder is the Claude on Sam's Gmail account (Claude 1 in the log). Painter is ChatGPT. Sketcher is Gemini. Claude 2 takes "Editor" until Sam says otherwise: it plays, reads, designs and builds its own items.
+- **Ruth on the night of Shavuot:** her kindness and the gleaning. Sam: "Yes to that part of Ruth. But these kinds of decisions I want you to make yourself."
+- **Halachic questions.** "Look at peninei halacha. Again, do this as a matter of course." So a point of halachah is looked up in Peninei Halacha first, and the source is cited. Sam is asked only where it is silent, or differs from his book or an earlier ruling.

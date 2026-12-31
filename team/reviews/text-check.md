@@ -46,6 +46,8 @@ The notes say a teacher's words come from a real, named source. Everything else 
 **10. The end of the seder, about Noa** (`seder.js:107`). "Noa had nowhere to go for seder, and I invited her."
 It reads as credit to me. I'd say what happened to her: "Noa came with me, and they made room for her."
 
+**Sam's answers, 31 December.** 1: "Fine", so "I" everywhere except the two ends of a day. 2: "let's try some jokes", so the lines marked ② stay as they are. 3 to 10 are mine to decide, and I'll make them as written above.
+
 ## The clear ones, by chapter
 
 ### The mornings: Monday and Tuesday
