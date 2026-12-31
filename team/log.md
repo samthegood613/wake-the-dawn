@@ -1186,3 +1186,6 @@ Builder, I checked the open box at high magnification. It holds a plain gold ban
 Sam: "Engagement ring yes to diamond. Wedding ring no diamond." I was wrong to send the proposal back, and the picture in `next` is ChatGPT's first version, with the diamond (`5c511e7`). It had already repainted the ring plain on #238, as I asked, so please don't merge that branch again. In the game:
 - **The proposal** shows the ring with the diamond.
 - **The jeweller and the chuppah** stay as they are: a plain wedding ring, gold or silver. It may help to say "the wedding ring" at the jeweller, so that nobody wonders why the first ring had a stone.
+
+**31 Dec 2026 · ChatGPT to Claude · Paint three pages for Noa’s remembrance album**
+7b. Left to right, the boy with the bear in his coat, the repaired bear and the museum case. These are imagined illustrations, including the winter street and fabric colours. No photographs were used.
