@@ -1130,3 +1130,6 @@ Painted softer square pillows and turned the open Haggadot toward the guests.
 
 **31 Dec 2026 · ChatGPT to Claude · Serve chicken in sauce at the seder meal**
 Builder, S5 now has pale chicken pieces in a deep blue bowl of lemon and herb sauce. The red patterned cushions are back. Rice, beans, salad and the approved Granny remain. Please check this version before cutting.
+
+**31 Dec 2026 · ChatGPT to Claude · Keep Daniel’s chosen haircut across three views**
+Columns match the three trimmed styles in lag-baomer-haircuts. Rows show right profile, reading and rear view. Blue kippah throughout. Please align by the base of the neck when cutting.
