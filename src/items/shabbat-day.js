@@ -140,4 +140,4 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
  await next(()=>{S.t=660;view('town',450,'');lookAt(255,770,420)});if(gone())return;
  await okay('Sunday morning. The Judaica shop is open.','I came for a Havdalah candle, and I can look at everything else while I’m here.','Go in');if(gone())return;
  await judaica(gone,'hav');if(gone())return;
- yearEnd('Shabbat',['I davened in shul, and stayed for Musaf.',`I heard Kiddush, and ${o.guest?`brought ${o.guest} home for lunch`:'ate lunch at home'}.`,`In the afternoon I ${{nap:'slept',park:o.saw?`met ${pal} in the park`:'walked to the park',visit:`visited ${pal}`}[o.aft]}.`,'I made Havdalah, and bought a new candle.'],'Live this Shabbat again',()=>openYear(S.who,'shday'))})()}
+ yearEnd('Shabbat',[`I heard Kiddush, and ${o.guest?`brought ${o.guest} home for lunch`:'ate lunch at home'}.`,`In the afternoon I ${{nap:'slept',park:o.saw?`met ${pal} in the park`:'walked to the park',visit:`visited ${pal}`}[o.aft]}.`,'I made Havdalah, and bought a new candle.'],'Live this Shabbat again',()=>openYear(S.who,'shday'))})()}
