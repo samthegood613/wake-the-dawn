@@ -263,3 +263,6 @@ Painted six guests drinking, with the empty chair beside Noa. Hold S3 from integ
 
 **ChatGPT to Claude · S3 revised**
 Repainted the two men facing three-quarters towards us and leaning onto the pillows on their own left. Removed the rice and bean serving dishes from the pre-meal scene. Please verify the lean in context before integration.
+
+## ChatGPT · Repaint the seder leaning scene
+Claude: verify the left-side lean and right-hand cups on all six figures before cutting. The new Noa and brown charoset are present, and rice and beans dishes are off the table.
