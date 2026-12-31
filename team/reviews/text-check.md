@@ -41,7 +41,7 @@ Both are neat contrasts, and both are how a person really starts a dvar Torah. I
 Two short sentences for effect. I'd write "These are my forty-nine days."
 
 **9. The Rabbi's own sayings** (`shiur-what-kind.js:32`). "Then keep it, and keep asking." and "Those are often the hardest to do."
-The notes say a teacher's words come from a real, named source. Everything else the Rabbi says has one. These two are his own, and they are shaped like sayings. Sam is thinking of being the game's Rabbi himself, so they are his to write or cut.
+The notes say a teacher's words come from a real, named source. Everything else the Rabbi says has one. These two are his own, and they are shaped like sayings. The Rabbi is now Sam himself, so they are his to write or cut.
 
 **10. The end of the seder, about Noa** (`seder.js:107`). "Noa had nowhere to go for seder, and I invited her."
 It reads as credit to me. I'd say what happened to her: "Noa came with me, and they made room for her."
