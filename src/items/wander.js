@@ -40,7 +40,7 @@ async function town(){const my=++run,gone=()=>my!==run;let here='home',c='Where 
   if(q==='shops')await whichShop(gone);
   if(q==='mik')await cupMikveh(gone);
   if(gone())return;S.t+=20;save();c='Where next?';s=null}
- indoors(['It’s good to be home.','Home again.'][S.t%2])}
+ indoors('Home again.')}
 /* ----- in shul: the same quiet visit, and what I've given ----- */
 async function atShulNow(gone){await visit(gone)}
 async function mySiddur(gone){const n=M()?'gm0':'gw3',[w,h]=META[n],x=M()?742:282;view('shul3',512,`<clipPath id="pw6"><rect width="1024" height="1128"/></clipPath><g clip-path="url(#pw6)">${pic(n,x-330*w/h/2,930,330*w/h,330)}</g>`);lookAt(M()?700:324,1120,560);const g=jud().sid;await pickOne(`${M()?'A man':'A woman'} I don’t know is davening from the siddur I gave.`,`Inside the cover it says “${GIFT[g]}.”`,[['ok','Leave them to daven',1]])}
@@ -60,7 +60,7 @@ const JSHOP={teh:['The Tehillim',[36,430,180,130],[118,470,330]],sid:['The siddu
   <g transform="translate(590 1070)"><rect x="-26" y="-70" width="52" height="70" rx="5" fill="#c9ced6" stroke="#6b7078" stroke-width="3"/><path d="M-26 -70L0 -112L26 -70Z" fill="#dfe3ea" stroke="#6b7078" stroke-width="3"/><circle cx="0" cy="-120" r="6" fill="#dfe3ea" stroke="#6b7078" stroke-width="3"/></g>
   <g transform="translate(662 1070)"><rect x="-30" y="-46" width="60" height="46" rx="4" fill="#9a6b3f" stroke="#4a2c14" stroke-width="3"/><path d="M-30 -30h60" stroke="#4a2c14" stroke-width="3"/></g>
   <g transform="translate(730 1070)"><rect x="-20" y="-58" width="40" height="58" rx="8" fill="#ffffff55" stroke="#6b7078" stroke-width="3"/><rect x="-22" y="-66" width="44" height="12" rx="3" fill="#b88a4a"/></g></g>`;
-async function judaica(gone,need){let c='The shop smells of old books and candle wax.',s='I look round, and tap anything I’d like to see.';const say=async(t,x,b)=>{const q=await pickOne(t,x||'',b||[['ok','Put it back',1]]);return q};
+async function judaica(gone,need){let c='I look round, and tap anything I’d like to see.',s='';const say=async(t,x,b)=>{const q=await pickOne(t,x||'',b||[['ok','Put it back',1]]);return q};
  for(;;){const o=jud();view('jshop',450,JCOUNTER+Object.entries(JSHOP).filter(([k])=>!(['teh','sid','cup'].includes(k)&&o[k]!=null)).map(([k,[n,z]])=>TP(k,...z,n)).join(''));lookAt(450,700,900);
   const q=await pickOne(c,s,[['go',need&&!o[need]?'Go home':'That’s all for today']]);if(gone())return;s='';
   if(q==='go'){if(need==='hav'&&!o.hav){c='I came for a Havdalah candle. They’re standing on the counter.';A.no();continue}return}
@@ -70,10 +70,10 @@ async function judaica(gone,need){let c='The shop smells of old books and candle
   else if(q==='cup'){let t='A silver cup, for Kiddush on Friday night.',x='';const done=[];while((a=await pickOne(t,x,[['y','Take it home'],...(done.length?[]:[['ask','Is it ready to use?']]),['n','Put it back']]))==='ask'){if(gone())return;done.push(1);t='“It’s metal, and it’s for drinking,” she says. “So it goes to the mikveh first.”';x='Shulchan Aruch, Yoreh De’ah 120'}if(gone())return;
    if(a==='y'){judSet({cup:1});A.good(3);c=done.length?'It’s wrapped, and ready for the mikveh.':'“Remember the mikveh before you use it,” she says.'}else c='Not today.'}
   else if(q==='wash'){await say('Washing cups, each with two handles.','Mine is beside my bed.');if(gone())return;c='What else is here?'}
-  else if(q==='sticks'){await say('Candlesticks for Shabbat. These are heavy, and cold to hold.','Mine are plain, and they do the job.');if(gone())return;c='What else is here?'}
+  else if(q==='sticks'){await say('Candlesticks for Shabbat.','Mine are plain, and they do the job.');if(gone())return;c='What else is here?'}
   else if(q==='ner'){a=await pickOne('Boxes of Shabbat candles. They burn for about three hours.','',[['y','Take a box'],['n','Put it back']]);if(gone())return;if(a==='y'){judSet({ner:(o.ner||0)+1});A.good(2);c='That’s the next few months of Fridays.'}else c='I have enough for now.'}
-  else if(q==='tal'){await say('A tallit, white with black stripes, rolled up like a scroll.',M()?'In our shul a man starts wearing one when he marries. One day.':'In our shul a man starts wearing one when he marries.');if(gone())return;c='What else is here?'}
-  else if(q==='chan'){a=await pickOne('Chanukah candles, forty-four to a box. That’s every night, with a shamash for each.','',[['y','Take a box'],['n','Put it back']]);if(gone())return;if(a==='y'){judSet({chan:1});A.good(2);c='They’ll wait in the drawer until Kislev.'}else c='Nearer the time.'}
+  else if(q==='tal'){await say('A tallit, white with black stripes, rolled up like a scroll.',M()?'In our shul a man starts wearing one when he marries.':'In our shul a man starts wearing one when he marries.');if(gone())return;c='What else is here?'}
+  else if(q==='chan'){a=await pickOne('Chanukah candles, forty-four to a box. That’s every night, with a shamash for each.','',[['y','Take a box'],['n','Put it back']]);if(gone())return;if(a==='y'){judSet({chan:1});A.good(2);c='What else is here?'}else c='Nearer the time.'}
   else if(q==='drei'){const L=[['נ','Nun'],['ג','Gimmel'],['ה','Hei'],['ש','Shin']];let t='A wooden dreidel, with a letter on each side.',x='';
    while((a=await pickOne(t,x,[['spin','Spin it',1],['n','Put it back']]))==='spin'){if(gone())return;const[h,n]=L[Math.random()*4|0];A.tone(520,.5,.05);A.tone(660,.5,.05,.15);t=`It wobbles, and falls on ${n}. ${h}`;x='Together the four letters stand for “A great miracle happened there.”'}if(gone())return;c='What else is here?'}
   else if(q==='jew'){await say('Under the glass: a silver Magen David on a chain, and a tiny chai.','“Bar and bat mitzvah presents, mostly,” says the lady at the counter.');if(gone())return;c='What else is here?'}
@@ -82,7 +82,7 @@ async function judaica(gone,need){let c='The shop smells of old books and candle
    if(a!=='n'){judSet({hav:a});LS.set('need_hav_'+S.who,null);A.good(3);c=`The ${a} one is wrapped in tissue paper. “It’ll last you a year,” she says.`}else c='Not today.'}
   else if(q==='bes'){a=await pickOne('Spice boxes, for Havdalah. Which do I like?','',[['tower','The little silver tower'],['wood','The carved wooden box'],['jar','The plain glass jar'],['n','Put them back']]);if(gone())return;
    if(a==='n'){c='Not today.';continue}const f=await pickOne('“And what will you put in it?” she asks.','Whatever I choose, the bracha is the same.',[['clove','Cloves'],['cinn','Cinnamon bark'],['mix','A little of everything']]);if(gone())return;
-   judSet({bes:a,spice:f});A.good(3);c={clove:'She fills it with cloves. I can smell them through the paper.',cinn:'She fills it with cinnamon bark. I can smell it through the paper.',mix:'She fills it with cloves, cinnamon and dried orange peel. I can smell it through the paper.'}[f]}}}
+   judSet({bes:a,spice:f});A.good(3);c={clove:'She fills it with cloves.',cinn:'She fills it with cinnamon bark.',mix:'She fills it with cloves, cinnamon and dried orange peel.'}[f]}}}
 /* ----- one silver cup in the mikveh ----- */
 async function cupMikveh(gone){let off=0,br=0,c='What do I do first?';const[w,h]=META.jcup,H=230,W=H*w/h;
  const draw=()=>{view('mikveh',400,`<g id="it" class="tp" data-g="lab">${pic('jcup',120,1250-H,W,H)}${off?'':`<g transform="translate(${120+W/2} ${1250-H*.68}) rotate(-8)"><rect x="-34" y="-17" width="68" height="34" rx="4" fill="#fff8e6" stroke="#4a2c14" stroke-width="3"/><path d="M-22 -4h44M-22 6h28" stroke="#4a2c14" stroke-width="3"/></g>`}</g><g id="dp"></g>`)};draw();

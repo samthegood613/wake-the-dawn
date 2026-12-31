@@ -49,7 +49,7 @@ def run(b,who,w,h):# the puppet show has its own test, play_television.py
         for i in range(4):pg.click(f'#panel [data-b="{i}"]')
         pg.click('#panel [data-go]')
         for i in range(4):pg.click(f'#panel [data-b="{i}"]')
-        pg.click('#panel [data-go]');s('doughnuts');ok('still warm' in pan(),'doughnuts: '+pan()[:80]);pg.click('#panel [data-go]');pg.wait_for_timeout(200)
+        pg.click('#panel [data-go]');s('doughnuts');ok('Four doughnuts.' in pan(),'doughnuts: '+pan()[:80]);pg.click('#panel [data-go]');pg.wait_for_timeout(200)
         v('d');ok('Mine' in pan() and 'The middle' in pan(),'gelt: '+pan()[:80]);pg.click('#panel [data-s]');s('spin');pg.wait_for_timeout(3700);ok('stands for' in pan(),'dreidel');ok(pg.evaluate("()=>{const c=document.querySelector('.drd').getBoundingClientRect();return[...document.querySelectorAll('.d3s')].filter(e=>e.innerText.trim()&&!document.querySelector('#wt b').innerText.startsWith('?')).length}")==4,'four sides');s('dreidel');pg.click('#panel [data-x]');v('m');say('maoz' if shots else '');v('x');s('look');v('ok');pg.wait_for_selector('#panel [data-b]');s('end')
     pg.click('.nights [data-n="1"]');v('no');night(1);pg.click('#panel [data-a]');pg.wait_for_timeout(400);ok('second' in cap() or 'nightfall' in cap(),'next night: '+cap());pg.click('#menu');pg.wait_for_timeout(500)
     def fits():
@@ -76,7 +76,7 @@ def run(b,who,w,h):# the puppet show has its own test, play_television.py
     if full:
         v('snack');v('now');pg.wait_for_timeout(200);ok('dark' in cap(),'eats on the fast: '+cap());v('bag');v('crown');pg.wait_for_timeout(200);sh('crown');v('book');sh('my_megillah');v('mine');v('noise');v('pasta');v('tv');v('no');sh('ready')
         ok(pg.locator('#panel [data-v]').count()==1,'something is offered twice')
-    v('go');v('ok');v('ok');sh('beside_me');ok(('without a book' if full else 'Katz') in cap(),'the book: '+cap());v('ok');sh('megillah');ok('Lavery' in pan() and not pg.query_selector('[data-sl]'),'the reader: '+pan())
+    v('go');v('ok');v('ok');sh('beside_me');ok(('without a book' in cap()) if full else cap().strip()=='','the book: '+cap());v('ok');sh('megillah');ok('Lavery' in pan() and not pg.query_selector('[data-sl]'),'the reader: '+pan())
     def read(ls,early=False):
         for k,hs in enumerate(ls):
             pg.wait_for_selector('#panel .grg',state='visible');

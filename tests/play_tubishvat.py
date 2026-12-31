@@ -39,7 +39,7 @@ def run(b,who,W,H):
     if who=='m':till('Leah and Josh');sh('friends');v('ok')
     till('seven kinds');sh('seven');v('ok')
     if who=='w':till('Sweets too');sh('sweets_noa');v('ok')
-    v('eat');ok('thank Hashem first' in cap(),'eat first: '+cap());v('bless');nx();till('taste it');sh('taste');tap('eat');till('I start with');sh('eaten');v('ok');v('learn');v('ok')
+    v('eat');ok('thank Hashem first' in cap(),'eat first: '+cap());v('bless');nx();till('taste it');sh('taste');tap('eat');till('I start with');sh('eaten');v('ok')
     # the tree
     till('planting');sh('garden');v('ok')
     pg.wait_for_selector('[data-dg]');c('[data-dg]');c('[data-en]');ok('roots stick up' in pan(),'shallow: '+pan());sh('shallow');c('[data-bk6]')
@@ -52,7 +52,7 @@ def run(b,who,W,H):
     pg.mouse.down();pg.wait_for_timeout(2600);sh('water');pg.mouse.up()
     till('settling the Land');sh('rabbi');v('ok')
     till('leans a little' if who=='m' else 'quite straight');v('ok');till('found my plate');sh('after');v('ok')
-    pg.wait_for_selector('#panel [data-b]');sh('end');t=pan();ok(('stick to stand' if who=='m' else 'It stands straight') in t,'tree at the end: '+t);ok('my learning' in t,'hope: '+t);ok(('apple' if who=='m' else 'full plate') in t,'plate at the end: '+t);pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
+    pg.wait_for_selector('#panel [data-b]');sh('end');t=pan();ok(('stick to stand' if who=='m' else 'It stands straight') in t,'tree at the end: '+t);ok(('apple' if who=='m' else 'full plate') in t,'plate at the end: '+t);pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);E=[]
     for a in sys.argv[1:]:

@@ -22,7 +22,7 @@ def run(p,who,W,H):
         pg.wait_for_selector(f'#panel [data-lu={k}]',timeout=30000);pg.wait_for_timeout(300);pg.click(f'#panel [data-lu={k}]');pg.wait_for_timeout(300)
     def yes(k,t):
         pg.wait_for_selector('#panel [data-yes]');sh(k);x=pg.inner_text('#panel')
-        for w in ['This is a good choice',t]:
+        for w in [t]:
             if w not in x:E.append(f'{k}: {x}')
         pg.click('#panel [data-yes]')
     def chat(k):
@@ -60,7 +60,7 @@ def run(p,who,W,H):
     pg.wait_for_timeout(200);pg.locator('#shul .tp').dispatch_event('click');pg.wait_for_timeout(900);cap('marit','marit ayin');sh('marit');V('ok')
     sh('drink_q');V('cola');cap('cola','clean glass');sh('cola');V('ok');pg.wait_for_timeout(600);sh('lift')
     said('What’s the seal for');cap('leila','What’s the seal for');sh('leila');V('ok');sh('answer');V('ok');sh('good');V('ok')
-    pg.wait_for_timeout(1500);cap('home','Lunch with the team was good');sh('home');saved('meal','hint');rev('meal','having a sealed kosher meal')
+    pg.wait_for_timeout(1500);cap('home','home from lunch with the team');sh('home');saved('meal','hint');rev('meal','having a sealed kosher meal')
     begin(2,{'work':1,'lunch':1,'chat':{'lunch':0}});messages();pg.click('.ln[data-c=lunch]')
     if pg.query_selector('#panel [data-ms2=lunch]'):E.append('offered twice')
     # 2: the drink only, from the row in the chapter page
@@ -69,8 +69,8 @@ def run(p,who,W,H):
     row();pick('drink');yes('why_drink','33:11');road();sh('drink_table');V('ok')
     if pg.query_selector('#panel [data-v=meal]'):E.append('meal offered with drink only')
     V('salad');cap('salad2','checked the leaves');V('fish');cap('fish2','pans and grill');sh('drink_why_fish');V('cola');cap('cola2','clean glass');sh('drink_cola');V('ok')
-    said('Only a drink');cap('leila2','Only a drink');sh('drink_leila');V('ok');sh('drink_answer');V('ok');said('It was a good lunch');V('ok')
-    said('I’m home');cap('home2','Lunch with the team was good');saved('drink','hint');rev('drink','having a cold drink')
+    said('Only a drink');cap('leila2','Only a drink');sh('drink_leila');V('ok');sh('drink_answer');V('ok');pg.wait_for_function("document.querySelector('#cap').innerText.trim()==''");V('ok')
+    said('I’m home');cap('home2','home from lunch with the team');saved('drink','hint');rev('drink','having a cold drink')
     # 3: not going
     row();pick('stay');yes('why_stay','opinions that allow going');x=chat('megan')
     if 'I understand' not in x:E.append('megan: '+x)

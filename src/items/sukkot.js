@@ -66,7 +66,7 @@ function etrogArt(k){const[c]=ETR[k],L='stroke="#6b5312" stroke-width="3.5" stro
   +(k==='scab'?'<path d="M16 40q12-8 22 0q6 10-4 16q-10 8-18-2q-8-8 0-14z" fill="#9a7440" stroke="#7a5a2c" stroke-width="2"/>':k==='spot'?'<path d="M-24 -40q9-9 17-1q4 11-7 14q-13 2-10-13z" fill="#2a1a10"/>':'')}
 const etrog=(k,x,y,z=1,flip)=>`<g transform="translate(${x} ${y}) scale(${z*ETR[k][1]})${flip?' rotate(180)':''}">${etrogArt(k)}</g>`;
 const ESEE={broken:'The woody tip at the top has snapped right off. There’s only a rough stump.',never:'No woody tip at all, and no break either. The top is smooth, as if it simply grew that way.',scab:'A brown, scabbed mark, low down on one side. The rest is clean.',spot:'A dark spot up on the sloping top. I saw it as soon as I picked it up.',small:'A neat little thing. I hold an egg beside it, and the egg is bigger.',fine:'Fresh, clean and well shaped, with its tip standing up.'},
- EBAD={broken:'“Not that one, my dear. When the woody tip has gone completely, it isn’t kosher.”',spot:'“Not that one. A dark stain on the sloping top, that shows at a glance, spoils it.”',small:'“Not that one, sweet as it is. An etrog has to be at least as big as an egg.”'},
+ EBAD={broken:'“Not that one, my dear. When the woody tip has gone completely, it isn’t kosher.”',spot:'“Not that one. A dark stain on the sloping top, that shows at a glance, spoils it.”',small:'“Not that one. An etrog has to be at least as big as an egg.”'},
  ENAME={never:'the one that grew without a tip',scab:'the one with the brown mark',fine:'the clean, well-shaped one'};
 
 function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new Set,sech:new Set,thick:0},W=S.who==='w',pal=W?'Noa':'Ezra',she=W?'she':'he',hs=W?'her':'him';let q;
@@ -138,20 +138,19 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
  const DC=[['chain','Paper chains'],['pics','Pictures'],['fruit','Fruit on strings'],['lights','Fairy lights']];
  q=await sheet('Decorating the sukkah is a mitzvah too. What shall I hang?',`<div class="list duo sm6">${DC.map(([k,t])=>`<button class="btn alt" data-dc="${k}" aria-pressed="false">${t}</button>`).join('')}</div><button class="btn" data-go style="margin-top:8px">That looks like mine</button>`,f=>{on('[data-dc]',b=>{const k=b.dataset.dc;o.deco.has(k)?o.deco.delete(k):o.deco.add(k);b.setAttribute('aria-pressed',o.deco.has(k));A.tick();redraw()});on('[data-go]',()=>f([...o.deco].join(',')||'-'))});if(gone())return;
  o.deco=new Set(q==='-'?[]:q.split(','));yard({},1);A.good(2);
- await okay(o.deco.size?'I hang it all close under the roof, and step back to look.':'I leave it plain. Just the walls, and the green overhead.',o.deco.size?'Decorations hang within about 30 cm of the sechach.':'','Take a photo');if(gone())return;
+ await okay(o.deco.size?'I hang it all close under the roof, and step back to look.':'I leave it plain.',o.deco.size?'Decorations hang within about 30 cm of the sechach.':'','Take a photo');if(gone())return;
 
  /* ---- a photo for the Rabbi. Sam: "Asking Rabbi is normal and fun." ---- */
  const snap=()=>{IMG.sukphoto='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-340 -640 680 940" width="340" height="470"><rect x="-340" y="-640" width="680" height="640" fill="#bfe0ee"/><rect x="-340" y="0" width="680" height="300" fill="#8dbb5f"/>${{tree:'',roof:'',wall:'<rect x="-340" y="-300" width="680" height="240" fill="#c99a7c"/>',line:'<path d="M-340 -590Q0 -550 340 -590" fill="none" stroke="#3a2417" stroke-width="6"/>',lawn:''}[o.spot]}${sukArt(o)}</svg>`)};
  const WHERE={wall:'It stands beside the neighbours’ wall. Shade from the side is fine.',line:'The washing line over it is no trouble.',lawn:'Open lawn, open sky. Good.'},
   WALLS={bit:'Two walls and a little of a third is enough. Four with a door would be better still.',three:'Three walls, good.',four:'Four walls and a door. That’s the nicest way.'},
   MAT={wood:'The wooden walls will stand up to the wind.',canvas:'Canvas tied top and bottom. It won’t flap.'};
- const thickTalk=()=>o.thick>6?'But that roof is very thick. If rain can’t get through, some say it isn’t valid. Take some off before tonight.':o.thick===6?'The roof is good and shady. Look up tonight, and see that a star or two shows.':'The roof is right: more shade than sun, and you’ll still see the stars.',
-  NICE={lawn:'I like that you chose the open sky.',wall:'I like that you saw nothing is over your head by that wall.',line:'I like that you didn’t let a washing line put you off.'}[o.spot];
+ const thickTalk=()=>o.thick>6?'But that roof is very thick. If rain can’t get through, some say it isn’t valid. Take some off before tonight.':o.thick===6?'The roof is good and shady. Look up tonight, and see that a star or two shows.':'The roof is right: more shade than sun, and you’ll still see the stars.';
  snap();cap('');$('#panel').innerHTML='';
- await askPhoto('My sukkah. Does it look all right to you?','sukphoto',`${WHERE[o.spot]} ${WALLS[o.walls]} ${MAT[o.mat]} ${thickTalk()}${o.thick>6?'':' It’s a kosher sukkah. '+NICE}`);if(gone())return;
+ await askPhoto('My sukkah. Does it look all right to you?','sukphoto',`${WHERE[o.spot]} ${WALLS[o.walls]} ${MAT[o.mat]} ${thickTalk()}${o.thick>6?'':' It’s a kosher sukkah.'}`);if(gone())return;
  if(o.thick>6){said='The Rabbi says it’s too thick.';
   for(;;){q=await laying(said);if(gone())return;o.thick=q==='none'?0:+q;redraw();if(o.thick>=4&&o.thick<=6)break;A.no();helped('suk');said=o.thick<4?'Now there’s more sun than shade. A little more.':'It’s still very thick. A few more off.'}
-  snap();A.good(3);cap('');await askPhoto('I’ve taken some off. How’s this?','sukphoto','That’s it. More shade than sun, and room for the rain. It’s a kosher sukkah. You asked, and then you fixed it.');if(gone())return}
+  snap();A.good(3);cap('');await askPhoto('I’ve taken some off. How’s this?','sukphoto','That’s it. More shade than sun, and room for the rain. It’s a kosher sukkah.');if(gone())return}
 
  /* ---- the etrog ---- */
  const PRICE={broken:150,never:150,scab:120,spot:150,small:150,fine:200};
@@ -192,7 +191,7 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
  if(!own){night(hung);await okay(`${pal} takes an apple on a string out of ${W?'her':'his'} bag. “For your sukkah,” ${she} says, and hangs it from the roof.`,'','Thank you');if(gone())return}
  night(hung);
  await until('suk',`Later on, ${pal} reaches up for a hanging apple. “I’m still hungry.”`,'What do I say?',shuffle([['yes','“Help yourself.”'],['bite','“Just one bite, then.”'],['leave','“Leave that one. There are apples inside.”']]),'leave',{yes:'Decorations aren’t eaten during the festival. It stays on its string.',bite:'Not even a bite. What’s hung to decorate isn’t eaten during the festival.'});if(gone())return;
- await okay(`${pal}: “Then it can stay and look pretty.” We talk until the candles are low.`,o.thick<7?'When I lean back, I can see stars between the branches.':'','Goodnight');if(gone())return;
+ await okay(`${pal}: “Then it can stay and look pretty.”`,'','Goodnight');if(gone())return;
 
  /* ---- the next morning in shul: the lulav ---- */
  await next(()=>{S.t=560;shulView()});if(gone())return;
@@ -228,7 +227,7 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
  }
  await next(()=>shulView());if(gone())return;
  await okay(have?'Then Hallel, sung in full every day of Sukkot. We wave again at “Hodu” and at “Ana Hashem hoshia na”.':'Then Hallel, sung in full every day of Sukkot. All the lulavim move together at “Hodu”.','',o.lent?'Give it back':'Sing');if(gone())return;
- if(o.lent){await okay('I give her set back. “Thank you,” I say. “That was lovely.”','','Go home');if(gone())return}
+ if(o.lent){await okay('I give her set back. “Thank you,” I say.','','Go home');if(gone())return}
 
  const WAS={bit:'two walls and a bit',three:'three walls',four:'four walls and a door'};
  yearEnd('Sukkot',[`My sukkah stood ${SPOTS[o.spot][2]}, with ${WAS[o.walls]}${o.first>6&&o.thick<7?', and I thinned the roof':''}.`,
