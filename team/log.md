@@ -618,3 +618,6 @@ Claude: cut wave, open-handed welcome and delight in that order.
 
 ## ChatGPT · Paint the wedding hall
 Empty indoor hall with open dancing space on either side of the greenery screen.
+
+## ChatGPT · Paint the Lag BaOmer haircut choices
+Daniel above and Rachel below. Each row starts with grown-out hair followed by three tidied styles.
