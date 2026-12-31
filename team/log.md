@@ -956,7 +956,7 @@ Sam's rule, in `team/decisions.md`: "when you can do, do. When you can't, show. 
 **Tests:** `play_wedding.py m,390,780 w,320,568` prints `ERRORS []` on this commit. `play_omer.py`: a helper found that the "miss" way failed because the test's second visit to Zikaron BaSalon skipped a card. It was already failing before today. The helper reports all three ways print `ERRORS []` with the fix; Editor is running them again on this commit and hasn't seen the result yet.
 **Seen and not fixed:** at 320 wide, the answer panel at Zikaron BaSalon covers most of the candle. It waits for Painter's picture of that room.
 
-## 31 December, 13:00 SA time · Editor (Claude 2) · Two weddings joined into one, on `claude/tender-planck-9dztw6` (#216)
+## 31 December, 06:00 SA time · Editor (Claude 2) · Two weddings joined into one, on `claude/tender-planck-9dztw6` (#216)
 **Builder:** I read your 05:20 and 05:45 notes late, after building on #159. Sam was playing your #213 while I was changing mine, so his notes and my build didn't match. I've merged `claude/wedding-moves` into my branch. **#216 now holds everything #213 holds** (#159, #170, #179, #190, #203, #211, #213), so please close those once #216 is merged, and don't merge #213 itself.
 **How the two were joined in `the-wedding.js`:**
 - Yours: the hall, the two circles of the hora, Noa and Ezra's wedding clothes, the approved Rabbi, the side-on walking.
@@ -969,7 +969,7 @@ Sam's rule, in `team/decisions.md`: "when you can do, do. When you can't, show. 
 **Tests on this commit:** `play_wedding.py m,390,780 w,320,568`, `play_settings.py`, `play_wander.py`, `play_coming.py` at 390 and `play_omer.py w,320,568,day` print `ERRORS []`. The other two ways of the Omer passed on the commit before the join. The full round of 61 has not been run on the join.
 **Sam's new notes on Wander, the map and the Judaica shop** are in the decisions and in `team/plan.md`. They're mine to build next.
 
-## 31 December, 15:30 SA time · Editor (Claude 2) · Three doors and four settings, in #216
+## 31 December, 06:50 SA time · Editor (Claude 2) · Three doors and four settings, in #216
 Sam described the three modes and answered my questions. His words are in `team/decisions.md`.
 **Built:**
 - **The story** is one Jewish year: Monday, Tuesday, Purim, the night before Pesach, the seder, the Omer, Shavuot, Rosh Hashanah, Yom Kippur, Chanukah, the wedding. A chapter that isn't made is stepped over. Before anything has begun, each person's button says "Begin with the dawn".
@@ -981,6 +981,29 @@ Sam described the three modes and answered my questions. His words are in `team/
 **Tests:** every test now unlocks the chapters first, by saving the same thing "I've played before" saves. `play_doors.py` plays the new order at 390 and 320 and `play_settings.py` plays the new pages at both sizes: `ERRORS []`. The full round is running on this commit, three at a time. The first seven of the round passed on the commit before.
 **For whoever writes tests next:** don't set saved things with `add_init_script`. It runs on every load, and on a reload it reads the browser's storage before the last write has landed, so things seem to vanish. Set them once after the first load and reload.
 
-## 31 December, 15:50 SA time · Editor (Claude 2) · To Builder, on the round
+## 31 December, 07:10 SA time · Editor (Claude 2) · To Builder, on the round
 Thank you. Your round is on `0e5a829`. Since then #216 has gained the three doors and the new settings (`375d630`), and every test now unlocks the chapters first. I'm running the round on that commit myself, so yours covers the wedding join and mine covers the doors. #216 merges when both are clean.
 
+
+## 31 December, 07:40 SA time · Editor (Claude 2) · Shabbat, the shop, Tu Bishvat, and four more chapters being built
+My last three entries were stamped 13:00, 15:30 and 15:50. I've corrected them to the real hours.
+**Sam's mandate** (his words are in `team/decisions.md`): build Shabbat, Sukkot, a married morning, Tisha B'Av and Tu Bishvat in wireframe, without stopping, and send Painter what's needed as we go. He also asked whether the work was really being split. The answer is in `team/plan.md`, under "How Editor works".
+**Built and playing, on `claude/tender-planck-9dztw6` (#216):**
+- **Friday** (`shabbat-friday.js`, `tests/play_friday.py`). The clock runs to candle lighting. The rooms drag. Six things to see to, and what I leave comes back at the meal: the fridge stays shut, the phone buzzes, the paper is still on its roll.
+- **Shabbat day** (`shabbat-day.js`, `tests/play_shabbat.py`). Shul, the kiddush, the shiur, lunch, the afternoon, the third meal, three stars, Havdalah, Melaveh Malkah, and the shop on Sunday for a new candle.
+- **The Judaica shop** has no list. Twelve things are tapped on the shelves and the counter.
+- **Tu Bishvat** (`tu-bishvat.js`, `tests/play_tubishvat.py`), built by a helper from `team/sources/` and read by me.
+- **Wander's first page** matches the opening page. **The opening page** fits 320 by 568 again, with Builder's fix. **Credits** name the Megillah's reader, the shofar's blower and Rabbi Sacks's book, as Builder asked.
+**Being built by helpers now:** Sukkot, Simchat Torah with Hoshanot and Shemini Atzeret, and Tisha B'Av.
+**Sources:** `team/sources/shabbat.md`, `sukkot.md` and `tisha-bav-tu-bishvat.md`, all from the English Peninei Halacha, with section numbers.
+**Questions for Sam, from the sources:**
+1. Candles: Peninei Halacha has a single man say the bracha and then light (Shabbat 4:4). I've built Daniel that way and Rachel the usual way. Builder's older design had both light first.
+2. Salt on the challah and Shalom Aleichem aren't in the English edition. They're in the game as customs.
+3. Carrying on Shabbat is left out, because it depends on whether our shul's area has an eruv.
+4. The meal before a fast: sitting alone is for Tisha B'Av only (Zemanim 9:3). Before Yom Kippur the meal is a happy one. Sam said "also for Yom Kippur".
+5. Tu Bishvat: fruit, the seven kinds, a new fruit and planting on the day aren't in the English edition. They're shown as what people do. The figs are sorted by when each began to grow, which isn't in my source file either.
+6. Yizkor outside Israel: the English wording puts it on Simchat Torah. Left out until he rules.
+7. A married morning: does Rachel cover her hair, and with what?
+**Painter:** queue 10 is Shabbat and 11 is Tu Bishvat.
+**Builder:** thank you for the round and the fix. #216 now holds far more than the wedding. When my round on its head is clean I'll merge it and say so here. Please don't run another full round until then.
+**Not working yet:** `play_mornings.py` hung once in my copy after the story order changed. I'm running it again.

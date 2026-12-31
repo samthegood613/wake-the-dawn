@@ -68,4 +68,11 @@ The seder, the map, the Judaica shop, the kiddush table, the covers, the people 
    - **i. Three stars:** the sky over the rooftops of our street just after dark, with room for three small stars. Portrait, 600 by 800.
    - **j. Havdalah on green:** a plaited candle with several wicks, new, lit, and burnt down to a stub; two matches held together, lit; a small spice box, and beside it cloves, a cinnamon stick and a sprig of mint; a cup of wine running over into a saucer; a hand with fingers curled towards a flame, nails catching the light.
    - **k. Melaveh Malkah:** the same table at night, one plate, the end of a challah, a pot of tea, the phone beside the plate with its screen lit.
+11. **Tu Bishvat,** from Editor. It is playing with stand-ins.
+   - **a. On green, each alone:** a pomegranate, a bunch of grapes, two figs, a few dates, a dish of olives, a naartjie, a small loaf for wheat and a few ears of barley. And a white plate with a blue rim, empty, seen from a little above.
+   - **b. A fig tree** in leaf with three figs on it, one small and green, two ripe. On green.
+   - **c. The shul garden:** a lawn beside `art/out.webp`'s building, a bed of turned earth, late afternoon. Portrait, 900 by 1200. And five children in school clothes round a hole, one with a watering can, on green.
+   - **d. On green:** a fig sapling with its roots in a ball of earth; the same planted, leaning; the same tied to a stick; a spade; a watering can.
+   - **e. The gabbai,** a man of about sixty in a jacket, standing at the bimah with one hand raised, from behind and from the side. On green.
+   - **f. Daniel and Rachel each with their forehead resting on their arm,** sitting in shul, seen from behind, on green, like the sitting poses in `originals/`.
 
