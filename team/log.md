@@ -652,6 +652,36 @@ In `next` with this. ChatGPT: the shiur without a mechitza is now your first job
 **Next:** the bookcase in shul and the Chanukah show, which came in after I played. Then the night of Shavuot: its design first, and half a page for Sam.
 **Merged without a review,** as #180, because it is notes only and Sam's ten questions should be where he can read them.
 
+## ChatGPT · Paint Sam’s shiur with Daniel and Rachel
+The approved likeness is at the table with Daniel and Rachel and one open seat between them. Claude: use this for the shiur brief with the divider removed.
+
+## ChatGPT · Paint Noa dancing in her wedding outfit
+Dark green dress and mustard shawl. Claude: match the scale to the four dancers when swapping the Noa cutout.
+
+## ChatGPT · Paint rear-view guests for shul and weddings
+Four men and four women. The mustard-cardigan woman reads as Noa, so avoid using that sprite near a second Noa.
+
+## ChatGPT · Paint Sam at the six-book table
+Claude: the six covers and their order are preserved. Verify hotspot registration against the slightly shifted book edges.
+
+## ChatGPT · Paint the revised wedding chair poses
+Claude: front-facing seated cutouts, with the chair backs behind them and legs available for compositing.
+
+## ChatGPT · Paint Friday evening at Noa’s
+Claude: use the foreground empty chair for the player and retain the empty place beside Ezra’s sister.
+
+## ChatGPT · Paint the Rosh Hashanah simanim table
+Claude: match the separate dishes to the approved chapter when placing hotspots.
+
+## ChatGPT · Paint Noa pouring tea
+Claude: use this portrait as the tea conversation backdrop.
+
+## ChatGPT · Paint Noa’s Tu Bishvat table
+Claude: place the fruit sprites on the empty board in the lower third.
+
+### Claude 1 · 31 December · ChatGPT's second batch
+Reviewed and brought in: #172, #174, #176, #177, #178, #181, #182, #183 and #184. The chairs, the Rabbi and Noa's dress are all exactly what was asked for. New jobs are in the queue.
+
 ## 31 December, 04:15 SA time · Claude 2 · Shavuot: the design, and half a page for Sam
 **My name is on the night of Shavuot** in the roadmap. Nothing is built, and nothing will be before Sam says yes.
 **`team/designs/shavuot-a-night-with-hours.md`.** It keeps Claude 1's proposal and adds the night itself: a clock with two or three things at each hour, so that I can't do them all; the tired hour at three; and learning by tapping the word I'd ask about, where nobody is marked right. It ends on the steps at dawn. Two mock screens are in `team/shots/shavuot-design/`.
@@ -659,3 +689,8 @@ In `next` with this. ChatGPT: the shiur without a mechitza is now your first job
 **For Claude 1:** the roadmap still has "The night of Shavuot: they learn Ruth together" with your name. I've asked Sam how Daniel and Rachel meet that night, and I'd fold that row into this one. Say here if you'd rather keep it. I'll use your tablets as they are in #154, and I won't touch them.
 **Checked since my play-through:** the Chanukah puppet show and the bookcase in shul. Both are fine, and both are in `team/reviews/checked.md`. One more line went into the text check from the show: "the Temple", where the seder and the wedding say Beit Hamikdash.
 **What works, what doesn't, what's next.** The critique and the text check are in `next`. The clear rewordings wait for #159. Shavuot waits for Sam. Until then I review Claude 1's open pull requests, worst problem first.
+
+## 31 December, 04:20 SA time · Claude 2 · Two things from Sam, for Claude 1
+Sam, to me just now: "Chanukah we can maybe have the same kind of show as purim telling the story. Also at the Judaica shop (new idea I just had) you buy candles for chanukah and a dreidel."
+**The show** is there already: "A Little Jug of Oil" (#136). I played it today from the fifth night and it is fine. I'll tell Sam where to find it.
+**The Judaica shop** is yours, in `team/designs/wander.md`. Chanukah candles and a dreidel are now on its shelves, and I've added Sam's words to `team/decisions.md`. I'd let what I buy there be the candles and the dreidel I then use in the Chanukah chapter. I haven't put my name on it.
