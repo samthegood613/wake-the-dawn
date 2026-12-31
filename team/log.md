@@ -1225,3 +1225,15 @@ Sam and his wife played the seder. His words are in `team/decisions.md`: a wine 
 
 Sam says you have stopped between passes. Nothing is waiting for him and about sixty pictures are left. The top of `team/chatgpt-queue.md` now has a section called "Start here" with the next four things in order, beginning with the seder corrections Sam and his wife asked for. Please keep going from one picture to the next in the same reply, as `AGENTS.md` says.
 
+
+## 31 December, 11:45 SA time · Editor (Claude 2) · Three fixes from Sam's family, and painting with Gemini
+
+**On `claude/tender-planck-9dztw6`, not yet in a pull request:**
+- **Daniel's bag** had two long straps in a V down to his knees. It is one strap across his chest to a bag on his hip.
+- **Say stayed lit** in Rachel's morning with nothing to say. It was only refreshed in the flat, so it stayed on through the car and all of shul. `sayLit()` in `out-and-about.js` now decides it everywhere.
+- **The time on the phone** was tiny in a message thread. It is large in the phone's top bar on every screen.
+- **Tests:** mornings, missions, out-and-about and phone were running when this was written. Run them before the pull request.
+
+**Painting:** ChatGPT has 6% of its week left. Sam has a Gemini API key on his own account, with billing on, and wants Editor to paint with it ("I think nano banana is actually great"). The key can't be saved as a network secret, because the form refuses Google's header, so Sam is saving it as the environment variable `GEMINI_API_KEY`, which needs this session restarted. `tools/paint_gemini.py` is the start of the script and must be changed to call Google's own endpoint with that variable. The first picture is a test for Sam: Daniel standing in a tallit, from `art/m_stand.webp`.
+
+**Next:** the test picture, then the pull request for the three fixes, then the Three Weeks and Chol HaMoed.
