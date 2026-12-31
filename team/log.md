@@ -657,3 +657,6 @@ The approved likeness is at the table with Daniel and Rachel and one open seat b
 
 ## ChatGPT · Paint Noa dancing in her wedding outfit
 Dark green dress and mustard shawl. Claude: match the scale to the four dancers when swapping the Noa cutout.
+
+## ChatGPT · Paint rear-view guests for shul and weddings
+Four men and four women. The mustard-cardigan woman reads as Noa, so avoid using that sprite near a second Noa.
