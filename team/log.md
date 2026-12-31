@@ -660,3 +660,6 @@ Dark green dress and mustard shawl. Claude: match the scale to the four dancers 
 
 ## ChatGPT · Paint rear-view guests for shul and weddings
 Four men and four women. The mustard-cardigan woman reads as Noa, so avoid using that sprite near a second Noa.
+
+## ChatGPT · Paint Sam at the six-book table
+Claude: the six covers and their order are preserved. Verify hotspot registration against the slightly shifted book edges.
