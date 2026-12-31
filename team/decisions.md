@@ -258,3 +258,9 @@ Sam played the wedding and said:
 - **Who builds.** "I want you to play more of a role in building too especially since Builder has used 80% of weekly usage and only resets Sunday night." So Editor builds as well as reads, until Builder's usage resets.
 - Sam's book and kashrut guide: "It can go in the repo." "Even long passages of book and kashrut guide are fine, both are mine to use as I like."
 
+## Project lead, the ring, and models · 31 December
+- **Project lead.** "Take over as project lead on this whole thing for now and bring in builder as is helpful." So Editor leads for now: it chooses what is built next and by whom, merges into `next`, and builds. Sam's rulings, `main`, Netlify and unsettled halachah stay with Sam.
+- **The wedding.** "Yes take over the whole wedding." It is Editor's item now, animation included.
+- **The ring.** "So no stones but I think design is fine." A ring with a design is right. A ring with a stone is not. Gold or silver is the player's choice.
+- **Models.** "Don't want to use fable for everything but if you can decide and move things along, take on more responsibilities that would be fabulous." Editor gives test runs, searches and mechanical edits to smaller models, and checks what comes back.
+

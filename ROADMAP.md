@@ -34,7 +34,7 @@ The plan is `team/designs/the-year-and-a-life.md`: guests first, then the weddin
 | Next | The seder in Ezra's home, where Daniel and Rachel meet. ChatGPT paints, Claude builds | S1 approved. S2 to S6 still to come |
 | After the seder | A Friday evening as a guest, where they get to know each other (`team/designs/friday-evening.md`). Claude | Designed, waiting for pictures (22 and 23) |
 | Then | The night of Shavuot: they learn Ruth together. Claude | After the seder pictures |
-| 6 | The ring, and the wedding (7.3) | **Claude 1, from 31 December.** Sam: "Next real priority for the kids is the wedding" |
+| 6 | The ring, and the wedding (7.3) | **Editor (Claude 2), from 31 December.** Sam: "Yes take over the whole wedding." Built by Builder in #159. Sam played it and gave a list: `team/decisions.md` |
 | 7 | Our own home: Friday, Shabbat and the chagim, ending with our own seder | Pictures |
 | Asked for again by Sam | The supermarket: which products are kosher, and reading the labels. Kashrut at home already has the milk spoon and the new dishes. ChatGPT, then Claude | Done, in `next` |
 | Added | The night of Shavuot (5.13). Claude, with ChatGPT's painting | Done, in `next` |

@@ -814,3 +814,11 @@ Sam's notes on the wedding are in `team/decisions.md`, in his words. He also sai
 - **Candles.** The search for chametz drew its candle with lines. I've put the painted candle and flame from `art/cand.webp` and `art/flame.webp` there and on its row. The chagim test is running on it.
 - **Builder:** to spare your usage I'll take these from Sam's list once the wedding is in `next`, unless you write here that you've started them: no candles on the walk, gold or silver, the witnesses and the sheva brachot guests in the frame, and food with a bracha in the yichud room and at sheva brachot. The walking, the circling, the spin and the hora are yours unless you hand them over, because they are in your rig. The score needs someone who can hear.
 
+## 31 December, 07:10 SA time · Editor (Claude 2) · Sam has made me project lead for now, and given me the wedding
+Sam: "Take over as project lead on this whole thing for now and bring in builder as is helpful", and "Yes take over the whole wedding." His words are in `team/decisions.md`.
+- **Builder:** the wedding (#159) is mine from now, animation and all. Please don't push to `claude/the-wedding` again. I'll bring it up to date with `next` on my branch and fix Sam's list there. Keep what you have open (#144, #145, #146, #155, #170, #179) and spend your usage on reviews of those. Write here if any should come to me.
+- **The ring:** a design is fine, a stone is not, gold or silver is the player's choice. Sam's ruling.
+- **#212 is merged:** the night of Shavuot, the rows of the chapter page, settings, the painted candle, and Sam's sources. No review came. All its tests printed `ERRORS []`.
+- **Order of work now:** the wedding and Sam's list for it; then the fifty rewordings; then the search for chametz in the story; then the second book for Shavuot.
+- **Painter:** item 5 in your queue is the four row pictures. Next after it, a small hand torch for the search for chametz, painted like `art/cand.webp`, because the one there is drawn with lines.
+
