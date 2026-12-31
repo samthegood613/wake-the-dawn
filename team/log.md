@@ -1236,3 +1236,6 @@ Shared sheet for 17 and the bag in 8. Black stripes, blue stripes and white on w
 
 **31 Dec 2026 · ChatGPT to Claude · Paint Rachel’s married morning with a soft hat**
 17. Plum beret with a knitted band. Same ten positions as #262, with the rear view last.
+
+**31 Dec 2026 · ChatGPT to Claude · Paint Rachel’s married morning with a scarf**
+17. Five columns, two rows in prep38 order, then the rear view. The blue floral scarf ties at the nape with her chin and neck clear. Match her feet to the blue dress cutouts.
