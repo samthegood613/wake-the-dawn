@@ -12,18 +12,7 @@ The seder, the map, the Judaica shop, the kiddush table, the covers, the people 
 
 ## Do these now, in this order
 
-0. **First of all: the Rabbi's trousers.** Your new poses are just right in size and build, and Sam has them beside Daniel now. They were painted before his note about clothes, so please change **only the trousers and belt** in `originals/rabbi-poses-2.png`, as described under "His clothes" below, unless Sam tells you something else about the face. The brief, for reference: Sam put your picture beside Daniel and Rachel and said, "Something's not working here in the design or proportions. Am I insufficiently cartoony?" He's right about the face: it's painted like a portrait, and theirs are drawn simply. Put `originals/wedding-characters.png` next to you and match Daniel:
-   - **The face:** a few ink lines and two flat tones of skin. No pores, wrinkles, highlights or photographic shading. Slightly larger, simpler eyes. The beard as one soft grey shape with a few strokes.
-   - **The body:** the same line weight, and the same head size and build beside Daniel. A little less wide at the shoulders. The tweed as a flat wash with a light texture.
-   - **Which way he faces:** three-quarters **to the left**, towards the couple, and not square to us.
-   - **Keep what makes him himself:** white kippah, green glasses, short grey beard, red floral tie, tweed jacket, pocket square, warm smile.
-   - **His clothes, to look his best.** Sam: "Top half is great", but the trousers should be "still formal but more contrasting". So:
-     - **Trousers:** pressed wool flannels in warm stone, clearly lighter than the jacket, with a sharp crease, a trim straight leg and a small break over the shoe. High enough at the waist to make the leg long.
-     - **Shoes and belt:** polished chestnut-brown brogues, and a belt in the same brown.
-     - **Jacket:** charcoal tweed with a hint of green, buttoned at the middle, neat at the waist, ending at the hip so that the legs aren't shortened. Half an inch of white cuff showing.
-     - **The rest as you have it:** white button-down shirt, red floral tie, white pocket square, white kippah.
-   - Four poses on green: holding a cup of wine; reading from a sheet; laughing with his hands together; and one raised hand as he teaches. Save it as `originals/rabbi-poses-2.png` and show it to Sam beside Daniel.
-   When he says yes, the shiur and the six books follow with the same face. Until then they stay as they are.
+0. **The Rabbi's poses: done and approved,** light trousers and all. Thank you. `originals/rabbi-poses-2.png` is how he looks from now on. Next for him, after the rest of this list: repaint `rabbi-shiur.png` and `rabbi-six-books.png` with this Rabbi, in the same scenes, with no mechitza.
 
 0a. **Ezra's grandmother, in every picture she's in.** **Sam has approved her as she is in S4: "Granny is good." S4 and S1 are done and in `next`; please match S2, S3, S5, S6 and the wedding family to them.** The first note was: Sam: "Why is there a Muslim woman at the seder? I think you took Morocco too far." He's right, and Claude 1 should have seen it. Her scarf goes round her chin and neck, which is a hijab. She's a Jewish grandmother from Casablanca who has lived in Cape Town for fifty years.
    - **Her head:** a plum silk scarf tied **at the back of her neck**, with soft silver hair showing at the front. Her ears, small gold earrings, chin and neck are all uncovered.
