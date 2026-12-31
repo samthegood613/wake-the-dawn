@@ -439,3 +439,19 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - "The gelt, doughnut baking etc, those are all the semi open world optional extras, not the main learning of the game".
 - Under the chuppah, for Daniel: "more options. Daven for the marriage. Thanks to Hashem for this moment. Etc".
 
+## Sam's answers and what comes next · 31 December 2026, afternoon
+- Food: all of it is there from the start again ("Start"). Nothing is said after a few sweets. Our bagel is bread.
+- Havdalah in the Nine Days: the custom to teach is the second in Peninei Halacha, Zemanim 8:14. The wine goes to a child of about six to nine, and with no such child the adult drinks it ("The latter").
+- The Three Weeks: yes to a wedding invitation, and Rachel's haircut waits as Daniel's does.
+- "Tallit is good": the paintings of Daniel in his tallit.
+- Tea at Noa's: "very sweet but doesn't do much", so "Yes to a Mitzva".
+- "Separating challah yes".
+- "Mincha to end the visit if you are Daniel".
+- "Checking eggs and vegetables at some point".
+- "Waiting is good" (between meat and milk).
+- "Lashon hara not necessary".
+- "Feeding the pet can come later when we adopt a dog or cat and have to feed them before we eat."
+- "Brachot on what we see are like QuickTime events that come up randomly in the game".
+- "Yes to returning lost property. Make a thing about it, put a notice up at shul, hashavat aveida."
+- Of the other ideas (honouring parents, Tefillat haderech, zimun, shaatnez, family purity): "many should be brought into the game at some point - elsewhere if not here."
+

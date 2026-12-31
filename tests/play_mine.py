@@ -32,7 +32,7 @@ def run(p,who,W,H):
             if i==1:
                 if 'scale' not in pg.get_attribute('#panel .food img','style'):E.append('the bite does not show')
                 sh('bite1')
-    if pg.query_selector('.hs[data-h=my_sweet]'):E.append('sweets can be tapped before Sam has ruled')
+    if not pg.query_selector('.hs[data-h=my_sweet]'):E.append('the sweets cannot be tapped')
     for k,wrong,b4,aft in (('dnut','hamotzi','mezonot','hamichyah'),('juice','shehakol','hagafen','algefen')):
         tap(k);pg.wait_for_selector('#panel [data-q]');pg.click('#panel [data-q='+('x' if wrong=='hamotzi' else wrong)+']')
         if len(pg.inner_text('#wt'))<20:E.append('no reason for '+k)

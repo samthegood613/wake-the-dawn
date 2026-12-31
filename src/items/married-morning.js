@@ -16,7 +16,7 @@ const tallitOn=(x,y,H,d)=>{if(d<=0)return'';const u=H/100,st=(x0,x1,t)=>`<path d
 function marriedMorning(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who==='w',cloth=tallitOn;let q;
  const next=async fn=>{$('#fade').style.opacity=1;await wait(rewinding()?0:600);if(gone())return;fn();$('#panel').innerHTML='';cap('');$('#fade').style.opacity=0;await wait(rewinding()?0:250)},
   fig=(k,x,y,H)=>{const[w,h]=META[k];return`<ellipse cx="${x}" cy="${y}" rx="${H*.17}" ry="${H*.024}" fill="#0a0f2a55"/>${pic(k,x-H*w/h/2,y-H,H*w/h,H)}`},
-  bedroom=(d=0,bag=1)=>{easel(1300,1300,650,`<image href="${IMG.bed}" width="1300" height="1300"/>${W?fig('w_stand',420,1180,520):''}${fig('m_stand',W?760:640,1180,560)}<g id="tl8">${cloth(W?760:640,1180,560,d)}</g>${bag?pic('o_tallit',930,930,200,149):''}`);Z=[650,860,760];shulFit()};
+  bedroom=(d=0,bag=1)=>{easel(1300,1300,650,`<image href="${IMG.bed}" width="1300" height="1300"/>${W?fig('w_stand',420,1180,520):''}${d>=1&&IMG.m_tal&&LS.get('tal','b')==='b'?fig('m_tal',W?760:640,1180,560):fig('m_stand',W?760:640,1180,560)+`<g id="tl8">${cloth(W?760:640,1180,560,d)}</g>`}${bag?pic('o_tallit',930,930,200,149):''}`);Z=[650,860,760];shulFit()};
  S.t=405;S.L=S.Ls=1;NO=0;await next(()=>bedroom());if(gone())return;
  await okay(W?'The first morning in our own home. Daniel is up before me, standing at the chair by the window.':'The first morning in our own home. Rachel is still asleep. On the chair by the window is the velvet bag Rachel gave me.',W?'On the chair is the velvet bag I gave him.':'My tallit. Until yesterday I davened without one.','Go on');if(gone())return;
  if(W){q=await pickOne('Daniel: “I’ve watched other men do this all my life. I’m not sure I know how.”','',[['watch','“Go on. I’ll watch.”'],['slow','“Take your time.”']]);if(gone())return;
@@ -32,7 +32,7 @@ function marriedMorning(){const my=++run,gone=()=>my!==run;(async()=>{const o={}
  else{q=await kept(()=>new Promise(f=>{const m=run;let d=0,tm=0,dn=0;bedroom(0,0);const stop=()=>{clearInterval(tm);tm=0;if(!dn)return;dn=0;if(d>=1){A.good(3);f('ok')}else $('#panel .und').innerHTML='It’s only over my head.<small>I keep holding, until it rests on my shoulders.</small>'};
    panel('<p class="und" role="status">I draw it over my head.<small>I hold the button until it rests on my shoulders.</small></p><button class="btn" data-wr>Wrap</button>',0);document.body.className='pan sh';shulFit&&shulFit();
    const b=$('#panel [data-wr]'),go=e=>{e.preventDefault();if(tm)return;dn=1;A.cloth();tm=setInterval(()=>{if(m!==run||!b.isConnected)return clearInterval(tm);d=Math.min(1,d+.03);put('tl8',cloth(640,1180,560,d));if(d>=1)stop()},40)};
-   b.onpointerdown=go;b.onpointerup=b.onpointerleave=b.onpointercancel=stop;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')go(e)};b.onkeyup=stop}));if(gone())return;
+   b.onpointerdown=go;b.onpointerup=b.onpointerleave=b.onpointercancel=stop;b.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')go(e)};b.onkeyup=stop}));if(gone())return;bedroom(1,0);
   await okay('For a moment I stand inside it. It’s quiet in here, and it smells of new wool.','Then I let it fall on to my shoulders.','Go on');if(gone())return}
  await okay(W?'Then his tefillin, the way he’s put them on every morning since I’ve known him.':'Then my tefillin, as on every morning.','','Go on');if(gone())return;
  /* Sam: Rachel covers her hair once she's married, and chooses a hat, a sheitel or a scarf */

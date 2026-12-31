@@ -53,6 +53,8 @@ def run(b,who,W,H):
     if m:reply('I need it','from 17 Tammuz');reply('quick tidy','still a haircut');reply('After Tisha');done('haircut')
     else:reply('dance class','dance classes');reply('up loud','turned down');reply('Music down');done('class')
     nxt('after_phone')
+    if not m:nxt();reply('I need it','from 17 Tammuz');reply('Just a trim','still a haircut');reply('After Tisha');done('haircut_w')
+    nxt();reply('I can','until the end of Tammuz');reply('won’t dance','joy of a mitzvah');reply('love to come');done('wedding')
     # 5 something new
     see('eat');sh('guavas');wrong('eat','on a weekday','keep');nxt('fridge');see('wear');sh('jersey');wrong('wear','that waits','save' if m else 'socks');nxt('bought')
     nxt('shabbat_guava');say('sheh');nxt('tasted')
@@ -81,7 +83,7 @@ def run(b,who,W,H):
     see('old');sh('clothes');wrong('old','no mourning','fresh' if m else 'one');nxt('ready')
     see('fish');sh('shabbat_table');wrong('fish','as on every Shabbat','meat');nxt('haftarah');nxt('tune')
     # 10 Havdalah
-    see('skip');sh('cup');wrong('skip','any Saturday night','grape' if m else 'wine');nxt('poured');say('havdalah');nxt('clothes_off')
+    see('skip');sh('cup');wrong('skip','any Saturday night');wrong('pour','who drinks it','me');nxt('poured');say('havdalah');nxt('clothes_off')
     pg.wait_for_selector('#panel [data-b]');sh('end');lines=pg.eval_on_selector_all('#panel p','e=>e.map(x=>x.innerText)')
     if not(len(lines)==4 and all(len(x)<=45 for x in lines)):E.append(f'lines {lines}')
     pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E

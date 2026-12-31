@@ -4,7 +4,7 @@ const MINE={
 const bought=()=>LS.get('bought_'+S.who,[]);
 /* on the counter at home: x, height and where it stands in the kitchen painting */
 const PLACE={apple:[628,32,472],crack:[668,60,468],juice:[704,58,470],sweet:[734,44,472],chee:[795,26,480],banana:[848,22,482],bagel:[894,21,482],dnut:[938,22,482]};
-/* what I bought, I can eat. Every bracha is from Rabbi Melamed's Peninei Halacha, Berakhot. The sweets wait for Sam */
+/* what I bought, I can eat. Every bracha is from Rabbi Melamed's Peninei Halacha, Berakhot. Sam has ruled on the bagel and the sweets */
 const one=g=>[g,g,g];/* one painting, which gets smaller with each bite */
 Object.assign(FOOD,{
  /* 6:10, a doughnut fried in deep oil is a cooked food: Mezonot and Al Hamichyah, even as a meal */
@@ -14,11 +14,13 @@ Object.assign(FOOD,{
  /* 8:3, cheese is Shehakol. 10:4, Borei Nefashot afterwards */
  chee:{b:'shehakol',n:'some cheese',m:'my cheese',g:'That was good cheese',f:'cheese',p:'p_chee',pics:one('p_chee'),hz:600,why:'Cheese is made from milk, and its bracha is Shehakol.',no:[['haetz','That one is for fruit that grows on trees.'],['hamotzi','Hamotzi is for bread.']]},
  /* 7:6, grape juice is Hagafen, like wine. 7:3 and 10:2, Al Hagefen afterwards */
+ /* 8:11, sugar and sweets are Shehakol. Sam, 31 December: nothing is said after a few sweets */
+ sweet:{b:'shehakol',a:'x',n:'a few sweets',m:'my sweets',g:'Those were good sweets',f:'sweets',p:'p_sweet',pics:one('p_sweet'),hz:2000,why:'Sweets are made from sugar, and their bracha is Shehakol.',no:[['haetz','That one is for fruit that grows on trees.'],['hamotzi','Hamotzi is for bread.']]},
  gjuice:{b:'hagafen',a:'algefen',n:'grape juice',m:'my grape juice',g:'That was good grape juice',f:'grape juice',p:'p_juice',pics:one('p_juice'),hz:420,drink:1,why:'Grape juice comes from the vine, like wine. Its bracha is Borei Pri Hagafen.',no:[['shehakol','Most juice is Shehakol. Grape juice is like wine, and has its own bracha.'],['haetz','Grapes are Ha’etz. Their juice has the same bracha as wine.']]}});
 /* 6:1, a bagel is baked dough, so it is bread: washing, Hamotzi and Birkat Hamazon */
 const BAGEL={k:'bagel',t:'A bagel',my:'My bagel',pics:one('bagel'),g:'That was a good bagel',no:'I’ve had enough bagel for now.'};
 /* which food each thing is, and what it's called before davening */
-const EATS={apple:['apple','An apple'],banana:['banana','A banana'],bagel:['bagel','A bagel'],dnut:['dnut','A doughnut'],crack:['crack','Crackers'],chee:['chee','Cheese'],juice:['gjuice','Grape juice']};
+const EATS={apple:['apple','An apple'],banana:['banana','A banana'],bagel:['bagel','A bagel'],dnut:['dnut','A doughnut'],crack:['crack','Crackers'],chee:['chee','Cheese'],juice:['gjuice','Grape juice'],sweet:['sweet','Sweets']};
 const here=k=>bought().includes(k)&&!(EATS[k]&&(F().eaten||{})[EATS[k][0]]);
 const size=k=>{const[x,h,y]=PLACE[k],g=MINE[k][1];return[2533+x,y,h*META[g][0]/META[g][1],h,g]};
 const unpacked=()=>Object.keys(PLACE).filter(here).map(k=>{const[x,y,w,h,g]=size(k);return im(g,x-w/2,y-h,w,h)}).join('');
