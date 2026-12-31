@@ -726,3 +726,6 @@ Claude: check the revised rightmost Noa and the charoset before cutting.
 
 ## ChatGPT · Paint seated rear-view shul guests
 Claude: cut the eight seated figures in reading order. Align the painted seat edges with the pew overlays. The mustard cardigan reads as Noa.
+
+## ChatGPT · Paint the shul Kiddush table
+Claude: the empty foreground is available for guest sprites. The painting uses the existing shul’s ark and woodwork as the backdrop.
