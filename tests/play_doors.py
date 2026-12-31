@@ -20,7 +20,7 @@ def run(b,who,W,H):
     ok(pg.locator('[data-c1],[data-late]').count()==len(DAY)+1,'a chapter is missing');sh('daily')
     for k in DAY:
         pg.click(f'[data-c1={k}]');pg.wait_for_timeout(1300);ok(not pg.is_visible('#title'),k+' does not open');ok(pg.inner_text('#cap')!='' or not pg.is_visible('#cap'),k+': an empty caption');menu();pg.wait_for_selector('[data-tb=day]')
-    ok(story()==s0,'practice wrote to the story: '+story());pg.click('[data-tb=year]');sh('year');ok(pg.locator('[data-y]').count()==8,'the year');pg.click('[data-bk]');ok(not pg.query_selector('[data-go]'),'practice counts as beginning')
+    ok(story()==s0,'practice wrote to the story: '+story());pg.click('[data-tb=year]');sh('year');ok(pg.locator('[data-y]').count()>=10,'the year');pg.click('[data-bk]');ok(not pg.query_selector('[data-go]'),'practice counts as beginning')
     # my own Monday, stopped half way; then the other person's story; then practice; and mine is still there
     pg.click(f'#who [data-w={who}]');pg.wait_for_selector('#panel .btn');pg.evaluate("w=>{const s=JSON.parse(localStorage.dawn_save5);s.f.modeh=1;s.t=402;localStorage.dawn_save5=JSON.stringify(s)}",who) if pg.evaluate("localStorage.dawn_save5&&localStorage.dawn_save5!=='null'") else pg.evaluate("w=>localStorage.setItem('dawn_save5',JSON.stringify({who:w,day:1,cup:false,f:{modeh:1},x:430,pose:'lie',log:{},help:[],got:[],L:.2,t:402}))",who)
     pg.reload();pg.wait_for_selector('[data-go]');ok('where I stopped' in pg.inner_text('[data-go]'),'no place kept');mine=pg.evaluate('localStorage.dawn_save5');sh('stopped')
@@ -30,17 +30,17 @@ def run(b,who,W,H):
     # the story in order: Tuesday, then the seder, then Shavuot, and then as far as it goes
     pg.evaluate("w=>{localStorage.clear();localStorage.setItem('dawn_done_'+w+1,'true')}",who);pg.reload();pg.wait_for_selector('[data-go]');ok('Tuesday' in pg.inner_text('[data-go]'),'after Monday');sh('tuesday')
     pg.click('[data-yr]');pg.click('[data-tb=year]');ok(pg.is_disabled('[data-y=rosh]') and 'Later' in pg.inner_text('[data-y=rosh]'),'Rosh Hashanah opened too soon');sh('locked');pg.click('[data-bk]');pg.wait_for_selector('[data-go]')
-    pg.evaluate("w=>localStorage.setItem('dawn_done_'+w+2,'true')",who);pg.reload();pg.click('[data-go]');ok('Purim' in pg.inner_text('[data-nx1]'),'after Tuesday');sh('purim')
-    pg.evaluate("w=>localStorage.setItem('dawn_story_'+w,'[\"purim\",\"cham\"]')",who);pg.reload();pg.click('[data-go]');ok('Ezra' in pg.inner_text('[data-nx1]'),'after the search for chametz');sh('seder')
+    pg.evaluate("w=>localStorage.setItem('dawn_done_'+w+2,'true')",who);pg.reload();pg.click('[data-go]');ok('Shabbat' in pg.inner_text('[data-nx1]'),'after Tuesday');sh('shabbat')
+    pg.evaluate("w=>localStorage.setItem('dawn_story_'+w,'[\"shab\",\"shday\",\"purim\",\"cham\"]')",who);pg.reload();pg.click('[data-go]');ok('Ezra' in pg.inner_text('[data-nx1]'),'after the search for chametz');sh('seder')
     pg.click('[data-nx1]');pg.wait_for_selector('.page');ok('seder' not in pg.evaluate(f"localStorage.getItem('dawn_story_{who}')"),'lived before the end');menu();pg.wait_for_selector('[data-go]');ok('Ezra' in pg.inner_text('[data-go]'),'the seder is still next')
-    pg.evaluate("w=>{localStorage.setItem('dawn_story_'+w,'[\"purim\",\"cham\",\"seder\",\"omer\"]');localStorage.setItem('dawn_learnt_'+w,'[\"shav\"]')}",who);pg.reload();pg.click('[data-go]');ok('Shavuot' in pg.inner_text('[data-nx1]'),'after the seder');pg.click('[data-nx1]')
+    pg.evaluate("w=>{localStorage.setItem('dawn_story_'+w,'[\"shab\",\"shday\",\"purim\",\"cham\",\"seder\",\"omer\"]');localStorage.setItem('dawn_learnt_'+w,'[\"shav\"]')}",who);pg.reload();pg.click('[data-go]');ok('Shavuot' in pg.inner_text('[data-nx1]'),'after the seder');pg.click('[data-nx1]')
     v=lambda k:(pg.wait_for_selector(f'[data-v={k}]'),pg.wait_for_timeout(250),pg.click(f'[data-v={k}]'));nx=lambda:(pg.wait_for_selector('#panel [data-n]'),pg.wait_for_timeout(250),pg.click('#panel [data-n]'))
     v('ok');pg.wait_for_timeout(300);v('ok');pg.wait_for_selector('[data-w=sinai]');pg.wait_for_timeout(250);pg.click('[data-w=sinai]');v('ok');v('m');v('ok');v('bed')
     for _ in range(12):
         if pg.query_selector('#panel [data-on]'):break
         if pg.query_selector('#panel [data-v=ok]'):pg.click('#panel [data-v=ok]')
         pg.wait_for_timeout(500)
-    pg.wait_for_selector('#panel [data-on]');sh('lived');ok(json.loads(pg.evaluate(f'localStorage.dawn_story_{who}'))==['purim','cham','seder','omer','shav'],'not kept');pg.click('#panel [data-on]');pg.wait_for_selector('[data-nx1]');ok('Rosh' in pg.inner_text('[data-nx1]'),'after Shavuot');sh('sofar');pg.click('[data-an]');pg.wait_for_timeout(1000);ok(not pg.is_visible('#title'),'another day')
+    pg.wait_for_selector('#panel [data-on]');sh('lived');ok(json.loads(pg.evaluate(f'localStorage.dawn_story_{who}'))==['shab','shday','purim','cham','seder','omer','shav'],'not kept');pg.click('#panel [data-on]');pg.wait_for_selector('[data-nx1]');ok('Rosh' in pg.inner_text('[data-nx1]'),'after Shavuot');sh('sofar');pg.click('[data-an]');pg.wait_for_timeout(1000);ok(not pg.is_visible('#title'),'another day')
     print(f'{who} {W} {H} ERRORS',E);pg.close()
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome')

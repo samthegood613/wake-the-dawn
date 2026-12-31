@@ -53,8 +53,8 @@ def run(b,who,W,H):
     hold(1850);ok('runs over' in pan(),'a level cup passed: '+pan());sh('level');hold(900)
     if who=='w':v('ok')
     pg.wait_for_selector('#panel [data-n]');nx();v('look');ok('nails' in cap(),'look: '+cap());sh('nails');v('nails');ok('cinnamon' in cap(),'spice forgotten: '+cap());v('ok')
-    v('tv');ok('like a queen' in cap(),'tv: '+cap());v('lay');v('ok');sh('phone');v('ok');v('ok');pg.wait_for_selector('#panel [data-b]');sh('end');t=pan()
-    ok(('brought Ari home' if who=='m' else 'met Noa in the park') in t,'end: '+t);ok(pg.evaluate(f"localStorage.getItem('dawn_need_hav_{who}')")=='true','the candle is not on my list')
+    v('tv');ok('like a queen' in cap(),'tv: '+cap());v('lay');v('ok');sh('phone');v('ok');v('ok');till('Judaica shop is open');v('ok');till('old books');sh('shop');v('go');ok('came for a Havdalah candle' in cap(),'left without it: '+cap());tap('drei');v('spin');ok('falls on' in cap(),'dreidel: '+cap());sh('dreidel');v('n');tap('hav');v('one');ok('single wick' in cap(),'one wick: '+cap());sh('candles');v('blue');tap('bes');v('wood');v('mix');sh('spices');v('go');pg.wait_for_selector('#panel [data-b]');sh('end');t=pan()
+    ok(('brought Ari home' if who=='m' else 'met Noa in the park') in t,'end: '+t);ok(pg.evaluate(f"localStorage.getItem('dawn_need_hav_{who}')")=='null','the candle is still on my list')
     pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);E=[]

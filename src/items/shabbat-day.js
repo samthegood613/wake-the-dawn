@@ -136,4 +136,8 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
  await okay('Melaveh Malkah. The last of the challah, and tea. Bread is best, and fruit would do.','I eat it slowly. It still tastes of Shabbat.','Fetch my phone');if(gone())return;
  await okay('I take my phone out of the drawer and switch it on. It buzzes for a long time.','Mom: “Shavua tov, my darling. How was it?”','“It was a whole day.”');if(gone())return;
  await okay('I open my list for the week, and add one line.','“A new Havdalah candle. The Judaica shop.”','Good');if(gone())return;LS.set('need_hav_'+S.who,true);
- yearEnd('Shabbat',['I davened in shul, and stayed for Musaf.',`I heard Kiddush before I ate, and ${o.guest?`brought ${o.guest} home for lunch`:'ate lunch at home'}.`,`In the afternoon I ${{nap:'slept',park:o.saw?`met ${pal} in the park`:'walked to the park',visit:`visited ${pal}`}[o.aft]}.`,'I made Havdalah with two matches. I need a new candle.'],'Live this Shabbat again',()=>openYear(S.who,'shday'))})()}
+ /* Sunday: the shop, because the candle is finished */
+ await next(()=>{S.t=660;view('town',450,'');lookAt(255,770,420)});if(gone())return;
+ await okay('Sunday morning. The Judaica shop is open.','I came for a Havdalah candle, and I can look at everything else while I’m here.','Go in');if(gone())return;
+ await judaica(gone,'hav');if(gone())return;
+ yearEnd('Shabbat',['I davened in shul, and stayed for Musaf.',`I heard Kiddush, and ${o.guest?`brought ${o.guest} home for lunch`:'ate lunch at home'}.`,`In the afternoon I ${{nap:'slept',park:o.saw?`met ${pal} in the park`:'walked to the park',visit:`visited ${pal}`}[o.aft]}.`,'I made Havdalah, and bought a new candle.'],'Live this Shabbat again',()=>openYear(S.who,'shday'))})()}

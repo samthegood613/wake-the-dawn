@@ -34,7 +34,7 @@ The plan is `team/designs/the-year-and-a-life.md`: guests first, then the weddin
 | Next | The seder in Ezra's home, where Daniel and Rachel meet. ChatGPT paints, Claude builds | S1 approved. S2 to S6 still to come |
 | After the seder | A Friday evening as a guest, where they get to know each other (`team/designs/friday-evening.md`). Claude | Designed, waiting for pictures (22 and 23) |
 | Then | The night of Shavuot: they learn Ruth together. Claude | After the seder pictures |
-| 6 | The ring, and the wedding (7.3) | **Editor (Claude 2), from 31 December.** Sam: "Yes take over the whole wedding." Built by Builder in #159. Sam played it and gave a list: `team/decisions.md` |
+| 6 | The ring, and the wedding (7.3) | **Editor.** Joined with Builder's, with Sam's notes from three plays, in #216. Pictures still to come: queue 6 and 9 |
 | 7 | Our own home: Friday, Shabbat and the chagim, ending with our own seder | Pictures |
 | Asked for again by Sam | The supermarket: which products are kosher, and reading the labels. Kashrut at home already has the milk spoon and the new dishes. ChatGPT, then Claude | Done, in `next` |
 | Added | The night of Shavuot (5.13). Claude, with ChatGPT's painting | Done, in `next` |
@@ -60,3 +60,12 @@ The plan is `team/designs/the-year-and-a-life.md`: guests first, then the weddin
 | Now | The night of Shavuot, rebuilt as something to do (`team/designs/shavuot-a-night-with-hours.md`). Claude 2 | Sam said yes. The smallest version is built for him to play: one book, an hour with two things in it, the tired hour and the dawn. The rest waits for his word and for two pictures |
 
 Parked: matching the light to real times. Later places: Beit Midrash, butcher, Judaica shop and sofer, coffee shop, community centre, park, work.
+| Added by Sam, 31 December | The whole game in wireframe first, with pictures dropped in afterwards. Three ways in: the story, chapters, Wander | Editor. The doors and the settings are in #216 |
+| Wireframe | Friday, and Shabbat comes in | Editor. Built, in #216. Pictures: queue 10 |
+| Wireframe | Shabbat day, Havdalah and the Judaica shop | Editor. Built, in #216. Pictures: queue 10 |
+| Wireframe | Sukkot: the sukkah, the etrog, the first night, the lulav | A helper is building it from `team/sources/sukkot.md` |
+| Wireframe | Hoshanot, Shemini Atzeret and Simchat Torah | A helper is building it |
+| Wireframe | Tisha B'Av, with the meal before it | A helper is building it from `team/sources/tisha-bav-tu-bishvat.md` |
+| Wireframe | Tu Bishvat | A helper is building it. The customs aren't in the English Peninei Halacha: for Sam |
+| Wireframe | A married morning, with a tallit | Editor, next. Needs Painter's Daniel in a tallit (queue 8) |
+| To think through | The rest of the year: the Three Weeks and the fasts, Elul and selichot, Chol HaMoed, Pesach Sheni, a bar mitzvah, a shiva visit, a brit | Editor proposes, Sam chooses |

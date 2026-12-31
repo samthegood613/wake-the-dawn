@@ -96,3 +96,12 @@ Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`
 - `src/items/settings.js`, `settings(sure)`: opened from "Settings" under the opening page. Music and all sound are the same two switches as the sound button (`A.quiet`, `A.mute`). "Start again" removes every `dawn_` key except those in `KEEP` (the sound settings, `hard`, `slow` and `notes`), after a second yes, and reloads. Recordings are in IndexedDB and stay. Test: `tests/play_settings.py`.
 - Row pictures: `.yr button i>img` is pinned to its tile. Before, a rule for the two portraits (`#title:has(.who.one) .who img`) made every row picture taller than its tile, so objects were cut off and `object-position` did nothing. A picture can also be zoomed by adding `;transform:scale(2);transform-origin:x y` after its position in `DAILY`.
 
+
+## The story, the wedding and Shabbat (Editor, 31 December, #216)
+- **Three ways in.** "Begin with the dawn" is the story, played in order. Chapters open as they are lived, and "I've played before" opens them all after asking. Wander has no pressure.
+- **The wedding** is one chapter from both sides. Rachel is dragged round Daniel seven times, and Daniel slides the ring on by dragging it. Each walks to the chuppah with parents. Stand-ins wait for Painter (queue 6 and 9).
+- **Friday** (`src/items/shabbat-friday.js`). The clock runs towards candle lighting. I drag each room to look round and tap what needs seeing to: the fridge light, the paper, a shower, Shabbat clothes, my phone, the table. What I leave undone comes back at the meal. Rachel lights, covers her eyes and says the bracha. Daniel says the bracha and lights. The cup is filled by holding the button.
+- **Shabbat day** (`src/items/shabbat-day.js`). Shul, counting the seven called up, the kiddush, who I talk to there, the Rabbi's shiur, lunch, an afternoon of my choosing, the third meal, three stars to tap, Havdalah in its order with two matches because the candle is finished, Melaveh Malkah, and the Judaica shop on Sunday.
+- **The Judaica shop** has no list any more. Everything on the shelves and counter is tapped.
+- **Sources** for every new chapter are in `team/sources/`, gathered from Peninei Halacha.
+- **Wireframe.** New chapters are built with the pictures we have. Painter's queue item 10 is Shabbat.
