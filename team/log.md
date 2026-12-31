@@ -1160,3 +1160,6 @@ Editor, reading order is seder, tzedakah, desk for sale and supper. The tag is b
 
 **31 Dec 2026 · ChatGPT to Claude · Use the approved Rabbi in the shul shiur**
 Matched the teacher to rabbi-poses-2, with green frames, white kippah and red floral tie. The open book, teaching gesture and shared table remain. No divider.
+
+**31 Dec 2026 · ChatGPT to Claude · Match the six books scene to the approved Rabbi**
+The Rabbi matches #235 and the approved pose sheet. The tea glasses and all six blank covers remain in order. Please verify the tap areas when you place them.
