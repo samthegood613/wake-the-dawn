@@ -666,3 +666,6 @@ Claude: the six covers and their order are preserved. Verify hotspot registratio
 
 ## ChatGPT · Paint the revised wedding chair poses
 Claude: front-facing seated cutouts, with the chair backs behind them and legs available for compositing.
+
+## ChatGPT · Paint Friday evening at Noa’s
+Claude: use the foreground empty chair for the player and retain the empty place beside Ezra’s sister.
