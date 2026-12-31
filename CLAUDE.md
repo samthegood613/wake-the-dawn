@@ -16,7 +16,7 @@ A third-person, tap-to-play game about ordinary Jewish life in Cape Town. Sam Th
 - No scores, streaks or praise for praying. The review says what happened.
 - It is a ritual simulator, not an open world. Each place opens because a message, the to-do list or the time calls for it, and has one mitzvah to do.
 - Monday is guided. Tuesday waits for the player and explains mistakes.
-- A mistake gets a reason and another try.
+- A mistake gets a reason and another try. The reason's box has a red outline and a small cross (`A.no()` marks the next caption; elsewhere use the class `no`); a right answer never does.
 - Read `team/voice.md` before writing any line. Say what I do. Never say what anyone feels.
 - If the text says I do something, I am shown doing it, and the picture changes: the light goes off, the tissues are out, the table is laid.
 - When I can do, I do. A place with things in it is explored freely: I tap the ark or I don't, the bookshelf or not, a book or not, in any order, and I can leave at any time.

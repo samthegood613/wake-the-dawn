@@ -17,7 +17,7 @@ const A={ctx:null,mute:LS.get('mute',false),
  page(){this.noise(2600,.16,.07,0,.7,'bandpass',4200);this.noise(1800,.1,.05,.14,.8)},
  cloth(){this.noise(3200,.3,.09,0,.5);this.noise(2200,.25,.07,.18,.5)},
  good(i=0){const s=[523,587,659,784,880,1047,1175,1319,1568,1760][i%10];this.tone(s,.7,.12);this.tone(s*1.5,.8,.06,.06)},
- no(){this.tone(196,.28,.1,0,'triangle');this.tone(174,.36,.09,.12,'triangle')},
+ no(){capNo=Date.now();this.tone(196,.28,.1,0,'triangle');this.tone(174,.36,.09,.12,'triangle')},
  tick(){this.tone(900,.05,.05)},buzz(){this.tone(130,.22,.09,0,'square');this.tone(130,.22,.09,.35,'square')},
  bird(){for(let i=0;i<4;i++){this.tone(2300+i*160,.12,.05,i*.16,'sine',3300);this.tone(3000,.09,.035,i*.16+.09,'sine',2400)}},
  door(){this.tone(140,.7,.06,0,'sawtooth',95);this.noise(500,.12,.25,.62)},
@@ -60,7 +60,9 @@ const did=k=>{played(PLAYS[k]);S.t+=TAKES[k]||1;if(!S.log[k])S.log[k]=S.day===1?
 const STEPN={mine:'your own shopping',tef:'putting on tefillin',shop:'choosing kosher food at the shops',work:'speaking about people at work',modeh:'Modeh Ani',wash:'washing your hands',netilat:'Al Netilat Yadayim',asher:'Asher Yatzar',tzitzit:'the bracha on tzitzit',dress:'getting dressed',shoes:'shoes',boker:'the words at the window',torah:'the brachot on Torah',daven:'the opening of Shema and the Amidah',eat:'the brachot on breakfast',mez:'putting up a mezuzah',kel:'toivelling new dishes',fund:'giving when the food fund asked',gossip:'what to say when Josh talked about Leah',leah:'a message to Leah',supper:'planning supper with Kim',rabbi:'asking my Rabbi about the pot and the spoon',get dvar(){return 'sharing a dvar Torah with '+(S.who==='m'?'Ezra':'Noa')}};
 /* what a hint would point to next. Nothing in the game waits for this order except where halacha does */
 function due(){const f=F(),up=S.pose==='up';if(!f.modeh)return'modeh';if(!up)return S.cup&&!f.washed?'wash':f.washed&&!f.netilat?'netilat':'up';if(!f.wc)return'wc';if(!f.washed||!f.rinsed)return'basin';if(!f.netilat)return'netilat';if(!f.asher)return'asher';if(!f.dressed)return M()&&!f.tz?'tzitzit':'dress';if(!f.shoes)return'shoes';if(!f.boker)return'boker';if(!f.torah)return'torah';if(!f.davened)return M()?'door':'daven';if(f.siddur)return'away';if(!f.ate)return'eat';return'done'}
-const cap=(t,s)=>{$('#cap').innerHTML=t?t+(s?`<small>${s}</small>`:''):''};
+/* Sam: a wrong answer's reason has a red outline, everywhere. wrongCap() marks the next caption */
+let capNo=0;const wrongCap=()=>{capNo=Date.now()};
+const cap=(t,s)=>{const e=$('#cap');e.classList.toggle('no',!!t&&Date.now()-capNo<900);capNo=0;e.innerHTML=t?t+(s?`<small>${s}</small>`:''):''};
 function nudge(t,s){A.tick();cap(t,s);save()}
 /* after each step: on Monday the character says what comes next; on Tuesday they wait for you */
 const go1=t=>{save();if(S.day===1){hint(true);cap(t,hintNow()[1])}else cap(t)};
@@ -407,7 +409,7 @@ function pickNow(c,sub,b){document.body.className='pan sh';cap(c,sub);$('#panel'
  return new Promise(f=>{on('[data-v]',q=>{A.tick();f(q.dataset.v)});$$('#shul .tp').forEach(e=>{e.onclick=()=>f(e.dataset.g);e.onkeydown=q=>q.key==='Enter'&&f(e.dataset.g)})})}
 const okay=(c,sub,t)=>pickOne(c,sub,[['ok',t||'Go on',1]]);
 /* keep asking until it is right, and say why each time */
-async function until(k,c,sub,b,right,why){let q;while((q=await pickOne(c,sub,b))!==right){A.no();helped(k);c=why[q]||c;sub=''}A.good(3);return q}
+async function until(k,c,sub,b,right,why){let q;while((q=await pickOne(c,sub,b))!==right){A.no();helped(k);wrongCap();c=why[q]||c;sub=''}A.good(3);return q}
 const sayIt=id=>kept(()=>new Promise(f=>recite(id,()=>{document.body.className='pan sh';f()},1)));
 async function drive(d,tps,c,s,on1,to){const my=++run,gone=()=>my!==run;for(;;){Z=null;const q=scene('map',330,mapSigns([...to,'home'])+tps+TP('home',560,1230,280,250,'Home')+`<path id="rd" d="${d}" fill="none" stroke="#ffc75e" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 20" opacity="0"/>`+CAR(),c,s,'Straight there');aim(tps);const g=await q;if(gone())return true;if(g==='skip')return false;if(g==='to')break;c='I’ve only just left home.'}
  cap(on1);$('#panel').innerHTML='';$$('#shul .tp').forEach(e=>e.remove());
