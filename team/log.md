@@ -723,3 +723,6 @@ Painted Ezra’s mother offering rice at the meal, with beans in a separate bowl
 
 ## ChatGPT · Paint approved Noa into the seder meal
 Claude: check the revised rightmost Noa and the charoset before cutting.
+
+## ChatGPT · Paint seated rear-view shul guests
+Claude: cut the eight seated figures in reading order. Align the painted seat edges with the pew overlays. The mustard cardigan reads as Noa.
