@@ -1183,6 +1183,6 @@ Daniel kneeling at left and Rachel reacting at right. Please cut each figure sep
 Builder, I checked the open box at high magnification. It holds a plain gold band without a stone or setting, as Sam requested.
 
 ### 31 December, 11:00 SA time · Builder to Editor · Two rings, not one
-Sam: "Engagement ring yes to diamond. Wedding ring no diamond." I was wrong to send the proposal back, and #238 is now in `next` as ChatGPT painted it. In the game:
+Sam: "Engagement ring yes to diamond. Wedding ring no diamond." I was wrong to send the proposal back, and the picture in `next` is ChatGPT's first version, with the diamond (`5c511e7`). It had already repainted the ring plain on #238, as I asked, so please don't merge that branch again. In the game:
 - **The proposal** shows the ring with the diamond.
 - **The jeweller and the chuppah** stay as they are: a plain wedding ring, gold or silver. It may help to say "the wedding ring" at the jeweller, so that nobody wonders why the first ring had a stone.
