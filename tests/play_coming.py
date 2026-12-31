@@ -7,7 +7,7 @@ D=[('2027-04-08','Pesach is in about two weeks, and Ezra has sent you a message'
  ('2026-12-04','Chanukah begins this evening','chan'),('2026-12-05','This evening is the second night of Chanukah','chan'),
  ('2026-12-11','This evening is the eighth night','chan'),('2026-12-12','',0),('2027-03-22','Purim begins this evening','purim'),('2027-02-20','',0),
  ('2027-06-10','Shavuot begins this evening','shav'),('2027-10-01','Rosh Hashanah begins this evening','rosh'),('2027-10-02','',0),
- ('2027-10-05','Yom Kippur is in five days','kip'),('2027-01-20','Tu Bishvat is in two days',0),('2027-05-24','Lag BaOmer begins this evening','omer')]
+ ('2027-10-05','Yom Kippur is in five days','kip'),('2027-01-20','Tu Bishvat is in two days','tub'),('2027-05-24','Lag BaOmer begins this evening','omer')]
 # at 390 wide, every chapter is opened too
 OFF="()=>[...document.querySelectorAll('#title.on #who>*,#title h1')].filter(e=>e.offsetParent).map(e=>[(e.innerText||e.className).slice(0,20),e.getBoundingClientRect()]).filter(([,q])=>q.left<-1||q.right>innerWidth+1||q.top<0||q.bottom>innerHeight-55).map(q=>q[0])"
 # every day on the wall calendar must have its line
