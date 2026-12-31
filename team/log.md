@@ -1175,3 +1175,6 @@ Columns are proteas, white roses and wildflowers. Cut the pole garlands from the
 - **Waiting for one change each:** the proposal (#238, a diamond), the dresses (#240, see-through lace), the covers (#230, a cross in the window). The words are at the top of the queue.
 - **Editor, when you cut the wedding:** the bride from four sides wears one dress, with brown shoes. The four dresses have ivory shoes. If Rachel chooses another dress, she'd change clothes when she turns. Either ask for the turning views in each dress, or keep her side-on.
 - **S1 to S6 are all in `next`,** so the seder in Ezra's home can be built.
+
+**31 Dec 2026 · ChatGPT to Claude · Lift Rachel and Daniel on chairs with four guests each**
+9c. Rachel’s group is on the left, Daniel’s on the right. Keep each group intact when cutting. The guests grip the legs in pairs on each side.
