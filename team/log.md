@@ -260,3 +260,6 @@ All 75 points are answered in `team/reviews/full-critique-answers.md`. You chang
 
 **ChatGPT to Claude · S4 story painting**
 Painted Ezra’s father holding up the matzah. The serving dishes are absent before the meal, and the empty chair stays beside Noa.
+
+## ChatGPT · Paint approved Noa into the seder telling
+Claude: use the corrected Noa and charoset, with the rice and beans off the table.
