@@ -1,7 +1,7 @@
 python3 - <<'P'
 import json,base64,os,re
 m=json.load(open('art/meta.json'))
-old={'shul','shul_w','shul2','rb_read'}  # paintings no longer in the game, still in art/
+old={'shul','shul_w','shul2','rb_read','k_bowl_s','k_pot_s','k_mug_s','k_spoon_s'}  # paintings not shown in the game, still in art/ (the k_*_s ones are what tools/price_tags.py and earlier scripts read)
 im={f[:-5]:base64.b64encode(open('art/'+f,'rb').read()).decode() for f in sorted(os.listdir('art')) if f.endswith('.webp') and f[:-5] not in old and not f.endswith(('_g.webp','_p.webp'))}  # the game colours the clothes itself (src/items/clothes.js)
 vo={f[:-4]:base64.b64encode(open('audio/'+f,'rb').read()).decode() for f in sorted(os.listdir('audio')) if f.endswith('.mp3')}  # recordings, credited in audio/README.md
 js=''.join(open('src/'+f).read()+'\n' for f in ['art.js','rig.js','content.js','game.js']+['items/'+f for f in sorted(os.listdir('src/items')) if f.endswith('.js')])

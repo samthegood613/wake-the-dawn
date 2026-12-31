@@ -11,7 +11,7 @@ BOOKS.push({id:'teh',n:'Tehillim',he:'תהילים',c:'#7a2f35',l:[
  {id:'peace',t:'Who wants a good life?',src:'34:13-15',p:[{he:'נְצֹר לְשׁוֹנְךָ מֵרָע… סוּר מֵרָע וַעֲשֵׂה טוֹב, בַּקֵּשׁ שָׁלוֹם וְרָדְפֵהוּ',en:'Keep your tongue from evil. Turn away from evil and do good. Look for peace, and run after it.'}]}]});
 /* the top shelf has room for it once it's mine */
 const shelf3=()=>{SHELVES[0]=jud().teh?['chumash','teh','avot']:['chumash','avot']};SHELF.push(['teh','red']);
-function wander(w){LS.pr=true;['save5','msgs_'+w,'fund_'+w,'lost'].forEach(k=>LS.set(k,null));
+function wander(w){LS.pr=true;LS.ch=null;['save5','msgs_'+w,'fund_'+w,'lost'].forEach(k=>LS.set(k,null));
  atHome(w,2,{chat:{mom:0,pal:0,friend:0,shul:1,shop:0,work:0},wan:1,kel:1,dv:1,shop:1,work:1,mz:1},1900,()=>{S.t=840;shelf3();save();place(true);cap('I have a free afternoon.','I can stay at home, or go out of the front door.')})}
 /* the middle of each painted road. The town's roads branch like a tree, from the bend by my building (the top) */
 const LANE={h:'M350 386L292 386',s:'M350 386C400 384 420 366 462 370C520 378 560 392 694 392',t:'M350 386C380 396 386 440 414 470C444 510 420 560 428 600C432 625 430 630 432 642C436 700 488 750 482 800C478 840 470 860 455 866',p:'M455 866C420 874 330 872 268 872',m:'M455 866C510 862 590 878 680 876'},
@@ -89,7 +89,7 @@ async function cupMikveh(gone){let off=0,br=0,c='What do I do first?';const[w,h]
  for(;;){const q=await pickOne(c,'',[...(off?[]:[['lab','Take off the price']]),...(br?[]:[['br','Say the bracha']]),['dip','Dip the cup']]);if(gone())return;
   if(q==='lab'){off=1;A.cloth();draw();c='Now the water can touch every part.';continue}
   if(!off){A.no();c='The price is still stuck on. The water has to touch every part.';continue}
-  if(q==='br'){await sayIt('tevilah');if(gone())return;br=1;c='Now I dip it, straight away.';continue}
+  if(q==='br'){await sayIt('tevilah1');if(gone())return;br=1;c='Now I dip it, straight away.';continue}
   if(!br){A.no();c='I say the bracha just before I dip it.';continue}break}
  $('#it').innerHTML='';$('#panel').innerHTML='';cap('All the way under, inside and out.');put('dp',`<defs><clipPath id="wc1"><path d="M60 700L425 640L760 930L570 985L590 1160L235 1270Z"/></clipPath></defs><g clip-path="url(#wc1)"><g class="sink">${pic('jcup',330,880,W,H)}</g></g><g class="rip">${[60,110,160].map(r=>`<ellipse cx="380" cy="975" rx="${r}" ry="${r*.42}" fill="none" stroke="#eafcff" stroke-width="3"/>`).join('')}</g>`);A.plunge();await wait(2900);if(gone())return;
  judSet({cup:2});A.good(4);view('mikveh',400,pic('jcup',560,1010-H,W,H));await pickOne('My cup is ready for Kiddush.','',[['ok','Dry it and wrap it up',1]])}

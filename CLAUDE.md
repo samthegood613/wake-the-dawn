@@ -16,9 +16,12 @@ A third-person, tap-to-play game about ordinary Jewish life in Cape Town. Sam Th
 - No scores, streaks or praise for praying. The review says what happened.
 - It is a ritual simulator, not an open world. Each place opens because a message, the to-do list or the time calls for it, and has one mitzvah to do.
 - Monday is guided. Tuesday waits for the player and explains mistakes.
-- A mistake gets a reason and another try.
+- A mistake gets a reason and another try. The reason's box has a red outline and a small cross (`A.no()` marks the next caption; elsewhere use the class `no`); a right answer never does.
 - Read `team/voice.md` before writing any line. Say what I do. Never say what anyone feels.
 - If the text says I do something, I am shown doing it, and the picture changes: the light goes off, the tissues are out, the table is laid.
+- I choose by tapping the thing, not a text button: the cup, the candle, the person, the house on the map. A text button is for words I say.
+- Nothing is asked of me that I haven't been taught. What I need to know comes earlier, from a person or a book, and then I do it.
+- Things are called what people call them: Hamavdil, bentshing, Retzei.
 - When I can do, I do. A place with things in it is explored freely: I tap the ark or I don't, the bookshelf or not, a book or not, in any order, and I can leave at any time.
 - A chapter is a substantial unit. A single exchange belongs inside a chapter, not on its own row.
 - Every phone conversation ends resolved, with what was decided on screen. A message has one home chapter and never comes back once answered.
@@ -37,6 +40,8 @@ A third-person, tap-to-play game about ordinary Jewish life in Cape Town. Sam Th
 - Hand-painted watercolour with ink outlines. Everything new must match `art/`.
 - ChatGPT paints new pictures. The steps are in `team/how-we-work.md`.
 - Check every new picture for crosses, extra fingers, stray writing and tefillin straps in the wrong place, and for clothes that look like another religion’s, such as a scarf wrapped round the chin.
+- Nobody stands through furniture. A person's feet are on clear floor, in front of or behind a chair, never halfway through it. People in shul face the ark. A scene fills the width of the screen.
+- The shul is as full as the day: 10 to 15 men on a weekday, about 60% on Shabbat, 90% on Yom Tov, full on Rosh Hashanah and Yom Kippur.
 - Nothing floats: a cup, a bottle or a plate stands on something. Every item can be told apart at phone size, above all the six things on a seder plate. A thing looks like what it is: a cushion looks like a cushion.
 - Each person wears the same clothes all through an event, from the front and from behind, and clothes that suit it. Check every scene side by side.
 - No copyrighted characters or brands.

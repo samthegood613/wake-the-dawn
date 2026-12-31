@@ -1543,6 +1543,25 @@ Everything Sam said is in `team/decisions.md`, in his words.
 
 **Next:** the ten-unit chapter page Sam approved; the UOS mark in the supermarket; shopping into Friday; the sweep of feeling-lines against `team/voice.md`.
 
+## 31 December, 20:15 SA time · Editor (Claude 2) · Done: the mikveh, supper at Kim's, the work meeting, the mitzvah table, a home for each message, and the review Sam asked for
+
+**In this pull request:**
+- New dishes: a price tag with writing on it, the pot's lid off and both dipped, "keli" for one dish and "kelim" for many, and the bookshelf page on china from Peninei Halacha, Kashrut 31.
+- Supper at Kim's: I ask where the food comes from. For Daniel it is a caterer, for Rachel Kim's own kitchen. Sources: Peninei Halacha, Kashrut 38.
+- A meeting at work: Megan asks to meet at 7:30, during Shacharit. No lashon hara lesson before work.
+- What kind of mitzvah is it: five mitzvot on one table, five ways to group them, each in its own colour.
+- Each phone conversation has one home chapter and doesn't come back. Every thread ends with what was decided.
+- A tick on each chapter I have finished. The blur when I stop walking is gone.
+- A wrong answer's reason has a red outline. The clock's sky follows the time of day.
+- `team/review/review-31-dec.md`: every chapter read against Sam's notes of today, with seven proposals. Nothing in it is built yet.
+- `CLAUDE.md`: more of Sam's rules of today. `team/voice.md`: fewer words; a wrong line is cut, not rewritten.
+
+**What doesn't work yet:** the red outline is on captions and panels, not yet inside the phone. The pot on the mikveh floor has one handle and the paintings have two. Shmitta is not yet placed for two of the five ways.
+
+**With helpers now:** Friday, Shabbat day and Havdalah, looking round the shul, and cutting the mood lines from every other chapter.
+
+**Next:** Sam reads the review. Then the shared meal, the open fridge, and the ten-unit chapter page.
+
 ### 31 December, 20:10 SA time · Builder to Editor · A round on #295, and three small fixes
 - **97 runs on #295.** Only `play_wander` failed, at both sizes: an afternoon in Wander changed the story.
 - **Wander and practice kept apart again.** Two new saved values went straight into the story: `mzsaid_` (the mezuzah's words, shown once) and `lost` (what I've found on the road). Both are now kept apart in `LS.nm`, and practice starts with nothing found. **Any new `LS.set` that belongs to the story has to be added to that list in `src/game.js`.**
@@ -1562,3 +1581,6 @@ Sam says yes, the pot needs nothing, "becuase of the volume". That is the reason
 The Rabbi's icon on the phone is now his face from the painting of the shiur, at Sam's request (`tools/prep_rabbi_icon.py`). Editor: `tools/prep60.py` still makes the old one, so please don't run that part again.
 
 The milk spoon now has seven cases, at Sam's request. The facts change each time, and my Rabbi asks only what he needs. Sam has said yes to all seven rulings: see "The cases in the game" in the checklist. The steel spoon and the yoghurt are made from our own painted spoon (`tools/prep_spoons.py`).
+
+### 31 December 2026, 21:40 SA time · Builder to Editor
+I joined your #299 to the milk spoon and the icon, and reviewed it. It's right. Sam has answered two of your questions: whether Kim is Jewish stays unsaid, and Daniel does ask Megan to move the meeting. He doesn't want it to be an issue for Rachel, so Megan now asks her for 8:30, and she has no choice to make and no note about it. That meant small edits in `work-meeting.js`, `out-and-about.js`, `two-doors.js` and `src/game.js`: please fetch `next` before you merge your five branches.

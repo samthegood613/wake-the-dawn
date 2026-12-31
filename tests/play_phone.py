@@ -36,7 +36,14 @@ def run(p,who,W,H,part=0):
         pg.evaluate(f"localStorage.setItem('dawn_fund_{who}','1')");begin(2);door();sh('door2');pg.click('#panel [data-ph]');msgs();pg.click('#panel [data-ms]');sh('list')
         pg.click('#panel [data-c=fund]');sh('fund2');has(pg.inner_text('#panel .ms1'),'went out');pg.click('#panel [data-bk]')
         pg.click('#panel [data-c=gossip]');sh('gossip');reply(2,(0,1));pg.click('#panel [data-c=leah]');sh('leah');reply(2,(0,1));pg.click('#panel [data-bk]')
-        pg.click('#panel [data-c=supper]');sh('supper');reply(1,(0,));has(pg.inner_text('#panel'),'then decide');has(todo(),'Ask Kim');
+        # supper at Kim's: I ask how it will be made. Daniel's Kim orders from a kosher caterer (three steps), Rachel's Kim means to cook in her own kitchen (two)
+        pg.click('#panel [data-c=supper]');sh('supper');reply(1,(0,2));has(pg.inner_text('#panel .ms1'),'caterer' if who=='m' else 'scrub my pots')
+        if not pg.query_selector('#panel [data-r]'):E.append('supper closed after one reply')
+        has(todo(),'Answer Kim');pg.click('#panel [data-hm]');pg.click('#panel [data-ms]');pg.click('#panel [data-c=supper]');sh('supper2')
+        if who=='m':reply(1,(0,2));has(pg.inner_text('#panel .ms1'),'Beth Din');sh('supper3');reply(2,(0,1));has(pg.inner_text('#panel'),'eat the caterer’s lasagne')
+        else:reply(2,(0,1));has(pg.inner_text('#panel'),'order supper for two')
+        if pg.query_selector('#panel [data-r]'):E.append('supper stayed open')
+        sh('supper_end');has(todo(),'Supper at Kim’s on Sunday' if who=='m' else 'Order supper for Kim and me')
         # the desk: the message sends me to the book first, and the book brings me back to it
         pg.click('#panel [data-hm]');pg.click('#panel [data-ms]');pg.click('#panel [data-c=desk]');pg.wait_for_selector('#panel [data-a]');pg.wait_for_timeout(300);sh('desk_learn');pg.click('#panel [data-a]')
         for _ in range(9):
@@ -45,12 +52,18 @@ def run(p,who,W,H,part=0):
             sh('desk_book');pg.locator('#panel .btn:not(.alt)').last.click()
         sh('desk');reply(2,(0,1));has(pg.inner_text('#panel .ms1'),'before I drove');has(pg.inner_text('#panel'),'knows what');pg.click('#panel [data-hm]')
         s=end();[has(s,x) for x in('Josh','Leah','Kim','drawer')]
-    # saying no to supper is allowed, and closes the conversation
+    # a thread saved under the old one-step shape: the old yes carries on from Kim's answer, and the old no starts again
     if on(3):
-        begin(2);door();pg.click('#panel [data-ph]');msgs();pg.click('#panel [data-ms]');pg.click('#panel [data-c=supper]');reply(2)
-        if pg.query_selector('#panel [data-r]'):E.append('supper stayed open')
-        if 'then decide' in pg.inner_text('#panel'):E.append('the last line shows after no')
-        if 'Kim' in todo():E.append('supper on the list after no')
+        # a new player: Tuesday's messages come once, so yesterday's answers are put away first (tests/play_messages.py plays that)
+        pg.evaluate("Object.keys(localStorage).filter(k=>/^dawn_(asked_|done_)/.test(k)).forEach(k=>localStorage.removeItem(k))")
+        begin(2,{'ask':{'supper':[1]}});door();pg.click('#panel [data-ph]');msgs();pg.click('#panel [data-ms]');pg.click('#panel [data-c=supper]');sh('old_yes')
+        if pg.locator('#panel .bub').count()!=3 or not pg.query_selector('#panel [data-r]'):E.append('the old yes did not carry on')
+        reply(1 if who=='m' else 2)
+        if who=='m':reply(2)
+        has(pg.inner_text('#panel'),'on Sunday with disposable plates');has(todo(),'Kim')
+        pg.evaluate("()=>Object.keys(localStorage).filter(k=>k.startsWith('dawn_asked_')).forEach(k=>localStorage.removeItem(k))");begin(2,{'ask':{'supper':[2]}});door();pg.click('#panel [data-ph]');msgs();pg.click('#panel [data-ms]');pg.click('#panel [data-c=supper]');sh('old_no')
+        if pg.locator('#panel .bub').count()!=1 or pg.locator('#panel [data-r]').count()!=3:E.append('the old no did not start again')
+        if 'Kim' in todo():E.append('supper on the list before I reply')
         # nothing arrives before davening
         begin(2,{'davened':0});pg.locator('.hs[data-h=phone],#phb:visible').first.dispatch_event('click')
         msgs();pg.click('#panel [data-ms]')

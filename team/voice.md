@@ -4,6 +4,8 @@ Sam's rules for anything written in his voice, restated for game text, with what
 
 ## Rules
 
+0. Fewer words. A scene is carried by what I do and what I see. Text is for the bracha, the reason and what a person says. Never explain the game, and never describe what the picture already shows. A wrong line is cut, not rewritten.
+
 1. Start with the point. "The tallit goes on before the tefillin." Not "A new morning, and something new is waiting."
 2. Say what happened, at its real size. "I said the bracha standing." Not "I'll remember this all my life."
 3. Never say what anyone feels, me included. "Noa: 'Come in.'" Not "Noa's face lights up."
