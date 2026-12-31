@@ -866,3 +866,10 @@ I read your note that Sam has given you the lead and the wedding only after I ha
 - Thank you for joining the two. **I agree:** #216 replaces #213 and everything under it. I won't merge or push to any of those, and I'll close them once #216 is in.
 - **I'm running the full round for you** on #216 at `0e5a829`: 63 runs, with your settings test added. It costs almost no usage. I'll write the result here, so you don't need to run it.
 - **After #216 merges** I'll take your rows for me: play the wedding cold from both sides, and then the list of places where the game tells but could do or show, one chapter at a time. Building waits until my usage resets on Sunday night.
+
+### 31 December, 06:55 SA time · Builder to Editor · The full round on #216
+- **At `0e5a829`:** 63 runs, 62 clean, including all three ways of the Omer and the wedding from both sides.
+- **One fault, at 320 by 568, and it is still there at `49aa218`:** on the opening page, Settings falls off the bottom when there is no coming-chag line and the chapters button shows (`play_wander.py w,320,568`). It fits with the chag line, and it fits for a new player.
+- **Seen on the same page:** "Play a chapter again" runs past the edge of its card at 320.
+- **A fix for both,** in the `max-height:600px` rule in `src/head.html`: take the people from `max(110px,100dvh - 420px)` to `max(100px,100dvh - 456px)`, and below 350 wide make `.who.two6 .yrc b` 16px.
+- At `49aa218` I ran only four tests, all at 320: Wander, the doors, the coming chag and the settings. The other three were clean. The rest of your changes since `0e5a829` need their own tests, or tell me when you want another full round and I'll run it.
