@@ -22,7 +22,7 @@ def run(p,who,W,H):
     if got()!=['order']:E.append('order not learnt '+str(got()))
     # every book, from the shelf
     begin(2);tap('shelf');pg.wait_for_selector('#panel .case');sh('shelf')
-    for bk,ts in(('chumash',['bless','road']),('avot',['rav','say']),('sa',['mez','kel','desk']),('mb',[None]),('cc',[None]),('sacks',[None])):
+    for bk,ts in(('chumash',['bless','road','kinds']),('avot',['rav','say']),('sa',['mez','kel','desk']),('mb',[None]),('cc',[None]),('sacks',[None])):
         for t in ts:
             if not pg.query_selector('#panel .case'):tap('shelf');pg.wait_for_selector('#panel .case')
             pg.click(f'#panel [data-k={bk}]')
@@ -31,7 +31,7 @@ def run(p,who,W,H):
             book(t or bk)
             if pg.query_selector('#panel [data-b]'):pg.click('#panel [data-b]')
             pg.wait_for_timeout(300);print('  ',bk,t,'|',pg.inner_text('#cap').replace('\n',' | '))
-    if len(got())!=10:E.append('ten things to learn, got '+str(got()))
+    if len(got())!=11:E.append('eleven things to learn, got '+str(got()))
     # a ribbon keeps my place, and the book goes back to the shelf
     if not pg.query_selector('#panel .case'):tap('shelf');pg.wait_for_selector('#panel .case')
     pg.click('#panel [data-k=mb]');pg.wait_for_selector('#panel .page');pg.click('#panel [data-n]');pg.wait_for_timeout(200);t=pg.inner_text('#panel .page');pg.click('#panel [data-cl]');pg.wait_for_selector('#panel .rib');sh('ribbon')
@@ -45,7 +45,7 @@ def run(p,who,W,H):
     begin(2,2200);tap('door');pg.wait_for_selector('#panel [data-ph]');pg.click('#panel [data-ph]');pg.wait_for_selector('#panel [data-ms]');pg.wait_for_timeout(300);pg.click('#panel [data-ms]');pg.click('#panel [data-c=gossip]');pg.wait_for_selector('#why');t=pg.inner_text('#why');print('  ',t);sh('later')
     if 'favourably' not in t:E.append('the friend message forgets what I learnt')
     pg.reload();pg.wait_for_timeout(500)
-    if len(got())!=10:E.append('forgotten after a reload')
+    if len(got())!=11:E.append('forgotten after a reload')
     print(f's_{who}{W}','ERRORS',E);b.close()
 with sync_playwright() as p:
     for a in sys.argv[1:]:

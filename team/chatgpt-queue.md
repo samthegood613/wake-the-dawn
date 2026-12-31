@@ -6,13 +6,13 @@
 
 **For every picture:** hand-painted watercolour with ink outlines, matching `art/`. No writing, no crosses, five fingers on each hand, and no tefillin. "Green" means a plain #00FF00 background with no shadows. Noa is always the woman in `originals/noa.png`. Everybody in Daniel's and Rachel's circle is about 25.
 
-## Thank you: eighteen sheets in one evening, and they're superb
+## Thank you: twenty more tonight
 
-In `next` now: everything from #162 to #184. Sam is thrilled with how the game looks. The seder's third picture (#72) I'm checking for which way each person leans.
+The seder, the map, the Judaica shop, the kiddush table, the covers, the people from behind and the wedding guests are all in `next`. S3 is right: everyone leans to their left, with the cup in the right hand.
 
 ## Do these now, in this order
 
-0. **First of all: the Rabbi's standing poses again, drawn like Daniel.** Sam put your picture beside Daniel and Rachel and said, "Something's not working here in the design or proportions. Am I insufficiently cartoony?" He's right about the face: it's painted like a portrait, and theirs are drawn simply. Put `originals/wedding-characters.png` next to you and match Daniel:
+0. **First of all: the Rabbi's trousers.** Your new poses are just right in size and build, and Sam has them beside Daniel now. They were painted before his note about clothes, so please change **only the trousers and belt** in `originals/rabbi-poses-2.png`, as described under "His clothes" below, unless Sam tells you something else about the face. The brief, for reference: Sam put your picture beside Daniel and Rachel and said, "Something's not working here in the design or proportions. Am I insufficiently cartoony?" He's right about the face: it's painted like a portrait, and theirs are drawn simply. Put `originals/wedding-characters.png` next to you and match Daniel:
    - **The face:** a few ink lines and two flat tones of skin. No pores, wrinkles, highlights or photographic shading. Slightly larger, simpler eyes. The beard as one soft grey shape with a few strokes.
    - **The body:** the same line weight, and the same head size and build beside Daniel. A little less wide at the shoulders. The tweed as a flat wash with a light texture.
    - **Which way he faces:** three-quarters **to the left**, towards the couple, and not square to us.
@@ -25,13 +25,18 @@ In `next` now: everything from #162 to #184. Sam is thrilled with how the game l
    - Four poses on green: holding a cup of wine; reading from a sheet; laughing with his hands together; and one raised hand as he teaches. Save it as `originals/rabbi-poses-2.png` and show it to Sam beside Daniel.
    When he says yes, the shiur and the six books follow with the same face. Until then they stay as they are.
 
-1. **The seder at Ezra's: S4 and S5,** with the new Noa in dark green and the brown charoset from your S6 plate. They're otherwise right.
-2. **The map of the neighbourhood,** for a free play mode Sam is thinking about. Portrait, seen from above at an angle, Table Mountain behind and the sea at one side: a block of flats with a teal door, the shul, Noa's cottage with a yellow door, Ezra's house, a small supermarket, the mikveh, a park, and a garden with a chuppah. Winding streets joining them, wide enough for the little blue car (`art/car2_s.webp`). Leave clear space around each building, because people tap them. No writing anywhere. Save it as `originals/neighbourhood-map.png`.
-3. **Kiddush after shul on Shabbat:** the shul hall with a long table of herring, crackers, cake and small cups, and room in front for people to stand. No people. Save it as `originals/shul-kiddush.png`.
-4. **Inside the Judaica shop.** Sam's own idea. Portrait, warm and a little crowded: on the left, shelves of books with plain spines; on the right, washing cups with two handles, candlesticks, boxes of Shabbat candles, Kiddush cups and a rolled tablecloth; a wooden counter across the front with clear space on it, where I put what I choose. No people, no writing, and no scrolls or tefillin lying open. Save it as `originals/judaica-shop.png`.
-5. **Book covers that look like the real shelf.** Sam: "make them look more like the actual books when we can." One sheet, green, six closed books seen from the front, all the same size, **with no writing** (I add the titles) and a clear space where the title goes:
-   - Rabbi Sacks: a modern hardback in deep blue and white, with a respectful watercolour portrait of him, grey beard and glasses, dark suit, looking thoughtful. If you can't paint him, a warm light in a window instead.
-   - Peninei Halacha: a plain, modern hardback in one strong colour with a simple gold border and a small pomegranate.
-   - The siddur, worn brown leather. The Chumash, dark red with a gold border. Mishnah Berurah, black and gold. Pirkei Avot, a small green book with vine leaves.
-   These are our own covers in the spirit of the real ones, so please don't reproduce a publisher's cover or logo. Save it as `originals/book-covers.png`.
-6. **More people from behind,** seated, for the pews: four men and four women, as different from each other as your standing guests. No tefillin. One sheet, green. Save it as `originals/shul-seated-backs.png`.
+0a. **Ezra's grandmother, in every picture she's in.** **Sam has approved her as she is in S4: "Granny is good." S4 and S1 are done and in `next`; please match S2, S3, S5, S6 and the wedding family to them.** The first note was: Sam: "Why is there a Muslim woman at the seder? I think you took Morocco too far." He's right, and Claude 1 should have seen it. Her scarf goes round her chin and neck, which is a hijab. She's a Jewish grandmother from Casablanca who has lived in Cape Town for fifty years.
+   - **Her head:** a plum silk scarf tied **at the back of her neck**, with soft silver hair showing at the front. Her ears, small gold earrings, chin and neck are all uncovered.
+   - **Her clothes:** a cream blouse with a cardigan, and pearls. Embroidery only on the cuffs.
+   - **The room, a little less Morocco:** keep the lantern and the tiles. Take away the wall hanging and the big brass tray, and put two framed family photographs in their place.
+   - Change only this. Everyone else, the table, the leaning and the light stay exactly as they are. **S4 first,** so that Sam can see her, then S1, S2 (without the rice and beans, as below), S3, S5, S6 and `originals/wedding-family-formal.png`.
+0b. **Hair that lasts: two sheets of heads.** Sam's family want the hairstyle they choose on Lag BaOmer to stay. Take your three styles for each person from `originals/lag-baomer-haircuts.png` and paint **only the head and neck**, no clothes, on green. Three columns for the styles, three rows for the angles, every head the same size with the neck at the same place:
+   - **Row 1, from the side,** facing right, like `art/w_a3.webp` and `art/m_a3.webp`.
+   - **Row 2, looking down at a book,** three-quarters to the right, like `art/w_read.webp` and `art/m_read.webp`.
+   - **Row 3, from behind,** like `art/km0s_x.webp` for Daniel, without tefillin, and the same angle for Rachel.
+   Daniel keeps his blue kippah. Save them as `originals/hair-rachel.png` and `originals/hair-daniel.png`.
+1. **Purim costumes.** Sam wants the morning of Purim to start in the flat, with a costume to put on. Daniel and Rachel standing, exactly the pose, size and faces of `art/m_stand.webp` and `art/w_stand.webp`, on green, in three costumes each. Daniel: King Achashverosh in a paper crown and a curtain for a cloak; a lion with a woolly mane; a postman delivering mishloach manot. Rachel: Queen Esther in a gold crown and a long robe; a protea, with petals round her face; a chef with a tall hat. Home-made and cheerful, modest as always. Save them as `originals/purim-daniel.png` and `originals/purim-rachel.png`.
+2. **Things to buy in the Judaica shop,** one sheet on green, twelve separate things seen from the front: a two-handled washing cup, a pair of silver candlesticks, a box of Shabbat candles, a Kiddush cup, a challah cover, a havdalah candle, a spice box, a tzedakah box, a mezuzah case, a siddur, a pair of white tablecloths tied with ribbon, and a small wooden Chanukiyah with eight lights in a row and one apart. No writing. Save it as `originals/judaica-things.png`.
+3. **S2 again, with one change:** no bowls of rice and beans on the table. They come out with the meal, in S5. Everything else stays exactly the same.
+4. **The siddur's cover:** the two gold ornaments look like a fleur-de-lis. Please make them small vine leaves.
+

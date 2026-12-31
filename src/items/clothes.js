@@ -15,7 +15,7 @@ async function dye(w,out,only){for(const o of out==null?Object.keys(CLOTHES[w]):
  await Promise.all(POSES[w].filter(k=>!only||only.some(q=>k.endsWith(q))).map(k=>DYED[k+o]=DYED[k+o]||(async()=>{try{
   const[cv,x,im]=await pixels(k),[,,mk]=await pixels('mk_'+k),d=im.data,m=mk.data,W=cv.width,H=cv.height,face=k.startsWith('face');let top=H,bot=0,sum=0,n=0;
   for(let i=3;i<d.length;i+=4)if(m[i]>128){const y=(i>>2)/W|0;if(y<top)top=y;if(y>bot)bot=y;sum+=d[i-3]*.3+d[i-2]*.59+d[i-1]*.11;n++}
-  const avg=sum/n,tall=face?H*3.3:/^k..[bcs]$/.test(k)?H*1.75:H;let cx=0,cn=0;
+  const avg=sum/n,tall=face?H*3.3:/^k..[bcs](_x)?$/.test(k)?H*1.75:H;let cx=0,cn=0;
   if(C.k)for(let y=top;y<top+tall*.02;y++)for(let q=0;q<W;q++)if(m[(y*W+q)*4+3]>128){cx+=q;cn++}cx/=cn||1;
   for(let i=0;i<d.length;i+=4){let a=m[i+3]/255;if(!a)continue;const p=i>>2,X=p%W,Y=p/W|0;
    if(C.t){for(let q=0;q<3;q++)d[i+q]*=1-a+a*C.t[q];continue}

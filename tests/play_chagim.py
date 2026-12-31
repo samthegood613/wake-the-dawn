@@ -28,7 +28,7 @@ def run(b,who,w,h):# the puppet show has its own test, play_television.py
     ok(not pg.query_selector('[data-go]'),'carry on before anything has begun');sh('first')
     r=pg.evaluate("()=>{const a=document.querySelector('[data-yr]').getBoundingClientRect(),h=document.querySelector('#title h1');return[a.bottom,innerHeight,h.scrollWidth-h.clientWidth]}");ok(r[0]<=r[1]-20 and r[2]<=0,f'the opening page does not fit {r}')
     pg.click('[data-yr]');sh('daily');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');sh('chagim')
-    ok(pg.eval_on_selector_all('[data-y]','b=>b.map(q=>q.dataset.y).join()')=='rosh,chan,purim,cham,seder,omer,shav','not in the order of the year')
+    ok(pg.eval_on_selector_all('[data-y]','b=>b.map(q=>q.dataset.y).join()')=='rosh,kip,chan,purim,cham,seder,omer,shav','not in the order of the year')
     # ---- Chanukah
     pg.click('[data-y=chan]');learn();sh('which')
     def night(k,shots=False):
@@ -69,7 +69,7 @@ def run(b,who,w,h):# the puppet show has its own test, play_television.py
     v('food');pg.wait_for_selector('.prc');z=lambda k:pg.click(f'.prc [data-k={k}]');go=lambda:(pg.click('#panel [data-go]'),pg.wait_for_timeout(200));z('ham');go();ok('two kinds' in cap(),'one food: '+cap());z('spud');go();ok('cook' in cap(),'raw: '+cap());z('spud');z('scarf');go();ok('food' in cap(),'scarf: '+cap());z('scarf');z('apple');sh('parcel');go()
     sh('noa');v('ok');sh('noa_glad');v('ok');v('poor');v('one');pg.wait_for_timeout(200);ok('two people' in cap(),'one gift: '+cap());v('wk');v('two');sh('gifts');v('ok');pg.wait_for_timeout(1500);v('ok');sh('table');v('eat');v('wash');say();T=lambda k:(pg.wait_for_selector(f'#shul .tp[data-g="{k}"]',state='attached'),pg.wait_for_timeout(200),pg.locator(f'#shul .tp[data-g="{k}"]').dispatch_event('click'));pg.wait_for_selector('.plt');sh('empty_plate');T('chick');T('ham');T('beet');pg.wait_for_timeout(300);ok('beetroot' in pg.get_attribute('.plt','aria-label'),'my plate');T('carrot');pg.wait_for_timeout(300);sh('plate');v('x');v('h');pg.wait_for_timeout(200);ok('our Hallel' in cap(),'hallel: '+cap());v('a');say('hanissim');pg.wait_for_selector('#panel [data-b]');ok('hamantaschen and an apple' in pan() and 'chicken, beetroot and carrots' in pan(),'end: '+pan());sh('purim_end');pg.click('#panel [data-b]');pg.wait_for_timeout(400)
     # ---- the night before Pesach
-    again('cham');learn();sh('sell');v('h');pg.wait_for_timeout(200);ok('own' in cap(),'hide: '+cap());v('p' if who=='w' else 's');pg.wait_for_selector('[data-v=ok]');sh('whisky');v('ok');pg.wait_for_selector('[data-v=candle]');sh('with');v('candle' if who=='w' else 'torch');v('l');v('b');say('biur')
+    again('cham');learn();v('no');sh('sell');v('h');pg.wait_for_timeout(200);ok('own' in cap(),'hide: '+cap());v('p' if who=='w' else 's');pg.wait_for_selector('[data-v=ok]');sh('whisky');v('ok');pg.wait_for_selector('[data-v=candle]');sh('with');v('candle' if who=='w' else 'torch');v('l');v('b');say('biur')
     IT={'kit':[(672,462),(352,662),(946,284),(1075,478)],'living':[(150,500),(566,684),(885,470)],'bed':[(252,524),(738,372)]}
     for r,its in IT.items():
         pg.wait_for_selector('#shul #th',state='attached');pg.wait_for_timeout(400);sh(r)

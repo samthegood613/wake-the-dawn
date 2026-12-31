@@ -86,3 +86,6 @@ Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`
 - The Rabbi's shiur (`src/items/shiur-with-the-rabbi.js`, `shiurAt(who, tale)`): six books land on an empty table, in order, and answer a question about a kettle. `ROAD6` holds the books. It teaches the topic `road`, which can be shared as a dvar Torah. In the story it waits after tea. Pictures from `tools/prep40.py`, test `tests/play_shiur.py`.
 - The Chanukah show (`jugShow` in `src/items/television.js`) is offered once each time the game is opened, late in the afternoon, before I light. `PUPPET` can hold a height and a foot for each puppet. `card(2)` is night without a moon.
 - The bookcase in shul is `src/items/shul-bookcase.js` (`SHULB`). To add a book, add a row there and its `DV` lines. `TOPIC` looks on both shelves.
+- The Pesach show (`basketShow` in `src/items/television.js`) is offered once each time the game is opened, on the afternoon before the search for chametz.
+- The second shiur is `src/items/shiur-what-kind.js`, topic `kinds` in the Chumash, story chapter `kinds` after `shiur`. `fit6()` in `shiur-with-the-rabbi.js` works out where the Rabbi sits on any screen.
+- **Yom Kippur** is `src/items/yom-kippur.js`, `YEAR.kip`, tested by `tests/play_kippur.py`. `machzor()` shows a page for as long as I like, and `saying()` is a line the whole shul repeats.

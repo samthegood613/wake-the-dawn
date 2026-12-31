@@ -2,7 +2,7 @@ import sys,os,json
 from playwright.sync_api import sync_playwright
 # plays the two doors: python3 tests/play_doors.py m,390,780 w,320,568
 # The story must be exactly where it was after any practice, for both people. Prints ERRORS [] if all is well
-DAY='mon tue food stir mez dvar tea gossip supper fund davened shiur visit kel shop mine work desk'.split()
+DAY='mon tue food stir mez dvar tea gossip supper fund davened shiur kinds visit kel shop mine work desk'.split()
 def run(b,who,W,H):
     pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(15000);E=[];pg.on('pageerror',lambda e:E.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0]
     oth='mw'[who=='m'];url='file://'+os.path.abspath('index.html')
@@ -19,7 +19,7 @@ def run(b,who,W,H):
     ok(pg.locator('[data-c1],[data-late]').count()==len(DAY)+1,'a chapter is missing');sh('daily')
     for k in DAY:
         pg.click(f'[data-c1={k}]');pg.wait_for_timeout(1300);ok(not pg.is_visible('#title'),k+' does not open');ok(pg.inner_text('#cap')!='' or not pg.is_visible('#cap'),k+': an empty caption');menu();pg.wait_for_selector('[data-tb=day]')
-    ok(story()==s0,'practice wrote to the story: '+story());pg.click('[data-tb=year]');sh('year');ok(pg.locator('[data-y]').count()==7,'the year');pg.click('[data-bk]');ok(not pg.query_selector('[data-go]'),'practice counts as beginning')
+    ok(story()==s0,'practice wrote to the story: '+story());pg.click('[data-tb=year]');sh('year');ok(pg.locator('[data-y]').count()==8,'the year');pg.click('[data-bk]');ok(not pg.query_selector('[data-go]'),'practice counts as beginning')
     # my own Monday, stopped half way; then the other person's story; then practice; and mine is still there
     pg.click(f'#who [data-w={who}]');pg.wait_for_selector('#panel .btn');pg.evaluate("w=>{const s=JSON.parse(localStorage.dawn_save5);s.f.modeh=1;s.t=402;localStorage.dawn_save5=JSON.stringify(s)}",who) if pg.evaluate("localStorage.dawn_save5&&localStorage.dawn_save5!=='null'") else pg.evaluate("w=>localStorage.setItem('dawn_save5',JSON.stringify({who:w,day:1,cup:false,f:{modeh:1},x:430,pose:'lie',log:{},help:[],got:[],L:.2,t:402}))",who)
     pg.reload();pg.wait_for_selector('[data-go]');ok('where I stopped' in pg.inner_text('[data-go]'),'no place kept');mine=pg.evaluate('localStorage.dawn_save5');sh('stopped')
@@ -32,7 +32,7 @@ def run(b,who,W,H):
     pg.click('[data-nx1]');pg.wait_for_selector('.page');ok(pg.evaluate(f"localStorage.getItem('dawn_story_{who}')") is None,'lived before the end');menu();pg.wait_for_selector('[data-go]');ok('Ezra' in pg.inner_text('[data-go]'),'the seder is still next')
     pg.evaluate("w=>{localStorage.setItem('dawn_story_'+w,'[\"seder\"]');localStorage.setItem('dawn_learnt_'+w,'[\"shav\"]')}",who);pg.reload();pg.click('[data-go]');ok('Shavuot' in pg.inner_text('[data-nx1]'),'after the seder');pg.click('[data-nx1]')
     v=lambda k:(pg.wait_for_selector(f'[data-v={k}]'),pg.wait_for_timeout(250),pg.click(f'[data-v={k}]'));nx=lambda:(pg.wait_for_selector('#panel [data-n]'),pg.wait_for_timeout(250),pg.click('#panel [data-n]'))
-    v('ok');v('ruth');nx();v('k');v('ok');v('bed')
+    v('ok');pg.wait_for_timeout(300);v('ok');v('ruth');nx();v('k');v('ok');v('bed')
     for _ in range(12):
         if pg.query_selector('#panel [data-on]'):break
         if pg.query_selector('#panel [data-v=ok]'):pg.click('#panel [data-v=ok]')

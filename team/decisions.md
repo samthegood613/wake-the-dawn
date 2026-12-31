@@ -182,6 +182,14 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 - **What Noa looks like.** Gemini painted some versions for Sam, and he is choosing between those. "I think more classically Jewish in appearance is easier than the racial diversity which could just be distracting in this context, although we could definitely bring that in a little bit in the community crowd scenes like Shavuot in shul."
 - **Noa is chosen.** Of four made with Gemini: "Far left, what do you say?" Claude agreed. She is in `originals/noa.png`: tall, a long face, dark wavy hair half tied back, gold hoops, a mustard cardigan, a white blouse and a green skirt.
 
+## ChatGPT, Shavuot, Rosh Hashanah and the shul · 31 December
+- ChatGPT does pictures only for now (option A). "We'll resume red team when it can but my other Claude on fable can play this and other roles for now."
+- Shavuot: "I also don't want it to be busy work, should actually be teaching me something about shavuot."
+- Rosh Hashanah: "the men are wearing Tefillin and the shofar sounds are not right... Also it's quite short and limited. We could have the simanim, the structure of the Mussaf Amida and more." If no real shofar can be found, he'll record one.
+- "Shul should be packed on Rosh Hashana and Yom Kippur."
+- "Should be two pews on each side with a corridor between and they go up right close to the mechitza."
+- "On both the men and women's sides there's far too much conformity in dress."
+
 ## The shiur · 31 December
 - "No mechitza for the shiur."
 
@@ -218,3 +226,17 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 - Wander: "Yes." It comes after the haircuts and Purim.
 - Real hechsherim on the packets: "Can we do cartoon versions of their logos? This will be most helpful. Ultimately that's definitely what we want."
 - The Rabbi: "For my clothes, can we make the trousers still formal but more contrasting?… Top half is great."
+- "Yes my kashrut guide has plus the actual logos. UOS will be delighted for us to use." So the real marks may go in every version, in our own watercolour style.
+
+## Hair that lasts · 31 December
+- "How do we deal with hair and beard persistence?… will want the chosen hairstyle to continue for some time at least."
+- "Only change hair at the hairdresser. We can have the same dynamic after Tisha B'Av. We'll do something for 3 weeks. Also the option of a haircut before Pesach, shavuot, Rosh Hashana and Sukkot."
+- "Also we must do something for fast days."
+- "No to haircut as an isolated chapter. It must either be part of Omer or in wander and even then we must think of educational stuff. Barber asked Daniel if he'd like him to use a blade."
+
+## Ezra's grandmother · 31 December
+- "Why is there a Muslim woman at the seder? I think you took Morocco too far"
+- On the corrected grandmother (`originals/seder-s4-story.png`): "Granny is good."
+
+## The Rabbi's new picture · 31 December
+- "New me with light pants still coming." So he goes in once the light trousers are painted.
