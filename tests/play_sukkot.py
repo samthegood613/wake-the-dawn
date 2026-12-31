@@ -69,7 +69,7 @@ def run(b,who,W,H):
     else:till('brought my etrog');sh('shul');v('ok')
     till('Which hand');sh('hands');v('l');ok('right hand' in cap(),'hand: '+cap());v('r');v('away');ok('towards me' in cap(),'spine: '+cap());v('me')
     till('How do I hold it');sh('held');v('up');ok('upside down' in cap(),'up: '+cap());v('down');sh('down');v('ok');nx();v('ok')
-    pg.wait_for_selector('[data-w6]');sh('wave');press('[data-w6=n]');ok('East comes next' in pan(),'order: '+pan())
+    pg.wait_for_selector('[data-w6]');sh('wave');ok('I face north' in cap(),'facing: '+cap());press('[data-w6=n]');ok('East comes next' in pan(),'order: '+pan())
     for k in'eswnud':
         pg.wait_for_selector(f'[data-w6={k}]:not([disabled])');pg.click(f'[data-w6={k}]')
         pg.wait_for_timeout(100)

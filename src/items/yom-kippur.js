@@ -45,6 +45,7 @@ function kippur(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='w
  await okay(q==='show'?`“Thank you,” ${she} whispers.`:`${she[0].toUpperCase()+she.slice(1)} moves closer, and we follow together.`,'','Stay for Ma’ariv');if(gone())return;
  await fade(630,()=>shul5(0,1));if(gone())return;
  await okay('In the morning we’re back. In every Amidah we say vidui, the confession.','I say it quietly. It’s between me and Hashem.','Sit down');if(gone())return;
+ await yizkor('kip',fade,gone,()=>shul5(0));if(gone())return;
  await fade(990,()=>shul5(.06));if(gone())return;
  q=await pickOne('It’s late afternoon, and we read the book of Yonah. Hashem sends him to a city that has gone wrong. What would I have done?','',[['go','Gone straight away'],['run','Wanted to run away']]);if(gone())return;
  await okay(q==='run'?'So did Yonah. He got on a ship going the other way.':'Yonah didn’t. He got on a ship going the other way.','In the end he went, and the people listened to him.','What happened to them?');if(gone())return;
@@ -58,6 +59,13 @@ function kippur(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='w
  await okay('“Leshanah haba’ah biYerushalayim!” Next year in Jerusalem.','','Sit here a little longer');if(gone())return;shul5(.42);
  cap('','');await wait(2600);if(gone())return;
  yearEnd('After Yom Kippur',['I told Noa what I was sorry for, and I listened to her.','I heard Kol Nidrei, Yonah and Ne’ilah, and the last shofar.','Next time we put the chairs away, I’ll stay. And tonight I can start on the sukkah.'],'Go back to the day before',kippur)})()}
+/* Yizkor. Sam: it's said on Yom Kippur, the second day of Shavuot, Shemini Atzeret and the last day of Pesach. In his community those whose parents
+   are both living step outside. None of the prayer's words are here. to(t,fn) fades to a new picture; back puts me inside again */
+async function yizkor(k,to,gone,back){
+ await until(k,'The Rabbi announces Yizkor. In our shul, those whose parents are both living step outside, and the others stay.','Mom and Dad are both living. What do I do?',shuffle([['out','Step outside'],['in','Stay in my seat']]),'out',{in:'My parents are both living, so in our shul I step outside until it’s over.'});if(gone())return;
+ await to(S.t,()=>{const n=S.who+'_stand',[w,h]=META[n];view('out',600,pic(n,600-150*w/h,440,300*w/h,300))});if(gone())return;
+ await okay('From outside I hear the shul go quiet.','I wait until it’s over.','Go back in');if(gone())return;
+ await to(S.t,back)}
 /* the whole shul says a line again and again, and each tap is one of them */
 const saying=(c,he,tr,n,gone)=>new Promise(f=>{let i=0;cap(c,'');panel(`<div class="page" style="--c:#59636f"><p class="he">${he}</p><p class="tr">${tr}</p></div><div class="dots7" aria-hidden="true">${'<i></i>'.repeat(n)}</div><button class="btn" data-n>Say it with everyone</button>`,0);document.body.className='pan sh';shulFit();
  on('[data-n]',async b=>{if(b.disabled||gone())return;b.disabled=true;$$('#panel .dots7 i')[i++].className='on';A.tone(165+i*6,.7,.09,0,'triangle');A.tone(247+i*9,.7,.05,.02,'triangle');await wait(620);if(gone())return;if(i<n){b.disabled=false;return}$('#panel').innerHTML='';f()})});

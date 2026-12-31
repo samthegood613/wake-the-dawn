@@ -18,12 +18,14 @@ const COMING=[
 /* Yom Tov outside Israel: month and days */
 const YOMTOV={7:[1,2,10,15,16,22,23],1:[15,16,21,22],3:[6,7]};
 const NUMW=['','one','two','three','four','five','six','seven','eight','nine','ten'],ORDW=['','first','second','third','fourth','fifth','sixth','seventh','eighth'];
+/* When 9 Av is Shabbat the fast is on Sunday, the 10th. n counts days from a Thursday, so Shabbat is n%7===2 */
+const fastDay=(h,m,n)=>m!==5?h.d:h.d===9&&n%7===2?0:h.d===10&&(n-1)%7===2?9:h.d;
 /* e is how many days until the evening it begins */
 const inTime=e=>e===0?'begins this evening':e===1?'begins tomorrow evening':e<=10?`is in ${NUMW[e]} days`:e<=17?`is in ${e===14?'':'about '}two weeks`:`is in ${e===21?'':'about '}three weeks`;
 function comingUp(n=capeMorning()){
  const now=hebrew(n);if((YOMTOV[now.m]||[]).includes(now.d))return null;
  for(let i=-6;i<=22;i++){
-  const h=hebrew(n+i),m=h.m===13?12:h.m===12&&h.L?0:h.m,c=COMING.find(q=>q.d===h.d&&q.m===m);
+  const h=hebrew(n+i),m=h.m===13?12:h.m===12&&h.L?0:h.m,d=fastDay(h,m,n+i),c=COMING.find(q=>q.d===d&&q.m===m);
   if(!c)continue;
   /* the later nights of Chanukah */
   if(i<1){if(c.nights&&2-i<=c.nights)return{k:c.k,t:`This evening is the ${ORDW[2-i]} night of ${c.n}`,and:''};continue}

@@ -214,10 +214,10 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
   await okay('I stand, with the etrog upside down.','It’s the first day, so Shehecheyanu comes too.','Say the bracha');if(gone())return;
   cap('');await sayIt('lulav1');if(gone())return;show({bunch:1,etrog:1,flip:1});
   await okay('Now I bring the two together.','','Turn the etrog over');if(gone())return;A.good(2);put_(held({bunch:1,etrog:1}));
-  /* six directions, three shakes each. Drawn as if I face east, so south is on my right */
-  const DIR=[['e','East'],['s','South'],['w','West'],['n','North'],['u','Up'],['d','Down']],TILT={e:'translate(70 120) scale(.82)',s:'rotate(32 420 500)',w:'translate(-84 -90) scale(1.18)',n:'rotate(-32 420 500)',u:'translate(0 -70)',d:'rotate(148 420 400)'};
+  /* six directions, three shakes each. Sam: I face north, so east is on my right and south is behind me */
+  const DIR=[['e','East'],['s','South'],['w','West'],['n','North'],['u','Up'],['d','Down']],TILT={n:'translate(70 120) scale(.82)',e:'rotate(32 420 500)',s:'translate(-84 -90) scale(1.18)',w:'rotate(-32 420 500)',u:'translate(0 -70)',d:'rotate(148 420 400)'};
   show({bunch:1,etrog:1},[60,60,500,510]);
-  q=await sheet('Now I wave, three times in each of six directions.',`<p class="und" role="status">Which way first?<small>East, south, west, north, up, down.</small></p><div class="list duo sm6" style="grid-template-columns:repeat(3,1fr)">${DIR.map(([k,t])=>`<button class="btn alt" data-w6="${k}">${t}</button>`).join('')}</div>`,f=>{let n=0,busy6=0;on('[data-w6]',async b=>{const k=b.dataset.w6;if(busy6||b.disabled)return;
+  q=await sheet('I face north. Now I wave, three times in each of six directions.',`<p class="und" role="status">Which way first?<small>East, south, west, north, up, down.</small></p><div class="list duo sm6" style="grid-template-columns:repeat(3,1fr)">${DIR.map(([k,t])=>`<button class="btn alt" data-w6="${k}">${t}</button>`).join('')}</div>`,f=>{let n=0,busy6=0;on('[data-w6]',async b=>{const k=b.dataset.w6;if(busy6||b.disabled)return;
     if(k!==DIR[n][0]){A.no();helped('suk');$('#panel .und').innerHTML=`${DIR[n][1]} comes next.<small>East, south, west, north, up, down. That’s one order. Customs differ.</small>`;return}
     busy6=1;for(let i=0;i<3;i++){put_(held({bunch:1,etrog:1,t:TILT[k]}));A.noise(2600,.16,.05,0,.7);await wait(150);if(gone())return;put_(held({bunch:1,etrog:1}));await wait(130);if(gone())return}
     b.disabled=true;n++;busy6=0;$('#panel .und').innerHTML=n<6?`${DIR[n-1][1]}. Three times.<small>Which way next?</small>`:'All six.<small>Some go another way round. Customs differ.</small>';if(n===6){A.good(4);await wait(900);f('ok')}})});if(gone())return;
