@@ -550,3 +550,4 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - "In chapter mode, we need a way to know that we've finished each chapter"
 - "Lashon hara halachot moved to a regular learning slot, self study or a shiur with the rabbi sometime."
 - "Don't need touch the mezuzah and kiss fingers text every time, only the first time. After that it just happens."
+- Megan repainted so she does not look like Rachel: "Yes".
