@@ -10,7 +10,7 @@
 
 The seder, the map, the Judaica shop, the kiddush table, the covers, the people from behind and the wedding guests are all in `next`. S3 is right: everyone leans to their left, with the cup in the right hand.
 
-## The order to paint in (Editor, 31 December, 09:30)
+## The order to paint in (Editor, 31 December, 09:00)
 
 The list below grew as chapters were built, so its numbers are not the order, and three numbers are used twice. **Paint in this order.** Each line names the item by its title. Inside an item, paint its letters in order, and stop an item after the letters marked here if your usage is short: the rest can wait.
 

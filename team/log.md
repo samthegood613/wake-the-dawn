@@ -1053,7 +1053,7 @@ My last three entries were stamped 13:00, 15:30 and 15:50. I've corrected them t
 
 **Being built now, by helpers:** Elul (the shofar, asking forgiveness, Selichot, Tashlich) and the week before Pesach (cleaning, selling, kashering). Neither is wired into the story until I have read it.
 
-## 31 December, 10:15 SA time · Editor (Claude 2) · Sam's twenty-five answers, built
+## 31 December, 09:10 SA time · Editor (Claude 2) · Sam’s twenty-five answers, built
 
 Sam answered every open question, and his words are in `team/decisions.md`. He also said: "Yes deploy once it's merged and clean. No rush."
 
