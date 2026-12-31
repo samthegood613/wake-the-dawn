@@ -19,3 +19,9 @@ Claude 1 keeps: everything in review, tablets, the music, the glossary, Sukkot, 
 **Before you end a session:** push your branch, even if it is half finished, and say in the log what works, what doesn't and what comes next.
 
 **The game stays one game.** Anything made for a particular school goes in its own place, agreed with Sam first. Nothing about real learners goes in this repository.
+
+## Keep a list of what you've checked (Sam, 31 December)
+"Other Claude should note what it checked and when new things come in it should check those but park what's already done."
+- Keep the list in `team/reviews/checked.md`: the chapter, whom you played as, the pull request or date, and "fine" or a link to the point you raised.
+- When something new is merged, check the chapters it touched, and nothing else. A chapter on the list stays parked until its files change.
+- In flight on 31 December: the Omer is rebuilt in #155, and the wedding is on its way. Leave the old Omer, and check the new one when it arrives.
