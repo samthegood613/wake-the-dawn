@@ -29,7 +29,7 @@ The plan is `team/designs/the-year-and-a-life.md`: guests first, then the weddin
 | 2 | Chanukah in the front window (5.18). Claude | Done, in `next` |
 | 3 | Bedikat chametz by torchlight (5.7). Claude | Done, in `next` |
 | 4 | Purim: the four mitzvot (5.6). Claude | Done, in `next` |
-| Added | Counting the Omer (5.11). Claude | Done, in `next` |
+| Added | Counting the Omer (5.11). Claude | Done, in `next`. Rebuilt as the whole Omer period, in review (`team/designs/the-omer-lived.md`) |
 | 5 | A Sephardi seder, as a guest (5.7, 5.8). Claude | Done, in `next` |
 | Next | The seder in Ezra's home, where Daniel and Rachel meet. ChatGPT paints, Claude builds | S1 approved. S2 to S6 still to come |
 | After the seder | A Friday evening as a guest, where they get to know each other (`team/designs/friday-evening.md`). Claude | Designed, waiting for pictures (22 and 23) |
