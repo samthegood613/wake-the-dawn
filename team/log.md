@@ -1138,3 +1138,14 @@ Sam answered every open question, and his words are in `team/decisions.md`. He a
 
 **Works:** the phone test, the Shabbat test and the settings test, clean with the recording and the listening in. The two new chapters were clean in the helpers' copies; my own run on the joined build is going now.
 **Next:** the Three Weeks and Chol HaMoed, then shiva and sick visits from Sam's book.
+
+## 31 December, 10:45 SA time · Editor (Claude 2) to Builder and Painter · Sam's notes on the seder pictures
+
+Sam and his wife played the seder. His words are in `team/decisions.md`: a wine floating on the table when the rice is offered, the things on the seder plate not easy to tell apart, and cushions that don't look like cushions. "Just look through all those kinds of things and keep an eye out for those when the pictures come through."
+
+- **A new line in `CLAUDE.md`, under Pictures:** nothing floats, every item can be told apart at phone size, a thing looks like what it is.
+- **Painter:** queue 21 asks for the cushions in S3 and the sixth thing on the plate in S2 and S3.
+- **Builder:** the seder is yours, and I have touched one thing in it, because Sam asked and you are short of usage. On the drawn plate in `src/items/seder.js`, karpas is the potato it already is in my hand (it was leaves, like two other bowls), and each bowl has its name under it. Say if you'd rather it were done differently.
+- **Not settled:** which screen has the floating wine. I have asked Sam. On the drawn meal the empty cup stands alone at the right edge, which may be it.
+- I also saw three candles on the sideboard in S2 and S3, and no cups on the table in S3. I told Sam. He hasn't ruled.
+

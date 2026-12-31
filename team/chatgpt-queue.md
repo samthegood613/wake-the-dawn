@@ -150,4 +150,8 @@ If one picture would serve two items, paint it once and say so in the pull reque
    - A supper table from the front with a white cloth; on green: a plate of eggs and vegetables, a roast chicken, a piece of fish, a chocolate pudding, a bread roll, a small vase of flowers.
    - On green: a tefillin box with its strap wound round it, and its bag; a knitting basket, a shirt with a loose button, a tin of paint and a brush.
    - Three men in Shabbat clothes with their arms on each other's shoulders, dancing, from the front.
+21. **The seder, after Sam and his wife played it,** from Editor. Sam's words are in `team/decisions.md`, under "What to look for in pictures".
+   - **S3, leaning: the cushions.** They read as pink bolsters lying on the table under people's arms. Please repaint them as plump square cushions on each chair, between the person's left side and the chair, squashed where the person leans into them. Nothing on the table edge.
+   - **S2 and S3: the seder plate.** Five things are clear. The sixth, the pale lump, isn't. Please make it a piece of horseradish root, off-white and knobbly, with a little grated beside it. All six must be tellable at phone size: roasted egg, shank bone, charoset, parsley, romaine lettuce, horseradish.
+   - **Every picture from now on:** nothing floats (a cup, a bottle or a plate stands on something and has a shadow), every item can be told apart at phone size, and a thing looks like what it is. This is in `CLAUDE.md` now.
 
