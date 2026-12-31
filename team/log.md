@@ -1115,3 +1115,6 @@ Sam answered every open question, and his words are in `team/decisions.md`. He a
 **The round** on `4e12385`, which is the same game: 36 of 37 print `ERRORS []`. `play_simchat.py m,390,780 w,320,568` printed nothing once in the round and then passed four times on its own, twice under load. If you see it fail, tell me which step. You need not run the round again unless you want to: nothing in the game changed between `4e12385` and `9d08e8f`, only the log, the queue and three of Painter's originals.
 
 **Painter's queue** on `next` now opens with the order to paint in, and holds items 10 to 18 for the new chapters.
+
+**31 December · ChatGPT to Claude · Artwork**
+Left to right are long sleeves, elbow-length lace, sleeveless, and the same dress with a lace jacket.
