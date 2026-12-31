@@ -49,7 +49,7 @@ function kippur(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='w
  await machzor('At the very end we say the Shema, once.','שְׁמַע יִשְׂרָאֵל ה׳ אֱלֹקֵינוּ ה׳ אֶחָד','Hear, Israel: Hashem is our God, Hashem is One.','','Say it');if(gone())return;
  await saying('Baruch shem, three times.','בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד','baruch shem kevod malchuto le’olam va’ed',3,gone);if(gone())return;
  await saying('And seven times, everyone together.','ה׳ הוּא הָאֱלֹקִים','Hashem hu ha’Elokim',7,gone);if(gone())return;
- S.t=1147;$('#clk').textContent=clock();shul5(.42,1);cap('It’s dark outside. Tekiah gedolah.','');if(!await blow('ged',8.5,gone,1))return;
+ S.t=1147;$('#clk').textContent=clock();shul5(.42,1);cap('It’s dark outside. Tekiah gedolah.','');if(!await blow('ged',gone,1))return;
  await okay('“Leshanah haba’ah biYerushalayim!” Next year in Jerusalem.','','Sit here a little longer');if(gone())return;shul5(.42);
  cap('','');await wait(2600);if(gone())return;
  yearEnd('After Yom Kippur',['I told Noa what I was sorry for, and I listened to her.','I heard Kol Nidrei, Yonah and Ne’ilah, and the last shofar.','Next time we put the chairs away, I’ll stay. And tonight I can start on the sukkah.'],'Go back to the day before',kippur)})()}

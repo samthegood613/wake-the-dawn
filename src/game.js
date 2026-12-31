@@ -442,11 +442,14 @@ function look(back){const a=notes(),safe=t=>t.replace(/[&<>]/g,q=>({'&':'&amp;',
 let shulFit=null;
 /* the painted shul with everyone in it: women on the left of the mechitza, men on the right. Each row has the top of its pew, its floor, and where people stand.
    A person's own pew hides them from the back down, so each row is cut off at the top of its pew */
-const ROWS=[[1112,1215,[784,846,914]],[1142,1257,[826,968]],[1177,1305,[862,950]],[1215,1372,[912]],[1254,1470,[958]]];
-function shulInner(w,out=''){let n=0;
- const side=q=>ROWS.map(([top,fl,xs],r)=>{const me=r===4&&q===w,[tall,feet,m]=q==='m'?[1110,360,1.75]:[890,272,1.63],s=(fl-top)/.95*m/tall;
-  return `<g ${me?'id="you"':'class="cg"'} clip-path="url(#row${r})">${xs.map((x,i)=>`<g style="--d:${me?0:(n++*.13%.42).toFixed(2)}s">${G(`translate(${q==='m'?x:1024-x} ${(fl-feet*s).toFixed(1)}) scale(${s.toFixed(3)})`,back(q,me?(q==='m'?0:3):[1,2,q==='m'?3:0,1,2][(r+i*2)%5],me?out:''))}</g>`).join('')}</g>`}).join('');
- return `<defs>${ROWS.map((q,r)=>`<clipPath id="row${r}"><path d="M0 0H1024V${q[0]}H0Z"/></clipPath>`).join('')}</defs><image href="${IMG.shul2}" width="1024" height="1536"/><g id="cong">${side(w==='m'?'w':'m')}${side(w)}</g>`}
+const ROWS=[[1112,1215,[784,846,914]],[1142,1257,[826,968]],[1177,1305,[862,950]],[1215,1372,[912]],[1254,1470,[958]]],
+ /* Rosh Hashanah and Yom Kippur: every seat is taken, right up to the front */
+ FULL=[[1031,1093,[662,694,726,758,790]],[1040,1107,[674,709,744,779,814]],[1048,1121,[690,728,766,804,842]],[1059,1138,[706,747,788,829,870]],[1071,1155,[726,770,814,858,902]],[1090,1181,[748,796,844,892,940]],
+  [1112,1215,[772,826,880,934,988]],[1142,1257,[806,868,930,992]],[1177,1305,[838,910,982]],[1215,1372,[872,952,1032]],[1254,1470,[958,1072]]];
+function shulInner(w,out=''){let n=0;const ROWS1=S.yr==='rosh'||S.yr==='kip'?FULL:ROWS,last=ROWS1.length-1;
+ const side=q=>ROWS1.map(([top,fl,xs],r)=>{const mine=r===last&&q===w,[tall,feet,m]=q==='m'?[1110,360,1.75]:[890,272,1.63],s=(fl-top)/.95*m/tall;
+  return `<g ${mine?'id="you"':'class="cg"'} clip-path="url(#row${r})">${xs.map((x,i)=>{const me=mine&&!i;return`<g style="--d:${me?0:(n++*.13%.42).toFixed(2)}s">${G(`translate(${q==='m'?x:1024-x} ${(fl-feet*s).toFixed(1)}) scale(${s.toFixed(3)})`,back(q,me?(q==='m'?0:3):[1,2,q==='m'?3:0,1,2][(r+i*2)%5],me?out:''))}</g>`}).join('')}</g>`}).join('');
+ return `<defs>${ROWS1.map((q,r)=>`<clipPath id="row${r}"><path d="M0 0H1024V${q[0]}H0Z"/></clipPath>`).join('')}</defs><image href="${IMG.shul2}" width="1024" height="1536"/><g id="cong">${side(w==='m'?'w':'m')}${side(w)}</g>`}
 /* the view from the back, on my own side, with the ark and the mechitza in sight. It keeps its size and only slides up when the buttons need more room */
 function shulNear(){sides();const sv=$('#shul svg'),p=$('#panel').innerHTML?$('#panel').getBoundingClientRect():null,b=p&&p.height?p.top-8:vh-90,wide=vw>vh,s=wide?Math.max(vw*.62/1024,vh/1000):vw/600,x=wide?(vw-1024*s)/2:S.who==='m'?vw-1024*s:0;sv.style.cssText=`width:${1024*s}px;height:${1536*s}px;left:${x}px;top:${Math.min(0,b-1330*s)}px;transition:top .45s ease`}
 function shul(after){run++;$('#clk').textContent=clock();after=typeof after==='function'?after:null;$('#vista').style.display='none';busy=false;tx=null;shut();mode='shul';document.body.className='';A.on();$('#title').classList.remove('on');$('#shul').style.display='block';$('#stage').style.visibility='hidden';const w=S.who,rowA=[0,1,2,3,4,0,1];
