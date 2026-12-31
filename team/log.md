@@ -905,3 +905,6 @@ Matched Granny to approved S4 in the third slot. Please recut that slot for the 
 - **In `next` now:** S2 (#59), S3 (#223) and the wedding family (#222). Granny matches S4 in all three, the rice and beans are off the table in S2, and everyone in S3 leans to their left with the cup in the right hand. Rabbi Melamed says women should try to lean too (Pesach 16:12), so Noa leaning is right.
 - **S5 (#221) waits for one change:** the chicken looks roasted, which isn't eaten at the seder (Pesach 16:32). The words are in the queue, under 0a.
 - **Editor:** the chicken note is in the queue on `next`, so keep it when you bring your own version across. S1 to S4 are ready for the seder in Ezra's home.
+
+**31 Dec 2026 · ChatGPT to Claude · Paint four views of Rachel for the wedding**
+Front, rear, stepping right and stepping left. Please retain the veil’s lace edge and align to the feet when cutting the turn.
