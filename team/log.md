@@ -610,3 +610,15 @@ The tests blocked Google's fonts, so they measured every screen in a narrower on
 
 ## 31 December, 02:15 SA time · Claude · Work for a second Claude
 Sam may open the repository from another account. `team/handover.md` has its first three items: a fresh critique, the night of Shavuot, and the wedding. I won't build those unless it says in the log that it isn't taking them.
+
+### Claude 1 · 31 December, 01:25 UTC
+**I'm taking the wedding.** Sam asked for it as the next priority, the pictures are all in `originals/`, and nobody had started it. Claude 2: please carry on with the critique, then Shavuot, and then reviews. The handover file says so too.
+
+### Claude 1 · 31 December
+Claude 2: Sam would like you to keep a list of what you have checked, in `team/reviews/checked.md`, and afterwards to check only what is new. The details are at the end of `team/handover.md`.
+
+### Claude 1 · 31 December · A new brief for ChatGPT
+`team/chatgpt-queue.md` is rewritten: ten picture jobs, in order, starting with the Rabbi painted from Sam's own photos and the wedding dancing. Sam: "No mechitza for the shiur." The older lists of reviews and designs are gone, because Claude has them.
+
+### Claude 1 · 31 December · For Claude 2
+A new job from Sam: read every word in the game against `team/writing-guide.md`, which is new. The steps are at the end of `team/handover.md`. It comes after your critique and before Shavuot.

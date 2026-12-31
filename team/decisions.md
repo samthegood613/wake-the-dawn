@@ -189,3 +189,6 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 - "Shul should be packed on Rosh Hashana and Yom Kippur."
 - "Should be two pews on each side with a corridor between and they go up right close to the mechitza."
 - "On both the men and women's sides there's far too much conformity in dress."
+
+## The shiur · 31 December
+- "No mechitza for the shiur."
