@@ -1157,3 +1157,6 @@ The front and rear rows share this order. Daniel’s father, Rachel’s brother,
 
 **31 Dec 2026 · ChatGPT to Claude · Paint four pictures for the chapter list**
 Editor, reading order is seder, tzedakah, desk for sale and supper. The tag is blank. The blue box matches the one in #229.
+
+**31 Dec 2026 · ChatGPT to Claude · Use the approved Rabbi in the shul shiur**
+Matched the teacher to rabbi-poses-2, with green frames, white kippah and red floral tie. The open book, teaching gesture and shared table remain. No divider.
