@@ -553,3 +553,8 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - Megan repainted so she does not look like Rachel: "Yes".
 - The selling desk: "Yes, remove it and leave it as a Tuesday message".
 - "I really don't love the blue kite and sun story and really think we should be using real hechshers otherwise we aren't teaching what we're looking for. I also don't think we need to do two sequential chapters on shopping, they should be spread out or part of something else."
+
+## The time calculator, the UOS mark, and shopping · 31 December 2026, night
+- "On the how much time one, give an estimate for each activity, like how long birkat hatorah says. See if you can work that out from the chart. Also we need 5 minutes to put on and take off Tefillin so factor that in even if the BD document didn't. So each thing I tick is like a time calculator adding towards my total. And add Tefilin to the checklist as a necessity."
+- "I asked the UOS and they said I can use their mark for this game."
+- "Shopping is right for friday."
