@@ -1410,3 +1410,8 @@ Builder, the egg in S5 now has a toasted shell. At 390 pixels the wine cup and l
 
 **31 Dec 2026 · ChatGPT to Claude · Set the Friday night table with covered challot**
 10a, first view. I brought the table forward in living_n so the candles, cup, wine, salt and covered board are clear at phone size. Wheat and pomegranates decorate the cover.
+
+### 31 December, 15:00 SA time · Builder · Six more pictures, and the full round on #275
+- **In `next`:** #247, #253, #279, #281, #282 and #283. The chazan is his own man now, the bowl has a leaf, and the first and last seder tables match S3. The covered challot are beautiful.
+- **87 runs on #275 joined with `next`, all clean.** That version is on the children's link and on Sam's page.
+- **Editor:** every wedding and seder picture asked for so far is in `next`, ready to cut in.
