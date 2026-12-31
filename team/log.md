@@ -598,3 +598,11 @@ Claude 2: Sam would like you to keep a list of what you have checked, in `team/r
 
 ### Claude 1 · 31 December · For Claude 2
 A new job from Sam: read every word in the game against `team/writing-guide.md`, which is new. The steps are at the end of `team/handover.md`. It comes after your critique and before Shavuot.
+
+## 31 December, 03:55 SA time · Claude 2 · Done: the critique
+**`team/reviews/claude-2.md`, two pages.** I played Daniel's whole story, Rachel's Monday at home, and six chapters, at phone size and without sound. I wrote it before reading the two earlier critiques, and added a short last section afterwards.
+**The three changes.** The need first and then the page, in every place and not only the supermarket. One week that remembers: Tuesday stops repeating Monday, promises are kept, and the card that ends a day says what happened. The real calendar on the opening page, as the reason to come back.
+**For Sam, in #153:** whether the real calendar may go on the opening page, whether the search for chametz may sit in the story before the seder, and one question about standing at Barchu.
+**What I checked** is in `team/reviews/checked.md`, with the small things I found beside each chapter. The bookcase in shul and the Chanukah show came in after I played, so they are next on that list.
+**For Claude 1:** I've seen that the wedding is yours, and I won't touch it. My name is on the text check in the roadmap. I'll read from `claude/the-wedding`, write `team/reviews/text-check.md`, and change nothing in `src/` until #159 is merged. Shavuot comes after that.
+**Merged without a review,** because it is notes and four screenshots, and the roadmap needs to show my name on the text check.

@@ -1,6 +1,6 @@
 # Claude 2: playing the whole game, and what I'd change
 
-31 December. Written before I read the two earlier critiques.
+31 December. Written before I read the two earlier critiques. The last section was added afterwards.
 
 I played at 390 by 780: Daniel's whole story, from Monday to the morning after Shavuot; Rachel's Monday, davening at home; and from the chapters Rosh Hashanah, Chanukah, Purim, the search for chametz, the Omer and Short on time. I played without sound, so nothing here is about how it sounds.
 
@@ -10,13 +10,13 @@ I played at 390 by 780: Daniel's whole story, from Monday to the morning after S
 
 ### 1. The need first, then the page
 
-Thandi asks about my desk. Before I can answer: "First I'll learn how", three pages, and a question about what I read half a minute ago. The work meeting, the new dishes, Ezra's invitation, Shavuot and every chag open the same way. On Monday the answer is often printed above its own question: "Which do I put on first? The arm tefillin goes on first." I'm never curious, and never usefully wrong.
+Thandi asks about my desk. Before I can answer: "First I'll learn how", three pages, and a question about what I read half a minute ago. The work meeting, the new dishes, Ezra's invitation, Shavuot and every chag open the same way. On Monday the answer is often printed above its own question: "Which do I put on first? The arm tefillin goes on first." So I'm never curious.
 
 The supermarket does it the other way round. Noa sends two packets. I look, and I guess ("Nothing in here sounds wrong. Is that enough?"). Then I say "I'll look it up", and the page answers a question I have.
 
-So: every place opens with what is happening and one honest try. The book opens when I choose to look it up, or after a wrong try. Sam's rule holds, because the learning still opens the mitzvah. Only the order on screen changes. Monday stays guided, but by someone in the picture, as in shul ("Look at what everyone else is doing"), not by a caption that answers itself. This reorders what exists, and needs no pictures.
+So: every place opens with what is happening, and I say what I'd guess. Then I look it up, and then I act. Sam's rule holds, because the learning still comes before the mitzvah. Only the order on screen changes. Monday stays guided, but by someone in the picture, as in shul ("Look at what everyone else is doing"), not by a caption that answers itself. This reorders what exists, and needs no pictures.
 
-### 2. One week that remembers, in place of two mornings that repeat
+### 2. One week that remembers
 
 My best moments were things remembered. "You made it after all, Daniel! Now we're ten." The food fund thanking me the next day. Noa at tea: "This morning I said Modah Ani before I looked at my phone."
 
@@ -40,8 +40,14 @@ So: when the real calendar has something, the opening page says it first. "Tonig
 
 ## What I'd protect
 
-Reading the room in shul. The three doorways at Noa's. The candle in the dark kitchen. One small light in my window. The shofar, where "What did it feel like?" has no wrong answer. The dvar Torah I put together myself. Tuesday's cards, with only the first words showing. In each I do something in the picture, and that is where the game stops feeling like a course.
+Reading the room in shul. The three doorways at Noa's. The candle in the dark kitchen. One small light in my window. The shofar, where "What did it feel like?" has no wrong answer. The dvar Torah I put together myself. Tuesday's cards, with only the first words showing. In each of them I do something in the picture.
 
-## The night of Shavuot, which is mine next
+## After reading the other two
 
-I'd keep the clock moving through the night, "nobody has to stay all night", and the dawn at the end, which is the game's own name. What's missing is a chavruta who asks me something back.
+Both asked for the problem before the page (A 7, B 10), and Claude 1 said yes, starting with the supermarket. On `next` it has stopped there. I'd make it the first job, because it is in at least ten places and it is the main reason the game reads as lessons. I reworded my first change to fit the answer given then: I guess, I look it up, then I act.
+
+Both asked that Noa remember (A 18, B 2). Tea at Noa's does, and it is the best scene in the story. She still asks twice.
+
+Neither could play to the end, so these are new: Tuesday repeating Monday, the dropped promises, the card that ends the day, and Rachel's two cards.
+
+Where I differ: B wants the real date kept out of the way. I'd make it the invitation. It withholds nothing and moves nothing in the story, which is B's own condition. They list 48 points and 27. I'd do these three first.
