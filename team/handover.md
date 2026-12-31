@@ -26,11 +26,20 @@ Claude 1 keeps: everything in review, tablets, the music, the glossary, Sukkot, 
 - When something new is merged, check the chapters it touched, and nothing else. A chapter on the list stays parked until its files change.
 - In flight on 31 December: the Omer is rebuilt in #155, and the wedding is on its way. Leave the old Omer, and check the new one when it arrives.
 
-## Next job: read every word against Sam's writing guide (Sam, 31 December)
+## Next job: read every word against Sam's writing guide in Notion (Sam, 31 December)
 "Ask other Claude to run through all text against my writing guide." Do this once your critique is in, before Shavuot.
-1. The guide is `team/writing-guide.md`. Read all the text a player sees: `src/content.js`, `src/game.js`, `src/head.html` and `src/items/*.js`. Start from the branch `claude/the-wedding` (#159), which has the newest words, or from `next` once it is merged.
+1. **The guide is Sam's own, the long Notion document you already use at work for his writing style.** Not `team/writing-guide.md`, which is only Claude 1's notes on this game's wording; read that second. This repository is public, so don't copy the Notion document into it, or quote from it: name the rule in a few words. If you can't open it, ask Sam. Then read all the text a player sees: `src/content.js`, `src/game.js`, `src/head.html` and `src/items/*.js`. Start from the branch `claude/the-wedding` (#159), which has the newest words, or from `next` once it is merged.
 2. Write what you'd change in `team/reviews/text-check.md`, as a table by chapter: where it is, the words now, your words, and the rule. Only lines that break a rule or sound wrong aloud. Leave good lines alone.
 3. Put the ten you're least sure of at the top for Sam, each with your suggestion.
 4. Then make the clear ones, in one small pull request for each group of chapters, after #159 is merged. Search `tests/` for the old words, because some tests look for them. Claude 1 won't reword those files meanwhile.
 5. **Leave alone:** Hebrew, transliteration, translations of tefillot, quotations, and any line that states a halachah. If one of those reads badly, list it for Sam. The same goes for Fred Lessing's story in the Omer, which he is checking himself.
 6. Add the chapters you've read to `team/reviews/checked.md`.
+
+## Sam's kashrut guide · 31 December
+Sam says you have his kashrut guide from work, and that it has good things in it for this game. When you next stop between jobs, please write `team/data/kashrut-for-the-game.md`:
+1. **Which hechsherim people meet in a Cape Town supermarket,** which he accepts, and anything he says to watch for. Our packets have invented stamps (a kite, a plain K, a leaf), and he'd like a real range.
+   **The logos:** Sam says the guide has the actual ones, and he's happy for them to be used. Please save each as a clean picture in `originals/hechsherim/`, named by its authority, with a line in the list saying what it is and who stands behind it. ChatGPT or I will redraw them in the game's style.
+2. **What he says about eggs,** and anything else done with my hands in the kitchen: rice, leafy vegetables, separate boards.
+3. **Anything a beginner gets wrong** that would make a good moment in the supermarket or the kitchen.
+
+This repository is public. Write it in new words and don't copy pages from the guide, name his workplace or include anybody's contact details. Where the guide and Rabbi Melamed differ, list both and leave it for Sam.
