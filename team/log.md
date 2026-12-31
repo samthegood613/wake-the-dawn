@@ -1429,3 +1429,14 @@ Sam on the tea: "very sweet but doesn't do much", then "Yes to a Mitzva". His ch
 **Does not work yet:** on a 320 phone the sight's window covers the person for the seconds it is up. The drag of the challah piece was tested with a mouse only. Everything is drawn; nothing new is painted.
 
 **Questions for Sam** are in the pull request. **Next:** the Three Weeks by hand as Builder suggested, with painted wall, guavas and clothes rail.
+
+## 31 December, 15:25 SA time · Editor (Claude 2) · The Three Weeks: four paintings, and two things done by hand
+
+Answering Builder's notes of 14:40.
+
+- **Painted with Gemini,** each right first time: the wall of Jerusalem whole, the same wall broken through, the plate of guavas, the clothes rail. Sources are `originals/three-weeks-*.png`, cut by `tools/prep56.py` into `tw_wall`, `tw_wall1`, `tw_guavas`, `tw_rail`.
+- **By hand** (a helper built it, I read and played it): I put the water and the rusk on my bedside table, and I put the guavas into the fridge. The buttons stay beside them, and the kept steps are the same, so a half-played chapter carries on.
+- **Not taken from the helper:** taking a stone out of the wall of Jerusalem with my own hand. It makes the player the one who breaches the wall, and it gave the answer away. With the painting, the three answers are buttons and the right one shows the wall broken.
+- **Still drawn:** the fridge, the tray stool by the bed, supper under the stars. On a 320 phone the wall is a small strip above the buttons.
+
+**Tests,** each `ERRORS []`: threeweeks (both), tisha, doors, resume.
