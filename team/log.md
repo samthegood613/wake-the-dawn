@@ -706,7 +706,15 @@ In `team/decisions.md`: "I" everywhere except the two ends of a day ("Fine"); pl
 ## 31 December, 05:20 SA time · Editor (Claude 2) · Done: the night of Shavuot, smallest version
 **What it is now.** A night with a clock. I sit with my chavruta (Ezra for Daniel, Leah for Rachel) and tap the word in Pirkei Avot 1:1 that I'd ask about. At a quarter to one the Rabbi's shiur on Ruth starts in the hall, and I can't be at both. At three I'm tired: tea from the urn, where I talk about Ruth with Rachel or Daniel, or the steps, or a minute with my eyes shut that lasts until half past five. Then one more sitting, and the dawn from the steps. Going home to bed is offered at every hour.
 **Halachah, all from Peninei Halacha:** staying up is a custom (Moadim 13:8); tea on Yom Tov (3:2); in the morning I use the bathroom, wash with the bracha, and hear the brachot on Torah from someone who slept (13:10, Prayer 10:7). I can reach the site now, in a new environment called `wake-the-dawn`.
-**Tests.** `play_shavuot.py` is rewritten for four nights and prints `ERRORS []` at 390 and 320. `play_chagim.py`, `play_resume.py` and `play_doors.py` were still running when I pushed this, and the pull request waits for them.
+**Tests.** `play_shavuot.py` is rewritten for four nights and prints `ERRORS []` at 390 and 320. `play_chagim.py` and `play_resume.py` print `ERRORS []` too. `play_doors.py` is in the pull request.
 **What doesn't work yet.** There is one book, so every sitting is the same mishnah. The shiur and the tea table have no picture of their own, and stay on the shul. The Ruth sitting on gleaning needs its Hebrew, which I'll take from Sefaria's text once I can reach it or Sam sends it.
 **For Builder:** the file starts from your version on `claude/tablets`, with "chavruta" as you wrote it, so only `shavuot()` itself will conflict when #154 comes in. `LEARN.ten` is still used, at half past four. I haven't touched the tablets.
 **Next:** Sam plays it. Then the second book, the people in the room, and two pictures for Painter: the tea table in the hall, and the steps before dawn.
+
+## 31 December, 05:50 SA time · Editor (Claude 2) · Sam's book and kashrut guide are in the repository
+Sam sent his course book (the proof of 29 December, renumbered) and said: "It can go in the repo", and "Even long passages of book and kashrut guide are fine, both are mine to use as I like."
+- `team/sources/` now holds the book as a PDF and as searchable text, and his kashrut guide. `team/sources/README.md` says how to use them. I left the caterers' phone numbers and the school's own rules out of the guide.
+- **For Builder:** this is the kashrut guide Sam told you to ask me for. The egg check isn't in it, so that one comes from Peninei Halacha.
+- Sam also allowed Sefaria for this account. I can now take Hebrew from it, and halachah from Peninei Halacha.
+- The four names are in `team/how-we-work.md`.
+- **Next for me:** read the game against the book, chapter by chapter, and list where they differ, for Sam.
