@@ -383,3 +383,32 @@ Sam, spoken. The transcription garbled some words; Editor's reading of each is i
 - **Tisha B'Av:** "We've got the [seudah mafseket]. By the way, we've got that for Yom Kippur as well. Choose a couple foods, go sit by yourself. Choose where to sit, but it won't let you sit with Ezra on the chair at the table." "We learn about the [destruction]."
 - **Tu Bishvat:** "You go to shul and they announce that you're skipping Tachanun. And what about the customs? Rabbi [Melamed] speaks about if you get a tree, you plant a tree."
 
+
+## Sam's answers to Editor's twenty-five questions · 31 December
+Typed by Sam, in his words, against the numbered list in the log.
+- **Candles for Daniel:** "Daniel bracha first."
+- **Shalom Aleichem:** "Yes to shalom aleichem."
+- **Salt:** "Salt will be on the table and there's the option of putting it on the challah, or dipping challah in it. Doing either gives you a pop up explaining."
+- **Carrying on Shabbat:** "My inclination is to say no Eruv so we get to practice this bit, Shabbat belt, empty pockets before Shabbat belt. Married Daniel can walk to shul with tallit."
+- **Havdalah music:** "It's in the shared Google drive."
+- **Before Yom Kippur a happy meal with company, and sitting alone only before Tisha B'Av:** "Yes."
+- **The opening page a day early when Tisha B'Av is postponed:** "Fix."
+- **Leishev and Shehecheyanu, which first:** "Look in PH."
+- **Which way I face to wave the lulav:** "North."
+- **Women and the willows on Hoshana Rabbah:** "They're never at shul for hoshana rabba. See what ph says otherwise leave it out."
+- **Hakafot:** "Counter clockwise."
+- **Boys and girls together under the tallit at Kol Hane'arim:** "Yes."
+- **Bereshit from a second scroll:** "Yes."
+- **Yizkor:** "Yom Kippur, second day shavuot, Shmini Atzeret and last day Pesach."
+- **Rain:** "Hageshem."
+- **Tu Bishvat's customs and the fig rule:** "Keep."
+- **Rachel covering her hair once married:** "Yes. She can choose hat, sheitl, scarf."
+- **Who gives Daniel his tallit:** "Rachel does sometime in the wedding chapter."
+- **Mothers the first cup, fathers the second:** "It's how I was taught and do weddings."
+- **Tashlich for Rachel:** "Chooses."
+- **Kapparot:** "Yes, choose chicken or money."
+- **About and Credits wording:** "Will look."
+- **Text to speech for voice notes and brachot:** "Go for it."
+- **A show between Monday and Tuesday:** "No."
+- **The chapters still to build, in Editor's order, with a shiva visit and a visit to someone ill resting on his book:** "Yes."
+- He did not understand the question about sending the Rabbi a photo of the sukkah. Editor is to ask it again more plainly.

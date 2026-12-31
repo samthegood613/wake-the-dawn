@@ -4,10 +4,9 @@
    Built in wireframe: the rooms and the street we have stand in, and the small things are drawn here.
    Halachah: only Peninei Halakha, Pesah (book 4), English, ph.yhb.org.il/en/04-CC-SS. Section numbers are beside each rule below, as CC-SS.
    Showing a form on a phone is the game's idea of one of the ways to sell (06-04 says phone and internet are fine) */
-/* this file is read before chagim.js, where YEAR and THUMB are made, so the chapter is added once everything has been read */
-queueMicrotask(()=>{
- YEAR.prep={n:'The week before Pesach',s:'Cleaning, selling and making the kitchen ready',b:'Peninei Halacha',src:'Pesach 4 to 13',c:'#2c4a7c',own:1,p:[],go:beforePesach};
- THUMB.prep=()=>`<img src="${IMG.kit}" alt="" style="object-position:50% 60%"><svg viewBox="-60 -70 120 120"><circle r="50" fill="#fdf7e8cc"/><path d="M-30 -18h60v48h-60z" fill="#b98552" stroke="#4a2c14" stroke-width="3"/><path d="M-32 2l64 -8v14l-64 8z" fill="#e8d9a0" stroke="#8a7750" stroke-width="2"/><path d="M0 -18v48" stroke="#4a2c14" stroke-width="3"/></svg>`});
+YEAR.prep={n:'The week before Pesach',s:'Cleaning, selling and making the kitchen ready',b:'Peninei Halacha',src:'Pesach 4 to 13',c:'#2c4a7c',own:1,p:[],go:beforePesach};
+THUMB.prep=()=>`<img src="${IMG.kit}" alt="" style="object-position:50% 60%"><svg viewBox="-60 -70 120 120"><circle r="50" fill="#fdf7e8cc"/><path d="M-30 -18h60v48h-60z" fill="#b98552" stroke="#4a2c14" stroke-width="3"/><path d="M-32 2l64 -8v14l-64 8z" fill="#e8d9a0" stroke="#8a7750" stroke-width="2"/><path d="M0 -18v48" stroke="#4a2c14" stroke-width="3"/></svg>`
+{const m=MONTHS.find(q=>q[0]==='Nisan')[2];m.unshift('prep')}
 
 function beforePesach(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==='w',o={missed:[]};let q;
  const L='stroke="#3a2417" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"',
@@ -296,4 +295,4 @@ function beforePesach(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.wh
 
  yearEnd('Ready for Pesach',[o.missed.length?'What I missed turned up in time, and burnt.':'I cleaned everywhere I take food.',
   'My chametz to keep is sold and taped up.',
-  o.first==='siyum'?'A siyum, a kashered kitchen, and a fire.':o.first==='fast'?'I kashered my kitchen, and I’m fasting.':'My kitchen is kashered and waiting.'],'Get ready again',()=>openYear(S.who,'prep'))})()}
+  o.first==='siyum'?'I went to a siyum, and kashered my kitchen.':o.first==='fast'?'I kashered my kitchen, and I’m fasting.':'My kitchen is kashered and waiting.'],'Get ready again',()=>openYear(S.who,'prep'))})()}

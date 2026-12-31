@@ -100,4 +100,17 @@ The seder, the map, the Judaica shop, the kiddush table, the covers, the people 
    - **g. My own two hands,** from my own eyes: the bound lulav in the right, the etrog in the left, upside down and then upright; then the pair tilted forward, right, back, left, up and down. On green.
    - **h. In the sukkah at night,** from inside: Daniel and Ezra at the table, and Rachel and Noa at the table, bread and a Kiddush cup, stars between the branches.
    - **i. A woman in shul holding out her lulav and etrog** to Rachel, both from the side. On green.
+15. **Elul,** from Editor. It is playing with stand-ins.
+   - **a. The sea shore at Sea Point in late afternoon,** with a few people from shul standing at the water's edge holding small books. And a clear stream over stones under trees. Each 900 by 1350.
+   - **b. On green:** an open notebook with four lines of handwriting too small to read; two R100 notes with no real design or faces; a wall calendar for one month.
+   - **c. Mom,** front, three-quarter and on a phone screen, in the clothes she wears elsewhere. Ezra's front door from the street.
+   - **d. The shul before dawn:** `art/shul3.webp`'s room with every light on and dark windows, people in coats. And a man holding a shofar to his lips at the bimah, on green.
+16. **The week before Pesach,** from Editor. It is playing with plain drawings.
+   - **a. Places to search, each a close view:** the window seat with its cushions lifted; my work bag open; a coat on a hook with its pocket turned out; a desk drawer open; a car's front seat; folded jeans; floorboards with gaps.
+   - **b. Small finds on green:** a piece of cake, a rusk, a biscuit, crackers, half a bagel, crumbs.
+   - **c. Twelve foods on green,** with no brand names: bread, pasta, biscuits, beer, breakfast cereal, flour; rice, lentils, a tin of corn; a box of matza, eggs, potatoes.
+   - **d. A kitchen cupboard taped shut** with a label that has no real writing. Before and after.
+   - **e. The kitchen close up,** each as its own picture: a gas hob with its bars lifted; the bars wrapped in foil; an oven open, with its trays beside it; a steel sink with a kettle pouring; counters covered in foil; a big pot of boiling water with cutlery going in.
+   - **f. On green:** a clay dish, a non-stick pan, a drinking glass, a steel pot, knives and forks.
+   - **g. A small fire in a tin drum in a back yard,** with a paper bag beside it. Morning.
 

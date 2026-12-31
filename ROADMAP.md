@@ -65,6 +65,9 @@ Parked: matching the light to real times. Later places: Beit Midrash, butcher, J
 | Wireframe | Shabbat day, Havdalah and the Judaica shop | Editor. Built, in #216. Pictures: queue 10 |
 | Wireframe | Sukkot: the sukkah, the etrog, the first night, the lulav | Built by a helper, read by Editor, in #216. Pictures: queue 14 |
 | Wireframe | Hoshanot, Shemini Atzeret and Simchat Torah | Built by a helper, read by Editor, in #216. Pictures: queue 13 |
+| Wireframe | Elul: the shofar, asking forgiveness, Selichot, Tashlich | Built by a helper, read by Editor, in #216. Pictures: queue 15 |
+| Wireframe | The week before Pesach: cleaning, selling, kashering | Built by a helper, read by Editor, in #216. Pictures: queue 16 |
+| Wireframe | The meal before Yom Kippur | Editor. Built, in #216 |
 | Wireframe | Tisha B'Av, with the meal before it | Built by a helper, read by Editor, in #216. Pictures: queue 12 |
 | Wireframe | Tu Bishvat | Built by a helper, read by Editor, in #216. The customs aren't in the English Peninei Halacha: for Sam. Pictures: queue 11 |
 | Wireframe | The first morning, married, with a tallit | Editor. Built, in #216. The tallit is drawn until queue 8 comes |
