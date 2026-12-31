@@ -21,7 +21,7 @@ def run(p,who,W,H):
         held=s
     while time.time()-t0<100:
         q=st()
-        if q.get('done'):break
+        if q.get('done') or wrong>3:break
         if q['i'] not in seen:
             seen.add(q['i']);ok(q['nests'].count(q['b'])==1 and len(set(q['nests']))==3,f'nests {q}')
         if q['mode']=='daze':
@@ -39,7 +39,7 @@ def run(p,who,W,H):
         if q['i']==3 and q['y']>80 and 'more' not in shots:shots.add('more');sh('more')
         pg.wait_for_timeout(45)
     if held:pg.mouse.up()
-    q=st();ok(q.get('done'),f'not finished {q}');print('  ',q,'wrong',wrong,round(time.time()-t0),'seconds');ok(wrong==1 and q.get('first')==7,'the count is wrong');pg.wait_for_timeout(300);sh('end');ok('new best' in pg.inner_text('#panel'),'no best score');ok(str(q['score'])==pg.evaluate("localStorage.dawn_hen_best"),'best not kept')
+    q=st();assert q.get('done'),f'ERRORS {E} not finished {q}';print('  ',q,'wrong',wrong,round(time.time()-t0),'seconds');ok(wrong==1 and q.get('first')==7,'the count is wrong');pg.wait_for_timeout(300);sh('end');ok('new best' in pg.inner_text('#panel'),'no best score');ok(str(q['score'])==pg.evaluate("localStorage.dawn_hen_best"),'best not kept')
     pg.click('#panel [data-pl]');pg.wait_for_selector('#panel .hst');pg.click('#panel [data-cl]');pg.wait_for_timeout(300);ok(not pg.is_visible('#panel'),'still on')
     ok(pg.query_selector('.hs[data-h=tv]'),'no television in the flat');pg.locator('.hs[data-h=tv]').dispatch_event('click');pg.wait_for_selector('#panel [data-pl]');ok('Best score' in pg.inner_text('#panel'),'the best score is not shown')
     b.close();print(who,W,H,'ERRORS',E);assert not E
