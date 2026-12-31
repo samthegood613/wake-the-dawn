@@ -25,4 +25,8 @@ for n in('living','living_n'):
 t=key('originals/purim-puppet-theatre.png');q=parts(t,60000)[0];save('theatre',np.array(Image.fromarray(q).resize((1000,round(q.shape[0]*1000/q.shape[1])),Image.LANCZOS)),80);print('theatre',m['theatre'])
 P=parts(key('originals/purim-paper-puppets.png'),4000);assert len(P)==6,len(P)
 for n,q in zip(('pp_est','pp_queen','pp_mord','pp_haman','pp_king','pp_throne'),P):save(n,big(q,440),82);print(n,m[n])
+# the Chanukah puppets, from left to right. foot: how much of the height is above the stick
+a=key('originals/chanukah-paper-puppets.png');c,l,st,_=cv2.connectedComponentsWithStats((a[...,3]>90).astype('uint8'));I=sorted([i for i in range(1,c) if st[i,4]>4000],key=lambda i:st[i,0]);assert len(I)==6,len(I)
+for n,i,h in zip(('pp_yeh','pp_mat','pp_greek','pp_sol','pp_jug','pp_men'),I,(440,440,440,440,260,440)):
+    x,y,w,H=st[i,:4];q=a[y:y+H,x:x+w].copy();q[l[y:y+H,x:x+w]!=i]=0;wide=(q[...,3]>90).sum(1);foot=np.where(wide>30)[0].max()/H;save(n,big(q,h),82);print(n,m[n],'foot',round(foot,3))
 json.dump(m,open('art/meta.json','w'),separators=(',',':'))

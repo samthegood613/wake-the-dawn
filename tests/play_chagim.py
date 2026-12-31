@@ -45,7 +45,7 @@ def run(b,who,w,h):# the puppet show has its own test, play_television.py
         s('lit')
         if k>1:v('ok')
         v('r');pg.wait_for_timeout(200);ok('only for looking' in cap(),'read: '+cap());v('k');v('d');pg.click('#panel [data-s]');s('spin');pg.wait_for_timeout(3700);ok('stands for' in pan(),'dreidel');ok(pg.evaluate("()=>{const c=document.querySelector('.drd').getBoundingClientRect();return[...document.querySelectorAll('.d3s')].filter(e=>e.innerText.trim()&&!document.querySelector('#wt b').innerText.startsWith('?')).length}")==4,'four sides');s('dreidel');pg.click('#panel [data-x]');v('m');say('maoz' if shots else '');v('x');s('look');v('ok');pg.wait_for_selector('#panel [data-b]');s('end')
-    pg.click('.nights [data-n="1"]');night(1);pg.click('#panel [data-a]');pg.wait_for_timeout(400);ok('second' in cap() or 'nightfall' in cap(),'next night: '+cap());pg.click('#menu');pg.wait_for_timeout(500)
+    pg.click('.nights [data-n="1"]');v('no');night(1);pg.click('#panel [data-a]');pg.wait_for_timeout(400);ok('second' in cap() or 'nightfall' in cap(),'next night: '+cap());pg.click('#menu');pg.wait_for_timeout(500)
     def fits():
         r=pg.evaluate("()=>{const b=document.querySelector('#who [data-bk]').getBoundingClientRect();return[b.top,b.bottom,innerHeight]}");ok(r[1]<=r[2]-20 or w>h,f'the menu runs off the screen {r}')
     def again(k):

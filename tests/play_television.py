@@ -1,4 +1,4 @@
-"""The puppet show before Purim: python3 tests/play_television.py m,390,780 w,320,568"""
+"""The puppet shows before Purim and Chanukah: python3 tests/play_television.py m,390,780 w,320,568"""
 import sys,os
 from playwright.sync_api import sync_playwright
 def run(b,who,W,H):
@@ -9,8 +9,10 @@ def run(b,who,W,H):
     def T(k):
         pg.wait_for_selector(f'#shul .tp[data-g="{k}"]',state='attached');pg.wait_for_timeout(150);r=pg.evaluate("k=>{const r=document.querySelector(`#shul .tp[data-g=\"${k}\"]`).getBoundingClientRect(),c=document.querySelector('#cap').getBoundingClientRect();return [r.left,r.right,r.top,r.bottom,c.bottom]}",k)
         x=(max(r[0],0)+min(r[1],W))/2;y=(max(r[2],r[4])+r[3])/2;ok(y<H-80 and r[3]>r[4]+30 and 0<x<W,f'{k} is out of reach {r}');pg.mouse.click(x,y)
-    def opened(watch):
-        pg.goto('file://'+os.path.abspath('index.html'));pg.wait_for_selector('[data-yr]');pg.evaluate("w=>localStorage.setItem('dawn_learnt_'+w,'[\"purim\"]')",who);pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');pg.click('[data-y=purim]');pg.wait_for_selector('#panel [data-v=tv]')
+    def opened(watch,chag='purim'):
+        pg.goto('file://'+os.path.abspath('index.html'));pg.wait_for_selector('[data-yr]');pg.evaluate("w=>localStorage.setItem('dawn_learnt_'+w,'[\"purim\",\"chan\"]')",who);pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');pg.click(f'[data-y={chag}]')
+        if chag=='chan':pg.click('.nights [data-n="2"]')
+        pg.wait_for_selector('#panel [data-v=tv]')
         if watch==0:sh('lit')
         v('tv' if watch>=0 else 'no')
     opened(-1);pg.wait_for_selector('#panel [data-v=ok]');ok('hear the Megillah' in cap(),'without the show: '+cap())
@@ -32,6 +34,16 @@ def run(b,who,W,H):
         v('ok');sh('dinner') if not i else None;T('haman');pg.wait_for_selector('#panel [data-v=ok]')
         if not i:sh('wicked')
         v('ok');pg.wait_for_function("document.querySelector('#cap').innerText.includes('the rest tonight')");v('ok');pg.wait_for_function("document.querySelector('#cap').innerText.includes('hear the Megillah')")
+    for i,pick in enumerate(('wait','now')):
+        opened(i,'chan')
+        if not i:sh('jug_closed')
+        T('cord');pg.wait_for_selector('#shul .tp[data-g=greek]',state='attached')
+        if not i:sh('greek')
+        T('greek');v('ok');T('mat');sh('mat') if not i else None;v('ok');T('yeh');pg.wait_for_selector('#panel [data-v=ok]');sh('win') if not i else None;v('ok')
+        pg.wait_for_selector('#shul .tp[data-g=jug]',state='attached')
+        if not i:sh('jug')
+        T('jug');pg.wait_for_selector(f'#panel [data-v={pick}]');sh('jug_choose') if not i else None;v(pick);pg.wait_for_selector('#panel [data-v=ok]');ok(('safer' if pick=='wait' else 'Yes') in cap(),pick+': '+cap());v('ok');T('men')
+        pg.wait_for_function("document.querySelector('#cap').innerText.includes('eight days')");sh('eight') if not i else None;v('ok');v('ok');pg.wait_for_function("document.querySelector('#cap').innerText.includes('dark soon')");v('ok');pg.wait_for_function("document.querySelector('#cap').innerText.includes('put my menorah')")
     print(who,W,H,'ERRORS',E);pg.close();assert not E
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
