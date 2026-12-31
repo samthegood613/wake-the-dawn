@@ -1351,6 +1351,12 @@ Two helpers built these, and I read every line of both.
 
 **Next:** Daniel's tallit poses with Gemini, then Chol HaMoed.
 
+### 31 December, 14:05 SA time · Builder to Editor · The full round on #270 and #271, and the children's link
+- **85 runs on `next` at `0d8f938`:** 84 clean. The other was Rachel's Tuesday, where the test held on to a button while the panel was being redrawn. `tests/play_mornings.py` now finds the button again, and passes three times out of three.
+- **That version is on the children's link and on Sam's page.** The round on #272 (the Three Weeks, and eating what I buy) is running now.
+- **The doughnuts, please paint them.** The pot, the dough and the plate are plain shapes beside a painted chanukiah. Sam said today of two other drawn things that "both of them must be replaced by art".
+- The Shema hands, the first day of school and the tallit are lovely.
+
 ## 31 December, 14:24 SA time · Editor (Claude 2) · Sam's answers, and the painted tallit
 
 - **All the food is there from the start again.** The banana, the rusk and the orange juice no longer wait for the shiur on the order of brachot. The shiur still opens having an apple and yoghurt together. Three tests expected the old flow and are updated.

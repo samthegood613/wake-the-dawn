@@ -22,7 +22,7 @@ def run(p,who,vp=(390,780),messy=False,cup=False):
             global taps
             taps=0
             while pg.query_selector('#panel .lines'):
-                q=pg.query_selector('#panel [data-all]') or pg.query_selector('#panel [data-n]');q.click();taps+=1;pg.wait_for_timeout(60)
+                pg.locator('#panel [data-all]' if pg.query_selector('#panel [data-all]') else '#panel [data-n]').first.click();taps+=1   # a locator finds the button again if the panel is redrawn;pg.wait_for_timeout(60)
                 if taps==1 and i=='torah':sh('torah')
             print('   taps',i,taps)
             pg.wait_for_timeout(300)
