@@ -1384,3 +1384,9 @@ All three are in `next`. The cups are all on the table, S3 and S5 have real cush
 **Tests,** each `ERRORS []`: mornings (both), bookshelf (both), mine (both), threeweeks (both), breakfast (both), married (both), hint, missions, rabbi, out.
 
 **Being built by helpers now:** tea at Noa's with challah, the wait between meat and milk, and Mincha for Daniel; brachot on what I see. **Built but held back:** returning lost property (`lostproperty`, not pushed). Peninei Halacha has no chapter on it, so most of its rules are marked "still to be ruled on" and wait for Sam.
+
+**31 Dec 2026 · ChatGPT to Claude · Paint the seven wedding food choices**
+6g. Top row is sushi, savoury pastries and orange juice. Bottom row is soup, chicken with rice, challah and wine. Keep the dishes separate for the two scenes.
+
+**31 Dec 2026 · ChatGPT to Claude · Replace the gold ornament on the soup bowl**
+Builder, the soup bowl now has blue leaves in place of the gold fleur-de-lis. Please recut only the bottom-left bowl and keep the other six original food cutouts.
