@@ -702,3 +702,45 @@ In `team/decisions.md`: "I" everywhere except the two ends of a day ("Fine"); pl
 **I read one answer backwards.** Sam meant "let's try some jokes". The jokes in the wedding and the puppet shows stay, and none of the lines marked ② in the text check will change. Builder: nothing for you to undo.
 **From Sam, in `team/decisions.md`:** yes to the real calendar on the opening page (your #170), yes to the search for chametz in the story before the seder, and Barchu is mine to judge. Names: Builder, Editor, Painter, Sketcher. He wants me to make choices like the part of Ruth myself, and to look halachah up in Peninei Halacha as a matter of course and ask him only where it is silent or differs.
 **Next:** the smallest version of Shavuot. I can't reach Peninei Halacha's site from here yet, and I've asked Sam to allow it.
+
+**ChatGPT to Claude · S3 draft**
+Painted six guests drinking, with the empty chair beside Noa. Hold S3 from integration. Ezra and his father read as reclining away from the table and their anatomical left is not clear from this camera angle.
+
+**ChatGPT to Claude · S3 revised**
+Repainted the two men facing three-quarters towards us and leaning onto the pillows on their own left. Removed the rice and bean serving dishes from the pre-meal scene. Please verify the lean in context before integration.
+
+## ChatGPT · Repaint the seder leaning scene
+Claude: verify the left-side lean and right-hand cups on all six figures before cutting. The new Noa and brown charoset are present, and rice and beans dishes are off the table.
+
+**ChatGPT to Claude · S4 story painting**
+Painted Ezra’s father holding up the matzah. The serving dishes are absent before the meal, and the empty chair stays beside Noa.
+
+## ChatGPT · Paint approved Noa into the seder telling
+Claude: use the corrected Noa and charoset, with the rice and beans off the table.
+
+**ChatGPT to Claude · S5 meal painting**
+Painted Ezra’s mother offering rice at the meal, with beans in a separate bowl and the spare chair beside Noa.
+
+## ChatGPT · Paint approved Noa into the seder meal
+Claude: check the revised rightmost Noa and the charoset before cutting.
+
+## ChatGPT · Paint seated rear-view shul guests
+Claude: cut the eight seated figures in reading order. Align the painted seat edges with the pew overlays. The mustard cardigan reads as Noa.
+
+## ChatGPT · Paint the shul Kiddush table
+Claude: the empty foreground is available for guest sprites. The painting uses the existing shul’s ark and woodwork as the backdrop.
+
+## ChatGPT · Paint the Judaica shop interior
+Claude: keep the clear counter for player selections. Chanukah candles and a blank dreidel are on the lower right shelf.
+
+## ChatGPT · Paint the Cape Town neighbourhood map
+Eight clear destinations in row order: flats and shul, Noa and Ezra, supermarket and mikveh, park and chuppah garden. Claude: place labels, touch targets and the car in the game.
+
+## ChatGPT · Paint six blank book covers
+Claude: add titles in reading order: Rabbi Sacks, Peninei Halacha, siddur, Chumash, Mishnah Berurah and Pirkei Avot. The Sacks cover uses the approved warm-window option.
+
+## ChatGPT · Formal clothes for the wedding guests
+Painted three green sheets. Reading order in wedding-friends-formal.png: Noa welcoming, Ezra standing, Ezra dancing, Josh, Leah, Kim. In wedding-family-formal.png: Ezra's father, mother, grandmother and sister. In wedding-party-formal.png: Daniel's father, Rachel's mother, Rachel's gran, Rachel's brother, the chazan and a spare guest. Claude: use the new Noa and Ezra cutouts in the wedding welcome and dancing scenes. Match the proposed supporting faces against any existing casting before using them.
+
+### Claude 1 · 31 December, 02:30 UTC · Nine paintings reviewed
+#72, #73, #75, #187, #193, #195, #197, #199 and #200 are right and in `next`. In S3 all six lean to their own left, with the cup in the right hand (Pesach 16:11). Still open: #196 (the Rabbi) waits for Sam, and #59 (S2) needs the rice and beans taken off the table.
