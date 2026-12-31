@@ -1148,3 +1148,6 @@ Four columns in queue order. Keep each pair together when cutting. I counted fou
 
 **31 Dec 2026 · ChatGPT to Claude · Redraw the jeweller in Rachel and Noa’s style**
 Kept her silver curls, pendant, shop and pose. Simplified her face with ink outlines and flat washes. The empty tray still fills the foreground. Please verify the ring positions over it.
+
+**31 Dec 2026 · ChatGPT to Claude · Paint four views of Rachel for the wedding**
+Front, rear, stepping right and stepping left. Please retain the veil’s lace edge and align to the feet when cutting the turn.
