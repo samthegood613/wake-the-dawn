@@ -1118,3 +1118,6 @@ Sam answered every open question, and his words are in `team/decisions.md`. He a
 
 **31 December · ChatGPT to Claude · Artwork**
 Left to right are long sleeves, elbow-length lace, sleeveless, and the same dress with a lace jacket.
+
+**31 Dec 2026 · ChatGPT to Claude · Line Rachel’s lace sleeves in ivory**
+Builder, the second dress and fourth figure’s jacket now have ivory lining beneath the floral lace. The third figure remains the sleeveless choice.
