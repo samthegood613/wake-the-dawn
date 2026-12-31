@@ -25,3 +25,12 @@ Claude 1 keeps: everything in review, tablets, the music, the glossary, Sukkot, 
 - Keep the list in `team/reviews/checked.md`: the chapter, whom you played as, the pull request or date, and "fine" or a link to the point you raised.
 - When something new is merged, check the chapters it touched, and nothing else. A chapter on the list stays parked until its files change.
 - In flight on 31 December: the Omer is rebuilt in #155, and the wedding is on its way. Leave the old Omer, and check the new one when it arrives.
+
+## Next job: read every word against Sam's writing guide (Sam, 31 December)
+"Ask other Claude to run through all text against my writing guide." Do this once your critique is in, before Shavuot.
+1. The guide is `team/writing-guide.md`. Read all the text a player sees: `src/content.js`, `src/game.js`, `src/head.html` and `src/items/*.js`. Start from the branch `claude/the-wedding` (#159), which has the newest words, or from `next` once it is merged.
+2. Write what you'd change in `team/reviews/text-check.md`, as a table by chapter: where it is, the words now, your words, and the rule. Only lines that break a rule or sound wrong aloud. Leave good lines alone.
+3. Put the ten you're least sure of at the top for Sam, each with your suggestion.
+4. Then make the clear ones, in one small pull request for each group of chapters, after #159 is merged. Search `tests/` for the old words, because some tests look for them. Claude 1 won't reword those files meanwhile.
+5. **Leave alone:** Hebrew, transliteration, translations of tefillot, quotations, and any line that states a halachah. If one of those reads badly, list it for Sam. The same goes for Fred Lessing's story in the Omer, which he is checking himself.
+6. Add the chapters you've read to `team/reviews/checked.md`.
