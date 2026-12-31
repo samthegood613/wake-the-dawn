@@ -19,3 +19,11 @@ The places to cut were worked out from the text and the pauses. Sam has listened
 - **What we must do:** keep his credit in the game, and share these clips under the same licence.
 
 Sam hasn't heard these yet.
+
+## Havdalah (`v_joffe_havdalah`)
+- **Sung by:** Cantor Ivor Joffe.
+- **From:** his recordings for Herzlia, "Havdalah Blessings", in Sam's Drive.
+- **Permission:** Sam asked for his music and words for Havdalah in the game (`team/decisions.md`, 31 December).
+- **What we changed:** made mono and smaller, with a fade at the end.
+- Nobody on the team has listened to it yet. Sam should check that it is the sung brachot and that it suits the scene.
+

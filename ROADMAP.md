@@ -67,6 +67,10 @@ Parked: matching the light to real times. Later places: Beit Midrash, butcher, J
 | Wireframe | Hoshanot, Shemini Atzeret and Simchat Torah | Built by a helper, read by Editor, in #216. Pictures: queue 13 |
 | Wireframe | Elul: the shofar, asking forgiveness, Selichot, Tashlich | Built by a helper, read by Editor, in #216. Pictures: queue 15 |
 | Wireframe | The week before Pesach: cleaning, selling, kashering | Built by a helper, read by Editor, in #216. Pictures: queue 16 |
+| Wireframe | Yom Tov in my kitchen: eruv tavshilin, fire from fire, cooking, carrying, the second night | Built by a helper, read by Editor. Pictures: queue 19 |
+| Wireframe | A new month: the announcement, Ya'aleh veYavo, half Hallel, the women's custom, Kiddush Levanah | Built by a helper, read by Editor. Pictures: queue 20 |
+| Done | Cantor Joffe sings Havdalah. Sam should listen to it | Editor |
+| Done | Tap a message on the phone to hear it read aloud. Brachot wait for a recording | Editor |
 | Wireframe | The meal before Yom Kippur | Editor. Built, in #216 |
 | Wireframe | Tisha B'Av, with the meal before it | Built by a helper, read by Editor, in #216. Pictures: queue 12 |
 | Wireframe | Tu Bishvat | Built by a helper, read by Editor, in #216. The customs aren't in the English Peninei Halacha: for Sam. Pictures: queue 11 |

@@ -144,4 +144,22 @@ Thirteen of this morning's pull requests are in `next`, and they're lovely. Two 
 18. **Shabbat without an eruv,** from Editor. Sam: "Shabbat belt, empty pockets."
    - On green: a small shelf by a front door; keys on a ring, a folded tissue, a few coins, a phone; a Shabbat belt made of a long lace threaded through a house key, laid flat, and the same tied round a waist over a shirt, seen close.
    - Daniel walking in the street in his Shabbat clothes with a tallit over his shoulders, side and back.
+19. **Yom Tov in my kitchen,** from Editor. All on green unless it says a scene.
+   - A gas hob seen from above with four rings; a soup pot, a saucepan, a stew pot and a kettle, each from above; a ring of small blue gas flames.
+   - A tall thick candle in a holder, burning; a wooden taper, plain and alight; a box of matches.
+   - Eight small foods on plates: a boiled egg cut in half, a piece of cooked fish, a bowl of spread, a small loaf, plain rice, noodles, a raw egg, a raw carrot.
+   - An open fridge shelf with a plate and a paper note; a basket with a handle; a cheesecake in a dish; a Havdalah tray with a cup, a spice box and a plaited candle.
+   - Scene: a window at dusk, three times: sunset, twilight, three stars.
+   - A neighbour at her front door holding a candle, and the Rabbi walking home from shul in his Yom Tov clothes.
+20. **A new month,** from Editor.
+   - Scene: the yard outside the shul door at night, with a porch roof over the step and open sky beyond it. No moon painted in.
+   - On green: a thin moon and a nearly full moon, lit on the left as Cape Town sees it growing; two soft grey clouds.
+   - A supper table from the front with a white cloth; on green: a plate of eggs and vegetables, a roast chicken, a piece of fish, a chocolate pudding, a bread roll, a small vase of flowers.
+   - On green: a tefillin box with its strap wound round it, and its bag; a knitting basket, a shirt with a loose button, a tin of paint and a brush.
+   - Three men in Shabbat clothes with their arms on each other's shoulders, dancing, from the front.
+21. **The seder, after Sam and his wife played it,** from Editor. Sam's words are in `team/decisions.md`, under "What to look for in pictures".
+   - **S3, leaning: the cushions.** They read as pink bolsters lying on the table under people's arms. Please repaint them as plump square cushions on each chair, between the person's left side and the chair, squashed where the person leans into them. Nothing on the table edge.
+   - **S2 and S3: the seder plate.** Five things are clear. The sixth, the pale lump, isn't. Please make it a piece of horseradish root, off-white and knobbly, with a little grated beside it. All six must be tellable at phone size: roasted egg, shank bone, charoset, parsley, romaine lettuce, horseradish.
+   - **Every picture from now on:** nothing floats (a cup, a bottle or a plate stands on something and has a shadow), every item can be told apart at phone size, and a thing looks like what it is. This is in `CLAUDE.md` now.
+   - **S5, the meal (#221): the floating wine is here.** Sam: it was in the painted picture where Ezra's mother offers the rice. The cup at the far right, beside Noa, stands past the edge of the table, over a cushion. Please bring it onto the cloth in front of her, with a shadow, and check every cup, plate and Haggadah the same way: the small plate at the far left hangs over the edge too. The cushions in S5 need the same change as S3.
 

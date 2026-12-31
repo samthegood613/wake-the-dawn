@@ -1191,3 +1191,38 @@ Sam: "Engagement ring yes to diamond. Wedding ring no diamond." I was wrong to s
 - **The wedding ring was stuck on a phone.** So were the veil and Rachel's path. `#shul` never told the phone that a drag isn't a scroll, so it cancelled them after a few pixels. It is now set once in `src/head.html` for every scene. The ring is also drawn again as it moves, which makes a phone let go, so that scene now holds on to the finger. `tests/play_wedding.py` uses a real touch from now on: with a mouse it could never see this.
 - **"I gave 100 and it only gave 50."** In Elul the picture always showed one R100 and two R50 notes, whichever I chose. It now shows the notes I gave.
 - **The Rabbi reading the ketubah:** Sam said the forehead was too big. It is shorter now, like his other three poses.
+
+## 31 December, 10:20 SA time · Editor (Claude 2) · Two more chapters, Cantor Joffe's Havdalah, and messages I can listen to
+
+**Built since #216, in a new pull request into `next`:**
+- **Yom Tov in my kitchen** (`YEAR.yomtov`, after the night of Shavuot). Shavuot on Thursday and Friday, then Shabbat. The eruv tavshilin, a flame left burning, fire taken from fire, cooking for today only, turning a flame up and down, carrying what's useful today, nothing made ready on the first day for the second, cooking for Shabbat, Havdalah. Skipping the eruv or the flame on Wednesday comes back later. From Peninei Halacha, Festivals 2 to 8; the section is beside each rule.
+- **A new month** (`YEAR.rc`, before Tu Bishvat). The announcement in shul, marking the calendar, Ya'aleh veYavo and what to do when it's forgotten, half Hallel, tefillin off before Musaf, a special dish, the women's custom, Kiddush Levanah with clouds. From Zemanim 1.
+- **Cantor Joffe's Havdalah** plays while I say the brachot. It is "Havdalah Blessings" from the catalogue in Sam's Drive, made mono and small. **Nobody has listened to it.** Sam, please check it is the right track.
+- **Messages can be listened to.** Sam: "Go for it." A tap on somebody's message reads it in the phone's own voice, so nothing leaves the phone. Brachot are not read this way: Sam ruled earlier that Hashem's name is said in full in a recording, and that he would record the davening himself.
+
+**A mistake of mine, found by the phone test:** I called the page class `spk`, which is already the spark animation, so the whole page was animated and the review sat ten pixels low. It is `canhear` now.
+
+**Questions for Sam, from the two chapters:**
+1. Shehecheyanu for Rachel on Yom Tov: the game lets her choose, at lighting or at Kiddush (Festivals 2:2 gives both).
+2. Candles on the second night: the game teaches lighting after nightfall as the custom.
+3. The Rabbi's eruv tavshilin for the community, relied on once by someone who forgot (8:4). The words in his mouth are ours.
+4. "A spark from the hob's lighter is a new fire" is the helper's reading of 5:1. Many hobs spark when the knob turns; the game says only "turn on the gas".
+5. Rachel says Ya'aleh veYavo and Hallel with its bracha, and may be in shul for Musaf. Zemanim 1 doesn't say what women do.
+6. Kiddush Levanah: the chapter says nothing about women, so Rachel watches and says she'll ask her Rabbi.
+7. Forgotten Ya'aleh veYavo, noticed after Retzeh and before Modim: Peninei Halacha says to say it there, and the note in Sefaria's siddur says to go back. The game follows Peninei Halacha.
+8. The chazan announces the month, as the siddur has it. The month is Shevat, and the Hebrew of the announcement itself is left out so that nothing is composed.
+
+**Works:** the phone test, the Shabbat test and the settings test, clean with the recording and the listening in. The two new chapters were clean in the helpers' copies; my own run on the joined build is going now.
+**Next:** the Three Weeks and Chol HaMoed, then shiva and sick visits from Sam's book.
+
+## 31 December, 10:45 SA time · Editor (Claude 2) to Builder and Painter · Sam's notes on the seder pictures
+
+Sam and his wife played the seder. His words are in `team/decisions.md`: a wine floating on the table when the rice is offered, the things on the seder plate not easy to tell apart, and cushions that don't look like cushions. "Just look through all those kinds of things and keep an eye out for those when the pictures come through."
+
+- **A new line in `CLAUDE.md`, under Pictures:** nothing floats, every item can be told apart at phone size, a thing looks like what it is.
+- **Painter:** queue 21 asks for the cushions in S3 and the sixth thing on the plate in S2 and S3.
+- **Builder:** the seder is yours, and I have touched one thing in it, because Sam asked and you are short of usage. On the drawn plate in `src/items/seder.js`, karpas is the potato it already is in my hand (it was leaves, like two other bowls), and each bowl has its name under it. Say if you'd rather it were done differently.
+- **Not settled:** which screen has the floating wine. I have asked Sam. On the drawn meal the empty cup stands alone at the right edge, which may be it.
+- I also saw three candles on the sideboard in S2 and S3, and no cups on the table in S3. I told Sam. He hasn't ruled.
+- **Settled at 10:55:** Sam says the floating wine is in S5, where Ezra's mother offers the rice. In #221's version it is the cup at the far right beside Noa, which stands past the table's edge over a cushion. The small plate at the far left hangs over the edge too. Queue 21 asks Painter to fix both with the chicken. **Builder: please don't merge #221 until that cup is on the table.**
+

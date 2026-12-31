@@ -137,9 +137,12 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
  const flame=`<g transform="translate(612 560)"><path d="M-10 60l6-110M10 60l-6-110" stroke="#c9a66b" stroke-width="7" stroke-linecap="round"/><image href="${IMG.flame}" x="-22" y="-132" width="44" height="92"/></g><circle class="gl7" cx="612" cy="470" r="220" fill="#ffc75e" opacity=".5"/>`;
  room('living','_n',flame+me(430,744,410)+(W&&o.saw?them('noa1',790,744,420):''),[612,470,640]);
  if(W&&o.saw){await okay('Noa: “You make it. I’ll hold the matches.”','A woman makes Havdalah for herself when there’s no man to hear it from.','Begin');if(gone())return}
- await sayIt('havdalah');if(gone())return;
+ /* Cantor Ivor Joffe sings the Havdalah brachot while I say them. Sam asked for his music here */
+ const hv=FILES.v_joffe_havdalah&&!A.mute&&!rewinding()?new Audio(FILES.v_joffe_havdalah):null,hush=()=>{if(!hv)return;const t=setInterval(()=>{hv.volume=Math.max(0,hv.volume-.08);if(hv.volume<=0||gone()){hv.pause();clearInterval(t)}},120)};
+ if(hv){hv.volume=.8;hv.play().catch(()=>{})}
+ await sayIt('havdalah');if(gone()){hv&&hv.pause();return}
  await until('shab','During the bracha on the flame, I use its light. How?','',[['read','Read by it'],['nails','Hold my fingers up to it'],['look','Only look at it']],'nails',{read:'It’s simpler than that. I curl my fingers, and see the light on my nails and the shadow in my palm.',look:'I use the light, so that the bracha isn’t for nothing. I curl my fingers, and see the light on my nails.'});if(gone())return;
- A.good(4);await okay(`I drink the wine. The room smells of ${o.spice} and a struck match.`,W&&o.saw?'Noa: “Shavua tov.” A good week.':'“Shavua tov,” I say to the empty room. A good week.','Shavua tov');if(gone())return;
+ A.good(4);await okay(`I drink the wine. The room smells of ${o.spice} and a struck match.`,W&&o.saw?'Noa: “Shavua tov.” A good week.':'“Shavua tov,” I say to the empty room. A good week.','Shavua tov');hush();if(gone())return;
 
  /* ---- Melaveh Malkah, and the week begins ---- */
  await until('shab','Shabbat has gone. What now?','',[['tv','Straight to the sofa'],['lay','Lay the table once more'],['wash','Start the washing up']],'lay',{tv:'There’s one more thing. Shabbat is seen out like a queen, with a small meal at a laid table, soon after she leaves.',wash:'The washing up will keep. Shabbat is seen out first, with a small meal at a laid table.'});if(gone())return;

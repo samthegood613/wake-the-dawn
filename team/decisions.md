@@ -419,3 +419,9 @@ Typed by Sam, in his words, against the numbered list in the log.
 - A tester gave 100 and saw only 50.
 - "You may remember that I wasn't happy with the picture of me reading, forehead was too big."
 - "The ring mechanics are not working, you're not able to actually move it on the screen it's like it's stuck"
+
+
+## What to look for in pictures · 31 December 2026
+- **Text to speech:** "Messages only for now. I'll test that and then see."
+- **The seder, after playing it:** "there was a wine that was floating on the table when they offered me the rice. My wife wasn't sure that all the items on the Seder plate were so easily identifiable, and the cushions didn't look as much like cushions as what she wanted. Just look through all those kinds of things and keep an eye out for those when the pictures come through."
+- **Where the floating wine is:** "Painted picture with ezras mother offering me rice." That is S5.
