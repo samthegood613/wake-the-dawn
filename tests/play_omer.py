@@ -73,7 +73,7 @@ def run(b,who,w,h,way):
     if miss:
         ok(pg.locator('.omb .gap').count()==1 and pg.locator('.omb .hf').count()>30,'the missed day is not on the calendar');day(5);day(9);chat(0);v('stay');cnt(9,1);v('ok')
         pg.wait_for_selector('.lg6');ok(pg.locator('.omb .gap').count()==0 and pg.locator('.omb .hf').count()==0,'the calendar did not change');sh('changed')
-        day(33);v('fire');v('josh');v('sorry');see('ok','sorry');v('ok');day(12);v('sal');v('ok');v('sit');v('ok');v('ok')
+        day(33);v('fire');v('josh');v('sorry');see('ok','sorry');v('ok');day(12);v('sal');v('ok');v('ok');v('why');v('sit');v('ok')
     day(0);pg.wait_for_selector('#panel [data-b]');sh('end');ok(('talked properly' in pan()),'Josh at the end: '+pan()[:200]);ok('ten people' in pan() if way!='together' else 'whole community' in pan(),'where I was: '+pan()[:200])
     pg.click('#panel [data-b]');pg.wait_for_selector('#who [data-yr]');c.close();return er
 with sync_playwright() as p:
