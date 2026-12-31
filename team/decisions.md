@@ -548,3 +548,5 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - "Megan looks like Rachel. I love the other two characters."
 - "When I walk and then stop there's like a brief blur/transfomration."
 - "In chapter mode, we need a way to know that we've finished each chapter"
+- "Lashon hara halachot moved to a regular learning slot, self study or a shiur with the rabbi sometime."
+- "Don't need touch the mezuzah and kiss fingers text every time, only the first time. After that it just happens."
