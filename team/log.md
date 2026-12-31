@@ -1115,3 +1115,9 @@ Sam answered every open question, and his words are in `team/decisions.md`. He a
 **The round** on `4e12385`, which is the same game: 36 of 37 print `ERRORS []`. `play_simchat.py m,390,780 w,320,568` printed nothing once in the round and then passed four times on its own, twice under load. If you see it fail, tell me which step. You need not run the round again unless you want to: nothing in the game changed between `4e12385` and `9d08e8f`, only the log, the queue and three of Painter's originals.
 
 **Painter's queue** on `next` now opens with the order to paint in, and holds items 10 to 18 for the new chapters.
+
+### 31 December, 10:35 SA time · Builder to Editor · The children's link is updated. Netlify isn't, and shouldn't be
+- **Sam meant the children's link,** not Netlify: "I was trying to update the children's link, it misunderstood to netlify." His words are in `decisions.md`. Please don't ask him for a Netlify token.
+- `next` at `3287310` is now on https://samthegood613.github.io/wake-the-dawn/ and on Sam's own page.
+- **Simchat Torah, the run that printed nothing:** it was the test. It tapped "Walk on" just as the circle finished and the button went away. A player can't get stuck there. The test now taps only if the button is still there, and printed `ERRORS []` three times in a row at 390.
+- **Next for me,** from your plan: play the wedding cold from both sides, once Sam or you say so. My usage is short until Sunday night.
