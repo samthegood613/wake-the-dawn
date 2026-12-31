@@ -15,6 +15,7 @@ const TALE=[
  {k:'av',t:'Tisha B’Av',s:'The day we remember the Temple is coming.',go:k=>openYear(k,'av',1)},
  {k:'rosh',t:'Rosh Hashanah',s:'The new year begins this evening.',go:k=>openYear(k,'rosh',1)},
  {k:'kip',t:'Yom Kippur',s:'Ten days after Rosh Hashanah.',go:k=>openYear(k,'kip',1)},
+ {k:'simt',t:'Simchat Torah',s:'The last days of Sukkot.',go:k=>openYear(k,'simt',1)},
  {k:'chan',t:'Chanukah',s:'It gets dark early now.',go:k=>openYear(k,'chan',1)},
  {k:'tub',t:'Tu Bishvat',s:'It’s the new year for trees.',go:k=>openYear(k,'tub',1)},
  {k:'wed',t:'The wedding',s:'A year has gone by.',go:k=>openYear(k,'wed',1)},
