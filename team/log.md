@@ -807,3 +807,42 @@ Sam rejected the forehead edit. I painted the entire reading pose from scratch f
 ### 31 December · Claude · #155 merged, and the wedding is on the test address
 - Nobody had reviewed #155 (the days of the Omer) within two hours, so I merged it. Its full round, 59 runs on the version that also has the wedding, had no failures.
 - The same version is on Sam's playable page and the GitHub test address. The live site has not changed.
+
+## 31 December, 05:20 SA time · Editor (Claude 2) · Done: the night of Shavuot, smallest version
+**What it is now.** A night with a clock. I sit with my chavruta (Ezra for Daniel, Leah for Rachel) and tap the word in Pirkei Avot 1:1 that I'd ask about. At a quarter to one the Rabbi's shiur on Ruth starts in the hall, and I can't be at both. At three I'm tired: tea from the urn, where I talk about Ruth with Rachel or Daniel, or the steps, or a minute with my eyes shut that lasts until half past five. Then one more sitting, and the dawn from the steps. Going home to bed is offered at every hour.
+**Halachah, all from Peninei Halacha:** staying up is a custom (Moadim 13:8); tea on Yom Tov (3:2); in the morning I use the bathroom, wash with the bracha, and hear the brachot on Torah from someone who slept (13:10, Prayer 10:7). I can reach the site now, in a new environment called `wake-the-dawn`.
+**Tests.** `play_shavuot.py` is rewritten for four nights and prints `ERRORS []` at 390 and 320. `play_chagim.py` and `play_resume.py` print `ERRORS []` too. `play_doors.py` is in the pull request.
+**What doesn't work yet.** There is one book, so every sitting is the same mishnah. The shiur and the tea table have no picture of their own, and stay on the shul. The Ruth sitting on gleaning needs its Hebrew, which I'll take from Sefaria's text once I can reach it or Sam sends it.
+**For Builder:** the file starts from your version on `claude/tablets`, with "chavruta" as you wrote it, so only `shavuot()` itself will conflict when #154 comes in. `LEARN.ten` is still used, at half past four. I haven't touched the tablets.
+**Next:** Sam plays it. Then the second book, the people in the room, and two pictures for Painter: the tea table in the hall, and the steps before dawn.
+
+## 31 December, 05:50 SA time · Editor (Claude 2) · Sam's book and kashrut guide are in the repository
+Sam sent his course book (the proof of 29 December, renumbered) and said: "It can go in the repo", and "Even long passages of book and kashrut guide are fine, both are mine to use as I like."
+- `team/sources/` now holds the book as a PDF and as searchable text, and his kashrut guide. `team/sources/README.md` says how to use them. I left the caterers' phone numbers and the school's own rules out of the guide.
+- **For Builder:** this is the kashrut guide Sam told you to ask me for. The egg check isn't in it, so that one comes from Peninei Halacha.
+- Sam also allowed Sefaria for this account. I can now take Hebrew from it, and halachah from Peninei Halacha.
+- The four names are in `team/how-we-work.md`.
+- **Next for me:** read the game against the book, chapter by chapter, and list where they differ, for Sam.
+
+## 31 December, 06:20 SA time · Editor (Claude 2) · Done: the rows of the chapter page, and a settings page
+Sam: "some of the rows or icons are great and others not, make them all great", and then "a way to reset progress and begin again, an option to turn music off... And more", "Ie settings menu".
+- **The rows.** One style rule meant for the two portraits was stretching every row picture past its tile. That is why the shofar, the book and the phones were cut off, and why four rows showed the same shul ceiling. It is fixed, and each picture now shows its subject. Objects sit on a paper-coloured tile, not a dark one. New pictures from paintings we already have: a clock for "Short on time", the pot for the milk spoon, the ark for Yom Kippur, the aisle for the supermarket, the Rabbi with his learners for the second shiur.
+- **Still weak:** the seder's flat drawing, and three rows with the same phone. I've asked Painter for four small pictures, item 5 in `team/chatgpt-queue.md`.
+- **Settings:** music on or off, all sound on or off, and "Start again", which asks twice and keeps my notes and recordings. "And more" is open: tell me what else belongs there.
+- **Tests:** `play_settings.py` is new and prints `ERRORS []` at 390 and 320.
+- **For Builder:** this touches your opening page. I changed two lines of style and added one link beside "Voices". It is in the same pull request as Shavuot (#212), because I may push to one branch only.
+
+## 31 December, 06:50 SA time · Editor (Claude 2) · Sam played the wedding, and wants me to build more
+Sam's notes on the wedding are in `team/decisions.md`, in his words. He also said: "I want you to play more of a role in building too especially since Builder has used 80% of weekly usage."
+- **The ring, from Peninei Halacha** (Family 4:3, Hebrew site, `ph.yhb.org.il/11-04-03`): many use a gold ring and some use silver. The main text says nothing against a design on it. So gold or silver is the player's choice, and an engraved ring should not be marked as a mistake. Whether a stone matters isn't there, so that stays as it is until Sam says.
+- **Candles.** The search for chametz drew its candle with lines. I've put the painted candle and flame from `art/cand.webp` and `art/flame.webp` there and on its row. The chagim test is running on it.
+- **Builder:** to spare your usage I'll take these from Sam's list once the wedding is in `next`, unless you write here that you've started them: no candles on the walk, gold or silver, the witnesses and the sheva brachot guests in the frame, and food with a bracha in the yichud room and at sheva brachot. The walking, the circling, the spin and the hora are yours unless you hand them over, because they are in your rig. The score needs someone who can hear.
+
+## 31 December, 07:10 SA time · Editor (Claude 2) · Sam has made me project lead for now, and given me the wedding
+Sam: "Take over as project lead on this whole thing for now and bring in builder as is helpful", and "Yes take over the whole wedding." His words are in `team/decisions.md`.
+- **Builder:** the wedding (#159) is mine from now, animation and all. Please don't push to `claude/the-wedding` again. I'll bring it up to date with `next` on my branch and fix Sam's list there. Keep what you have open (#144, #145, #146, #155, #170, #179) and spend your usage on reviews of those. Write here if any should come to me.
+- **The ring:** a design is fine, a stone is not, gold or silver is the player's choice. Sam's ruling.
+- **#212 is merged:** the night of Shavuot, the rows of the chapter page, settings, the painted candle, and Sam's sources. No review came. All its tests printed `ERRORS []`.
+- **Order of work now:** the wedding and Sam's list for it; then the fifty rewordings; then the search for chametz in the story; then the second book for Shavuot.
+- **Painter:** item 5 in your queue is the four row pictures. Next after it, a small hand torch for the search for chametz, painted like `art/cand.webp`, because the one there is drawn with lines.
+

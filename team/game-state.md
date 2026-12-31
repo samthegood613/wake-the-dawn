@@ -68,6 +68,8 @@ Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`
 
 ## The night of Shavuot (Claude, with ChatGPT's painting, 30 December)
 `src/items/the-night-of-shavuot.js`, `YEAR.shav`, picture `shav` from `tools/prep28.py`, test `tests/play_shavuot.py`. `LEARN` holds the three things to learn; each is an async function, so another can be added there.
+
+**Rebuilt as a night with hours in it (Editor, 31 December), smallest version.** `shavuot()` runs the clock: a first sitting, a quarter to one (the Rabbi's shiur on Ruth, or the next word), three o'clock (tea, the steps, a nap, or bed), half past four (the Ten Commandments or another word), and the dawn. `sitting()` is one sitting: `word()` shows Pirkei Avot 1:1 with three words to tap (`.wd`), and each word opens a named source and a question with no right answer. `ASKED` names each word for the closing card. My chavruta is Ezra for Daniel and Leah for Rachel, and the other of Daniel and Rachel is met at the shiur and over tea. `LEARN.ten` and `passOn` are reused; `LEARN.ruth` and `LEARN.avot` are not used now, and stay until the tablets (#154) are in. The file starts from the version on `claude/tablets`, so the two merge cleanly apart from `shavuot()` itself. Halachah: Peninei Halacha, Moadim 3:2, 13:8 to 13:12, and Prayer 10:7.
 - Sounds and small pictures (`src/items/sounds-and-icons.js`): `hearing()` decides what I hear from the picture on the screen. `ICON` holds the small pictures for buttons.
 - The Jewish year (`MONTHS` and `THUMB` in `src/items/chagim.js`): the chagim in order. A new chag needs its key in `MONTHS` and a picture in `THUMB`.
 
@@ -87,3 +89,8 @@ Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`
 - The Pesach show (`basketShow` in `src/items/television.js`) is offered once each time the game is opened, on the afternoon before the search for chametz.
 - The second shiur is `src/items/shiur-what-kind.js`, topic `kinds` in the Chumash, story chapter `kinds` after `shiur`. `fit6()` in `shiur-with-the-rabbi.js` works out where the Rabbi sits on any screen.
 - **Yom Kippur** is `src/items/yom-kippur.js`, `YEAR.kip`, tested by `tests/play_kippur.py`. `machzor()` shows a page for as long as I like, and `saying()` is a line the whole shul repeats.
+
+## Settings, and the rows of the chapter page (Editor, 31 December)
+- `src/items/settings.js`, `settings(sure)`: opened from "Settings" under the opening page. Music and all sound are the same two switches as the sound button (`A.quiet`, `A.mute`). "Start again" removes every `dawn_` key except those in `KEEP` (the sound settings, `hard`, `slow` and `notes`), after a second yes, and reloads. Recordings are in IndexedDB and stay. Test: `tests/play_settings.py`.
+- Row pictures: `.yr button i>img` is pinned to its tile. Before, a rule for the two portraits (`#title:has(.who.one) .who img`) made every row picture taller than its tile, so objects were cut off and `object-position` did nothing. A picture can also be zoomed by adding `;transform:scale(2);transform-origin:x y` after its position in `DAILY`.
+
