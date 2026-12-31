@@ -236,3 +236,7 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 
 ## Ezra's grandmother · 31 December
 - "Why is there a Muslim woman at the seder? I think you took Morocco too far"
+- On the corrected grandmother (`originals/seder-s4-story.png`): "Granny is good."
+
+## The Rabbi's new picture · 31 December
+- "New me with light pants still coming." So he goes in once the light trousers are painted.
