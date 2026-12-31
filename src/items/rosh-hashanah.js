@@ -5,7 +5,8 @@
 YEAR.rosh={n:'Rosh Hashanah',s:'Hearing the shofar',b:'Shulchan Aruch',src:'Orach Chaim 585 to 592',c:'#2c4a7c',p:[
  {h:'A day of shofar',t:['Rosh Hashanah is the start of the year, and the day of judgment. We crown Hashem as our King.','The Torah’s mitzvah for the day is to hear the shofar.']},
  {h:'Hearing it',t:['The mitzvah is to hear, not to blow. One person blows for everyone, and says the brachot for us all.','I need to hear each sound from beginning to end, so I’m completely quiet.']},
- {h:'Three sounds',t:['Tekiah is one long, steady sound. Shevarim is three sighs. Teruah is a run of at least nine short sobs.','A tekiah always comes before and after.']}],go:rosh};
+ {h:'Three sounds',t:['Tekiah is one long, steady sound. Shevarim is three sighs. Teruah is a run of at least nine short sobs.','A tekiah always comes before and after.']},
+ {h:'The three parts of Mussaf',t:['Mussaf has three parts today, each made of pesukim. The shofar is blown after each one.'],q:[['Malchuyot','Hashem is King'],['Zichronot','Hashem remembers'],['Shofarot','the shofar']]}],go:rosh};
 /* the sounds are a real shofar (audio/README.md). The bars follow the recording: [start, length] in seconds */
 const SHO={tek:[[0,2.7]],tekl:[[0,4.9]],ged:[[0,9]],shev:[[0,.6],[.97,.6],[1.83,.65]],ter:Array.from({length:20},(_,i)=>[i*.112,.075])};
 SHO.both=[...SHO.shev,...SHO.ter.map(([a,l])=>[a+2.65,l])];
@@ -38,4 +39,5 @@ function rosh(){const my=++run,gone=()=>my!==run;(async()=>{
  cap('Tekiah gedolah.','');if(!await blow('ged',gone,1))return;
  const q=await pickOne('It’s quiet again. What did it feel like?','',[['wake','It woke me up'],['cry','It sounded like crying'],['king','It sounded like a king arriving']]);if(gone())return;
  await okay({wake:'The Rambam heard that too. He says it’s as if the shofar is calling, “Wake up you sleepy ones from your sleep.”',cry:'The Sages heard that too. Shevarim is like sighing, and teruah is like sobbing.',king:'On Rosh Hashanah we crown Hashem as our King, and the shofar is part of that.'}[q],q==='wake'?'Laws of Teshuvah 3:4':'','Go on');if(gone())return;
- yearEnd('Shanah tovah',['I stood with everyone and heard the shofar.','I listened to the brachot, answered Amen, and stayed quiet until the last sound.','At home there’ll be round challah, and an apple dipped in honey.'],'Hear it again',rosh)})()}
+ await roshMussaf(gone);if(gone())return;
+ yearEnd('Shanah tovah',['I heard the shofar, and stayed quiet until the last sound.','I found my way through Mussaf: Malchuyot, Zichronot and Shofarot.','At home there’ll be round challah, and an apple dipped in honey.'],'Hear it again',rosh)})()}

@@ -14,7 +14,7 @@ def run(b,who,W,H):
     def v(k):pg.wait_for_selector(f'[data-v={k}]',timeout=40000);pg.wait_for_timeout(200);pg.click(f'[data-v={k}]');pg.wait_for_timeout(200)
     def nx():pg.wait_for_selector('#panel [data-n]');pg.wait_for_timeout(200);pg.click('#panel [data-n]')
     pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');pg.click('[data-y=rosh]')
-    for i in range(3):pg.wait_for_selector('.page');sh(f'learn{i}');nx()
+    for i in range(4):pg.wait_for_selector('.page');sh(f'learn{i}');nx()
     for k in('tek','shev','ter'):
         pg.click(f'[data-s={k}]')
         if k=='shev':pg.wait_for_timeout(900);sh('three')
@@ -26,7 +26,18 @@ def run(b,who,W,H):
     pg.wait_for_selector('.blast');pg.wait_for_timeout(1500);sh('tekiah');ok('Tekiah' in pg.inner_text('#panel'),'not named');pg.wait_for_timeout(5200);sh('both')
     pg.wait_for_selector('[data-v=ter]',timeout=60000);v('ter');ok('sighing' in cap(),'first middle: '+cap());sh('which');v('shev')
     pg.wait_for_timeout(1500);v('shev');ok('sobbing' in cap(),'second middle: '+cap());v('ter');v('ok');pg.wait_for_selector('.blast');pg.wait_for_timeout(4000);sh('gedolah')
-    pg.wait_for_selector('[data-v=wake]',timeout=30000);sh('felt');v({'m':'wake','w':'cry'}[who]);sh('said');v('ok');pg.wait_for_selector('#panel [data-b]');sh('end');pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
+    pg.wait_for_selector('[data-v=wake]',timeout=30000);sh('felt');v({'m':'wake','w':'cry'}[who]);sh('said');v('ok');v('ok')
+    W3={'Hashem':'mel','Mi hu':'mel','Vayizkor':'zik','Zacharti':'zik','Tik':'sho','Yitaka':'sho'}
+    for i in range(6):
+        pg.wait_for_selector('#hold');pg.wait_for_timeout(350);t=pg.get_attribute('#hold','aria-label');to=next(b for a,b in W3.items() if t.startswith(a))
+        if i in(0,3):
+            sh(f'mussaf{i}');pg.click(f'#shul .tp[data-v={"zik" if to!="zik" else "sho"}]',force=True);pg.wait_for_timeout(400);ok('The word is' in cap(),'mussaf wrong: '+cap());sh(f'again{i}')
+        if i%2:pg.click(f'#shul .tp[data-v={to}]',force=True)
+        else:
+            P=pg.locator(f'#shul .tp[data-v={to}]').bounding_box();B=pg.locator('#hold').bounding_box();pg.mouse.move(B['x']+B['width']/2,B['y']+B['height']/2);pg.mouse.down();pg.mouse.move(P['x']+P['width']/2,P['y']+P['height']/2,steps=6);pg.mouse.up()
+        pg.wait_for_timeout(300)
+    sh('three_parts');v('ok');v('kno');ok('accept' in cap(),'kno: '+cap());sh('shema');v('acc');sh('malchuyot');v('ok');v('own') if who=='w' else v('kind')
+    sh('zichronot');v('ok');sh('shofarot');v('ok');v('ok');pg.wait_for_selector('#panel [data-b]');sh('end');pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome');E=[]
     for a in sys.argv[1:] or['m,390,780','w,320,568']:
