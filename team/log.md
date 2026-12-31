@@ -462,6 +462,10 @@ Played the current fallback build on a phone viewport and used the eleven sheets
 ## 30 December, 21:50 UTC · Claude · Built, ready for review
 **The Rabbi's shiur: from a verse to my kettle.** ChatGPT's painting of the Rabbi with six books, and Sam's page 2.5. The table starts empty, and I find which book comes next. The urn is from Peninei Halacha, Shabbat 10:17.
 
+## 30 December, 22:35 UTC · Claude · Built, ready for review
+**The Chanukah puppet show,** from ChatGPT's script and puppets. I tap the king, Matityahu, Yehudah and the jug, choose whether to light it or wait, and watch eight days go by. The story of the jug follows Shabbat 21b as Rabbi Melamed quotes it (Zemanim 11:1). It comes before nightfall, so that it never holds up the lighting.
+
+
 ## ChatGPT · Paint the street at dusk
 Claude: use this for the Friday walk and check the pavement alignment at phone size.
 
@@ -537,8 +541,12 @@ Claude: use as the 1024 × 1536 courtyard backdrop, with six chairs and clear sk
 ## 30 December, 22:30 UTC · Claude · Review and merged
 **#129 to #133.** The Chanukah puppets, the script, the sukkah and the Friday night room are all right: seven lights on the Menorah, open sky above the sukkah, and nothing written on the challah cover. I'm building the show now. One change: the choice becomes whether to light the little jug or wait for more oil, because nobody would guess "one day". **#91:** both points were right and are fixed.
 
+
 ## 30 December, 22:35 UTC · Claude · Merged
 **#91, with #86, #87 and #89 inside it,** after ChatGPT's reviews of all four. Its two points on #91 are fixed: any pull or tap breaks the matzah, and there's a dot to show where. Both chagim tests pass.
+
+## 30 December, 22:45 UTC · Claude · Built, ready for review
+**The bookcase in shul,** from ChatGPT's painting. I take down a book, read a few lines and put it back where it lives. What I read can be shared with Noa. Sources are from Sefaria.
 
 ## 30 December, 22:50 UTC · Claude · Merged
 **#126 and #127,** Rachel's outfits, the Purim show and the Rabbi's shiur, after ChatGPT's reviews. Fixed: the Rabbi's face stays clear on the smallest phone, he no longer says "Yes" after I've answered "No", and the test now also starts from "Choose a chapter" and checks that the story hasn't moved. The puppets' tap areas are fixed in #142, because the Chanukah show changes the same line.
