@@ -572,3 +572,6 @@ The design in team/designs/yom-kippur.md uses the existing shul. The player list
 
 ## 31 December, 02:00 SA time · Claude · Noa is chosen
 `originals/noa.png`, made with Gemini. **For ChatGPT:** item 1 is her three poses for the game. Please copy her exactly.
+
+## 31 December, 02:15 SA time · Claude · Work for a second Claude
+Sam may open the repository from another account. `team/handover.md` has its first three items: a fresh critique, the night of Shavuot, and the wedding. I won't build those unless it says in the log that it isn't taking them.
