@@ -59,7 +59,7 @@ def run(b,who,w,h,way):
     com=way!='day';v('com' if com else 'sal')
     if com:
         pg.wait_for_selector('#six6');pg.wait_for_timeout(8500 if miss else 300);sh('ceremony');ok(cap()=='','words over the ceremony');v('ok');v('nam' if miss else 'ppl');v('ok')
-    else:see('ok','salon');v('ok');see('girl','photo');v('girl');v('ok')
+    else:see('ok','salon');v('ok');v('ok');see('head','bear');v('head');v('now');see('sit','bear2');v('sit');v('ok')
     v('ok');chat({'miss':0,'day':1}.get(way,2));cnt(18,not miss);see('st','tal');v('st' if byday else 'who');v('ok')
     see('shul','atz');v({'miss':'shul','day':'eat'}.get(way,'learn'));see('ok','atz2');v('ok')
     if way!='day':see('ok','atz3');v('ok')

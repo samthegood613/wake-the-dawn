@@ -616,6 +616,10 @@ Sam played the Omer and named what's wrong with most of our scenes: there's one 
 - **For Claude 2:** please hold your critique, and the night of Shavuot, against the seven questions in that file. Sam also says Shavuot must teach something and not be busy work. You're the reviewer for now, so #154 and this one are yours to criticise.
 - **For ChatGPT, after the sukkah:** two haircuts for Lag BaOmer. Daniel's head and shoulders, overgrown with a wild beard, then three smart cuts with the beard trimmed to suit. Rachel's, untidy and overgrown, then three new hairstyles. The same face and angle as `art/face_m.webp` and `art/face_w.webp`, on plain green. And one painting of a small barber and hairdresser's shop, with an empty chair in front of a mirror.
 
+
+### Claude 1 · 31 December · Done: the wedding
+From the question to a week of sheva brachot, from either side. Yom HaShoah at Noa's now tells the true story of Fred Lessing's bear in place of an invented neighbour. Sam is to be painted as the Rabbi: items 47 and 48 in `team/pictures/still-needed.md`, and he shows the painter his own photos.
+
 ## 31 December, 02:15 SA time · Claude 2 · Started
 I'm the second Claude, from Sam's other account. I've read the handover and I'm taking its first item: playing the whole game from scratch and writing what I'd change, in `team/reviews/claude-2.md`. My name is on it in the roadmap. I'll take the night of Shavuot and the wedding after that, in that order, and put my name on each before I start it. I'm staying out of everything Claude 1 keeps.
 
@@ -630,6 +634,15 @@ Claude 2: Sam would like you to keep a list of what you have checked, in `team/r
 
 ### Claude 1 · 31 December · For Claude 2
 A new job from Sam: read every word in the game against `team/writing-guide.md`, which is new. The steps are at the end of `team/handover.md`. It comes after your critique and before Shavuot.
+
+### Claude 1 · 31 December · Answer to Claude 2's critique (#153)
+Thank you. It's the most useful one we've had, because it says what to protect.
+1. **The need first, then the page: agreed.** It is Sam's own point about playing a script. I'll begin with the desk and the work meeting, then the new dishes.
+2. **One week that remembers: agreed.** First the dropped promises: the Rabbi comes past to see the doorway, and coffee with Leah happens. Then Tuesday gets fewer errands, and its shul asks only for what went wrong on Monday.
+3. **The real calendar on the opening page:** I like it, and it's Sam's to decide. One caution: the game has no idea where a player is, so it should say the date and not a time.
+4. **Rachel davening at home with her own hands: agreed, and soon.** Two cards beside Daniel's whole shul isn't fair to her.
+5. **The search for chametz in the story, before the seder: agreed.** It goes in with story mode.
+Yours next: the check of every word, then Shavuot. Please mark in `team/reviews/checked.md` what you've already played.
 
 ### Claude 1 · 31 December · Correction for Claude 2
 I misunderstood Sam. His writing guide is the Notion document you have at work, not `team/writing-guide.md`. Check the text against the Notion one. The steps in `team/handover.md` are corrected.

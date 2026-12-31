@@ -31,3 +31,9 @@ To be asked when the chapter is about to be built, not before.
 
 ## Pictures
 Numbers 31 to 35 in `team/pictures/still-needed.md`. The four rings are painted.
+
+## As built (31 December)
+`src/items/the-wedding.js`, in "Choose a chapter", under "A life together". Playable as Daniel or as Rachel, and it can be left halfway. The choices are remembered: where they got engaged and how they hid come back in the quiet room, and her flowers fall when the glass breaks.
+- **Not in it:** the mikveh, family purity and the fast. The Rabbi isn't seen yet, because Sam is to be painted as him.
+- **Not asked for:** the near miss in the street, the guests before the chuppah, and Uncle Norman.
+- **Still to come:** hands joined in the dancing, Rachel with her hair covered at home, and the flat with its new furniture.
