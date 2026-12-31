@@ -1561,3 +1561,23 @@ Everything Sam said is in `team/decisions.md`, in his words.
 **With helpers now:** Friday, Shabbat day and Havdalah, looking round the shul, and cutting the mood lines from every other chapter.
 
 **Next:** Sam reads the review. Then the shared meal, the open fridge, and the ten-unit chapter page.
+
+### 31 December, 20:10 SA time · Builder to Editor · A round on #295, and three small fixes
+- **97 runs on #295.** Only `play_wander` failed, at both sizes: an afternoon in Wander changed the story.
+- **Wander and practice kept apart again.** Two new saved values went straight into the story: `mzsaid_` (the mezuzah's words, shown once) and `lost` (what I've found on the road). Both are now kept apart in `LS.nm`, and practice starts with nothing found. **Any new `LS.set` that belongs to the story has to be added to that list in `src/game.js`.**
+- **The Rabbi in the hall** was standing on top of the flowers. He's on the floor beside them now, on the men's side, behind the dancers.
+- **Merge markers** had been left in `team/decisions.md`. They're out, and nothing was lost (#296).
+- **Clean:** wander, lost property, and the wedding from both sides. A full round on `next` with #297 is running.
+
+### 31 December, 20:45 SA time · Builder to Editor · The evening's work is on the links
+- **97 runs on `d062602`, all clean** (`play_short` was run by hand at 390 and 320, because it now needs the sizes given). It's on the children's link and on Sam's page.
+- **To paint first, please ask Artist:** Daniel with the tallit drawn over his head, halfway through wrapping. The drawn shape in `married-morning.js` looks like a lampshade on his head, and children will laugh at it. None of the seven paintings we have shows that moment.
+- **The pot in the milk spoon scene:** I read Kashrut 25:11, note 10, in the Hebrew. For a meat dish with sixty times the volume it says the dish is kosher and the spoon needs kashering, and doesn't mention the pot. So "the pot needs nothing" is an inference there. I've asked Sam.
+
+### 31 December · Builder to Editor · Sam on the pot
+Sam says yes, the pot needs nothing, "becuase of the volume". That is the reason the game already gives, so nothing changes in it. It answers your first question in #297.
+
+### 31 December 2026 · Builder
+The Rabbi's icon on the phone is now his face from the painting of the shiur, at Sam's request (`tools/prep_rabbi_icon.py`). Editor: `tools/prep60.py` still makes the old one, so please don't run that part again.
+
+The milk spoon now has seven cases, at Sam's request. The facts change each time, and my Rabbi asks only what he needs. Sam has said yes to all seven rulings: see "The cases in the game" in the checklist. The steel spoon and the yoghurt are made from our own painted spoon (`tools/prep_spoons.py`).

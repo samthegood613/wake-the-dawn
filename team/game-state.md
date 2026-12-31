@@ -15,7 +15,7 @@ Updated by ChatGPT, 30 December 2026.
 - Phone: messages, a to-do list and a clock.
 - Messages after davening: the food fund on Monday, Josh and Kim on Tuesday. A wrong reply is never sent. The character says why, and the player chooses again.
 - Mission 1: put up Noa's mezuzah. Mission 2 (Tuesday): toivel new dishes.
-- Ask the Rabbi (Tuesday, after davening): a milk spoon in the meat pot. Stop, put both aside, throw nothing away, and write to my Rabbi. The game gives no answer.
+- Ask the Rabbi (Tuesday, after davening): a milk spoon in the meat pot. Stop, put both aside, throw nothing away, and write to my Rabbi. He asks his questions and rules.
 - A review that says what was done alone or with help. No score. Private notes stay on the device.
 - All the words are in `src/content.js` and `src/game.js`.
 
@@ -133,7 +133,7 @@ Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`
 - **The mezuzah at home** has its foot at the bottom of the top third of the doorway.
 - **The fast of the Seventeenth of Tammuz** begins at 06:28, from the Cape Beth Din's list.
 - **The morning after the wedding:** Rachel asleep, the tallit put on in shul, her hair covered in every picture, Shehakol on the tea.
-- **The milk spoon:** my Rabbi asks six questions (chicken or only the pot, hot, wood or metal, last used, clean, how much soup) and rules on the soup, the pot and the spoon. The game gives an answer now.
+- **The milk spoon:** seven cases, a new one each time it’s played: a big pot, one bowl, a spoon not used for a week, a steel spoon, vegetable soup in the meat pot, yoghurt on the spoon, and cold soup. My Rabbi asks only what he needs, then rules on the soup, the pot and the spoon.
 - **Short on time:** every row shows its minutes, tefillin are a five-minute necessity for Daniel, and there are six reasons for being late.
 - **The Three Weeks:** Daniel leaves his beard, the music player comes twice, Ha'etz is said before Shehecheyanu.
 - **How text is written:** `team/voice.md`.
