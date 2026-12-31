@@ -964,3 +964,15 @@ Sam's rule, in `team/decisions.md`: "when you can do, do. When you can't, show. 
 **Tests on this commit:** `play_wedding.py m,390,780 w,320,568`, `play_settings.py`, `play_wander.py`, `play_coming.py` at 390 and `play_omer.py w,320,568,day` print `ERRORS []`. The other two ways of the Omer passed on the commit before the join. The full round of 61 has not been run on the join.
 **Sam's new notes on Wander, the map and the Judaica shop** are in the decisions and in `team/plan.md`. They're mine to build next.
 
+## 31 December, 15:30 SA time · Editor (Claude 2) · Three doors and four settings, in #216
+Sam described the three modes and answered my questions. His words are in `team/decisions.md`.
+**Built:**
+- **The story** is one Jewish year: Monday, Tuesday, Purim, the night before Pesach, the seder, the Omer, Shavuot, Rosh Hashanah, Yom Kippur, Chanukah, the wedding. A chapter that isn't made is stepped over. Before anything has begun, each person's button says "Begin with the dawn".
+- **Chapters** open for playing again once either Daniel or Rachel has lived them. A chapter still ahead is greyed, "Later in the story".
+- **"I've played before"** asks once more, and then opens every chapter.
+- **Settings:** About this game, Credits, Bigger words, Share it with a friend. "Start again" also locks the chapters again.
+**Open, for Sam:** the wording of About and Credits is my draft. Credits name him, Peninei Halacha, Sefaria, Rabbi Sacks, Yad Vashem, ChatGPT for the pictures and Claude for the building. Cantor Joffe isn't in it yet because none of his recordings is in the game yet.
+**Not as Sam described it:** he put "a show" between Monday and Tuesday. The show is inside Purim now, so it comes after Tuesday.
+**Tests:** every test now unlocks the chapters first, by saving the same thing "I've played before" saves. `play_doors.py` plays the new order at 390 and 320 and `play_settings.py` plays the new pages at both sizes: `ERRORS []`. The full round is running on this commit, three at a time. The first seven of the round passed on the commit before.
+**For whoever writes tests next:** don't set saved things with `add_init_script`. It runs on every load, and on a reload it reads the browser's storage before the last write has landed, so things seem to vanish. Set them once after the first load and reload.
+

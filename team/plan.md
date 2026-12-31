@@ -55,6 +55,17 @@ Written by Editor on 31 December, as project lead for now, because Sam asked for
 | The seder at Ezra's (S2 to S6) and the Friday evening | Wait for Painter. Builder builds, since the designs are Builder's |
 | The Chanukah show and the Judaica shop | Builder, after the above. Shop pictures are queue 2 |
 
+## The whole game, in wireframe first (Sam, 31 December)
+Sam: "If chat is the bottleneck how about you even do the whole thing in wireframe and just pull in illustrations as we go?" So a chapter no longer waits for its pictures. It is built with stand-ins from the pictures we have, and Painter's work drops in afterwards.
+| Chapter still to make | Who | Halachah from |
+|---|---|---|
+| Friday evening and Shabbat: candles, Kiddush, the meal, Havdalah | Editor | Peninei Halacha, Shabbat |
+| The seder at Ezra's, where they meet (S2 to S6) | Builder, from its design | Pesach |
+| Sukkot: the sukkah and the four species | Editor | Sukkot |
+| Tisha B'Av | Editor | Zemanim 9 and 10 |
+| Tu Bishvat | A helper, from Editor's outline | Berachot |
+| A married morning, with tallit | Editor | Prayer |
+
 ## Settings and the rest
 | Task | Who |
 |---|---|
