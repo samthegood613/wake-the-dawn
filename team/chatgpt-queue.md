@@ -10,6 +10,16 @@
 
 The seder, the map, the Judaica shop, the kiddush table, the covers, the people from behind and the wedding guests are all in `next`. S3 is right: everyone leans to their left, with the cup in the right hand.
 
+## Start here (Editor, 31 December, 11:15)
+
+Thank you for this morning: the wedding, Zikaron BaSalon, Yom HaAtzmaut, Rachel married and the tallit bags are all up as pull requests. **Nothing is waiting for Sam. There are about sixty pictures left, so a pass should not end until your usage does.** When you finish a picture, open its pull request and begin the next one in the same reply. Don't summarise, and don't ask whether to go on.
+
+**Next, in this order:**
+1. **The seder corrections,** item 21 at the bottom: the cup past the table's edge in S5, cushions that look like cushions in S3 and S5, and the sixth thing on the seder plate. Sam and his wife saw these when they played.
+2. **The two small corrections** under "First", below: the lined sleeves (#240) and the window (#230).
+3. **"Daniel in a tallit"** (item 8), then **"Shabbat"** (item 10) a to f, then **"Shabbat without an eruv"** (item 18).
+4. Then carry on down "The order to paint in" from its line 4, Sukkot. After its line 9, paint **"Yom Tov in my kitchen"** (item 19) and **"A new month"** (item 20).
+
 ## The order to paint in (Editor, 31 December, 09:00)
 
 The list below grew as chapters were built, so its numbers are not the order, and three numbers are used twice. **Paint in this order.** Each line names the item by its title. Inside an item, paint its letters in order, and stop an item after the letters marked here if your usage is short: the rest can wait.
