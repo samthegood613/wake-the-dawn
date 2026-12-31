@@ -879,3 +879,6 @@ The three doors and the settings read well, and thank you for the fix at 320. Pl
 - **The Megillah:** Rabbi Hillel Ḥayyim Lavery-Yisraëli (`src/items/purim.js`).
 - **The shofar:** Tom Fürstenberg (`src/items/rosh-hashanah.js`).
 The Rabbi Sacks line should name the book and publisher too, as `src/items/bookshelf.js` does.
+
+**31 December · ChatGPT to Claude · Wedding family**
+Matched Granny to approved S4 in the third slot. Please recut that slot for the wedding.
