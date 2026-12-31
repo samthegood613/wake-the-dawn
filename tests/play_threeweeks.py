@@ -4,7 +4,14 @@ from playwright.sync_api import sync_playwright
 # The brachot scroll inside their own page, as everywhere, so only their place is checked there
 # The water and rusk, the stone and the guavas are done by hand (dragged, touched or typed). Daniel decides before the fast, prepares worn shirts and buys a jersey; Rachel does neither and drops a top on the floor. Prints ERRORS [] if all is well
 def run(b,who,W,H):
-    pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(20000);E=[];pg.on('pageerror',lambda e:(E.append(str(e)),print('PAGE',e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0];m=who=='m'
+    pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2,has_touch=True,is_mobile=True);pg.set_default_timeout(20000);E=[];pg.on('pageerror',lambda e:(E.append(str(e)),print('PAGE',e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0];m=who=='m'
+    # a real finger, and not a mouse: on a phone a drag dies if the picture lets go of it
+    cd=pg.context.new_cdp_session(pg)
+    def swipe(a,b,steps=8):
+        f=lambda k,*p:cd.send('Input.dispatchTouchEvent',{'type':k,'touchPoints':[{'x':p[0],'y':p[1]}] if p else []})
+        f('touchStart',*a)
+        for i in range(1,steps+1):f('touchMove',a[0]+(b[0]-a[0])*i/steps,a[1]+(b[1]-a[1])*i/steps);pg.wait_for_timeout(16)
+        f('touchEnd')
     pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_timeout(700);cap=lambda:pg.inner_text('#cap');pan=lambda:pg.inner_text('#panel')
     pg.evaluate(f"openYear('{who}','weeks')")
     def sh(k,says=False):
@@ -40,7 +47,7 @@ def run(b,who,W,H):
     # drag by hand, from one point of the drawing to another; both in the drawing's own coordinates
     def drag(a,b):
         r=pg.evaluate("q=>{const m=document.querySelector('#shul svg').getScreenCTM();return q.map(([x,y])=>{const d=new DOMPoint(x,y).matrixTransform(m);return[d.x,d.y]})}",[a,b])
-        pg.mouse.move(*r[0]);pg.mouse.down();pg.mouse.move(*r[1],steps=8);pg.mouse.up();pg.wait_for_timeout(200)
+        swipe(r[0],r[1]);pg.wait_for_timeout(200)
     # everything I can touch is on the screen, between the words and the buttons
     def seen(q):
         bad=pg.evaluate("q=>{const c=document.querySelector('#cap').getBoundingClientRect(),d=document.querySelector('#panel').getBoundingClientRect();return[...document.querySelectorAll(q)].map(e=>e.getBoundingClientRect()).filter(r=>r.left<0||r.right>innerWidth||r.top<c.bottom-1||r.bottom>d.top+1||r.bottom>innerHeight-80).length+(document.querySelector(q)?0:1)}",q)
