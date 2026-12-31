@@ -469,4 +469,10 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - Imma, corrected: "Mum is still saved as Mum on the phone. It's just that you refer to her as Imma. People who don't know Hebrew might not know that Imma is Mum. That's also something that will go in the glossary."
 - The alarm before a fast: "it comes up the fast starts at time X, so I must make sure that I'm setting my alarm before time X, or else I'm waking up too late."
 - Who meets alone: "For Daniel, it's going to be a gathering of friends every time" he and Noa meet. "For Rachel, it's going to be just the two of them. Similarly, when Rachel and Ezra meet, it's going to be with other friends. But when Daniel and Ezra meet, it's just the two of them."
+- The phone contact stays "Mom".
+- "For Daniel I think a few of these should switch to being him and Ezra rather than Noa and gatherings."
+- The proposal: "add walkers and drop the line" ("There's nobody here but us").
+- Rachel's shiur with the Rabbi: "others at the shiur".
+- "Josh is no problem" (coming to Rachel's with the bakkie).
+- Beta testers: "I'd send them the link and a feedback icon that's always available. They type feedback and it goes to you and we'll meet and consider it."
 
