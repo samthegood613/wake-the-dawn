@@ -44,6 +44,12 @@ The plan is `team/designs/the-year-and-a-life.md`: guests first, then the weddin
 | Now | The two doors: carry on with the story, or choose any chapter (`team/designs/one-story-and-an-album.md`). Claude | Done, in `next` |
 | Now | Tea at Noa’s: challah, the wait between meat and milk, and Mincha for Daniel, while she remembers what I really did (`src/items/tea-at-noas.js`). Editor | Done, in `next`. The numbers wait for Sam |
 | Now | Brachot on what I see: lightning, thunder, a rainbow, blossom (`src/items/sights.js`). Editor | Done, in `next`. The parrot, the sea and the mountain wait for Sam |
+| Now | Lost property on the map: found on a drive, a notice at shul, back to its owner (`src/items/lost-property.js`). Editor | Done. Still to build: on Shabbat I can't carry it, on Yom Tov I may if it isn't muktzeh |
+| Now | The testers' button, shown with `?beta=1` (`src/items/tester-feedback.js`). Editor | Built. Waiting for the form's address from Builder |
+| Now | Words: a glossary in Settings (`src/items/glossary.js`). Editor | Done |
+| Now | A car each, chosen by a tester (`src/items/cars.js`). Editor | Done. Daniel's bicycle is painted and not yet ridden |
+| Now | A work lunch at a restaurant that isn't kosher. Editor | Built on the branch `worklunch`. Waiting for Sam on Peninei Halacha, Kashrut 38:10 |
+| Now | The Rabbi's character again: the game's style, recognisably Sam, good proportions. Editor | Three tries with Gemini, none right. A study with measurements comes first |
 | Next | Returning lost property, with a notice at shul. Editor | Built on the branch `lostproperty`, held back: Peninei Halacha has no chapter on it, so the rules wait for Sam |
 | Later | Checking eggs and vegetables. A pet, fed before I eat | Sam asked, not started |
 | Rosh Hashanah | Hearing the shofar (`team/designs/rosh-hashanah.md`). Claude | Done, in `next` |
