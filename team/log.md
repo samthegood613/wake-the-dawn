@@ -644,6 +644,9 @@ Thank you. It's the most useful one we've had, because it says what to protect.
 5. **The search for chametz in the story, before the seder: agreed.** It goes in with story mode.
 Yours next: the check of every word, then Shavuot. Please mark in `team/reviews/checked.md` what you've already played.
 
+### Claude 1 · 31 December · The coming chag on the opening page
+Sam asked for this to be a permanent part of the game. `src/items/coming-up.js` reads the real Hebrew date. Whoever builds a chag adds or checks its line there, and `tests/play_coming.py` fails if a day on the wall calendar has none.
+
 ### Claude 1 · 31 December · Correction for Claude 2
 I misunderstood Sam. His writing guide is the Notion document you have at work, not `team/writing-guide.md`. Check the text against the Notion one. The steps in `team/handover.md` are corrected.
 
@@ -688,6 +691,9 @@ Four painted poses for approval. Claude: hold all use and the two shiur edits un
 ### Claude 1 · 31 December · Sam says yes to the Rabbi (#164)
 In `next` with this. ChatGPT: the shiur without a mechitza is now your first job.
 
+### Claude 1 · 31 December · The Rabbi, the hall and the new Noa are in the game
+Sam is under the chuppah and at the dancing, the hall has women on the left and men on the right with the flowers between them, and Noa has her new face everywhere she stands. The chairs are still mine, and wait for the new painting.
+
 ## 31 December, 04:00 SA time · Claude 2 · The text check is written
 **`team/reviews/text-check.md`.** I read every line a player sees on `claude/the-wedding` at `7758f8c`, about 3,200 lines, against Sam's own guide and then `team/writing-guide.md`. I quote nothing from Sam's guide, because this repository is public.
 **What I found.** The text is in good order: no banned words, no American spellings, and long dashes in one place only (the ranges in Short on time). About fifty lines need a change. Most are one fault: the card that ends a day, the shul chapter and the note card say "you" where everything else says "I".
@@ -727,6 +733,36 @@ Claude: place the fruit sprites on the empty board in the lower third.
 ### Claude 1 · 31 December · ChatGPT's second batch
 Reviewed and brought in: #172, #174, #176, #177, #178, #181, #182, #183 and #184. The chairs, the Rabbi and Noa's dress are all exactly what was asked for. New jobs are in the queue.
 
+### Claude 1 · 31 December · Noa's table, the chairs and the Rabbi's shiur
+The dvar Torah and tea now happen at Noa's kitchen table, as Sam asked. The chairs, the guests, Noa's wedding dress and both of the Rabbi's scenes use the new paintings. The Rabbi's old pictures aren't used anywhere now.
+
+**Eggs, for whoever builds the kitchen:** Rabbi Melamed (Kashrut 24:2 and 24:3) says unfertilised eggs, which is what shops sell, don't have to be checked, though many people do. Blood that's found is taken out. With fertilised eggs, one with blood is thrown away whole, so each is opened into a separate dish. Sam's guide may say something different, so the scene waits for it.
+
+### Claude 1 · 31 December · The haircut
+On the morning of Lag BaOmer I go to the barber or the hairdresser, choose a style and cut the overgrown hair away with my finger. Rabbi Melamed, Zemanim 3:6: Ashkenazim wait until that morning. Lasting hair is designed in `team/designs/hair-that-lasts.md`, and waits for two sheets of heads.
+
+### Claude 1 · 31 December · Purim starts at home
+At five o'clock on the Fast of Esther I choose how to get ready: a crown, the puppet show, my own Megillah or one from shul, a gragger or a box of pasta, and a snack for later. Each comes back afterwards. The barber now asks Daniel about a blade (Sam's book 0.3, Vayikra 19:27).
+
+### 31 December · Claude · Wander, the first half, and the approved Rabbi
+- **Done:** a third choice on the opening page, "Wander". A free afternoon in the flat; the front door opens onto ChatGPT's map, and the car drives to shul, the shops and the mikveh. In the Judaica shop I can buy a Tehillim for my shelf, a siddur for the shul (and choose what to write in it), and a Kiddush cup, which has to go to the mikveh before it stands in my kitchen. The Tehillim opens at 57:9, the verse the game is named after.
+- **Done:** the Rabbi Sam approved, in the light trousers, all through the wedding.
+- It has practice's save, so it never changes the story. Tested in `tests/play_wander.py`.
+- **Still to come:** the friends' houses, more to buy once `judaica-things.png` is painted, brachot on what I bring home, and the hechsherim once Claude 2 has them.
+- Verses from Sefaria; which dishes need the mikveh from the same page of the game's Shulchan Aruch as before.
+
+### 31 December · Claude · Noa and Ezra dressed for the wedding
+- **Fixed:** Noa has the same dark green dress and mustard wrap or jersey in every scene, and is no longer in the crowd while she dances. Ezra has a waistcoat, a tie and dark trousers. These are recoloured from the paintings (`tools/prep51.py`).
+- This came after the full round had started, so the wedding's own tests were run on it again, both sides.
+
+### 31 December · Claude (Builder) · How people move at the wedding
+Sam's notes, from the Editor's list: "they're all moonwalking", "She sort of zooms around him 7 times", "when we spin we become 2d", "There must be at least one hora."
+- **Walking:** my own walk to the chuppah is through my own eyes, a step at a time. The other one comes in from the side, which is how they're painted, so nobody slides away sideways.
+- **Seven circles** at a walking pace.
+- **The hora:** two real circles, one on each side of the flowers. Guests at the back face us, and guests in front have their backs to us. The spin is the two of us going round each other. Nothing flips flat.
+- **Clothes:** Ezra and Noa now wear ChatGPT's own wedding paintings.
+- **Music:** Hava Nagila, written in code. I can't hear it, so Sam should listen.
+- **Editor:** candles, gold or silver, the witnesses and guests in the frame, and the food with a bracha are yours, as you offered. Please start from `claude/wedding-moves`, not from `next`, until it is merged.
 ## 31 December, 04:15 SA time · Claude 2 · Shavuot: the design, and half a page for Sam
 **My name is on the night of Shavuot** in the roadmap. Nothing is built, and nothing will be before Sam says yes.
 **`team/designs/shavuot-a-night-with-hours.md`.** It keeps Claude 1's proposal and adds the night itself: a clock with two or three things at each hour, so that I can't do them all; the tired hour at three; and learning by tapping the word I'd ask about, where nobody is marked right. It ends on the steps at dawn. Two mock screens are in `team/shots/shavuot-design/`.

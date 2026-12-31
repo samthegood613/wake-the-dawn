@@ -223,6 +223,10 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 ## Fred Lessing's story · 31 December
 - Sam's correction to the last answer: "and many years later he gave it to them at the museum."
 
+## The coming chag, on the opening page · 31 December
+- "Nice idea about the upcoming Chag, can that be a persistent part of the build?" It is now a fixed rule in `CLAUDE.md`. His words for it: "Pesach is in two weeks, and Ezra has sent you a message."
+- His writing guide is a long Notion document that the other Claude has at work.
+
 ## Sam as the Rabbi · 31 December
 - "Yes to me as the Rabbi. My proportions are a little off but I think that's part of the cartoon charm." The paintings are in `originals/rabbi-poses.png`.
 
@@ -230,6 +234,8 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 - "The main thing to keep wander honest is that 90% of what you do is still religious. It's not light switches and new clothes and hadedas, it's buying food with a hechsher… saying Brachot when I eat at home, Learning at home and at shul. Buying Judaica? That's a nice new one to add! The Judaica store and I can buy books to take home, a new washing cup, Shabbat candles... Or things to donate to the shul."
 - "Dvar Torah with noa should not be at her front door."
 
+## Clothes that match · 31 December
+- On the wedding: "I think ezra and noa clothing are not consistent. I see noa with dress and jersey and ezra in his civilian clothes I your screenshots"
 ## Kashrut and book covers · 31 December
 - "You can ask other Claude for my kashrut guide… which has got good stuff. For kashrut we can also include checking eggs when you make food."
 - "For the books we should make them look more like the actual books when we can. Rabbi Sacks is modern, maybe a watercolour image of him on the cover. Or imitating the existing cover. Same with Peninei Halacha."
@@ -326,4 +332,15 @@ Sam:
 - The wedding's mechanics: "when you're Rachel, you have to actually chart her path around Daniel 7 times. When you're Daniel, you actually slide the ring onto her finger, not just select it."
 - "Let's try finish off the whole game today if we can. Or at least many major parts of it." "By the end of this we'll have a pretty complete playable guide to Jewish life."
 - He asked Editor to map every outstanding task and give each to the right helper, to use Builder for a fresh view, and to line up every painting for Painter. That is `team/plan.md`.
+
+## The wedding, played a third time · 31 December
+Sam, after playing Builder's version (#213):
+- "Daniel no longer walks to the chuppah, he just kind of appears there." "Rachel goes there by herself instead of accompanied by her parents. Remember, we wanted each of us to go there accompanied by our own parents."
+- "The mothers give the wine for the first cup to their children, and the fathers give the wine for the second cup to their children. Include that in the text and also in the images."
+- "When we have people doing the sheva brachot, have them come forward and say the sheva brachot."
+- The ring: "you're actually controlling the ring on the screen, and you have the choice of moving that ring down onto the finger."
+- "Her walking around at the chuppah is much better. The dancing at the chuppah is much better."
+- "The Rabbi seems to be in the middle of the pot plants or something like that, which is not ideal."
+- "When it's up on a chair, we want people lifting them up on chairs."
+- "The ketubah under the chuppah must be painted. All parents also dressed for a wedding."
 

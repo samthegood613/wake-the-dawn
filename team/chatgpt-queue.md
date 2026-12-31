@@ -45,4 +45,10 @@ The seder, the map, the Judaica shop, the kiddush table, the covers, the people 
    - **c. Yom HaAtzmaut in shul.** Strings of Israeli flags to hang across `art/shul3.webp`, on green. And a baby in a parent's arms holding a small flag, seen from behind like the people in `originals/shul-seated-backs.png`.
    - **d. A memorial candle** in a small glass, lit, on green.
 8. **Daniel in a tallit,** from Editor. Sam: after the wedding he davens in a tallit as well as tefillin. Daniel standing in shul clothes with a white tallit with black stripes over his shoulders and tefillin on his head and left arm, in the three poses we use for davening (standing, bowing, sitting), front and back, on green, like `originals/` has for him now. And the tallit alone, folded, in its bag.
+9. **More for the wedding, from Sam's third play.** From Editor. These go with item 6.
+   - **a. Both sets of parents, dressed for a wedding,** front and back, standing and walking: Daniel's mother and father, Rachel's mother and father. The mothers' hair is covered. One of each mother holding out a cup of wine, and one of each father holding out a cup of wine.
+   - **b. The ketubah,** painted: a decorated sheet with a border of vines and pomegranates, and lines of writing too small to read, with no real letters. Flat, and held in two hands.
+   - **c. Lifted on chairs:** Daniel on a chair held up by four men, and Rachel on a chair held up by four women, each seen from the front, on green. The lifters' hands are on the chair legs.
+   - **d. People coming forward for a bracha:** six guests one at a time, each holding the cup, seen from the side, on green. One of them is Ezra and one is Uncle Norman.
+   - **e. The Rabbi under the chuppah,** standing on grass, full length to his shoes, so that he can be placed clear of the plants.
 

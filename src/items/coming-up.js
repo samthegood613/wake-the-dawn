@@ -1,0 +1,36 @@
+/* ===== WHAT IS COMING, on the opening page, on the real calendar =====
+   Sam, 31 December: "Nice idea about the upcoming Chag, can that be a persistent part of the build?" and "Pesach is in two weeks, and Ezra has sent you a message".
+   TO ADD A CHAG: one line in COMING. Its chapter opens from here as soon as YEAR has it. Until then only the words are shown. tests/play_coming.py checks every one.
+   It goes by the date and never the hour, because the game doesn't know where somebody is. It says nothing on Yom Tov itself, or about anything missed,
+   and it doesn't say which day of the Omer it is */
+const COMING=[
+ {m:7,d:1,n:'Rosh Hashanah',k:'rosh',and:'and the shofar has three sounds to learn'},
+ {m:7,d:10,n:'Yom Kippur',k:'kip',and:'and there’s something to say to Noa first'},
+ {m:7,d:15,n:'Sukkot',k:'suk',and:'and there’s a sukkah to build'},
+ {m:7,d:23,n:'Simchat Torah',k:'simt',and:'and there’ll be dancing'},
+ {m:9,d:25,n:'Chanukah',k:'chan',and:'and your front window is ready',nights:8},
+ {m:11,d:15,n:'Tu Bishvat',k:'tub',and:'and Noa is looking for fruit'},
+ {m:12,d:14,n:'Purim',k:'purim',and:'and you have a parcel to pack'},
+ {m:1,d:15,n:'Pesach',k:'seder',and:'and Ezra has sent you a message',last:{k:'cham',and:'and there’s chametz to find'}},
+ {m:2,d:18,n:'Lag BaOmer',k:'omer',and:'and someone is stacking wood for a fire'},
+ {m:3,d:6,n:'Shavuot',k:'shav',and:'and shul will be open all night'}];
+/* Yom Tov outside Israel: month and days */
+const YOMTOV={7:[1,2,10,15,16,22,23],1:[15,16,21,22],3:[6,7]};
+const NUMW=['','one','two','three','four','five','six','seven','eight','nine','ten'],ORDW=['','first','second','third','fourth','fifth','sixth','seventh','eighth'];
+/* e is how many days until the evening it begins */
+const inTime=e=>e===0?'begins this evening':e===1?'begins tomorrow evening':e<=10?`is in ${NUMW[e]} days`:e<=17?`is in ${e===14?'':'about '}two weeks`:`is in ${e===21?'':'about '}three weeks`;
+function comingUp(n=capeMorning()){
+ const now=hebrew(n);if((YOMTOV[now.m]||[]).includes(now.d))return null;
+ for(let i=-6;i<=22;i++){
+  const h=hebrew(n+i),m=h.m===13?12:h.m===12&&h.L?0:h.m,c=COMING.find(q=>q.d===h.d&&q.m===m);
+  if(!c)continue;
+  /* the later nights of Chanukah */
+  if(i<1){if(c.nights&&2-i<=c.nights)return{k:c.k,t:`This evening is the ${ORDW[2-i]} night of ${c.n}`,and:''};continue}
+  const e=i-1,q=c.last&&e>0&&e<=4?c.last:c;
+  return{k:q.k,t:`${c.n} ${inTime(e)}`,and:q.and}}
+ return null}
+function comingCard(){const u=comingUp();if(!u)return'';const w=`<b>${u.t}</b>${u.and?', '+u.and:''}.`;return YEAR[u.k]?`<button class="cmg" data-cm>${w}</button>`:`<p class="cmg">${w}</p>`}
+/* who am I this time? Then straight there, as practice, so that the story doesn't move */
+function goComing(){const u=comingUp();$('#who').className='who two6';$('#whoq').textContent='Who will you be?';
+ $('#who').innerHTML=['m','w'].map(k=>`<button data-cw="${k}"><img src="${IMG[k+'_stand']}" alt=""><i class="pl6"><b>${namedW(k)}</b></i></button>`).join('')+'<button class="btn alt" data-bk>Back</button>';
+ $$('#who [data-cw]').forEach(b=>b.onclick=()=>{A.on();A.tick();LS.pr=true;openYear(b.dataset.cw,u.k)});$('#who [data-bk]').onclick=()=>pickWho()}

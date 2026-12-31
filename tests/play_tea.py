@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 # after I helped her and shared something; after I found her food; and with nothing to remember. Prints ERRORS [] if all is well
 def run(b,who,W,H):
     pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(15000);E=[];pg.on('pageerror',lambda e:E.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0]
-    cap=lambda:pg.inner_text('#cap')
+    cap=lambda:pg.evaluate("document.querySelector('#cap').innerText+' '+(document.querySelector('#panel .und')||{innerText:''}).innerText")
     def ok(x,m):
         if not x:E.append(m)
     def sh(k):

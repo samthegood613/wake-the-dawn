@@ -23,7 +23,7 @@ def run(b,who,w,h):
     def pan():return pg.inner_text('#panel')
     def say():
         pg.wait_for_selector('#panel [data-n]');sh('say')
-        for _ in range(9):
+        for _ in range(24):
             q=pg.query_selector('#panel [data-n]')
             if not q:return
             q.dispatch_event('click');pg.wait_for_timeout(180)

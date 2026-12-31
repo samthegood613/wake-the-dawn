@@ -146,6 +146,7 @@ function omer(a){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who=
  /* Lag BaOmer */
  await next(()=>home(1110));if(gone())return;await night(33,markOf(o,33)==='c','The thirty-third night.');if(gone())return;
  await fire6();if(gone())return;
+ await haircut(next,gone);if(gone())return;
  await next(()=>home());if(gone())return;await night(49,markOf(o,49)==='c','The last night.');if(gone())return;
  /* my own forty-nine days. I can go back to an evening, and live it the other way */
  const again={9:ninth,12:shoah,19:atz,33:fire6};

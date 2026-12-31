@@ -20,15 +20,18 @@ const figW=(n,x,y,h,flip,x2='')=>{const[w,H]=META[n],W=w*h/H;return`<g transform
 const shadeW=(x,y,r)=>`<ellipse cx="${x}" cy="${y-3}" rx="${r}" ry="${r*.15}" fill="#1b2a12" opacity=".34"/>`;
 /* the guests stand, and I see them from the back. Women on the left, men on the right */
 /* no tallit at a wedding, and the men who come are in a dark jacket or a plain one */
-const MENW=LOOKS.m.map((q,i)=>q[0]%2||!q[1]||q[1][0]+q[1][1]+q[1][2]>345?-1:i).filter(i=>i>=0);
-const guestW=(w,i,x,y,h)=>{const v=w==='m'?MENW[i%MENW.length]:i%26,k='k'+w+LOOKS[w][v][0]+'l',W=h*.36;return`<image data-cr="${w}|${v}|l" href="${IMG[k+'_x']||IMG[k]}" x="${x-W/2}" y="${y-h}" width="${W}" height="${h}"/>`};
-const guestsW=()=>[[1135,330,[60,165,272],[628,735,842]],[1310,430,[10,150],[750,890]]].map(([y,h,a,b],r)=>a.map((x,i)=>guestW('w',r*7+i*3+2,x,y+i%2*8,h)).join('')+b.map((x,i)=>guestW('m',r*5+i*2,x,y+i%2*8,h)).join('')).join('');
+const guestW=(w,i,x,y,h)=>figW('g'+w+i%4,x,y,h*.97,0);
+/* whoever is nearer to us is bigger: the guests at the two sides, seen over their shoulders */
+const guestsW=()=>[['w',0,215,1120,500],['w',3,88,1150,520],['m',0,800,1120,500],['m',1,915,1155,520],['w',2,20,1335,640],['m',3,905,1345,650]].map(q=>guestW(...q)).join('');
 const FLW={p:['Proteas','#d9788a','#8c3b52'],r:['White roses','#fffaf0','#c9b98f'],w:['Wild flowers','#8d7cc9','#e0a63c']};
 const petalsW=(f,n=34)=>`<g class="ptw" aria-hidden="true">${[...Array(n)].map((_,i)=>`<ellipse cx="${(i*137)%900}" cy="-20" rx="9" ry="5.5" fill="${FLW[f][1+i%2]}" stroke="#5a3a3a55" stroke-width="1" style="animation-delay:-${((i*.37)%4).toFixed(2)}s;animation-duration:${3+i%4*.6}s"/>`).join('')}</g>`;
 /* seven lights along the canopy. One is lit for each circle, and later for each bracha */
 const lampsW=n=>`<g id="lmw">${[...Array(7)].map((_,i)=>{const x=208+i*82,y=500+Math.sin(i/6*Math.PI)*32;return`<g class="lw${i<n?' on':''}"><path d="M${x} ${y-26}V${y-8}" stroke="#5b4630" stroke-width="3"/><circle cx="${x}" cy="${y+4}" r="30" class="gw"/><path d="M${x-10} ${y-8}h20l-3 26h-14z" fill="#fff3cf" stroke="#5b4630" stroke-width="3"/></g>`}).join('')}</g>`;
+/* people standing behind the table of the ketubah */
+const behindW=q=>`<g>${q}</g><clipPath id="tbw"><path d="M150 905Q170 835 250 830L250 690H335L345 822Q500 800 690 822Q835 850 835 925V1350H150z"/></clipPath><g clip-path="url(#tbw)">${pic('ketu',0,0,900,1350)}</g>`;
 /* a lively tune of our own for the dancing */
-A.hora=function(){if(!this.ctx)return;const T=[[330,1],[392,1],[440,1],[392,1],[440,2],[494,1],[440,1],[392,1],[440,1],[392,1],[330,1],[294,2],[330,2],[330,1],[392,1],[440,1],[494,1],[523,2],[494,1],[440,1],[392,1],[330,1],[392,1],[370,1],[330,4]];let t=0;for(let r=0;r<2;r++)for(const[f,n]of T){this.tone(f,.19*n,.09,t,'triangle');this.tone(f/2,.16*n,.05,t,'square');if(n>1||(t/.19|0)%2)this.noise(2400,.05,.05,t,2);t+=.19*n}};
+/* Hava Nagila, the old nigun */
+A.hora=function(){if(!this.ctx)return;const E=330,F=349,G=415,a=440,B=494,C=523,V=[[E,2],[E,3],[G,1],[F,1],[E,1],[G,2],[G,3],[B,1],[a,1],[G,1],[a,2],[a,3],[C,1],[B,1],[a,1],[G,3],[F,1],[E,4]];let t=0;for(let k=0;k<2;k++)for(const[f,n]of V){this.tone(f,.17*n,.09,t,'triangle');if(k)this.tone(f*2,.12*n,.03,t,'triangle');t+=.17*n}for(let i=0;i<32;i++){this.tone(i%2?E:E/2,.13,.05,i*.34,'triangle');if(i%2)this.noise(2400,.05,.05,i*.34,2)}};
 A.smash=function(){this.noise(5200,.22,.4,0,1.2);this.noise(2600,.3,.3,.02,.9);for(let i=0;i<8;i++)this.tone(2100+Math.random()*2600,.18,.05,.04+i*.035);this.tone(90,.2,.3)};
 
 /* I draw the veil down over her face, with a finger or the button */
@@ -53,7 +56,9 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
  const next=async(fn,ms=650)=>{$('#fade').style.opacity=1;await wait(rewinding()?0:ms);if(gone())return;$('#panel').innerHTML='';cap('');fn();$('#fade').style.opacity=0;await wait(rewinding()?0:300)},
   /* the garden. mid is drawn under the canopy, and top over everyone */
   garden=(t,mid,{crowd=1,lamps=0,z=[450,790,900],top=''}={})=>{S.t=t;view('chup',450,lampsW(lamps)+mid+(crowd?guestsW():'')+top);Z=z;if(crowd)dressAll();shulFit()},
-  pair=(v=1,x2='')=>shadeW(385,935,60)+shadeW(520,935,42)+figW(v?'wd_wv':'wd_w',385,935,372,0)+figW('wd_m',520,935,385,0)+x2;
+  /* the Rabbi is Sam */
+  rabbiW=(n='rb_cup')=>shadeW(668,907,46)+figW(n,668,905,356,0),
+  pair=(v=1,x2='',rb='rb_cup')=>rabbiW(rb)+shadeW(385,935,60)+shadeW(520,935,42)+figW(v?'wd_wv':'wd_w',385,935,372,0)+figW('wd_m',520,935,385,0)+x2;
  a=await pickUp('wed','I stopped halfway through the wedding.',a);if(gone())return;
 
  /* ---- the question ---- */
@@ -89,13 +94,13 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
 
  /* ---- the day: the ketubah for him, the guests for her ---- */
  if(!W){const inked=n=>`<g fill="none" stroke="#3b3550" stroke-linecap="round">${[...Array(7)].map((_,i)=>`<path d="M${345+(i%2)*4} ${872+i*18}q20 -5 40 0t40 0t40 0t40 0t${40-(i===6?30:0)} 0" stroke-width="3" opacity=".55"/>`).join('')}<path class="sgw${n>0?' go':''}" pathLength="1" d="M360 1018q14 -22 20 0t22 -6t18 6t26 -10" stroke-width="4"/><path class="sgw${n>1?' go':''}" pathLength="1" d="M490 1018q10 -24 22 -2t16 -10t24 12t30 -14" stroke-width="4"/></g>`;
-  await next(()=>{S.t=960;view('ketu',450,`<g id="inkw">${inked(0)}</g>`);Z=[470,860,900];shulFit()});if(gone())return;
+  await next(()=>{S.t=960;view('ketu',450,behindW(figW('rb_read',560,1130,640,0))+`<g id="inkw">${inked(0)}</g>`);Z=[470,860,900];shulFit()});if(gone())return;
   await okay('It’s our wedding day. The Rabbi: “This is the ketubah: everything you’re promising Rachel. It’s written in Aramaic, which everyone spoke then.”','I promise to respect her, to feed her and to look after her.','I promise');if(gone())return;
   q=await kept(()=>new Promise(f=>{const P=[['ezra','Ezra, my friend from school'],['dad','My dad'],['chaz','The chazan'],['bro','Rachel’s brother']],in1=new Set();const draw=c=>{cap(c||'The Rabbi: “Who will your two witnesses be?”',c?'':'They’ll watch everything, and sign.');panel(`<div class="list duo">${P.map(([k,t])=>`<button class="btn alt" data-wt="${k}" aria-pressed="${in1.has(k)}">${t}</button>`).join('')}</div>`,0);document.body.className='pan sh';shulFit();
    on('[data-wt]',b=>{const k=b.dataset.wt;if(k==='dad'||k==='bro'){A.no();return draw(k==='dad'?'The Rabbi: “Your dad has a big day too. But a witness can’t be family.”':'The Rabbi: “He’s Rachel’s family. A witness can’t be related to either of you.”')}A.tick();in1.add(k);if(in1.size===2){$('#panel').innerHTML='';return f('ok')}draw('And one more?')})};draw()}));if(gone())return;
   put('inkw',inked(2));A.page();await wait(1500);if(gone())return;await okay('Ezra and the chazan have signed.','Outside, everyone has started singing.','Go to Rachel');if(gone())return}
  else{const P={noa:['Noa','“You look beautiful. I’m right here if you need anything.”','Thank you, Noa'],gran:['Gran','“My mother wore lace like that. Come closer, let me look at you.”','Look all you like, Gran'],leah:['Leah','“I nearly didn’t come. I’m so glad I did.”','I’m glad too']},seen=[];
-  await next(()=>garden(960,shadeW(450,955,75)+figW('wd_w',450,955,430,0)+(1?figW('noa1',690,975,400,0):''),{crowd:0,z:[500,740,860]}));if(gone())return;
+  await next(()=>garden(960,shadeW(450,955,75)+figW('wd_w',450,955,430,0)+figW('noa_wd',690,975,400,0),{crowd:0,z:[500,740,860]}));if(gone())return;
   while(seen.length<2){q=await pickOne(seen.length?'I can hear the men singing. There’s time for one more.':'It’s our wedding day, and everyone wants a minute with me. Who’s first?','',Object.keys(P).filter(k=>!seen.includes(k)).map(k=>[k,P[k][0]]));if(gone())return;seen.push(q);await okay(`${P[q][0]}: ${P[q][1]}`,'',P[q][2]);if(gone())return}
   o.seen=seen}
 
@@ -107,12 +112,13 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
  await under(W?'Everything looks soft now, like early morning.':'I’m promising to look after her.','Our fathers bless her.',[['ok','To the chuppah',1]]);if(gone())return;
 
  /* ---- to the chuppah ---- */
- const walk=async(me,x1)=>{const g=$('#wkw'),N=26;for(let i=0;i<=N;i++){if(gone())return;const t=i/N,y=1330-(1330-935)*t,h=1.75-.75*t;if(g)g.setAttribute('transform',`translate(${450+(x1-450)*t} ${y+(i%2?-5:0)}) scale(${h})`);if(i%3===0)A.step();await wait(rewinding()?0:120)}};
- const lead=(who)=>`<g id="wkw" transform="translate(450 1330) scale(1.75)"><ellipse cx="0" cy="-3" rx="55" ry="8" fill="#1b2a12" opacity=".34"/>${guestW('w',3,-92,4,375)}${guestW('m',6,92,4,370)}${who==='m'?figW('wd_m',0,0,385,0):figW('wd_wv',0,0,372,0)}</g>`;
- await next(()=>garden(1015,'',{top:lead('m')}));if(gone())return;
- await under(W?'His mother and father walk him to the chuppah.':'My mother and father walk me to the chuppah.','Ezra and three friends from shul hold the four poles.',[['ok',W?'I wait for my turn':'Start walking',1]]);if(gone())return;$('#panel').innerHTML='';await walk('m',520);if(gone())return;
- await next(()=>garden(1020,shadeW(520,935,42)+figW('wd_m',520,935,385,0),{top:lead('w')}),350);if(gone())return;
- await under(W?'My mother and father walk with me.':'And here she comes, with her mother and father.',W?'He takes a step towards me.':'I take a step towards her.',[['ok',W?'Start walking':'Wait for her',1]]);if(gone())return;$('#panel').innerHTML='';await walk('w',385);if(gone())return;
+ /* each comes in from the side with their own mother and father, the way they're painted, so nobody slides */
+ const comes=async(who,x0,x1)=>{const T=rewinding()?1:3600,t0=performance.now(),N=who==='m'?['wd_mw','wd_m']:['wd_wv'],H=who==='m'?385:372;put('wkw',`<ellipse cy="-3" rx="${who==='m'?40:58}" ry="8" fill="#1b2a12" opacity=".34"/>`+guestW('w',5,who==='m'?-92:-104,2,H-22)+guestW('m',2,who==='m'?92:104,2,H-8)+N.map((n,i)=>`<g data-f="${i}"${i?' style="display:none"':''}>${figW(n,0,0,H,0)}</g>`).join(''));let k=-1;
+   while(!gone()){const p=Math.min(1,(performance.now()-t0)/T),st=p*11,j=Math.floor(st),g=$('#wkw');if(!g)return;g.setAttribute('transform',`translate(${(x0+(x1-x0)*p).toFixed(1)} ${(935-Math.abs(Math.sin(st*Math.PI))*4).toFixed(1)}) rotate(${who==='w'?(Math.sin(st*Math.PI)*.7).toFixed(2):0})`);if(j!==k){k=j;A.step();if(N[1])$$('#wkw [data-f]').forEach(e=>e.style.display=+e.dataset.f===(p>=1?1:j%2)?'':'none')}if(p>=1)break;await wait(16)}};
+ await next(()=>{garden(1015,'<g id="wkw"></g>',{z:[450,740,860]})});if(gone())return;
+ await under(W?'His mother and father walk him to the chuppah.':'My mother and father walk me to the chuppah.','Ezra and three friends from shul hold the four poles.',[['ok',W?'Watch him come':'Start walking',1]]);if(gone())return;$('#panel').innerHTML='';await comes('m',790,520);if(gone())return;
+ await next(()=>garden(1020,shadeW(520,935,42)+figW('wd_m',520,935,385,0)+'<g id="wkw"></g>',{z:[450,740,860]}),350);if(gone())return;
+ await under(W?'My mother and father walk with me.':'And here she comes, with her mother and father.',W?'He takes a step towards me.':'I take a step towards her.',[['ok',W?'Start walking':'Wait for her',1]]);if(gone())return;$('#panel').innerHTML='';await comes('w',110,385);if(gone())return;
  await next(()=>{const[w,h]=META.wd_wv,H=355,X=w*H/h;garden(1025,`${W?'<ellipse cx="450" cy="930" rx="178" ry="46" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="3 15" stroke-linecap="round" opacity=".75"/><ellipse id="ptw" cx="450" cy="930" rx="178" ry="46" pathLength="100" fill="none" stroke="#ffd76a" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 100" style="transform-origin:450px 930px;rotate:180deg"/>':''}<g id="bkw"></g>${shadeW(450,937,44)}${figW('wd_m',450,937,385,0)}<g id="frw"><g id="brw"><ellipse cy="-3" rx="56" ry="8" fill="#1b2a12" opacity=".34"/>${pic('wd_wv',-X/2,-H,X,H)}</g></g>`,{z:[450,740,700]})},350);if(gone())return;
  await circlesW(S.who);if(gone())return;
 
@@ -139,7 +145,7 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
  put('rnw',ringOn);A.tone(1318,.9,.09);A.tone(1976,1.1,.05,.12);await okay(W?'The ring is on my finger, and two witnesses saw it.':'I’ve put the ring on her finger, and two witnesses saw it.','That’s the moment that makes it a marriage.','Look up');if(gone())return;
 
  /* ---- the ketubah, and the seven brachot ---- */
- await next(()=>garden(1040,pair(1,`<g id="ktw" class="${W?'':'mine'}"><rect x="425" y="730" width="54" height="70" rx="4" fill="#fffaf0" stroke="#8a4a3a" stroke-width="5"/><path d="M437 748h30M437 760h30M437 772h30" stroke="#6b6070" stroke-width="3"/></g>`),{lamps:0,z:[450,740,700]}),350);if(gone())return;
+ await next(()=>garden(1040,pair(1,`<g id="ktw" class="${W?'':'mine'}"><rect x="425" y="730" width="54" height="70" rx="4" fill="#fffaf0" stroke="#8a4a3a" stroke-width="5"/><path d="M437 748h30M437 760h30M437 772h30" stroke="#6b6070" stroke-width="3"/></g>`,'rb_read'),{lamps:0,z:[450,740,700]}),350);if(gone())return;
  if(W){q=await under('The Rabbi reads the ketubah aloud, and Daniel gives it to me. It’s mine.','Who shall keep it safe while we dance?',[['mum','My mom'],['noa','Noa']]);if(gone())return;await under(q==='mum'?'Mom puts it in her bag, and keeps the bag on her lap.':'Noa: “I’ll keep it with me all evening.”','',[['ok','Thank you',1]])}
  else await under('The Rabbi reads the ketubah aloud. It’s what I’ve promised her, so it belongs to her.','',[['ok','Give it to Rachel',1]]);
  if(gone())return;A.page();$('#ktw')?.classList.add('gn');await wait(500);if(gone())return;
@@ -148,26 +154,29 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
 
  /* ---- the glass ---- */
  const fall=()=>petalsW(o.fl);
- await next(()=>garden(1046,`<g id="cpl">${shadeW(330,935,60)}${figW('wd_wv',330,935,372,0)}${shadeW(575,935,46)}${figW('wd_mw',560,935,385,0)}</g><g id="glw">${pic('gls0',430,905,86,43)}</g>`,{lamps:7,crowd:1,z:[450,760,620]}),350);if(gone())return;
+ await next(()=>garden(1046,`<g id="cpl">${rabbiW()}${shadeW(330,935,60)}${figW('wd_wv',330,935,372,0)}${shadeW(575,935,46)}${figW('wd_mw',560,935,385,0)}</g><g id="glw">${pic('gls0',430,905,86,43)}</g>`,{lamps:7,crowd:1,z:[510,740,700]}),350);if(gone())return;
  if(!W){cap('');await sayIt('imesh');if(gone())return}else{await under('Daniel: “If I forget you, Yerushalayim, let my right hand forget.”','Even today, we remember that the Beit Hamikdash isn’t rebuilt.',[['ok','Remember',1]]);if(gone())return}
  await under('Everyone goes quiet.',W?'He lifts his foot.':'The glass is under my foot.',[['ok',W?'Listen for it':'Stamp!',1]]);if(gone())return;
- A.smash();put('glw',pic('gls1',430,915,86,32));put('cpl',shadeW(330,935,60)+figW('wd_w',330,935,372,0)+shadeW(520,935,42)+figW('wd_m',520,935,385,0));$('#shul').classList.add('shw');$('#shul svg').insertAdjacentHTML('beforeend',fall());A.good(6);setTimeout(()=>{if(!gone())A.hora()},500);
+ A.smash();put('glw',pic('gls1',430,915,86,32));put('cpl',rabbiW('rb_laugh')+shadeW(330,935,60)+figW('wd_w',330,935,372,0)+shadeW(520,935,42)+figW('wd_m',520,935,385,0));$('#shul').classList.add('shw');$('#shul svg').insertAdjacentHTML('beforeend',fall());A.good(6);setTimeout(()=>{if(!gone())A.hora()},500);
  await under('MAZAL TOV!','',[['ok','Mazal tov!',1]]);if(gone())return;$('#shul').classList.remove('shw');
 
  /* ---- a few quiet minutes ---- */
- await next(()=>{S.t=1130;view('ketu',450,`<g>${figW('wd_w',455,1130,600,0)}${figW('wd_m',655,1130,620,0)}</g><clipPath id="tbw"><path d="M150 905Q170 835 250 830L250 690H335L345 822Q500 800 690 822Q835 850 835 925V1350H150z"/></clipPath><g clip-path="url(#tbw)">${pic('ketu',0,0,900,1350)}</g>`);Z=[480,740,900];shulFit()});if(gone())return;
+ await next(()=>{S.t=1130;view('ketu',450,behindW(figW('wd_w',455,1130,600,0)+figW('wd_m',655,1130,620,0)));Z=[480,740,900];shulFit()});if(gone())return;
  q=await under('The door closes. Two witnesses stand outside, and for the first time today it’s quiet.','What do we do first?',[['eat','Eat something'],['talk','Remember how it began'],['sit','Just sit down']]);if(gone())return;
  const him=W?'Daniel':'Rachel',where=o.at==='hill'?'the hill':'Ezra’s gate',hid=o.hid==='car'?'hiding behind the car':o.hid==='eyes'?'standing there with my eyes shut':'going the long way round';
  await under(q==='eat'?`${him}: “I’ve never been so hungry in my life.”`:q==='talk'?`${him}: “I knew at ${where}. I think I knew before ${where}.”`:`${him}: “We’re married.”`,q==='eat'?'We haven’t eaten all day. We say a bracha, and eat.':q==='talk'?`I tell ${W?'him':'her'} about ${hid}.`:'We say it a few times, to hear how it sounds.',[['ok','They’re calling us',1]]);if(gone())return;
 
  /* ---- the dancing: men with him, women with her, on two sides of the flowers ---- */
- let hTw=0,hAw=0;const ring=(w)=>`<g class="rnd">${[0,1,2,3,4,5].map(i=>`<g class="bbw" style="animation-delay:${i*.13}s">${guestW(w,i*3+1,75+i*150,1330-Math.sin(i/5*Math.PI)*-30,400)}</g>`).join('')}</g>`,
-  lights=`<g>${[0,1].map(r=>`<path d="M-10 ${300+r*70}Q450 ${430+r*60} 910 ${290+r*70}" fill="none" stroke="#2c2436" stroke-width="3"/>`+[...Array(11)].map((_,i)=>{const t=i/10,x=t*900,y=(300+r*70)*(1-t)*(1-t)+(430+r*60)*2*t*(1-t)+(290+r*70)*t*t+8;return`<circle cx="${x}" cy="${y}" r="26" fill="#ffc75e" opacity=".25"/><circle cx="${x}" cy="${y}" r="7" fill="#fff0c2"/>`}).join('')).join('')}</g>`,
-  bride=S.who==='w',me=(cls,up)=>up?`<g class="chw"><path d="M352 690V880M548 690V880M352 715H548M352 760H548" stroke="#6b4526" stroke-width="16" stroke-linecap="round"/><clipPath id="hfw"><path d="M200 300H700V870H200z"/></clipPath><g clip-path="url(#hfw)">${figW(bride?'wd_w':'wd_m',450,1080,470,0)}</g><path d="M340 858H560L575 893H325z" fill="#8a5a30" stroke="#3a2417" stroke-width="5"/><path d="M340 893V1010M560 893V1010" stroke="#6b4526" stroke-width="16"/></g>`
-   :`<g class="${cls}">${figW(bride?'wd_w':cls==='jpw'?'wd_mw':'wd_m',360,1040,430,0)}</g><g class="${cls} b2">${figW(bride?'noa3':'ez1',610,1045,415,!bride)}</g>`,
-  hora=()=>{const my=run,bk=$('#hbk'),fr=$('#hfr');if(!bk||!fr)return;bk.innerHTML=[...Array(8)].map((_,i)=>`<g class="hgw">${guestW(S.who,i*2+1,0,0,335)}</g>`).join('');const gs=$$('#shul .hgw');clearInterval(hTw);
-   const turn=()=>{if(my!==run||!document.contains(bk))return clearInterval(hTw);hAw+=.026;gs.forEach((g,i)=>{const t=hAw+i*Math.PI/4,sn=Math.sin(t),h=1+.13*sn;g.setAttribute('transform',`translate(${(450+340*Math.cos(t)).toFixed(1)} ${(1075+82*sn-Math.abs(Math.sin(t*5+i))*11).toFixed(1)}) scale(${(sn>0?-h:h).toFixed(3)} ${h.toFixed(3)})`);const P=sn<0?bk:fr;if(g.parentNode!==P)P.appendChild(g)})};turn();hTw=setInterval(turn,33)},
-  dance=(cls,up)=>{S.t=1210;view('chup',450,'<rect width="900" height="1350" fill="#141a45" opacity=".5"/>'+lights+'<g id="hbk"></g>'+me(cls,up)+'<g id="hfr"></g>'+petalsW(o.fl,16));Z=[450,850,1000];dressAll();hora();shulFit()};
+/* the flowers run down the middle of the hall: women on the left, men on the right, and each side can see the other */
+ const bride=S.who==='w',shd=(x,y,r)=>`<ellipse cx="${x}" cy="${y-3}" rx="${r}" ry="${r*.15}" fill="#4a230c" opacity=".34"/>`,
+  /* two circles, the women's and the men's. Whoever is at the back faces us, and whoever is in front has their back to us */
+  ring=(w,cx)=>`<g class="hring" data-c="${cx}"><g class="hb"></g><g class="hm"></g><g class="hf"></g>${[0,1,2,3].map(i=>`<g class="hp" data-i="${i}"><ellipse cy="-3" rx="52" ry="8" fill="#4a230c" opacity=".3"/><g>${figW('f'+w+i,0,0,370,0)}</g><g>${figW('b'+w+i,0,0,370,0)}</g></g>`).join('')}</g>`,
+  duo=(k,how,a,b,h)=>`<g class="hme" data-h="${how}" data-k="${k}">${how==='chair'?`<g class="chw">${figW(k?'ch_m':'ch_w',0,0,350,0)}</g>`:`<g class="h2">${figW(b,0,0,h,0)}</g><g class="h1">${figW(a,0,0,h+8,0)}</g>`}</g>`,
+  dance=(cls,up)=>{const how=up?'chair':cls;S.t=1210;view('hall',450,'<rect width="900" height="1350" fill="#2a1430" opacity=".2"/>'+`<g class="bbw">${shd(450,775,40)}${figW('rb_laugh',450,775,265,0)}</g>`+ring('w',205)+ring('m',695)+petalsW(o.fl,16));
+   $$('.hring').forEach((g,k)=>g.querySelector('.hm').innerHTML=duo(k,(k===1)===!bride||how==='chair'?how:'swy',k?'dn_m':'dn_w',k?'dn_e':'dn_n',335));Z=bride?[300,870,820]:[600,870,820];dressAll();shulFit();
+   const R=$$('.hring').map(g=>({cx:+g.dataset.c,b:g.querySelector('.hb'),f:g.querySelector('.hf'),m:g.querySelector('.hme'),p:[...g.querySelectorAll('.hp')]})),live=R[0].b;
+   const go=t=>{if(!live.isConnected)return;const u=t/1000,hop=Math.abs(Math.sin(u*Math.PI*1.47))*13;R.forEach(q=>{const v=u*(how==='jpw'?.95:.72);q.p.forEach((e,i)=>{const a=v+i*Math.PI/2,s=Math.sin(a),z=.9+.13*s,P=s<0?q.b:q.f;e.setAttribute('transform',`translate(${(q.cx+178*Math.cos(a)).toFixed(1)} ${(1010+112*s-hop).toFixed(1)}) rotate(${(Math.sin(u*4.6+i)*2).toFixed(1)}) scale(${z.toFixed(3)})`);if(e.parentNode!==P){P.appendChild(e);e.children[1].style.display=s<0?'':'none';e.children[2].style.display=s<0?'none':''}});
+     const h=q.m.dataset.h,A1=q.m.querySelector('.h1'),A2=q.m.querySelector('.h2');q.m.setAttribute('transform',`translate(${q.cx} ${h==='chair'?940:1000})`);if(!A1)return;const w=h==='spw'?u*4.2:Math.sin(u*2.3)*.25,j=h==='jpw'?Math.abs(Math.sin(u*Math.PI*1.47))*70:hop,c=Math.cos(w)*62,y=Math.sin(w)*26;A1.setAttribute('transform',`translate(${(-c).toFixed(1)} ${(y-j).toFixed(1)})`);A2.setAttribute('transform',`translate(${c.toFixed(1)} ${(-y-(h==='jpw'?j*.7+hop:hop)).toFixed(1)})`);const top=y>=0?A1:A2;if(h==='spw'&&q.m.lastElementChild!==top)q.m.appendChild(top)});requestAnimationFrame(go)};requestAnimationFrame(go)};
  await next(()=>dance('swy',0));if(gone())return;A.hora();const D={spin:'Spin',jump:'Jump',chair:'Up on a chair!'},did=[];let c=W?'The women pull me into their circle, and Noa takes my hands.':'The men pull me into their circle, and Ezra takes my hands.',s='They dance a hora round us. Making us happy is their mitzvah.';
  while(did.length<3){q=await under(c,s,Object.entries(D).filter(([k])=>!did.includes(k)));if(gone())return;did.push(q);if(!rewinding()){dance({spin:'spw',jump:'jpw',chair:''}[q],q==='chair');A.hora()}
   c=q==='spin'?(W?'Round and round! My veil flies out behind me.':'Round and round! I’m holding on to my kippah.'):q==='jump'?(W?'Noa is dancing in front of me, and she hasn’t stopped smiling.':'Ezra is dancing in front of me, and he hasn’t stopped smiling.'):`They lift me up, and over the flowers I can see ${W?'Daniel on his chair':'Rachel on her chair'}.`;s=q==='chair'?'We wave to each other.':''}
