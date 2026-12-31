@@ -1,6 +1,6 @@
 import sys,os,json
 from playwright.sync_api import sync_playwright
-# plays tea at Noa's three times: python3 tests/play_tea.py m,390,780 w,320,568
+# plays tea at Noa's four times (challah, meat and milk, Mincha for Daniel): python3 tests/play_tea.py m,390,780 w,320,568
 # after I helped her and shared something; after I found her food; and with nothing to remember. Prints ERRORS [] if all is well
 def run(b,who,W,H):
     pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(15000);E=[];pg.on('pageerror',lambda e:E.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0]
@@ -10,28 +10,75 @@ def run(b,who,W,H):
     def sh(k):
         pg.wait_for_timeout(300);n[0]+=1;pg.screenshot(path=f'e_{who}{W}_{n[0]:02d}_{k}.png')
         r=pg.evaluate("()=>{const c=document.querySelector('#cap').getBoundingClientRect(),d=document.querySelector('#panel'),e=d.getBoundingClientRect();return[c.height&&document.querySelector('#cap').innerText?e.top-c.bottom:9,innerHeight-20-e.bottom,d.scrollHeight-d.clientHeight]}");ok(r[0]>=-1 and r[1]>=-1 and r[2]<=2,f'{k} does not fit {r}')
-    def v(k):pg.wait_for_selector(f'#panel [data-v={k}]',timeout=20000);pg.wait_for_timeout(200);pg.click(f'#panel [data-v={k}]');pg.wait_for_timeout(250)
-    def visit(m,rep,tea,fri,shots):
+    def v(k):pg.wait_for_selector(f'#panel [data-v="{k}"]',timeout=20000);pg.wait_for_timeout(200);pg.click(f'#panel [data-v="{k}"]');pg.wait_for_timeout(250)
+    def has(k):return pg.query_selector(f'#panel [data-v="{k}"]')
+    def q(k,say,m):v(k);ok(say in cap(),m+': '+cap())
+    def recite(name,shot=None):
+        pg.wait_for_selector('#panel h2 >> text='+name)
+        for i in range(4):
+            if shot:sh(f'{shot}{i}')
+            pg.click('#panel [data-n]');pg.wait_for_timeout(300)
+            if not pg.query_selector('#panel h2 >> text='+name):return
+    def visit(m,rep,tea,fri,shots,lunch=0,tips=3,dispose='bin',drag=False):
         pg.evaluate("([w,m])=>{localStorage.clear();localStorage.setItem('dawn_done_'+w+1,'true');localStorage.setItem('dawn_done_'+w+2,'true');if(m)localStorage.setItem('dawn_mem_'+w,JSON.stringify(m))}",[who,m]);pg.reload();pg.click('#who [data-go]');ok(pg.query_selector('[data-nx1]'),'the story is hidden')
+        pg.evaluate("r=>{Math.random=()=>r}",(lunch+.5)/4)
         if shots:sh('invite')
         pg.click('[data-tea]');pg.wait_for_selector('#panel [data-r]');shots and sh('phone');pg.click(f'#panel [data-r="{rep}"]');pg.wait_for_selector('#panel [data-r=x]',state='visible');pg.wait_for_timeout(1500);pg.click('#panel [data-r=x]')
         pg.wait_for_selector('#panel [data-v=ok]');ok(('it’s still there' in cap())==bool(m.get('mez')),'the door: '+cap());sh('door');v('ok')
         if m.get('mez'):sh('touched');v('ok')
-        pg.wait_for_selector(f'[data-v={tea}]');shots and sh('kitchen');v(tea);sh('cups');ok(('last time' in cap())==(m.get('tea')==tea),'the tea: '+cap());v('ok')
-        for _ in range(9):
-            if pg.query_selector('#panel [data-v=ok]') and 'Noa: “' in cap():break
-            q=pg.query_selector('#panel .btn:not(.alt)')
-            if q:q.click()
-            pg.wait_for_timeout(350)
-        s=cap();sh('since');v('ok');sh('friday');v(fri);sh('answer');v('ok');pg.wait_for_selector('#panel [data-on]');sh('end');return s
+        # challah
+        pg.wait_for_selector('#panel [data-v=ok]');ok('take challah' in cap(),'the dough: '+cap());sh('dough');v('ok')
+        pg.wait_for_selector('#panel [data-v=none]');sh('card');q('with','too little','1 kg');q('none','1.00 kg in the bowl','1 kg right')
+        for i in range(tips):
+            if i==0:pg.click('#shul [data-g=tip]')
+            else:v('tip')
+            pg.wait_for_timeout(250)
+        shots and sh('scale');v('stop')
+        if tips==0:v('none');ok('hardly a loaf' in cap(),'too little: '+cap());v('ok');v('tip');v('tip');v('tip');v('stop');v('with')
+        elif tips==2:q('with','isn’t certainly','1.5 kg');v('without');shots and sh('more');v('keep')
+        elif tips==1:v('without');v('more');v('tip');v('tip');v('stop');v('with')
+        else:q('without','certainly enough','1.75 kg');v('with')
+        br=tips!=2
+        pg.wait_for_selector('#panel [data-v=water]');sh('water');q('take','Dry flour','dry flour');v('ok');v('water')
+        v('knead');q('take','all kneaded','too early');v('ok');v('knead');v('knead');shots and sh('knead');v('knead')
+        for _ in range(3):
+            pg.wait_for_selector('#panel [data-v=ok]')
+            if 'Noa' in cap():break
+        s=cap();sh('since');v('ok')
+        pg.wait_for_selector('#panel [data-v=bless]');sh('smooth')
+        if br:q('pull','bracha comes first','order');v('bless');recite('The bracha for challah',f'br')
+        else:q('bless','without a bracha','no bracha');v('pull')
+        pg.wait_for_selector('#shul #tnbit');sh('piece')
+        if drag:
+            r=pg.evaluate("()=>{const s=document.querySelector('#shul svg'),m=s.getScreenCTM(),p=(x,y)=>{const d=new DOMPoint(x,y).matrixTransform(m);return[d.x,d.y]};return[p(540,866),p(735,1100)]}")
+            pg.mouse.move(*r[0]);pg.mouse.down();pg.mouse.move(*r[1],steps=8);pg.mouse.up()
+        else:pg.click('#panel [data-n]')
+        pg.wait_for_selector('#panel [data-v=say]');sh('onplate');v('say')
+        pg.wait_for_selector('#panel [data-v=bin]');sh('dispose');q('eat','isn’t eaten','eating it');q('leave','by mistake','leaving it');v(dispose);sh('gone');v('ok')
+        # meat and milk
+        may=lunch<2;at=[660,675,720,780][lunch];free=at+360
+        pg.wait_for_selector('#panel [data-v=ok]');ok(('remind you' in cap()+pg.inner_text('#cap'))==(who=='m'),'the reminder: '+cap());sh('offer');v('ok')
+        pg.wait_for_selector(f'#panel [data-v="{free}"]');ok(f'at {at//60:02d}:{at%60:02d}' in cap(),'lunch: '+cap());sh('clock');q(str(at+180),'6 full hours','three hours');v(str(free))
+        q('no' if may else 'yes','I may' if may else 'I wait until','now');v('yes' if may else 'no')
+        if not may:pg.wait_for_selector('#panel [data-v=ok]');sh('black');v('ok')
+        pg.wait_for_selector(f'[data-v={tea}]');shots and sh('kitchen');v(tea);sh('cups');ok(('last time' in cap())==(m.get('tea')==tea),'the tea: '+cap());ok(('milk' in cap())==(may and tea=='roo'),'the milk: '+cap());v('ok')
+        recite('Shehakol')
+        if may:pg.wait_for_selector('#panel [data-v=ok]');sh('cake');v('ok')
+        pg.wait_for_selector('[data-v=few]');sh('friday');v(fri);sh('answer');v('ok')
+        if who=='m':
+            pg.wait_for_selector('#panel [data-v=ok]');ok('Mincha' in cap(),'mincha: '+cap());sh('remind');v('ok')
+            sh('when');q('night','before sunset','at night');v('aft');q('sit','said standing','sitting');sh('stand');v('stand');recite('Mincha','mincha');v('ok')
+        pg.wait_for_selector('#panel [data-on]');sh('end');t=pg.inner_text('#panel')
+        ok(('Mincha' in t)==(who=='m'),'the end, Mincha: '+t);ok(('without a bracha' in t)!=br,'the end, challah: '+t);ok(('cheesecake' in t)==may,'the end, milk: '+t);return s
     pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('#who [data-yr]')
-    s=visit({'mez':1,'dv':'say','tea':'roo'},1,'roo','few',True);ok('one box every day' in s,'she forgot what I shared: '+s)
+    s=visit({'mez':1,'dv':'say','tea':'roo'},1,'roo','few',True,drag=True);ok('one box every day' in s,'she forgot what I shared: '+s)
     g=json.loads(pg.evaluate(f"localStorage.getItem('dawn_mem_{who}')"));ok(g=={'mez':1,'dv':'say','tea':'roo','fri':'few'},f'kept {g}')
     pg.click('#panel [data-on]');pg.wait_for_selector('[data-nx1]');ok(not pg.query_selector('[data-tea]'),'she asks twice')
-    s=visit({'shop':1},0,'mint','ask',False);ok('crackers' in s,'the food: '+s)
-    s=visit({},0,'roo','food',False);ok('neighbours' in s,'nothing to remember: '+s);ok('help you' not in s,'told off')
+    s=visit({'shop':1},0,'mint','ask',False,lunch=2,tips=2,dispose='burn');ok('crackers' in s,'the food: '+s)
+    s=visit({},0,'roo','food',False,lunch=3,tips=0);ok('neighbours' in s,'nothing to remember: '+s);ok('help you' not in s,'told off')
+    pg.click('#panel [data-b]');s=visit({},0,'roo','food',False,lunch=1,tips=1)
     # practice sees what the story remembers, and never writes there
-    pg.evaluate("w=>localStorage.setItem('dawn_mem_'+w,'{\"mez\":1}')",who);pg.click('#panel [data-b]');pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=day]');pg.click('[data-c1=tea]');pg.wait_for_selector('#panel [data-r]');pg.click('#panel [data-r="0"]');pg.wait_for_timeout(1600);pg.click('#panel [data-r=x]');pg.wait_for_selector('#panel [data-v=ok]');ok('still there' in cap(),'practice forgets: '+cap());v('ok');v('ok');v('mint');pg.wait_for_timeout(300)
+    pg.evaluate("w=>localStorage.setItem('dawn_mem_'+w,'{\"mez\":1}')",who);pg.click('#panel [data-b]');pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=day]');pg.click('[data-c1=tea]');pg.wait_for_selector('#panel [data-r]');pg.click('#panel [data-r="0"]');pg.wait_for_timeout(1600);pg.click('#panel [data-r=x]');pg.wait_for_selector('#panel [data-v=ok]');ok('still there' in cap(),'practice forgets: '+cap());v('ok');v('ok');pg.wait_for_selector('#panel [data-v=ok]');v('ok');pg.wait_for_selector('#panel [data-v=none]');pg.wait_for_timeout(300)
     ok(pg.evaluate(f"localStorage.getItem('dawn_mem_{who}')")=='{"mez":1}','practice changed what she remembers')
     print(f'{who} {W} {H} ERRORS',E);pg.close()
 with sync_playwright() as p:
