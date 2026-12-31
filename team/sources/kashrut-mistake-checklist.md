@@ -161,6 +161,36 @@ The pot and the spoon: **NOT FOUND: question for Sam.**
 
 ---
 
+## The cases in the game
+
+The facts change each time the scene is played, and the ruling with them (`src/items/ask-the-rabbi.js`). In every case it was a mistake.
+
+| Case | The facts | The ruling | Where it comes from |
+|---|---|---|---|
+| big | Chicken, hot, clean wooden spoon in hot milk last night, two litres | Soup kosher. Pot needs nothing. Kasher the spoon | A3, and Sam: "Yes becuase of the volume" |
+| small | The same, with one bowl of soup, about twenty times the spoon | Soup forbidden. Kasher the pot and the spoon | A4. The pot: Sam, "the food and pot depends on volume" |
+| week | Chicken, hot, clean wooden spoon not used for a week | Soup kosher. Pot needs nothing. Kasher the spoon | A2. The pot: Sam, "the spoon needs kashering but not the pot and the food is fine" |
+| metal | Chicken, hot, clean steel spoon | Soup kosher. Kasher the spoon | A1. That the pot needs nothing: Sam said yes, 31 December |
+| veg | Only vegetables, hot, clean steel pot and spoon | Soup kosher. The spoon needs no kashering. Not done on purpose | Table C, first row |
+| yog | Chicken, hot, wooden spoon not used for a week, with a little yoghurt on it, two litres | Soup kosher. Kasher the spoon | Table B, and A2. That the pot needs nothing: Sam said yes, 31 December |
+| cold | Chicken soup straight from the fridge | The spoon needs washing, not kashering | Table D. That the soup is kosher and the pot needs nothing: Sam said yes, 31 December, from PH 35:1 (when both are cold nothing is absorbed) |
+
+### Checked against other rulings
+
+Sam, 31 December: "Check these against other rulings that you can find and source". SA is the Shulchan Aruch, Yoreh De'ah, with the Rema (Sefaria). AH is the Aruch HaShulchan, Yoreh De'ah 94. Sam has said yes to all seven rulings.
+
+| Case | What the others say | Agrees? |
+|---|---|---|
+| big | SA 94:3: "אם יש ס' לבטל הכף הקדירה והתבשיל מותרים אבל הכף אסור". AH 94:12 the same | Yes, and it names the pot |
+| small | SA 94:3: "ואם אין ס' הכל אסור בהנאה אפי' הקדרה" | Yes, and it names the pot. Whether the soup may be given away is a separate question, because chicken with milk is a rabbinic prohibition and benefit from it is allowed (SA 87:3). The game doesn't say |
+| week | SA 94:4: "אם אין הכף בן יומו הקדרה והתבשיל מותרים והכף אסור לכתחלה". AH 94:15: even with less than sixty | Yes, and it names the pot |
+| metal | SA 98:4 and 94:1 measure metal like wood, so a steel spoon used that day needs sixty. PH 32:9 rules leniently for clean metal, and says that many rabbis don't: "רבים רגילים להורות שכל זמן שהכלי היה בן יומו המאכל אסור" | With sixty times as much soup, everyone agrees about the soup and the pot. So in the game there are two litres, and the Rabbi asks |
+| veg | SA 95:3: permitted. Rema 95:3: forbidden when both were used that day and there isn't sixty. Rema 94:5: with sixty, or if one wasn't used that day, it's permitted, and the custom is to be strict with the utensil. PH 32:14 note 18: for clean metal the Rema would agree with the lenient view | About the soup, yes. **About the spoon, PH is more lenient than the Rema's custom** |
+| yog | SA 95:3 and PH 34:3: milk itself is lost in sixty. SA 94:3 allows the pot once there is sixty. I didn't find the pot named for milk itself | Yes, by the same reason |
+| cold | SA 91:4: "ואם נפלו זה לתוך זה צוננין מדיח הבשר ומותר". PH 35:1 allows the milk as well. PH 33:2: a spoon put into food that has cooled needs only washing | Yes, when the spoon is clean. So the Rabbi asks. I didn't find the pot named |
+
+---
+
 ## What to do next
 
 **The food.** If it is kosher, eat it. If it is forbidden, see the question above.

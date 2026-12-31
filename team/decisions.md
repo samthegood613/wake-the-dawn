@@ -580,3 +580,8 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 
 ## The Rabbi's icon · 31 December 2026
 - Sam: "For the Rabbi icon use my better picture". It's now his face from the painting of the shiur, the one he said he loves.
+
+## The milk spoon has different cases · 31 December 2026
+- Sam: "Wait there should be different scenarios here. If there's actual meat in the pot and the spoon has not been used recently, then the spoon needs kashering but not the pot and the food is fine. If the spoon has been used recently, then the food and pot depends on volume. That sort of thing."
+- Sam: "By all means come up with more permutations and iterations and appropriate answers for each"
+- Asked whether he is happy with all seven rulings, as compared with the other sources, including that a clean steel spoon in vegetable soup in the meat pot needs no kashering, and whether the seven cases may go into the game: "Yes".
