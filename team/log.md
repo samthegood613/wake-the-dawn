@@ -751,3 +751,7 @@ At five o'clock on the Fast of Esther I choose how to get ready: a crown, the pu
 - **Still to come:** the friends' houses, more to buy once `judaica-things.png` is painted, brachot on what I bring home, and the hechsherim once Claude 2 has them.
 - Verses from Sefaria; which dishes need the mikveh from the same page of the game's Shulchan Aruch as before.
 
+### 31 December · Claude · Noa and Ezra dressed for the wedding
+- **Fixed:** Noa has the same dark green dress and mustard wrap or jersey in every scene, and is no longer in the crowd while she dances. Ezra has a waistcoat, a tie and dark trousers. These are recoloured from the paintings (`tools/prep51.py`).
+- This came after the full round had started, so the wedding's own tests were run on it again, both sides.
+

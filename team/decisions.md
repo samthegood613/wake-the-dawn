@@ -233,3 +233,6 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 ## Wandering, and the dvar Torah · 31 December
 - "The main thing to keep wander honest is that 90% of what you do is still religious. It's not light switches and new clothes and hadedas, it's buying food with a hechsher… saying Brachot when I eat at home, Learning at home and at shul. Buying Judaica? That's a nice new one to add! The Judaica store and I can buy books to take home, a new washing cup, Shabbat candles... Or things to donate to the shul."
 - "Dvar Torah with noa should not be at her front door."
+
+## Clothes that match · 31 December
+- On the wedding: "I think ezra and noa clothing are not consistent. I see noa with dress and jersey and ezra in his civilian clothes I your screenshots"

@@ -96,7 +96,7 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
    on('[data-wt]',b=>{const k=b.dataset.wt;if(k==='dad'||k==='bro'){A.no();return draw(k==='dad'?'The Rabbi: “Your dad has a big day too. But a witness can’t be family.”':'The Rabbi: “He’s Rachel’s family. A witness can’t be related to either of you.”')}A.tick();in1.add(k);if(in1.size===2){$('#panel').innerHTML='';return f('ok')}draw('And one more?')})};draw()}));if(gone())return;
   put('inkw',inked(2));A.page();await wait(1500);if(gone())return;await okay('Ezra and the chazan have signed.','Outside, everyone has started singing.','Go to Rachel');if(gone())return}
  else{const P={noa:['Noa','“I’ve got tissues, safety pins and a sandwich. What do you need?”','A sandwich, please'],gran:['Gran','“My mother wore lace like that. Come closer, let me look at you.”','Look all you like, Gran'],leah:['Leah','“I nearly didn’t come. I’m so glad I did.”','I’m glad too']},seen=[];
-  await next(()=>garden(960,shadeW(450,955,75)+figW('wd_w',450,955,430,0)+(1?figW('noa1',690,975,400,0):''),{crowd:0,z:[500,740,860]}));if(gone())return;
+  await next(()=>garden(960,shadeW(450,955,75)+figW('wd_w',450,955,430,0)+figW('noa_wd',690,975,400,0),{crowd:0,z:[500,740,860]}));if(gone())return;
   while(seen.length<2){q=await pickOne(seen.length?'I can hear the men singing. There’s time for one more.':'It’s our wedding day, and everyone wants a minute with me. Who’s first?','',Object.keys(P).filter(k=>!seen.includes(k)).map(k=>[k,P[k][0]]));if(gone())return;seen.push(q);await okay(`${P[q][0]}: ${P[q][1]}`,'',P[q][2]);if(gone())return}
   o.seen=seen}
 
@@ -154,7 +154,7 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
  /* ---- the dancing: men with him, women with her, on two sides of the flowers ---- */
 /* the flowers run down the middle of the hall: women on the left, men on the right, and each side can see the other */
  const bride=S.who==='w',shd=(x,y,r)=>`<ellipse cx="${x}" cy="${y-3}" rx="${r}" ry="${r*.15}" fill="#4a230c" opacity=".34"/>`,
-  ring=(w,x0)=>`<g class="rnd">${[0,1,2].map(i=>`<g class="bbw" style="animation-delay:${i*.13}s">${guestW(w,i+(w==='m'),x0+i*172,1505+(i%2)*22,610)}</g>`).join('')}</g>`,
+  ring=(w,x0)=>`<g class="rnd">${[0,1,2].map(i=>`<g class="bbw" style="animation-delay:${i*.13}s">${guestW(w,i+1,x0+i*172,1505+(i%2)*22,610)}</g>`).join('')}</g>`,
   chairW=(n,x)=>`<g class="chw">${figW(n,x,960,395,0)}</g>`,
   side=(me,cls,up,n,x,f,fx)=>up?`<g class="bbw">${shd(fx,900,60)}${figW(f,fx,900,330,0)}</g>`+chairW(n==='dn_w'?'ch_w':'ch_m',x):`${shd(fx,985,70)}<g class="${me?cls:'swy'} b2">${figW(f,fx,985,385,0)}</g>${shd(x,1045,85)}<g class="${me?cls:'swy'}">${figW(n,x,1045,405,0)}</g>`,
   dance=(cls,up)=>{S.t=1210;view('hall',450,'<rect width="900" height="1350" fill="#2a1430" opacity=".2"/>'+`<g class="bbw">${shd(655,800,42)}${figW('rb_laugh',655,800,285,0)}</g>`+side(bride,cls,up,'dn_w',bride?200:170,'dn_n',bride?345:330)+side(!bride,cls,up,'dn_m',bride?740:715,'dn_e',bride?580:560)+ring('w',20)+ring('m',545)+petalsW(o.fl,16));Z=bride?[340,850,1000]:[560,850,1000];dressAll();shulFit()};
