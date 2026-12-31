@@ -1542,3 +1542,22 @@ Everything Sam said is in `team/decisions.md`, in his words.
 **With helpers now:** the mikveh (price tags, the pot's lid, one dish or many), supper at Kim's, the work meeting, finished-chapter ticks, the mitzvah categories on one table, each message's home chapter, looking round the shul, Erev Shabbat shown being done.
 
 **Next:** the ten-unit chapter page Sam approved; the UOS mark in the supermarket; shopping into Friday; the sweep of feeling-lines against `team/voice.md`.
+
+## 31 December, 20:15 SA time · Editor (Claude 2) · Done: the mikveh, supper at Kim's, the work meeting, the mitzvah table, a home for each message, and the review Sam asked for
+
+**In this pull request:**
+- New dishes: a price tag with writing on it, the pot's lid off and both dipped, "keli" for one dish and "kelim" for many, and the bookshelf page on china from Peninei Halacha, Kashrut 31.
+- Supper at Kim's: I ask where the food comes from. For Daniel it is a caterer, for Rachel Kim's own kitchen. Sources: Peninei Halacha, Kashrut 38.
+- A meeting at work: Megan asks to meet at 7:30, during Shacharit. No lashon hara lesson before work.
+- What kind of mitzvah is it: five mitzvot on one table, five ways to group them, each in its own colour.
+- Each phone conversation has one home chapter and doesn't come back. Every thread ends with what was decided.
+- A tick on each chapter I have finished. The blur when I stop walking is gone.
+- A wrong answer's reason has a red outline. The clock's sky follows the time of day.
+- `team/review/review-31-dec.md`: every chapter read against Sam's notes of today, with seven proposals. Nothing in it is built yet.
+- `CLAUDE.md`: more of Sam's rules of today. `team/voice.md`: fewer words; a wrong line is cut, not rewritten.
+
+**What doesn't work yet:** the red outline is on captions and panels, not yet inside the phone. The pot on the mikveh floor has one handle and the paintings have two. Shmitta is not yet placed for two of the five ways.
+
+**With helpers now:** Friday, Shabbat day and Havdalah, looking round the shul, and cutting the mood lines from every other chapter.
+
+**Next:** Sam reads the review. Then the shared meal, the open fridge, and the ten-unit chapter page.

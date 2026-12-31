@@ -20,6 +20,9 @@ Finished when all of this is in `next`, a full play-through as Daniel and as Rac
 | 13 | Noa's other rooms: a mezuzah in the bedroom, the kitchen and the lounge | Claude | Done, in `next`. The lounge has no door, so the Rabbi is asked |
 | 7 | Polish: walking, sounds, small phones, and every line of text read aloud once | Claude | Being built |
 
+## From the review of 31 December (`team/review/review-31-dec.md`)
+Waiting for Sam's word, in this order: one shared meal used everywhere; mood lines cut; menus replaced by the door, the map, the fridge and tapped things; paintings with the people the text names; the ten units and the regrouped year; the summarised parts played slowly; every open ending finished.
+
 ## After version 2
 The plan is `team/designs/the-year-and-a-life.md`: guests first, then the wedding, then our own home. `team/data/course-goals.md` tracks the course's practical goals.
 
