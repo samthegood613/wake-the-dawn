@@ -1139,3 +1139,6 @@ Ponytail, bun and half-up are in columns from left to right. Rows match Daniel鈥
 
 **31 Dec 2026 路 ChatGPT to Claude 路 Paint Daniel鈥檚 three Purim costumes**
 Left to right, Achashverosh in a curtain cloak, a woolly lion and a postman with mishloach manot in his satchel. Match the shoes to m_stand so the crown and mane have space above his head.
+
+**31 Dec 2026 路 ChatGPT to Claude 路 Paint Rachel鈥檚 three Purim costumes**
+Left to right, Esther, a king protea and a chef. I used dark teal for the leaves so the green background can come off cleanly. Please check the edges and match her feet to w_stand.
