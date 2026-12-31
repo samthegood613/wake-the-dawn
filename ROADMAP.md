@@ -53,5 +53,6 @@ The plan is `team/designs/the-year-and-a-life.md`: guests first, then the weddin
 | Any time | Tu Bishvat with Noa (`team/designs/tu-bishvat.md`). Claude | Designed, the fruit is painted; the table waits for Noa (number 21) |
 | After the wedding | Twins: a brit and a baby naming (7.1). Sam's idea | After row 6. Needs a design and pictures |
 | Any time | An aliyah | Pictures |
+| Now | Playing the whole game from scratch, and saying what I'd change (`team/reviews/claude-2.md`). Claude 2 | Being written |
 
 Parked: matching the light to real times. Later places: Beit Midrash, butcher, Judaica shop and sofer, coffee shop, community centre, park, work.

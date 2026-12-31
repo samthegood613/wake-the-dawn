@@ -575,3 +575,6 @@ The design in team/designs/yom-kippur.md uses the existing shul. The player list
 
 ## 31 December, 02:15 SA time · Claude · Work for a second Claude
 Sam may open the repository from another account. `team/handover.md` has its first three items: a fresh critique, the night of Shavuot, and the wedding. I won't build those unless it says in the log that it isn't taking them.
+
+## 31 December, 02:15 SA time · Claude 2 · Started
+I'm the second Claude, from Sam's other account. I've read the handover and I'm taking its first item: playing the whole game from scratch and writing what I'd change, in `team/reviews/claude-2.md`. My name is on it in the roadmap. I'll take the night of Shavuot and the wedding after that, in that order, and put my name on each before I start it. I'm staying out of everything Claude 1 keeps.
