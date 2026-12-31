@@ -57,44 +57,34 @@ const fillCup=(t,sub,why,over)=>kept(()=>new Promise(f=>{const m=run;let lv=0,dn
 /* the wedding is in the story once it has been lived */
 const isMarried=who=>LS.get('story_'+who,[]).includes('wed');
 
-/* ---- drawn until Painter's pictures come: the urn, the counter, the Havdalah drawer, my hands, the children, the stars ---- */
-/* the urn: where its base stands, how big, whether its light is on, and whether the tap is open */
-const sdUrn=(x,y,k,on,open)=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="0" cy="3" rx="84" ry="9" fill="#3a2a1a" opacity=".22"/><rect x="-72" y="-34" width="144" height="34" rx="7" fill="#2f2b28"/><rect x="-66" y="-270" width="132" height="240" rx="12" fill="#d3d7d5" stroke="#55534e" stroke-width="3"/><path d="M-42 -252v196" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".6"/><path d="M44 -252v196" stroke="#9aa19f" stroke-width="15" stroke-linecap="round" opacity=".45"/><path d="M-70 -268q70 -36 140 0z" fill="#bfc4c2" stroke="#55534e" stroke-width="3"/><circle cx="0" cy="-292" r="10" fill="#2f2b28"/><path d="M-66 -222h-15v44h15M66 -222h15v44h-15" fill="none" stroke="#2f2b28" stroke-width="8" stroke-linejoin="round"/><path d="M66 -125h34v14" fill="none" stroke="#2f2b28" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M96 -132l${open?'24 -4':'10 -24'}" stroke="#b8322a" stroke-width="9" stroke-linecap="round"/>${on?'<circle cx="-36" cy="-17" r="14" fill="#ff5a3c" opacity=".35"/>':''}<circle cx="-36" cy="-17" r="6.500" fill="${on?'#ff4a2e':'#5b5450'}" stroke="#1c1a18" stroke-width="1.500"/></g>`,
- sdSteam=x=>`<g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"><path d="M${x-9} 372q-8 -12 0 -24t0 -24"/><path d="M${x+10} 368q8 -12 0 -24t0 -24"/><animate attributeName="opacity" values=".15;.6;.15" dur="2.4s" repeatCount="indefinite"/></g>`,
- sdLiq={w:'#cfe7ef',tea:'#b8691f',cof:'#4a2c17'},
- /* what a cup holds: its hot drink shows at the rim, and a tea bag's string hangs over the side */
- sdCup=(x,c,bag,fade)=>pic('k_mug',x,380,100,90)+(c?`<ellipse cx="${x+37}" cy="393" rx="27" ry="5.500" fill="${sdLiq[c]}"${fade?' opacity="0"':''}>${fade?`<animate attributeName="opacity" from="0" to="1" begin="${fade}s" dur=".8s" fill="freeze"/>`:''}</ellipse>`+(fade?'':sdSteam(x+37)):'')+(bag?`<path d="M${x+52} 392q14 -6 15 10v18" fill="none" stroke="#f7f2e4" stroke-width="2.500"/><rect x="${x+61}" y="420" width="12" height="14" fill="#e8f0d8" stroke="#3d5230" stroke-width="1.500"/>`:''),
- sdBag=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0 -34V-8" stroke="#f7f2e4" stroke-width="2.500"/><rect x="-6" y="-47" width="12" height="14" fill="#e8f0d8" stroke="#3d5230" stroke-width="1.500"/><path d="M-11 -8h22l3 26h-28z" fill="#a9763a" stroke="#5f3d18" stroke-width="2"/></g>`,
- sdShelf={tea:['Tea',275,'<rect x="-30" y="-54" width="60" height="54" rx="4" fill="#7c9a63" stroke="#3d5230" stroke-width="3"/><path d="M0 -44q15 13 0 30q-15 -17 0 -30z" fill="#e8f0d8"/><path d="M12 -54v-9" stroke="#f7f2e4" stroke-width="2.500"/><rect x="6" y="-76" width="12" height="14" fill="#e8f0d8" stroke="#3d5230" stroke-width="1.500"/>'],
-  cof:['Coffee',365,'<rect x="-24" y="-58" width="48" height="58" rx="8" fill="#eef2f3" stroke="#5b6066" stroke-width="3"/><rect x="-20" y="-44" width="40" height="40" rx="5" fill="#5a3418"/><rect x="-27" y="-71" width="54" height="15" rx="4" fill="#2f2b28"/>'],
-  sug:['Sugar',455,'<path d="M-30 -34h60q0 34 -30 34q-30 0 -30 -34z" fill="#f6f1e6" stroke="#6a665c" stroke-width="3"/><path d="M-27 -22h54" stroke="#7f9bc0" stroke-width="3"/><path d="M-27 -36q27 -24 54 0z" fill="#f6f1e6" stroke="#6a665c" stroke-width="3"/><circle cx="0" cy="-52" r="5" fill="#f6f1e6" stroke="#6a665c" stroke-width="3"/>'],
-  mlk:['Milk',545,'<path d="M-22 0v-44l-7 -14h36l5 12v46z" fill="#f6f1e6" stroke="#6a665c" stroke-width="3" stroke-linejoin="round"/><path d="M12 -40q22 6 0 30" fill="none" stroke="#6a665c" stroke-width="4"/><path d="M-21 -22h32" stroke="#7f9bc0" stroke-width="3"/>']},
+/* ---- ChatGPT's paintings, cut by tools/prep_shday.py: the urn, the counter close up and its tea things, the Havdalah drawer and what lies in it,
+   and my hands at the flame. Still drawn: the urn's red light, the water as it pours, the glow, the children and the stars ---- */
+/* the urn: where its feet stand, how big, and whether its light is on */
+const sdUrn=(x,y,k,on)=>`<ellipse cx="${x}" cy="${y-2*k}" rx="${84*k}" ry="${9*k}" fill="#3a2a1a" opacity=".22"/>${pic('sh_urn',x-91.5*k,y-290*k,183*k,290*k)}${on?`<circle cx="${x+55*k}" cy="${y-29*k}" r="${12*k}" fill="#ff5a3c" opacity=".35"/>`:''}<circle cx="${x+55*k}" cy="${y-29*k}" r="${5.5*k}" fill="${on?'#ff4a2e':'#5b5450'}" stroke="#1c1a18" stroke-width="${1.2*k}"/>`,
+ SDY=0,SDH=462,
+ /* a cup, by what is in it: 0 nothing, 1 hot water, 2 tea with its bag, 3 black coffee, 4 tea, 5 a bag in a dry cup. fade: [what it held, after how long] */
+ sdCup=(x,i,fade)=>fade?pic('tea_cup'+fade[0],x,316,100,120)+`<g opacity="0">${pic('tea_cup'+i,x,316,100,120)}<animate attributeName="opacity" from="0" to="1" begin="${fade[1]}s" dur=".8s" fill="freeze"/></g>`:pic('tea_cup'+i,x,316,100,120),
+ /* on the shelf: its name for a screen reader, where it stands, its painting and its size */
+ sdShelf={tea:['Tea',275,'tea_tin',84,87],cof:['Coffee',365,'tea_jar',50,86],sug:['Sugar',455,'tea_sugar',76,83],mlk:['Milk',545,'tea_jug',80,78]},
  /* the kitchen counter, close up. st: what is in each cup. an: what is being poured just now */
- sdCounter=(st,an='')=>{const c1=st.cof===1?'cof':st.c1?'w':'',c2=st.c2?(st.cof===2?'cof':st.bag===2||st.out?'tea':'w'):'';
-  return`<rect width="600" height="640" fill="#f4ead6"/><g stroke="#e7dbc1" stroke-width="2">${[60,120,180,240,300,360,420,480,540].map(x=>`<path d="M${x} 300V470"/>`).join('')}<path d="M0 300H600M0 356H600M0 412H600"/></g>
-  <rect x="228" y="236" width="366" height="14" rx="3" fill="#c08a52" stroke="#6b4320" stroke-width="3"/><path d="M236 250v18l12 -18M586 250v18l-12 -18" fill="none" stroke="#6b4320" stroke-width="4"/>
-  ${Object.entries(sdShelf).map(([k,[n,x,d]])=>`<g transform="translate(${x} 236)">${st.sel===k?'<ellipse cx="0" cy="-34" rx="46" ry="52" fill="#ffc75e" opacity=".5"/>':''}${d}</g><text x="${x}" y="276" text-anchor="middle" font-size="19" font-weight="600" fill="#5a4630" font-family="Inter,sans-serif">${n}</text>`).join('')}
-  <rect y="470" width="600" height="32" fill="#ece3d2" stroke="#8a7f6b" stroke-width="3"/><rect y="502" width="600" height="138" fill="#c99a66"/><path d="M0 502H600M300 516V640" stroke="#7a5836" stroke-width="3"/><rect x="24" y="528" width="252" height="100" rx="6" fill="none" stroke="#a87a4a" stroke-width="3"/><rect x="324" y="528" width="252" height="100" rx="6" fill="none" stroke="#a87a4a" stroke-width="3"/>
-  ${sdUrn(100,470,1,1,an==='urn')}
-  ${an==='urn'?'<rect x="196" y="364" width="8" height="30" rx="4" fill="#cfe7ef"><animate attributeName="opacity" values="1;1;0" keyTimes="0;.85;1" dur="1.3s" fill="freeze"/></rect>':''}
-  ${an==='pour'?'':sdCup(165,c1,st.bag===1,an==='urn'?.3:0)}
-  ${sdCup(300,c2,st.bag===2&&!st.lift,an==='pour'?.6:0)}
-  ${an==='pour'?`<rect x="333" y="352" width="8" height="40" rx="4" fill="#cfe7ef" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.3;.8;1" dur="1.5s" fill="freeze"/></rect><g transform="translate(288 352)"><g><animateTransform attributeName="transform" type="rotate" values="0;62;62;0" keyTimes="0;.3;.8;1" dur="1.5s" fill="freeze"/><g transform="scale(-1 1) translate(-50 -425)">${pic('k_mug',0,380,100,90)}</g></g></g>`:''}
-  <ellipse cx="495" cy="466" rx="66" ry="10" fill="#f6f1e6" stroke="#6a665c" stroke-width="3"/><ellipse cx="495" cy="465" rx="42" ry="5" fill="none" stroke="#7f9bc0" stroke-width="2"/>
-  ${st.stir?`<g><path d="M${st.cof===1?202:337} 392l8 -52" stroke="#aeb4b6" stroke-width="6" stroke-linecap="round"/><animateTransform attributeName="transform" type="translate" values="-8 0;8 0;-8 0;8 0;0 0" dur="1.2s"/></g>`:'<path d="M505 461h48" stroke="#aeb4b6" stroke-width="5" stroke-linecap="round"/><ellipse cx="562" cy="460" rx="14" ry="6" fill="#c9ced0" stroke="#6b7078" stroke-width="2"/>'}
-  ${st.out?'<path d="M452 446h26l4 14h-34z" fill="#8a5a2a" stroke="#5f3d18" stroke-width="2"/><path d="M478 448q14 -6 22 8" fill="none" stroke="#f7f2e4" stroke-width="2.500"/>':''}${st.lift?sdBag(337,372):''}`},
- /* what lies in the Havdalah drawer and stands on the table. tb: on the table */
- sdHv=(k,x,y,lit,tb)=>({cup:()=>pic('jcup',x-30,y-92,60,92),
-  wine:()=>`<path d="M${x-15} ${y}v-58q0 -12 9 -18v-24h12v24q9 6 9 18v58z" fill="#3b2140" stroke="#1d1020" stroke-width="2.500"/><rect x="${x-15}" y="${y-46}" width="30" height="24" fill="#f1e6cc"/><rect x="${x-7}" y="${y-102}" width="14" height="8" fill="#b88a4a"/>`,
-  candle:()=>`<ellipse cx="${x}" cy="${y-3}" rx="26" ry="6" fill="#c9ced6" stroke="#6b7078" stroke-width="2.500"/><path d="M${x-7} ${y-4}V${y-62}M${x+7} ${y-4}V${y-62}" stroke="#7fa3d6" stroke-width="10" stroke-linecap="round"/><path d="M${x-8} ${y-12}l16 -16M${x-8} ${y-34}l16 -16" stroke="#fff" stroke-width="3" opacity=".7"/><path d="M${x-5} ${y-66}v-7M${x+5} ${y-66}v-7" stroke="#3a3530" stroke-width="2.500"/>${lit?pic('flame',x-15,y-132,30,64):''}`,
-  match:()=>`<rect x="${x-27}" y="${y-22}" width="54" height="22" rx="3" fill="#d8b04a" stroke="#6b5326" stroke-width="2.500"/><rect x="${x-27}" y="${y-8}" width="54" height="6" fill="#7a3b2a"/><path d="M${x-18} ${y-27}h34M${x-12} ${y-33}h34" stroke="#e8d3a0" stroke-width="4" stroke-linecap="round"/><circle cx="${x+18}" cy="${y-27}" r="4" fill="#b8322a"/><circle cx="${x+24}" cy="${y-33}" r="4" fill="#b8322a"/>`,
-  stick:()=>pic('cand',x-10,y-104,20,104),
-  clove:()=>`<rect x="${x-20}" y="${y-46}" width="40" height="46" rx="7" fill="#eef2f3" stroke="#5b6066" stroke-width="2.500"/><rect x="${x-22}" y="${y-56}" width="44" height="12" rx="3" fill="#b88a4a"/>${[[-9,-10],[4,-8],[11,-18],[-4,-20],[-12,-26],[6,-30],[-2,-34]].map(([a,b])=>`<path d="M${x+a} ${y+b}l5 -5" stroke="#4a2c17" stroke-width="3.500" stroke-linecap="round"/>`).join('')}`,
-  cinn:()=>`<rect x="${x-34}" y="${y-16}" width="68" height="15" rx="7" fill="#9a5a2c" stroke="#5a2f12" stroke-width="2.500"/><path d="M${x-27} ${y-9}h54" stroke="#5a2f12" stroke-width="2"/><ellipse cx="${x+29}" cy="${y-8.500}" rx="4" ry="6" fill="#c98a52" stroke="#5a2f12" stroke-width="2"/>`,
-  box:()=>`<rect x="${x-20}" y="${y-54}" width="40" height="54" rx="4" fill="#c9ced6" stroke="#6b7078" stroke-width="2.500"/><path d="M${x-20} ${y-54}L${x} ${y-86}L${x+20} ${y-54}Z" fill="#dfe3ea" stroke="#6b7078" stroke-width="2.500"/><circle cx="${x}" cy="${y-92}" r="5" fill="#dfe3ea" stroke="#6b7078" stroke-width="2.500"/>${[-9,0,9].map(a=>`<circle cx="${x+a}" cy="${y-36}" r="2.500" fill="#6b7078"/><circle cx="${x+a}" cy="${y-20}" r="2.500" fill="#6b7078"/>`).join('')}`,
-  mint:()=>`<g transform="${tb?`translate(${x} ${y})`:`translate(${x-36} ${y-8}) rotate(72)`}">${tb?'<rect x="-13" y="-36" width="26" height="36" rx="4" fill="#dff0f4" stroke="#6b8a92" stroke-width="2.500" opacity=".85"/>':''}<path d="M0 -4q-5 -40 4 -78" fill="none" stroke="#4d7a3a" stroke-width="3.500"/>${[[-30,-1],[-30,1],[-48,-1],[-48,1],[-66,-1],[-66,1]].map(([b,s])=>`<ellipse cx="${s*10}" cy="${b}" rx="10" ry="5.500" fill="#6fa35a" stroke="#3d5f2e" stroke-width="2" transform="rotate(${s*-28} ${s*10} ${b})"/>`).join('')}<ellipse cx="3" cy="-84" rx="6" ry="9" fill="#6fa35a" stroke="#3d5f2e" stroke-width="2"/></g>`})[k](),
- /* my two hands, held up to the flame: the fingers curl in, and the nails catch the light */
- sdHand=(cx,cy,f)=>`<g transform="translate(${cx} ${cy}) scale(${f} 1)"><path d="M-30 150V40q0 -34 32 -34t32 34v110z" fill="#e3b28c" stroke="#8a5a3c" stroke-width="3"/><path d="M30 44q22 -8 24 -32" fill="none" stroke="#8a5a3c" stroke-width="19" stroke-linecap="round"/><path d="M30 44q22 -8 24 -32" fill="none" stroke="#e3b28c" stroke-width="14" stroke-linecap="round"/>${[0,1,2,3].map(i=>`<rect x="${-31+i*16}" y="${-22+Math.abs(i-1.5)*5}" width="14" height="36" rx="7" fill="#eec29c" stroke="#8a5a3c" stroke-width="2.500"/><rect x="${-28+i*16}" y="${-19+Math.abs(i-1.5)*5}" width="8" height="10" rx="4" fill="#fff0c4"/>`).join('')}</g>`,
+ sdCounter=(st,an='')=>{const b2=st.bag===2&&!st.lift,i1=st.cof===1?3:st.c1?1:st.bag===1?5:0,i2=st.c2?(st.cof===2?3:b2?2:st.out||st.lift?4:1):b2?5:0,sx=st.cof===1?96:252;
+  return pic('sh_counter',0,0,600,559.7)
+  +Object.entries(sdShelf).map(([k,[n,x,f,w,h]])=>(st.sel===k?`<ellipse cx="${x}" cy="${118-h/2}" rx="50" ry="52" fill="#ffc75e" opacity=".55"/>`:'')+`<ellipse cx="${x}" cy="117" rx="${w*.46}" ry="3.5" fill="#3a2a1a" opacity=".25"/>`+pic(f,x-w/2,119-h,w,h)).join('')
+  +sdUrn(100,345,1,1)
+  +(an==='urn'?'<rect x="92" y="300" width="7" height="54" rx="3.500" fill="#cfe7ef"><animate attributeName="opacity" values="1;1;0" keyTimes="0;.85;1" dur="1.3s" fill="freeze"/></rect>':'')
+  +'<ellipse cx="98" cy="413" rx="36" ry="5" fill="#3a2a1a" opacity=".2"/><ellipse cx="254" cy="413" rx="36" ry="5" fill="#3a2a1a" opacity=".2"/><ellipse cx="452" cy="421" rx="66" ry="6" fill="#3a2a1a" opacity=".2"/>'
+  +(an==='pour'?'':sdCup(57,i1,an==='urn'?[0,.3]:0))
+  +(an==='pour'?'<rect x="255" y="330" width="7" height="30" rx="3.500" fill="#cfe7ef" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.3;.8;1" dur="1.5s" fill="freeze"/></rect>':'')
+  +sdCup(213,i2,an==='pour'?[b2?5:0,.6]:0)
+  +(an==='pour'?`<g transform="translate(205 318)"><g><animateTransform attributeName="transform" type="rotate" values="0;62;62;0" keyTimes="0;.3;.8;1" dur="1.5s" fill="freeze"/><g transform="scale(-1 1)">${pic('tea_cup0',-39,-65,100,120)}</g></g></g>`:'')
+  +pic('tea_saucer'+(st.out?2:st.stir?0:1),377,352,150,73.5)
+  +(st.stir?`<clipPath id="sdc"><rect width="600" height="357"/></clipPath><g clip-path="url(#sdc)"><g><g transform="translate(${sx} 366) rotate(-66)">${pic('tea_spoon',-10,-8,92,16.3)}</g><animateTransform attributeName="transform" type="translate" values="-8 0;8 0;-8 0;8 0;0 0" dur="1.2s"/></g></g>`:'')
+  +(st.lift?pic('tea_bag',238,302,56,42.7):'')},
+ /* what lies in the Havdalah drawer and stands on the sideboard: its painting, and how wide and how tall it stands */
+ sdHvP={cup:['hv_cup0',100,101],wine:['hv_wine',40,150],candle:['hv_candle0',32,145],match:['hv_match',80,66],stick:['cand',21,108],clove:['hv_clove',54,80],cinn:['hv_cinn',100,65],box:['hv_box',46,120],mint:['hv_mint',90,77]},
+ /* x and y are the middle of its foot. o.s: its size, o.full: the cup is full, o.lit: the candle is lit, o.rot: it lies at a slant in the drawer */
+ sdHv=(k,x,y,o={})=>{let[n,w,h]=sdHvP[k];const s=o.s||1;if(k==='cup'&&o.full)n='hv_cup1';if(k==='candle'&&o.lit){n='hv_candle1';h=161}w*=s;h*=s;
+  return(o.rot?'':`<ellipse cx="${x}" cy="${y-2}" rx="${w*.5}" ry="${4.5*s}" fill="#3a2a1a" opacity=".22"/>`)+pic(n,x-w/2,y-h,w,h,o.rot?`transform="rotate(${o.rot} ${x} ${y-h/2})"`:'')},
  /* a child seen from behind, standing in front of the ark */
  sdKid=(x,y,h,boy,c)=>`<g transform="translate(${x} ${y}) scale(${h/100})"><ellipse cx="0" cy="1" rx="18" ry="4" fill="#3a2a1a" opacity=".3"/>${boy?`<path d="M-9 0v-38h7v38zM2 0v-38h7v38z" fill="#3d4660"/><path d="M-15 -36q0 -34 15 -34t15 34z" fill="${c}" stroke="#4a3a2a" stroke-width="2"/>`:`<path d="M-6 0v-18M6 0v-18" stroke="#e3b28c" stroke-width="5"/><path d="M-20 -16q4 -54 20 -54t20 54z" fill="${c}" stroke="#4a3a2a" stroke-width="2"/>`}<circle cx="0" cy="-82" r="14" fill="${boy?'#5a3a22':'#7a4a26'}" stroke="#3a2416" stroke-width="2"/>${boy?'<path d="M-9 -92q9 -8 18 0q-9 -3 -18 0z" fill="#2f4a8a" stroke="#1c2c55" stroke-width="1.500"/>':'<path d="M-12 -76q-3 22 0 32M12 -76q3 22 0 32" stroke="#7a4a26" stroke-width="7" stroke-linecap="round" fill="none"/>'}</g>`;
 
@@ -122,7 +112,7 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
  const kitchen=()=>room('kit','',sdUrn(508,474,.4,urnOn)+pic(o.water?'gl0':'gl1',655,424,84,51)+me(606,728,400)+(o.drink?'':TP('urn',462,335,96,145,'The urn'))+(o.water||o.drink?'':TP('glass',662,395,70,85,'A glass of water'))+TP('kettle',738,395,74,85,'The kettle')+TP('fruit',812,395,76,85,'The fruit bowl'),[670,440,470]);
  /* tea needs a third vessel: urn, first cup, second cup (10:8). Instant coffee is cooked already, and the first cup will do (10:8, note 7) */
  const hotDrink=()=>kept(()=>new Promise(done=>{const st={c1:0,c2:0,bag:0,cof:0,sel:'',out:0,lift:0,stir:0};let busy=0;
-  const draw=an=>{mine(sdCounter(st,an)+TP('urn',22,175,160,295,'The urn’s tap')+TP('c1',158,372,108,102,'The first cup')+TP('c2',293,372,108,102,'The second cup')+TP('sp',428,395,140,85,'The saucer and the spoon')+Object.entries(sdShelf).map(([k,[n,x]])=>TP(k,x-45,128,90,112,n)).join(''),118,424);taps(hit)},
+  const draw=an=>{mine(sdCounter(st,an)+TP('urn',12,58,170,270,'The urn’s tap')+TP('c1',50,332,112,96,'The first cup')+TP('c2',205,332,112,96,'The second cup')+TP('sp',372,338,165,94,'The saucer and the spoon')+Object.entries(sdShelf).map(([k,[n,x]])=>TP(k,x-45,24,90,100,n)).join(''),SDY,SDH);taps(hit)},
    go=(an,ms)=>{busy=1;A.pour();draw(an);setTimeout(()=>{if(gone())return;busy=0;st.stir=0;draw()},rewinding()?0:ms)},
    made=()=>st.cof||(st.bag===2&&st.c2)||st.out,
    hit=k=>{if(busy)return;const sel=st.sel;st.sel='';
@@ -156,7 +146,7 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
   else if(q==='glass'){cap('');await sayIt('shehakol');if(gone())return;o.water=1;A.good(2);c='I may drink water before davening.';s='Peninei Halacha, Shabbat 6:9'}
   else if(q==='urn'){if(!urnOn){no();c='The urn wasn’t filled and switched on before Shabbat, and I can’t heat water today, because heating water is cooking.';s='Peninei Halacha, Shabbat 10:4';continue}
    q=await hotDrink();if(gone())return;if(!q){c='Shul starts at nine.';continue}
-   cap('');await sayIt('shehakol');if(gone())return;o.drink=q;A.good(3);mine(sdCounter({c1:0,c2:0,out:q==='tea'?1:0}),118,424);
+   cap('');await sayIt('shehakol');if(gone())return;o.drink=q;A.good(3);mine(sdCounter({c1:0,c2:0,out:q==='tea'?1:0}),SDY,SDH);
    await okay('Before davening I may drink water, and tea or coffee if I need it.','I sipped it, so nothing is said afterwards. Peninei Halacha, Shabbat 6:9','Good');if(gone())return;c='Shul starts at nine.'}}
  /* the front door: there's no eruv. What Friday left in my pockets is still there */
  await next(()=>{S.t=535;atDoor(me(895,745,340)+(tal?tallitOn(895,745,340,1):'')+'<g id="blt"></g>')});if(gone())return;
@@ -267,16 +257,22 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
     Cantor Ivor Joffe sings while I say them. Sam asked for his music here: the game's own music stops for it (a <g id="hush"> does that) ---- */
  let hv=null,hvT=0;const hush=()=>{clearInterval(hvT);if(!hv)return;const a=hv,t=setInterval(()=>{a.volume=Math.max(0,a.volume-.08);if(a.volume<=0||gone()){a.pause();clearInterval(t)}},120)};
  q=await kept(()=>new Promise(done=>{const T={cup:'The cup',wine:'The wine',candle:'The Havdalah candle',match:'The matches',stick:'A Shabbat candlestick',clove:'Cloves',cinn:'A cinnamon stick',box:'The spice box',mint:'Mint'},
-   CELL={cup:[76,170],wine:[188,170],candle:[300,170],match:[412,170],stick:[524,170],clove:[76,292],cinn:[188,292],box:[300,292],mint:[412,292]},SP=['clove','cinn','box','mint'],
+   CELL={cup:[134,446],wine:[216,446],candle:[298,446],match:[380,446],stick:[462,446],clove:[160,536],cinn:[250,536],box:[340,536],mint:[430,536]},SP=['clove','cinn','box','mint'],
    onT=new Set(),st={open:0,full:0,lit:0,n:0,hands:0,sp:'',cur:-1};let busy=0;
   const spot=k=>({cup:90,wine:190,candle:300,match:405}[k]||505),ready=()=>['cup','wine','candle','match'].every(k=>onT.has(k))&&st.sp,
-   draw=()=>{mine(`<g id="hush"></g><rect width="600" height="640" fill="#efe2c8"/>
-     ${st.open?`<rect x="14" y="52" width="572" height="262" rx="8" fill="#a8743f" stroke="#5a3a1c" stroke-width="4"/><rect x="26" y="62" width="548" height="242" rx="4" fill="#dcbf92"/><path d="M26 186H574" stroke="#b9925c" stroke-width="3"/>`+Object.entries(CELL).filter(([k])=>!onT.has(k)).map(([k,[x,y]])=>sdHv(k,x,y,0,0)+`<text x="${x}" y="${y+17}" text-anchor="middle" font-size="15" font-weight="600" fill="#5a4630" font-family="Inter,sans-serif">${{cup:'Cup',wine:'Wine',candle:'Candle',match:'Matches',stick:'Candlestick',clove:'Cloves',cinn:'Cinnamon',box:'Spice box',mint:'Mint'}[k]}</text>`+TP(k,x-52,y-104,104,122,T[k])).join('')
-      :`<rect x="14" y="120" width="572" height="150" rx="8" fill="#b98756" stroke="#5a3a1c" stroke-width="4"/><rect x="34" y="140" width="532" height="110" rx="6" fill="none" stroke="#8a5f34" stroke-width="3"/><circle cx="300" cy="195" r="12" fill="#d8b04a" stroke="#6b5326" stroke-width="3"/>`+(ready()?'':TP('drawer',40,125,520,140,'The Havdalah drawer'))}
-     <path d="M0 500H600V640H0Z" fill="#fbf6ea"/><path d="M0 500H600" stroke="#b9ad92" stroke-width="3"/><path d="M0 596H600" stroke="#e6dcc6" stroke-width="3"/>
-     ${st.lit?'<circle cx="300" cy="440" r="150" fill="#ffc75e" opacity=".28"/>':''}
-     ${[...onT].map(k=>sdHv(k,spot(k),566,st.lit,1)+(k==='cup'&&st.full?'<ellipse cx="90" cy="480" rx="17" ry="4" fill="#5a1f3a"/>':'')+TP(k,spot(k)-48,418,96,160,T[k])).join('')}
-     ${st.hands?sdHand(214,470,1)+sdHand(386,470,-1):''}`,44,596);taps(hit)},
+   /* the sideboard: my things stand on its top, and its drawer pulls out below. In the drawer the long things lie at a slant */
+   board=()=>mine(`<g id="hush"></g><defs><radialGradient id="hvg"><stop offset="0" stop-color="#ffd27a" stop-opacity=".6"/><stop offset=".45" stop-color="#ffc75e" stop-opacity=".25"/><stop offset="1" stop-color="#ffc75e" stop-opacity="0"/></radialGradient></defs>${pic('hv_board',0,0,600,642.5)}
+     ${st.lit?'<clipPath id="hvc"><rect y="60" width="600" height="600"/></clipPath><circle cx="300" cy="118" r="190" fill="url(#hvg)" clip-path="url(#hvc)"/>':''}
+     ${st.open?pic('hv_drawer',10,335,580,352.8)+Object.entries(CELL).filter(([k])=>!onT.has(k)).map(([k,[x,y]])=>sdHv(k,x,y,{s:Math.min(66/sdHvP[k][2],76/sdHvP[k][1]),rot:{wine:24,candle:-22,stick:18}[k]||.01})+`<text x="${x}" y="${y+15}" text-anchor="middle" font-size="14" font-weight="600" fill="#5a4630" font-family="Inter,sans-serif">${{cup:'Cup',wine:'Wine',candle:'Candle',match:'Matches',stick:'Candlestick',clove:'Cloves',cinn:'Cinnamon',box:'Spice box',mint:'Mint'}[k]}</text>`+TP(k,x-42,y-70,84,88,T[k])).join('')
+      :pic('hv_front',80,350,440,97.2)+(ready()?'':TP('drawer',40,338,520,125,'The Havdalah drawer'))}
+     ${[...onT].map(k=>(k==='candle'?`<ellipse cx="300" cy="266" rx="27" ry="6.500" fill="#c9ced6" stroke="#6b7078" stroke-width="2"/>`:'')+sdHv(k,spot(k),268,{full:st.full,lit:st.lit})+TP(k,spot(k)-48,140,96,140,T[k])).join('')}`,60,596),
+   /* the bracha on the flame: ChatGPT's painting of my hands, from side to side, with the spice I chose on the table beside them */
+   hands=()=>{mine(`<g id="hush"></g><defs><filter id="hvd"><feColorMatrix type="matrix" values=".78 0 0 0 0 0 .64 0 0 0 0 0 .5 0 0 0 0 0 1 0"/></filter></defs>${pic('hv_hands',0,0,600,894.3)}<g filter="url(#hvd)">${sdHv(st.sp,546,582,{s:.8})}</g>`
+     +TP('cup',55,380,130,195,T.cup)+TP('candle',252,150,96,270,T.candle)+TP(st.sp,496,468,100,134,T[st.sp]),108,517);
+    /* the flame's tip and my knuckles stay in sight, between the words above and the buttons below */
+    const far=shulFit;shulFit=()=>{if(vw>vh)return far();const sv=$('#shul svg'),c=$('#cap').getBoundingClientRect(),p=$('#panel').innerHTML?$('#panel').getBoundingClientRect():null,t=c.height&&$('#cap').innerText?c.bottom+6:66,b=p&&p.height?p.top-6:vh-90,z=vw/600;
+     sv.style.cssText=`width:${vw}px;height:${517*z}px;left:0;top:${b-t>=394*z?Math.min((t+b)/2-243*z,b-440*z):b-430*z}px`};shulFit()},
+   draw=()=>{st.hands?hands():board();taps(hit)},
    next1=()=>!st.open&&!ready()?'My Havdalah things are in the drawer.':!ready()?'Havdalah needs a cup, wine, spices and a flame.':!st.full?'First the cup is filled.':!st.lit?'The candle is lit before I begin.':['The wine comes first, as it does at Kiddush.','After the wine come the spices.','After the spices comes the flame.','Hamavdil comes last, over the cup.'][st.n],
    bar=()=>{panel('<button class="btn alt" data-hp>What comes next?</button>',0);document.body.className='pan sh';shulFit();on('[data-hp]',()=>{helped('shab');say(next1())})},
    /* the recording keeps to me: it waits at the next bracha until I tap its thing, and skips ahead if I'm early */
@@ -294,8 +290,10 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
     if(!st.full||!st.lit||k==='wine'||k==='match'){draw();return say(next1(),'',!st.full||!st.lit)}
     if((SP.includes(k)?'sp':k)!==['cup','sp','candle','cup'][st.n]){draw();return say(next1(),'',1)}
     const n=st.n;busy=1;if(n===2)st.hands=1;draw();cap('');sing(n);
-    recite('hav'+n,()=>{if(gone())return;document.body.className='pan sh';busy=0;st.n++;if(st.n===4)return done(st.sp);draw();bar();
-     say(n===2?'I curl my fingers towards the flame, and see its light on my nails. I use the light, so that the bracha isn’t for nothing.':'',n===2?'Peninei Halacha, Shabbat 8:6':'')},1)};
+    /* at the flame I see my hands first, and then the words */
+    const words=()=>{recite('hav'+n,()=>{if(gone())return;document.body.className='pan sh';busy=0;st.n++;if(st.n===4)return done(st.sp);draw();bar();
+     say(n===2?'I curl my fingers towards the flame, and see its light on my nails. I use the light, so that the bracha isn’t for nothing.':'',n===2?'Peninei Halacha, Shabbat 8:6':'')},1);requestAnimationFrame(()=>shulFit&&shulFit())};
+    if(n===2&&!rewinding()){panel('',0);$('#panel').innerHTML='';shulFit();setTimeout(()=>{if(!gone())words()},1800)}else words()};
   draw();bar();cap('')}));if(gone()){hv&&hv.pause();clearInterval(hvT);return}
  o.spice={clove:'cloves',cinn:'cinnamon',box:'the spice box',mint:'mint'}[q];
  A.good(4);await okay('“Shavua tov.” A good week.','','Shavua tov');hush();if(gone())return;
