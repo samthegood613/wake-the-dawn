@@ -560,3 +560,4 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - "Shopping is right for friday."
 - Short on time: "let's give a different explanation each time. Let's justify why I'm late. Here are some that occur to me. I'm on my way to the airport, and it's winter so I can only start davening a few minutes before my lift comes (can be phrased more elegantly) Oh no! I woke up late and can't push off my first appointment. Come up with some others."
 - "When he's walking in the 2 brachot chapter I see him with blurring arms sometimes. When you learn Mishna Brura like there, try to give an actual quote not just the general sense across 9 chapters."
+- "In the toivelling, you make it look like shulchan aruch says not to toivel china. I don't think that's the case. For contemporary stuff like this we should look at peninei halacha rather."
