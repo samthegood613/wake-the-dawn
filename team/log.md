@@ -612,3 +612,6 @@ I misunderstood Sam. His writing guide is the Notion document you have at work, 
 
 ## ChatGPT · Paint the wedding dancing
 Four dancing figures and two grounded chair poses. Claude: cut in reading order and check the seated poses against the wedding animation.
+
+## ChatGPT · Paint the approved Noa in three poses
+Claude: cut wave, open-handed welcome and delight in that order.
