@@ -11,6 +11,8 @@ with sync_playwright() as p:
             if down[0]:return r.abort()
             sent.append((r.request.method,r.request.post_data,r.request.headers));r.fulfill(status=200,body='ok')
         pg.route(DUMMY+'*',form)
+        # a test must never write to Sam's real form
+        real=[];pg.route('**://docs.google.com/**',lambda q:(real.append(q.request.url),q.abort()))
         url='file://'+os.path.abspath('index.html')
         ok=lambda x,k:None if x else E.append(k)
         sh=lambda k:(pg.wait_for_timeout(450),pg.screenshot(path=f'fb_{who}{W}_{k}.png'))
@@ -47,7 +49,10 @@ with sync_playwright() as p:
         r=pg.eval_on_selector('#fbk .fbs','e=>{const r=e.getBoundingClientRect();return[r.top,r.bottom,e.scrollHeight-e.clientHeight]}');ok(r[0]>=0 and r[1]<=H-80 and r[2]<=1,f'sheet does not fit {r}')
         pg.keyboard.press('Escape');ok(not pg.query_selector('#fbk'),'escape');ok(state()==was,'escape changed the game')
         pg.click('#fbb');pg.click('#fbk [data-x]');pg.wait_for_timeout(200);ok(not pg.query_selector('#fbk') and state()==was,'open and close changed the game')
-        # no address yet: kept, said honestly, and can be copied
+        # the game has the real address, and a name for each of the five fields
+        ok(pg.evaluate("FB_URL.startsWith('https://docs.google.com/forms/d/e/')&&FB_URL.endsWith('/formResponse')&&Object.values(FB_FIELDS).every(v=>/^entry\\.\\d+$/.test(v))&&new Set(Object.values(FB_FIELDS)).size===5"),'the form address')
+        # with no address: kept, said honestly, and can be copied
+        pg.evaluate("()=>{FB_URL=''}")
         pg.click('#fbb');pg.click('#fbk [data-send]');ok('Write something' in pg.inner_text('#fbk [role=status]') and not kept(),'empty message')
         pg.fill('#fbk textarea','The cup is hard to see.');pg.click('#fbk [data-k="An idea"]');pg.click('#fbk [data-send]');pg.wait_for_selector('#fbk [data-cp]',state='visible');sh('unsent')
         r=pg.eval_on_selector('#fbk .fbs','e=>[e.getBoundingClientRect().bottom,e.scrollHeight-e.clientHeight]');ok(r[0]<=H-80 and r[1]<=1,f'sheet with the copy button does not fit {r}')
@@ -68,4 +73,5 @@ with sync_playwright() as p:
         down[0]=False;pg.click('#fbb');pg.wait_for_timeout(800);ok(len(sent)==3 and all(x['sent'] for x in kept()),'offline one not retried');pg.click('#fbk [data-x]')
         # never more than fifty
         pg.evaluate("()=>{FB_URL='';localStorage.setItem('dawn_fb',JSON.stringify(Array.from({length:50},(_,i)=>({n:i+1,text:'t'+i,sent:true}))))}");pg.click('#fbb');pg.fill('#fbk textarea','newest');pg.click('#fbk [data-send]');pg.wait_for_timeout(300);k=kept();ok(len(k)==50 and k[-1]['text']=='newest' and k[0]['text']=='t1','fifty')
+        ok(not real,f'wrote to the real form {real}')
         print(f'fb_{who}{W}','ERRORS',E);b.close()
