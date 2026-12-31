@@ -1,0 +1,89 @@
+/* A meal, from washing to bentshing, that any chapter can call. Sam: "wash hands, say a bracha, eat, bentsh", and zimun "sometimes".
+   await meal({...}) inside a chapter that already has its own run; it stops by itself when I leave, and gives back {left:1}.
+     at      where I sit: 'home', 'noa', 'friends' (Noa, Leah and Josh) or 'many' (three men and three women)
+     bread   'loaf' or 'challot'; leave it out for food without bread
+     food    from MFOOD. With bread: soup, chick, salad. Without: rusk, apple, salad, yoghurt
+     day     any of 'shab','rc','yt','chan','pur'; for 'yt', yt is one of pesach, shavuot, sukkot, shmini, rosh
+     men     how many men are at the table besides me; with three, there is a zimun, and lead says who leads it
+     motzi   who says Hamotzi for everyone, if it isn't me
+     teach   1 shows me what comes next; 0 asks me
+     talk    [[what is said, what is under it, my button], ...], during the food
+     k       the step that a mistake is counted under
+   Peninei Halacha, Berakhot. 2:11 right twice, then left twice. 2:13 the bracha before drying. 2:14 no talking until Hamotzi. 3:2 both hands on the bread.
+   3:4 one person says Hamotzi for everyone. 3:5 bread has salt in it now, and many add some. 3:6 Hamotzi covers the food of the meal. 4:7 Retzei and Ya'aleh veYavo in the
+   third bracha, Al Hanissim in the second. 5:5 the words of the zimun. 5:7 a woman doesn't make up the three, and answers when there are three men.
+   9:8 which bracha comes first: Mezonot, Hagafen, Ha'etz, Ha'adamah, Shehakol. 10:2 and 10:4 the brachot afterwards.
+   4:9 mayim acharonim is left out: he writes that many are lenient. The Hebrew is Siddur Ashkenaz, Birkat HaMazon, on Sefaria. */
+const MFOOD={soup:['ml_soup',165,'The soup'],chick:['ml_chick',195,'The chicken'],salad:['ml_salad',185,'The salad','haadamah'],rusk:['ru0',200,'The rusk','mezonot'],apple:['ap0',190,'The apple','haetz'],yoghurt:['yo0',200,'The yoghurt','shehakol']},
+ MTAB={noa:['ntab',[[450,1050],[296,940],[618,940],[288,1090],[660,1075]],[450,850,760]],friends:['ntab_g',[[450,1050],[296,940],[618,940],[288,1090],[660,1075]],[450,800,800]],many:['ml_many',[[450,915],[312,790],[588,790],[282,925],[628,915]],[450,640,720]],home:['ml_home',[[450,1125],[294,1000],[612,1000],[268,1135],[656,1125]],[450,880,760]]},
+ MORDER=['mezonot','haetz','haadamah','shehakol'],
+ YTN={pesach:['חַג הַמַּצּוֹת הַזֶּה','Chag haMatzot hazeh','this festival of Matzot.'],shavuot:['חַג הַשָּׁבֻעוֹת הַזֶּה','Chag haShavuot hazeh','this festival of Shavuot.'],sukkot:['חַג הַסֻּכּוֹת הַזֶּה','Chag haSukkot hazeh','this festival of Sukkot.'],shmini:['שְׁמִינִי עֲצֶרֶת הַחַג הַזֶּה','Shemini Atzeret haChag hazeh','this festival of Shemini Atzeret.'],rosh:['הַזִּכָּרוֹן הַזֶּה','haZikaron hazeh','this Day of Remembrance.'],rc:['רֹאשׁ הַחֹדֶשׁ הַזֶּה','Rosh haChodesh hazeh','this Rosh Chodesh.']},
+ MADD={hanis:['Al Hanissim',[['וְעַל הַנִּסִּים וְעַל הַפֻּרְקָן וְעַל הַגְּבוּרוֹת','Ve’al hanissim ve’al hapurkan ve’al hagevurot','And for the miracles, the rescue and the mighty deeds'],['שֶׁעָשִׂיתָ לַאֲבוֹתֵינוּ בַּיָּמִים הָהֵם בִּזְּמַן הַזֶּה','she’asita la’avoteinu bayamim hahem bizman hazeh','that You did for our fathers, in those days, at this time …']]],
+  retzei:['Retzei',[['רְצֵה וְהַחֲלִיצֵנוּ ה׳ אֱלֹקֵינוּ בְּמִצְוֹתֶיךָ','Retzei vehachalitzeinu, Hashem Elokeinu, bemitzvotecha','Be pleased, Hashem our God, and strengthen us with Your mitzvot'],['וּבְמִצְוַת יוֹם הַשְּׁבִיעִי הַשַּׁבָּת הַגָּדוֹל וְהַקָּדוֹשׁ הַזֶּה','uvemitzvat yom hashvi’i, haShabbat hagadol vehakadosh hazeh','and with the mitzvah of the seventh day, this great and holy Shabbat …']]],
+  yaaleh:['Ya’aleh veYavo',[['אֱלֹקֵינוּ וֵאלֹקֵי אֲבוֹתֵינוּ, יַעֲלֶה וְיָבֹא','Elokeinu vElokei avoteinu, ya’aleh veyavo','Our God and God of our fathers, may there rise and come'],['זִכְרוֹנֵנוּ וּפִקְדוֹנֵנוּ … בְּיוֹם','zichroneinu ufikdoneinu … beyom','the remembrance of us … on']]]};
+Object.assign(SAY,{
+ mzim1:{plain:1,n:'I answer',ph:[['יְהִי שֵׁם ה׳ מְבֹרָךְ מֵעַתָּה וְעַד עוֹלָם','Yehi shem Hashem mevorach me’atah ve’ad olam','May the name of Hashem be blessed, now and for ever.']]},
+ mzim2:{plain:1,n:'I answer',ph:[['בָּרוּךְ שֶׁאָכַלְנוּ מִשֶּׁלּוֹ וּבְטוּבוֹ חָיִינוּ','Baruch she’achalnu mishelo uvetuvo chayinu','Blessed is He whose food we have eaten, and through whose goodness we live.']]}});
+/* the four brachot of bentshing, each by its opening words, with what today adds */
+function mealBentsh(add,o){const pg=[],put1=(part,ph)=>pg.push([part,ph]),D=o.day||[];
+ if(D.includes('shab')||D.includes('yt'))put1('Before bentshing, Shir Hama’alot.',[['שִׁיר הַמַּעֲלוֹת','Shir hama’alot','A song of going up.'],['בְּשׁוּב ה׳ אֶת שִׁיבַת צִיּוֹן, הָיִינוּ כְּחֹלְמִים','Beshuv Hashem et shivat Tzion, hayinu kecholmim','When Hashem brought back those who returned to Tzion, we were like dreamers …']]);
+ put1('The first bracha, for food.',[[BA,BAt,'Blessed are You, Hashem our God, King of the universe,'],['הַזָּן אֶת הָעוֹלָם כֻּלּוֹ בְּטוּבוֹ','hazan et ha’olam kulo betuvo','who feeds the whole world in His goodness …']]);
+ put1('The second, for the land.',[['נוֹדֶה לְּךָ ה׳ אֱלֹקֵינוּ','Nodeh lecha, Hashem Elokeinu','We thank You, Hashem our God,'],['עַל שֶׁהִנְחַלְתָּ לַאֲבוֹתֵינוּ אֶרֶץ חֶמְדָּה טוֹבָה וּרְחָבָה','al shehinchalta la’avoteinu eretz chemdah tovah urechavah','for giving our fathers a lovely, good and wide land …']]);
+ if(add.includes('hanis'))put1('In the second bracha, Al Hanissim.',MADD.hanis[1]);
+ put1('The third, for Yerushalayim.',[['רַחֵם ה׳ אֱלֹקֵינוּ עַל יִשְׂרָאֵל עַמֶּךָ','Rachem, Hashem Elokeinu, al Yisrael amecha','Have mercy, Hashem our God, on Israel Your people'],['וְעַל יְרוּשָׁלַיִם עִירֶךָ','ve’al Yerushalayim irecha','and on Yerushalayim Your city …']]);
+ if(add.includes('retzei'))put1('In the third bracha, Retzei.',MADD.retzei[1]);
+ if(add.includes('yaaleh'))put1('In the third bracha, Ya’aleh veYavo.',[...MADD.yaaleh[1],YTN[D.includes('yt')?o.yt:'rc']]);
+ put1('The fourth, for Hashem’s goodness.',[['הַמֶּלֶךְ הַטּוֹב וְהַמֵּטִיב לַכֹּל','haMelech hatov vehameitiv lakol','the King who is good and does good to all …']]);
+ SAY.mbent={plain:1,n:'Birkat Hamazon',he:'ברכת המזון',part:pg.map((q,i)=>q[0]+(i?'':' All of it is in the siddur.')),ph:pg.flatMap(q=>q[1])};PAGES.mbent=pg.map(q=>q[1].length);return sayIt('mbent')}
+/* the cup, the water, and two hands to tap: right, right, left, left */
+function mealWash(teach,k){return kept(()=>new Promise(f=>{let n=0,lock=0;
+ panel(`<h2>Washing for bread</h2><p class="soft" id="wt" role="status">${teach?'Twice on the right hand, then twice on the left.':'Which hand first?'}</p>${POUR()}<div class="mlh">${['L','R'].map((h,i)=>`<button data-h="${h}" aria-label="${i?'Right':'Left'} hand"><img src="${IMG['h'+h]}" alt=""><span>${i?'Right':'Left'}</span><svg viewBox="0 0 32 12" width="32" height="12" aria-hidden="true">${[0,1].map(q=>`<circle class="d${h}" cx="${8+q*16}" cy="6" r="5" fill="#5a669f"/>`).join('')}</svg></button>`).join('')}</div>`,0);document.body.className='pan sh';cap('');if(shulFit)shulFit();
+ on('[data-h]',async b=>{if(lock)return;const h=b.dataset.h;if(h!==(n<2?'R':'L')){A.no();helped(k);shake(b);$('#wt').textContent=n?'For bread, I finish the right hand and then do the left.':'I start with the right hand.';return}
+  lock=1;if(!await pourOn(h))return;$$('#panel .d'+h)[n%2].setAttribute('fill','#ffc75e');n++;lock=0;$('#wt').textContent=!teach?'':n<2?'Again on the right.':n===2?'Now the left.':'Again on the left.';if(n>3){await wait(250);shut();document.body.className='pan sh';f('ok')}})}))}
+const mealDry=()=>kept(()=>new Promise(f=>{panel(`<h2>Washing for bread</h2><p class="soft">I dry my hands, and I don’t talk until I’ve tasted the bread.</p><button class="tow" data-t aria-label="Dry my hands on the towel"><img src="${IMG.towel}" alt=""></button>`,0);document.body.className='pan sh';
+ on('[data-t]',async()=>{A.cloth();$('#panel .tow').outerHTML=`<img class="pic" src="${IMG.dry}" alt="Drying my hands">`;await wait(1400);shut();document.body.className='pan sh';f('ok')})}));
+function meal(o){const my=run,gone=()=>my!==run,k=o.k||'eat',D=o.day||[],shab=D.includes('shab')||D.includes('yt'),T=MTAB[o.at||'home'],food=[...o.food||[]],st={br:o.bread==='challot'?'ml_cov':'br0',cup:!!o.bread,salt:!!o.bread,grains:0,bite:0,food:food.slice()};
+ const thing=(id,n,label,x,y,w,x2='')=>{const h=w*META[n][1]/META[n][0];return`<g class="tp" data-g="${id}" tabindex="0" role="button" aria-label="${label}"><ellipse cx="${x}" cy="${y-h*.13}" rx="${w*.4}" ry="${h*.12}" fill="#3a2010" opacity=".28"/>${pic(n,x-w/2,y-h,w,h)}${x2}</g>`},
+  set=()=>{const S5=T[1],sp=o.bread?S5.slice(1):S5,[W,H]=META[T[0]];let s='';
+   food.forEach((q,i)=>{if(st.food.includes(q)){const m=MFOOD[q],at=sp[i];s+=thing(q,m[0],m[2],at[0],at[1],m[1])}});
+   if(o.bread){const z=st.br==='br2'?170:st.br[0]==='b'?215:235,[x,y]=S5[0],g=st.grains?Array.from({length:16},(q,i)=>`<circle cx="${x-34+(i*37)%72}" cy="${y-74+(i*23)%34}" r="2.4" fill="#fff" stroke="#b9ad98" stroke-width=".6"/>`).join(''):'';
+    if(st.br)s+=thing('bread',st.br,'The bread',x,y,z,g);if(st.cup)s+=thing('cup','o_natla','The washing cup',S5[3][0],S5[3][1],130);if(st.salt)s+=thing('salt','ml_salt','The salt',S5[4][0],S5[4][1],78)}
+   easel(W,H,450,pic(T[0],0,0,W,H)+s);Z=[...T[2]];shulFit()},
+  /* I choose by tapping the thing. Anything that isn't in ok gets its reason */
+  tap=async(c,ok,why={})=>{let q;while(!ok.includes(q=await pickOne(c,'',[]))){if(gone())return;A.no();helped(k);wrongCap();c=why[q]||why.x||c}A.tick();return q},
+  bite=()=>{for(let i=0;i<3;i++)A.noise(1500,.12,.14,i*.2,.8)},
+  dish=()=>{A.tone(1250,.12,.04);A.tone(1600,.1,.03,.12)};
+ return(async()=>{set();let q;
+  if(o.bread){
+   await tap(o.teach?'There’s bread, so I wash first.':'There’s bread. What do I do first?',['cup'],{bread:'I wash my hands before Hamotzi.',salt:'The salt is for the bread. First I wash my hands.',x:'The bread comes first, and before it I wash my hands.'});if(gone())return{left:1};
+   await mealWash(o.teach,k);if(gone())return{left:1};await sayIt('netilat');if(gone())return{left:1};await mealDry();if(gone())return{left:1};
+   st.cup=0;set();
+   if(o.motzi){await okay(`${o.motzi} says Hamotzi for all of us.`,o.teach?'I listen, and answer Amen.':'','Amen');if(gone())return{left:1};if(st.br==='ml_cov')st.br='ml_two'}
+   else{await tap(o.bread==='challot'?'I take the cover off, and hold both challot.':'I hold the bread in both hands.',['bread'],{x:'First the bread.'});if(gone())return{left:1};if(st.br==='ml_cov')st.br='ml_two';A.cloth();set();await wait(500);if(gone())return{left:1};cap('');await sayIt('hamotzi');if(gone())return{left:1}}
+   st.br=o.bread==='challot'?'ml_cut':'br1';set();
+   q=await tap('The bread is cut. I can add salt, or eat it as it is.',['salt','bread'],{x:'First I taste the bread.'});if(gone())return{left:1};
+   if(q==='salt'){st.grains=1;for(let i=0;i<4;i++)A.noise(5200,.05,.05,i*.11,.5);set();await tap('Our bread is baked with salt. Many add a little more, so that the first bite is at its best.',['bread'],{x:'First I taste the bread.'});if(gone())return{left:1}}
+   bite();st.grains=0;st.salt=0;if(o.bread==='loaf'){st.br='br2';set();await tap(food.length?'Hamotzi covers everything I eat with the bread.':'',food.length?['bread',...food]:['bread']).then(z=>q=z);if(gone())return{left:1};if(q==='bread'){bite();st.br=''}else{dish();st.food=st.food.filter(z=>z!==q)}}
+   set();
+   const talk=[...o.talk||[]];let first=o.bread==='challot';
+   while(st.food.length){if(talk.length&&!first){const t=talk.shift();await okay(t[0],t[1]||'',t[2]);if(gone())return{left:1}}
+    q=await tap(first?'Hamotzi covers everything I eat with the bread.':'',[...st.food,'bread']);if(gone())return{left:1};first=0;if(q==='bread'){bite();if(o.bread==='loaf')st.br=''}else{dish();st.food=st.food.filter(z=>z!==q)}set()}
+   for(const t of talk){await okay(t[0],t[1]||'',t[2]);if(gone())return{left:1}}
+   /* three men who ate together, and I am one of them if I'm Daniel */
+   if((o.men||0)+(M()?1:0)>=3){const L=o.lead||'The host';
+    await okay(`${L}: “Rabotai, nevarech.”`,o.teach?'Three men have eaten together, so one of them calls on us all to bentsh. It’s called a zimun.':'','Answer');if(gone())return{left:1};cap('');await sayIt('mzim1');if(gone())return{left:1};
+    await okay(`${L}: “Birshut maranan verabanan verabotai, nevarech she’achalnu mishelo.”`,'','Answer');if(gone())return{left:1};cap('');await sayIt('mzim2');if(gone())return{left:1}}
+   const add=[];if(D.includes('chan')||D.includes('pur'))add.push('hanis');if(D.includes('shab'))add.push('retzei');if(D.includes('rc')||D.includes('yt'))add.push('yaaleh');
+   const why={hanis:'Al Hanissim is for Chanukah and Purim.',retzei:'Retzei is for Shabbat.',yaaleh:'Ya’aleh veYavo is for Yom Tov, Chol Hamoed and Rosh Chodesh.'},dn={hanis:D.includes('pur')?'Purim':'Chanukah',retzei:'Shabbat',yaaleh:D.includes('yt')?'Yom Tov':'Rosh Chodesh'};
+   for(const a of add){if(o.teach)await okay(`Today I add ${MADD[a][0]}, for ${dn[a]}.`,'','Bentsh');else await until(k,`What do I add in bentshing for ${dn[a]}?`,'',shuffle(['hanis','retzei','yaaleh']).map(z=>[z,MADD[z][0]]),a,why);if(gone())return{left:1}}
+   cap('');await mealBentsh(add,o);if(gone())return{left:1}}
+  else{const said=[];
+   for(const b of MORDER){const has=food.filter(q=>MFOOD[q][3]===b);if(!has.length)continue;const w={};food.forEach(z=>{const m=MFOOD[z];w[z]=st.food.includes(z)?`${m[2]} is ${SAY[m[3]].n}.`:''});
+    q=await tap(o.teach||st.food.length<2?`${SAY[b].n}${st.food.length>1?' comes first here':''}. Which food is it for?`:'Which food do I start with?',has,o.teach?w:Object.fromEntries(food.map(z=>[z,`${SAY[b].n} comes before ${SAY[MFOOD[z][3]].n}.`])));if(gone())return{left:1};
+    cap('');await sayIt(b);if(gone())return{left:1};said.push(b);
+    while(st.food.some(z=>has.includes(z))){dish();bite();st.food=st.food.filter(z=>z!==q);set();const l=st.food.filter(z=>has.includes(z));if(l.length){q=await tap(`${SAY[b].n} covers this too.`,l);if(gone())return{left:1}}}}
+   for(const t of o.talk||[]){await okay(t[0],t[1]||'',t[2]);if(gone())return{left:1}}
+   const end=[...said.includes('mezonot')?['hamichyah']:[],...said.some(b=>b!=='mezonot')?['nefashot']:[]];
+   cap('');for(const a of end){await sayIt(a);if(gone())return{left:1}}}
+  A.good(3);return{done:1}})()}
+document.head.insertAdjacentHTML('beforeend','<style>#panel:has(.mlh) .pour{width:min(290px,27vh)}.mlh{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mlh button{background:var(--panel2);border-radius:16px;padding:6px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:600}.mlh img{height:min(74px,10vh)}</style>');

@@ -1584,3 +1584,12 @@ The milk spoon now has seven cases, at Sam's request. The facts change each time
 
 ### 31 December 2026, 21:40 SA time · Builder to Editor
 I joined your #299 to the milk spoon and the icon, and reviewed it. It's right. Sam has answered two of your questions: whether Kim is Jewish stays unsaid, and Daniel does ask Megan to move the meeting. He doesn't want it to be an issue for Rachel, so Megan now asks her for 8:30, and she has no choice to make and no note about it. That meant small edits in `work-meeting.js`, `out-and-about.js`, `two-doors.js` and `src/game.js`: please fetch `next` before you merge your five branches.
+
+### 31 December 2026, 21:55 SA time · Builder to Editor · Done: one shared meal
+`src/items/meal.js`, `tests/play_meal.py`. It isn't in any chapter yet: that's yours. Inside a chapter, `await meal({...})`; the head of the file lists everything it takes.
+- **With bread:** I tap the cup, tap each hand to pour, say the bracha, dry on the towel, hold the bread, say Hamotzi (or answer Amen), add salt or not, and tap the food to eat it. Then the zimun if three men ate, and bentshing with Retzei, Ya'aleh veYavo or Al Hanissim in its place.
+- **Without bread:** I tap the food whose bracha comes first, down to Shehakol, and say Al Hamichyah, Borei Nefashot or both.
+- **Four tables:** my own counter, Noa's, Noa's with Leah and Josh, and a long one with three men and three women. That last painting has a suitcase in it, from the sheva brachot.
+- `teach: 1` shows what comes next, `teach: 0` asks. Don't put `chick` or `soup` on a table with `yoghurt`.
+- **Found on the way:** the build left out `ntab_g.webp`, so Daniel's tea at Noa's never showed Leah and Josh. Fixed in `build.sh`.
+- **Left out:** mayim acharonim (Berakhot 4:9: many are lenient), cutting into a weekday loaf before Hamotzi (3:3), and the zimun of ten.
