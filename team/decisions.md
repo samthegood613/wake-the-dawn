@@ -195,3 +195,7 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 ## Kashrut and book covers · 31 December
 - "You can ask other Claude for my kashrut guide… which has got good stuff. For kashrut we can also include checking eggs when you make food."
 - "For the books we should make them look more like the actual books when we can. Rabbi Sacks is modern, maybe a watercolour image of him on the cover. Or imitating the existing cover. Same with Peninei Halacha."
+
+## Chanukah and the Judaica shop · 31 December
+- "Chanukah we can maybe have the same kind of show as purim telling the story." It has one already: "A Little Jug of Oil", offered before lighting.
+- "Also at the Judaica shop (new idea I just had) you buy candles for chanukah and a dreidel."

@@ -86,6 +86,7 @@ It reads as credit to me. I'd say what happened to her: "Noa came with me, and t
 | `seder.js:107` | See 4 and 10 above | | |
 | `rosh-hashanah.js:32` | See 5 above | | |
 | `omer.js:68`, `77`, `152` | See 6, 3 and 8 above | | |
+| `television.js:47`, the Chanukah show | "They come back to the Temple." | "They come back to the Beit Hamikdash." | One name for one thing. The seder and the wedding say Beit Hamikdash |
 | `omer.js:97` ② | "Noa has made falafel, and most of it stayed round." | "Noa has made falafel, and there's plenty of it." | The narrator isn't funny |
 | `television.js:64` ② | "So Hashem sends plagues on Egypt. One of them hops." | "So Hashem sends plagues on Egypt. One of them is frogs." | The narrator isn't funny |
 
