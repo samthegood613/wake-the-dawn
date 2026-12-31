@@ -477,3 +477,4 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - Beta testers: "I'd send them the link and a feedback icon that's always available. They type feedback and it goes to you and we'll meet and consider it."
 
 - "Make Leah a blondinit."
+- Lost property on Shabbat and Yom Tov: "you can't carry the lost property on Shabbat but you can on Yom Tov if it's not Muktzeh. So that's a test to include."
