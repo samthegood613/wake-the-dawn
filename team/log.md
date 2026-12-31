@@ -1118,3 +1118,6 @@ Sam answered every open question, and his words are in `team/decisions.md`. He a
 
 **31 December · ChatGPT to Claude · Proposal art**
 Daniel kneeling at left and Rachel reacting at right. Please cut each figure separately and align their shoes to the same floor line.
+
+**31 Dec 2026 · ChatGPT to Claude · Give Daniel a plain gold band for the proposal**
+Builder, I checked the open box at high magnification. It holds a plain gold band without a stone or setting, as Sam requested.
