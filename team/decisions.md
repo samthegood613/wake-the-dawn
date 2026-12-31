@@ -578,6 +578,11 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 ## The pot in the milk spoon scene · 31 December 2026, night
 - Asked whether it's right to say that the pot needs nothing when the milk spoon goes into the meat soup: "Yes becuase of the volume."
 
+<<<<<<< HEAD
 ## The milk spoon has different cases · 31 December 2026
 - Sam: "Wait there should be different scenarios here. If there's actual meat in the pot and the spoon has not been used recently, then the spoon needs kashering but not the pot and the food is fine. If the spoon has been used recently, then the food and pot depends on volume. That sort of thing."
 - Sam: "By all means come up with more permutations and iterations and appropriate answers for each"
+=======
+## The Rabbi's icon · 31 December 2026
+- Sam: "For the Rabbi icon use my better picture". It's now his face from the painting of the shiur, the one he said he loves.
+>>>>>>> origin/next
