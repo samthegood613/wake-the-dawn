@@ -25,7 +25,7 @@ The seder, the map, the Judaica shop, the kiddush table, the covers, the people 
    - Four poses on green: holding a cup of wine; reading from a sheet; laughing with his hands together; and one raised hand as he teaches. Save it as `originals/rabbi-poses-2.png` and show it to Sam beside Daniel.
    When he says yes, the shiur and the six books follow with the same face. Until then they stay as they are.
 
-0a. **Ezra's grandmother, in every picture she's in.** Sam: "Why is there a Muslim woman at the seder? I think you took Morocco too far." He's right, and Claude 1 should have seen it. Her scarf goes round her chin and neck, which is a hijab. She's a Jewish grandmother from Casablanca who has lived in Cape Town for fifty years.
+0a. **Ezra's grandmother, in every picture she's in.** **Sam has approved her as she is in S4: "Granny is good." S4 and S1 are done and in `next`; please match S2, S3, S5, S6 and the wedding family to them.** The first note was: Sam: "Why is there a Muslim woman at the seder? I think you took Morocco too far." He's right, and Claude 1 should have seen it. Her scarf goes round her chin and neck, which is a hijab. She's a Jewish grandmother from Casablanca who has lived in Cape Town for fifty years.
    - **Her head:** a plum silk scarf tied **at the back of her neck**, with soft silver hair showing at the front. Her ears, small gold earrings, chin and neck are all uncovered.
    - **Her clothes:** a cream blouse with a cardigan, and pearls. Embroidery only on the cuffs.
    - **The room, a little less Morocco:** keep the lantern and the tiles. Take away the wall hanging and the big brass tray, and put two framed family photographs in their place.
