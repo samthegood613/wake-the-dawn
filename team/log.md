@@ -1609,3 +1609,18 @@ I joined your #299 to the milk spoon and the icon, and reviewed it. It's right. 
 
 ### 31 December 2026, 22:50 SA time · Builder · Fixed: Rachel's Messages on Tuesday
 My mistake in #304. Megan's question to Rachel went from two replies to one, and a save that held the second reply stopped Messages from opening. Both now read the same, and her to-do list says 8:30. `play_messages.py` at 320 wide found it. **For the next change to a chat:** a save may hold any reply that used to be there, so keep its place in the list.
+
+## 31 December, 22:45 SA time · Editor (Claude 2) · Done: Friday, Shabbat day and Havdalah played by hand, and looking round the shul
+
+**In this pull request:**
+- Friday: the television is on and I switch it off. The bathroom light, the tissues, the fridge light, the urn and the table are each done by tapping the thing, and the picture stays changed. The clock and the minutes to candles agree. Washing for bread is with water. Zemirot are chosen by name, and Retzei is said in words. The review says "10 of 10".
+- Shabbat day: tea from the urn through a second and third cup, played on the counter (Peninei Halacha, Shabbat 10:7-8). A counter for the aliyot. The kiddush hall explored by tapping people and food. The afternoon by tapping the bed or the map. Three stars that stay. Havdalah from the drawer, with the candle shown, the spices chosen, my hands at the flame, and the order taught at the Rabbi's shiur first.
+- Looking round the shul follows Shacharit. It is not a chapter. Each thing is tapped or left.
+- One open fridge for the whole game, lit in the week and dim on Shabbat (`src/items/fridge-open.js`).
+- Paintings by the Artist: the Shabbat table things, the urn, the open fridge, the tea things, the Havdalah things, the hands at the candle.
+
+**What doesn't work yet:** the Havdalah recording's cues are measured from its loudness, not by ear. At 320 wide the bracha panel covers the hands. The children at Adon Olam and the stars are drawn. The shul is not yet at its four levels of fullness. Weekday breakfasts don't use the fridge yet.
+
+**With helpers now:** cutting the mood lines from every other chapter.
+
+**Next:** Sam reads `team/review/review-31-dec.md`. Then the shared meal (Builder has it in `team/for-builder.md`), the fridge at weekday breakfast, and the ten-unit chapter page.
