@@ -18,6 +18,7 @@ A third-person, tap-to-play game about ordinary Jewish life in Cape Town. Sam Th
 - Monday is guided. Tuesday waits for the player and explains mistakes.
 - A mistake gets a reason and another try.
 - Read `team/voice.md` before writing any line. Say what I do. Never say what anyone feels.
+- If the text says I do something, I am shown doing it, and the picture changes: the light goes off, the tissues are out, the table is laid.
 - When I can do, I do. A place with things in it is explored freely: I tap the ark or I don't, the bookshelf or not, a book or not, in any order, and I can leave at any time.
 - A chapter is a substantial unit. A single exchange belongs inside a chapter, not on its own row.
 - Every phone conversation ends resolved, with what was decided on screen. A message has one home chapter and never comes back once answered.
