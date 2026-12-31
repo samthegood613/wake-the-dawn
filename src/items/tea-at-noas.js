@@ -35,6 +35,8 @@ const SINCE={
  bless:['“You told me why we say thank you after we eat. On Shabbat I stayed at the table a little longer.”',''],
  thanks:['“You told me about the first words of the day. This morning I said Modah Ani before I looked at my phone.”','']};
 /* sitting with Noa at her kitchen table: full, two mugs of tea on it; pour, she's pouring */
+/* For Daniel the afternoon is a gathering: Leah and Josh sit at the table with Noa (Sam's ruling on who meets alone) */
+const tnTab=()=>S.who==='m'&&IMG.ntab_g?'ntab_g':'ntab';
 function noaTable(full,drink,pour){const mug=(x,y,w,i)=>`<g transform="translate(${x} ${y}) scale(${w/150})"><ellipse cx="75" cy="128" rx="92" ry="17" fill="#3a2417" opacity=".28"/>${pic('k_mug',0,0,150,135)}<ellipse cx="55" cy="20" rx="44" ry="8" fill="${drink==='mint'?'#c9b458':'#a8431f'}" opacity=".85"/><g class="stm" style="animation-delay:${-i*.9}s"><path d="M55 -8q-16 -24 0 -46t0 -44M92 -8q-16 -24 0 -46t0 -44" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/></g></g>`;
  view(pour?'npour':'ntab',450,full&&!pour?mug(500,690,92,0)+mug(370,885,128,1):'');lookAt(450,pour?720:640,pour?980:1010)}
 async function teaTime(){let drink='';const my=++run,gone=()=>my!==run,m=mem(),D=S.who==='m';S.t=940;S.day=2;S.L=S.Ls=1;lit(1);
@@ -58,7 +60,7 @@ async function teaTime(){let drink='';const my=++run,gone=()=>my!==run,m=mem(),D
   inBowl=()=>{const h=26+(o.kg-1)*42;return o.stage==='flour'?`<path d="M342 922q108 ${-h*2} 216 0z" fill="#fdf8ea" ${L}/>`+(o.water?'<ellipse cx="450" cy="906" rx="58" ry="11" fill="#a9d6ee"/>':''):o.knead<4?[[-70,10,44],[-8,-12-o.knead*4,56],[62,6,46],[30,-30,30],[-42,-24,32]].slice(0,5-o.knead).map(([x,y,r])=>lump(450+x*(1-o.knead*.18),912+y,r+o.knead*9)).join(''):lump(450,892,98)+'<path d="M394 874q32 -30 78 -26" fill="none" stroke="#fff3d0" stroke-width="10" stroke-linecap="round"/>'},
   bowl=()=>`<ellipse cx="450" cy="1082" rx="170" ry="18" fill="#3a2417" opacity=".25"/><g ${L}><path d="M320 1012h260l22 68h-304z" fill="#c9ccd4"/><path d="M385 1028h130v38h-130z" fill="#1f3326"/></g>${words(450,1057,o.kg.toFixed(2)+' kg',28,'#c8f5b4')}<ellipse cx="450" cy="918" rx="150" ry="30" fill="#2f5f86" ${L}/>${inBowl()}<path d="M300 918q10 96 90 96h120q80 0 90 -96q-70 38 -150 38t-150 -38z" fill="#4b7fa8" ${L}/>`,
   bitAt=()=>o.bit==='plate'?lump(735,1092,34):o.bit==='dough'?`<g id="tnbit" style="cursor:grab;touch-action:none">${lump(540,866,34)}<circle cx="540" cy="866" r="11" fill="#fff" stroke="#ffffff66" stroke-width="8"/></g>`:'',
-  bake=(tp='')=>scene('ntab',bag+bowl()+(o.water?'':jug)+(o.bit?plate:'')+bitAt()+tp,[90,760,740,380]),
+  bake=(tp='')=>scene(tnTab(),bag+bowl()+(o.water?'':jug)+(o.bit?plate:'')+bitAt()+tp,[90,760,740,380]),
   covered=(x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})" ${L}><ellipse cy="96" rx="130" ry="16" fill="#3a2417" opacity=".25" stroke="none"/><path d="M-140 0q10 96 90 96h100q80 0 90 -96z" fill="#4b7fa8"/><path d="M-158 8q10 -92 158 -100q148 8 158 100q-40 -20 -70 4q-40 -24 -88 0q-48 -24 -88 0q-30 -24 -70 -4z" fill="#fbf7ee"/><path d="M-90 -46q90 -34 180 0" fill="none" stroke="#c9566a" stroke-width="8"/></g>`,
 
   /* ---- tea, the cheesecake and the clock, all on the table ---- */
@@ -69,7 +71,7 @@ async function teaTime(){let drink='';const my=++run,gone=()=>my!==run,m=mem(),D
   mugs=`<g transform="translate(500 690) scale(.61)">${pic('k_mug',0,0,150,135)}</g><g transform="translate(360 1010) scale(.9)">${pic('k_mug',0,0,150,135)}</g>`,
   /* the two paintings have their tables at different heights, so each thing has its place on each */
   table=(cheese,clock,poured,extra='')=>{const p=poured&&drink==='roo',[cx,cy]=p?[200,1190]:[250,1075],[kx,ky]=p?[725,1215]:[690,1105];
-   scene(p?'npour':'ntab',(p?'':covered(215,935,.5))+(poured&&drink==='mint'?mugs:'')+(cheese?cake(cx,cy):'')+(clock?face(kx,ky):'')+extra,p?[90,930,720,330]:[90,830,720,300])},
+   scene(p?'npour':tnTab(),(p?'':covered(215,935,.5))+(poured&&drink==='mint'?mugs:'')+(cheese?cake(cx,cy):'')+(clock?face(kx,ky):'')+extra,p?[90,930,720,330]:[90,830,720,300])},
   ask=(c,sub,b,right,why)=>until('tea',c,sub,b,right,why);
  easel(1200,800,330,roomPic('living',''));cap('');clk();A.buzz();
  await chatWith('Noa',AV.friend,D?'I’ve found the kettle and my cups! I’m making dough for Shabbat, and Leah and Josh are coming. Will you come too, this afternoon?':'I’ve found the kettle and my cups! I’m making dough for Shabbat. Will you come this afternoon?',[{th:'',o:[['I’d love to','I’ll put the kettle on.'],['Yes please. Shall I bring something?','Only yourself. I’ll put the kettle on.']]}],'Go to Noa');if(gone())return;

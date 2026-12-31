@@ -504,3 +504,9 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - The twins: "One of each so hatov for the pair."
 - The times on a fast day: "Work it out based on each fast. You can see the times in my email from the Beth Din."
 - Sam sent two photographs of himself as the reference for the Rabbi. They are for the painting tool only and are not in this repository.
+- The Rabbi's new sheet: "Proportions and style are right. Let the tie reach my belt and give me a pocket square in a TV fold. I still don't think it looks like me but we can't spend more time and vanity on this."
+- Leah's clothes: "Change Leah clothes. Otherwise too much yellow with her blonde hair and yellow clothes. Something purple and floral."
+
+## The work lunch has more than one good answer · 31 December 2026, night
+- "Work lunch there is more than one viable option. The Beth Din meal is good and explain the justification for it. The fish or salad are not good. The coke only is also fine and explain that too. Refusing to go altogether is also an option and also explained, but note that there are opinions to go under other conditions. Also therefore an option to ask the Rabbi who advises going and getting the hechsher food but saying that there are other legitimate opinions."
+- The fast's time from the Beth Din's list: "Fast time is great, and apply that to other fasts as well. The way you're saying it is fine."
