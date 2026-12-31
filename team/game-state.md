@@ -110,5 +110,8 @@ Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`
 - **Painter's queue** items 10 to 14 are the pictures for these chapters. When one arrives, it replaces the drawn stand-in in that chapter's file and nothing else changes.
 - **Sources for chapters not yet built** (Elul, before Pesach, Yom Tov, Chol HaMoed, Rosh Chodesh, the fasts and the Three Weeks) are in `team/sources/rest-of-year.md`. Nobody has checked them against the pages.
 - **Elul** (`src/items/elul.js`, `YEAR.elul`, before Rosh Hashanah in the story) and **the week before Pesach** (`src/items/pesach-the-week-before.js`, `YEAR.prep`, before the search for chametz) are in wireframe too. A chapter file must sort after `chagim.js`, which makes `YEAR`, `THUMB` and `MONTHS`.
+- **Yom Tov in my kitchen** (`src/items/yom-tov-kitchen.js`, `YEAR.yomtov`, after the night of Shavuot) and **A new month** (`src/items/rosh-chodesh.js`, `YEAR.rc`, before Tu Bishvat, with its own row "Every month") are in wireframe.
+- **Havdalah has a recording:** `audio/v_joffe_havdalah.mp3`, Cantor Ivor Joffe, played while I say the brachot in `shabbat-day.js`. Nobody on the team has listened to it.
+- **Messages can be listened to** (`src/items/spoken-messages.js`): a tap on somebody else's message in a thread reads it in the phone's own voice. The page class is `canhear`. Don't use `spk`: that is the spark animation.
 - **The map and the town** share one `sign()` helper. In Wander the town is tapped to drive. The roads are paths traced on the paintings.
 

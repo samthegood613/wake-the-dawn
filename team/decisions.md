@@ -414,3 +414,9 @@ Typed by Sam, in his words, against the numbered list in the log.
 - **Messaging the Rabbi a photo and a question:** "Asking Rabbi is normal and fun."
 - **Leishev and Shehecheyanu, after Peninei Halacha gave no order:** "Leishev first on the first night, Shehecheyanu first on the second."
 - **Deploying:** "Yes deploy once it's merged and clean. No rush." And, when Editor had no way into Netlify: "Builder can deploy." **Sam, later the same morning:** "I was trying to update the children's link, it misunderstood to netlify." So "deploy" here meant the test address on GitHub. Netlify stays as it was, and is only updated when he asks for it by name.
+
+
+## What to look for in pictures · 31 December 2026
+- **Text to speech:** "Messages only for now. I'll test that and then see."
+- **The seder, after playing it:** "there was a wine that was floating on the table when they offered me the rice. My wife wasn't sure that all the items on the Seder plate were so easily identifiable, and the cushions didn't look as much like cushions as what she wanted. Just look through all those kinds of things and keep an eye out for those when the pictures come through."
+- **Where the floating wine is:** "Painted picture with ezras mother offering me rice." That is S5.
