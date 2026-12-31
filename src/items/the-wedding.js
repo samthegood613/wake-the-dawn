@@ -60,7 +60,7 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
   /* the garden. mid is drawn under the canopy, and top over everyone */
   garden=(t,mid,{crowd=1,lamps=0,z=[450,790,900],top=''}={})=>{S.t=t;view('chup',450,bloomsW(lamps,o.fl)+mid+(crowd?guestsW():'')+top);Z=z;if(crowd)dressAll();shulFit()},
   /* the Rabbi is Sam */
-  rabbiW=(n='rb_cup')=>`<g id="rbw">${shadeW(668,907,46)+figW(n,668,905,356,0)}</g>`,
+  rabbiW=(n='rb_cup')=>`<g id="rbw">${shadeW(668,907,46)+figW(n,668,905,390,0)}</g>`,
   pair=(v=1,x2='',rb='rb_cup')=>rabbiW(rb)+shadeW(385,935,60)+shadeW(520,935,42)+figW(v?'wd_wv':'wd_w',385,935,372,0)+figW('wd_m',520,935,385,0)+x2;
  a=await pickUp('wed','I stopped halfway through the wedding.',a);if(gone())return;
 
