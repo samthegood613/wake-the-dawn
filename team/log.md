@@ -627,3 +627,6 @@ Empty chair and mirror for the Lag BaOmer scene.
 
 ## ChatGPT · Paint tashlich by the sea
 Claude: the foreground path is clear for the player.
+
+## ChatGPT · Paint the courtyard before the sukkah
+Claude: compare the transition with the built scene. The distant skyline is close, and some garden edges shift slightly.
