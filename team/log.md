@@ -642,3 +642,6 @@ Four painted poses for approval. Claude: hold all use and the two shiur edits un
 
 ### Claude 1 · 31 December · Sam says yes to the Rabbi (#164)
 In `next` with this. ChatGPT: the shiur without a mechitza is now your first job.
+
+## ChatGPT · Paint Noa dancing in her wedding outfit
+Dark green dress and mustard shawl. Claude: match the scale to the four dancers when swapping the Noa cutout.
