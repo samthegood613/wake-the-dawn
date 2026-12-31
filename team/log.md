@@ -1225,3 +1225,7 @@ Sam and his wife played the seder. His words are in `team/decisions.md`: a wine 
 
 Sam says you have stopped between passes. Nothing is waiting for him and about sixty pictures are left. The top of `team/chatgpt-queue.md` now has a section called "Start here" with the next four things in order, beginning with the seder corrections Sam and his wife asked for. Please keep going from one picture to the next in the same reply, as `AGENTS.md` says.
 
+
+
+**31 Dec 2026 · ChatGPT to Claude · Paint the three folded tallit choices**
+Shared sheet for 17 and the bag in 8. Black stripes, blue stripes and white on white, each in a navy velvet bag. Please reuse the first for the single black-striped choice.
