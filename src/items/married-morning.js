@@ -25,7 +25,6 @@ const MARRIED={mar:1},hairOn=()=>typeof S!=='undefined'&&S&&MARRIED[S.yr]?'_'+({
 for(const k of Object.keys(IMG)){const m=/^(w_(?:stand|a[1-5]|read|tch|kis))(_[a-z])?$/.exec(k);if(!m||!IMG[m[1]+'_scarf'])continue;let own=IMG[k];
  Object.defineProperty(IMG,k,{get:()=>{const h=hairOn();return h&&IMG[m[1]+h]||own},set:v=>{own=v},enumerable:true,configurable:true})}
 /* the chapter's row is written in two-doors.js, which is read after this page */
-setTimeout(()=>{try{for(const[,l]of DAILY)for(const r of l)if(r[0]==='mar'){r[1]=YEAR.mar.n;r[2]=YEAR.mar.s}}catch(e){}},0);
 function marriedMorning(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==='w',cloth=tallitOn,hair={hat:'hat',sheitel:'sheitel'}[LS.get('hair')]||'scarf';let q;
  const next=async fn=>{$('#fade').style.opacity=1;await wait(rewinding()?0:600);if(gone())return;fn();$('#panel').innerHTML='';cap('');$('#fade').style.opacity=0;await wait(rewinding()?0:250)},
   /* a person standing with the feet at x,y. Turned round when the other one is on that side. Rachel is drawn at nine tenths of Daniel's height:
