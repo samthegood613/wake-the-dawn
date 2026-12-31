@@ -34,3 +34,11 @@ Claude 1 keeps: everything in review, tablets, the music, the glossary, Sukkot, 
 4. Then make the clear ones, in one small pull request for each group of chapters, after #159 is merged. Search `tests/` for the old words, because some tests look for them. Claude 1 won't reword those files meanwhile.
 5. **Leave alone:** Hebrew, transliteration, translations of tefillot, quotations, and any line that states a halachah. If one of those reads badly, list it for Sam. The same goes for Fred Lessing's story in the Omer, which he is checking himself.
 6. Add the chapters you've read to `team/reviews/checked.md`.
+
+## Sam's kashrut guide · 31 December
+Sam says you have his kashrut guide from work, and that it has good things in it for this game. When you next stop between jobs, please write `team/data/kashrut-for-the-game.md`:
+1. **Which hechsherim people meet in a Cape Town supermarket,** which he accepts, and anything he says to watch for. Our packets have invented stamps (a kite, a plain K, a leaf), and he'd like a real range.
+2. **What he says about eggs,** and anything else done with my hands in the kitchen: rice, leafy vegetables, separate boards.
+3. **Anything a beginner gets wrong** that would make a good moment in the supermarket or the kitchen.
+
+This repository is public. Write it in new words and don't copy pages from the guide, name his workplace or include anybody's contact details. Where the guide and Rabbi Melamed differ, list both and leave it for Sam.

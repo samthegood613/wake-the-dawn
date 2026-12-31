@@ -191,3 +191,7 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 ## Wandering, and the dvar Torah · 31 December
 - "The main thing to keep wander honest is that 90% of what you do is still religious. It's not light switches and new clothes and hadedas, it's buying food with a hechsher… saying Brachot when I eat at home, Learning at home and at shul. Buying Judaica? That's a nice new one to add! The Judaica store and I can buy books to take home, a new washing cup, Shabbat candles... Or things to donate to the shul."
 - "Dvar Torah with noa should not be at her front door."
+
+## Kashrut and book covers · 31 December
+- "You can ask other Claude for my kashrut guide… which has got good stuff. For kashrut we can also include checking eggs when you make food."
+- "For the books we should make them look more like the actual books when we can. Rabbi Sacks is modern, maybe a watercolour image of him on the cover. Or imitating the existing cover. Same with Peninei Halacha."
