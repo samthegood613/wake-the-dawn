@@ -27,7 +27,7 @@ def run(b,who,W,H):
     pg.wait_for_selector('[data-v=tea]');ok('three o’clock' in cap(),'three: '+cap());sh('three');v('tea');ok_('Yom Tov');ok_(O);pg.wait_for_selector('[data-v=h]');sh('why_stayed');v('h');ok_('hadn’t seen')
     pg.wait_for_selector('[data-v=word]');sh('half_past_four');v('word');ok(not pg.query_selector('[data-w=sinai]'),'the same word twice');word('pass');pg.wait_for_selector('.chn');tap('The prophets');ok('Not yet' in cap(),'order: '+cap());sh('chain')
     for t in('Yehoshua','The elders','The prophets','The Great Assembly'):tap(t)
-    sh('chained');nx();ok_('ever since');pg.wait_for_timeout(1300);sh('dawn');ok('awake before the dawn' in cap(),'dawn: '+cap());v('ok');ok_('brachot on Torah')
+    sh('chained');nx();ok_('ever since');pg.wait_for_timeout(1300);sh('dawn');ok('getting light' in cap() and 'awake before' not in cap(),'dawn: '+cap());v('ok');ok_('brachot on Torah')
     pg.wait_for_selector('#panel [data-b]');sh('end');t=pg.inner_text('#panel');ok('until the morning' in t and 'over tea' in t and 'shiur' in t,'end: '+t)
     # again: stay at the table, shut my eyes at three, and still see the dawn
     pg.click('#panel [data-a]');v('ok');v('ok');word('yeho');ok_('tent');pg.wait_for_selector('[data-v=l]');v('l');ok_('next page')

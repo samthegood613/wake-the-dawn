@@ -20,7 +20,7 @@ function shiur6(){const my=++run,gone=()=>my!==run;(async()=>{let q;const k=900/
  land=i=>{const[,,,x,y]=ROAD6[i],[w,h]=META['bk6_'+i];$('#shul #bks').insertAdjacentHTML('beforeend',`<g class="lnd">${pic('bk6_'+i,450+(x*k-450)*.84,y*k-(d6>250?60:0),w*k*.84,h*k*.84)}</g>`);A.cloth();A.tone(140,.12,.12)};
  view6();function view6(){easel(900,1350,450,`<g transform="translate(0 ${d6})"><g transform="scale(1 -1)">${pic('rabbi6',0,-2,900,1350)}</g>${pic('rabbi6',0,0,900,1350)}<g id="bks"></g></g>`)}
  await okay('The Rabbi: “Come and sit. There’s tea. What’s your question?”','A few others are already sitting round the table.','May I boil my kettle on Shabbat?');if(gone())return;
- land(0);await okay('“Good. We start here. ‘You shall not do any melachah.’”','Shemot 20:10. Everyone round the table leans in.','It doesn’t mention a kettle');if(gone())return;
+ land(0);await okay('“Good. We start here. ‘You shall not do any melachah.’”','Shemot 20:10.','It doesn’t mention a kettle');if(gone())return;
  for(let i=1;i<6;i++){const later=ROAD6.slice(i+1).map((_,j)=>i+1+j),opt=shuffle([i,...shuffle(later).slice(0,2)]);let c=i===1?'“It doesn’t. So which book do we open next?”':'“And after that?”';
   if(opt.length>1)for(;;){q=await pickOne(c,'',opt.map(n=>[n,ROAD6[n][0]]));if(gone())return;if(+q===i)break;A.no();c=`“That one is ${ROAD6[q][1]}. There’s an older one here.”`}
   land(i);if(i===1){await okay(ROAD6[1][2],'From more than 1,500 years ago','When is water cooked?');if(gone())return;await okay('“The Gemara asks that too. When it’s so hot that you pull your hand away.”','Shabbat 40b','What comes next?');if(gone())return;continue}

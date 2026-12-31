@@ -6,7 +6,7 @@
    orlah (Yamim Nora'im 3:3 note; Kashrut 2:4); no Tachanun on the day or at Mincha the day before (Prayer 21:7); planting fruit trees is part of
    settling the Land (Kashrut 13:1). Fruit, the seven kinds and planting on the day are not there, so they are shown as what people do, never as rules.
    FOR SAM: the source file doesn't say what fixes a fruit's year. The sorting goes by when the fruit began to grow. Please check it */
-YEAR.tub={n:'Tu Bishvat',s:'Trees, fruit and a spade',b:'Peninei Halacha',src:'Prayer 21:7',c:'#3f6b3a',own:1,p:[],go:tuBishvat};
+YEAR.tub={n:'Tu Bishvat',s:'No Tachanun, fruit and planting a tree',b:'Peninei Halacha',src:'Prayer 21:7',c:'#3f6b3a',own:1,p:[],go:tuBishvat};
 /* what there is to bring: what it's called, its picture (in a box 60 wide), whether it grows on a tree, and whether it's one of the seven kinds */
 const FRUIT6={
  grapes:['Grapes','<path d="M30 14q2 -9 10 -10" fill="none" stroke="#5a3a1c" stroke-width="3"/><path d="M31 12q-14 -12 -22 -1q10 10 22 1z" fill="#6f9a3f" stroke="#33451c" stroke-width="2"/><g fill="#7a4a8c" stroke="#35183f" stroke-width="2">'+[[20,22],[32,21],[43,23],[26,32],[38,32],[20,33],[31,43],[42,40],[33,53]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7"/>`).join('')+'</g>',1,1],
@@ -93,10 +93,7 @@ function tuBishvat(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.
  noas(1,TP('eat',210,960,480,220,'The plate of fruit'));
  await pickOne('Now I taste it.','Tap the plate.',[]);if(gone())return;
  const first=tasty[0];shown.splice(shown.indexOf(first),1);A.good(3);noas(3);
- await okay(`I start with ${named([first])}. It’s very good.`,'Noa: “In my family, everyone says one thing they hope will grow this year.”','Think about it');if(gone())return;
- o.grow=await pickOne('What do I hope will grow?','',[['learn','My learning'],['friend','My friendships'],['patient','My patience']]);if(gone())return;
- const GROW={learn:'my learning',friend:'my friendships',patient:'my patience'}[o.grow];
- await okay(`Noa: “${{learn:W?'Then we’ll learn something together. Even ten minutes.':'Then we’ll all learn something together. Even ten minutes.',friend:W?'Good. You can start by having another fig with me.':'Good. You can start by having another fig with us.',patient:'Mine too. My boxes are still not unpacked.'}[o.grow]}”`,'She wraps up what’s left on the plate.','Take it to shul');if(gone())return;
+ await okay(`I start with ${named([first])}.`,'Noa wraps up what’s left on the plate.','Take it to shul');if(gone())return;
 
  /* ---- 4. a tree in the shul garden. The children are planting, and I help ---- */
  const left=shown.filter(k=>k!=='sweets').slice(0,4);let deep=0,fill=0,wet=0,lean=24,stage='dig';
@@ -113,7 +110,7 @@ function tuBishvat(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.
  /* dig: as many spadefuls as I like, until I say it's deep enough */
  garden6();
  q=await kept(()=>new Promise(f=>{words('I dig a hole for the roots.','I tap to dig, and say when it’s deep enough.','<div class="list duo"><button class="btn" data-dg>Dig</button><button class="btn alt" data-en>Deep enough</button></div>');
-  const dg=()=>{if(deep>=7)return say('That’s a good deep hole.','The children cheer every spadeful.');deep++;A.noise(500,.18,.22,0,.6);draw();say(['','One spadeful.','Two. The ground is hard.','Three. The roots won’t fit yet, I think.','Four.','Five. A worm comes to look.','Six.','Seven.'][deep],'I tap to dig, and say when it’s deep enough.')};
+  const dg=()=>{if(deep>=7)return say('That’s a good deep hole.','');deep++;A.noise(500,.18,.22,0,.6);draw();say(['','One spadeful.','Two.','Three. The roots won’t fit yet, I think.','Four.','Five.','Six.','Seven.'][deep],'I tap to dig, and say when it’s deep enough.')};
   on('[data-dg]',dg);$$('#shul .tp').forEach(e=>{e.onclick=dg;e.onkeydown=k=>k.key==='Enter'&&dg()});
   on('[data-en]',()=>{if(deep<4){A.no();helped('tub');stage='shallow';$$('#shul .tp').forEach(e=>e.style.display='none');const d=$('#panel .list');d.style.display='none';draw();say('I stand the tree in, and its roots stick up out of the ground.','It needs a deeper hole.');d.insertAdjacentHTML('afterend','<button class="btn" data-bk6>Lift it out and dig on</button>');return on('[data-bk6]',b=>{b.remove();d.style.display='';stage='dig';$$('#shul .tp').forEach(e=>e.style.display='');draw();say('I dig a hole for the roots.','I tap to dig, and say when it’s deep enough.')})}f('ok'+deep)})}));if(gone())return;
  deep=+q.slice(2);stage='in';garden6();
@@ -124,7 +121,7 @@ function tuBishvat(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.
  lean=+q.slice(1);A.good(3);garden6();
  /* fill: three pushes */
  q=await kept(()=>new Promise(f=>{words('Now the soil goes back, round the roots.','I push it in with the children.','<button class="btn" data-fl>Push soil in</button>');
-  on('[data-fl]',()=>{fill++;A.noise(400,.2,.2,0,.6);draw();if(fill>=3)return f('full');say(fill===1?'A small girl pushes harder than I do.':'Nearly there.','Once more.')})}));if(gone())return;
+  on('[data-fl]',()=>{fill++;A.noise(400,.2,.2,0,.6);draw();if(fill>=3)return f('full');say('Nearly there.','Once more.')})}));if(gone())return;
  fill=3;garden6();
  /* water: hold, and let go when the ground is soaked */
  q=await kept(()=>new Promise(f=>{let dn=0,tm=0;words('The last thing is water.','I hold the button until the soil is dark, then let go.','<button class="btn" data-wt>Pour the water</button>');
@@ -135,8 +132,8 @@ function tuBishvat(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.
  await okay('Rabbi: “Planting fruit trees is part of settling the Land of Israel.”','“This one is in Cape Town. When the children look at it, I hope they think of the Land.”','Look at our tree');if(gone())return;
  /* ---- what I chose, seen again ---- */
  const crooked=Math.abs(lean)>2;
- if(crooked){await okay('It still leans a little, the way I left it.','A girl finds a stick and ties the tree to it. “Now it can learn,” she says.','Thank her');if(gone())return;lean=0;garden6();put('yd6',yard()+'<path d="M488 945V720" stroke="#a5764a" stroke-width="13" stroke-linecap="round"/><path d="M448 790Q470 806 488 790" fill="none" stroke="#e8d9b0" stroke-width="8"/>')}
- else{await okay('It stands quite straight, the way I set it.','Nobody can tell which of us planted it.','Stand back');if(gone())return}
- if(left.length){const k=left[0];await okay(`The children have found my plate. ${named([k]).replace(/^./,x=>x.toUpperCase())} ${/s$/.test(FRUIT6[k][0])?'go':'goes'} first.`,`I water the last corner and think about ${GROW}.`,'Go home');if(gone())return}
- else{await okay(`I brush the soil off my hands, and think about ${GROW}.`,'','Go home');if(gone())return}
- yearEnd('Tu Bishvat',['No Tachanun: it’s the new year for trees.',`I took Noa ${o.brought.length>2?'a full plate of fruit':named(o.brought)}, and said the bracha.`,`I planted a fig tree. ${crooked?'It needed a stick to stand straight.':'It stands straight.'}`,`I hope ${GROW} will grow.`],'Live Tu Bishvat again',()=>openYear(S.who,'tub'))})()}
+ if(crooked){await okay('It still leans a little, the way I left it.','A girl finds a stick and ties the tree to it.','Thank her');if(gone())return;lean=0;garden6();put('yd6',yard()+'<path d="M488 945V720" stroke="#a5764a" stroke-width="13" stroke-linecap="round"/><path d="M448 790Q470 806 488 790" fill="none" stroke="#e8d9b0" stroke-width="8"/>')}
+ else{await okay('It stands quite straight, the way I set it.','','Stand back');if(gone())return}
+ if(left.length){const k=left[0];await okay(`The children have found my plate. ${named([k]).replace(/^./,x=>x.toUpperCase())} ${/s$/.test(FRUIT6[k][0])?'go':'goes'} first.`,'','Go home');if(gone())return}
+ else{await okay('','','Go home');if(gone())return}
+ yearEnd('Tu Bishvat',['No Tachanun: it’s the new year for trees.',`I took Noa ${o.brought.length>2?'a full plate of fruit':named(o.brought)}, and said the bracha.`,`I planted a fig tree. ${crooked?'It needed a stick to stand straight.':'It stands straight.'}`,],'Live Tu Bishvat again',()=>openYear(S.who,'tub'))})()}

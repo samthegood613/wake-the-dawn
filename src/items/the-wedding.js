@@ -14,7 +14,7 @@ const SEVEN=[['The Rabbi','בּוֹרֵא פְּרִי הַגָּפֶן','borei 
  ['My uncle','מְשַׂמֵּחַ צִיּוֹן בְּבָנֶיהָ','mesame’ach Tzion bevaneha','who makes Tzion happy with her children.'],
  ['Ezra','מְשַׂמֵּחַ חָתָן וְכַלָּה','mesame’ach chatan vechalah','who makes the groom and the bride happy.'],
  ['The chazan','קוֹל שָׂשׂוֹן וְקוֹל שִׂמְחָה, קוֹל חָתָן וְקוֹל כַּלָּה','kol sason vekol simchah, kol chatan vekol kalah','the sound of joy and the sound of gladness, the voice of a groom and the voice of a bride.']];
-YEAR.wed={n:'The wedding of Daniel and Rachel',s:'From the question to the dancing',b:'Shulchan Aruch',src:'Even Ha’ezer 27 to 66',c:'#8a5a6a',own:1,p:[],go:wedding};
+YEAR.wed={n:'The wedding of Daniel and Rachel',s:'From the proposal to the dancing',b:'Shulchan Aruch',src:'Even Ha’ezer 27 to 66',c:'#8a5a6a',own:1,p:[],go:wedding};
 /* somebody on the grass: a picture, where the feet are, and how tall. flip turns them round */
 const figW=(n,x,y,h,flip,x2='')=>{const[w,H]=META[n],W=w*h/H;return`<g transform="translate(${x} ${y})${flip?' scale(-1 1)':''}" ${x2}>${pic(n,-W/2,-h,W,h)}</g>`};
 const shadeW=(x,y,r)=>`<ellipse cx="${x}" cy="${y-3}" rx="${r}" ry="${r*.15}" fill="#1b2a12" opacity=".34"/>`;
@@ -72,7 +72,7 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
  if(W){q=await under('Daniel goes down on one knee and holds out a ring. “Rachel, will you marry me?”','',[['y','Yes!'],['long','Yes. I hoped you would ask'],['noa','Yes. I can’t wait to tell Noa']]);if(gone())return;o.said=q;A.good(5);
   await under(q==='y'?'Daniel: “She said yes!”':q==='long'?'Daniel: “I’ve wanted to ask you since Shavuot.”':'Daniel: “Tell her tonight. She introduced us.”',q==='y'?(o.at==='hill'?'People are walking on the hill, and he says it again.':'People are passing on the road, and he says it again.'):q==='long'?'So have I.':'Yes, Daniel. Yes.',[['ok','Phone our parents',1]])}
  else{q=await under('I go down on one knee and hold out a ring. How do I say it?','',[['s','Will you marry me?'],['l','I love learning with you. Shall we do it all our lives?'],['r','You make me want to be better. Will you marry me?']]);if(gone())return;o.said=q;A.good(5);
-  await under(q==='s'?'Rachel: “Yes!”':q==='l'?'Rachel: “All our lives. Yes!”':'Rachel: “Yes. You do that for me too.”',q==='r'?'She puts the ring on, and neither of us can stop smiling.':'We both forget what we were going to say next.',[['ok','Phone our parents',1]])}
+  await under(q==='s'?'Rachel: “Yes!”':q==='l'?'Rachel: “All our lives. Yes!”':'Rachel: “Yes. You do that for me too.”',q==='r'?'She puts the ring on.':'',[['ok','Phone our parents',1]])}
  if(gone())return;
 
  /* ---- the ring, or the flowers ---- */
@@ -96,7 +96,7 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
  q=await pickOne(`This week we don’t see each other. It’s our custom. ${W?'Ezra: “Daniel’s walking down your road!”':'Noa: “Rachel’s walking down your road!”'}`,'Quick!',[['car','Hide behind the car'],['eyes','Shut my eyes'],['run','Go the long way round']]);if(gone())return;o.hid=q;
  {const h=$('#hdw');if(h)h.innerHTML=q==='car'?`<g clip-path="url(#cpw)">${figW(W?'w_stand':'m_stand',390,842,W?290:305,0)}</g>`:q==='eyes'?shadeW(700,850,58)+figW(W?'w_stand':'m_stand',700,850,W?300:318,0):'';const v=$('#shul svg');if(v&&q==='car'){v.insertAdjacentHTML('afterbegin','<defs><clipPath id="cpw"><path d="M0 0H1190V660H0z"/></clipPath></defs>');const c=h.previousElementSibling;v.insertBefore(h,c)}
   const w=$('#ohw');if(w)w.innerHTML=`<g class="wkw">${shadeW(980,868,58)}${figW(W?'m_stand':'w_stand',980,868,W?318:300,1)}</g>`;A.step()}
- await okay(q==='car'?(W?'Ezra: “He’s gone past. You can come out.”':'Noa: “She’s gone past. You can come out.”'):q==='eyes'?(W?'Ezra: “He turned at the corner. He didn’t see you.”':'Noa: “She turned at the corner. She didn’t see you.”'):'I go the long way round, past the shul.',q==='run'?'It’s hard, and it makes the wedding day feel close.':'It’s hard, and it makes the wedding day feel close.','Only a few more days');if(gone())return;
+ await okay(q==='car'?(W?'Ezra: “He’s gone past. You can come out.”':'Noa: “She’s gone past. You can come out.”'):q==='eyes'?(W?'Ezra: “He turned at the corner. He didn’t see you.”':'Noa: “She turned at the corner. She didn’t see you.”'):'I go the long way round, past the shul.','','Only a few more days');if(gone())return;
 
  /* ---- the day: the ketubah for him, the guests for her ---- */
  if(!W){const inked=n=>`<g fill="none" stroke="#3b3550" stroke-linecap="round">${pic('ketx',338,882,280,116)}<g transform="translate(94 212) scale(.8)"><path class="sgw${n>0?' go':''}" pathLength="1" d="M360 1018q14 -22 20 0t22 -6t18 6t26 -10" stroke-width="4"/><path class="sgw${n>1?' go':''}" pathLength="1" d="M490 1018q10 -24 22 -2t16 -10t24 12t30 -14" stroke-width="4"/></g></g>`;
@@ -112,10 +112,10 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
 
  /* ---- the bedeken: he covers her face with the veil ---- */
  await next(()=>garden(1000,`<defs><clipPath id="vlp"><rect id="vlc" x="-250" y="-560" width="500" height="0"/></clipPath></defs>${shadeW(350,985,90)}${shadeW(600,985,62)}<g transform="translate(350 985)">${(()=>{const[w,h]=META.wd_w,H=540,X=w*H/h;return pic('wd_w',-X/2,-H,X,H)+`<g clip-path="url(#vlp)">${pic('wd_wv',-X/2,-H,X,H)}</g>`})()}</g>${figW('wd_m',600,985,560,0)}`,{crowd:0,z:[470,730,760]}));if(gone())return;
- if(W){q=await under('They’re dancing him in. I haven’t seen him for a week.','What do I say?',[['hi','Hello'],['tie','Your tie’s crooked'],['no','Nothing. I just look']]);if(gone())return;await under(q==='hi'?'Daniel: “Hello.”':q==='tie'?'Daniel: “My dad tied it for me.” He straightens it.':'He doesn’t say anything either.',q==='hi'?'We’ve both forgotten every other word.':'',[['ok','I’m ready',1]])}
- else await under('There she is. I haven’t seen her for a week.','Everyone stops singing.',[['ok','Walk up to her',1]]);
+ if(W){q=await under('They’re dancing him in. I haven’t seen him for a week.','What do I say?',[['hi','Hello'],['tie','Your tie’s crooked'],['no','Nothing. I just look']]);if(gone())return;await under(q==='hi'?'Daniel: “Hello.”':q==='tie'?'Daniel: “My dad tied it for me.” He straightens it.':'He doesn’t say anything either.','',[['ok','I’m ready',1]])}
+ else await under('There she is. I haven’t seen her for a week.','',[['ok','Walk up to her',1]]);
  if(gone())return;await veilW(S.who);if(gone())return;
- await under(W?'Everything looks soft now, like early morning.':'I’m promising to look after her.','Our fathers bless her.',[['ok','To the chuppah',1]]);if(gone())return;
+ await under(W?'Our fathers bless me.':'I’m promising to look after her.',W?'':'Our fathers bless her.',[['ok','To the chuppah',1]]);if(gone())return;
 
  /* ---- to the chuppah ---- */
  /* each comes in from the side with their own mother and father, the way they're painted, so nobody slides */
@@ -162,15 +162,15 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
  const fall=()=>petalsW(o.fl);
  await next(()=>garden(1046,`<g id="cpl">${rabbiW()}${shadeW(330,935,60)}${figW('wd_wv',330,935,372,0)}${shadeW(575,935,46)}${figW('wd_mw',560,935,385,0)}</g><g id="glw">${pic('gls0',430,905,86,43)}</g>`,{lamps:7,crowd:1,z:[510,740,700]}),350);if(gone())return;
  if(!W){cap('');await sayIt('imesh');if(gone())return}else{await under('Daniel: “If I forget you, Yerushalayim, let my right hand forget.”','Even today, we remember that the Beit Hamikdash isn’t rebuilt.',[['ok','Remember',1]]);if(gone())return}
- await under('Everyone goes quiet.',W?'He lifts his foot.':'The glass is under my foot.',[['ok',W?'Listen for it':'Stamp!',1]]);if(gone())return;
+ await under(W?'He lifts his foot.':'The glass is under my foot.','',[['ok',W?'Listen for it':'Stamp!',1]]);if(gone())return;
  A.smash();put('glw',pic('gls1',430,915,86,32));put('cpl',rabbiW('rb_laugh')+shadeW(330,935,60)+figW('wd_w',330,935,372,0)+shadeW(520,935,42)+figW('wd_m',520,935,385,0));$('#shul').classList.add('shw');$('#shul svg').insertAdjacentHTML('beforeend',fall());A.good(6);setTimeout(()=>{if(!gone())A.hora()},500);
  await under('MAZAL TOV!','',[['ok','Mazal tov!',1]]);if(gone())return;$('#shul').classList.remove('shw');
 
  /* ---- a few quiet minutes ---- */
  await next(()=>{S.t=1130;view('ketu',450,behindW(figW('wd_w',455,1130,600,0)+figW('wd_m',655,1130,620,0)));Z=[480,740,900];shulFit()});if(gone())return;
- q=await under('The door closes. Two witnesses stand outside, and for the first time today it’s quiet.','What do we do first?',[['eat','Eat something'],['talk','Remember how it began'],['sit','Just sit down']]);if(gone())return;
+ q=await under('The door closes. Two witnesses stand outside.','What do we do first?',[['eat','Eat something'],['talk','Remember how it began'],['sit','Just sit down']]);if(gone())return;
  const him=W?'Daniel':'Rachel',where=o.at==='hill'?'the hill':'Ezra’s gate',hid=o.hid==='car'?'hiding behind the car':o.hid==='eyes'?'standing there with my eyes shut':'going the long way round';
- await under(q==='eat'?`${him}: “I’ve never been so hungry in my life.”`:q==='talk'?`${him}: “I knew at ${where}. I think I knew before ${where}.”`:`${him}: “We’re married.”`,q==='eat'?'We haven’t eaten all day. We say a bracha, and eat.':q==='talk'?`I tell ${W?'him':'her'} about ${hid}.`:'We say it a few times, to hear how it sounds.',[['ok','They’re calling us',1]]);if(gone())return;
+ await under(q==='eat'?'We haven’t eaten all day. We say a bracha, and eat.':q==='talk'?`${him}: “I knew at ${where}. I think I knew before ${where}.”`:`${him}: “We’re married.”`,q==='eat'?'':q==='talk'?`I tell ${W?'him':'her'} about ${hid}.`:'',[['ok','They’re calling us',1]]);if(gone())return;
 
  /* ---- the dancing: men with him, women with her, on two sides of the flowers ---- */
 /* the flowers run down the middle of the hall: women on the left, men on the right, and each side can see the other */
@@ -185,11 +185,11 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
      const h=q.m.dataset.h,A1=q.m.querySelector('.h1'),A2=q.m.querySelector('.h2');q.m.setAttribute('transform',`translate(${q.cx} ${h==='chair'?940:1000})`);if(!A1)return;const w=h==='spw'?u*4.2:Math.sin(u*2.3)*.25,j=h==='jpw'?Math.abs(Math.sin(u*Math.PI*1.47))*70:hop,c=Math.cos(w)*62,y=Math.sin(w)*26;A1.setAttribute('transform',`translate(${(-c).toFixed(1)} ${(y-j).toFixed(1)})`);A2.setAttribute('transform',`translate(${c.toFixed(1)} ${(-y-(h==='jpw'?j*.7+hop:hop)).toFixed(1)})`);const top=y>=0?A1:A2;if(h==='spw'&&q.m.lastElementChild!==top)q.m.appendChild(top)});requestAnimationFrame(go)};requestAnimationFrame(go)};
  await next(()=>dance('swy',0));if(gone())return;A.hora();const D={spin:'Spin',jump:'Jump',chair:'Up on a chair!'},did=[];let c=W?'The women pull me into their circle, and Noa takes my hands.':'The men pull me into their circle, and Ezra takes my hands.',s='They dance a hora round us. Making us happy is their mitzvah.';
  while(did.length<3){q=await under(c,s,Object.entries(D).filter(([k])=>!did.includes(k)));if(gone())return;did.push(q);if(!rewinding()){dance({spin:'spw',jump:'jpw',chair:''}[q],q==='chair');A.hora()}
-  c=q==='spin'?(W?'Round and round! My veil flies out behind me.':'Round and round! I’m holding on to my kippah.'):q==='jump'?(W?'Noa is dancing in front of me, and she hasn’t stopped smiling.':'Ezra is dancing in front of me, and he hasn’t stopped smiling.'):`They lift me up, and over the flowers I can see ${W?'Daniel on his chair':'Rachel on her chair'}.`;s=q==='chair'?'We wave to each other.':''}
+  c=q==='spin'?('Round and round!'):q==='jump'?(W?'Noa is dancing in front of me.':'Ezra is dancing in front of me.'):`They lift me up, and over the flowers I can see ${W?'Daniel on his chair':'Rachel on her chair'}.`;s=q==='chair'?'We wave to each other.':''}
  await under(c,s,[['ok','Dance until the lights go out',1]]);if(gone())return;
 
  /* ---- the week after, in our own home ---- */
  await next(()=>{S.t=1140;easel(1200,800,600,pic('home2',0,0,1200,800)+'<rect width="1200" height="800" fill="#f0a050" opacity=".1"/>'/* Rachel covers her hair now, and that picture isn't painted yet, so the two of them aren't shown here */);Z=[600,470,640];shulFit()});if(gone())return;
- await okay(W?'Our own home. Before supper I give Daniel a flat velvet bag. “For tomorrow morning.”':'Our own home. Before supper Rachel hands me a flat velvet bag. “For tomorrow morning.”',W?'He opens it, and for a moment he doesn’t say anything.':'A tallit. I’ve never had one of my own.',W?'Go on':'“Thank you”');if(gone())return;
+ await okay(W?'Our own home. Before supper I give Daniel a flat velvet bag. “For tomorrow morning.”':'Our own home. Before supper Rachel hands me a flat velvet bag. “For tomorrow morning.”',W?'He opens it.':'A tallit. I’ve never had one of my own.',W?'Go on':'“Thank you”');if(gone())return;
  await until('wed','Our own home! For a week, friends make us supper, and after bentching they say the sheva brachot again. We have a minyan. Who else must come?','',[['us','Only the two of us'],['ez','Ezra. He knows all the tunes'],['un','Uncle Norman, whose plane was late']],'un',{us:'It’s a celebration, so we need company.',ez:'He’s coming! But we need somebody who wasn’t at the wedding, so that the joy is new.'});if(gone())return;
- yearEnd('The wedding of Daniel and Rachel',[o.at==='hill'?'It began on the hill, at sunset.':'It began at Ezra’s gate, under the stars.',W?`${FLW[o.fl][0]} on the chuppah, seven circles, and a ring on my forefinger.`:`A plain ${o.metal==='silver'?'silver':'gold'} ring, seven circles, and one broken glass.`,'We remembered Yerushalayim, and then everyone danced.'],'The wedding again',()=>wedding(1))})()}
+ yearEnd('The wedding of Daniel and Rachel',[o.at==='hill'?'It began on the hill, at sunset.':'It began at Ezra’s gate.',W?`${FLW[o.fl][0]} on the chuppah, seven circles, and a ring on my forefinger.`:`A plain ${o.metal==='silver'?'silver':'gold'} ring, seven circles, and one broken glass.`,'We remembered Yerushalayim, and then everyone danced.'],'The wedding again',()=>wedding(1))})()}

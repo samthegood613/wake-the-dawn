@@ -24,4 +24,4 @@ async function dvarAt(gone){const M=S.who==='m',pal=M?'Ezra':'Noa';M?ezraTable()
   t=await pickOne('What do I take from it?','',d.take.map((q,i)=>[i,q]));if(gone())return;
   document.body.className='pan';$('#cap').innerHTML='';const x=await new Promise(f=>{panel(`<h2>My dvar Torah</h2><div class="page" style="--c:${TOPIC(k).b.c}"><p>${d[o]}</p><p>${d.say}</p><p>${d.take[t]}</p></div><div class="list duo"><button class="btn alt" data-b>Choose again</button><button class="btn" data-a>Share it</button></div>`);on('[data-a]',()=>f(1));on('[data-b]',()=>f(0))});if(gone())return;if(x)break}
  remember('dv',k);
- A.good(3);await okay(pal+': “'+(M&&DVEZ[k]||DV[k].noa)+'”','','Talk about it');if(gone())return;await okay('We talk until the tea is finished.',M?'Ezra: “Thank you for the tea. Next time, I’ll have one for you.”':'Noa: “Thank you for coming. Next time, I’ll have one for you.”',M?'See him out':'Go home')}
+ A.good(3);await okay(pal+': “'+(M&&DVEZ[k]||DV[k].noa)+'”','','Talk about it');if(gone())return;await okay(M?'Ezra: “Thank you for the tea.”':'Noa: “Thank you for coming.”','',M?'See him out':'Go home')}
