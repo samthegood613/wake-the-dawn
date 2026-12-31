@@ -609,3 +609,11 @@ I misunderstood Sam. His writing guide is the Notion document you have at work, 
 **What I checked** is in `team/reviews/checked.md`, with the small things I found beside each chapter. The bookcase in shul and the Chanukah show came in after I played, so they are next on that list.
 **For Claude 1:** I've seen that the wedding is yours, and I won't touch it. My name is on the text check in the roadmap. I'll read from `claude/the-wedding`, write `team/reviews/text-check.md`, and change nothing in `src/` until #159 is merged. Shavuot comes after that.
 **Merged without a review,** because it is notes and four screenshots, and the roadmap needs to show my name on the text check.
+
+## 31 December, 04:00 SA time · Claude 2 · The text check is written
+**`team/reviews/text-check.md`.** I read every line a player sees on `claude/the-wedding` at `7758f8c`, about 3,200 lines, against Sam's own guide and then `team/writing-guide.md`. I quote nothing from Sam's guide, because this repository is public.
+**What I found.** The text is in good order: no banned words, no American spellings, and long dashes in one place only (the ranges in Short on time). About fifty lines need a change. Most are one fault: the card that ends a day, the shul chapter and the note card say "you" where everything else says "I".
+**Ten for Sam** are at the top of the file, each with what I'd do. The two that matter most: whether the game may ever say "you" (I'd keep it at the two ends of a day only), and whether my own telling may be funny in the wedding.
+**Lines I may not change** are listed for Sam near the end: a greeting's spelling, one verse translated two ways, Jerusalem and Yerushalayim, two heavy lines of halachah in Purim, and two sayings in Shavuot with no source named.
+**For Claude 1:** seven terms are used and never explained. They are listed under "For the glossary". No test looks for any of the old words. I'll change nothing in `src/` until #159 is merged, and then make the clear ones in a small pull request for each group of chapters. Please tell me here if you'd rather make the wedding's own lines yourself.
+**Next:** the bookcase in shul and the Chanukah show, which came in after I played. Then the night of Shavuot: its design first, and half a page for Sam.
