@@ -12,12 +12,15 @@ const DV={
 const dvarOpen=()=>S.day===2&&!F().dv&&(F().mz||F().mz0&&(F().chat||{}).friend===0);
 /* nothing learnt yet: the shelf is open */
 function needTorah(){panel(`<h2>I’d like to learn something first</h2><p>Then I’ll have something to share with Noa.</p><div class="list"><button class="btn" data-a>Go to my bookshelf</button><button class="btn alt" data-b>Not now</button></div>`,null,1);on('[data-a]',()=>{shut();walk(1740,shelf)});on('[data-b]',()=>{shut();cap('')})}
-async function dvarAt(gone){const say=k=>{const e=$('#noa');if(e)e.innerHTML=pic('noa'+k,...{1:[385,640],2:[345,640],3:[420,640]}[k],...(w=>[600*w[0]/w[1],600])(META['noa'+k]))};
- view('noadoor',450,'<g id="noa"></g>');say(1);await okay('Noa: “Come in! I’ve put the kettle on. Will you tell me something you’ve learnt?”','','Yes, I’ll share something');if(gone())return;say(2);
+/* Sam: not at her front door. We sit in her kitchen with tea */
+async function dvarAt(gone){const m=mem(),H=540,say=n=>{const[w,h]=META['noa'+n];put('noa',`<ellipse cx="${345+H*w/h/2}" cy="1094" rx="92" ry="11" fill="#3a2417" opacity=".28"/>`+pic('noa'+n,345,560,H*w/h,H))},
+  mug=(x,i)=>`<g transform="translate(${x} 1120)"><ellipse cx="75" cy="128" rx="92" ry="17" fill="#3a2417" opacity=".25"/>${pic('k_mug',0,0,150,135)}<ellipse cx="55" cy="20" rx="44" ry="8" fill="#a8431f" opacity=".85"/><g class="stm" style="animation-delay:${-i*.9}s"><path d="M55 -8q-16 -24 0 -46t0 -44M92 -8q-16 -24 0 -46t0 -44" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/></g></g>`;
+ view('nr_kit',450,(m.mez?`<g transform="translate(696 500) rotate(-22)">${pic('mez',-9.5,-52,19,104)}</g>`:'')+`<g id="noa"></g><path d="M-10 1225H910V1370H-10z" fill="#c08a55" stroke="#4a2d1a" stroke-width="5"/><path d="M-10 1240H910" stroke="#e0b07c" stroke-width="7"/>${mug(150,0)}${mug(610,1)}`);lookAt(450,900,960);
+ say(1);await okay('Noa: “I’ve made tea. Will you tell me something you’ve learnt?”','','Yes, I’ll share something');if(gone())return;say(2);
  let k,o,t;for(;;){k=await pickOne('What shall I share?','',learnt().filter(q=>DV[q]).map(q=>[q,TOPIC(q).t]));if(gone())return;const d=DV[k];
   o=await pickOne('How shall I start?','',[['q',d.q],['me',d.me]]);if(gone())return;
   await okay(d.say,TOPIC(k).b.n+', '+TOPIC(k).src,'What do I take from it?');if(gone())return;
   t=await pickOne('What do I take from it?','',d.take.map((q,i)=>[i,q]));if(gone())return;
   document.body.className='pan';$('#cap').innerHTML='';const x=await new Promise(f=>{panel(`<h2>My dvar Torah</h2><div class="page" style="--c:${TOPIC(k).b.c}"><p>${d[o]}</p><p>${d.say}</p><p>${d.take[t]}</p></div><div class="list duo"><button class="btn alt" data-b>Choose again</button><button class="btn" data-a>Share it</button></div>`);on('[data-a]',()=>f(1));on('[data-b]',()=>f(0))});if(gone())return;if(x)break}
  remember('dv',k);
- say(1);A.good(3);await okay('Noa: “'+DV[k].noa+'”','','Sit down and talk');if(gone())return;say(3);await okay('We talk until the tea is finished.','Noa: “Thank you for coming. Next time, I’ll have one for you.”','Go home')}
+ say(1);A.good(3);await okay('Noa: “'+DV[k].noa+'”','','Talk about it');if(gone())return;say(3);await okay('We talk until the tea is finished.','Noa: “Thank you for coming. Next time, I’ll have one for you.”','Go home')}
