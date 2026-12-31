@@ -30,10 +30,11 @@ Object.assign(A,{
 /* what I'd hear where I am now */
 const hearing=()=>{if(mode==='play'&&!document.hidden&&A.ctx&&!A.mute&&!V.now&&room()==='bed'&&S.t<720&&(S.Ls||0)>.12)return'dawn';if(mode!=='shul'||document.hidden||!A.ctx||A.mute)return'';const q=s=>$('#shul '+s),has=k=>q(`image[href="${IMG[k]}"]`);
  if(q('#blaze.big'))return'fire';if(q('#blaze'))return'low';if(has('bonf'))return'bonfire';if(has('bath_n'))return'bath';if(has('street'))return'street';if(has('mikveh'))return'mikveh';if(has('shul3')&&!V.now&&!S.yr)return'shul';
- return(has('living_n')||has('kit_n')||has('bed_n'))?'night':''};
+ if(q('#tvon'))return'tv';return(has('living_n')||has('kit_n')||has('bed_n'))?'night':''};
 let beat=0;setInterval(()=>{const h=hearing(),i=beat++;if(!h)return;
  if(h==='fire')A.fire(1);else if(h==='low')A.fire(.4);else if(h==='bonfire')A.fire(.85);
  else if(h==='night'||h==='bath'){if(i%5===0)A.clock(i/5);if(h==='bath'&&i%14===6)A.drip();if(h==='night'&&Math.random()<.035)A.cricket()}
+ else if(h==='tv'){if(i%9===0)A.telly()}
  else if(h==='dawn'){if(Math.random()<.01)A.robin()}
  else if(h==='mikveh'){if(i%23===11)A.drop()}
  else if(h==='shul'){if(Math.random()<.006)A.leaf();if(Math.random()<.003)A.creak()}
