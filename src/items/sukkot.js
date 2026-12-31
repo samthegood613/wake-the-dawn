@@ -179,9 +179,12 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
    put_(yardArt({...o,walls:'',pile:0})+dark+stars+`<g transform="translate(${at[0]} ${at[1]}) scale(.43)">${sukArt(o,{night:1,table:1,people,...x})}</g>`)};
  await next(()=>{S.t=1150;night()});if(gone())return;
  await okay(`It’s dark, and the first night of Sukkot. ${pal} is at the door: “Chag sameach! Show me!”`,W?'As a woman I’m not obliged to sit in the sukkah. When I do, it’s a mitzvah.':'','Go out to the sukkah');if(gone())return;
- await okay(W?'Noa holds up the cup, and we make the festival Kiddush. Tonight it has Shehecheyanu too.':'I hold up the cup and make the festival Kiddush. Tonight it has Shehecheyanu too.','','Amen');if(gone())return;
+ await okay(W?'Noa holds up the cup, and we make the festival Kiddush. Tonight two more brachot are added to it.':'I hold up the cup and make the festival Kiddush. Tonight two more brachot are added to it.','','Go on');if(gone())return;
+ /* Leishev is added to Kiddush (Mo'adim 2:5). The order is Sam's ruling: Leishev first on the first night, Shehecheyanu first on the second */
+ await until('suk','Leishev basukkah, for sitting in the sukkah, and Shehecheyanu, for reaching this day. Which comes first tonight?','',[['shehe','Shehecheyanu'],['leish','Leishev basukkah']],'leish',{shehe:'On the first night Leishev comes first, and then Shehecheyanu.'});if(gone())return;
+ await okay('Leishev basukkah, and then Shehecheyanu.','Tomorrow night it’s the other way round: Shehecheyanu first.','Amen');if(gone())return;
  await okay('We wash for bread, and come back to the table.','','Sit down');if(gone())return;
- await until('suk','The challah is in my hands. When do I say the bracha for the sukkah, “leishev basukkah”?','',[['before','Before Hamotzi'],['after','After Hamotzi, then eat'],['end','When we’ve finished']],'after',{before:'The food’s bracha comes first. Ashkenazim say Leishev when eating, after that bracha.',end:'It goes with the eating. Ashkenazim say Leishev when eating, after the food’s bracha.'});if(gone())return;
+ await until('suk','Later in the week there’s no Kiddush. With bread in my hands, when will I say “leishev basukkah”?','',[['before','Before Hamotzi'],['after','After Hamotzi, then eat'],['end','When we’ve finished']],'after',{before:'The food’s bracha comes first. Ashkenazim say Leishev when eating, after that bracha.',end:'It goes with the eating. Ashkenazim say Leishev when eating, after the food’s bracha.'});if(gone())return;
  cap('');await sayIt('hamotzi');if(gone())return;night();cap('');await sayIt('leishev');if(gone())return;night();
  await until('suk','Now I eat. On the first night, how much bread do I have in the sukkah?','',[['crumb','Just a crumb'],['olive','At least an olive’s size']],'olive',{crumb:'On the first night it’s at least a piece the size of an olive.'});if(gone())return;
  /* one decoration is a temptation */

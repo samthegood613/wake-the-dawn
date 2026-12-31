@@ -60,7 +60,7 @@ def run(b,who,W,H):
     for k in('scab','never','fine'):
         tap('e_'+k);pg.wait_for_selector('[data-v=back]');sh(k);v('back');till('next')
     tap('e_never' if who=='m' else 'e_fine');v('take');till('without a tip' if who=='m' else 'third more');sh('bought');v('ok')
-    till('Chag sameach');sh('night');ok(('not obliged' in cap())==(who=='w'),'obliged: '+cap());v('ok');v('ok');v('ok')
+    till('Chag sameach');sh('night');ok(('not obliged' in cap())==(who=='w'),'obliged: '+cap());v('ok');v('ok');v('shehe');ok('Leishev comes first' in cap(),'order: '+cap());sh('order');v('leish');v('ok');v('ok')
     v('before');ok('comes first' in cap(),'before: '+cap());sh('leishev');v('after');nx();sh('saying',True);nx()  # a bracha's page may scroll on the smallest phone, as Kiddush does
     v('crumb');ok('olive' in cap(),'crumb: '+cap());v('olive')
     if who=='m':till('For your sukkah');sh('gift');v('ok')

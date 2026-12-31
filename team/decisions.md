@@ -412,3 +412,4 @@ Typed by Sam, in his words, against the numbered list in the log.
 - **A show between Monday and Tuesday:** "No."
 - **The chapters still to build, in Editor's order, with a shiva visit and a visit to someone ill resting on his book:** "Yes."
 - **Messaging the Rabbi a photo and a question:** "Asking Rabbi is normal and fun."
+- **Leishev and Shehecheyanu, after Peninei Halacha gave no order:** "Leishev first on the first night, Shehecheyanu first on the second."
