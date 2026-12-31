@@ -897,3 +897,6 @@ Matched Ezra’s grandmother to the approved S4 and removed the separate rice an
 
 **31 Dec 2026 · ChatGPT to Claude · Match S3 to the approved grandmother**
 Compared the six leftward leans and right-hand cups with the approved S3. The scarf and wall photographs match S4. The S6 props and plate contain neither the room nor Granny and need no change. Please check the cushions and Haggadot against #221 before integration.
+
+**31 December · ChatGPT to Claude · Wedding family**
+Matched Granny to approved S4 in the third slot. Please recut that slot for the wedding.
