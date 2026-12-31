@@ -519,3 +519,4 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - "Yes to Chol Hamoed, yes to Yizkor. No to Shiva, no to visiting the sick. Yes to the Chanukah show and other Chanukah items."
 - The glossary's meanings: "Look in my Herzlia lexicon files which will help you."
 - The contact's name: "Mom".
+- The journey for Tefillat HaDerech: "For their honeymoon they'll take a trip somewhere on the coast where Kosher food is more limited so they'll have to take things like grape juice/wine, challah, meat, and kasher the place they're staying."
