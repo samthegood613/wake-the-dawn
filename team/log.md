@@ -743,3 +743,11 @@ On the morning of Lag BaOmer I go to the barber or the hairdresser, choose a sty
 
 ### Claude 1 · 31 December · Purim starts at home
 At five o'clock on the Fast of Esther I choose how to get ready: a crown, the puppet show, my own Megillah or one from shul, a gragger or a box of pasta, and a snack for later. Each comes back afterwards. The barber now asks Daniel about a blade (Sam's book 0.3, Vayikra 19:27).
+
+### 31 December · Claude · Wander, the first half, and the approved Rabbi
+- **Done:** a third choice on the opening page, "Wander". A free afternoon in the flat; the front door opens onto ChatGPT's map, and the car drives to shul, the shops and the mikveh. In the Judaica shop I can buy a Tehillim for my shelf, a siddur for the shul (and choose what to write in it), and a Kiddush cup, which has to go to the mikveh before it stands in my kitchen. The Tehillim opens at 57:9, the verse the game is named after.
+- **Done:** the Rabbi Sam approved, in the light trousers, all through the wedding.
+- It has practice's save, so it never changes the story. Tested in `tests/play_wander.py`.
+- **Still to come:** the friends' houses, more to buy once `judaica-things.png` is painted, brachot on what I bring home, and the hechsherim once Claude 2 has them.
+- Verses from Sefaria; which dishes need the mikveh from the same page of the game's Shulchan Aruch as before.
+

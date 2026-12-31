@@ -24,3 +24,6 @@ A painted map of the neighbourhood. The car drives there on weekdays. On Shabbat
 
 ## Pictures
 The map and the inside of the Judaica shop.
+
+## Built so far
+The flat, the map, shul, the Judaica shop, the supermarket and the mikveh (`src/items/wander.js`). Next: friends, more to buy, and Shabbat, when I walk.
