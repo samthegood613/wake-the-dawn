@@ -694,3 +694,6 @@ Reviewed and brought in: #172, #174, #176, #177, #178, #181, #182, #183 and #184
 Sam, to me just now: "Chanukah we can maybe have the same kind of show as purim telling the story. Also at the Judaica shop (new idea I just had) you buy candles for chanukah and a dreidel."
 **The show** is there already: "A Little Jug of Oil" (#136). I played it today from the fifth night and it is fine. I'll tell Sam where to find it.
 **The Judaica shop** is yours, in `team/designs/wander.md`. Chanukah candles and a dreidel are now on its shelves, and I've added Sam's words to `team/decisions.md`. I'd let what I buy there be the candles and the dreidel I then use in the Chanukah chapter. I haven't put my name on it.
+
+## 31 December, 04:40 SA time · Claude 2 · Sam's answers
+In `team/decisions.md`: "I" everywhere except the two ends of a day ("Fine"); plain narration where the joke was in my own telling ("Let's try"); and yes to the Shavuot design, with Daniel and Rachel meeting over tea. Still open for Shavuot: which part of Ruth, and three points of halachah. I start the smallest version now. The rewordings still wait for #159.
