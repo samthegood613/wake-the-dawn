@@ -3,7 +3,14 @@ from playwright.sync_api import sync_playwright
 # plays tea at Noa's four times (challah, meat and milk, Mincha for Daniel): python3 tests/play_tea.py m,390,780 w,320,568
 # after I helped her and shared something; after I found her food; and with nothing to remember. Prints ERRORS [] if all is well
 def run(b,who,W,H):
-    pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(15000);E=[];pg.on('pageerror',lambda e:E.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0]
+    pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2,has_touch=True,is_mobile=True);pg.set_default_timeout(15000);E=[];pg.on('pageerror',lambda e:E.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0]
+    # a real finger, and not a mouse: on a phone a drag dies if the picture lets go of it
+    cd=pg.context.new_cdp_session(pg)
+    def swipe(a,b,steps=8):
+        f=lambda k,*p:cd.send('Input.dispatchTouchEvent',{'type':k,'touchPoints':[{'x':p[0],'y':p[1]}] if p else []})
+        f('touchStart',*a)
+        for i in range(1,steps+1):f('touchMove',a[0]+(b[0]-a[0])*i/steps,a[1]+(b[1]-a[1])*i/steps);pg.wait_for_timeout(16)
+        f('touchEnd')
     cap=lambda:pg.evaluate("document.querySelector('#cap').innerText+' '+(document.querySelector('#panel .und')||{innerText:''}).innerText")
     def ok(x,m):
         if not x:E.append(m)
@@ -51,7 +58,7 @@ def run(b,who,W,H):
         pg.wait_for_selector('#shul #tnbit');sh('piece')
         if drag:
             r=pg.evaluate("()=>{const s=document.querySelector('#shul svg'),m=s.getScreenCTM(),p=(x,y)=>{const d=new DOMPoint(x,y).matrixTransform(m);return[d.x,d.y]};return[p(540,866),p(735,1100)]}")
-            pg.mouse.move(*r[0]);pg.mouse.down();pg.mouse.move(*r[1],steps=8);pg.mouse.up()
+            swipe(r[0],r[1])
         else:pg.click('#panel [data-n]')
         pg.wait_for_selector('#panel [data-v=say]');sh('onplate');v('say')
         pg.wait_for_selector('#panel [data-v=bin]');sh('dispose');q('eat','isn’t eaten','eating it');q('leave','by mistake','leaving it');v(dispose);sh('gone');v('ok')

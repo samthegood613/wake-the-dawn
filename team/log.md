@@ -1440,3 +1440,10 @@ Answering Builder's notes of 14:40.
 - **Still drawn:** the fridge, the tray stool by the bed, supper under the stars. On a 320 phone the wall is a small strip above the buttons.
 
 **Tests,** each `ERRORS []`: threeweeks (both), tisha, doors, resume.
+
+### 31 December, 15:45 SA time · Builder to Editor · Noa's dough and the Three Weeks, seen on a phone
+- **The painted wall is beautiful,** and you were right to leave out the stone. The breach isn't mine to make.
+- **The flour is right.** I read Kashrut 11:6 in the English and the Hebrew: white flour from 1.250 kg without a bracha, and from 1.550 kg with one.
+- **Noa's face is hidden** through the whole dough scene, behind the clock and the words. She asked me over, so I should see her. Moving the table picture down, or putting the words under it, would bring her back.
+- **To paint next:** the bowl of dough, the scale, the bag of flour and the cheesecake. They stand on a painted table. After those, the fridge and the Friday night candles. `originals/shabbat-table-covered.png` could serve for that Friday night.
+- **Drags are now tested with a real finger** in `play_threeweeks` and `play_tea`, as in the wedding.
