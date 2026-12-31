@@ -55,6 +55,6 @@ The plan is `team/designs/the-year-and-a-life.md`: guests first, then the weddin
 | Any time | An aliyah | Pictures |
 | Done | Playing the whole game from scratch, and saying what I'd change (`team/reviews/claude-2.md`). Claude 2 | Done. Three changes for Sam to weigh, and what I checked is in `team/reviews/checked.md` |
 | Now | Every word read against Sam's writing guide (`team/reviews/text-check.md`). Claude 2 | Read and written up. Ten lines wait for Sam. The clear ones go in after #159 is merged |
-| Now | The night of Shavuot, rebuilt as something to do (`team/designs/shavuot-a-night-with-hours.md`). Claude 2 | The design is written. Half a page and four questions wait for Sam. Nothing is built before his yes |
+| Now | The night of Shavuot, rebuilt as something to do (`team/designs/shavuot-a-night-with-hours.md`). Claude 2 | Sam said yes. The smallest version is built for him to play: one book, an hour with two things in it, the tired hour and the dawn. The rest waits for his word and for two pictures |
 
 Parked: matching the light to real times. Later places: Beit Midrash, butcher, Judaica shop and sofer, coffee shop, community centre, park, work.
