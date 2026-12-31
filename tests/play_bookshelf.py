@@ -16,9 +16,9 @@ def run(p,who,W,H):
     got=lambda:pg.evaluate("w=>JSON.parse(localStorage.getItem('dawn_learnt_'+w)||'[]')",who)
     pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();begin(2)
     # wanting to have two foods sends the character to the shelf, and back again
-    begin(2,3300);tap('fruit');pg.wait_for_selector('#panel [data-two]');pg.click('#panel [data-two]');pg.wait_for_selector('#panel [data-a]');sh('first');pg.click('#panel [data-b]');pg.wait_for_timeout(300)
+    begin(2,3300);tap('fruit');pg.wait_for_selector('#panel [data-k=apple]');pg.click('#panel [data-k=apple]');pg.wait_for_selector('#panel [data-two]');pg.click('#panel [data-two]');pg.wait_for_selector('#panel [data-a]');sh('first');pg.click('#panel [data-b]');pg.wait_for_timeout(300)
     if got():E.append('learnt without reading')
-    tap('fruit');pg.wait_for_selector('#panel [data-two]');pg.click('#panel [data-two]');pg.wait_for_selector('#panel [data-a]');pg.click('#panel [data-a]');book('order');sh('know');pg.click('#panel [data-a]');pg.wait_for_selector('#panel [data-k=apple]',timeout=15000);sh('two')
+    tap('fruit');pg.wait_for_selector('#panel [data-k=apple]');pg.click('#panel [data-k=apple]');pg.wait_for_selector('#panel [data-two]');pg.click('#panel [data-two]');pg.wait_for_selector('#panel [data-a]');pg.click('#panel [data-a]');book('order');sh('know');pg.click('#panel [data-a]');pg.wait_for_selector('#panel [data-k=apple]',timeout=15000);sh('two')
     if got()!=['order']:E.append('order not learnt '+str(got()))
     # every book, from the shelf
     begin(2);tap('shelf');pg.wait_for_selector('#panel .case');sh('shelf')

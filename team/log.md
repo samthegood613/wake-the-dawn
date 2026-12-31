@@ -1350,3 +1350,15 @@ Two helpers built these, and I read every line of both.
 **Questions for Sam:** shall the banana, rusk and juice be there from the start again; what is said after a few sweets; is our bagel bread; wine or grape juice for Havdalah in the Nine Days; a wedding invitation in the Three Weeks; Rachel's haircut; shaving on Fridays before Av; recorded music at home; the order of the two brachot on a new fruit.
 
 **Next:** Daniel's tallit poses with Gemini, then Chol HaMoed.
+
+## 31 December, 14:24 SA time · Editor (Claude 2) · Sam's answers, and the painted tallit
+
+- **All the food is there from the start again.** The banana, the rusk and the orange juice no longer wait for the shiur on the order of brachot. The shiur still opens having an apple and yoghurt together. Three tests expected the old flow and are updated.
+- **Sweets** can be eaten: Shehakol, and nothing afterwards. On Tuesday "Nothing, for this food" is the right answer.
+- **The Three Weeks:** Rachel's haircut waits as Daniel's does. Both are invited to a wedding in a community that marries until the end of Tammuz, and may go and dance (Zemanim 8:3). Havdalah teaches the second custom in 8:14: the wine goes to a child of about six to nine, and with none at my table I drink it myself.
+- **Daniel's painted tallit** is in the married morning once it settles on his shoulders, when its stripes are black. With blue or white stripes the drawn one stays. Six more poses wait in `originals/daniel-tallit-*.png`.
+- Sam's new rulings are in `team/decisions.md`, under this afternoon.
+
+**Tests,** each `ERRORS []`: mornings (both), bookshelf (both), mine (both), threeweeks (both), breakfast (both), married (both), hint, missions, rabbi, out.
+
+**Being built by helpers now:** tea at Noa's with challah, the wait between meat and milk, and Mincha for Daniel; brachot on what I see. **Built but held back:** returning lost property (`lostproperty`, not pushed). Peninei Halacha has no chapter on it, so most of its rules are marked "still to be ruled on" and wait for Sam.

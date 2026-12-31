@@ -117,7 +117,7 @@ def run(p,who,vp=(390,780),messy=False,cup=False):
             cap('shul end');pg.click('#panel [data-a]')
         pg.wait_for_function("document.querySelector('#acts').style.visibility==='hidden'",timeout=9000);pg.wait_for_timeout(3000);sh(f'd{day}dawn')
         pg.wait_for_function("document.querySelector('#acts').style.visibility===''",timeout=15000);pg.wait_for_timeout(900);cap('after davening');pg.wait_for_timeout(900);sh('home');hs('phone',200) if False else None
-        hs('books',3500);hs('x_kit',5500);food='fruit' if day==1 else 'fridge';hs(food,4200);sh(f'd{day}food')
+        hs('books',3500);hs('x_kit',5500);food='fruit' if day==1 else 'fridge';hs(food,4200);pg.wait_for_timeout(300);c=pg.query_selector('#panel [data-k="apple"]') or pg.query_selector('#panel [data-k="yoghurt"]');c and c.click();pg.wait_for_timeout(300);sh(f'd{day}food')
         if day==1:pg.click('#panel [data-x]')
         else:pg.click('#panel [data-q="x"]');pg.wait_for_timeout(200);print(pg.inner_text('#wt'));pg.click('#panel [data-q="shehakol"]')
         pg.wait_for_selector('#panel .lines');pg.wait_for_timeout(200);sh('foodbr');pg.click('#panel [data-n]');pg.wait_for_selector('#panel [data-bt]');pg.click('#panel [data-bt]');pg.wait_for_timeout(200);sh('bite');pg.click('#panel [data-bt]');pg.wait_for_timeout(1300);(pg.click('#panel [data-q=bentch]'),sh('afterq'),pg.click('#panel [data-q=nefashot]')) if day==2 else None;pg.wait_for_timeout(200);RD();pg.wait_for_selector('#panel [data-a]');sh('ate')

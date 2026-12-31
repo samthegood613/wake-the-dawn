@@ -4,7 +4,7 @@
    Built in wireframe: the rooms, the shul and the people we have stand in, and the small things are drawn here.
    Halachah: only Peninei Halakha, Zemanim (book 5), chapters 6 to 8, English, ph.yhb.org.il/en/05-CC-SS, read for this chapter.
    The section is noted beside each rule as C:S. Where Ashkenazim and Sephardim differ, this follows the Ashkenazi custom it gives.
-   Left out until Sam rules: shaving before Rosh Chodesh Av (8:11), recorded music (8:4, 8:5) and women's haircuts (8:10).
+   Left out until Sam rules: shaving before Rosh Chodesh Av (8:11) and recorded music (8:4, 8:5).
    The Shehecheyanu and Havdalah words are the ones the game already has (yom-tov-kitchen.js, shabbat-day.js) */
 YEAR.weeks={n:'The Three Weeks',s:'From 17 Tammuz to Tisha B’Av',b:'Peninei Halacha',src:'Zemanim 6 to 8',c:'#6b4a3a',own:1,p:[],go:threeWeeks};
 MONTHS.splice(MONTHS.findIndex(q=>q[2].includes('av')),0,['Tammuz and Av','three weeks',['weeks']]);
@@ -102,7 +102,20 @@ function threeWeeks(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who=
    ['The dance class.','','Dancing, and dance classes, wait until after Tisha B’Av.'],
    ['Exercise, with the music up loud!','','Exercise is fine until Av, but I ask for the music to be turned down.'],
    ['Exercise, please. Music down low?','Sure. We’ll turn it right down.']]}],'Put my phone down');if(gone())return;
-  await okay('An exercise class is for my health and not a celebration. It’s fine until Rosh Chodesh Av.','','Go on');if(gone())return}
+  await okay('An exercise class is for my health and not a celebration. It’s fine until Rosh Chodesh Av.','','Go on');if(gone())return;
+  /* Sam, 31 December: Rachel's haircut waits as Daniel's does (8:10) */
+  A.tone(880,.12,.08);await okay('And one more. It’s Lerato, who cuts my hair.','','Read it');if(gone())return;
+  cap('');await chatWith('Lerato',['L','#5a4a7a'],'I’ve had a cancellation on Thursday. Shall I put you in for a cut?',[{th:'What do I write?',o:[
+   ['Yes please, I need it.','','Ashkenazim don’t cut their hair from 17 Tammuz until after Tisha B’Av. It waits.'],
+   ['Just a trim, then.','','A trim is still a haircut. It waits until after Tisha B’Av.'],
+   ['After Tisha B’Av, please.','No problem. I’ll save you a chair.']]}],'Put my phone down');if(gone())return}
+
+ /* ================= 4b. A wedding in another community (8:3): theirs marry until the end of Tammuz, and I may go and dance ================= */
+ A.tone(880,.12,.08);await okay(`My phone again. ${pal}’s cousin is getting married.`,'','Read it');if(gone())return;
+ cap('');await chatWith(pal,face,'My cousin’s wedding is next week, before Rosh Chodesh Av. Her family is Sephardi, and they marry until the end of Tammuz. Will you come?',[{th:'What do I write?',o:[
+  ['I can’t. It’s the Three Weeks.','','Our custom is not to marry in these weeks. Theirs allows it until the end of Tammuz, and I may go to their wedding.'],
+  ['I’ll come, but I won’t dance.','','I may dance too. The joy at a wedding is the joy of a mitzvah.'],
+  ['I’d love to come.','Wonderful. I’ll tell her to seat us together.']]}],'Put my phone down');if(gone())return;
 
  /* ================= 5. Something new: no Shehecheyanu on a weekday (8:7, 8:8) ================= */
  await next(900,()=>draw(`<rect x="0" y="430" width="800" height="170" fill="#8a5c34"/><ellipse cx="400" cy="440" rx="220" ry="46" fill="#c9a66b" ${L}/>${guava(320,400)}${guava(410,385)}${guava(495,405)}`,'#e9d9bd',[120,200,560,320]));if(gone())return;
@@ -188,10 +201,11 @@ function threeWeeks(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who=
  /* ================= 10. Havdalah in the Nine Days (8:14) ================= */
  const tray=c=>draw(`<rect x="60" y="420" width="680" height="60" rx="20" fill="#c9ccd4" ${L}/><path d="M160 260h120q0 100 -60 100t-60 -100z" fill="#c9ccd4" ${L}/><path d="M220 360v52M185 418h70" ${L}/>${c?`<ellipse cx="220" cy="264" rx="56" ry="12" fill="${c}" ${L}/>`:''}<path d="M350 300h100v120h-100z" fill="#c9a66b" ${L}/><path d="M350 300l50 -60 50 60z" fill="#8a5c34" ${L}/><path d="M575 420l30 -205M605 420l-30 -205" stroke="#3a2417" stroke-width="22"/><path d="M575 420l30 -205M605 420l-30 -205" stroke="#fdf3da" stroke-width="14"/><image href="${IMG.flame}" x="567" y="125" width="46" height="96"/>`,'#2b2f55',[140,110,510,380]);
  await next(1130,()=>tray(''));if(gone())return;
- {let c='It’s Saturday night, with no child at my table. What goes in the Havdalah cup?',s='';
-  for(;;){q=await pickOne(c,s,[['grape','Grape juice'],['wine','Wine'],['skip','Leave Havdalah out']]);if(gone())return;if(q!=='skip')break;wrong();c='Havdalah is said as on any Saturday night. What goes in the cup?'}}
- o.cup=q;tray(q==='grape'?'#6a2a6a':'#8a1f33');A.glug();
- await okay(q==='grape'?'Grape juice is best in these days, as it doesn’t bring the joy of wine.':'With no child here to drink it, I may drink the wine myself. Grape juice would be better still.',W?'A woman makes Havdalah for herself when there’s no man to hear it from.':'','Make Havdalah');if(gone())return;
+ /* Sam, 31 December: the custom to teach is the second in 8:14. A child of about six to nine drinks the wine, and with no such child the adult does */
+ {let c='Saturday night. In the Nine Days the Havdalah wine is given to a child of about six to nine to drink.',s='There’s no child at my table tonight. What do I do?';
+  for(;;){q=await pickOne(c,s,[['me','Make Havdalah, and drink it myself'],['pour','Make Havdalah, and pour the wine away'],['skip','Leave Havdalah out']]);if(gone())return;if(q==='me')break;wrong();s='';c=q==='skip'?'Havdalah is said as on any Saturday night. What do I do about the wine?':'The cup of Havdalah is drunk. With no child here, who drinks it?'}}
+ o.cup='wine';tray('#8a1f33');A.glug();
+ await okay('With no child here to drink it, I drink the wine myself.',W?'A woman makes Havdalah for herself when there’s no man to hear it from.':'','Make Havdalah');if(gone())return;
  cap('');await sayIt('havdalah');if(gone())return;
  A.good(4);await okay('A good week. I change out of my Shabbat clothes.','From now until after Tisha B’Av, Ashkenazim don’t wear festive clothes. The fast is this week.','Shavua tov');if(gone())return;
 
@@ -199,6 +213,6 @@ function threeWeeks(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who=
  yearEnd('The Three Weeks',[
   'I fasted on the 17th of Tammuz.',
   o.floor?'I dropped a clean one before I wore it.':'I had worn clothes ready for Av.',
-  o.cup==='grape'?'I made Havdalah over grape juice.':'I made Havdalah over wine.',
+  'I made Havdalah, and drank the wine myself.',
   'Tisha B’Av is this week.'],
   'Live these weeks again',()=>openYear(S.who,'weeks'))})()}

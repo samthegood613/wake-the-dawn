@@ -7,7 +7,7 @@ const FOOD={
  banana:{b:'haadamah',n:'a banana',m:'my banana',g:'That was a good banana',f:'banana',p:'ba',hz:900,why:'A banana doesn’t grow on a tree. It grows from the ground, so its bracha is Borei Pri Ha’adamah.',no:[['haetz','The plant looks like a tree. For a banana I say Ha’adamah.'],['shehakol','A banana has a bracha of its own.']]},
  rusk:{b:'mezonot',a:'hamichyah',n:'a rusk',m:'my rusk',g:'That was a good rusk',f:'rusks',p:'ru',hz:1900,why:'A rusk is made from grain, but it isn’t bread. Its bracha is Borei Minei Mezonot.',no:[['hamotzi','Hamotzi is for bread. A rusk is more like a biscuit.'],['haadamah','Grain grows from the ground, but food made from it has its own bracha.']]},
  juice:{b:'shehakol',n:'orange juice',m:'my orange juice',g:'That was good orange juice',f:'juice',p:'oj',hz:420,drink:1,why:'An orange is Ha’etz, but its juice is a drink. Its bracha is Shehakol.',no:[['haetz','An orange is Ha’etz. Its juice is Shehakol.'],['haadamah','I’m drinking the juice. For that I say Shehakol.']]}};
-const had=k=>(F().eaten||{})[k],have=k=>!!IMG[FOOD[k].p+'0']&&(k==='apple'||k==='yoghurt'||knows('order')),twoOk=()=>S.day===2&&!had('apple')&&!had('yoghurt');
+const had=k=>(F().eaten||{})[k],have=k=>!!IMG[FOOD[k].p+'0'],/* Sam, 31 December: all the food is there from the start, as it used to be */twoOk=()=>S.day===2&&!had('apple')&&!had('yoghurt');
 /* the bowl and the fridge can each hold two things */
 function choose(...ks){ks=ks.filter(k=>have(k)&&!had(k));if(ks.length<2)return eat(ks[0]||arguments[0]);if(!clean())return needWash('eat');
  panel(`<h2>What shall I have?</h2><div class="two2">${ks.map(k=>`<button data-k="${k}"><img src="${IMG[FOOD[k].p+0]}" alt="">${FOOD[k].n[0].toUpperCase()+FOOD[k].n.slice(1)}</button>`).join('')}</div>`,null,1);on('[data-k]',b=>{shut();eat(b.dataset.k)})}
@@ -21,7 +21,7 @@ const fed=(g,more)=>{F().ate=1;did('eat');save();return()=>{panel(`<h2>${g}</h2>
 function askBracha(k,go,extra=''){const q=FOOD[k];panel(`<h2>I’ll have ${q.n}</h2><p class="soft" id="wt">Which bracha do I say?</p><div class="list">${shuffle([[q.b],...q.no]).map(([b])=>`<button class="btn alt" data-q="${b==='hamotzi'?'x':b}">${SAY[b].n}</button>`).join('')}${extra}</div>`,null,1);
  on('[data-q]',e=>{const b=e.dataset.q==='x'?'hamotzi':e.dataset.q;if(b===q.b){A.good(3);shut();go()}else{A.no();helped('eat');shake(e);e.style.opacity=.45;$('#wt').textContent=q.no.find(n=>n[0]===b)[1]}})}
 function eat(k){const q=FOOD[k];if(had(k))return cap('I’ve had enough '+q.f+' for now.');if(!clean())return needWash('eat');
- const go=()=>eatIt(k,()=>{const end=fed(q.g);after(q.m,end,q.a)});
+ const go=()=>eatIt(k,()=>{const end=fed(q.g);q.a==='x'&&S.day===1?end():after(q.m,end,q.a)});
  if(S.day===1){panel(`<h2>I’ll have ${q.n}</h2><p>${q.why}</p><button class="btn" data-x>Say the bracha</button>`,null,1);return on('.btn[data-x]',()=>{shut();go()})}
  const pair=(k==='apple'||k==='yoghurt')&&twoOk();
  askBracha(k,go,pair?`<button class="btn" data-two>Have ${k==='apple'?'yoghurt':'an apple'} with it</button>`:'');on('[data-two]',twoFoods)}
