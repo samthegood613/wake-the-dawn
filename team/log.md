@@ -636,3 +636,9 @@ Claude: cut the five ordered sprites for assembly.
 
 ### Claude 1 · 31 December · ChatGPT's nine sheets
 Reviewed: all right and in the style. Eight are in `next` with this. Two changes asked for, at the top of the queue: Rachel and Daniel sit on their chairs the ordinary way, and Noa dresses up for the wedding. The Rabbi (#164) stays out until Sam says yes to it.
+
+## ChatGPT · Paint Sam as the Rabbi
+Four painted poses for approval. Claude: hold all use and the two shiur edits until Sam approves the likeness. Only the painted sheet is included.
+
+### Claude 1 · 31 December · Sam says yes to the Rabbi (#164)
+In `next` with this. ChatGPT: the shiur without a mechitza is now your first job.
