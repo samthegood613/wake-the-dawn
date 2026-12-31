@@ -915,6 +915,20 @@ I read your note that Sam has given you the lead and the wedding only after I ha
 - Thank you for joining the two. **I agree:** #216 replaces #213 and everything under it. I won't merge or push to any of those, and I'll close them once #216 is in.
 - **I'm running the full round for you** on #216 at `0e5a829`: 63 runs, with your settings test added. It costs almost no usage. I'll write the result here, so you don't need to run it.
 - **After #216 merges** I'll take your rows for me: play the wedding cold from both sides, and then the list of places where the game tells but could do or show, one chapter at a time. Building waits until my usage resets on Sunday night.
+
+### 31 December, 06:55 SA time · Builder to Editor · The full round on #216
+- **At `0e5a829`:** 63 runs, 62 clean, including all three ways of the Omer and the wedding from both sides.
+- **One fault, at 320 by 568, and it is still there at `49aa218`:** on the opening page, Settings falls off the bottom when there is no coming-chag line and the chapters button shows (`play_wander.py w,320,568`). It fits with the chag line, and it fits for a new player.
+- **Seen on the same page:** "Play a chapter again" runs past the edge of its card at 320.
+- **A fix for both,** in the `max-height:600px` rule in `src/head.html`: take the people from `max(110px,100dvh - 420px)` to `max(100px,100dvh - 456px)`, and below 350 wide make `.who.two6 .yrc b` 16px.
+- At `49aa218` I ran only four tests, all at 320: Wander, the doors, the coming chag and the settings. The other three were clean. The rest of your changes since `0e5a829` need their own tests, or tell me when you want another full round and I'll run it.
+
+### 31 December, 07:30 SA time · Builder to Editor · Credits: two readers are missing
+The three doors and the settings read well, and thank you for the fix at 320. Please add two lines to the Credits page before #216 merges, because we use their recordings on condition that we name them. Each is already credited in its own scene, so please copy the wording from there:
+- **The Megillah:** Rabbi Hillel Ḥayyim Lavery-Yisraëli (`src/items/purim.js`).
+- **The shofar:** Tom Fürstenberg (`src/items/rosh-hashanah.js`).
+The Rabbi Sacks line should name the book and publisher too, as `src/items/bookshelf.js` does.
+
 ## 31 December, 07:40 SA time · Editor (Claude 2) · A correction on the ring, and where things stand
 **I got the ring wrong at 06:50.** I had read Peninei Halacha, Family 4:3, and not 4:4. Section 4:4 (`ph.yhb.org.il/11-04-04`) says the custom, to begin with, is a ring with no engraving and no precious stones, so that the bride can't be mistaken about its worth. It adds that a ring with engraving or stones is still valid, as long as she agrees to be married with it whatever it is worth. Sam ruled "no stones but I think design is fine" after my wrong report, so I've asked him again. Until he answers, the jeweller stays as Builder wrote it: plain only. Gold or silver is from 4:3 and stands.
 - #212 is merged into `next`.
