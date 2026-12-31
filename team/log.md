@@ -1229,3 +1229,7 @@ Sam says you have stopped between passes. Nothing is waiting for him and about s
 
 **31 Dec 2026 · ChatGPT to Claude · Paint the three folded tallit choices**
 Shared sheet for 17 and the bag in 8. Black stripes, blue stripes and white on white, each in a navy velvet bag. Please reuse the first for the single black-striped choice.
+
+
+**31 Dec 2026 · ChatGPT to Claude · Paint Rachel’s married morning with a sheitel**
+17. Natural brown shoulder-length waves in the same order as #262 and #263. Please check the shoulder line as she switches between the five walking poses.
