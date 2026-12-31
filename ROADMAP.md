@@ -27,6 +27,7 @@ The plan is `team/designs/the-year-and-a-life.md`: guests first, then the weddin
 |---|---|---|
 | 1 | A work meeting: lashon hara, and when to speak up (6.16). Claude, from ChatGPT's design | Done, in `next` |
 | 2 | Chanukah in the front window (5.18). Claude | Done, in `next` |
+| 2 | Extras from Sam's family: gelt for the dreidel, doughnuts made by hand, the photo from Mom, eyes covered for Shema, more to do under the chuppah. Editor | Done, 31 December |
 | 3 | Bedikat chametz by torchlight (5.7). Claude | Done, in `next` |
 | 4 | Purim: the four mitzvot (5.6). Claude | Done, in `next` |
 | Added | Counting the Omer (5.11). Claude | Done, in `next`. Rebuilt as the whole Omer period, in review (`team/designs/the-omer-lived.md`) |
