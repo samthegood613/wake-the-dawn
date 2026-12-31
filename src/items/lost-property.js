@@ -5,6 +5,15 @@
    So the game says only this, and adds no other rules:
    - Devarim 22:1-3, "you may not ignore it" (לֹא תוּכַל לְהִתְעַלֵּם): returning it is a mitzvah, and I may not just walk past
    - Peninei Halacha, Likkutim II 4:5, "ודינה כדין אבדה שמצא, שאסור לו להשתמש בה, ועליו להכריז": I announce what I've found
+   Also two finds on foot, inside the chapters where I'm already walking (shabbat-day.js and yom-tov-kitchen.js).
+   Sam: "you can't carry the lost property on Shabbat but you can on Yom Tov if it's not Muktzeh." His rule is what's taught; the reasons are
+   Peninei Halacha's, in Hebrew:
+   - Shabbat 21:4, "אסור להוציא בשבת דברים וחפצים מרשות אחת לחברתה"; in the public street only "בתוך ד' אמותיו בלבד"
+   - Moadim 6:1, on Yom Tov carrying is allowed, "הותרה גם מלאכת 'הוצאה'", for what's needed for the day, not "דבר שאין בהם צורך להנאת יום טוב"
+   - Moadim 6:5, "אסרו חכמים לטלטל בשבת ויום טוב דברים שאינם ראויים לשימוש בימים אלו ואדם מַקצֶה (מפריש) אותם מדעתו" (muktzeh)
+   - Shabbat 23:5, "המניח כסף על שולחן... כיוון שהניח עליו כסף שהוא מוקצה" (money is muktzeh)
+   - Shabbat 22:11, "בשעת הצורך מותר להכריז על אבדה בשבת, גם אם היא מוקצה כארנק" (telling people; not built, a question for Sam)
+   Nothing is written or pinned until the holy day is over. These two finds keep nothing in dawn_lost
    One key, dawn_lost, holds {m or w: {k: the thing, st: bag, pinned, called or done, on: which road, at: when pinned, how: my reply}, last}.
    The things and the notice board are drawn here */
 
@@ -17,6 +26,9 @@ const L_ART={
  glasses:`<path d="M-70 12Q-72-38-30-42L40-42Q72-38 70 12Z" fill="#2f6b52"/><rect x="-70" y="6" width="140" height="52" rx="24" fill="#3d8566"/><ellipse cy="24" rx="58" ry="17" fill="#1f4636"/><g fill="#cfe6f2"><circle cx="-27" cy="12" r="22"/><circle cx="27" cy="12" r="22"/></g><g fill="none" stroke="#7a3b22" stroke-width="7"><circle cx="-27" cy="12" r="22"/><circle cx="27" cy="12" r="22"/><path d="M-6 8Q0 0 6 8M-49 8L-62-8M49 8L62-8"/></g><path d="M-38 6l10-10M16 6l10-10" fill="none" stroke="#fff" stroke-width="4"/>`,
  purse:`<path d="M-52-24Q-78 52-40 60L40 60Q78 52 52-24Z" fill="#9b5a2e"/><path d="M-50-14Q0 14 50-14" fill="none" stroke="#e8c79a" stroke-width="2.5" stroke-dasharray="6 6"/><path d="M-56-20Q-52-44 0-44Q52-44 56-20Q0-34-56-20Z" fill="#d9b45a"/><g fill="#f0d27e"><circle cx="-9" cy="-48" r="9"/><circle cx="9" cy="-48" r="9"/></g><circle cy="24" r="8" fill="#d9b45a"/>`};
 const lostArt=k=>`<g stroke="#2b1c10" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="4" cy="60" rx="70" ry="14" fill="#3a2417" opacity=".25" stroke="none"/>${L_ART[k]}</g>`;
+
+/* something lying on the pavement, as I walk by. The purse has its money showing */
+const lostLying=(k,x,y,s)=>`<g class="lying" data-k="${k}" transform="translate(${x} ${y}) scale(${s})">${lostArt(k)}${k==='purse'?'<g fill="#f0d27e" stroke="#2b1c10" stroke-width="3"><circle cx="64" cy="54" r="13"/><circle cx="86" cy="62" r="12"/><circle cx="50" cy="68" r="12"/></g>':''}</g>`;
 
 /* what it's called, and who it belongs to */
 const L_THINGS={
@@ -63,10 +75,12 @@ function lostBoard(k){const card=(x,y,w,h,r,t,c='#fdf7e8',g='')=>`<g transform="
  easel(900,1100,450,`<rect width="900" height="1100" fill="#efe0c2"/><rect y="930" width="900" height="170" fill="#a86f40"/><rect y="918" width="900" height="16" fill="#8a5a30"/><g transform="translate(0 ${innerHeight<640?210:70})"><rect x="180" y="130" width="540" height="760" rx="14" fill="#8a5a30" stroke="#43290f" stroke-width="5"/><rect x="204" y="154" width="492" height="712" fill="#c89a62"/><text x="450" y="212" text-anchor="middle" font-size="36" font-weight="700" fill="#43290f" font-family="Inter,sans-serif">Lost property</text>`
   +card(335,330,230,160,-3,['Lost','a blue scarf','Ask Dina'])+card(575,345,210,170,3,['Found','an umbrella','At the office'],'#f3e3b8')
   +(k?`<g class="lnd">${card(450,645,420,380,-1,['I found',L_THINGS[k].n.toLowerCase()],'#fff',`<g transform="translate(0 20) scale(1.05)">${lostArt(k)}</g><text y="132" text-anchor="middle" font-size="26" fill="#2b1c10" font-family="Inter,sans-serif">Message me</text><text y="168" text-anchor="middle" font-size="30" letter-spacing="3" fill="#2b1c10" font-family="Inter,sans-serif" aria-label="my number">••• ••• ••••</text>`)}</g>`:'')+'</g>');lookAt(450,580,800)}
+/* the notice going up: my find is on the board, and I pin it */
+function lostPin(k){lostBoard(k);return pickOne('I write what I found, and my number.','',[['ok','Pin it up',1]])}
 /* when I've come to shul with something in my bag. Returns what to say afterwards, if anything */
 async function lostNotice(gone){const u=lostU();if(!lostOn()||u.st!=='bag')return;const q=L_THINGS[u.k];let c=`${q.my[0].toUpperCase()+q.my.slice(1)} ${/s$/.test(q.my)?'are':'is'} in my bag. What do I put on the notice?`;
  lostBoard();for(;;){const a=await pickOne(c,'',[...Object.entries(L_THINGS).map(([k,t])=>[k,t.n]),['later','Not just now']]);if(gone())return;if(a==='later')return 'I’ll put the notice up another time. It’s safe in my bag.';if(a===u.k)break;A.no();c=`That isn’t what I found. I have ${q.my} in my bag.`}
- A.tick();lostBoard(u.k);await pickOne('I write what I found, and my number.','',[['ok','Pin it up',1]]);if(gone())return;
+ A.tick();await lostPin(u.k);if(gone())return;
  lostPut({...u,st:'pinned',at:Date.now()});A.good(3);return 'My notice is on the board. Now its owner can find me.'}
 
 /* ----- later: the owner writes ----- */

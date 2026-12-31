@@ -38,6 +38,7 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
   them=(k,x,y,H)=>{const[w,h]=META[k];return pic(k,x-H*w/h/2,y-H,H*w/h,H)},
   room=(k,n='',x='',z)=>{const Wd=ROOMS[k][1];easel(Wd,800,Wd/2,roomPic(k,n)+x);if(z){Z=z;shulFit()}$('#clk').textContent=clock()},
   dusk=a=>`<rect width="1200" height="800" fill="#141a45" opacity="${a}"/>`,
+  lost=()=>{easel(1190,898,595,`<image href="${IMG.street}" width="1190" height="898"/>`+me(470,880,430)+lostLying('toy',700,810,1.1));Z=[585,710,480];shulFit()},
   und=(t,sub,b)=>{const p=pickOne('','',b);if($('#panel .list')){$('#panel').insertAdjacentHTML('afterbegin',`<p class="und" role="status">${t}${sub?`<small>${sub}</small>`:''}</p>`);shulFit&&shulFit()}return p};
 
  /* ---- the morning ---- */
@@ -50,6 +51,9 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
  if(!door.belt){await shabKey(gone,'Time to go, and there’s no eruv.');if(gone())return}else put('blt',beltArt(1));
  await until('shab',door.found.length?'Last night something was still in my pocket, so I check before I open the door. What comes with me?':'Before I open the door. What comes with me?','',[['book','My siddur, in my hand'],['tissue','A tissue, in my pocket'],['worn','Only what I’m wearing']],'worn',{book:'There’s a siddur for me at shul. A book in my hand would be carried.',tissue:'Even a tissue in my pocket is carried, and there’s no eruv.'});if(gone())return;
  await okay('My clothes, and my belt with its key. Wearing isn’t carrying.',tal?'And my tallit, round my shoulders. I wear it, I don’t carry it.':'','Walk to shul');if(gone())return;
+ /* on the way: something lost. There's no eruv, so it waits until after Shabbat (lost-property.js; 21:4) */
+ await next(()=>{S.t=545;lost()});if(gone())return;
+ await until('shab','A child’s soft toy is lying on the pavement. Returning it is a mitzvah.','What do I do now?',[['carry','Pick it up and take it to shul'],['leave','Leave it, and come back after Shabbat']],'leave',{carry:'There’s no eruv here, so on Shabbat I don’t carry it in the street. It can wait where it is.'});if(gone())return;
  await next(()=>{S.t=560;shulView()});if(gone())return;
  await okay('Shul on Shabbat morning is fuller and slower than on a weekday. Nobody is looking at a watch.','','Daven');if(gone())return;
  await until('shab','In the Amidah, I reach the place where on a weekday I’d ask for things. Today I’d like to ask for a friend who’s ill.','',[['ask','Add my request here'],['seven','Say today’s Amidah as it is']],'seven',{ask:'Today’s Amidah has seven brachot and no requests. On Shabbat I don’t ask. I keep my friend in mind, and ask tomorrow.'});if(gone())return;
@@ -149,7 +153,12 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
  await okay('Melaveh Malkah. The last of the challah, and tea. Bread is best, and fruit would do.','I eat it slowly. It still tastes of Shabbat.','Fetch my phone');if(gone())return;
  await okay('I take my phone out of the drawer and switch it on. It buzzes for a long time, and there’s a message from my mum.','Imma: “Shavua tov, my darling. How was it?”','“It was a whole day.”');if(gone())return;
  await okay('I open my list for the week, and add one line.','“A new Havdalah candle. The Judaica shop.”','Good');if(gone())return;LS.set('need_hav_'+S.who,true);
- /* Sunday: the shop, because the candle is finished */
+ /* Sunday: back for the toy, and then the shop, because the candle is finished */
+ await next(()=>{S.t=645;lost()});if(gone())return;
+ await okay('It’s Sunday. The toy rabbit is still where I left it.','Shabbat is over, so I can take it to shul.','Pick it up');if(gone())return;
+ A.cloth();await next(()=>{S.t=650;lostBoard('toy')});if(gone())return;
+ await lostPin('toy');if(gone())return;A.good(3);
+ await okay('My notice is on the board. Now its owner can find me.','','Go on');if(gone())return;
  await next(()=>{S.t=660;view('town',450,'');lookAt(255,770,420)});if(gone())return;
  await okay('Sunday morning. The Judaica shop is open.','I came for a Havdalah candle, and I can look at everything else while I’m here.','Go in');if(gone())return;
  await judaica(gone,'hav');if(gone())return;
