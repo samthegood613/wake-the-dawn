@@ -33,6 +33,7 @@ def run(b,who,W,H):
         pg.click('[data-tea]');pg.wait_for_selector('#panel [data-r]');shots and sh('phone');pg.click(f'#panel [data-r="{rep}"]');pg.wait_for_selector('#panel [data-r=x]',state='visible');pg.wait_for_timeout(1500);pg.click('#panel [data-r=x]')
         pg.wait_for_selector('#panel [data-v=ok]');ok(('it’s still there' in cap())==bool(m.get('mez')),'the door: '+cap());sh('door');v('ok')
         if m.get('mez'):sh('touched');v('ok')
+        if who=='m':pg.wait_for_selector('#panel [data-v=ok]');ok('Leah and Josh' in cap(),'the friends: '+cap());sh('friends');v('ok')
         # challah
         pg.wait_for_selector('#panel [data-v=ok]');ok('take challah' in cap(),'the dough: '+cap());sh('dough');v('ok')
         pg.wait_for_selector('#panel [data-v=none]');sh('card');q('with','too little','1 kg');q('none','1.00 kg in the bowl','1 kg right')
@@ -85,14 +86,16 @@ def run(b,who,W,H):
         pg.wait_for_selector('#panel [data-on]');sh('end');t=pg.inner_text('#panel')
         ok(('Mincha' in t)==(who=='m'),'the end, Mincha: '+t);ok(('without a bracha' in t)!=br,'the end, challah: '+t);ok(('cheesecake' in t)==may,'the end, milk: '+t);return s
     pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('#who [data-yr]')
-    s=visit({'mez':1,'dv':'say','tea':'roo'},1,'roo','few',True,drag=True);ok('one box every day' in s,'she forgot what I shared: '+s)
+    s=visit({'mez':1,'dv':'say','tea':'roo'},1,'roo','few',True,drag=True);ok(('one box every day' in s)==(who=='w'),'what I shared: '+s)
     g=json.loads(pg.evaluate(f"localStorage.getItem('dawn_mem_{who}')"));ok(g=={'mez':1,'dv':'say','tea':'roo','fri':'few'},f'kept {g}')
     pg.click('#panel [data-on]');pg.wait_for_selector('[data-nx1]');ok(not pg.query_selector('[data-tea]'),'she asks twice')
     s=visit({'shop':1},0,'mint','ask',False,lunch=2,tips=2,dispose='burn',fam=3);ok('crackers' in s,'the food: '+s)
     s=visit({},0,'roo','food',False,lunch=3,tips=0,fam=5);ok('neighbours' in s,'nothing to remember: '+s);ok('help you' not in s,'told off')
     pg.click('#panel [data-b]');s=visit({},0,'roo','food',False,lunch=1,tips=1,told=3)
     # practice sees what the story remembers, and never writes there
-    pg.evaluate("w=>localStorage.setItem('dawn_mem_'+w,'{\"mez\":1}')",who);pg.click('#panel [data-b]');pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=day]');pg.click('[data-c1=tea]');pg.wait_for_selector('#panel [data-r]');pg.click('#panel [data-r="0"]');pg.wait_for_timeout(1600);pg.click('#panel [data-r=x]');pg.wait_for_selector('#panel [data-v=ok]');ok('still there' in cap(),'practice forgets: '+cap());v('ok');v('ok');pg.wait_for_selector('#panel [data-v=ok]');v('ok');pg.wait_for_selector('#panel [data-v=none]');pg.wait_for_timeout(300)
+    pg.evaluate("w=>localStorage.setItem('dawn_mem_'+w,'{\"mez\":1}')",who);pg.click('#panel [data-b]');pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=day]');pg.click('[data-c1=tea]');pg.wait_for_selector('#panel [data-r]');pg.click('#panel [data-r="0"]');pg.wait_for_timeout(1600);pg.click('#panel [data-r=x]');pg.wait_for_selector('#panel [data-v=ok]');ok('still there' in cap(),'practice forgets: '+cap());v('ok');v('ok');
+    if who=='m':v('ok')
+    pg.wait_for_selector('#panel [data-v=ok]');v('ok');pg.wait_for_selector('#panel [data-v=none]');pg.wait_for_timeout(300)
     ok(pg.evaluate(f"localStorage.getItem('dawn_mem_{who}')")=='{"mez":1}','practice changed what she remembers')
     print(f'{who} {W} {H} ERRORS',E);pg.close()
 with sync_playwright() as p:

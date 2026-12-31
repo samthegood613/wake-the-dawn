@@ -15,17 +15,21 @@ const KIPB=[B1,K1,['לְהַדְלִיק נֵר שֶׁל יוֹם הַכִּפּ
 const machzor=(c,he,en,src,b)=>new Promise(f=>{cap(c,'');panel(PAGE5(he,en,src)+`<button class="btn" data-n style="margin-top:10px">${b}</button>`,0);document.body.className='pan sh';shulFit();on('[data-n]',()=>{A.tick();$('#panel').innerHTML='';shulFit();f()})});
 const wordsOf=q=>[q.map(x=>x[0]).join(' '),q.map(x=>x[1]).join(' ')+'</p><p class="tr">'+q.map(x=>x[2]).join(' ')];
 function kippur(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='w',she=w?'she':'he',her=w?'her':'him';let q;
+ /* who I make peace with: Rachel with Noa, Daniel with Ezra */
+ const pal=w?'Noa':'Ezra',they=w?'she':'he',them=w?'her':'him';
  const fade=async(t,go)=>{$('#panel').innerHTML='';cap('','');$('#fade').style.opacity=1;await wait(700);if(gone())return;S.t=t;$('#clk').textContent=clock();go();$('#fade').style.opacity=0},
-  home=()=>{S.L=S.Ls=.9;easel(1200,800,330,roomPic('living','')+'<g id="kc"/>')},door=n=>{view('noadoor',450,`<g id="noa">${noaPic(n)}</g>`);lookAt(450,860,1000)},
+  home=()=>{S.L=S.Ls=.9;easel(1200,800,330,roomPic('living','')+'<g id="kc"/>')},palPic=n=>{if(w)return noaPic(n);const[a,b]=META['ez'+n];return pic('ez'+n,600-170*a/b,510,340*a/b,340)},
+  /* Noa at her door, Ezra at his gate */
+  door=n=>{if(w){view('noadoor',450,`<g id="noa">${noaPic(n)}</g>`);return lookAt(450,860,1000)}easel(1190,898,600,pic('street',0,0,1190,898)+'<ellipse cx="600" cy="848" rx="62" ry="9" fill="#3a2417" opacity=".25"/>'+`<g id="noa">${palPic(n)}</g>`);Z=[600,640,560];shulFit()},
   /* the light in the windows goes down through the day */
   shul5=(dark,up)=>{shulView();if(dark)$('#shul svg').insertAdjacentHTML('beforeend',`<rect x="-3000" y="-3000" width="9000" height="9000" fill="#0c1545" opacity="${dark}" pointer-events="none"/>`);if(up)standUp()};
  S.t=930;home();
- await until('kip','It’s the afternoon before Yom Kippur. I promised Noa I’d help put the chairs away after lunch on Rosh Hashanah, and I went home early.','What do I do about it?',shuffle([['go','Go and speak to her'],['pray','Ask Hashem to forgive me'],['all','Send everyone a message that says sorry']]),'go',{pray:'That comes after. First I make peace with Noa.',all:'That won’t tell Noa what I’m sorry for.'});if(gone())return;
+ await until('kip',`It’s the afternoon before Yom Kippur. I promised ${pal} I’d help put the chairs away after lunch on Rosh Hashanah, and I went home early.`,'What do I do about it?',shuffle([['go','Go and speak to '+them],['pray','Ask Hashem to forgive me'],['all','Send everyone a message that says sorry']]),'go',{pray:`That comes after. First I make peace with ${pal}.`,all:`That won’t tell ${pal} what I’m sorry for.`});if(gone())return;
  await fade(950,()=>door(1));if(gone())return;A.latch();
- await okay('Noa: “Hello! I thought you’d be getting ready.”','','I’m sorry I left you with all those chairs');if(gone())return;put('noa',noaPic(2));
- q=await pickOne('She thinks about it for a moment.','',[['ask','What happened after I left?'],['help','Next time I’ll stay until the end']]);if(gone())return;
- await okay(q==='ask'?'Noa: “It took ages, and I missed my lift. I was upset with you.”':'Noa: “Thank you. I missed my lift that day, and I was upset with you.”','',q==='ask'?'I didn’t know. Next time I’ll stay':'I didn’t know. I’m sorry');if(gone())return;put('noa',noaPic(3));
- await okay('Noa: “I’m glad you came to tell me. Now go and eat!”','','Go home and eat');if(gone())return;
+ await okay(pal+': “Hello! I thought you’d be getting ready.”','','I’m sorry I left you with all those chairs');if(gone())return;put('noa',palPic(2));
+ q=await pickOne((w?'She':'He')+' thinks about it for a moment.','',[['ask','What happened after I left?'],['help','Next time I’ll stay until the end']]);if(gone())return;
+ await okay(pal+(q==='ask'?': “It took ages, and I missed my lift. I was upset with you.”':': “Thank you. I missed my lift that day, and I was upset with you.”'),'',q==='ask'?'I didn’t know. Next time I’ll stay':'I didn’t know. I’m sorry');if(gone())return;put('noa',palPic(3));
+ await okay(pal+': “I’m glad you came to tell me. Now go and eat!”','','Go home and eat');if(gone())return;
  await fade(1030,home);if(gone())return;
  /* the meal before the fast: a happy one, with bread, and lighter food (Yamim Nora'im 5:9, 5:10, 7:8). Not the lonely meal before Tisha B'Av */
  await okay('I davened Mincha earlier, and said the confession then. Now it’s the last meal before the fast.','Eating well today is a mitzvah too.','Lay the table');if(gone())return;
@@ -58,7 +62,7 @@ function kippur(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='w
  S.t=1147;$('#clk').textContent=clock();shul5(.42,1);cap('It’s dark outside. Tekiah gedolah.','');if(!await blow('ged',gone,1))return;
  await okay('“Leshanah haba’ah biYerushalayim!” Next year in Jerusalem.','','Sit here a little longer');if(gone())return;shul5(.42);
  cap('','');await wait(2600);if(gone())return;
- yearEnd('After Yom Kippur',['I told Noa what I was sorry for, and I listened to her.','I heard Kol Nidrei, Yonah and Ne’ilah, and the last shofar.','Next time we put the chairs away, I’ll stay. And tonight I can start on the sukkah.'],'Go back to the day before',kippur)})()}
+ yearEnd('After Yom Kippur',[`I told ${pal} what I was sorry for, and I listened to ${them}.`,'I heard Kol Nidrei, Yonah and Ne’ilah, and the last shofar.','Next time we put the chairs away, I’ll stay. And tonight I can start on the sukkah.'],'Go back to the day before',kippur)})()}
 /* Yizkor. Sam: it's said on Yom Kippur, the second day of Shavuot, Shemini Atzeret and the last day of Pesach. In his community those whose parents
    are both living step outside. None of the prayer's words are here. to(t,fn) fades to a new picture; back puts me inside again */
 async function yizkor(k,to,gone,back){
