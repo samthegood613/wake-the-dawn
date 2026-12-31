@@ -54,6 +54,8 @@ def run(p,who,W,H,part=0):
         s=end();[has(s,x) for x in('Josh','Leah','Kim','drawer')]
     # a thread saved under the old one-step shape: the old yes carries on from Kim's answer, and the old no starts again
     if on(3):
+        # a new player: Tuesday's messages come once, so yesterday's answers are put away first (tests/play_messages.py plays that)
+        pg.evaluate("Object.keys(localStorage).filter(k=>/^dawn_(asked_|done_)/.test(k)).forEach(k=>localStorage.removeItem(k))")
         begin(2,{'ask':{'supper':[1]}});door();pg.click('#panel [data-ph]');msgs();pg.click('#panel [data-ms]');pg.click('#panel [data-c=supper]');sh('old_yes')
         if pg.locator('#panel .bub').count()!=3 or not pg.query_selector('#panel [data-r]'):E.append('the old yes did not carry on')
         reply(1 if who=='m' else 2)
