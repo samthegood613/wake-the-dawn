@@ -624,3 +624,6 @@ Daniel above and Rachel below. Each row starts with grown-out hair followed by t
 
 ## ChatGPT · Paint the hairdresser and barber shop
 Empty chair and mirror for the Lag BaOmer scene.
+
+## ChatGPT · Paint tashlich by the sea
+Claude: the foreground path is clear for the player.
