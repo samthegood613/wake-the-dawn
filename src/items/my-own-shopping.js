@@ -3,8 +3,27 @@ const MINE={
  apple:['Apples','ap0'],banana:['Bananas','ba0'],bagel:['Bagels','bagel'],dnut:['Doughnuts','dnut'],crack:['Crackers','p_crack',0],chee:['Cheese','p_chee',2],juice:['Grape juice','p_juice',1],sweet:['Sweets','p_sweet',3]};
 const bought=()=>LS.get('bought_'+S.who,[]);
 /* on the counter at home: x, height and where it stands in the kitchen painting */
-const PLACE={crack:[668,60,468],juice:[704,58,470],sweet:[734,44,472],chee:[795,26,480],banana:[848,22,482],bagel:[894,21,482],dnut:[938,22,482]};
-const unpacked=()=>bought().filter(k=>PLACE[k]).map(k=>{const[x,h,y]=PLACE[k],g=MINE[k][1],w=h*META[g][0]/META[g][1];return im(g,2533+x-w/2,y-h,w,h)}).join('');
+const PLACE={apple:[628,32,472],crack:[668,60,468],juice:[704,58,470],sweet:[734,44,472],chee:[795,26,480],banana:[848,22,482],bagel:[894,21,482],dnut:[938,22,482]};
+/* what I bought, I can eat. Every bracha is from Rabbi Melamed's Peninei Halacha, Berakhot. The sweets wait for Sam */
+const one=g=>[g,g,g];/* one painting, which gets smaller with each bite */
+Object.assign(FOOD,{
+ /* 6:10, a doughnut fried in deep oil is a cooked food: Mezonot and Al Hamichyah, even as a meal */
+ dnut:{b:'mezonot',a:'hamichyah',n:'a doughnut',m:'my doughnut',g:'That was a good doughnut',f:'doughnuts',p:'dnut',pics:one('dnut'),hz:900,why:'A doughnut is made from grain and fried in deep oil. Its bracha is Borei Minei Mezonot.',no:[['hamotzi','Hamotzi is for bread. A doughnut is fried in oil, so it isn’t bread.'],['haadamah','Grain grows from the ground, but food made from it has its own bracha.']]},
+ /* 6:2, crackers are pat haba'ah bekisnin: Mezonot and Al Hamichyah when I don't make a meal of them */
+ crack:{b:'mezonot',a:'hamichyah',n:'some crackers',m:'my crackers',g:'Those were good crackers',f:'crackers',p:'p_crack',pics:one('p_crack'),hz:2600,why:'Crackers are made from grain, and I’m having them as a snack. Their bracha is Borei Minei Mezonot.',no:[['hamotzi','Hamotzi is for bread. I’m only having a few crackers as a snack.'],['haadamah','Grain grows from the ground, but food made from it has its own bracha.']]},
+ /* 8:3, cheese is Shehakol. 10:4, Borei Nefashot afterwards */
+ chee:{b:'shehakol',n:'some cheese',m:'my cheese',g:'That was good cheese',f:'cheese',p:'p_chee',pics:one('p_chee'),hz:600,why:'Cheese is made from milk, and its bracha is Shehakol.',no:[['haetz','That one is for fruit that grows on trees.'],['hamotzi','Hamotzi is for bread.']]},
+ /* 7:6, grape juice is Hagafen, like wine. 7:3 and 10:2, Al Hagefen afterwards */
+ gjuice:{b:'hagafen',a:'algefen',n:'grape juice',m:'my grape juice',g:'That was good grape juice',f:'grape juice',p:'p_juice',pics:one('p_juice'),hz:420,drink:1,why:'Grape juice comes from the vine, like wine. Its bracha is Borei Pri Hagafen.',no:[['shehakol','Most juice is Shehakol. Grape juice is like wine, and has its own bracha.'],['haetz','Grapes are Ha’etz. Their juice has the same bracha as wine.']]}});
+/* 6:1, a bagel is baked dough, so it is bread: washing, Hamotzi and Birkat Hamazon */
+const BAGEL={k:'bagel',t:'A bagel',my:'My bagel',pics:one('bagel'),g:'That was a good bagel',no:'I’ve had enough bagel for now.'};
+/* which food each thing is, and what it's called before davening */
+const EATS={apple:['apple','An apple'],banana:['banana','A banana'],bagel:['bagel','A bagel'],dnut:['dnut','A doughnut'],crack:['crack','Crackers'],chee:['chee','Cheese'],juice:['gjuice','Grape juice']};
+const here=k=>bought().includes(k)&&!(EATS[k]&&(F().eaten||{})[EATS[k][0]]);
+const size=k=>{const[x,h,y]=PLACE[k],g=MINE[k][1];return[2533+x,y,h*META[g][0]/META[g][1],h,g]};
+const unpacked=()=>Object.keys(PLACE).filter(here).map(k=>{const[x,y,w,h,g]=size(k);return im(g,x-w/2,y-h,w,h)}).join('');
+/* each one can be tapped where it stands */
+Object.keys(EATS).forEach(k=>HS.push({id:'my_'+k,get x(){return size(k)[0]-24},get y(){return PLACE[k][2]-Math.max(PLACE[k][1],18)},w:44,get h(){return Math.max(PLACE[k][1],44)},get sx(){return size(k)[0]},n:'My '+MINE[k][0].toLowerCase(),if:()=>here(k),go:()=>F().davened?(k==='bagel'?bread(BAGEL):eat(EATS[k][0])):notYet(EATS[k][1])}));
 async function myShop(gone){
  const IN=[],choose=packets(gone),pos=[[372,968],[540,955],[452,985],[392,1008],[520,1002]],TH={crack:190,juice:190,chee:104,sweet:130,apple:96,banana:96,bagel:84,dnut:84},
   scene1=()=>view('aisle',450,`<g>${IN.map((k,i)=>{const[w,h]=META[MINE[k][1]],H=TH[k],W=H*w/h;return pic(MINE[k][1],pos[i][0]-W/2,pos[i][1]-H,W,H)}).join('')}${IN.length?pic('trol',250,790,...META.trol):''}</g>`);
