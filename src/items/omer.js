@@ -122,7 +122,7 @@ function omer(a){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who=
  o.rem=await pickOne('One day, and forty-eight to go. The first days of Pesach are over. How will I remember every evening?','',[['alarm','An alarm on my phone'],['card','A calendar by the kettle'],['noa',(W?'Noa':'Ezra')+' and I will remind each other']]);if(gone())return;
  /* the eighth: a question that's easy to answer too quickly (Zemanim 2:10) */
  await next(()=>home());if(gone())return;A.buzz();
- const say8=await chatWith('Ezra',['E','#7a4a2c','ezra'],'Quick question! Which day of the Omer is it tonight?',[{th:'I haven’t counted yet.',o:[['Tonight is eight days: one week and one day','Thanks! Going to count now.'],['Last night was seven','Clever! So tonight I know.'],['I’ll tell you in a minute','I’m waiting!']]}],'Put it away');if(gone())return;
+ const say8=await chatWith('Ezra',['E','#7a4a2c','ezra'],'Quick question! Which day of the Omer is it tonight?',[{th:'I haven’t counted yet.',o:[['Tonight is eight days: one week and one day','Thanks! Going to count now.'],['Last night was seven','Clever! So tonight I know.'],['I’ll tell you in a minute','No need, I’ve found it on the shul calendar. Thanks!']]}],'Put it away');if(gone())return;
  o.trap=/^Tonight/.test(say8);
  if(o.trap){await okay('Oh. I’ve just told Ezra the days and the weeks, so I’ve already counted.','I can’t say the bracha tonight any more. People often say last night’s number instead. Tomorrow I say the bracha as usual.','I’ll remember that')}
  else await night(8,1,'I work out the number in my head before I say the bracha.');if(gone())return;

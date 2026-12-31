@@ -47,6 +47,8 @@ def run(p,who,W,H,part=0):
         s=end();[has(s,x) for x in('Josh','Leah','Kim','drawer')]
     # saying no to supper is allowed, and closes the conversation
     if on(3):
+        # a new player: Tuesday's messages come once, so yesterday's answers are put away first (tests/play_messages.py plays that)
+        pg.evaluate("Object.keys(localStorage).filter(k=>/^dawn_(asked_|done_)/.test(k)).forEach(k=>localStorage.removeItem(k))")
         begin(2);door();pg.click('#panel [data-ph]');msgs();pg.click('#panel [data-ms]');pg.click('#panel [data-c=supper]');reply(2)
         if pg.query_selector('#panel [data-r]'):E.append('supper stayed open')
         if 'then decide' in pg.inner_text('#panel'):E.append('the last line shows after no')

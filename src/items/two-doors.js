@@ -68,8 +68,8 @@ function chapters(w=LS.get('chw','w'),tab=LS.get('cht','day')){if(!openAll()&&!b
  const seg=(a,v,l)=>`<div class="seg" role="group">${l.map(([k,t])=>`<button data-${a}="${k}" aria-pressed="${k===v}">${t}</button>`).join('')}</div>`;
  $('#who').innerHTML=seg('pw',w,[['m','As Daniel'],['w','As Rachel']])+seg('tb',tab,[['day','Everyday life'],['year','The Jewish year']])+(tab==='day'?`<div class="yr days" tabindex="0" role="region" aria-label="Everyday life">${DAILY.map(([h,l])=>`<p><b>${h}</b></p>${l.map(r=>row1(w==='m'&&r[0]==='dvar'?['dvar','A dvar Torah for Ezra',r[2],'ez1','50% 12%']:r)).join('')}`).join('')}</div>`:yearList())+(openAll()?'':'<button class="btn alt" data-all>I’ve played before</button>')+'<button class="btn alt" data-bk>Back</button>';{const a=$('#who [data-all]');if(a)a.onclick=()=>{A.on();A.tick();askAll(()=>chapters(w,tab))}}
  $$('#who [data-pw]').forEach(b=>b.onclick=()=>{A.on();A.tick();chapters(b.dataset.pw,tab);$(`#who [data-pw=${b.dataset.pw}]`).focus()});$$('#who [data-tb]').forEach(b=>b.onclick=()=>{A.on();A.tick();chapters(w,b.dataset.tb);$(`#who [data-tb=${b.dataset.tb}]`).focus()});
- $$('#who [data-y]').forEach(b=>b.onclick=()=>{A.on();A.tick();LS.pr=true;openYear(w,b.dataset.y)});$('#who [data-bk]').onclick=pickWho;
- $$('#who [data-c1]').forEach(b=>b.onclick=()=>{A.on();A.tick();LS.pr=true;/* practice always starts clean */['save5','msgs_'+w,'fund_'+w,'mz_'+w].forEach(k=>LS.set(k,null));DAILY.flatMap(q=>q[1]).find(q=>q[0]===b.dataset.c1)[5](w)});
+ $$('#who [data-y]').forEach(b=>b.onclick=()=>{A.on();A.tick();LS.pr=true;LS.ch=null;openYear(w,b.dataset.y)});$('#who [data-bk]').onclick=pickWho;
+ $$('#who [data-c1]').forEach(b=>b.onclick=()=>{A.on();A.tick();LS.pr=true;LS.ch=b.dataset.c1;/* practice always starts clean */['save5','msgs_'+w,'fund_'+w,'mz_'+w].forEach(k=>LS.set(k,null));DAILY.flatMap(q=>q[1]).find(q=>q[0]===b.dataset.c1)[5](w)});
  const l=$('#who [data-late]');if(l)l.onclick=()=>{A.on();shortMorning(w)}}
 /* out of a practice chapter, and back to the page it came from */
 function toChapters(){title();chapters()}
