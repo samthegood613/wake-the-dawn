@@ -3,3 +3,4 @@
 !originals/*.png
 __pycache__/
 index.html
+bf_*.html
