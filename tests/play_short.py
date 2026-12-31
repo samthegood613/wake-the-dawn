@@ -1,6 +1,7 @@
 """Run from the project root after bash build.sh."""
 from pathlib import Path
 from shutil import which
+import sys
 from playwright.sync_api import sync_playwright
 
 rows = ['Birchot HaTorah', 'Birchot HaShachar',
@@ -8,10 +9,20 @@ rows = ['Birchot HaTorah', 'Birchot HaShachar',
         'Brachot before Shema', 'Shema, all three paragraphs',
         'Shema, first verse', 'Emet Veyatziv', 'Amidah']
 columns = ['0123467', '013467', '01567', '1567', '567', '57']
+mins = [3, 3, 5, 4, 4, 1, 3, 6]
+lift = [29, 24, 16, 13, 10, 7]
 errors = []
+def args():
+    out = []
+    for a in sys.argv[1:]:
+        who, width, height = a.split(',')[:3]
+        out.append((who, int(width), int(height)))
+    return out or [('m',390,780), ('w',320,568), ('m',1280,800)]
+
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path=which('google-chrome') or which('chromium'))
-    for who, width, height in [('m',390,780), ('w',360,640), ('m',1280,800)]:
+    for who, width, height in args():
+        tef = who == 'm'
         pg = b.new_page(viewport=dict(width=width, height=height))
         pg.set_default_timeout(5000)
         pg.on('pageerror', lambda e: errors.append(str(e)))
@@ -27,30 +38,98 @@ with sync_playwright() as p:
         pg.click('[data-late]')
         pg.wait_for_timeout(400)
         shot('start')
+        def total():
+            return pg.inner_text('#late [data-total]')
+        def status():
+            return pg.inner_text('#late [role=status]')
+        def bar_in_view():
+            return pg.eval_on_selector('#late .tally','e=>{const r=e.getBoundingClientRect(),b=document.querySelector("#late").getBoundingClientRect();return r.top>=b.top-1&&r.bottom<=b.bottom}')
+        def plan(i):
+            out = [f'{rows[int(j)]} · {mins[int(j)]} min' for j in columns[i]]
+            if tef:
+                out.insert(sum(int(j) < 2 for j in columns[i]), 'Tefillin, on and off · 5 min')
+            return out
+        reasons = set()
         for i in (4,5,0,1,2,3):
+            have = lift[i] + (5 if tef else 0)
+            opening = pg.inner_text('#late .lift h2')
+            assert opening.endswith(f'I have {have} minutes.')
+            reasons.add(opening.split(' I have ')[0])
+            if i == 0:
+                assert 'flight' in opening
+                shot('flight')
             pg.click('[data-start]')
-            pg.click('[data-row="7"]')
+            assert f'I have: {have} minutes' in pg.inner_text('#late h2')
+            assert total() == ('My plan: 5 minutes' if tef else 'My plan: 0 minutes')
+            assert pg.locator('#late [data-tef]').count() == (1 if tef else 0)
+            assert pg.locator('#late .tefNote').count() == (1 if tef else 0)
+            if tef:
+                pg.click('[data-tef]')
+                assert pg.get_attribute('[data-tef]','aria-pressed') == 'true'
+                assert 'weekdays' in status()
+                assert total() == 'My plan: 5 minutes'
+                if i == 4:
+                    shot('tefillin')
+            # Too long: everything, with the whole Shema
+            for j in (0,1,2,3,5,4,6,7):
+                pg.click(f'[data-row="{j}"]')
+            assert pg.get_attribute('[data-row="5"]','aria-pressed') == 'false'
+            long = 28 + (5 if tef else 0)
+            assert total() == f'My plan: {long} minutes'
+            pg.click('[data-row="5"]')
+            assert pg.get_attribute('[data-row="4"]','aria-pressed') == 'false'
+            assert total() == f'My plan: {long-3} minutes'
+            pg.click('[data-row="4"]')
+            if i == 0:
+                # The longest band fits everything; leave one row out instead
+                pg.click('[data-row="0"]')
+            pg.click('[data-check]')
+            over = long - have
+            if over > 0:
+                assert f'{over} minute' in status() and 'longer than I have' in status()
+                pg.eval_on_selector('#late','e=>e.scrollTop=e.scrollHeight')
+                assert bar_in_view()
+                if i == 4:
+                    shot('toolong')
+                pg.eval_on_selector('#late','e=>e.scrollTop=0')
+            else:
+                assert 'look again' in status()
+                pg.click('[data-edit]')
+            for j in ((1,2,3,4,6) if i == 0 else (0,1,2,3,4,6)):
+                pg.click(f'[data-row="{j}"]')
+            assert status() == ''
             if i == 4:
                 shot('choose')
             pg.click('[data-check]')
-            assert 'look again' in pg.inner_text('#late [role=status]')
+            assert 'look again' in status()
             if i == 4:
                 shot('retry')
-            expected = [rows[int(j)] for j in columns[i]]
+            expected = plan(i)
             assert pg.locator('#late li').all_text_contents() == expected
             pg.click('[data-edit]')
             assert pg.get_attribute('[data-row="7"]','aria-pressed') == 'true'
             for j in columns[i][:-1]:
                 pg.click(f'[data-row="{j}"]')
+            sum_ = sum(mins[int(j)] for j in columns[i]) + (5 if tef else 0)
+            assert total() == f'My plan: {sum_} minutes' and sum_ <= have
+            if i == 1:
+                shot('checklist')
+                pg.eval_on_selector('#late','e=>e.scrollTop=e.scrollHeight')
+                assert bar_in_view()
+                shot('checklist-scrolled')
             pg.click('[data-check]')
             assert pg.locator('#late li').all_text_contents() == expected
             content = pg.inner_text('#late')
             assert ('within its time' in content) == (i >= 2)
             assert ('ask my Rabbi' in content) == (i > 0)
+            assert ('plus 5 for tefillin' in content) == tef
+            assert ('efillin' in content) == tef
+            assert f'My plan: {sum_} minutes' in content
             assert pg.eval_on_selector('#late','e=>e.scrollWidth<=e.clientWidth && e.getBoundingClientRect().bottom<=innerHeight-80')
             if i == 4:
                 shot('plan')
             pg.click('[data-replay]')
+        assert len(reasons) == 6
         pg.click('.lateExit')
         pg.click('[data-late]')
         pg.click('[data-last]')
