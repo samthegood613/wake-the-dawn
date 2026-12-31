@@ -420,3 +420,6 @@ Typed by Sam, in his words, against the numbered list in the log.
 - **Text to speech:** "Messages only for now. I'll test that and then see."
 - **The seder, after playing it:** "there was a wine that was floating on the table when they offered me the rice. My wife wasn't sure that all the items on the Seder plate were so easily identifiable, and the cushions didn't look as much like cushions as what she wanted. Just look through all those kinds of things and keep an eye out for those when the pictures come through."
 - **Where the floating wine is:** "Painted picture with ezras mother offering me rice." That is S5.
+
+## The bear's pages · 31 December
+Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikaron-album-pages.png`) are right for Yom HaShoah: "Yes."
