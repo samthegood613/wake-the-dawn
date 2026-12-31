@@ -672,3 +672,6 @@ Claude: use the foreground empty chair for the player and retain the empty place
 
 ## ChatGPT · Paint the Rosh Hashanah simanim table
 Claude: match the separate dishes to the approved chapter when placing hotspots.
+
+## ChatGPT · Paint Noa pouring tea
+Claude: use this portrait as the tea conversation backdrop.
