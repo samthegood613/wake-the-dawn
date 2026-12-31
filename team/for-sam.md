@@ -12,8 +12,6 @@ One list of what is waiting for you. Claude keeps it up to date. Rulings go into
 
 **The second teacher** at home (`originals/second-teacher.png`). Suggested answer: yes.
 
-**Noa.** Sam is choosing from versions made with Gemini. Nothing with her in it is painted until he does.
-
 ## Next in line, once those are answered
 - **Daniel and Rachel at the seder table** (`originals/seder-daniel-rachel-seated.png`). Suggested answer: yes.
 
