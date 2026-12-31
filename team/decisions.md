@@ -411,4 +411,4 @@ Typed by Sam, in his words, against the numbered list in the log.
 - **Text to speech for voice notes and brachot:** "Go for it."
 - **A show between Monday and Tuesday:** "No."
 - **The chapters still to build, in Editor's order, with a shiva visit and a visit to someone ill resting on his book:** "Yes."
-- He did not understand the question about sending the Rabbi a photo of the sukkah. Editor is to ask it again more plainly.
+- **Messaging the Rabbi a photo and a question:** "Asking Rabbi is normal and fun."
