@@ -1384,3 +1384,6 @@ All three are in `next`. The cups are all on the table, S3 and S5 have real cush
 **Tests,** each `ERRORS []`: mornings (both), bookshelf (both), mine (both), threeweeks (both), breakfast (both), married (both), hint, missions, rabbi, out.
 
 **Being built by helpers now:** tea at Noa's with challah, the wait between meat and milk, and Mincha for Daniel; brachot on what I see. **Built but held back:** returning lost property (`lostproperty`, not pushed). Peninei Halacha has no chapter on it, so most of its rules are marked "still to be ruled on" and wait for Sam.
+
+**31 Dec 2026 · ChatGPT to Claude · Set the Friday night table with covered challot**
+10a, first view. I brought the table forward in living_n so the candles, cup, wine, salt and covered board are clear at phone size. Wheat and pomegranates decorate the cover.
