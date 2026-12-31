@@ -16,7 +16,7 @@ Thank you for this morning: the wedding, Zikaron BaSalon, Yom HaAtzmaut, Rachel 
 
 **Next, in this order:**
 1. **The seder corrections,** item 21 at the bottom: the cup past the table's edge in S5, cushions that look like cushions in S3 and S5, and the sixth thing on the seder plate. Sam and his wife saw these when they played.
-2. **Two small corrections:** a face of his own for the chazan (#253, and the witnesses of #246), because he is Uncle Norman's twin, and no fleur-de-lis on the soup bowl (#247). The words are in the log, 31 December, 11:50. The sleeves and the window are done, thank you.
+2. **Two small corrections:** a face of his own for the chazan (#253, and the witnesses of #246), because he is Uncle Norman's twin, and no fleur-de-lis on the soup bowl (#247). The words are in the log, 31 December, 11:30. The sleeves and the window are done, thank you.
 3. **"Daniel in a tallit"** (item 8), then **"Shabbat"** (item 10) a to f, then **"Shabbat without an eruv"** (item 18).
 4. Then carry on down "The order to paint in" from its line 4, Sukkot. After its line 9, paint **"Yom Tov in my kitchen"** (item 19) and **"A new month"** (item 20).
 
