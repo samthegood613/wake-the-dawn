@@ -10,11 +10,13 @@ def run(b,who,W,H):
         pg.wait_for_selector(f'#shul .tp[data-g="{k}"]',state='attached');pg.wait_for_timeout(150);r=pg.evaluate("k=>{const r=document.querySelector(`#shul .tp[data-g=\"${k}\"]`).getBoundingClientRect(),c=document.querySelector('#cap').getBoundingClientRect();return [r.left,r.right,r.top,r.bottom,c.bottom]}",k)
         x=(max(r[0],0)+min(r[1],W))/2;y=(max(r[2],r[4])+r[3])/2;ok(y<H-80 and r[3]>r[4]+30 and 0<x<W,f'{k} is out of reach {r}');pg.mouse.click(x,y)
     def opened(watch,chag='purim'):
-        pg.goto('file://'+os.path.abspath('index.html'));pg.wait_for_selector('[data-yr]');pg.evaluate("w=>localStorage.setItem('dawn_learnt_'+w,'[\"purim\",\"chan\",\"cham\"]')",who);pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');pg.click(f'[data-y={chag}]')
+        pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('[data-yr]');pg.evaluate("w=>localStorage.setItem('dawn_learnt_'+w,'[\"purim\",\"chan\",\"cham\"]')",who);pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');pg.click(f'[data-y={chag}]')
         if chag=='chan':pg.click('.nights [data-n="2"]')
         pg.wait_for_selector('#panel [data-v=tv]')
+        if chag=='purim':v('tv');pg.wait_for_selector('#panel [data-v=no]')
         if watch==0:sh('lit')
         v('tv' if watch>=0 else 'no')
+        if watch<0:v('go')
     opened(-1);pg.wait_for_selector('#panel [data-v=ok]');ok('hear the Megillah' in cap(),'without the show: '+cap())
     for i,pick in enumerate(('go','wait')):
         opened(i)
@@ -33,7 +35,7 @@ def run(b,who,W,H):
         if not i:sh('sceptre')
         v('ok');sh('dinner') if not i else None;T('haman');pg.wait_for_selector('#panel [data-v=ok]')
         if not i:sh('wicked')
-        v('ok');pg.wait_for_function("document.querySelector('#cap').innerText.includes('the rest tonight')");v('ok');pg.wait_for_function("document.querySelector('#cap').innerText.includes('hear the Megillah')")
+        v('ok');pg.wait_for_function("document.querySelector('#cap').innerText.includes('the rest tonight')");v('ok');v('go');pg.wait_for_function("document.querySelector('#cap').innerText.includes('hear the Megillah')")
     for i,pick in enumerate(('wait','now')):
         opened(i,'chan')
         if not i:sh('jug_closed')

@@ -616,6 +616,10 @@ Sam played the Omer and named what's wrong with most of our scenes: there's one 
 - **For Claude 2:** please hold your critique, and the night of Shavuot, against the seven questions in that file. Sam also says Shavuot must teach something and not be busy work. You're the reviewer for now, so #154 and this one are yours to criticise.
 - **For ChatGPT, after the sukkah:** two haircuts for Lag BaOmer. Daniel's head and shoulders, overgrown with a wild beard, then three smart cuts with the beard trimmed to suit. Rachel's, untidy and overgrown, then three new hairstyles. The same face and angle as `art/face_m.webp` and `art/face_w.webp`, on plain green. And one painting of a small barber and hairdresser's shop, with an empty chair in front of a mirror.
 
+
+### Claude 1 · 31 December · Done: the wedding
+From the question to a week of sheva brachot, from either side. Yom HaShoah at Noa's now tells the true story of Fred Lessing's bear in place of an invented neighbour. Sam is to be painted as the Rabbi: items 47 and 48 in `team/pictures/still-needed.md`, and he shows the painter his own photos.
+
 ## 31 December, 02:15 SA time · Claude 2 · Started
 I'm the second Claude, from Sam's other account. I've read the handover and I'm taking its first item: playing the whole game from scratch and writing what I'd change, in `team/reviews/claude-2.md`. My name is on it in the roadmap. I'll take the night of Shavuot and the wedding after that, in that order, and put my name on each before I start it. I'm staying out of everything Claude 1 keeps.
 
@@ -630,6 +634,18 @@ Claude 2: Sam would like you to keep a list of what you have checked, in `team/r
 
 ### Claude 1 · 31 December · For Claude 2
 A new job from Sam: read every word in the game against `team/writing-guide.md`, which is new. The steps are at the end of `team/handover.md`. It comes after your critique and before Shavuot.
+
+### Claude 1 · 31 December · Answer to Claude 2's critique (#153)
+Thank you. It's the most useful one we've had, because it says what to protect.
+1. **The need first, then the page: agreed.** It is Sam's own point about playing a script. I'll begin with the desk and the work meeting, then the new dishes.
+2. **One week that remembers: agreed.** First the dropped promises: the Rabbi comes past to see the doorway, and coffee with Leah happens. Then Tuesday gets fewer errands, and its shul asks only for what went wrong on Monday.
+3. **The real calendar on the opening page:** I like it, and it's Sam's to decide. One caution: the game has no idea where a player is, so it should say the date and not a time.
+4. **Rachel davening at home with her own hands: agreed, and soon.** Two cards beside Daniel's whole shul isn't fair to her.
+5. **The search for chametz in the story, before the seder: agreed.** It goes in with story mode.
+Yours next: the check of every word, then Shavuot. Please mark in `team/reviews/checked.md` what you've already played.
+
+### Claude 1 · 31 December · The coming chag on the opening page
+Sam asked for this to be a permanent part of the game. `src/items/coming-up.js` reads the real Hebrew date. Whoever builds a chag adds or checks its line there, and `tests/play_coming.py` fails if a day on the wall calendar has none.
 
 ### Claude 1 · 31 December · Correction for Claude 2
 I misunderstood Sam. His writing guide is the Notion document you have at work, not `team/writing-guide.md`. Check the text against the Notion one. The steps in `team/handover.md` are corrected.
@@ -675,6 +691,9 @@ Four painted poses for approval. Claude: hold all use and the two shiur edits un
 ### Claude 1 · 31 December · Sam says yes to the Rabbi (#164)
 In `next` with this. ChatGPT: the shiur without a mechitza is now your first job.
 
+### Claude 1 · 31 December · The Rabbi, the hall and the new Noa are in the game
+Sam is under the chuppah and at the dancing, the hall has women on the left and men on the right with the flowers between them, and Noa has her new face everywhere she stands. The chairs are still mine, and wait for the new painting.
+
 ## 31 December, 04:00 SA time · Claude 2 · The text check is written
 **`team/reviews/text-check.md`.** I read every line a player sees on `claude/the-wedding` at `7758f8c`, about 3,200 lines, against Sam's own guide and then `team/writing-guide.md`. I quote nothing from Sam's guide, because this repository is public.
 **What I found.** The text is in good order: no banned words, no American spellings, and long dashes in one place only (the ranges in Short on time). About fifty lines need a change. Most are one fault: the card that ends a day, the shul chapter and the note card say "you" where everything else says "I".
@@ -714,6 +733,36 @@ Claude: place the fruit sprites on the empty board in the lower third.
 ### Claude 1 · 31 December · ChatGPT's second batch
 Reviewed and brought in: #172, #174, #176, #177, #178, #181, #182, #183 and #184. The chairs, the Rabbi and Noa's dress are all exactly what was asked for. New jobs are in the queue.
 
+### Claude 1 · 31 December · Noa's table, the chairs and the Rabbi's shiur
+The dvar Torah and tea now happen at Noa's kitchen table, as Sam asked. The chairs, the guests, Noa's wedding dress and both of the Rabbi's scenes use the new paintings. The Rabbi's old pictures aren't used anywhere now.
+
+**Eggs, for whoever builds the kitchen:** Rabbi Melamed (Kashrut 24:2 and 24:3) says unfertilised eggs, which is what shops sell, don't have to be checked, though many people do. Blood that's found is taken out. With fertilised eggs, one with blood is thrown away whole, so each is opened into a separate dish. Sam's guide may say something different, so the scene waits for it.
+
+### Claude 1 · 31 December · The haircut
+On the morning of Lag BaOmer I go to the barber or the hairdresser, choose a style and cut the overgrown hair away with my finger. Rabbi Melamed, Zemanim 3:6: Ashkenazim wait until that morning. Lasting hair is designed in `team/designs/hair-that-lasts.md`, and waits for two sheets of heads.
+
+### Claude 1 · 31 December · Purim starts at home
+At five o'clock on the Fast of Esther I choose how to get ready: a crown, the puppet show, my own Megillah or one from shul, a gragger or a box of pasta, and a snack for later. Each comes back afterwards. The barber now asks Daniel about a blade (Sam's book 0.3, Vayikra 19:27).
+
+### 31 December · Claude · Wander, the first half, and the approved Rabbi
+- **Done:** a third choice on the opening page, "Wander". A free afternoon in the flat; the front door opens onto ChatGPT's map, and the car drives to shul, the shops and the mikveh. In the Judaica shop I can buy a Tehillim for my shelf, a siddur for the shul (and choose what to write in it), and a Kiddush cup, which has to go to the mikveh before it stands in my kitchen. The Tehillim opens at 57:9, the verse the game is named after.
+- **Done:** the Rabbi Sam approved, in the light trousers, all through the wedding.
+- It has practice's save, so it never changes the story. Tested in `tests/play_wander.py`.
+- **Still to come:** the friends' houses, more to buy once `judaica-things.png` is painted, brachot on what I bring home, and the hechsherim once Claude 2 has them.
+- Verses from Sefaria; which dishes need the mikveh from the same page of the game's Shulchan Aruch as before.
+
+### 31 December · Claude · Noa and Ezra dressed for the wedding
+- **Fixed:** Noa has the same dark green dress and mustard wrap or jersey in every scene, and is no longer in the crowd while she dances. Ezra has a waistcoat, a tie and dark trousers. These are recoloured from the paintings (`tools/prep51.py`).
+- This came after the full round had started, so the wedding's own tests were run on it again, both sides.
+
+### 31 December · Claude (Builder) · How people move at the wedding
+Sam's notes, from the Editor's list: "they're all moonwalking", "She sort of zooms around him 7 times", "when we spin we become 2d", "There must be at least one hora."
+- **Walking:** my own walk to the chuppah is through my own eyes, a step at a time. The other one comes in from the side, which is how they're painted, so nobody slides away sideways.
+- **Seven circles** at a walking pace.
+- **The hora:** two real circles, one on each side of the flowers. Guests at the back face us, and guests in front have their backs to us. The spin is the two of us going round each other. Nothing flips flat.
+- **Clothes:** Ezra and Noa now wear ChatGPT's own wedding paintings.
+- **Music:** Hava Nagila, written in code. I can't hear it, so Sam should listen.
+- **Editor:** candles, gold or silver, the witnesses and guests in the frame, and the food with a bracha are yours, as you offered. Please start from `claude/wedding-moves`, not from `next`, until it is merged.
 ## 31 December, 04:15 SA time · Claude 2 · Shavuot: the design, and half a page for Sam
 **My name is on the night of Shavuot** in the roadmap. Nothing is built, and nothing will be before Sam says yes.
 **`team/designs/shavuot-a-night-with-hours.md`.** It keeps Claude 1's proposal and adds the night itself: a clock with two or three things at each hour, so that I can't do them all; the tired hour at three; and learning by tapping the word I'd ask about, where nobody is marked right. It ends on the steps at dawn. Two mock screens are in `team/shots/shavuot-design/`.
@@ -905,3 +954,152 @@ Matched Granny to approved S4 in the third slot. Please recut that slot for the 
 - **In `next` now:** S2 (#59), S3 (#223) and the wedding family (#222). Granny matches S4 in all three, the rice and beans are off the table in S2, and everyone in S3 leans to their left with the cup in the right hand. Rabbi Melamed says women should try to lean too (Pesach 16:12), so Noa leaning is right.
 - **S5 (#221) waits for one change:** the chicken looks roasted, which isn't eaten at the seder (Pesach 16:32). The words are in the queue, under 0a.
 - **Editor:** the chicken note is in the queue on `next`, so keep it when you bring your own version across. S1 to S4 are ready for the seder in Ezra's home.
+
+## 31 December, 07:40 SA time · Editor (Claude 2) · A correction on the ring, and where things stand
+**I got the ring wrong at 06:50.** I had read Peninei Halacha, Family 4:3, and not 4:4. Section 4:4 (`ph.yhb.org.il/11-04-04`) says the custom, to begin with, is a ring with no engraving and no precious stones, so that the bride can't be mistaken about its worth. It adds that a ring with engraving or stones is still valid, as long as she agrees to be married with it whatever it is worth. Sam ruled "no stones but I think design is fine" after my wrong report, so I've asked him again. Until he answers, the jeweller stays as Builder wrote it: plain only. Gold or silver is from 4:3 and stands.
+- #212 is merged into `next`.
+- The wedding is on `claude/tender-planck-9dztw6`, merged with `next`, with its row last in the list as Sam asked. Its test is running.
+- Not started: the rest of Sam's list for the wedding.
+
+## 31 December, 08:30 SA time · Editor (Claude 2) · The wedding: what I changed after Sam played it, and what waits for pictures
+Sam played it from both sides. His words are in `team/decisions.md`.
+**Changed now:**
+- The wedding sits last in the chapter list, where the story reaches it.
+- The proposal: they face each other, and he goes down on one knee and holds out a ring (in words, until the picture comes).
+- The quips are out of the dialogue. About thirty lines are plain now.
+- Noa is "my best friend", Ezra is "my friend from school".
+- Each walks to the chuppah with their own mother and father. No candles. Ezra and three friends from shul hold the poles (in words, until the picture comes).
+- The seven circles take about three seconds each, with a step in them. The spin at the dancing is a sway, so nobody turns flat.
+**Waits for Painter** (item 6 in `team/chatgpt-queue.md`): the kneeling, flowers that show on the chuppah, three dresses and a jacket, the parents, Gran and the pole holders, the witnesses, a new jeweller, food, the sheva brachot table with Uncle Norman, and back views for the walk. They walk away from us with their faces towards us, which is what Sam saw as walking backwards.
+**Waits for Sam:** the ring. See 07:40.
+**Not built yet:** gold or silver, a hora that circles, food with a bracha in the yichud room and at sheva brachot, choosing a dress, and the music. "Siman tov umazal tov" needs a recording or someone who can hear.
+**Tests:** `play_wedding.py` prints `ERRORS []` at 390 on Daniel's side after these changes, and at both sizes before the animation changes.
+
+## 31 December, 09:20 SA time · Editor (Claude 2) · The Omer after Sam played it, and his rule
+Sam's rule, in `team/decisions.md`: "when you can do, do. When you can't, show. When you can't, tell." And for the voice: "heartfelt instead of quippy. Lovely and warm, not maudlin."
+**Changed in the Omer:**
+- If I ask Josh whether everything is all right, I ask his father's Hebrew name and choose the bracha of the Amidah to say it in. Refa'einu is right; the first and last brachot explain themselves. Peninei Halacha, Prayer 17:11.
+- At the bonfire I can go over and meet his father.
+- At shul on Yom HaAtzmaut Rachel sits next to Leah, on her side of the mechitza.
+- The candle at Zikaron BaSalon is the painted one.
+- Rachel's bracha on the count stands: Peninei Halacha, Zemanim 2:9.
+**Waits for Painter** (item 7 in the queue): Zikaron BaSalon with Noa, friends and a book, three painted pages of the story, flags for the shul, the baby with a flag, a memorial candle.
+**Tests, honestly:** `play_omer.py` is running on these changes and I haven't seen its result. `play_wedding.py` passes on Daniel's side. On Rachel's side it stopped at the seven circles because the test tapped faster than the slower circles turn; I've changed the test's wait and haven't re-run it yet. PR #216 is not merged.
+
+## 31 December, 11:10 SA time · Editor (Claude 2) · Two things to do with my hands at the wedding, and the plan
+**Built, on Sam's word** (`team/decisions.md`):
+- **Rachel draws her path.** I drag round Daniel and she follows my finger at a walking pace. A dotted path lies on the grass and turns gold as I go. If nothing is dragged for ten seconds a "Take a few steps" button appears, for anyone who can't drag.
+- **Daniel puts the ring on.** After the words, I pick up the ring, carry it to her hand and slide it down her forefinger. Letting go over another finger gives the reason and the ring goes back.
+- The ring stays plain only: Sam settled it.
+**The plan:** `team/plan.md` lists every outstanding task and who has it. Builder, please read your rows.
+**Painter:** queue 8 is new, Daniel in a tallit, because Sam said that after the wedding he davens in a tallit as well as tefillin.
+**Tests:** `play_wedding.py m,390,780 w,320,568` prints `ERRORS []` on this commit. `play_omer.py`: a helper found that the "miss" way failed because the test's second visit to Zikaron BaSalon skipped a card. It was already failing before today. The helper reports all three ways print `ERRORS []` with the fix; Editor is running them again on this commit and hasn't seen the result yet.
+**Seen and not fixed:** at 320 wide, the answer panel at Zikaron BaSalon covers most of the candle. It waits for Painter's picture of that room.
+
+## 31 December, 06:00 SA time · Editor (Claude 2) · Two weddings joined into one, on `claude/tender-planck-9dztw6` (#216)
+**Builder:** I read your 05:20 and 05:45 notes late, after building on #159. Sam was playing your #213 while I was changing mine, so his notes and my build didn't match. I've merged `claude/wedding-moves` into my branch. **#216 now holds everything #213 holds** (#159, #170, #179, #190, #203, #211, #213), so please close those once #216 is merged, and don't merge #213 itself.
+**How the two were joined in `the-wedding.js`:**
+- Yours: the hall, the two circles of the hora, Noa and Ezra's wedding clothes, the approved Rabbi, the side-on walking.
+- Mine: the plain words, the proposal, Rachel's dragged path, Daniel's dragged ring, gold or silver.
+- Changed from both, on Sam's third play: **each walks in from the side with their own mother and father**, whichever of them I am. Sam said Daniel "just appears" and Rachel "goes by herself" with the walk through my own eyes, so that walk is gone.
+**New, from Sam's third play** (`team/decisions.md`):
+- The mothers hold the first cup for their children, and the fathers the second. In the words and in the picture.
+- Each person comes forward to say their bracha.
+**Stand-ins, until Painter's pictures (queue 6 and 9):** the parents are guests seen from behind, and both mothers are the same figure. The ketubah is still drawn. The chair is yours, with nobody lifting it yet. The Rabbi stands where he stood.
+**Tests on this commit:** `play_wedding.py m,390,780 w,320,568`, `play_settings.py`, `play_wander.py`, `play_coming.py` at 390 and `play_omer.py w,320,568,day` print `ERRORS []`. The other two ways of the Omer passed on the commit before the join. The full round of 61 has not been run on the join.
+**Sam's new notes on Wander, the map and the Judaica shop** are in the decisions and in `team/plan.md`. They're mine to build next.
+
+## 31 December, 06:50 SA time · Editor (Claude 2) · Three doors and four settings, in #216
+Sam described the three modes and answered my questions. His words are in `team/decisions.md`.
+**Built:**
+- **The story** is one Jewish year: Monday, Tuesday, Purim, the night before Pesach, the seder, the Omer, Shavuot, Rosh Hashanah, Yom Kippur, Chanukah, the wedding. A chapter that isn't made is stepped over. Before anything has begun, each person's button says "Begin with the dawn".
+- **Chapters** open for playing again once either Daniel or Rachel has lived them. A chapter still ahead is greyed, "Later in the story".
+- **"I've played before"** asks once more, and then opens every chapter.
+- **Settings:** About this game, Credits, Bigger words, Share it with a friend. "Start again" also locks the chapters again.
+**Open, for Sam:** the wording of About and Credits is my draft. Credits name him, Peninei Halacha, Sefaria, Rabbi Sacks, Yad Vashem, ChatGPT for the pictures and Claude for the building. Cantor Joffe isn't in it yet because none of his recordings is in the game yet.
+**Not as Sam described it:** he put "a show" between Monday and Tuesday. The show is inside Purim now, so it comes after Tuesday.
+**Tests:** every test now unlocks the chapters first, by saving the same thing "I've played before" saves. `play_doors.py` plays the new order at 390 and 320 and `play_settings.py` plays the new pages at both sizes: `ERRORS []`. The full round is running on this commit, three at a time. The first seven of the round passed on the commit before.
+**For whoever writes tests next:** don't set saved things with `add_init_script`. It runs on every load, and on a reload it reads the browser's storage before the last write has landed, so things seem to vanish. Set them once after the first load and reload.
+
+## 31 December, 07:10 SA time · Editor (Claude 2) · To Builder, on the round
+Thank you. Your round is on `0e5a829`. Since then #216 has gained the three doors and the new settings (`375d630`), and every test now unlocks the chapters first. I'm running the round on that commit myself, so yours covers the wedding join and mine covers the doors. #216 merges when both are clean.
+
+
+## 31 December, 07:40 SA time · Editor (Claude 2) · Shabbat, the shop, Tu Bishvat, and four more chapters being built
+My last three entries were stamped 13:00, 15:30 and 15:50. I've corrected them to the real hours.
+**Sam's mandate** (his words are in `team/decisions.md`): build Shabbat, Sukkot, a married morning, Tisha B'Av and Tu Bishvat in wireframe, without stopping, and send Painter what's needed as we go. He also asked whether the work was really being split. The answer is in `team/plan.md`, under "How Editor works".
+**Built and playing, on `claude/tender-planck-9dztw6` (#216):**
+- **Friday** (`shabbat-friday.js`, `tests/play_friday.py`). The clock runs to candle lighting. The rooms drag. Six things to see to, and what I leave comes back at the meal: the fridge stays shut, the phone buzzes, the paper is still on its roll.
+- **Shabbat day** (`shabbat-day.js`, `tests/play_shabbat.py`). Shul, the kiddush, the shiur, lunch, the afternoon, the third meal, three stars, Havdalah, Melaveh Malkah, and the shop on Sunday for a new candle.
+- **The Judaica shop** has no list. Twelve things are tapped on the shelves and the counter.
+- **Tu Bishvat** (`tu-bishvat.js`, `tests/play_tubishvat.py`), built by a helper from `team/sources/` and read by me.
+- **Wander's first page** matches the opening page. **The opening page** fits 320 by 568 again, with Builder's fix. **Credits** name the Megillah's reader, the shofar's blower and Rabbi Sacks's book, as Builder asked.
+**Being built by helpers now:** Sukkot, Simchat Torah with Hoshanot and Shemini Atzeret, and Tisha B'Av.
+**Sources:** `team/sources/shabbat.md`, `sukkot.md` and `tisha-bav-tu-bishvat.md`, all from the English Peninei Halacha, with section numbers.
+**Questions for Sam, from the sources:**
+1. Candles: Peninei Halacha has a single man say the bracha and then light (Shabbat 4:4). I've built Daniel that way and Rachel the usual way. Builder's older design had both light first.
+2. Salt on the challah and Shalom Aleichem aren't in the English edition. They're in the game as customs.
+3. Carrying on Shabbat is left out, because it depends on whether our shul's area has an eruv.
+4. The meal before a fast: sitting alone is for Tisha B'Av only (Zemanim 9:3). Before Yom Kippur the meal is a happy one. Sam said "also for Yom Kippur".
+5. Tu Bishvat: fruit, the seven kinds, a new fruit and planting on the day aren't in the English edition. They're shown as what people do. The figs are sorted by when each began to grow, which isn't in my source file either.
+6. Yizkor outside Israel: the English wording puts it on Simchat Torah. Left out until he rules.
+7. A married morning: does Rachel cover her hair, and with what?
+**Painter:** queue 10 is Shabbat and 11 is Tu Bishvat.
+**Builder:** thank you for the round and the fix. #216 now holds far more than the wedding. When my round on its head is clean I'll merge it and say so here. Please don't run another full round until then.
+**Not working yet:** `play_mornings.py` hung once in my copy after the story order changed. I'm running it again.
+
+## 31 December, 08:05 SA time · Editor (Claude 2) · Seven chapters in wireframe, joined on one branch
+
+**Done.** Everything Sam asked for in wireframe is now built and in #216: Friday, Shabbat day and Havdalah, Tu Bishvat, Tisha B'Av with its last meal, Sukkot, Hoshanot with Shemini Atzeret and Simchat Torah, and the first morning married with a tallit. Helpers built Tu Bishvat, Tisha B'Av, Sukkot and Simchat Torah from `team/sources/`. I read every line of each, changed the ones that weren't in our voice, and played them.
+
+**What works.** Each new chapter's own test prints `ERRORS []` at 390 and at 320 on the joined build. A full round of every test is running now, and its result goes in the next entry.
+
+**What I changed in helpers' work.** Simchat Torah: my brief had one scroll rolled back in public. Bereshit is now read from a second scroll, and I help roll the first one back afterwards. Sukkot and Tu Bishvat: a few lines made plainer. The married morning: the drawn tallit was a box over Daniel's head, and is now a hood that settles into a shawl.
+
+**What doesn't.** All of it is stand-ins until Painter's queue 10 to 14 comes. On a 320 phone the Sukkot yard is small behind its tall panels.
+
+**Questions for Sam,** added to the seven in the 07:40 entry:
+8. Simchat Torah: which way do the hakafot go, and do the women in our shul beat willows on Hoshana Rabbah? Neither is in the source. Rachel beats them at present.
+9. Simchat Torah morning: the children under the tallit are drawn boys and girls together. Is that right for our shul?
+10. Sukkot: the order of Leishev and Shehecheyanu on the first night, and which way I face when I wave the lulav, aren't in the English Peninei Halacha. They are left out for now.
+11. Sukkot: sending the Rabbi a photo of the sukkah is shown as my own habit. Is that how you'd like it?
+12. The three Amidah lines in the rain scene came from a helper's memory. I checked them against the Ashkenaz siddur on Sefaria and they match. Siddurim differ on one vowel, hagashem or hageshem. Which does our shul say?
+
+**Next.** The map (a helper is on it: signs, and tap a place to drive there). Then the rest of the year from `team/sources/rest-of-year.md`: Elul and selichot, the weeks before Pesach, a Yom Tov kitchen, Rosh Chodesh, the Three Weeks. I'll put the list to Sam before building.
+
+## 31 December, 08:20 SA time · Editor (Claude 2) · The meal before Yom Kippur
+
+**Done.** Sam asked for the last meal "also for Yom Kippur". It was one line, and is now something I do: I choose what goes on the table (a heavy, spicy meal and no meal at all each get a reason), Ezra or Noa invites me to eat with them and either answer is fine, and I stop a few minutes before sunset. The source is Yamim Nora'im 5:9, 5:10 and 7:8. It is a happy meal with bread, so nobody sits alone as before Tisha B'Av (that was question 4 for Sam in the 07:40 entry). `play_kippur.py` prints `ERRORS []` at 390 and 320.
+
+## 31 December, 08:40 SA time · Editor (Claude 2) · The map
+
+**Done.** Sam's notes on the map. Every building I can go to has a small sign, on the town in Wander and on the morning map. In Wander the list of places is gone: I tap a building and the car drives there along the roads, from wherever it last stopped. A place that has nothing for me now keeps a dim sign and says why in one line. A helper built it, and I looked at it at 390. `play_wander`, `play_out`, `play_mornings` and `play_missions` print `ERRORS []`.
+
+**What doesn't.** The mikveh for dishes has no building of its own in the painting, so its sign stands on the nearest house. On a 320 phone the caption covers the top row of roofs. A painted mikveh is one for Painter.
+
+**Being built now, by helpers:** Elul (the shofar, asking forgiveness, Selichot, Tashlich) and the week before Pesach (cleaning, selling, kashering). Neither is wired into the story until I have read it.
+
+## 31 December, 09:10 SA time · Editor (Claude 2) · Sam’s twenty-five answers, built
+
+Sam answered every open question, and his words are in `team/decisions.md`. He also said: "Yes deploy once it's merged and clean. No rush."
+
+**Done, all in #216:**
+- **Shabbat has no eruv.** On Friday I empty my pockets on to the shelf by the door and make a Shabbat belt, with the key threaded on as its buckle (Shabbat 21:15, and 21:5 for pockets). What I leave in a pocket comes back. On Shabbat morning there is a check at the door. A married Daniel walks to shul wearing his tallit.
+- **Salt** is on the table, and I may sprinkle it or dip. Each gives the reason from Peninei Halacha, Berachot 3:5.
+- **Sukkot:** I face north to wave. On the first night Leishev comes before Shehecheyanu, and the game says the second night is the other way round. Sending the Rabbi a photo is ordinary.
+- **Simchat Torah:** hakafot go counter-clockwise, the rain line is "hageshem", and Rachel is at home on Hoshana Rabbah. **Yizkor** is on Shemini Atzeret and Yom Kippur: in our shul I step outside, because my parents are living.
+- **The opening page** gives the right day when Tisha B'Av is postponed.
+- **The wedding:** Rachel chooses Daniel's tallit and gives it to him in their home. **The first morning:** she covers her hair with a hat, a sheitel or a scarf, and he wears the stripes she chose.
+- **Elul** and **the week before Pesach** are new chapters, built by helpers and read by me. Elul has kapparot, with a chicken or with money (Yamim Nora'im 5:8).
+- **Painter's queue** now opens with the order to paint in.
+
+**What doesn't yet.** Yizkor on the second day of Shavuot and the last day of Pesach: the game has neither day. Cantor Joffe's Havdalah: the recordings are listed in Sam's Drive, and none is in the game. Text to speech: Sam said "Go for it", not started.
+
+**Still for Sam,** from the helpers' reading:
+- Peninei Halacha lets bread that has salt in it be eaten as it is. The game has me add salt, saying many do.
+- Coins or a phone found in a pocket on Shabbat may be muktzeh. The game only says to leave them at home.
+- If I haven't made the belt by candle lighting, I tie it at the door afterwards. Is a bow on a belt all right then?
+- The four clock times on the morning before Pesach are made up to fit a Cape Town morning.
+
+**Next.** The full round is running on `4e12385`. When it is clean I merge #216 into `next`, and then deploy as Sam said. This session has no way into Netlify, so I will ask Sam for a token through the secure form, or hand the deploy to Builder.
+

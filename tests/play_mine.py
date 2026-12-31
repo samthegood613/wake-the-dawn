@@ -6,7 +6,7 @@ def run(p,who,W,H):
     def sh(k):
         pg.wait_for_timeout(500);n[0]+=1;pg.screenshot(path=f'mine_{who}{W}_{n[0]:02d}_{k}.png');o=pg.evaluate("()=>[document.querySelector('#panel').getBoundingClientRect().bottom,innerHeight,document.querySelector('#panel').getBoundingClientRect().top,document.querySelector('#cap').getBoundingClientRect().bottom]")
         if pg.query_selector('#panel > *') and (o[0]>o[1]-76 or o[2]<o[3]-2):E.append(k+' does not fit '+str(o))
-    pg.goto('file://'+os.path.abspath('index.html'));pg.wait_for_selector('[data-yr]');pg.evaluate(f"localStorage.setItem('dawn_learnt_{who}','[\"shop\"]');localStorage.setItem('dawn_chw','\"{who}\"')");pg.reload();pg.wait_for_timeout(900);pg.click('[data-yr]');pg.click('[data-c1=mine]')
+    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('[data-yr]');pg.evaluate(f"localStorage.setItem('dawn_learnt_{who}','[\"shop\"]');localStorage.setItem('dawn_chw','\"{who}\"')");pg.reload();pg.wait_for_timeout(900);pg.click('[data-yr]');pg.click('[data-c1=mine]')
     pg.wait_for_selector('#shul .tp[aria-label="The shops"]',state='attached',timeout=30000);pg.wait_for_timeout(500);pg.locator('#shul .tp[aria-label="The shops"]').dispatch_event('click')
     pg.wait_for_selector('.mys',timeout=60000);sh('list')
     if pg.query_selector('[data-pay]'):E.append('can pay for nothing')

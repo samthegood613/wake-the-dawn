@@ -29,3 +29,6 @@ One list of what is waiting for you. Claude keeps it up to date. Rulings go into
 2. **Which part of the Omer do Daniel and Rachel keep?** Suggested: the first part, until Lag BaOmer.
 3. **The ceremony has six flames and names, and no memorial prayer,** because Rabbi Melamed says those don't belong in Nissan (Zemanim 4:14). Suggested: leave it like that.
 4. **Three seder tables:** answered. Yes, and in free play I choose one table each time.
+
+- **The wedding (31 December):** are you happy with the wedding clothes and rings as painted? Suggested: yes.
+- **Yom HaShoah:** are the words of Fred Lessing's story right? Suggested: yes.

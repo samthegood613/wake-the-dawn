@@ -210,8 +210,22 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 - **Yom HaShoah:** a real person's story. "Use the Yad Vashem website or USHMM to source."
 - **A test address on GitHub Pages** for Sam's family, with each tested version. This isn't the live site, which still waits for Sam's word.
 
+## The wedding, the flat and the Rabbi · 31 December
+- "Next real priority for the kids is the wedding, they're desperate to see that."
+- "Give the dude a pocket square, draw on my fashion style."
+- "I'm thinking to make myself the Rabbi, for the wedding as well as the teaching. I think it's less a vanity and more a signature, like Rabbi alkabetz and lecha dodi." His photos aren't in this repository, because it is public. He gives them to the painter himself.
+- "Should Daniel and Rachel have different apartments? For continuity and story yes, but for practicality and familiarity no. Maybe when they get married we change the furniture?" Suggested: the same flat for both, a few things of their own in it, and new furniture after the wedding.
+- "Other Claude should note what it checked and when new things come in it should check those but park what's already done."
+
 ## The shiur · 31 December
 - "No mechitza for the shiur."
+
+## Fred Lessing's story · 31 December
+- Sam's correction to the last answer: "and many years later he gave it to them at the museum."
+
+## The coming chag, on the opening page · 31 December
+- "Nice idea about the upcoming Chag, can that be a persistent part of the build?" It is now a fixed rule in `CLAUDE.md`. His words for it: "Pesach is in two weeks, and Ezra has sent you a message."
+- His writing guide is a long Notion document that the other Claude has at work.
 
 ## Sam as the Rabbi · 31 December
 - "Yes to me as the Rabbi. My proportions are a little off but I think that's part of the cartoon charm." The paintings are in `originals/rabbi-poses.png`.
@@ -220,6 +234,8 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 - "The main thing to keep wander honest is that 90% of what you do is still religious. It's not light switches and new clothes and hadedas, it's buying food with a hechsher… saying Brachot when I eat at home, Learning at home and at shul. Buying Judaica? That's a nice new one to add! The Judaica store and I can buy books to take home, a new washing cup, Shabbat candles... Or things to donate to the shul."
 - "Dvar Torah with noa should not be at her front door."
 
+## Clothes that match · 31 December
+- On the wedding: "I think ezra and noa clothing are not consistent. I see noa with dress and jersey and ezra in his civilian clothes I your screenshots"
 ## Kashrut and book covers · 31 December
 - "You can ask other Claude for my kashrut guide… which has got good stuff. For kashrut we can also include checking eggs when you make food."
 - "For the books we should make them look more like the actual books when we can. Rabbi Sacks is modern, maybe a watercolour image of him on the cover. Or imitating the existing cover. Same with Peninei Halacha."
@@ -282,8 +298,119 @@ Sam played the wedding and said:
 ## Project lead, the ring, and models · 31 December
 - **Project lead.** "Take over as project lead on this whole thing for now and bring in builder as is helpful." So Editor leads for now: it chooses what is built next and by whom, merges into `next`, and builds. Sam's rulings, `main`, Netlify and unsettled halachah stay with Sam.
 - **The wedding.** "Yes take over the whole wedding." It is Editor's item now, animation included.
-- **The ring.** "So no stones but I think design is fine." A ring with a design is right. A ring with a stone is not. Gold or silver is the player's choice.
+- **The ring.** "So no stones but I think design is fine." A ring with a design is right. A ring with a stone is not. Gold or silver is the player's choice. **Settled, 31 December: "The ring we'll do plain only."** Before that: Sam said this after Editor told him, wrongly, that Peninei Halacha has nothing against a design. Family 4:4 says the custom is a ring with no engraving and no stones, and that either is still valid. Editor has asked Sam again. Nothing changes in the game until he answers.
 - **Models.** "Don't want to use fable for everything but if you can decide and move things along, take on more responsibilities that would be fabulous." Editor gives test runs, searches and mechanical edits to smaller models, and checks what comes back.
 - **Where the wedding sits in the list.** "In the menu of choosing ... wedding shouldn't be at the top but should follow the same order as the story does."
 - **Music at the reception.** "We want siman tov umazal tov background music at the reception."
 
+## The wedding, played from Rachel's side · 31 December
+Sam:
+- "She decorates the chuppah, do those flowers actually show up? They must."
+- "Also have her choose a dress. In a nice way make tzniut a part of it. Like if she chooses sleeveless come up with a way to modify it."
+- "If we want granny to talk to at the chuppah she has to be there."
+- "Has Noa been properly introduced? My best friend. And for Daniel, my friend from school."
+- "Each can go to the chuppah with their own parents. Parents should stand under the chuppah. Also 4 pole holders. Ezra and 3 guys from shul."
+- "The quippy has come back in all the dialogue and it doesn't work."
+- "Proposal scene is undercooked. They are facing away from one another. He should go down on one knee and give a ring."
+
+## The Omer, played as Rachel, and a rule for everything · 31 December
+Sam:
+- **The rule.** "You fall a lot into the trap of telling only when there should be a lot more showing and also doing. So here's the rule, when you can do, do. When you can't, show. When you can't, tell. Let's take longer and make it more full with mechanics, choices, visuals and animation rather than just ticking boxes."
+- "Love the interactions. Could be a little more complete, like with Josh, saying you'd like to daven for his dad, what's his Hebrew name?"
+- "If you meet his dad, go over and meet during the bonfire."
+- "I went to Ezra's shul for Yom HaAtzmaut. Obviously can't sit next to Ezra, there's a mechitza."
+- "Shul should be decorated with Israeli flags. You said people are in blue and white, put them in blue and white. And give the baby a flag."
+- "Check that Rabbi Melamed is happy with her saying a bracha lechatchila." Editor looked: Peninei Halacha, Zemanim 2:9. An Ashkenazi woman may count with a bracha if she knows she can keep the count going, and knows to go on without a bracha if she misses a day. So Rachel's bracha stands.
+- **Zikaron BaSalon.** "You also have your funny candle. Illustrate it properly with Noa and a few friends and show painted versions of the story. Maybe Noa is showing us a book that we're using."
+- **The voice of the dialogue.** "Maybe go for heartfelt instead of quippy. Lovely and warm, not maudlin."
+- **Josh and the Omer.** Sam: "not clear to me how that's an Omer thing except that we meet at Lag BaOmer?" Editor proposed naming Rabbi Akiva's students when Josh's message comes, joining the two at the bonfire, and taking the davening for his father out of the Omer. Sam: "Yes to Omer changes."
+- **Paying for the game.** Sam is thinking of a sponsor, donations, a paid app, or some levels free: "Would be good to help me support my family through this." Editor advised free to play, with dedications, institutions and grants. Sam: "Yes do the research. I'm thinking I could approach Pincus and United?"
+
+## After the wedding, and the plan · 31 December
+Sam:
+- "After the wedding when he davens it's tallis as well as tefillin."
+- The wedding's mechanics: "when you're Rachel, you have to actually chart her path around Daniel 7 times. When you're Daniel, you actually slide the ring onto her finger, not just select it."
+- "Let's try finish off the whole game today if we can. Or at least many major parts of it." "By the end of this we'll have a pretty complete playable guide to Jewish life."
+- He asked Editor to map every outstanding task and give each to the right helper, to use Builder for a fresh view, and to line up every painting for Painter. That is `team/plan.md`.
+
+## The wedding, played a third time · 31 December
+Sam, after playing Builder's version (#213):
+- "Daniel no longer walks to the chuppah, he just kind of appears there." "Rachel goes there by herself instead of accompanied by her parents. Remember, we wanted each of us to go there accompanied by our own parents."
+- "The mothers give the wine for the first cup to their children, and the fathers give the wine for the second cup to their children. Include that in the text and also in the images."
+- "When we have people doing the sheva brachot, have them come forward and say the sheva brachot."
+- The ring: "you're actually controlling the ring on the screen, and you have the choice of moving that ring down onto the finger."
+- "Her walking around at the chuppah is much better. The dancing at the chuppah is much better."
+- "The Rabbi seems to be in the middle of the pot plants or something like that, which is not ideal."
+- "When it's up on a chair, we want people lifting them up on chairs."
+- "The ketubah under the chuppah must be painted. All parents also dressed for a wedding."
+
+## Wander, the map and the Judaica shop · 31 December
+Sam:
+- "When I go to Wander mode, it goes to the previous login screen where Rachel is a little bit bigger and facing the wrong direction."
+- The map, "which I very much like": "some kind of little signage for the different houses and buildings, and the ability to just drive your car or click somewhere" so that "the car moves in the middle of the road. It doesn't have to actually go to the place. It just makes it feel like you're a little bit more free."
+- The Judaica shop: "immediately then you're presented with this list of options to click on. I would like to be able to explore the shop a little bit more and discover what's there and choose what to buy, and have lots of things that are there. Maybe I can't buy all of them."
+- "It's about exploring a bunch of options rather than making the decisions one by one."
+
+## Story, chapters and Wander; and the settings · 31 December
+Sam, spoken (the transcription garbled a few words, marked):
+- **Settings:** "About, credits, bigger words, share."
+- **Story mode:** "Beginning with the dawn is story mode." "When you play the game for the first time, you start as the person in your room, waking up, saying Modeh Ani, washing hands, and so forth. You go from there to a show, you go from there to trying the next day for yourself, by yourself. You go from there to the next Yom Tov. You go from there to meeting your intended at the Pesach Seder. You go from there to Shavuot when you learn together." "That's kind of the standard, the default. The idea of this game is that you start at the beginning and play it through to the end."
+- **Chapters:** "As soon as you've started doing that, or if you click the button saying that you've done it before, it should open up for you the ability to choose anything you want, to essentially revisit any of the stories that you've had." "All of these different episodes, but they all slot together in a holistic whole. Think about a game like the Telltale games." "When you go back to replay, you can replay whatever you've already played, but it's the story mode that's moving forward."
+- **Wander:** "that Wander or explore mode where it's just, spend a little more time in this open world and do things that there isn't any kind of pressure on."
+- **Sam's answers to Editor's three proposals, the same day:**
+  - Chapters open as I live them, and "I've played before" opens all: "Yes that's fine. But ask for confirmation on I've played before that they want the entire game unlocked."
+  - The story as one Jewish year, from just before Purim to the wedding, and the chapter list in the same order: "Yes."
+  - Stepping over chapters that aren't made: "That's a stop gap, the solution is to make the whole game. If chat is the bottleneck how about you even do the whole thing in wireframe and just pull in illustrations as we go?"
+  - Credits: "yes my own name. Make a suggestion re painting etc." About: "yes you go for it." Share: "live. If it goes big we can make its own site not just Netlify."
+
+## Shabbat, Sukkot, Tisha B'Av, Tu Bishvat, and working on · 31 December
+Sam, spoken. The transcription garbled some words; Editor's reading of each is in square brackets.
+- **Go ahead with all five** (Shabbat, Sukkot, a married morning, Tisha B'Av, Tu Bishvat): "work on all continuously until you have completed it." "The main thing here is to be thorough and clear and well designed." "It's do, then show, then tell. It's explore and have consequences, not just go on the rails."
+- "Don't only do what I'm telling you. Take all of these kinds of examples, build on them, develop it further." "Look through the Jewish year, think about what else we're not doing." "Just post through stuff for chat [ChatGPT] to paint for you as needed."
+- **Shabbat** is "this kind of rich full thing":
+  - "Some pressure before Shabbat to get Shabbat in time." "Preparing the house before Shabbat. So it's things like switch off the light inside the fridge, put the phones away, put tissue paper in the bathroom."
+  - "Candles for Rachel." "New Shabbat clothes for everyone, which is different to how they dress during the week."
+  - "Going to shul and having some different things in the shul service."
+  - "The Shabbat dinner, so that's Kiddush and Hamotzi and all that kind of stuff."
+  - "Shabbat morning service, there is people you chat to at the bracha [the kiddush after shul], there's the Rabbi's shiur, there is the Kiddush as part of the bracha, the Shabbat Kiddush, there is Shabbat lunch."
+  - "Daniel returns to shul for Mincha, Rachel doesn't."
+  - Shabbat afternoon is chosen: "You can go visit a friend, you can go to the park, you can have a nap. If you go to the park, sometimes you meet a friend, things like that, play with the dog."
+  - "Then everyone has [seudah shlishit]. Daniel has it at shul, Rachel has it at home with a friend, depending on her choices."
+  - "Then Shabbat comes out, we've got [Havdalah], so we make [Havdalah]. And then we've got a Melaveh Malka."
+  - "You can also realize that you finished your [Havdalah] candle and you need to get a new one from the Judaica store. Maybe that's the prompt in going to the Judaica store." "You have a particular style of Kiddush cup and you are able to get a new and upgraded one, but there's no need to. But that new [Havdalah] candle you do have to get. You have some options of what you'd like to choose for the besamim."
+  - "We would like to use [Cantor Joffe's, as Editor reads it] music and words for the [Havdalah]."
+- **Sukkot:** "You're going to choose where to build the sukkah, you're going to design the sukkah, you're going to learn about the laws of Sukkot, so that when you build your sukkah, you built it correctly. If you've got any questions, you ask the Rabbi, send him photos. Then you go to the Judaica store, you buy an etrog. You choose from amongst the options there because there's some with common problems." "If you are Rachel, you don't buy your own etrog, but you're welcome to take someone else's." "In shul the next day, you've got the shul service, including Hallel and Hoshanot." "Shemini Atzeret's pretty straightforward." "Simchat Torah you've got some dancing. My thinking at this point is that we don't have the women dancing with the Torah. See if my wife challenges me on that one." "We've got no alcohol."
+- **Tisha B'Av:** "We've got the [seudah mafseket]. By the way, we've got that for Yom Kippur as well. Choose a couple foods, go sit by yourself. Choose where to sit, but it won't let you sit with Ezra on the chair at the table." "We learn about the [destruction]."
+- **Tu Bishvat:** "You go to shul and they announce that you're skipping Tachanun. And what about the customs? Rabbi [Melamed] speaks about if you get a tree, you plant a tree."
+
+
+## Sam's answers to Editor's twenty-five questions · 31 December
+Typed by Sam, in his words, against the numbered list in the log.
+- **Candles for Daniel:** "Daniel bracha first."
+- **Shalom Aleichem:** "Yes to shalom aleichem."
+- **Salt:** "Salt will be on the table and there's the option of putting it on the challah, or dipping challah in it. Doing either gives you a pop up explaining."
+- **Carrying on Shabbat:** "My inclination is to say no Eruv so we get to practice this bit, Shabbat belt, empty pockets before Shabbat belt. Married Daniel can walk to shul with tallit."
+- **Havdalah music:** "It's in the shared Google drive."
+- **Before Yom Kippur a happy meal with company, and sitting alone only before Tisha B'Av:** "Yes."
+- **The opening page a day early when Tisha B'Av is postponed:** "Fix."
+- **Leishev and Shehecheyanu, which first:** "Look in PH."
+- **Which way I face to wave the lulav:** "North."
+- **Women and the willows on Hoshana Rabbah:** "They're never at shul for hoshana rabba. See what ph says otherwise leave it out."
+- **Hakafot:** "Counter clockwise."
+- **Boys and girls together under the tallit at Kol Hane'arim:** "Yes."
+- **Bereshit from a second scroll:** "Yes."
+- **Yizkor:** "Yom Kippur, second day shavuot, Shmini Atzeret and last day Pesach."
+- **Rain:** "Hageshem."
+- **Tu Bishvat's customs and the fig rule:** "Keep."
+- **Rachel covering her hair once married:** "Yes. She can choose hat, sheitl, scarf."
+- **Who gives Daniel his tallit:** "Rachel does sometime in the wedding chapter."
+- **Mothers the first cup, fathers the second:** "It's how I was taught and do weddings."
+- **Tashlich for Rachel:** "Chooses."
+- **Kapparot:** "Yes, choose chicken or money."
+- **About and Credits wording:** "Will look."
+- **Text to speech for voice notes and brachot:** "Go for it."
+- **A show between Monday and Tuesday:** "No."
+- **The chapters still to build, in Editor's order, with a shiva visit and a visit to someone ill resting on his book:** "Yes."
+- **Messaging the Rabbi a photo and a question:** "Asking Rabbi is normal and fun."
+- **Leishev and Shehecheyanu, after Peninei Halacha gave no order:** "Leishev first on the first night, Shehecheyanu first on the second."
+- **Deploying:** "Yes deploy once it's merged and clean. No rush." And, when Editor had no way into Netlify: "Builder can deploy."

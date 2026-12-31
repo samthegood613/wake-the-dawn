@@ -14,7 +14,7 @@ def run(p,who,W,H):
         while pg.query_selector('#panel .page'):
             i+=1;sh(f'{name}{i}');pg.click('#panel [data-n]');pg.wait_for_timeout(200)
     got=lambda:pg.evaluate("w=>JSON.parse(localStorage.getItem('dawn_learnt_'+w)||'[]')",who)
-    pg.goto('file://'+os.path.abspath('index.html'));begin(2)
+    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();begin(2)
     # wanting to have two foods sends the character to the shelf, and back again
     begin(2,3300);tap('fruit');pg.wait_for_selector('#panel [data-two]');pg.click('#panel [data-two]');pg.wait_for_selector('#panel [data-a]');sh('first');pg.click('#panel [data-b]');pg.wait_for_timeout(300)
     if got():E.append('learnt without reading')

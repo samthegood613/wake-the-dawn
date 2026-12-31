@@ -141,3 +141,11 @@ For the outfits and the bagel, use GREEN BACKGROUND as described at the top.
    (E) Medium height with a soft, full build, brown skin, and black tight curls tied up high. Ethiopian family.
    (F) Medium height and sporty, wavy dark-blonde hair in a loose low bun with strands escaping, a heart-shaped face and an easy smile.
    Each has clothes of her own that suit her: sleeves past the elbow, a neckline at the collarbone, a skirt or dress below the knee. Keep one thing in mustard yellow on each, because that is Noa's colour. No denim, because that is Rachel's. No glasses on more than one of them. No crosses, five fingers on each hand, and no words except the four letters.
+
+
+# The Rabbi, painted from Sam (31 December)
+
+Sam is the Rabbi, as a quiet signature. **He gives the painter his photos himself. Never put them in this repository, which is public.** Show him the first painting before making the others.
+
+47. THE RABBI, FOUR POSES, on plain green, the same size and style as `originals/ezra-three-poses.png`: (a) standing, holding a cup of wine; (b) standing, reading from an open scroll of paper; (c) sitting, talking with one hand open; (d) from the waist up, laughing. White shirt, tweed jacket, a patterned tie, a pocket square, round dark green glasses, a short red and grey beard, a white kippah.
+48. Then `rabbi-six-books.png` and `rabbi-head-height-mechitza.png` again, unchanged except for him.

@@ -5,23 +5,46 @@
 const TALE=[
  {k:'d1',t:'Monday, with help',go:k=>start(k,1)},
  {k:'d2',t:'Tuesday, on my own',go:k=>start(k,2)},
- {k:'seder',t:'Ezra has sent me a message',s:'It’s three weeks before Pesach.',go:k=>openYear(k,'seder',1)},
- {k:'shav',t:'The night of Shavuot',s:'Shul is open all night, and I’d like to learn.',go:k=>openYear(k,'shav',1)}];
+ {k:'shab',t:'My first Shabbat at home',s:'It’s Friday, and Shabbat is coming.',go:k=>openYear(k,'shab',1)},
+ {k:'shday',t:'Shabbat morning',s:'The candles burnt down in the night. It’s Shabbat.',go:k=>openYear(k,'shday',1)},
+ {k:'purim',t:'Purim',s:'It’s the week of Purim.',go:k=>openYear(k,'purim',1)},
+ {k:'prep',t:'The week before Pesach',s:'Pesach is a week away, and my home isn’t ready.',go:k=>openYear(k,'prep',1)},
+ {k:'cham',t:'The night before Pesach',s:'Tonight I search my home for chametz.',go:k=>openYear(k,'cham',1)},
+ {k:'seder',t:'Ezra has sent me a message',s:'Pesach is nearly here.',go:k=>openYear(k,'seder',1)},
+ {k:'omer',t:'The Omer',s:'From the second night of Pesach, I count.',go:k=>openYear(k,'omer',1)},
+ {k:'shav',t:'The night of Shavuot',s:'Shul is open all night, and I’d like to learn.',go:k=>openYear(k,'shav',1)},
+ {k:'av',t:'Tisha B’Av',s:'The day we remember the Temple is coming.',go:k=>openYear(k,'av',1)},
+ {k:'elul',t:'Elul',s:'The month before Rosh Hashanah.',go:k=>openYear(k,'elul',1)},
+ {k:'rosh',t:'Rosh Hashanah',s:'The new year begins this evening.',go:k=>openYear(k,'rosh',1)},
+ {k:'kip',t:'Yom Kippur',s:'Ten days after Rosh Hashanah.',go:k=>openYear(k,'kip',1)},
+ {k:'suk',t:'Sukkot',s:'Five days after Yom Kippur, and there’s a sukkah to build.',go:k=>openYear(k,'suk',1)},
+ {k:'simt',t:'Simchat Torah',s:'The last days of Sukkot.',go:k=>openYear(k,'simt',1)},
+ {k:'chan',t:'Chanukah',s:'It gets dark early now.',go:k=>openYear(k,'chan',1)},
+ {k:'tub',t:'Tu Bishvat',s:'It’s the new year for trees.',go:k=>openYear(k,'tub',1)},
+ {k:'wed',t:'The wedding',s:'A year has gone by.',go:k=>openYear(k,'wed',1)},
+ {k:'mar',t:'The first morning, married',s:'We wake up in our own home.',go:k=>openYear(k,'mar',1)}];
+/* the story is one Jewish year, from Monday morning to the wedding. A chapter opens for playing again once either of them has lived it,
+   or all at once for somebody who says they've played before (Sam, 31 December) */
+const openAll=()=>!!LS.get('all',false),begunAny=()=>['m','w'].some(k=>begun(k)),livedAny=q=>['m','w'].some(k=>lived(k,q)),
+ shut1=q=>!openAll()&&TALE.some(t=>t.k===q)&&!livedAny(q);
+function askAll(back){$('#whoq').textContent='Open every chapter?';$('#who').className='who one';
+ $('#who').innerHTML='<p class="far">The story is made to be played from the beginning, one chapter after another. If you’ve played before, you can open them all now.</p><button class="btn" data-ya>Yes, open every chapter</button><button class="btn alt" data-na>No, keep to the story</button>';
+ $('#who [data-ya]').onclick=()=>{A.on();A.good(2);LS.set('all',true);chapters()};$('#who [data-na]').onclick=()=>{A.on();A.tick();back()}}
 const lived=(k,q)=>q==='d1'||q==='d2'?LS.get('done_'+k+q[1],false):LS.get('story_'+k,[]).includes(q),
  stopped=k=>{const s=LS.get('save5',null);return s&&s.who===k?s:LS.get('kept_'+k,null)},
- nextIn=k=>TALE.find(q=>!lived(k,q.k)),
+ nextIn=k=>TALE.find(q=>(q.k[0]==='d'||YEAR[q.k])&&!lived(k,q.k)),/* a chapter that isn't made yet is stepped over */
  begun=k=>!!stopped(k)||lived(k,'d1'),
  lastWho=()=>{const s=LS.get('save5',null),l=s?s.who:LS.get('last',null);return l&&begun(l)?l:['w','m'].find(begun)},
  namedW=k=>k==='m'?'Daniel':'Rachel';
 /* what happens next, in a few words */
-function whatNext(k){const s=stopped(k),n=nextIn(k);return s?`${s.day===1?'Monday':'Tuesday'}, where I stopped`:n?n.t:'The story so far'}
+function whatNext(k){const s=stopped(k),n=nextIn(k);return s?`${s.day===1?'Monday':'Tuesday'}, where I stopped`:n?(begun(k)?n.t:'Begin with the dawn'):'The whole story'}
 /* the other person's morning is put away safely before this one opens */
 function switchTo(k){LS.pr=false;const s=LS.get('save5',null);if(s&&s.who!==k){LS.set('kept_'+s.who,s);LS.set('save5',null)}LS.set('last',k)}
 function carryOn(k){const s=stopped(k),n=nextIn(k);switchTo(k);
  if(s){LS.set('kept_'+k,null);LS.set('save5',s);return resume(s)}
  if(n&&(n.k==='d1'||n.k==='d2'))return n.go(k);
  $('#title').classList.add('on');document.body.className='titl';$('#whoq').textContent=n?n.s:'The story has come this far.';$('#who').className='who one';
- $('#who').innerHTML=pickWho.fig(k)+(n?`<button class="btn" data-nx1>${n.t}</button>`:'<p class="far">Next is Friday evening at Noa’s. It’s still being made.</p>')+(lived(k,'d2')&&!lived(k,'tea')?'<button class="btn alt" data-tea>Noa has asked me for tea</button>':lived(k,'d2')&&!lived(k,'shiur')?'<button class="btn alt" data-shi>The Rabbi’s shiur this evening</button>':lived(k,'d2')&&!lived(k,'kinds')?'<button class="btn alt" data-kin>The Rabbi’s next shiur</button>':'')+`<button class="btn alt" data-an>Another day at home</button><button class="btn alt" data-bk>Back</button>`;
+ $('#who').innerHTML=pickWho.fig(k)+(n?`<button class="btn" data-nx1>${n.t}</button>`:'<p class="far">That’s the whole story so far. Every chapter is open to play again.</p>')+(lived(k,'d2')&&!lived(k,'tea')?'<button class="btn alt" data-tea>Noa has asked me for tea</button>':lived(k,'d2')&&!lived(k,'shiur')?'<button class="btn alt" data-shi>The Rabbi’s shiur this evening</button>':lived(k,'d2')&&!lived(k,'kinds')?'<button class="btn alt" data-kin>The Rabbi’s next shiur</button>':'')+`<button class="btn alt" data-an>Another day at home</button><button class="btn alt" data-bk>Back</button>`;
  if(n)$('#who [data-nx1]').onclick=()=>{A.on();A.tick();n.go(k)};{const t=$('#who [data-tea]');if(t)t.onclick=()=>{A.on();A.tick();teaAt(k,1)};const r=$('#who [data-shi]');if(r)r.onclick=()=>{A.on();A.tick();shiurAt(k,1)};const i=$('#who [data-kin]');if(i)i.onclick=()=>{A.on();A.tick();kindsAt(k,1)}}$('#who [data-an]').onclick=()=>{A.on();A.tick();start(k,2)};$('#who [data-bk]').onclick=pickWho}
 /* a chapter of the story ends here */
 function livedIt(q){if(!LS.pr)LS.set('story_'+S.who,[...new Set([...LS.get('story_'+S.who,[]),q])])}
@@ -34,12 +57,13 @@ const DAILY=[
  ['At home',[['mon','Monday morning','From waking up to going out, with help','bed','40% 60%',w=>start(w,1)],['tue','Tuesday morning','The same morning, on my own','bath','50% 40%',w=>start(w,2)],['late','Short on time','What to daven when I’m late','o_clock','hk',0],
   ['food','Two foods together','Which bracha comes first','yo0','hk',w=>atHome(w,2,{},3370,()=>twoFoods())],['stir','A milk spoon in the soup','What I do, and what I ask my Rabbi','k_pot','hk',out('stir',2)]]],
  ['With friends',[['mez','Noa’s mezuzot','Putting them up in her new home','noadoor','50% 60%',out('mez',1)],['dvar','A dvar Torah for Noa','Sharing something I’ve learnt','noa1','50% 12%',out('dvar',2,{mz:1})],['tea','Tea with Noa','What she remembers','nr_kit','50% 42%;transform:scale(2.1);transform-origin:52% 44%',w=>teaAt(w)],['gossip','A message about Leah','Lashon hara on my phone','phone','hk',asks('gossip')],['supper','Supper at Kim’s','Asking about the food','living','50% 70%;transform:scale(2);transform-origin:47% 66%',asks('supper')],['fund','The food fund','Giving tzedakah','phone','hk',asks('fund',1)]]],
- ['Out and about',[['davened','Shacharit in shul','When to stand, sit and bow','shul3','50% 86%',w=>{S=fresh(w);S.t=420;shul()}],['shiur','A shiur with the Rabbi','How a verse reaches my kettle','rabbi6','50% 22%',w=>shiurAt(w)],['kinds','What kind of mitzvah is it?','Five questions for any mitzvah','rabbi','50% 42%',w=>kindsAt(w)],['visit','A visit to shul','The ark, the bimah and the seats','out','50% 60%',w=>atHome(w,2,{},0,()=>goVisit())],['kel','New dishes','Taking them to the kelim mikveh','mikveh','50% 60%',out('kel',2)],['shop','The supermarket','Which food is kosher?','aisle','50% 78%',out('shop',2,{chat:{shop:0}})],['mine','My own shopping','What do I feel like?','p_sweet','hk',out('mine',2,{shop:1})],['work','A meeting at work','When someone isn’t there','work','50% 50%',out('work',2,{chat:{work:0}})],['desk','Selling my desk','Honest buying and selling','phone','hk',asks('desk')]]]];
+ ['Out and about',[['davened','Shacharit in shul','When to stand, sit and bow','shul3','50% 86%',w=>{S=fresh(w);S.t=420;shul()}],['shiur','A shiur with the Rabbi','How a verse reaches my kettle','rabbi6','50% 22%',w=>shiurAt(w)],['kinds','What kind of mitzvah is it?','Five questions for any mitzvah','rabbi','50% 42%',w=>kindsAt(w)],['visit','A visit to shul','The ark, the bimah and the seats','out','50% 60%',w=>atHome(w,2,{},0,()=>goVisit())],['kel','New dishes','Taking them to the kelim mikveh','mikveh','50% 60%',out('kel',2)],['shop','The supermarket','Which food is kosher?','aisle','50% 78%',out('shop',2,{chat:{shop:0}})],['mine','My own shopping','What do I feel like?','p_sweet','hk',out('mine',2,{shop:1})],['work','A meeting at work','When someone isn’t there','work','50% 50%',out('work',2,{chat:{work:0}})],['desk','Selling my desk','Honest buying and selling','phone','hk',asks('desk')]]],
+ ['A life together',[['wed','The wedding','Daniel and Rachel, from the question to the dancing','chup','50% 62%',w=>openYear(w,'wed')],['mar','The first morning, married','A tallit, as well as tefillin','o_tallit','hk',w=>openYear(w,'mar')]]]];
 const row1=([k,n,s,p,at])=>`<button ${k==='late'?'data-late':`data-c1="${k}"`}><i><img src="${IMG[p]}" alt="" ${at==='hk'?'class="hk"':`style="object-position:${at}"`}></i><span><b>${n}</b><small>${s}</small></span></button>`;
 /* everything there is, for either of them, on one page with two parts */
-function chapters(w=LS.get('chw','w'),tab=LS.get('cht','day')){LS.pr=false;LS.set('chw',w);LS.set('cht',tab);$('#who').className='who one yrs';$('#whoq').textContent='Choose a chapter';
+function chapters(w=LS.get('chw','w'),tab=LS.get('cht','day')){if(!openAll()&&!begunAny())return askAll(pickWho);LS.pr=false;LS.set('chw',w);LS.set('cht',tab);$('#who').className='who one yrs';$('#whoq').textContent='Choose a chapter';
  const seg=(a,v,l)=>`<div class="seg" role="group">${l.map(([k,t])=>`<button data-${a}="${k}" aria-pressed="${k===v}">${t}</button>`).join('')}</div>`;
- $('#who').innerHTML=seg('pw',w,[['m','As Daniel'],['w','As Rachel']])+seg('tb',tab,[['day','Everyday life'],['year','The Jewish year']])+(tab==='day'?`<div class="yr days" tabindex="0" role="region" aria-label="Everyday life">${DAILY.map(([h,l])=>`<p><b>${h}</b></p>${l.map(row1).join('')}`).join('')}</div>`:yearList())+'<button class="btn alt" data-bk>Back</button>';
+ $('#who').innerHTML=seg('pw',w,[['m','As Daniel'],['w','As Rachel']])+seg('tb',tab,[['day','Everyday life'],['year','The Jewish year']])+(tab==='day'?`<div class="yr days" tabindex="0" role="region" aria-label="Everyday life">${DAILY.map(([h,l])=>`<p><b>${h}</b></p>${l.map(row1).join('')}`).join('')}</div>`:yearList())+(openAll()?'':'<button class="btn alt" data-all>I’ve played before</button>')+'<button class="btn alt" data-bk>Back</button>';{const a=$('#who [data-all]');if(a)a.onclick=()=>{A.on();A.tick();askAll(()=>chapters(w,tab))}}
  $$('#who [data-pw]').forEach(b=>b.onclick=()=>{A.on();A.tick();chapters(b.dataset.pw,tab);$(`#who [data-pw=${b.dataset.pw}]`).focus()});$$('#who [data-tb]').forEach(b=>b.onclick=()=>{A.on();A.tick();chapters(w,b.dataset.tb);$(`#who [data-tb=${b.dataset.tb}]`).focus()});
  $$('#who [data-y]').forEach(b=>b.onclick=()=>{A.on();A.tick();LS.pr=true;openYear(w,b.dataset.y)});$('#who [data-bk]').onclick=pickWho;
  $$('#who [data-c1]').forEach(b=>b.onclick=()=>{A.on();A.tick();LS.pr=true;/* practice always starts clean */['save5','msgs_'+w,'fund_'+w,'mz_'+w].forEach(k=>LS.set(k,null));DAILY.flatMap(q=>q[1]).find(q=>q[0]===b.dataset.c1)[5](w)});

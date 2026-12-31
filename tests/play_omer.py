@@ -7,7 +7,7 @@ er=[]
 def run(b,who,w,h,way):
     t=f'x_{way}_{who}{w}';er.clear();n=[0]
     c=b.new_context(viewport={'width':w,'height':h},has_touch=True,is_mobile=True);pg=c.new_page();pg.set_default_timeout(12000);pg.on('pageerror',lambda e:er.append(str(e)[:300]));pg.route('**/fonts.*/**',lambda r:r.abort())
-    pg.goto('file://'+os.path.abspath('index.html'));pg.wait_for_selector('#who [data-yr]')
+    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('#who [data-yr]')
     cap=lambda:pg.inner_text('#cap');pan=lambda:pg.inner_text('#panel')
     def ok(x,k):
         if not x:er.append(k)
@@ -59,7 +59,7 @@ def run(b,who,w,h,way):
     com=way!='day';v('com' if com else 'sal')
     if com:
         pg.wait_for_selector('#six6');pg.wait_for_timeout(8500 if miss else 300);sh('ceremony');ok(cap()=='','words over the ceremony');v('ok');v('nam' if miss else 'ppl');v('ok')
-    else:see('ok','salon');v('ok');see('girl','photo');v('girl');v('ok')
+    else:see('ok','salon');v('ok');v('ok');see('head','bear');v('head');v('now');see('sit','bear2');v('sit');v('ok')
     v('ok');chat({'miss':0,'day':1}.get(way,2));cnt(18,not miss);see('st','tal');v('st' if byday else 'who');v('ok')
     see('shul','atz');v({'miss':'shul','day':'eat'}.get(way,'learn'));see('ok','atz2');v('ok')
     if way!='day':see('ok','atz3');v('ok')
@@ -69,11 +69,24 @@ def run(b,who,w,h,way):
     if miss:v('josh');see('sorry','josh');v('nice');v('ok')
     elif byday:v('josh');see('ok','josh');v('ok')
     else:v('fire');v('josh');see('true','josh');v('true');v('ok')
+    # the haircut: cut it myself with a finger, or let the hairdresser finish
+    see('ok','shaggy');v('ok');see('ok','today');v('ok');see('2','styles');v({'miss':'1','day':'2'}.get(way,'3'))
+    if who=='m':see('sc','blade');v('blade');pg.wait_for_timeout(200);v('why');see('sc','verse');v('sc');v('ok')
+    pg.wait_for_selector('.hkc',state='attached');sh('mirror')
+    if way=='day':v('fin')
+    else:
+        r=pg.evaluate("()=>{const m=document.querySelector('#shul svg').getScreenCTM();return[m.a,m.e,m.f]}");P=[(q[0]*r[0]+r[1],q[1]*r[0]+r[2]) for q in [(360,330),(330,400),(365,480),(350,560),(330,640),(420,260),(500,270),(580,330),(610,420),(615,500),(600,560),(640,600),(660,650),(560,590),(490,560),(400,290)]]
+        pg.mouse.move(*P[0]);pg.mouse.down()
+        for i,q in enumerate(P[1:]):
+            pg.mouse.move(*q,steps=6)
+            if i==6:sh('halfway')
+        pg.mouse.up()
+    see('ok','movie_star');v('ok');see('ok','noa_photo');v('ok')
     cnt(49,not miss);pg.wait_for_selector('.lg6');sh('mine')
     if miss:
         ok(pg.locator('.omb .gap').count()==1 and pg.locator('.omb .hf').count()>30,'the missed day is not on the calendar');day(5);day(9);chat(0);v('stay');cnt(9,1);v('ok')
         pg.wait_for_selector('.lg6');ok(pg.locator('.omb .gap').count()==0 and pg.locator('.omb .hf').count()==0,'the calendar did not change');sh('changed')
-        day(33);v('fire');v('josh');v('sorry');see('ok','sorry');v('ok');day(12);v('sal');v('ok');v('sit');v('ok');v('ok')
+        day(33);v('fire');v('josh');v('sorry');see('ok','sorry');v('ok');day(12);v('sal');v('ok');v('ok');v('head');v('sit');v('ok');v('ok')
     day(0);pg.wait_for_selector('#panel [data-b]');sh('end');ok(('talked properly' in pan()),'Josh at the end: '+pan()[:200]);ok('ten people' in pan() if way!='together' else 'whole community' in pan(),'where I was: '+pan()[:200])
     pg.click('#panel [data-b]');pg.wait_for_selector('#who [data-yr]');c.close();return er
 with sync_playwright() as p:

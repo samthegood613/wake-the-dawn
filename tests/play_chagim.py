@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 def run(b,who,w,h):# the puppet show has its own test, play_television.py
     t=f'c_{who}{w}';er=[];n=[0]
     c=b.new_context(viewport={'width':w,'height':h},has_touch=True,is_mobile=True);pg=c.new_page();pg.set_default_timeout(9000);pg.on('pageerror',lambda e:er.append(str(e)[:300]));pg.route('**/fonts.*/**',lambda r:r.abort())
-    pg.goto('file://'+os.path.abspath('index.html'));pg.wait_for_selector('#who [data-w]')
+    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('#who [data-w]')
     cap=lambda:pg.inner_text('#cap');pan=lambda:pg.inner_text('#panel')
     def ok(x,k):
         if not x:er.append(k)
@@ -28,7 +28,7 @@ def run(b,who,w,h):# the puppet show has its own test, play_television.py
     ok(not pg.query_selector('[data-go]'),'carry on before anything has begun');sh('first')
     r=pg.evaluate("()=>{const a=document.querySelector('[data-yr]').getBoundingClientRect(),h=document.querySelector('#title h1');return[a.bottom,innerHeight,h.scrollWidth-h.clientWidth]}");ok(r[0]<=r[1]-20 and r[2]<=0,f'the opening page does not fit {r}')
     pg.click('[data-yr]');sh('daily');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');sh('chagim')
-    ok(pg.eval_on_selector_all('[data-y]','b=>b.map(q=>q.dataset.y).join()')=='rosh,kip,chan,purim,cham,seder,omer,shav','not in the order of the year')
+    L=pg.eval_on_selector_all('[data-y]','b=>b.map(q=>q.dataset.y)');ok([k for k in L if k in('shab','rosh','kip','chan','purim','cham','seder','omer','shav','av')]==['shab','rosh','kip','chan','purim','cham','seder','omer','shav','av'],'not in the order of the year')
     # ---- Chanukah
     pg.click('[data-y=chan]');learn();sh('which')
     def night(k,shots=False):
@@ -54,7 +54,13 @@ def run(b,who,w,h):# the puppet show has its own test, play_television.py
     again('chan');pg.wait_for_selector('.nights');ok(not pg.query_selector('.page'),'learns twice');ok('alt' not in pg.get_attribute('.nights [data-n="2"]','class'),'next night not offered');pg.click('.nights [data-n="3"]');night(3,True);pg.click('#panel [data-b]');pg.wait_for_timeout(500)
     again('chan');pg.click('.nights [data-n="8"]');night(8);sh('eighth');pg.click('#panel [data-b]');pg.wait_for_timeout(500)
     # ---- Purim
-    again('purim');learn();v('no');v('ok');v('ok');sh('megillah');ok('Lavery' in pan() and not pg.query_selector('[data-sl]'),'the reader: '+pan())
+    again('purim');learn()
+    # getting ready at home: one of us does all of it, the other goes straight to shul
+    pg.wait_for_selector('[data-v=go]');sh('purim_home');full=who=='m'
+    if full:
+        v('snack');v('now');pg.wait_for_timeout(200);ok('dark' in cap(),'eats on the fast: '+cap());v('bag');v('crown');pg.wait_for_timeout(200);sh('crown');v('book');sh('my_megillah');v('mine');v('noise');v('pasta');v('tv');v('no');sh('ready')
+        ok(pg.locator('#panel [data-v]').count()==1,'something is offered twice')
+    v('go');v('ok');v('ok');sh('beside_me');ok(('without a book' if full else 'Katz') in cap(),'the book: '+cap());v('ok');sh('megillah');ok('Lavery' in pan() and not pg.query_selector('[data-sl]'),'the reader: '+pan())
     def read(ls,early=False):
         for k,hs in enumerate(ls):
             pg.wait_for_selector('#panel .grg',state='visible');
@@ -65,7 +71,9 @@ def run(b,who,w,h):# the puppet show has its own test, play_television.py
                 pg.click('#panel .grg',force=True)
                 if j==0 and k==1:pg.wait_for_timeout(200);pg.screenshot(path=f'{t}_shake.png')
             pg.click('#panel [data-n]',timeout=15000)
-    read([0,2,1,1,0],True);v('y');pg.wait_for_timeout(200);ok('again by day' in cap(),'once: '+cap());v('n');read([1,0]);sh('what_next');v('meal');pg.wait_for_timeout(200);ok('this afternoon' in cap(),'meal first: '+cap())
+    read([0,2,1,1,0],True);v('y');pg.wait_for_timeout(200);ok('again by day' in cap(),'once: '+cap());v('n')
+    if full:pg.wait_for_selector('[data-v=ok]');ok('fast is over' in cap(),'the fast: '+cap());v('ok')
+    read([1,0]);sh('what_next');v('meal');pg.wait_for_timeout(200);ok('this afternoon' in cap(),'meal first: '+cap())
     v('food');pg.wait_for_selector('.prc');z=lambda k:pg.click(f'.prc [data-k={k}]');go=lambda:(pg.click('#panel [data-go]'),pg.wait_for_timeout(200));z('ham');go();ok('two kinds' in cap(),'one food: '+cap());z('spud');go();ok('cook' in cap(),'raw: '+cap());z('spud');z('scarf');go();ok('food' in cap(),'scarf: '+cap());z('scarf');z('apple');sh('parcel');go()
     sh('noa');v('ok');sh('noa_glad');v('ok');v('poor');v('one');pg.wait_for_timeout(200);ok('two people' in cap(),'one gift: '+cap());v('wk');v('two');sh('gifts');v('ok');pg.wait_for_timeout(1500);v('ok');sh('table');v('eat');v('wash');say();T=lambda k:(pg.wait_for_selector(f'#shul .tp[data-g="{k}"]',state='attached'),pg.wait_for_timeout(200),pg.locator(f'#shul .tp[data-g="{k}"]').dispatch_event('click'));pg.wait_for_selector('.plt');sh('empty_plate');T('chick');T('ham');T('beet');pg.wait_for_timeout(300);ok('beetroot' in pg.get_attribute('.plt','aria-label'),'my plate');T('carrot');pg.wait_for_timeout(300);sh('plate');v('x');v('h');pg.wait_for_timeout(200);ok('our Hallel' in cap(),'hallel: '+cap());v('a');say('hanissim');pg.wait_for_selector('#panel [data-b]');ok('hamantaschen and an apple' in pan() and 'chicken, beetroot and carrots' in pan(),'end: '+pan());sh('purim_end');pg.click('#panel [data-b]');pg.wait_for_timeout(400)
     # ---- the night before Pesach

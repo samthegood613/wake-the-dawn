@@ -34,7 +34,7 @@ def run(p,who,W,H,part):
         pg.click(f'#panel [data-q="{right}"]')
     def bite():
         pg.wait_for_selector('#panel [data-bt]');pg.wait_for_timeout(200);pg.click('#panel [data-bt]');pg.wait_for_timeout(200);pg.click('#panel [data-bt]');pg.wait_for_timeout(1200)
-    pg.goto('file://'+os.path.abspath('index.html'))
+    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload()
     pg.evaluate("w=>localStorage.setItem('dawn_learnt_'+w,'[\"order\"]')",who)
     for first in('yoghurt','apple') if part in('all','two') else():
         begin(2);tap('fruit');pg.click('#panel [data-k=apple]');pg.wait_for_selector('#panel [data-two]');sh('one');pg.click('#panel [data-two]');pg.wait_for_selector('#panel [data-k]');sh('two');pg.click(f'#panel [data-k={first}]');pg.wait_for_timeout(200);sh('first_'+first);print('  ',pg.inner_text('#wt'));pg.click('#panel [data-ok]')
@@ -42,7 +42,7 @@ def run(p,who,W,H,part):
         s=pg.evaluate("JSON.parse(localStorage.getItem('dawn_save5'))")
         if set(s['f']['eaten'])!={'apple','yoghurt'}:E.append('not both eaten')
         if (first=='yoghurt')!=('eat' in s['help']) and first=='yoghurt':E.append('help not noted')
-    pg.goto('file://'+os.path.abspath(f'bf_{who}{W}{part}.html'))
+    pg.goto('file://'+os.path.abspath(f'bf_{who}{W}{part}.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload()
     for day in{'all':(1,2),'two':(),'1':(1,),'2':(2,)}[part]:
         for k,b0 in BEFORE.items():
             begin(day);tap(AT[k])

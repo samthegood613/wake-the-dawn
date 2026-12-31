@@ -1,0 +1,44 @@
+import sys,os
+from playwright.sync_api import sync_playwright
+# a free afternoon: python3 tests/play_wander.py m,390,780 w,320,568
+# out of the door, the Judaica shop, shul, the mikveh and home, and then the new book on my shelf. Prints ERRORS [] if all is well
+er=[]
+def run(b,who,w,h):
+    t=f'wa_{who}{w}';n=[0];c=b.new_context(viewport={'width':w,'height':h},has_touch=True,is_mobile=True);pg=c.new_page();pg.set_default_timeout(15000);pg.on('pageerror',lambda e:er.append(str(e)[:300]));pg.route('**/fonts.*/**',lambda r:r.abort())
+    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('[data-wan]')
+    cap=lambda:pg.inner_text('#cap')
+    def ok(x,k):
+        if not x:er.append(f'{t} {k}')
+    def sh(k):
+        n[0]+=1;pg.wait_for_timeout(500);pg.screenshot(path=f'{t}_{n[0]:02}_{k}.png')
+        r=pg.evaluate("()=>[...document.querySelectorAll('#panel button,#panel p,#cap,#title.on button')].filter(e=>e.offsetParent&&e.innerText).map(e=>[e.innerText.slice(0,20),e.getBoundingClientRect()]).filter(([,q])=>q.width&&(q.left<-1||q.right>innerWidth+1||q.top<-1||q.bottom>innerHeight+1)).map(q=>q[0])");ok(not r,f'{k}: does not fit {r}')
+    def v(q):
+        k=f'#panel [data-v="{q}"]:not([data-hit])';pg.wait_for_selector(k,timeout=25000);pg.wait_for_timeout(130);pg.eval_on_selector(k,'e=>e.dataset.hit=1');pg.click(f'#panel [data-v="{q}"]')
+    def see(q,k):pg.wait_for_selector(f'#panel [data-v="{q}"]:not([data-hit])',timeout=25000);sh(k)
+    def say():
+        pg.wait_for_selector('#panel [data-n]')
+        for _ in range(12):
+            q=pg.query_selector('#panel [data-n]')
+            if not q:return
+            q.dispatch_event('click');pg.wait_for_timeout(180)
+    def tap(k):pg.wait_for_selector(f'#shul .tp[data-g={k}]',state='attached');pg.wait_for_timeout(300);pg.evaluate(f"document.querySelector('#shul .tp[data-g={k}]').dispatchEvent(new MouseEvent('click',{{bubbles:true}}))");pg.wait_for_timeout(250)
+    door=lambda:(pg.wait_for_timeout(900),pg.locator('#hot [aria-label="Front door"]').first.dispatch_event('click'))
+    sh('opening');story=pg.evaluate("()=>JSON.stringify(Object.entries(localStorage).filter(([k])=>!k.startsWith('dawn_p_')))")
+    pg.click('[data-wan]');sh('whose');pg.click(f'[data-ww={who}]');pg.wait_for_function("document.querySelector('#cap').innerText.includes('free afternoon')");sh('home');door()
+    see('home','map');ok(not pg.query_selector('#shul .tp[data-g=mik] circle'),'the mikveh is offered with nothing to dip');ok(pg.locator('#shul .sign').count()==4 and pg.locator('#shul .sign.dim').count()==1,'the signs');tap('mik');ok('nothing to take' in cap(),'the dim mikveh: '+cap());sh('not_now');tap('shops');pg.wait_for_timeout(900);sh('driving');see('jud','which_shop');v('jud')
+    see('go','judaica');tap('cup');see('ask','cup');v('ask');see('y','mikveh_first');ok('mikveh' in cap(),'the cup: '+cap());v('y')
+    tap('teh');see('y','tehillim');v('y');tap('sid');see('gran','siddur');v('gran');tap('drei');see('spin','dreidel');v('spin');v('n');see('go','all');v('go')
+    see('home','where_next');tap('shul');see('sid','shul');v('sid');see('ok','my_siddur');ok('Gran' in cap(),'the cover: '+cap());v('ok');v('home')
+    tap('mik');see('dip','mikveh');v('dip');pg.wait_for_timeout(250);ok('price' in cap(),'dips with the price on: '+cap());v('lab');v('dip');pg.wait_for_timeout(250);ok('bracha' in cap(),'dips without the bracha: '+cap());v('br');say();v('dip');sh('dipping');see('ok','ready');v('ok')
+    see('home','last');ok(not pg.query_selector('#shul .tp[data-g=mik] circle'),'the mikveh again');v('home');pg.wait_for_function("document.querySelector('#cap').innerText.includes('ome')");sh('back_home')
+    pg.wait_for_timeout(700);pg.locator('#hot [aria-label*="ookshel"], #hot [aria-label*="ooks"]').first.dispatch_event('click');pg.wait_for_selector('#panel [data-k=teh]');sh('shelf');pg.click('#panel [data-k=teh]');pg.wait_for_selector('[data-t=dawn]');sh('tehillim_open');pg.click('[data-t=dawn]');pg.wait_for_timeout(300);sh('wake_the_dawn')
+    ok('wake the dawn' in pg.inner_text('#panel'),'the verse')
+    pg.evaluate("()=>document.querySelector('#menu').click()");pg.wait_for_selector('[data-wan]');ok(pg.evaluate("()=>JSON.stringify(Object.entries(localStorage).filter(([k])=>!k.startsWith('dawn_p_')))")==story,'the story has changed')
+    c.close()
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    for a in sys.argv[1:]:
+        q=a.split(',')
+        try:run(b,q[0],int(q[1]),int(q[2]))
+        except Exception as e:er.append(f'{a} {str(e)[:400]}');b.contexts and b.contexts[-1].pages and b.contexts[-1].pages[0].screenshot(path=f'wa_stop_{q[0]}{q[1]}.png')
+    print('ERRORS',er);b.close()

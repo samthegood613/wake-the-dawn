@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 # taps Hint again and again: the words and the thing they point to pulse every time. python3 tests/play_hint.py m,390,780 w,360,640
 with sync_playwright() as p:
     for a in sys.argv[1:]:
-        who,W,H=a.split(',');b=p.chromium.launch(executable_path='/usr/bin/google-chrome');pg=b.new_page(viewport={'width':int(W),'height':int(H)},device_scale_factor=2);E=[];pg.on('pageerror',lambda e:E.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort());pg.goto('file://'+os.path.abspath('index.html'))
+        who,W,H=a.split(',');b=p.chromium.launch(executable_path='/usr/bin/google-chrome');pg=b.new_page(viewport={'width':int(W),'height':int(H)},device_scale_factor=2);E=[];pg.on('pageerror',lambda e:E.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort());pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload()
         for name,f,x,want in(('door','modeh:1,washed:1,netilat:1,wc:1,rinsed:1,asher:1,kippah:1,corners:1,tz:1,dressed:1',425,'.hs.hint'),('say','',425,'#say.hint')):
             pg.evaluate("s=>localStorage.setItem('dawn_save5',s)",pg.evaluate("([w,x])=>JSON.stringify({who:w,day:1,cup:false,f:{%s},x,pose:'up',log:{},help:[],got:[],L:1,t:400})"%f,[who,x]));pg.reload();pg.wait_for_timeout(900);pg.click('#who [data-go]');pg.wait_for_timeout(900)
             for i in range(3):

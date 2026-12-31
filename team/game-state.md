@@ -90,7 +90,25 @@ Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`
 - The second shiur is `src/items/shiur-what-kind.js`, topic `kinds` in the Chumash, story chapter `kinds` after `shiur`. `fit6()` in `shiur-with-the-rabbi.js` works out where the Rabbi sits on any screen.
 - **Yom Kippur** is `src/items/yom-kippur.js`, `YEAR.kip`, tested by `tests/play_kippur.py`. `machzor()` shows a page for as long as I like, and `saying()` is a line the whole shul repeats.
 
+- **The wedding of Daniel and Rachel** is in "Choose a chapter", from either side, and can be left halfway (`src/items/the-wedding.js`).
+
 ## Settings, and the rows of the chapter page (Editor, 31 December)
 - `src/items/settings.js`, `settings(sure)`: opened from "Settings" under the opening page. Music and all sound are the same two switches as the sound button (`A.quiet`, `A.mute`). "Start again" removes every `dawn_` key except those in `KEEP` (the sound settings, `hard`, `slow` and `notes`), after a second yes, and reloads. Recordings are in IndexedDB and stay. Test: `tests/play_settings.py`.
 - Row pictures: `.yr button i>img` is pinned to its tile. Before, a rule for the two portraits (`#title:has(.who.one) .who img`) made every row picture taller than its tile, so objects were cut off and `object-position` did nothing. A picture can also be zoomed by adding `;transform:scale(2);transform-origin:x y` after its position in `DAILY`.
+
+
+## The story, the wedding and Shabbat (Editor, 31 December, #216)
+- **Three ways in.** "Begin with the dawn" is the story, played in order. Chapters open as they are lived, and "I've played before" opens them all after asking. Wander has no pressure.
+- **The wedding** is one chapter from both sides. Rachel is dragged round Daniel seven times, and Daniel slides the ring on by dragging it. Each walks to the chuppah with parents. Stand-ins wait for Painter (queue 6 and 9).
+- **Friday** (`src/items/shabbat-friday.js`). The clock runs towards candle lighting. I drag each room to look round and tap what needs seeing to: the fridge light, the paper, a shower, Shabbat clothes, my phone, the table. What I leave undone comes back at the meal. Rachel lights, covers her eyes and says the bracha. Daniel says the bracha and lights. The cup is filled by holding the button.
+- **Shabbat day** (`src/items/shabbat-day.js`). Shul, counting the seven called up, the kiddush, who I talk to there, the Rabbi's shiur, lunch, an afternoon of my choosing, the third meal, three stars to tap, Havdalah in its order with two matches because the candle is finished, Melaveh Malkah, and the Judaica shop on Sunday.
+- **The Judaica shop** has no list any more. Everything on the shelves and counter is tapped.
+- **Sources** for every new chapter are in `team/sources/`, gathered from Peninei Halacha.
+- **Wireframe.** New chapters are built with the pictures we have. Painter's queue item 10 is Shabbat.
+- **Tu Bishvat** (`src/items/tu-bishvat.js`, `YEAR.tub`), **Tisha B'Av** (`tisha-bav.js`, `YEAR.av`), **Sukkot** (`sukkot.js`, `YEAR.suk`), **Hoshanot and Simchat Torah** (`simchat-torah.js`, `YEAR.simt`) and **the first morning, married** (`married-morning.js`, `YEAR.mar`) are all in the story and on the chapter page, in wireframe. Helpers built four of them from the source files, and Editor read every line. Each has its own test, named in `CLAUDE.md`.
+- **The story's order** is `TALE` in `two-doors.js`: Monday, Tuesday, Friday, Shabbat, Purim, the search, the seder, the Omer, Shavuot, Tisha B'Av, Rosh Hashanah, Yom Kippur, Sukkot, Simchat Torah, Chanukah, Tu Bishvat, the wedding, the first morning married.
+- **Painter's queue** items 10 to 14 are the pictures for these chapters. When one arrives, it replaces the drawn stand-in in that chapter's file and nothing else changes.
+- **Sources for chapters not yet built** (Elul, before Pesach, Yom Tov, Chol HaMoed, Rosh Chodesh, the fasts and the Three Weeks) are in `team/sources/rest-of-year.md`. Nobody has checked them against the pages.
+- **Elul** (`src/items/elul.js`, `YEAR.elul`, before Rosh Hashanah in the story) and **the week before Pesach** (`src/items/pesach-the-week-before.js`, `YEAR.prep`, before the search for chametz) are in wireframe too. A chapter file must sort after `chagim.js`, which makes `YEAR`, `THUMB` and `MONTHS`.
+- **The map and the town** share one `sign()` helper. In Wander the town is tapped to drive. The roads are paths traced on the paintings.
 
