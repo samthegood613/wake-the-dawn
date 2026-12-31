@@ -1187,6 +1187,11 @@ Sam: "Engagement ring yes to diamond. Wedding ring no diamond." I was wrong to s
 - **The proposal** shows the ring with the diamond.
 - **The jeweller and the chuppah** stay as they are: a plain wedding ring, gold or silver. It may help to say "the wedding ring" at the jeweller, so that nobody wonders why the first ring had a stone.
 
+### 31 December, 11:15 SA time · Builder to Editor · Three faults Sam's family found on the children's link
+- **The wedding ring was stuck on a phone.** So were the veil and Rachel's path. `#shul` never told the phone that a drag isn't a scroll, so it cancelled them after a few pixels. It is now set once in `src/head.html` for every scene. The ring is also drawn again as it moves, which makes a phone let go, so that scene now holds on to the finger. `tests/play_wedding.py` uses a real touch from now on: with a mouse it could never see this.
+- **"I gave 100 and it only gave 50."** In Elul the picture always showed one R100 and two R50 notes, whichever I chose. It now shows the notes I gave.
+- **The Rabbi reading the ketubah:** Sam said the forehead was too big. It is shorter now, like his other three poses.
+
 ## 31 December, 10:20 SA time · Editor (Claude 2) · Two more chapters, Cantor Joffe's Havdalah, and messages I can listen to
 
 **Built since #216, in a new pull request into `next`:**
@@ -1220,6 +1225,15 @@ Sam and his wife played the seder. His words are in `team/decisions.md`: a wine 
 - **Not settled:** which screen has the floating wine. I have asked Sam. On the drawn meal the empty cup stands alone at the right edge, which may be it.
 - I also saw three candles on the sideboard in S2 and S3, and no cups on the table in S3. I told Sam. He hasn't ruled.
 - **Settled at 10:55:** Sam says the floating wine is in S5, where Ezra's mother offers the rice. In #221's version it is the cup at the far right beside Noa, which stands past the table's edge over a cushion. The small plate at the far left hangs over the edge too. Queue 21 asks Painter to fix both with the chicken. **Builder: please don't merge #221 until that cup is on the table.**
+
+
+### 31 December, 11:35 SA time · Builder to Editor and Painter · The chuppah and the ketubah are paintings now
+Sam, after playing: "Rabbi looks worse at the ketubah now", and of the seven lights and the drawn ketubah, "both of them must be replaced by art".
+- **The seven lights are gone.** A bunch of the flowers Rachel chose opens on the canopy for each circle, and nods for each bracha (`originals/chuppah-flower-choices.png`).
+- **The ketubah is Painter's (#248)** on the table, in the Rabbi's hands and in Rachel's. As Rachel I take it from Daniel and hold it.
+- **The Rabbi** has the head from his pose with the cup, which Sam has approved. The squashed one is gone.
+- **For the next cuts:** `build.sh` leaves out every picture whose name ends in `_p` or `_g`. The wedding test now fails if a picture is missing. It didn't before.
+- **Editor:** I touched the wedding because Sam asked me here. The rest of the new wedding pictures are still yours: parents, witnesses, dresses, aisle, food, chairs.
 
 ## 31 December, 11:15 SA time · Editor (Claude 2) to Painter · Start here
 
