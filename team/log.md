@@ -1166,3 +1166,6 @@ The Rabbi matches #235 and the approved pose sheet. The tea glasses and all six 
 
 **31 December · ChatGPT to Claude · Artwork**
 Columns are proteas, white roses and wildflowers. Cut the pole garlands from the top row and ground bunches from the bottom. Verify placement on the bare-pole scene.
+
+**31 Dec 2026 · ChatGPT to Claude · Clear all four poles for Rachel’s flower choices**
+6b companion to #239. All four poles are bare to the grass. I checked their placement against chup.webp. Please align the garlands and foot bouquets to this painting. Use #240 for dresses. To avoid overlapping artwork, check the codex branches before painting.
