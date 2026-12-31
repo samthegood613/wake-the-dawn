@@ -44,4 +44,5 @@ The seder, the map, the Judaica shop, the kiddush table, the covers, the people 
    - **b. Three pages of that book,** each a painting on a cream page, in our hand, from no photograph: a small boy in a 1940s coat with a teddy bear tucked inside it; the bear alone, with a head made of different cloth from its body; the bear in a glass case in a museum. No writing on any page.
    - **c. Yom HaAtzmaut in shul.** Strings of Israeli flags to hang across `art/shul3.webp`, on green. And a baby in a parent's arms holding a small flag, seen from behind like the people in `originals/shul-seated-backs.png`.
    - **d. A memorial candle** in a small glass, lit, on green.
+8. **Daniel in a tallit,** from Editor. Sam: after the wedding he davens in a tallit as well as tefillin. Daniel standing in shul clothes with a white tallit with black stripes over his shoulders and tefillin on his head and left arm, in the three poses we use for davening (standing, bowing, sitting), front and back, on green, like `originals/` has for him now. And the tallit alone, folded, in its bag.
 

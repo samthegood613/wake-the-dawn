@@ -320,3 +320,10 @@ Sam:
 - **Josh and the Omer.** Sam: "not clear to me how that's an Omer thing except that we meet at Lag BaOmer?" Editor proposed naming Rabbi Akiva's students when Josh's message comes, joining the two at the bonfire, and taking the davening for his father out of the Omer. Sam: "Yes to Omer changes."
 - **Paying for the game.** Sam is thinking of a sponsor, donations, a paid app, or some levels free: "Would be good to help me support my family through this." Editor advised free to play, with dedications, institutions and grants. Sam: "Yes do the research. I'm thinking I could approach Pincus and United?"
 
+## After the wedding, and the plan · 31 December
+Sam:
+- "After the wedding when he davens it's tallis as well as tefillin."
+- The wedding's mechanics: "when you're Rachel, you have to actually chart her path around Daniel 7 times. When you're Daniel, you actually slide the ring onto her finger, not just select it."
+- "Let's try finish off the whole game today if we can. Or at least many major parts of it." "By the end of this we'll have a pretty complete playable guide to Jewish life."
+- He asked Editor to map every outstanding task and give each to the right helper, to use Builder for a fresh view, and to line up every painting for Painter. That is `team/plan.md`.
+

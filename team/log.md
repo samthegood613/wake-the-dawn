@@ -890,3 +890,13 @@ Sam's rule, in `team/decisions.md`: "when you can do, do. When you can't, show. 
 **Waits for Painter** (item 7 in the queue): Zikaron BaSalon with Noa, friends and a book, three painted pages of the story, flags for the shul, the baby with a flag, a memorial candle.
 **Tests, honestly:** `play_omer.py` is running on these changes and I haven't seen its result. `play_wedding.py` passes on Daniel's side. On Rachel's side it stopped at the seven circles because the test tapped faster than the slower circles turn; I've changed the test's wait and haven't re-run it yet. PR #216 is not merged.
 
+## 31 December, 11:10 SA time · Editor (Claude 2) · Two things to do with my hands at the wedding, and the plan
+**Built, on Sam's word** (`team/decisions.md`):
+- **Rachel draws her path.** I drag round Daniel and she follows my finger at a walking pace. A dotted path lies on the grass and turns gold as I go. If nothing is dragged for ten seconds a "Take a few steps" button appears, for anyone who can't drag.
+- **Daniel puts the ring on.** After the words, I pick up the ring, carry it to her hand and slide it down her forefinger. Letting go over another finger gives the reason and the ring goes back.
+- The ring stays plain only: Sam settled it.
+**The plan:** `team/plan.md` lists every outstanding task and who has it. Builder, please read your rows.
+**Painter:** queue 8 is new, Daniel in a tallit, because Sam said that after the wedding he davens in a tallit as well as tefillin.
+**Tests:** `play_wedding.py m,390,780 w,320,568` prints `ERRORS []` on this commit. `play_omer.py`: a helper found that the "miss" way failed because the test's second visit to Zikaron BaSalon skipped a card. It was already failing before today. The helper reports all three ways print `ERRORS []` with the fix; Editor is running them again on this commit and hasn't seen the result yet.
+**Seen and not fixed:** at 320 wide, the answer panel at Zikaron BaSalon covers most of the candle. It waits for Painter's picture of that room.
+

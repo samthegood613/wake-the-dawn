@@ -20,6 +20,7 @@ def run(b,who,w,h):
         if shot:sh(shot)
         pg.eval_on_selector(k,'e=>e.dataset.hit=1');pg.click(f'#panel [data-v="{q}"]')
     def tp(q):pg.wait_for_selector(f'#shul [data-g="{q}"]');pg.wait_for_timeout(700);pg.dispatch_event(f'#shul [data-g="{q}"]','click');pg.wait_for_timeout(150)
+    def pan():return pg.inner_text('#panel')
     def say():
         pg.wait_for_selector('#panel [data-n]');sh('say')
         for _ in range(9):
@@ -50,15 +51,26 @@ def run(b,who,w,h):
     pg.wait_for_selector('#brw',state='attached',timeout=20000)
     if W:
         pg.wait_for_selector('[data-ci]');sh('circle0')
-        for _ in range(9):
-            q=pg.query_selector('#panel [data-ci]')
-            if not q:break
-            q.dispatch_event('click');pg.wait_for_timeout(3300)
+        import math
+        P=lambda t:pg.evaluate("t=>{const m=document.querySelector('#shul svg').getScreenCTM(),q=new DOMPoint(450+150*Math.cos(t),840+75*Math.sin(t)).matrixTransform(m);return[q.x,q.y]}",t)
+        x,y=P(math.pi);pg.mouse.move(x,y);pg.mouse.down()
+        for i in range(1,7*24+8):
+            if pg.query_selector('#panel [data-v=ok]'):break
+            x,y=P(math.pi+i*math.pi/12);pg.mouse.move(x,y);pg.wait_for_timeout(110)
+            if i==30:sh('circle_path',0)
+        pg.mouse.up()
     else:pg.wait_for_selector('[data-sm]');pg.click('[data-sm]');pg.wait_for_timeout(4200)
     sh('circle1',0);pg.wait_for_selector('#panel [data-v=ok]',timeout=70000);ok(pg.locator('#lmw .on').count()==7,'seven lights');v('ok','together')
-    tp('ring');ok('forefinger' in cap(),'the wrong finger: '+cap());sh('finger');tp('index')
-    if W:v('ok','words')
-    else:say()
+    if W:tp('ring');ok('forefinger' in cap(),'the wrong finger: '+cap());sh('finger');tp('index');v('ok','words')
+    else:
+        say();pg.wait_for_selector('#rgd image',state='attached');pg.wait_for_timeout(700)
+        H=lambda x,y:pg.evaluate("p=>{const m=document.querySelector('#hnw').getScreenCTM(),q=new DOMPoint(p[0],p[1]).matrixTransform(m);return[q.x,q.y]}",[x,y])
+        def drag(pts):
+            pg.mouse.move(*H(*pts[0]));pg.mouse.down()
+            for a,b in zip(pts,pts[1:]):
+                for i in range(1,19):pg.mouse.move(*H(a[0]+(b[0]-a[0])*i/18,a[1]+(b[1]-a[1])*i/18));pg.wait_for_timeout(20)
+        sh('ring_start',0);drag([(262,268),(170,30)]);pg.mouse.up();pg.wait_for_timeout(200);ok('forefinger' in pan(),'the wrong finger: '+pan()[:160]);sh('finger',0)
+        drag([(262,268),(66,32)]);pg.wait_for_timeout(150);ok('slide' in pan(),'on the tip: '+pan()[:160]);sh('ring_tip',0);drag([(66,32),(84,152)]);pg.mouse.up()
     pg.wait_for_selector('.rdw',state='attached');v('ok','ring')
     if W:v('noa','ketubah');v('ok')
     else:v('ok','give')

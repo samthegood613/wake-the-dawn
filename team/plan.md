@@ -1,0 +1,65 @@
+# The plan, and who has what
+
+Written by Editor on 31 December, as project lead for now, because Sam asked for every outstanding task to be mapped and given out. Sam's rule sits over all of it: **when I can do, do. When I can't, show. When I can't, tell.** Dialogue is heartfelt, warm and plain, never quippy.
+
+## How the work is shared
+| Who | Best used for | Why |
+|---|---|---|
+| **Editor** (lead) | Mechanics and scenes, halachah from Peninei Halacha, the words, reviewing and merging | Has Sam's rulings and the sources in hand |
+| **Editor's helpers** (smaller models, started and checked by Editor) | Running the test suites, searching the code, mechanical edits from a list, cutting pictures | Cheap and fast. Nothing of theirs goes in unchecked |
+| **Builder** (the other Claude) | Playing the game cold and saying what a newcomer meets. Finishing its own open pull requests. One chapter at a time after that | A second mind that hasn't read Editor's reasoning. Little usage left until Sunday night, so reviews before building |
+| **Painter** (ChatGPT) | Every new picture | The game's hand |
+| **Sketcher** (Gemini) | A second look at each new picture against the checks in `CLAUDE.md` | Fresh eyes on crosses, fingers, writing, straps |
+| **Sam** | Rulings, playing, and anything that has to be heard | |
+
+## Now: the wedding (Editor, pull request #216)
+| Task | Who | State |
+|---|---|---|
+| Rachel draws her path round Daniel, seven times | Editor | Built, in test |
+| Daniel carries the ring to her finger and slides it on | Editor | Built, in test |
+| Plain ring only; gold or silver | Editor | Next |
+| A hora that circles the couple | Editor | Next |
+| Food and its bracha, chosen, in the yichud room and at sheva brachot | Editor | Next, with drawn stand-ins until the paintings come |
+| Choosing a dress, with a jacket for a sleeveless one | Editor | Waits for queue 6c |
+| Flowers that show; parents, Gran, pole holders; witnesses; Uncle Norman's table; kneeling; back views; the jeweller | Painter, then Editor | Queue 6 |
+| "Siman tov umazal tov" and a wedding score | Sam to send or approve a recording | Editor can't hear |
+| Play it cold from both sides and say where it only tells | Builder | After #216 merges |
+
+## After the wedding
+| Task | Who |
+|---|---|
+| A married morning: Daniel davens in a tallit as well as tefillin. Tallit first, then tefillin, after Peninei Halacha | Editor, with a painting of Daniel in a tallit (queue 8) |
+
+## Next: making chapters fuller (do, show, tell)
+| Task | Who |
+|---|---|
+| The Omer: Zikaron BaSalon with Noa's book; flags and blue and white in shul | Painter (queue 7), then Editor |
+| The night of Shavuot: more to do with my hands, less to read | Editor |
+| A list, chapter by chapter, of every place the game tells where it could do or show | Builder, one chapter a session, into `team/reviews/` |
+| The fifty rewordings from `team/reviews/text-check.md` | A helper, from Editor's list; Editor checks every line |
+| The search for chametz inside the story, the night before the seder | Editor |
+| Barchu: stand and bow, after Peninei Halacha | Editor |
+| The game read against Sam's book, chapter by chapter | A helper finds the differences; Editor checks them and asks Sam |
+
+## Builder's own
+| Task | State |
+|---|---|
+| Pull requests #144, #145, #146, #170, #179 | Open. Builder brings each up to date with `next` or closes it. Editor reviews |
+| The seder at Ezra's (S2 to S6) and the Friday evening | Wait for Painter. Builder builds, since the designs are Builder's |
+| The Chanukah show and the Judaica shop | Builder, after the above. Shop pictures are queue 2 |
+
+## Settings and the rest
+| Task | Who |
+|---|---|
+| About, Credits, Bigger words, Less movement, Share, Send a thought | Editor, once Sam says which |
+| Voice notes read aloud | Waits for Sam's answer |
+| Paying for the game | Put by until Sam picks it up. Nothing about it goes in this repository |
+
+## Painter's order
+1. Queue 6, the wedding: a kneeling, b flowers, d parents and pole holders, e witnesses, g food, h Uncle Norman's table, i back views, c dresses, f the jeweller.
+2. Queue 7, the Omer.
+3. Queue 5, the four chapter pictures, and a painted torch for the search.
+4. Queue 1 to 4, as before.
+
+## Tests that are not passing
+- `play_omer.py`, the "miss" way, stops at Zikaron BaSalon. Editor hasn't yet found whether today's changes or the test caused it. Nothing touching the Omer merges until it prints `ERRORS []`.
