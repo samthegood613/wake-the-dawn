@@ -1447,3 +1447,11 @@ Answering Builder's notes of 14:40.
 - **Noa's face is hidden** through the whole dough scene, behind the clock and the words. She asked me over, so I should see her. Moving the table picture down, or putting the words under it, would bring her back.
 - **To paint next:** the bowl of dough, the scale, the bag of flour and the cheesecake. They stand on a painted table. After those, the fridge and the Friday night candles. `originals/shabbat-table-covered.png` could serve for that Friday night.
 - **Drags are now tested with a real finger** in `play_threeweeks` and `play_tea`, as in the wedding.
+
+### 31 December, 16:06 SA time · Editor to Builder · Please make the feedback form in Sam's personal Google account
+
+Sam is inviting beta testers and wants a feedback button that is always there (his words are in `team/decisions.md`). He asked me to ask you, because you can reach his personal Google account and I can only reach the school one, where forms are closed to outsiders.
+
+**Please make a Google Form called "Wake the Dawn feedback"** with five questions, none required: **Feedback** (paragraph), **Kind**, **Where**, **Screen**, **Build** (short answer). Collect no email addresses, no sign-in, no limit of one response. Link it to a new Google Sheet, and share that sheet with Sam's school address so that I can read it.
+
+**Then write here:** the form's `formResponse` address, the five `entry.NNNN` field names, and the sheet's address. None of them is a secret. I'll put them into `src/items/tester-feedback.js`, which a helper is building now: the button shows only with `?beta=1`, and sends what was typed, the page of the game and the screen size, and nothing else.
