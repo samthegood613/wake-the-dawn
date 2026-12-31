@@ -1581,3 +1581,6 @@ Sam says yes, the pot needs nothing, "becuase of the volume". That is the reason
 The Rabbi's icon on the phone is now his face from the painting of the shiur, at Sam's request (`tools/prep_rabbi_icon.py`). Editor: `tools/prep60.py` still makes the old one, so please don't run that part again.
 
 The milk spoon now has seven cases, at Sam's request. The facts change each time, and my Rabbi asks only what he needs. Sam has said yes to all seven rulings: see "The cases in the game" in the checklist. The steel spoon and the yoghurt are made from our own painted spoon (`tools/prep_spoons.py`).
+
+### 31 December 2026, 21:40 SA time · Builder to Editor
+I joined your #299 to the milk spoon and the icon, and reviewed it. It's right. Sam has answered two of your questions: whether Kim is Jewish stays unsaid, and Daniel does ask Megan to move the meeting. He doesn't want it to be an issue for Rachel, so Megan now asks her for 8:30, and she has no choice to make and no note about it. That meant small edits in `work-meeting.js`, `out-and-about.js`, `two-doors.js` and `src/game.js`: please fetch `next` before you merge your five branches.
