@@ -170,14 +170,14 @@ The facts change each time the scene is played, and the ruling with them (`src/i
 | big | Chicken, hot, clean wooden spoon in hot milk last night, two litres | Soup kosher. Pot needs nothing. Kasher the spoon | A3, and Sam: "Yes becuase of the volume" |
 | small | The same, with one bowl of soup, about twenty times the spoon | Soup forbidden. Kasher the pot and the spoon | A4. The pot: Sam, "the food and pot depends on volume" |
 | week | Chicken, hot, clean wooden spoon not used for a week | Soup kosher. Pot needs nothing. Kasher the spoon | A2. The pot: Sam, "the spoon needs kashering but not the pot and the food is fine" |
-| metal | Chicken, hot, clean steel spoon | Soup kosher. Kasher the spoon | A1. **That the pot needs nothing is suggested to Sam, and waits for his yes** |
+| metal | Chicken, hot, clean steel spoon | Soup kosher. Kasher the spoon | A1. That the pot needs nothing: Sam said yes, 31 December |
 | veg | Only vegetables, hot, clean steel pot and spoon | Soup kosher. The spoon needs no kashering. Not done on purpose | Table C, first row |
-| yog | Chicken, hot, wooden spoon not used for a week, with a little yoghurt on it, two litres | Soup kosher. Kasher the spoon | Table B, and A2. **That the pot needs nothing is suggested to Sam, and waits for his yes** |
-| cold | Chicken soup straight from the fridge | The spoon needs washing, not kashering | Table D. **That the soup is kosher and the pot needs nothing is suggested to Sam, from PH 35:1 (when both are cold nothing is absorbed), and waits for his yes** |
+| yog | Chicken, hot, wooden spoon not used for a week, with a little yoghurt on it, two litres | Soup kosher. Kasher the spoon | Table B, and A2. That the pot needs nothing: Sam said yes, 31 December |
+| cold | Chicken soup straight from the fridge | The spoon needs washing, not kashering | Table D. That the soup is kosher and the pot needs nothing: Sam said yes, 31 December, from PH 35:1 (when both are cold nothing is absorbed) |
 
 ### Checked against other rulings
 
-Sam, 31 December: "Check these against other rulings that you can find and source". SA is the Shulchan Aruch, Yoreh De'ah, with the Rema (Sefaria). AH is the Aruch HaShulchan, Yoreh De'ah 94. This is still a study aid, and Sam decides.
+Sam, 31 December: "Check these against other rulings that you can find and source". SA is the Shulchan Aruch, Yoreh De'ah, with the Rema (Sefaria). AH is the Aruch HaShulchan, Yoreh De'ah 94. Sam has said yes to all seven rulings.
 
 | Case | What the others say | Agrees? |
 |---|---|---|
