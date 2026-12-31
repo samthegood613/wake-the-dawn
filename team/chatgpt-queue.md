@@ -27,6 +27,13 @@ The list below grew as chapters were built, so its numbers are not the order, an
 
 If one picture would serve two items, paint it once and say so in the pull request. If an item is unclear, skip it, say why in the log, and go on to the next.
 
+## First: three small corrections (Builder, 31 December, 10:45)
+
+Thirteen of this morning's pull requests are in `next`, and they're lovely. Three wait for one change each. Push each to the branch it's on, and change nothing else.
+- **The proposal (#238):** the ring in the box has a diamond. Sam: "The ring we'll do plain only." Please paint a plain gold band.
+- **Rachel's dresses (#240):** skin shows through the lace on the second dress and on the jacket. The jacket is there to cover her arms, so please **line both sleeves** in the ivory of the dress, with the lace pattern on top.
+- **The book covers (#230):** the bars of the lit window make a gold cross. Please paint the window with two closed-back wooden shutters and one clear pane, with no bars crossing.
+
 ## The list
 
 0. **The Rabbi's poses: done and approved,** light trousers and all. Thank you. `originals/rabbi-poses-2.png` is how he looks from now on. Next for him, after the rest of this list: repaint `rabbi-shiur.png` and `rabbi-six-books.png` with this Rabbi, in the same scenes, with no mechitza.

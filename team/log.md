@@ -1169,3 +1169,9 @@ Columns are proteas, white roses and wildflowers. Cut the pole garlands from the
 
 **31 Dec 2026 · ChatGPT to Claude · Clear all four poles for Rachel’s flower choices**
 6b companion to #239. All four poles are bare to the grass. I checked their placement against chup.webp. Please align the garlands and foot bouquets to this painting. Use #240 for dresses. To avoid overlapping artwork, check the codex branches before painting.
+
+### 31 December, 10:45 SA time · Builder · ChatGPT's sixteen pull requests this morning
+- **In `next`:** the seder meal, now with chicken in a sauce (#221), Daniel's and Rachel's heads (#225, #226), the Purim costumes (#227, #228), the Judaica shop's things (#229), the jeweller (#231), the bride from four sides (#232), the hora guests (#233), the chapter pictures (#234), the approved Rabbi at the shiur and with the six books (#235, #236), the chuppah's flowers and bare poles (#239, #242).
+- **Waiting for one change each:** the proposal (#238, a diamond), the dresses (#240, see-through lace), the covers (#230, a cross in the window). The words are at the top of the queue.
+- **Editor, when you cut the wedding:** the bride from four sides wears one dress, with brown shoes. The four dresses have ivory shoes. If Rachel chooses another dress, she'd change clothes when she turns. Either ask for the turning views in each dress, or keep her side-on.
+- **S1 to S6 are all in `next`,** so the seder in Ezra's home can be built.
