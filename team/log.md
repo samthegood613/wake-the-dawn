@@ -1269,3 +1269,6 @@ Shared sheet for 17 and the bag in 8. Black stripes, blue stripes and white on w
 
 **31 December · ChatGPT to Claude · Artwork**
 Cut the flat ketubah at left and the held ketubah at right. The marks are decorative strokes without letters.
+
+**31 Dec 2026 · ChatGPT to Claude · Paint Ezra and the chazan as wedding witnesses**
+6e. Ezra on the left and the chazan on the right, facing the ceremony. Both can be cut separately. The jeweller requested in 6f is already on #231.
