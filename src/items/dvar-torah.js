@@ -11,13 +11,17 @@ const DV={
  thanks:{q:'What are the first words of my day?',me:'I used to pick up my phone before I was properly awake.',say:'Rabbi Sacks writes that “we begin each day by giving thanks.” It’s in our very first words.',get take(){return['I’d like to say '+MA()+' slowly, and think of one thing I’m thankful for.','I’d like to thank one person today, and tell them what for.']},noa:'Then I’ll start now. Thank you for coming.'}};
 const dvarOpen=()=>S.day===2&&!F().dv&&(F().mz||F().mz0&&(F().chat||{}).friend===0);
 /* nothing learnt yet: the shelf is open */
-function needTorah(){panel(`<h2>I’d like to learn something first</h2><p>Then I’ll have something to share with Noa.</p><div class="list"><button class="btn" data-a>Go to my bookshelf</button><button class="btn alt" data-b>Not now</button></div>`,null,1);on('[data-a]',()=>{shut();walk(1740,shelf)});on('[data-b]',()=>{shut();cap('')})}
+function needTorah(){panel(`<h2>I’d like to learn something first</h2><p>Then I’ll have something to share with ${S.who==='m'?'Ezra':'Noa'}.</p><div class="list"><button class="btn" data-a>Go to my bookshelf</button><button class="btn alt" data-b>Not now</button></div>`,null,1);on('[data-a]',()=>{shut();walk(1740,shelf)});on('[data-b]',()=>{shut();cap('')})}
+/* Daniel shares it with Ezra, just the two of us, at my own table: Ezra's own words where Noa's only fit her */
+const DVEZ={kel:'I’ve got a new pot I haven’t used yet. Will you come with me when I take it?',say:'I’ve got a whole cupboard to sort out. I’ll do one shelf today.',thanks:'Then I’ll start now. Thank you for the tea.'};
+function ezraTable(){const[w,h]=META.ez3,H=500,mug=(x,y)=>`<g transform="translate(${x} ${y}) scale(.8)"><ellipse cx="75" cy="128" rx="92" ry="17" fill="#3a2417" opacity=".28"/>${pic('k_mug',0,0,150,135)}<ellipse cx="55" cy="20" rx="44" ry="8" fill="#a8431f" opacity=".85"/></g>`;
+ easel(1200,800,600,roomPic('kit','')+pic('ez3',600-H*w/h/2,210,H*w/h,H)+`<path d="M180 560H1020V900H180z" fill="#a5764a" stroke="#3a2417" stroke-width="6"/><path d="M188 580H1012" stroke="#c99a68" stroke-width="9"/>`+mug(400,520)+mug(690,520));Z=[600,480,640];shulFit()}
 /* Sam: not at her front door. We sit in her kitchen with tea */
-async function dvarAt(gone){noaTable(1);await okay('Noa: “I’ve made tea. Will you tell me something you’ve learnt?”','','Yes, I’ll share something');if(gone())return;
+async function dvarAt(gone){const M=S.who==='m',pal=M?'Ezra':'Noa';M?ezraTable():noaTable(1);await okay(M?'Ezra: “Tea, thank you. Will you tell me something you’ve learnt?”':'Noa: “I’ve made tea. Will you tell me something you’ve learnt?”','','Yes, I’ll share something');if(gone())return;
  let k,o,t;for(;;){k=await pickOne('What shall I share?','',learnt().filter(q=>DV[q]).map(q=>[q,TOPIC(q).t]));if(gone())return;const d=DV[k];
   o=await pickOne('How shall I start?','',[['q',d.q],['me',d.me]]);if(gone())return;
   await under(d.say,TOPIC(k).b.n+', '+TOPIC(k).src,[['ok','What do I take from it?',1]]);if(gone())return;
   t=await pickOne('What do I take from it?','',d.take.map((q,i)=>[i,q]));if(gone())return;
   document.body.className='pan';$('#cap').innerHTML='';const x=await new Promise(f=>{panel(`<h2>My dvar Torah</h2><div class="page" style="--c:${TOPIC(k).b.c}"><p>${d[o]}</p><p>${d.say}</p><p>${d.take[t]}</p></div><div class="list duo"><button class="btn alt" data-b>Choose again</button><button class="btn" data-a>Share it</button></div>`);on('[data-a]',()=>f(1));on('[data-b]',()=>f(0))});if(gone())return;if(x)break}
  remember('dv',k);
- A.good(3);await okay('Noa: “'+DV[k].noa+'”','','Talk about it');if(gone())return;await okay('We talk until the tea is finished.','Noa: “Thank you for coming. Next time, I’ll have one for you.”','Go home')}
+ A.good(3);await okay(pal+': “'+(M&&DVEZ[k]||DV[k].noa)+'”','','Talk about it');if(gone())return;await okay('We talk until the tea is finished.',M?'Ezra: “Thank you for the tea. Next time, I’ll have one for you.”':'Noa: “Thank you for coming. Next time, I’ll have one for you.”',M?'See him out':'Go home')}

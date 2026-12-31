@@ -12,7 +12,9 @@ def run(p,who,W,H):
     def door():pg.locator('.hs[data-h=door]').dispatch_event('click');pg.wait_for_selector('#panel [data-ms2=dvar]')
     v=lambda k:(pg.wait_for_selector(f'#panel [data-v="{k}"]'),pg.click(f'#panel [data-v="{k}"]'),pg.wait_for_timeout(200))
     pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();begin([]);door();sh('door');pg.click('#panel [data-ms2=dvar]');pg.wait_for_selector('#panel [data-a]');sh('nothing');pg.click('#panel [data-a]');pg.wait_for_selector('#panel .case',timeout=15000)
-    begin(T);door();pg.click('#panel [data-ms2=dvar]');pg.wait_for_selector('#shul [data-g=to]',timeout=20000);pg.wait_for_timeout(300);pg.eval_on_selector('#shul [data-g=to]','e=>e.dispatchEvent(new MouseEvent("click"))');pg.wait_for_selector('#panel [data-v=ok]',timeout=12000);sh('noa');v('ok');sh('pick')
+    begin(T);door();pg.click('#panel [data-ms2=dvar]');
+    if who=='w':pg.wait_for_selector('#shul [data-g=to]',timeout=20000);pg.wait_for_timeout(300);pg.eval_on_selector('#shul [data-g=to]','e=>e.dispatchEvent(new MouseEvent("click"))')
+    pg.wait_for_selector('#panel [data-v=ok]',timeout=12000);sh('noa');(E.append('who is here: '+pg.inner_text('#cap')) if ('Ezra:' if who=='m' else 'Noa:') not in pg.inner_text('#cap') else 0);v('ok');sh('pick')
     for i,k in enumerate(T):
         v(k);pg.wait_for_selector('#panel [data-v=me]');sh('start_'+k);v('q' if i%2 else 'me');pg.wait_for_selector('#panel [data-v=ok]');sh('says_'+k);v('ok');sh('take_'+k);v(str(i%2));pg.wait_for_selector('#panel .page');sh('all_'+k)
         if i<len(T)-1:pg.click('#panel [data-b]')

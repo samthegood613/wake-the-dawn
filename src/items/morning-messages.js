@@ -13,10 +13,12 @@ const OTHERS=[
  ['Mrs Abrahams',['A','#5f7a4a','abrahams'],'Hello dear, it’s your neighbour. Your post came to me again. I’ll put it under your door.',[['Thank you so much','It’s a pleasure. Have a good day.'],['I’ll come and fetch it later','Come for a chat too, if you have time.',['Fetch my post from Mrs Abrahams','Later today']]]],
  ['Thandi from work',['T','#4b6f8c','thandi'],'Good morning! Someone left a blue umbrella at the office. Is it yours?',[['Yes, it’s mine!','I’ll keep it at my desk for you.',['Fetch my umbrella from Thandi','At work']],['It isn’t mine','I’ll ask the others, until we find out whose it is.']]],
  ['Ezra',['E','#b07a2a','ezra'],'My nephew lost his first tooth, and he wants me to tell everyone!',[['Mazal tov to him!','He’ll be so pleased that you said so.'],['Please send me a photo','I’ll take one when he wakes up.']]]];
+/* Sam: when Rachel meets Ezra, it's with other friends. The same walk, for her */
+const WALK_W=['Ezra',['E','#b07a2a','ezra'],'Good morning! Leah, Josh and I are walking on the promenade on Sunday. Do you want to come?',[['Yes, I’d like that','Great! We’ll see you at nine.',['A walk with Ezra, Leah and Josh','Sunday, 9:00']],['Not this week','Next time, then. Have a good day!']]];
 /* a picture inside a message: the photo Mom found, of whoever I am */
 function pix(x){return String(x).replace('[kid]',()=>`<img class="kid" src="${IMG['kid_'+S.who]}" alt="Me at six, in my school uniform, holding my Imma’s hand at the front door">`)}
 /* whoever's turn it is this morning. f keeps the choice, so the chat stays the same all morning */
-const morningOf=k=>{const f=F(),P=k==='mom'?FAMILY:OTHERS,q='turn_'+k;if(!f[q]){const n=LS.get(q+S.who,0);f[q]=n%P.length+1;LS.set(q+S.who,n+1);save()}return P[f[q]-1]};
+const morningOf=k=>{const f=F(),P=k==='mom'?FAMILY:OTHERS,q='turn_'+k;if(!f[q]){const n=LS.get(q+S.who,0);f[q]=n%P.length+1;LS.set(q+S.who,n+1);save()}const m=P[f[q]-1];return m===OTHERS[0]&&S.who==='w'?WALK_W:m};
 const morningChat=k=>{const m=morningOf(k);return[m[0],m[2],m[3]]};
 const morningTodo=()=>['mom','pal'].flatMap(k=>{const n=(F().chat||{})[k],t=n!=null&&(morningOf(k)[3][n]||[])[2];return t?[t]:[]});
 

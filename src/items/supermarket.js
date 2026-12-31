@@ -34,5 +34,5 @@ async function atShop(gone){
  for(const d of SHOP){cap(IN.length?`${IN.length} of 4 in the trolley.`:'');const q=await choose(d);if(gone())return;IN.push(d);scene1();lookAt(450,820,1000);
   await okay(q[2]==='sun'?'The orange sun is in the guide. The Beth Din approves it.':`I found the Beth Din’s stamp on the ${d.n}.`,`${IN.length} of 4 in the trolley.`,IN.length<4?`Find the ${SHOP[IN.length].n}`:'Pay and go');if(gone())return}
  A.tone(988,.1,.08);A.tone(1319,.2,.07,.12);
- view('noadoor',450,`<g id="noa">${noaPic(1)}</g>`);lookAt(450,860,1000);await okay('Noa: “You found everything! Thank you. Now I can start cooking.”','','You’re welcome');
+ view('noadoor',450,`<g id="noa">${noaPic(1)}</g>`);lookAt(450,860,1000);await okay('Noa: “You found everything! Thank you. Now I can start cooking.”',S.who==='m'?'Leah and Josh are here already. Leah: “We’ll help her unpack.”':'','You’re welcome');
 }

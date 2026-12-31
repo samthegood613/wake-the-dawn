@@ -72,10 +72,12 @@ async function teaTime(){let drink='';const my=++run,gone=()=>my!==run,m=mem(),D
    scene(p?'npour':'ntab',(p?'':covered(215,935,.5))+(poured&&drink==='mint'?mugs:'')+(cheese?cake(cx,cy):'')+(clock?face(kx,ky):'')+extra,p?[90,930,720,330]:[90,830,720,300])},
   ask=(c,sub,b,right,why)=>until('tea',c,sub,b,right,why);
  easel(1200,800,330,roomPic('living',''));cap('');clk();A.buzz();
- await chatWith('Noa',AV.friend,'I’ve found the kettle and my cups! I’m making dough for Shabbat. Will you come this afternoon?',[{th:'',o:[['I’d love to','I’ll put the kettle on.'],['Yes please. Shall I bring something?','Only yourself. I’ll put the kettle on.']]}],'Go to Noa');if(gone())return;
+ await chatWith('Noa',AV.friend,D?'I’ve found the kettle and my cups! I’m making dough for Shabbat, and Leah and Josh are coming. Will you come too, this afternoon?':'I’ve found the kettle and my cups! I’m making dough for Shabbat. Will you come this afternoon?',[{th:'',o:[['I’d love to','I’ll put the kettle on.'],['Yes please. Shall I bring something?','Only yourself. I’ll put the kettle on.']]}],'Go to Noa');if(gone())return;
  S.t=1005;hall(1);clk();A.latch();
  if(m.mez){put('noa',N(1,385,640,600)+TP('ok',596,560,140,150,'The mezuzah I put up'));let q=pickOne('Noa: “Come in! Look, it’s still there.”','I touch the mezuzah and kiss my fingers.',[['ok','Touch the mezuzah',1]]);lookAt(450,860,1000);await q;if(gone())return;put('noa',N(3,420,640,600));A.good(3);await okay('Noa: “I think of you when I come home.”','','Go in');if(gone())return}
  else{await okay('Noa: “Come in! Mind the boxes.”','“My mezuzot are still in their box. When you have a morning, will you help me put them up?”','I’d like that');if(gone())return}
+ /* Daniel and Noa meet with friends. Sam */
+ if(D){await okay('Leah and Josh are already in the kitchen.','Josh: “Good, another pair of hands.”','Wash my hands and help');if(gone())return}
 
  /* ================= 1. Challah ================= */
  /* someone else may take it for her, with a bracha, when she asks me to (Kashrut 11:5) */
@@ -107,7 +109,7 @@ async function teaTime(){let drink='';const my=++run,gone=()=>my!==run,m=mem(),D
   o.knead++;A.noise(260,.18,.2,0,.8)}
 
  /* what she remembers is the talk while we work */
- const d=SINCE[m.dv];bake();
+ const d=D?null:SINCE[m.dv];bake();/* Daniel told Ezra, so Noa doesn't say he told her */
  if(d)await under('Noa, wiping her hands: '+d[0],d[1],[['ok','I’m glad',1]]);
  else if(m.shop)await okay('Noa: “Those crackers you found were just right. Everyone asked where I got them.”','','I’m glad');
  else await okay('Noa: “I’ve met three of my neighbours this week, and I can only remember one name.”','','I do that too');
@@ -163,7 +165,7 @@ async function teaTime(){let drink='';const my=++run,gone=()=>my!==run,m=mem(),D
   table(0,0,1);await okay('I sipped my tea slowly, so nothing more is said for it.','','Go on');if(gone())return}
  /* what I say here is hers to use, when she has guests (team/designs/friday-evening.md) */
  served(may&&!eaten);const f=await under('Noa: “I’d love to have people here on a Friday evening, but I’ve never done it. What would you do first?”','',[['ask','Ask the people first'],['few','Start small, with three or four friends'],['food','Choose one thing you cook well']]);if(gone())return;remember('fri',f);
- served(may&&!eaten);await okay({ask:'“You’re right. I’ll ask them this week, before I change my mind.”',few:'“Three or four. I can do that. I have four chairs.”',food:'“My chicken soup. That’s settled, then.”'}[f],f==='few'?'“And you’re one of them.”':'“And you’re coming.”','Of course');if(gone())return;
+ served(may&&!eaten);await okay({ask:'“You’re right. I’ll ask them this week, before I change my mind.”',few:'“Three or four. I can do that. I have four chairs.”',food:'“My chicken soup. That’s settled, then.”'}[f],D?(f==='few'?'“And you three are the first.”':'“And you’re all coming.”'):f==='few'?'“And you’re one of them.”':'“And you’re coming.”','Of course');if(gone())return;
 
  /* ================= 3. Mincha, for Daniel ================= */
  if(D){
