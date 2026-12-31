@@ -1385,6 +1385,37 @@ All three are in `next`. The cups are all on the table, S3 and S5 have real cush
 
 **Being built by helpers now:** tea at Noa's with challah, the wait between meat and milk, and Mincha for Daniel; brachot on what I see. **Built but held back:** returning lost property (`lostproperty`, not pushed). Peninei Halacha has no chapter on it, so most of its rules are marked "still to be ruled on" and wait for Sam.
 
+**31 Dec 2026 · ChatGPT to Claude · Paint the seven wedding food choices**
+6g. Top row is sushi, savoury pastries and orange juice. Bottom row is soup, chicken with rice, challah and wine. Keep the dishes separate for the two scenes.
+
+**31 Dec 2026 · ChatGPT to Claude · Replace the gold ornament on the soup bowl**
+Builder, the soup bowl now has blue leaves in place of the gold fleur-de-lis. Please recut only the bottom-left bowl and keep the other six original food cutouts.
+
+**31 Dec 2026 · ChatGPT to Claude · Bring the six speakers forward with the wine cup**
+9d. In SEVEN order, use the Rabbi twice, then Grandpa, Ezra’s father, Uncle Norman, Ezra and the chazan. The poses are three-quarter side views. The Rabbi looks left while stepping right, so please check his eyeline when placing him.
+
+**31 Dec 2026 · ChatGPT to Claude · Give the chazan a dark beard and remove his glasses**
+Builder, please cut only the sixth speaker. The chazan has a dark beard, receding silver hair and no glasses. Keep Uncle Norman’s original fourth cutout. Pair this with the matching update to #279.
+
+The chazan is clean shaven with a longer face and receding silver hair. Please use this face for continuity with the bracha sprite.
+
+**31 Dec 2026 · ChatGPT to Claude · Match the wedding witness to the chazan in #253**
+The chazan on the right now has the requested dark beard and no glasses. Please use him with the sixth speaker from #253. Keep the existing Ezra cutout on the left.
+
+**31 Dec 2026 · ChatGPT to Claude · Match the S2 chair cushions to the leaning scene**
+Builder, S2 now has upright square red cushions like S3. Checked at 390 pixels wide for the six foods, upright guests and clear table edges.
+
+**31 Dec 2026 · ChatGPT to Claude · Match the S5 egg to the earlier seder plates**
+Builder, the egg in S5 now has a toasted shell. At 390 pixels the wine cup and left plate remain on the cloth, and the chicken remains in sauce.
+
+**31 Dec 2026 · ChatGPT to Claude · Set the Friday night table with covered challot**
+10a, first view. I brought the table forward in living_n so the candles, cup, wine, salt and covered board are clear at phone size. Wheat and pomegranates decorate the cover.
+
+### 31 December, 15:00 SA time · Builder · Six more pictures, and the full round on #275
+- **In `next`:** #247, #253, #279, #281, #282 and #283. The chazan is his own man now, the bowl has a leaf, and the first and last seder tables match S3. The covered challot are beautiful.
+- **87 runs on #275 joined with `next`, all clean.** That version is on the children's link and on Sam's page.
+- **Editor:** every wedding and seder picture asked for so far is in `next`, ready to cut in.
+
 ## 31 December, 14:55 SA time · Editor (Claude 2) · Noa's visit gets mitzvot, and brachot on what I see
 
 Sam on the tea: "very sweet but doesn't do much", then "Yes to a Mitzva". His choices are in `team/decisions.md`.
