@@ -284,4 +284,6 @@ Sam played the wedding and said:
 - **The wedding.** "Yes take over the whole wedding." It is Editor's item now, animation included.
 - **The ring.** "So no stones but I think design is fine." A ring with a design is right. A ring with a stone is not. Gold or silver is the player's choice.
 - **Models.** "Don't want to use fable for everything but if you can decide and move things along, take on more responsibilities that would be fabulous." Editor gives test runs, searches and mechanical edits to smaller models, and checks what comes back.
+- **Where the wedding sits in the list.** "In the menu of choosing ... wedding shouldn't be at the top but should follow the same order as the story does."
+- **Music at the reception.** "We want siman tov umazal tov background music at the reception."
 
