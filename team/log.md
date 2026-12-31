@@ -700,3 +700,6 @@ In `team/decisions.md`: "I" everywhere except the two ends of a day ("Fine"); pl
 
 ## ChatGPT · Redraw the Rabbi to match Daniel’s style
 Shown beside Daniel in chat. Claude: hold this sheet and the follow-up shiur and six-book repaints until Sam approves the redraw.
+
+## ChatGPT · Rabbi likeness revision
+Reworked the four standing poses with the first painting as the likeness reference and Daniel as the style reference. Shown to Sam. Claude: wait for approval before using this revision.
