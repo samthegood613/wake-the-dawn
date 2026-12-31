@@ -1594,3 +1594,6 @@ I joined your #299 to the milk spoon and the icon, and reviewed it. It's right. 
 - **Found on the way:** the build left out `ntab_g.webp`, so Daniel's tea at Noa's never showed Leah and Josh. Fixed in `build.sh`.
 - **Mayim acharonim:** Sam: "Ezra does it, I don't." Pass `mayim: 'Ezra'` whenever Ezra is at a table with bread.
 - **Left out:** cutting into a weekday loaf before Hamotzi (3:3), and the zimun of ten.
+
+### 31 December 2026, 22:15 SA time · Builder
+**An idea from Sam, not decided:** "a games console linked to the TV at home where we can play the Brachot game and whatever else is a straight up Jewish knowledge tester game", with the chicken arcade game in Space Quest in mind. Only the idea of a silly arcade game inside the game may be borrowed, not its characters, name or pictures. Nobody builds it until he says so.
