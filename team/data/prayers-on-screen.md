@@ -1,11 +1,11 @@
 # Every prayer on screen
 
-For checking. Made from the game's own text on 30 December 2026. The Hebrew follows Sefaria's Ashkenazi siddurim, with ה׳ and אֱלֹקֵינוּ in place of Hashem's name.
+For checking. Made from the game's own text on 30 December 2026. The Hebrew follows Sefaria's Ashkenazi siddurim, with ה׳ and אֱלֹהֵינוּ in place of Hashem's name.
 
 **Hebrew and English:** Claude compared these with Sefaria on 30 December. The English is our own, in simpler words than Sefaria's, and was checked for meaning.
 **Transliteration:** ChatGPT is checking it.
 
-Before most brachot come the opening words: `Baruch atah Hashem, Elokeinu melech ha’olam, asher kid’shanu bemitzvotav vetzivanu`.
+Before most brachot come the opening words: `Baruch atah Hashem, Eloheinu melech ha’olam, asher kid’shanu bemitzvotav vetzivanu`.
 
 | # | Hebrew | Transliteration | English |
 |---|---|---|---|
@@ -26,10 +26,10 @@ Before most brachot come the opening words: `Baruch atah Hashem, Elokeinu melech
 | 15 | עַל מִצְוַת צִיצִת | al mitzvat tzitzit | concerning the mitzvah of tzitzit. |
 | 16 | שֶׁלֹּא עָשַׂנִי אִשָּׁה | shelo asani ishah | who did not make me a woman. |
 | 17 | שֶׁעָשַׂנִי כִּרְצוֹנוֹ | she’asani kirtzono | who made me according to His will. |
-| 18 | אֱלֹקַי, נְשָׁמָה שֶׁנָּתַתָּ בִּי | Elokai, neshamah shenatata bi | My God, the soul You gave me |
+| 18 | אֱלֹהַי, נְשָׁמָה שֶׁנָּתַתָּ בִּי | Elohai, neshamah shenatata bi | My God, the soul You gave me |
 | 19 | טְהוֹרָה הִיא | tehorah hi | is pure. |
 | 20 | לַעֲסוֹק בְּדִבְרֵי תוֹרָה | la’asok bedivrei Torah | to engage in the words of Torah. |
-| 21 | וְהַעֲרֶב נָא ה׳ אֱלֹקֵינוּ אֶת דִּבְרֵי תוֹרָתְךָ | veha’arev na Hashem Elokeinu et divrei Toratecha | Please, Hashem our God, make the words of Your Torah sweet |
+| 21 | וְהַעֲרֶב נָא ה׳ אֱלֹהֵינוּ אֶת דִּבְרֵי תוֹרָתְךָ | veha’arev na Hashem Eloheinu et divrei Toratecha | Please, Hashem our God, make the words of Your Torah sweet |
 | 22 | בְּפִינוּ וּבְפִי עַמְּךָ בֵּית יִשְׂרָאֵל | befinu uvefi amecha beit Yisrael | in our mouths and in the mouths of Your people, the house of Israel. |
 | 23 | וְנִהְיֶה אֲנַחְנוּ וְצֶאֱצָאֵינוּ וְצֶאֱצָאֵי עַמְּךָ בֵּית יִשְׂרָאֵל | venihyeh anachnu vetze’etza’einu vetze’etza’ei amecha beit Yisrael | May we, our children, and the children of Your people, the house of Israel, |
 | 24 | כֻּלָּנוּ יוֹדְעֵי שְׁמֶךָ וְלוֹמְדֵי תוֹרָתֶךָ לִשְׁמָהּ | kulanu yod’ei shemecha velomdei Toratecha lishmah | all know Your name and learn Your Torah for its own sake. |
@@ -37,12 +37,12 @@ Before most brachot come the opening words: `Baruch atah Hashem, Elokeinu melech
 | 26 | אֲשֶׁר בָּחַר בָּנוּ מִכָּל הָעַמִּים | asher bachar banu mikol ha’amim | who chose us from all the peoples |
 | 27 | וְנָתַן לָנוּ אֶת תּוֹרָתוֹ | venatan lanu et Torato | and gave us His Torah. |
 | 28 | בָּרוּךְ אַתָּה ה׳ נוֹתֵן הַתּוֹרָה | Baruch atah Hashem, noten haTorah | Blessed are You, Hashem, giver of the Torah. |
-| 29 | שְׁמַע יִשְׂרָאֵל, ה׳ אֱלֹקֵינוּ, ה׳ אֶחָד | Shema Yisrael, Hashem Elokeinu, Hashem echad | Listen, Israel: Hashem is our God, Hashem is One. |
+| 29 | שְׁמַע יִשְׂרָאֵל, ה׳ אֱלֹהֵינוּ, ה׳ אֶחָד | Shema Yisrael, Hashem Eloheinu, Hashem echad | Listen, Israel: Hashem is our God, Hashem is One. |
 | 30 | בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד | Baruch shem kevod malchuto le’olam va’ed | Quietly: Blessed is the name of His glorious kingdom for ever and ever. |
-| 31 | וְאָהַבְתָּ אֵת ה׳ אֱלֹקֶיךָ | Ve’ahavta et Hashem Elokecha | You shall love Hashem your God … |
+| 31 | וְאָהַבְתָּ אֵת ה׳ אֱלֹהֶיךָ | Ve’ahavta et Hashem Elohecha | You shall love Hashem your God … |
 | 32 | ה׳ שְׂפָתַי תִּפְתָּח | Hashem, sefatai tiftach | Hashem, open my lips, |
 | 33 | וּפִי יַגִּיד תְּהִלָּתֶךָ | ufi yagid tehilatecha | and my mouth will declare Your praise. |
-| 34 | בָּרוּךְ אַתָּה ה׳, אֱלֹקֵינוּ וֵאלֹקֵי אֲבוֹתֵינוּ | Baruch atah Hashem, Elokeinu velokei avoteinu | Blessed are You, Hashem, our God and God of our ancestors … |
+| 34 | בָּרוּךְ אַתָּה ה׳, אֱלֹהֵינוּ וֵאלֹהֵי אֲבוֹתֵינוּ | Baruch atah Hashem, Eloheinu velohei avoteinu | Blessed are You, Hashem, our God and God of our ancestors … |
 | 35 | בּוֹרֵא פְּרִי הָאֲדָמָה | borei peri ha’adamah | who creates the fruit of the ground. |
 | 36 | בּוֹרֵא מִינֵי מְזוֹנוֹת | borei minei mezonot | who creates different kinds of food. |
 | 37 | עַל הַמִּחְיָה וְעַל הַכַּלְכָּלָה | al hamichyah ve’al hakalkalah | for food and nourishment … |

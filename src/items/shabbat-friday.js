@@ -14,10 +14,10 @@ Object.assign(SAY,{
  nerot:{n:'Lighting the Shabbat candles',he:'הדלקת נרות',en:'With my eyes covered',ph:[B1,K1,['לְהַדְלִיק נֵר שֶׁל שַׁבָּת','lehadlik ner shel Shabbat','to light the Shabbat light.']]},
  kiddush:{n:'Kiddush for Friday night',he:'קידוש',en:'Over a full cup',part:['How the world was finished.','The bracha on the wine.','The bracha on the day.'],ph:[
   [SHW.kid[0],'Yom hashishi. Vaychulu hashamayim veha’aretz vechol tzeva’am','The sixth day. The heavens and the earth were finished, and all that fills them.'],
-  [SHW.kid[1],'Vaychal Elokim bayom hashevi’i melachto asher asah','On the seventh day God finished the work He had done,'],
+  [SHW.kid[1],'Vaychal Elohim bayom hashevi’i melachto asher asah','On the seventh day God finished the work He had done,'],
   [SHW.kid[2],'vayishbot bayom hashevi’i mikol melachto asher asah','and on the seventh day He rested from all His work.'],
-  [SHW.kid[3],'Vayevarech Elokim et yom hashevi’i vaykadesh oto','God blessed the seventh day and made it holy,'],
-  [SHW.kid[4],'ki vo shavat mikol melachto asher bara Elokim la’asot','because on it He rested from all the work of creating.'],
+  [SHW.kid[3],'Vayevarech Elohim et yom hashevi’i vaykadesh oto','God blessed the seventh day and made it holy,'],
+  [SHW.kid[4],'ki vo shavat mikol melachto asher bara Elohim la’asot','because on it He rested from all the work of creating.'],
   B1,[SHW.hav[3],'borei peri hagafen','who creates the fruit of the vine.'],
   B1,[SHW.kid[5],'asher kideshanu bemitzvotav veratzah vanu','who made us holy with His mitzvot and delighted in us,'],
   [SHW.kid[6],'veShabbat kodsho be’ahavah uveratzon hinchilanu, zikaron lema’aseh vereshit','and in love gave us His holy Shabbat, to remember the making of the world.'],
@@ -27,10 +27,10 @@ Object.assign(SAY,{
   [SHW.kid[10],'Baruch atah Hashem, mekadesh haShabbat','Blessed are You, Hashem, who makes Shabbat holy.']]}});
 /* Retzei, the paragraph added to Birkat Hamazon on Shabbat. The Hebrew is Sefaria's Siddur Ashkenaz, Birkat HaMazon */
 SAY.retzei={n:'Retzei',he:'רצה',en:'Added to Birkat Hamazon on Shabbat',ph:[
- ['רְצֵה וְהַחֲלִיצֵנוּ ה׳ אֱלֹקֵינוּ בְּמִצְוֹתֶיךָ','Retzei vehachalitzenu Hashem Elokeinu bemitzvotecha','Be pleased, Hashem our God, to strengthen us through Your mitzvot,'],
+ ['רְצֵה וְהַחֲלִיצֵנוּ ה׳ אֱלֹהֵינוּ בְּמִצְוֹתֶיךָ','Retzei vehachalitzenu Hashem Eloheinu bemitzvotecha','Be pleased, Hashem our God, to strengthen us through Your mitzvot,'],
  ['וּבְמִצְוַת יוֹם הַשְּׁבִיעִי הַשַּׁבָּת הַגָּדוֹל וְהַקָּדוֹשׁ הַזֶּה','uvemitzvat yom hashevi’i, haShabbat hagadol vehakadosh hazeh','and through the mitzvah of the seventh day, this great and holy Shabbat.'],
  ['כִּי יוֹם זֶה גָּדוֹל וְקָדוֹשׁ הוּא לְפָנֶיךָ, לִשְׁבָּת בּוֹ וְלָנוּחַ בּוֹ בְּאַהֲבָה כְּמִצְוַת רְצוֹנֶךָ','Ki yom zeh gadol vekadosh hu lefanecha, lishbot bo velanuach bo be’ahavah kemitzvat retzonecha','This day is great and holy before You, for stopping work and resting on it in love, as You have willed.'],
- ['וּבִרְצוֹנְךָ הָנִיחַ לָנוּ ה׳ אֱלֹקֵינוּ, שֶׁלֹּא תְהֵא צָרָה וְיָגוֹן וַאֲנָחָה בְּיוֹם מְנוּחָתֵנוּ','Uvirtzoncha haniach lanu Hashem Elokeinu, shelo tehei tzarah veyagon va’anachah beyom menuchatenu','By Your will, Hashem our God, give us rest, so that there is no trouble, grief or sighing on our day of rest.']]};
+ ['וּבִרְצוֹנְךָ הָנִיחַ לָנוּ ה׳ אֱלֹהֵינוּ, שֶׁלֹּא תְהֵא צָרָה וְיָגוֹן וַאֲנָחָה בְּיוֹם מְנוּחָתֵנוּ','Uvirtzoncha haniach lanu Hashem Eloheinu, shelo tehei tzarah veyagon va’anachah beyom menuchatenu','By Your will, Hashem our God, give us rest, so that there is no trouble, grief or sighing on our day of rest.']]};
 Object.assign(PAGES,{kiddush:[5,2,7],retzei:[1,1,1,1]});
 /* candle lighting, in minutes of the day. Everything before it is mine to spend.
    The time has one source: S.t is now, LIGHTF is candle lighting, and what is left is one minus the other. The clock at the top, the room's

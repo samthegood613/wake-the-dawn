@@ -173,7 +173,7 @@ function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kis
   cap('');panel('<p class="und" role="status">I help roll the first scroll back to its start.<small>I drag it to the left, or hold the button.</small></p><button class="btn sbt" data-rb>Roll it back</button>',0);sheet();rolls(0);sv.style.touchAction='none';
   sv.onpointerdown=e=>x=e.clientX;sv.onpointerup=sv.onpointercancel=()=>x=null;sv.onpointermove=e=>{if(x==null||!e.buttons)return;const d=x-e.clientX;x=e.clientX;if(d>0){set(p+d/700);if(tm===0&&!fin)A.noise(1200,.05,.02,0,.5)}};
   held($('#panel [data-rb]'),()=>{stop();tm=setInterval(()=>{if(gone()||!$('#rl'))return stop();set(p+.012)},30)},stop)}));if(gone())return;
- await kept(()=>new Promise(f=>{cap('');panel(page('בְּרֵאשִׁית בָּרָא אֱלֹקִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ','In the beginning God created the heavens and the earth.','Bereshit 1:1')+'<button class="btn" data-n style="margin-top:10px">Begin again</button>',0);sheet();on('[data-n]',()=>{A.page();f('ok')})}));if(gone())return;
+ await kept(()=>new Promise(f=>{cap('');panel(page('בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ','In the beginning God created the heavens and the earth.','Bereshit 1:1')+'<button class="btn" data-n style="margin-top:10px">Begin again</button>',0);sheet();on('[data-n]',()=>{A.page();f('ok')})}));if(gone())return;
 
  /* ---- everyone is called up, and the small children go together ---- */
  /* a tallit held up like a roof. lv: how high my corner is, from 0 to 1 */

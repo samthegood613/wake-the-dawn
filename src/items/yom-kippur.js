@@ -53,12 +53,12 @@ function kippur(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='w
  await fade(990,()=>shul5(.06));if(gone())return;
  q=await pickOne('It’s late afternoon, and we read the book of Yonah. Hashem sends him to a city that has gone wrong. What does Yonah do?','',[['go','He goes straight away'],['run','He runs away']]);if(gone())return;
  await okay(q==='run'?'Yes. He got on a ship going the other way.':'No. He got on a ship going the other way.','In the end he went, and the people listened to him.','What happened to them?');if(gone())return;
- await machzor('They changed what they did.','וַיַּרְא הָאֱלֹקִים אֶת מַעֲשֵׂיהֶם כִּי שָׁבוּ מִדַּרְכָּם הָרָעָה','God saw what they did, how they were turning back from their evil ways.','Yonah 3:10','Close the book');if(gone())return;
+ await machzor('They changed what they did.','וַיַּרְא הָאֱלֹהִים אֶת מַעֲשֵׂיהֶם כִּי שָׁבוּ מִדַּרְכָּם הָרָעָה','God saw what they did, how they were turning back from their evil ways.','Yonah 3:10','Close the book');if(gone())return;
  await fade(1095,()=>shul5(.2));if(gone())return;
  await okay('The windows are getting dark. This is Ne’ilah, the closing of the gates.','','Stand up');if(gone())return;standUp();A.cloth();
- await machzor('At the very end we say the Shema, once.','שְׁמַע יִשְׂרָאֵל ה׳ אֱלֹקֵינוּ ה׳ אֶחָד','Hear, Israel: Hashem is our God, Hashem is One.','','Say it');if(gone())return;
+ await machzor('At the very end we say the Shema, once.','שְׁמַע יִשְׂרָאֵל ה׳ אֱלֹהֵינוּ ה׳ אֶחָד','Hear, Israel: Hashem is our God, Hashem is One.','','Say it');if(gone())return;
  await saying('Baruch shem, three times.','בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד','baruch shem kevod malchuto le’olam va’ed',3,gone);if(gone())return;
- await saying('And seven times, everyone together.','ה׳ הוּא הָאֱלֹקִים','Hashem hu ha’Elokim',7,gone);if(gone())return;
+ await saying('And seven times, everyone together.','ה׳ הוּא הָאֱלֹהִים','Hashem hu ha’Elohim',7,gone);if(gone())return;
  S.t=1147;$('#clk').textContent=clock();shul5(.42,1);cap('It’s dark outside. Tekiah gedolah.','');if(!await blow('ged',gone,1))return;
  await okay('“Leshanah haba’ah biYerushalayim!” Next year in Jerusalem.','','Go on');if(gone())return;shul5(.42);
  cap('','');await wait(2600);if(gone())return;

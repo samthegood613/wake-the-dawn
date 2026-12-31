@@ -7,7 +7,7 @@
    TEACH: change the picture and the name to give the shiur to another teacher */
 const TEACH={pic:'rabbi6',n:'The Rabbi'};
 BOOKS.find(b=>b.id==='chumash').l.push({id:'kinds',t:'What kind of mitzvah is it?',src:'Devarim 6:20',p:[
- {he:'מָה הָעֵדֹת וְהַחֻקִּים וְהַמִּשְׁפָּטִים אֲשֶׁר צִוָּה ה׳ אֱלֹקֵינוּ אֶתְכֶם',en:'What are the testimonies, the decrees and the laws that Hashem our God has commanded you?'},
+ {he:'מָה הָעֵדֹת וְהַחֻקִּים וְהַמִּשְׁפָּטִים אֲשֶׁר צִוָּה ה׳ אֱלֹהֵינוּ אֶתְכֶם',en:'What are the testimonies, the decrees and the laws that Hashem our God has commanded you?'},
  {h:'Five ways to group the mitzvot',t:[],q:[['What does it ask?','do, or don’t'],['Towards whom?','Hashem, or people'],['When?','at set times, or always'],['Where?','in the Land, or everywhere'],['Why was it given?','three kinds']]},
  {h:'Three kinds of why',t:[],q:[['Eidut','testimonies'],['Chukim','decrees'],['Mishpatim','clear reasons']]}]});
 DV.kinds={q:'How do we group the 613 mitzvot?',me:'I thought of the mitzvot as one long list.',say:'We group the 613 mitzvot in five ways: by what they ask, towards whom, when, where and why. Every mitzvah has a place in all five.',take:['I’d like to choose one mitzvah and place it in all five.','I’d like to learn about one that I don’t understand yet.'],noa:'Try my mezuzot! Do, towards Hashem, always, everywhere. What’s the why?'};

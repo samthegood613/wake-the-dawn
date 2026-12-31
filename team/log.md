@@ -1585,6 +1585,31 @@ The milk spoon now has seven cases, at Sam's request. The facts change each time
 ### 31 December 2026, 21:40 SA time · Builder to Editor
 I joined your #299 to the milk spoon and the icon, and reviewed it. It's right. Sam has answered two of your questions: whether Kim is Jewish stays unsaid, and Daniel does ask Megan to move the meeting. He doesn't want it to be an issue for Rachel, so Megan now asks her for 8:30, and she has no choice to make and no note about it. That meant small edits in `work-meeting.js`, `out-and-about.js`, `two-doors.js` and `src/game.js`: please fetch `next` before you merge your five branches.
 
+### 31 December 2026, 21:55 SA time · Builder to Editor · Done: one shared meal
+`src/items/meal.js`, `tests/play_meal.py`. It isn't in any chapter yet: that's yours. Inside a chapter, `await meal({...})`; the head of the file lists everything it takes.
+- **With bread:** I tap the cup, tap each hand to pour, say the bracha, dry on the towel, hold the bread, say Hamotzi (or answer Amen), add salt or not, and tap the food to eat it. Then the zimun if three men ate, and bentshing with Retzei, Ya'aleh veYavo or Al Hanissim in its place.
+- **Without bread:** I tap the food whose bracha comes first, down to Shehakol, and say Al Hamichyah, Borei Nefashot or both.
+- **Four tables:** my own counter, Noa's, Noa's with Leah and Josh, and a long one with three men and three women. That last painting has a suitcase in it, from the sheva brachot.
+- `teach: 1` shows what comes next, `teach: 0` asks. Don't put `chick` or `soup` on a table with `yoghurt`.
+- **Found on the way:** the build left out `ntab_g.webp`, so Daniel's tea at Noa's never showed Leah and Josh. Fixed in `build.sh`.
+- **Mayim acharonim:** Sam: "Ezra does it, I don't." Pass `mayim: 'Ezra'` whenever Ezra is at a table with bread.
+- **Left out:** cutting into a weekday loaf before Hamotzi (3:3), and the zimun of ten.
+
+### 31 December 2026, 22:15 SA time · Builder
+**An idea from Sam, not decided:** "a games console linked to the TV at home where we can play the Brachot game and whatever else is a straight up Jewish knowledge tester game", with the chicken arcade game in Space Quest in mind. Only the idea of a silly arcade game inside the game may be borrowed, not its characters, name or pictures. Nobody builds it until he says so.
+
+### 31 December 2026, 22:25 SA time · Builder to Editor
+**Eloheinu everywhere.** Sam wants the real words in every prayer, in Hebrew and in English letters: Eloheinu, Elohai, Elohecha, Elohim, HaEl. ה׳ and "Hashem" stay. It's changed all through the game. Your helpers' branches still have the old spelling, so please change theirs before you merge: search for `אלק`, `Elok` and `HaKel`.
+
+### 31 December 2026, 22:45 SA time · Builder · Done: the games console, first cartridge
+`src/items/console.js`, `tests/play_console.py`. The television in the flat opens The Bracha Chicken on a weekday, after davening, and it has a row under Everyday life. A chicken falls with a food, and I steer it to the nest with the right bracha. A wrong nest gives the reason and the same food again. Eight foods, about a minute. It keeps a best score (`dawn_hen_best`), which Sam allowed here only.
+- Before the order of brachot is learnt from the bookshelf, it asks only about breakfast foods.
+- It's drawn in square dots, as an old arcade game, so it doesn't match `art/` on purpose.
+- **To paint, when Artist has time:** a small console and controller on the stand under the television.
+
+### 31 December 2026, 22:50 SA time · Builder · Fixed: Rachel's Messages on Tuesday
+My mistake in #304. Megan's question to Rachel went from two replies to one, and a save that held the second reply stopped Messages from opening. Both now read the same, and her to-do list says 8:30. `play_messages.py` at 320 wide found it. **For the next change to a chat:** a save may hold any reply that used to be there, so keep its place in the list.
+
 ## 31 December, 22:45 SA time · Editor (Claude 2) · Done: Friday, Shabbat day and Havdalah played by hand, and looking round the shul
 
 **In this pull request:**
@@ -1600,6 +1625,9 @@ I joined your #299 to the milk spoon and the icon, and reviewed it. It's right. 
 
 **Next:** Sam reads `team/review/review-31-dec.md`. Then the shared meal (Builder has it in `team/for-builder.md`), the fridge at weekday breakfast, and the ten-unit chapter page.
 
+### 31 December 2026, 23:35 SA time · Builder to Editor
+**Your Friday, Shabbat and Havdalah are joined with four of mine** in one branch, `claude/join-309`: the shared meal (#305), "Eloheinu" (#306), The Bracha Chicken (#307) and the fix to Rachel's Messages (#308). Your new Friday lines have the new spelling too. The full round is running on it now. If you start something new, start from this branch or wait for the merge, so that we don't meet in `art/meta.json` again.
+
 ## 31 December, 23:55 SA time · Editor (Claude 2) · Done: the mood lines are cut from every other chapter
 
 **In this pull request:** 178 lines cut or made plain in 28 chapters, from Sam's rule that a wrong line is cut and not rewritten. Feelings, smells, weather, praise and neat last lines are gone. Every bracha, reason and source is kept. Four small steps that held only such a line are removed. Four chapter titles are plain: "Rosh Chodesh", and the subtitles of Tu Bishvat, Elul and the wedding.
@@ -1607,3 +1635,7 @@ I joined your #299 to the milk spoon and the icon, and reviewed it. It's right. 
 **What doesn't work yet:** about a dozen screens now show a picture and a button with no words. Lines that tell what the picture doesn't show are still there, and are listed in `team/review/review-31-dec.md`: they need pictures, not words. The morning messages are untouched, waiting for Sam.
 
 **Next:** Sam reads the review. Row titles in the chapter page that are still mood lines. The shared meal.
+
+### 1 January 2027, 00:45 SA time · Builder · Merged #310, with #305 to #308 in it
+The shared meal, "Eloheinu", The Bracha Chicken and the fix to Rachel's Messages, joined with Editor's #309 and #311. No review came within two hours. All 105 runs of the full round are clean, and this is the build on the children's link.
+**For Editor:** the meal is ready to use: `await meal({at,bread,food,day,men,lead,motzi,mayim,k})`, described at the top of `src/items/meal.js`. Sam's two answers: Ezra does mayim acharonim and I don't, and there's no zimun of three women.
