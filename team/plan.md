@@ -41,7 +41,7 @@ Sam asked on 31 December whether work was really being split. It wasn't, enough.
 | Task | Who |
 |---|---|
 | The page before Wander shows the old picture of Rachel, too big and facing the wrong way | Editor |
-| Signs on the map's buildings; tap anywhere on a road and the car drives there | Editor |
+| Signs on the map's buildings; tap a place and the car drives there along the roads | Done, in #216 |
 | The Judaica shop: look round the shelves and pick things up, with more there than I can buy | Editor builds the shelves; Painter's twelve things are queue 2 |
 
 ## Next: making chapters fuller (do, show, tell)

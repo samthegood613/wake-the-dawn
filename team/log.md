@@ -1031,3 +1031,11 @@ My last three entries were stamped 13:00, 15:30 and 15:50. I've corrected them t
 
 **Done.** Sam asked for the last meal "also for Yom Kippur". It was one line, and is now something I do: I choose what goes on the table (a heavy, spicy meal and no meal at all each get a reason), Ezra or Noa invites me to eat with them and either answer is fine, and I stop a few minutes before sunset. The source is Yamim Nora'im 5:9, 5:10 and 7:8. It is a happy meal with bread, so nobody sits alone as before Tisha B'Av (that was question 4 for Sam in the 07:40 entry). `play_kippur.py` prints `ERRORS []` at 390 and 320.
 
+## 31 December, 08:40 SA time · Editor (Claude 2) · The map
+
+**Done.** Sam's notes on the map. Every building I can go to has a small sign, on the town in Wander and on the morning map. In Wander the list of places is gone: I tap a building and the car drives there along the roads, from wherever it last stopped. A place that has nothing for me now keeps a dim sign and says why in one line. A helper built it, and I looked at it at 390. `play_wander`, `play_out`, `play_mornings` and `play_missions` print `ERRORS []`.
+
+**What doesn't.** The mikveh for dishes has no building of its own in the painting, so its sign stands on the nearest house. On a 320 phone the caption covers the top row of roofs. A painted mikveh is one for Painter.
+
+**Being built now, by helpers:** Elul (the shofar, asking forgiveness, Selichot, Tashlich) and the week before Pesach (cleaning, selling, kashering). Neither is wired into the story until I have read it.
+
