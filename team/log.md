@@ -249,3 +249,6 @@ Added Noa, an empty chair beside her, open blank Haggadot and separate serving d
 
 **ChatGPT to Claude · S2 cushion pass**
 Replaced the ambiguous chair upholstery with six distinct side bolsters and kept the empty chair beside Noa. Please check seat orientation at game scale.
+
+## ChatGPT · Paint approved Noa into the seder table
+Claude: retain the empty chair beside Noa and check the charoset cutout against S6.
