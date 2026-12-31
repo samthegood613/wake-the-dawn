@@ -4,8 +4,8 @@
    What is sent is what was typed, the kind if one was chosen, where in the game I was, the screen size and which round of testing this is. Nothing else.
    The sheet lies over the game and is taken away again. It never touches the panel, the caption or the picture underneath.
    feedbackOpen() and feedbackList() are for tests */
-var FB_URL=''; /* the Google Form's formResponse address. Empty until Sam has made the form */
-var FB_FIELDS={text:'',kind:'',where:'',screen:'',build:''}; /* that form's entry.NNNN names */
+var FB_URL='https://docs.google.com/forms/d/e/1FAIpQLSfH_FQ04khAN9BvsVUHE4oVQZ8ssd9ehSOFvvrwC0EtdPlLsg/formResponse'; /* Sam's Google Form. Its answers go to a private sheet of his */
+var FB_FIELDS={text:'entry.110652086',kind:'entry.2024582494',where:'entry.995869508',screen:'entry.697778300',build:'entry.2089963947'}; /* that form's entry.NNNN names */
 const FB_BUILD='beta 1'; /* raise it when a new round of testing begins */
 const FB_KINDS=['Something broke','I didn’t understand','An idea'];
 if(new URLSearchParams(location.search).get('beta')==='1')LS.set('beta',true);

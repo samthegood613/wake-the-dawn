@@ -498,6 +498,7 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - "Once they have their twins they'll buy a new family car and say shehecheyanu on the car. Also say hatov on the birth of the twins."
 - The cars chosen: for Daniel the sporty two-door coupé, "in red"; for Rachel the little adventure car with roof bars, "in pink". "Also give Daniel a bicycle he can use when he wants."
 
+<<<<<<< HEAD
 ## Sam's answers · 31 December 2026, evening
 - The work lunch, on Peninei Halacha's "avoid going into a restaurant that isn't kosher": "He's writing in Israel, we're all abroad. Make it that you suggest a kosher place but they are not available."
 - The new family car: "Hatov."
@@ -534,3 +535,7 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - "Things like 'The first morning, married' that also breaks my writing preferences. And I don't think there's enough tachlis to this. Throughout the game there's plenty of stuff like he makes the tea too strong and she only tells him afterwards. That's very sweet but that's not what the game is about. Where's her shehakol on the tea for example?"
 - "The wedding chapter description - from the proposal to the dancing. I like the Rachel scene, but the washing cup is a little intrusive. She should get her own bedside table."
 - "I think the mezuzah at home is too low, like 50-60% of the height of the doorway?" (It was: now its foot is at the bottom of the top third.)
+=======
+## What we're called · 31 December 2026, night
+- "you are builder and other claude is editor. Gemini is Artist and Chat is Painter". (Said to Builder. It replaces "Sketcher" for Gemini.)
+>>>>>>> c0559e6de5696c9b4dab12a51cc473f75ea5906e

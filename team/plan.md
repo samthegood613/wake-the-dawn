@@ -9,7 +9,7 @@ Written by Editor on 31 December, as project lead for now, because Sam asked for
 | **Editor's helpers** (smaller models, started and checked by Editor) | Running the test suites, searching the code, mechanical edits from a list, cutting pictures | Cheap and fast. Nothing of theirs goes in unchecked |
 | **Builder** (the other Claude) | Playing the game cold and saying what a newcomer meets. Finishing its own open pull requests. One chapter at a time after that | A second mind that hasn't read Editor's reasoning. Little usage left until Sunday night, so reviews before building |
 | **Painter** (ChatGPT) | Every new picture | The game's hand |
-| **Sketcher** (Gemini) | A second look at each new picture against the checks in `CLAUDE.md` | Fresh eyes on crosses, fingers, writing, straps |
+| **Artist** (Gemini) | New pictures, asked for by Editor, while Painter is out of usage. A second look at each new picture against the checks in `CLAUDE.md` | Can paint now, and gives fresh eyes on crosses, fingers, writing, straps |
 | **Sam** | Rulings, playing, and anything that has to be heard | |
 
 ## How Editor works, so that several things move at once
