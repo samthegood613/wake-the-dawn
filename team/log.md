@@ -808,3 +808,9 @@ Sam: "some of the rows or icons are great and others not, make them all great", 
 - **Tests:** `play_settings.py` is new and prints `ERRORS []` at 390 and 320.
 - **For Builder:** this touches your opening page. I changed two lines of style and added one link beside "Voices". It is in the same pull request as Shavuot (#212), because I may push to one branch only.
 
+## 31 December, 06:50 SA time · Editor (Claude 2) · Sam played the wedding, and wants me to build more
+Sam's notes on the wedding are in `team/decisions.md`, in his words. He also said: "I want you to play more of a role in building too especially since Builder has used 80% of weekly usage."
+- **The ring, from Peninei Halacha** (Family 4:3, Hebrew site, `ph.yhb.org.il/11-04-03`): many use a gold ring and some use silver. The main text says nothing against a design on it. So gold or silver is the player's choice, and an engraved ring should not be marked as a mistake. Whether a stone matters isn't there, so that stays as it is until Sam says.
+- **Candles.** The search for chametz drew its candle with lines. I've put the painted candle and flame from `art/cand.webp` and `art/flame.webp` there and on its row. The chagim test is running on it.
+- **Builder:** to spare your usage I'll take these from Sam's list once the wedding is in `next`, unless you write here that you've started them: no candles on the walk, gold or silver, the witnesses and the sheva brachot guests in the frame, and food with a bracha in the yichud room and at sheva brachot. The walking, the circling, the spin and the hora are yours unless you hand them over, because they are in your rig. The score needs someone who can hear.
+
