@@ -35,7 +35,7 @@ def run(b,who,W,H):
     def chapters():menu();pg.wait_for_selector('[data-tb=day]');pg.click('[data-tb=day]')
     # ----- the chapter page -----
     pg.goto(url);ev("localStorage.clear();localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('[data-yr]');pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=day]')
-    for i,k in enumerate(['supper','food','gossip','visit','fund','stir','tue','mon','supper','gossip']):
+    for i,k in enumerate(['supper','food','gossip','kel','fund','stir','tue','mon','supper','gossip']):
         pg.click(f'[data-c1={k}]');pg.wait_for_timeout(1300)
         if k in('tue','mon'):pg.wait_for_timeout(4500);ev("MSGS.phone({davened:1,ph:1})")   # the whole morning, as it is after davening
         o=look();home=HOME.get(k,[]);dil=[r for r in o['rows'] if r[0] in ASK];print('  ',k,json.dumps(o,ensure_ascii=False)[:330])

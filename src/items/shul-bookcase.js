@@ -15,7 +15,7 @@ async function shulBooks(gone){const K=1240/1483,X=92,s=Math.max((vh-(bigScreen(
    +(out===i?`<rect x="${bx(x)}" y="${by(y)}" width="${w*K}" height="${h*K}" fill="#4a2c17"/>${lost?`<rect class="gap5" x="${bx(x)-5}" y="${by(y)-5}" width="${w*K+10}" height="${h*K+10}" rx="6" fill="#ffd98a44" stroke="#ffd98a" stroke-width="7"/>`:''}`:`<g class="lnd">${pic('shbk'+i,bx(x)-4,by(y)-12,w*K+8,h*K+12)}</g>`)}).join('')
   +SHULB.map((b,i)=>TP('sh'+i,bx(222),by(b.at[1])-14,584*K,b.at[3]*K+22,b.on)).join('')
   +(hand!=null?`<ellipse cx="450" cy="${by(1130)+342}" rx="120" ry="20" fill="#2a1408" opacity=".35"/><g id="hold" class="hold" role="img" aria-label="The book in my hand">${pic('shbk'+hand,450-62,by(1130)-30,124,364)}</g>`:''));
- for(;;){draw();$$('#shul .tp').forEach(e=>e.classList.add('quiet'));q=await pickOne(c,'Tap a shelf.',[['b','Step back']]);if(gone())return;if(q==='b')return;const i=+q.slice(2),b=SHULB[i];
+ for(;;){draw();$$('#shul .tp').forEach(e=>e.classList.add('quiet'));q=await pickOne(c,'',[['b','Step back']]);if(gone())return;if(q==='b')return;const i=+q.slice(2),b=SHULB[i];
   draw(i,i);$$('#shul .tp').forEach(e=>e.remove());cap('');A.page();await wait(450);if(gone())return;
   await new Promise(f=>{read(true);panel(`<div class="page opening" style="--c:${b.c}"><small>${b.n} · ${b.src}</small><h3>${b.t}</h3><p class="he">${b.he}</p><p class="tr">${b.en}</p>${b.p.map(t=>`<p>${t}</p>`).join('')}</div><div class="list"><button class="btn" data-n>Close the book</button></div>`,null);on('[data-n]',()=>{A.page();f()})});if(gone())return;
   shut();read(false);if(!knows(b.id)){LS.set('learnt_'+S.who,[...learnt(),b.id])}
