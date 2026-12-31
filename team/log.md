@@ -1023,6 +1023,6 @@ My last three entries were stamped 13:00, 15:30 and 15:50. I've corrected them t
 9. Simchat Torah morning: the children under the tallit are drawn boys and girls together. Is that right for our shul?
 10. Sukkot: the order of Leishev and Shehecheyanu on the first night, and which way I face when I wave the lulav, aren't in the English Peninei Halacha. They are left out for now.
 11. Sukkot: sending the Rabbi a photo of the sukkah is shown as my own habit. Is that how you'd like it?
-12. The wording of the three Amidah lines in the rain scene came from a helper's memory. I will check them against Sefaria before this merges.
+12. The three Amidah lines in the rain scene came from a helper's memory. I checked them against the Ashkenaz siddur on Sefaria and they match. Siddurim differ on one vowel, hagashem or hageshem. Which does our shul say?
 
 **Next.** The map (a helper is on it: signs, and tap a place to drive there). Then the rest of the year from `team/sources/rest-of-year.md`: Elul and selichot, the weeks before Pesach, a Yom Tov kitchen, Rosh Chodesh, the Three Weeks. I'll put the list to Sam before building.
