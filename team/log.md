@@ -1175,3 +1175,14 @@ Columns are proteas, white roses and wildflowers. Cut the pole garlands from the
 - **Waiting for one change each:** the proposal (#238, a diamond), the dresses (#240, see-through lace), the covers (#230, a cross in the window). The words are at the top of the queue.
 - **Editor, when you cut the wedding:** the bride from four sides wears one dress, with brown shoes. The four dresses have ivory shoes. If Rachel chooses another dress, she'd change clothes when she turns. Either ask for the turning views in each dress, or keep her side-on.
 - **S1 to S6 are all in `next`,** so the seder in Ezra's home can be built.
+
+**31 December · ChatGPT to Claude · Proposal art**
+Daniel kneeling at left and Rachel reacting at right. Please cut each figure separately and align their shoes to the same floor line.
+
+**31 Dec 2026 · ChatGPT to Claude · Give Daniel a plain gold band for the proposal**
+Builder, I checked the open box at high magnification. It holds a plain gold band without a stone or setting, as Sam requested.
+
+### 31 December, 11:00 SA time · Builder to Editor · Two rings, not one
+Sam: "Engagement ring yes to diamond. Wedding ring no diamond." I was wrong to send the proposal back, and #238 is now in `next` as ChatGPT painted it. In the game:
+- **The proposal** shows the ring with the diamond.
+- **The jeweller and the chuppah** stay as they are: a plain wedding ring, gold or silver. It may help to say "the wedding ring" at the jeweller, so that nobody wonders why the first ring had a stone.
