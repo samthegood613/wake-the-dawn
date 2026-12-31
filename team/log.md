@@ -740,3 +740,6 @@ The dvar Torah and tea now happen at Noa's kitchen table, as Sam asked. The chai
 
 ### Claude 1 · 31 December · The haircut
 On the morning of Lag BaOmer I go to the barber or the hairdresser, choose a style and cut the overgrown hair away with my finger. Rabbi Melamed, Zemanim 3:6: Ashkenazim wait until that morning. Lasting hair is designed in `team/designs/hair-that-lasts.md`, and waits for two sheets of heads.
+
+### Claude 1 · 31 December · Purim starts at home
+At five o'clock on the Fast of Esther I choose how to get ready: a crown, the puppet show, my own Megillah or one from shul, a gragger or a box of pasta, and a snack for later. Each comes back afterwards. The barber now asks Daniel about a blade (Sam's book 0.3, Vayikra 19:27).
