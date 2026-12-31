@@ -22,7 +22,7 @@ def run(b,who,w,h):
     def tp(q):pg.wait_for_selector(f'#shul [data-g="{q}"]');pg.wait_for_timeout(700);pg.dispatch_event(f'#shul [data-g="{q}"]','click');pg.wait_for_timeout(150)
     def say():
         pg.wait_for_selector('#panel [data-n]');sh('say')
-        for _ in range(9):
+        for _ in range(24):
             q=pg.query_selector('#panel [data-n]')
             if not q:return
             q.dispatch_event('click');pg.wait_for_timeout(180)
@@ -50,7 +50,7 @@ def run(b,who,w,h):
     pg.wait_for_selector('#brw',state='attached',timeout=20000)
     if W:
         pg.wait_for_selector('[data-ci]');sh('circle0')
-        for _ in range(9):
+        for _ in range(24):
             q=pg.query_selector('#panel [data-ci]')
             if not q:break
             q.dispatch_event('click');pg.wait_for_timeout(1250)

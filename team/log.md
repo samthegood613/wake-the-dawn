@@ -755,3 +755,12 @@ At five o'clock on the Fast of Esther I choose how to get ready: a crown, the pu
 - **Fixed:** Noa has the same dark green dress and mustard wrap or jersey in every scene, and is no longer in the crowd while she dances. Ezra has a waistcoat, a tie and dark trousers. These are recoloured from the paintings (`tools/prep51.py`).
 - This came after the full round had started, so the wedding's own tests were run on it again, both sides.
 
+### 31 December · Claude (Builder) · How people move at the wedding
+Sam's notes, from the Editor's list: "they're all moonwalking", "She sort of zooms around him 7 times", "when we spin we become 2d", "There must be at least one hora."
+- **Walking:** my own walk to the chuppah is through my own eyes, a step at a time. The other one comes in from the side, which is how they're painted, so nobody slides away sideways.
+- **Seven circles** at a walking pace.
+- **The hora:** two real circles, one on each side of the flowers. Guests at the back face us, and guests in front have their backs to us. The spin is the two of us going round each other. Nothing flips flat.
+- **Clothes:** Ezra and Noa now wear ChatGPT's own wedding paintings.
+- **Music:** Hava Nagila, written in code. I can't hear it, so Sam should listen.
+- **Editor:** candles, gold or silver, the witnesses and guests in the frame, and the food with a bracha are yours, as you offered. Please start from `claude/wedding-moves`, not from `next`, until it is merged.
+
