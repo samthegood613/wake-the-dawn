@@ -160,7 +160,7 @@ const chat=k=>k==='mom'||k==='pal'?morningChat(k):k==='shop'?shopMessage:k==='wo
    key      name                       who they are                                          file
    shul     Shul group                 the group that makes up the minyan                    game.js
    noa      Noa (also Noa · Shopping)  my friend who has just moved                          game.js, items/: tea-at-noas, tu-bishvat, omer, seder, rosh-chodesh, three-weeks
-   imma     Imma                       my mother                                             items/: morning-messages, elul
+   mom      Mom                        my mother, whom I call Imma                           items/: morning-messages, elul
    dad      Dad                        my father                                             items/morning-messages
    sister   My sister                  my sister, with a job interview                       items/morning-messages
    gran     Gran                       my grandmother                                        items/morning-messages

@@ -147,7 +147,7 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
  /* ---- Melaveh Malkah, and the week begins ---- */
  await until('shab','Shabbat has gone. What now?','',[['tv','Straight to the sofa'],['lay','Lay the table once more'],['wash','Start the washing up']],'lay',{tv:'There’s one more thing. Shabbat is seen out like a queen, with a small meal at a laid table, soon after she leaves.',wash:'The washing up will keep. Shabbat is seen out first, with a small meal at a laid table.'});if(gone())return;
  await okay('Melaveh Malkah. The last of the challah, and tea. Bread is best, and fruit would do.','I eat it slowly. It still tastes of Shabbat.','Fetch my phone');if(gone())return;
- await okay('I take my phone out of the drawer and switch it on. It buzzes for a long time.','Imma: “Shavua tov, my darling. How was it?”','“It was a whole day.”');if(gone())return;
+ await okay('I take my phone out of the drawer and switch it on. It buzzes for a long time, and there’s a message from my mum.','Imma: “Shavua tov, my darling. How was it?”','“It was a whole day.”');if(gone())return;
  await okay('I open my list for the week, and add one line.','“A new Havdalah candle. The Judaica shop.”','Good');if(gone())return;LS.set('need_hav_'+S.who,true);
  /* Sunday: the shop, because the candle is finished */
  await next(()=>{S.t=660;view('town',450,'');lookAt(255,770,420)});if(gone())return;
