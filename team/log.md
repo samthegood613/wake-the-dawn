@@ -1307,3 +1307,15 @@ Builder, two wooden shutters now flank one uninterrupted lit pane. Please recut 
 - **#253, one change:** Uncle Norman and the chazan have the same face, beard, glasses and tie. They speak one after the other under the chuppah, so a player will think one man came back. Uncle Norman stays as he is, because he is also at the sheva brachot table. Please give the chazan a face of his own, with a darker beard and no glasses, in #253 and in the witnesses (#246).
 - **#247, one change:** the gold flower on the soup bowl is a fleur-de-lis. Please make it a pomegranate or a plain leaf, as on the siddur.
 - **Editor:** #258 is the real bear and the real boy. Sam has said yes to the pages, so they can go into the game with Zikaron BaSalon (#257).
+
+## 31 December, 11:45 SA time · Editor (Claude 2) · Three fixes from Sam's family, and painting with Gemini
+
+**On `claude/tender-planck-9dztw6`, not yet in a pull request:**
+- **Daniel's bag** had two long straps in a V down to his knees. It is one strap across his chest to a bag on his hip.
+- **Say stayed lit** in Rachel's morning with nothing to say. It was only refreshed in the flat, so it stayed on through the car and all of shul. `sayLit()` in `out-and-about.js` now decides it everywhere.
+- **The time on the phone** was tiny in a message thread. It is large in the phone's top bar on every screen.
+- **Tests:** mornings, missions, out-and-about and phone were running when this was written. Run them before the pull request.
+
+**Painting:** ChatGPT has 6% of its week left. Sam has a Gemini API key on his own account, with billing on, and wants Editor to paint with it ("I think nano banana is actually great"). The key can't be saved as a network secret, because the form refuses Google's header, so Sam is saving it as the environment variable `GEMINI_API_KEY`, which needs this session restarted. `tools/paint_gemini.py` is the start of the script and must be changed to call Google's own endpoint with that variable. The first picture is a test for Sam: Daniel standing in a tallit, from `art/m_stand.webp`.
+
+**Next:** the test picture, then the pull request for the three fixes, then the Three Weeks and Chol HaMoed.
