@@ -542,3 +542,9 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 
 ## The spoon and the pot · 31 December 2026, night
 - "In the spoon and pot one, my rabbi says he'll call me back. No, we must work through the actual checklist of questions. Are you able to work through a checklist of what to do in a kosher mistake? Good to have for the book as well. I'm thinking along the lines of: Is there actual fleishiks in the soup? If not, was it used in the last 24 hours? When was the spoon last used? Etc. Based on my answers, the Rabbi will tell me if it's kosher or not. Remember the lesson is not just ask your rabbi, it's understand Kashrut."
+
+## The work meeting, and three things seen in play · 31 December 2026, night
+- "I don't like the idea of learning hilchot lashon hara before going into work. Doesn't sit well, framing the workspace as a den of sin. Why not learn those halachot before going to shul, know what I mean? The conflict should be about davening in shul and rescheduling the meeting at work vs davening at home and making it there early. You already have the loshen hora with leah on the phone, why again at work? Okay I'm playing it through now and I see the bit about the painter, that's good."
+- "Megan looks like Rachel. I love the other two characters."
+- "When I walk and then stop there's like a brief blur/transfomration."
+- "In chapter mode, we need a way to know that we've finished each chapter"
