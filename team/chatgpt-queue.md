@@ -56,4 +56,16 @@ The seder, the map, the Judaica shop, the kiddush table, the covers, the people 
    - **c. Lifted on chairs:** Daniel on a chair held up by four men, and Rachel on a chair held up by four women, each seen from the front, on green. The lifters' hands are on the chair legs.
    - **d. People coming forward for a bracha:** six guests one at a time, each holding the cup, seen from the side, on green. One of them is Ezra and one is Uncle Norman.
    - **e. The Rabbi under the chuppah,** standing on grass, full length to his shoes, so that he can be placed clear of the plants.
+10. **Shabbat,** from Editor. Sam: Shabbat is the biggest chapter in the game, from Friday afternoon to Saturday night. It is playing now with the rooms we have standing in. In the order I need them:
+   - **a. The Shabbat table at home on Friday night,** in `art/living_n.webp`'s room: a white cloth, two candles burning in low holders, two whole challot under an embroidered cover, a silver Kiddush cup, a bottle of wine and a small dish of salt. Once with the challot covered and once uncovered. Then the same table by day, candles burnt down.
+   - **b. Lighting:** Rachel at the candles with both hands over her eyes, from the side and from behind. Daniel holding a lit match to the second candle.
+   - **c. Shabbat clothes on green,** front and back, standing: Daniel in a white shirt and dark trousers, and in a blue shirt. Rachel in three dresses with sleeves to the elbow and skirts below the knee: plum, teal and coral.
+   - **d. Small things on green,** each alone: a fridge door open showing its little light; a box of tissues; a phone lying in an open drawer; a Kiddush cup empty, half full and brimming; two challot side by side with a knife; a pair of hands holding two challot together.
+   - **e. The kiddush after shul:** a plain shul hall by day with long tables of herring, crackers, cake and cold drinks, children running, people in Shabbat clothes talking in twos and threes. 1200 by 800, like `art/hall.webp` without the wedding flowers. And the Rabbi holding up a cup, on green.
+   - **f. Two new people on green,** front and back, standing and sitting at a table: Ari, about thirty, glasses, new in town; and Leah, about thirty, curly hair, new in town. Both in Shabbat clothes.
+   - **g. The park:** a bench by a pond with ducks, Table Mountain behind, late afternoon. 1200 by 800. And Pretzel, an old brown dog with a grey muzzle, sitting, and leaning against a leg, on green.
+   - **h. The third meal:** the shul hall at dusk, men at a long table with challah and salads, singing, the windows nearly dark. And Rachel's window table at home at dusk, laid for two.
+   - **i. Three stars:** the sky over the rooftops of our street just after dark, with room for three small stars. Portrait, 600 by 800.
+   - **j. Havdalah on green:** a plaited candle with several wicks, new, lit, and burnt down to a stub; two matches held together, lit; a small spice box, and beside it cloves, a cinnamon stick and a sprig of mint; a cup of wine running over into a saucer; a hand with fingers curled towards a flame, nails catching the light.
+   - **k. Melaveh Malkah:** the same table at night, one plate, the end of a challah, a pot of tea, the phone beside the plate with its screen lit.
 

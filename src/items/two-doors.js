@@ -6,6 +6,7 @@ const TALE=[
  {k:'d1',t:'Monday, with help',go:k=>start(k,1)},
  {k:'d2',t:'Tuesday, on my own',go:k=>start(k,2)},
  {k:'shab',t:'My first Shabbat at home',s:'It’s Friday, and Shabbat is coming.',go:k=>openYear(k,'shab',1)},
+ {k:'shday',t:'Shabbat morning',s:'The candles burnt down in the night. It’s Shabbat.',go:k=>openYear(k,'shday',1)},
  {k:'purim',t:'Purim',s:'It’s the week of Purim.',go:k=>openYear(k,'purim',1)},
  {k:'cham',t:'The night before Pesach',s:'Tonight I search my home for chametz.',go:k=>openYear(k,'cham',1)},
  {k:'seder',t:'Ezra has sent me a message',s:'Pesach is nearly here.',go:k=>openYear(k,'seder',1)},
