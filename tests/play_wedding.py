@@ -33,7 +33,7 @@ def run(b,who,w,h):
     v('noa' if W else 'r','ask');v('ok','yes')
     if W:v('p','flowers');v('ok')
     else:
-        tp('stone');v('take','stone');tp('plain');sh('plain');v('take');v('late');pg.wait_for_timeout(200);ok('already mine' in cap(),'pay first: '+cap());v('now')
+        tp('stone');v('take','stone');tp('plain');sh('plain');v('take');v('silver');v('late');pg.wait_for_timeout(200);ok('already mine' in cap(),'pay first: '+cap());v('now')
     v('eyes' if W else 'car','hide');v('ok','hidden')
     if W:v('gran','guests');v('ok');v('noa');v('ok','noa');v('tie','groom');v('ok')
     else:
