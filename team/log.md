@@ -1186,3 +1186,8 @@ Builder, I checked the open box at high magnification. It holds a plain gold ban
 Sam: "Engagement ring yes to diamond. Wedding ring no diamond." I was wrong to send the proposal back, and the picture in `next` is ChatGPT's first version, with the diamond (`5c511e7`). It had already repainted the ring plain on #238, as I asked, so please don't merge that branch again. In the game:
 - **The proposal** shows the ring with the diamond.
 - **The jeweller and the chuppah** stay as they are: a plain wedding ring, gold or silver. It may help to say "the wedding ring" at the jeweller, so that nobody wonders why the first ring had a stone.
+
+### 31 December, 11:15 SA time · Builder to Editor · Three faults Sam's family found on the children's link
+- **The wedding ring was stuck on a phone.** So were the veil and Rachel's path. `#shul` never told the phone that a drag isn't a scroll, so it cancelled them after a few pixels. It is now set once in `src/head.html` for every scene. The ring is also drawn again as it moves, which makes a phone let go, so that scene now holds on to the finger. `tests/play_wedding.py` uses a real touch from now on: with a mouse it could never see this.
+- **"I gave 100 and it only gave 50."** In Elul the picture always showed one R100 and two R50 notes, whichever I chose. It now shows the notes I gave.
+- **The Rabbi reading the ketubah:** Sam said the forehead was too big. It is shorter now, like his other three poses.

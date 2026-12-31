@@ -414,3 +414,8 @@ Typed by Sam, in his words, against the numbered list in the log.
 - **Messaging the Rabbi a photo and a question:** "Asking Rabbi is normal and fun."
 - **Leishev and Shehecheyanu, after Peninei Halacha gave no order:** "Leishev first on the first night, Shehecheyanu first on the second."
 - **Deploying:** "Yes deploy once it's merged and clean. No rush." And, when Editor had no way into Netlify: "Builder can deploy." **Sam, later the same morning:** "I was trying to update the children's link, it misunderstood to netlify." So "deploy" here meant the test address on GitHub. Netlify stays as it was, and is only updated when he asks for it by name.
+
+## From the children's link · 31 December
+- A tester gave 100 and saw only 50.
+- "You may remember that I wasn't happy with the picture of me reading, forehead was too big."
+- "The ring mechanics are not working, you're not able to actually move it on the screen it's like it's stuck"
