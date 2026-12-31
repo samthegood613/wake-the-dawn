@@ -31,7 +31,7 @@ def run(b,who,w,h):
         pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=day]');pg.click('[data-c1=wed]')
     W=who=='w';begin();v('gate' if W else 'hill','where')
     v('noa' if W else 'r','ask');v('ok','yes')
-    if W:v('p','flowers');v('ok')
+    if W:v('p','flowers');v('ok');v('u','tallit');v('ok')
     else:
         tp('stone');v('take','stone');tp('plain');sh('plain');v('take');v('silver');v('late');pg.wait_for_timeout(200);ok('already mine' in cap(),'pay first: '+cap());v('now')
     v('eyes' if W else 'car','hide');v('ok','hidden')
@@ -84,7 +84,7 @@ def run(b,who,w,h):
     else:say()
     v('ok','stamp');v('ok','mazaltov');v('talk','yichud');v('ok','quiet')
     v('spin','dance');v('chair','spin');v('jump','chair');v('ok','jump')
-    v('ez','home');pg.wait_for_timeout(200);ok('wasn’t at the wedding' in cap(),'a new guest: '+cap());v('un');pg.wait_for_selector('#panel [data-b]');sh('end');pg.click('#panel [data-b]');pg.wait_for_selector('#who [data-yr]');c.close();return er
+    v('ok','gift');v('ez','home');pg.wait_for_timeout(200);ok('wasn’t at the wedding' in cap(),'a new guest: '+cap());v('un');pg.wait_for_selector('#panel [data-b]');sh('end');pg.click('#panel [data-b]');pg.wait_for_selector('#who [data-yr]');c.close();return er
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);E=[]
     for a in sys.argv[1:] or['m,390,780','w,320,568']:

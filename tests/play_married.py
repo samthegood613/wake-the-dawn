@@ -27,7 +27,10 @@ def run(b,who,W,H):
         nx();pg.wait_for_selector('[data-wr]');bx=pg.locator('[data-wr]').bounding_box();pg.mouse.move(bx['x']+bx['width']/2,bx['y']+bx['height']/2)
         pg.mouse.down();pg.wait_for_timeout(500);pg.mouse.up();pg.wait_for_timeout(250);ok('only over my head' in pan(),'half wrapped: '+pan());sh('half');pg.mouse.down();pg.wait_for_timeout(1500);pg.mouse.up();till('stand inside it');sh('wrapped');v('ok')
     else:v('ok');till('can’t see his face');sh('wrapped');v('ok')
-    v('ok');v('shul' if who=='m' else 'home')
+    v('ok')
+    if who=='w':v('sheitel');ok('wig' in cap(),'hair: '+cap());sh('hair');v('ok')
+    else:till('hair covered');v('ok')
+    v('shul' if who=='m' else 'home')
     if who=='m':till('Mazal tov');sh('shul')
     v('ok');till('Breakfast');sh('kitchen');v('ask');v('ok');pg.wait_for_selector('#panel [data-b]');sh('end');t=pan()
     ok(('I davened in shul' if who=='m' else 'side by side') in t,'end: '+t);pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E

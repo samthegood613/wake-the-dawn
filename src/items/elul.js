@@ -202,6 +202,10 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
  if(o.thandi==='later'){await okay('My phone buzzes. It’s Thandi again, as I asked.','','Read it');if(gone())return;A.tone(880,.12,.08);
   await chatWith('Thandi',['T','#4b6f8c'],'I’ve thought about how I spoke to you. Will you forgive me?',[{th:'What do I answer?',o:[['Yes. I forgive you.','Thank you for waiting for me to mean it.']]}],'Put my phone down');if(gone())return}
 
+ /* ======== kapparot: Sam's ruling is that I choose a chicken or money. How each is done is from Yamim Nora'im 5:8 ======== */
+ q=await pickOne('In the days before Yom Kippur comes kapparot.','Some use a chicken, and many today use money. I choose.',[['chick','A chicken'],['money','Money']]);if(gone())return;o.kap=q;
+ await okay(q==='chick'?'Early in the morning the chicken is passed over my head. “Let this be my exchange, let this be my substitute, let this be my atonement.”':'I pass the money over my head: the price of a chicken. “Let this be my exchange, let this be my substitute, let this be my atonement.”',q==='chick'?'Then it is slaughtered, and its meat goes to people who need a proper meal before the fast and after it.':'Then I give it to people who need a proper meal before the fast and after it.','Go on');if(gone())return;
+
  /* ======== what happened ======== */
  const got=['mum','talk'].filter(k=>o.asked[k]).map(k=>WHO[k][0]),miss=['mum','talk'].filter(k=>!o.asked[k]).map(k=>WHO[k][0]);
  yearEnd('After Elul',[

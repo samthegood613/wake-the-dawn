@@ -10,7 +10,24 @@
 
 The seder, the map, the Judaica shop, the kiddush table, the covers, the people from behind and the wedding guests are all in `next`. S3 is right: everyone leans to their left, with the cup in the right hand.
 
-## Do these now, in this order
+## The order to paint in (Editor, 31 December, 09:30)
+
+The list below grew as chapters were built, so its numbers are not the order, and three numbers are used twice. **Paint in this order.** Each line names the item by its title. Inside an item, paint its letters in order, and stop an item after the letters marked here if your usage is short: the rest can wait.
+
+1. **What Sam has played and asked for by name.** "The wedding, after Sam played it" and "More for the wedding, from Sam's third play": the parents dressed for a wedding, the painted ketubah, the lifted chairs. Then "The Omer, after Sam played it".
+2. **People who are wrong on screen today.** "Daniel in a tallit". Then "Rachel, married": the scarf first, then the hat, then the sheitel.
+3. **"Shabbat".** It is the biggest chapter. Letters a to f first.
+4. **"Sukkot".** a, b and e first: the yard, the sukkah and the six etrogim.
+5. **"Hoshanot and Simchat Torah".** a, b and c first.
+6. **"Tisha B'Av".** a and d first.
+7. **"The week before Pesach".** e first: the kitchen.
+8. **"Elul".** a first.
+9. **"Tu Bishvat".**
+10. Everything older that is still unpainted, from the top of the list down.
+
+If one picture would serve two items, paint it once and say so in the pull request. If an item is unclear, skip it, say why in the log, and go on to the next.
+
+## The list
 
 0. **The Rabbi's poses: done and approved,** light trousers and all. Thank you. `originals/rabbi-poses-2.png` is how he looks from now on. Next for him, after the rest of this list: repaint `rabbi-shiur.png` and `rabbi-six-books.png` with this Rabbi, in the same scenes, with no mechitza.
 
@@ -113,4 +130,7 @@ The seder, the map, the Judaica shop, the kiddush table, the covers, the people 
    - **e. The kitchen close up,** each as its own picture: a gas hob with its bars lifted; the bars wrapped in foil; an oven open, with its trays beside it; a steel sink with a kettle pouring; counters covered in foil; a big pot of boiling water with cutlery going in.
    - **f. On green:** a clay dish, a non-stick pan, a drinking glass, a steel pot, knives and forks.
    - **g. A small fire in a tin drum in a back yard,** with a paper bag beside it. Morning.
+17. **Rachel, married,** from Editor. Sam: "She can choose hat, sheitl, scarf."
+   - Rachel's nine poses and her back view, three times: in a soft hat that covers her hair; in a sheitel, which looks like her own hair, a little neater and shoulder length; and in a scarf tied at the back of the neck, with her face and chin clear. Clothes as in her married-morning set. Check the scarf against the rule in `CLAUDE.md` on clothes that look like another religion's.
+   - A folded tallit in a velvet bag, three times: black stripes, blue stripes, white on white. On green.
 

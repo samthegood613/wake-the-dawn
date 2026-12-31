@@ -90,6 +90,7 @@ def run(b,who,W,H):
         pg.wait_for_selector('[data-bk]',timeout=12000);sh('start_again');press('[data-bk]');nxt('again_from_start')
     see('fine');sh('unsure');v('fine');has('Habit is strong','probably');v('again');nxt('thought_first')
     if who=='m':nxt();chat('I forgive you');done()
+    v('chick' if who=='m' else 'money');has('my atonement','kapparot');nxt('kapparot')
     pg.wait_for_selector('#panel [data-b]');sh('end');t=pan()
     for want in (('paid Ezra back','asked Mom and Ari') if who=='m' else ('paid Noa. I have more','asked Mom and Leah')):ok(want in t,'end: '+t)
     lines=pg.eval_on_selector_all('#panel p','e=>e.map(x=>x.innerText)');ok(len(lines)==3 and all(len(x)<=45 for x in lines),f'lines {lines}')
