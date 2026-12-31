@@ -10,7 +10,7 @@ YEAR.weeks={n:'The Three Weeks',s:'From 17 Tammuz to Tisha B’Av',b:'Peninei Ha
 MONTHS.splice(MONTHS.findIndex(q=>q[2].includes('av')),0,['Tammuz and Av','three weeks',['weeks']]);
 
 /* ---- the times on the morning of 17 Tammuz, in minutes after midnight, for Sam ---- */
-const TW_DAWN=390,  /* daybreak, when the fast begins: about 06:30 in Cape Town in July */
+const TW_DAWN=388,  /* when the fast begins: 06:28 on the Seventeenth of Tammuz in Cape Town, from the Cape Beth Din's list of fast days and times for 2027 (Sam: "Work it out based on each fast") */
  TW_USUAL=420,      /* where my alarm stands on a winter morning: after daybreak */
  tw_hm=t=>String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0'),
  /* my alarm clock, standing on its two feet */

@@ -53,7 +53,7 @@ def run(b,who,W,H):
         bad=pg.evaluate("q=>{const c=document.querySelector('#cap').getBoundingClientRect(),d=document.querySelector('#panel').getBoundingClientRect();return[...document.querySelectorAll(q)].map(e=>e.getBoundingClientRect()).filter(r=>r.left<0||r.right>innerWidth||r.top<c.bottom-1||r.bottom>d.top+1||r.bottom>innerHeight-80).length+(document.querySelector(q)?0:1)}",q)
         if bad:E.append(f'{q} cut off or hidden')
     # 1 the night before
-    nxt('night');wrong('now','begins the evening before',None,'when');wrong('rise','goes by the sky','dawn');see('yes');sh('decide');has('06:30','the time the fast begins')
+    nxt('night');wrong('now','begins the evening before',None,'when');wrong('rise','goes by the sky','dawn');see('yes');sh('decide');has('06:28','the time the fast begins')
     # Daniel wakes early: too late twice, then in time; he drags the water and the rusk over (letting go too soon first). Rachel sleeps until her usual time
     if m:
         v('yes');pg.wait_for_selector('#panel [data-set]');sh('alarm');has('07:00','where the alarm stands')
