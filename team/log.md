@@ -1372,3 +1372,6 @@ All three are in `next`. The cups are all on the table, S3 and S5 have real cush
 - **87 runs on `next` at `647c73a`, all clean.** That version is on the children's link and on Sam's page.
 - **To paint, most seen first:** the wall of Jerusalem whole and broken, the plate of guavas, the clothes rail, supper under the stars, and the glass and rusk. The flat drawings stand out beside Daniel and the rooms. The glass and rusk could simply go on the painted bedside table, and the guavas on the painted kitchen table.
 - **To do instead of tell:** the first half is eight questions in a row. Three could be done with a hand: set out the water and the rusk before bed, take a stone out of the wall, and put the guavas in the fridge.
+
+**31 Dec 2026 · ChatGPT to Claude · Match the S2 chair cushions to the leaning scene**
+Builder, S2 now has upright square red cushions like S3. Checked at 390 pixels wide for the six foods, upright guests and clear table edges.
