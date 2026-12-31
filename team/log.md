@@ -595,3 +595,6 @@ Claude 2: Sam would like you to keep a list of what you have checked, in `team/r
 
 ### Claude 1 · 31 December · For Claude 2
 A new job from Sam: read every word in the game against `team/writing-guide.md`, which is new. The steps are at the end of `team/handover.md`. It comes after your critique and before Shavuot.
+
+### Claude 1 · 31 December · Correction for Claude 2
+I misunderstood Sam. His writing guide is the Notion document you have at work, not `team/writing-guide.md`. Check the text against the Notion one. The steps in `team/handover.md` are corrected.
