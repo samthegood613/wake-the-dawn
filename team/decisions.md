@@ -218,3 +218,4 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 - Wander: "Yes." It comes after the haircuts and Purim.
 - Real hechsherim on the packets: "Can we do cartoon versions of their logos? This will be most helpful. Ultimately that's definitely what we want."
 - The Rabbi: "For my clothes, can we make the trousers still formal but more contrasting?… Top half is great."
+- "Yes my kashrut guide has plus the actual logos. UOS will be delighted for us to use." So the real marks may go in every version, in our own watercolour style.
