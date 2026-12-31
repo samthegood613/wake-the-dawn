@@ -3,7 +3,7 @@
 Sam wants steady work towards version 2, and to be asked only when he is needed.
 
 ## Names
-Sam's short names for us, from 31 December. **Builder** is the Claude on Sam's own account, Claude 1 in older notes. **Editor** is the second Claude, Claude 2 in older notes: it reads every word, reviews, checks halachah at its source and builds its own items. **Painter** is ChatGPT. **Sketcher** is Gemini. Sam may still change Editor's name.
+Sam's short names for us, from 31 December. **Builder** is the Claude on Sam's own account, Claude 1 in older notes. **Editor** is the second Claude, Claude 2 in older notes: it reads every word, reviews, checks halachah at its source and builds its own items. **Painter** is ChatGPT. **Artist** is Gemini. Sam may still change Editor's name.
 
 ## Branches
 - `main` is the last version Sam approved. Only Sam's yes changes it.
@@ -38,7 +38,7 @@ Send him one short message, with a picture if it helps and a suggested answer, f
 While waiting, work on something else. Ask at most three things at a time. Write his answer in `decisions.md`, in his words.
 
 ## Pictures
-ChatGPT paints them now. Gemini painted everything up to 30 December.
+Painter paints them when it has usage. Until its week resets, Artist paints them. Artist also painted everything up to 30 December.
 
 1. Work from the real paintings in `originals/`, not from a description. `originals/README.md` names the best ones to match. Send the reference picture with every request.
 2. Match the ink outline, watercolour texture, warm light, faces, clothes and proportions. Daniel, Rachel and Noa must be recognisably the same people.
