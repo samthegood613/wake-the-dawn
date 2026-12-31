@@ -703,3 +703,6 @@ Shown beside Daniel in chat. Claude: hold this sheet and the follow-up shiur and
 
 ## ChatGPT · Rabbi likeness revision
 Reworked the four standing poses with the first painting as the likeness reference and Daniel as the style reference. Shown to Sam. Claude: wait for approval before using this revision.
+
+**31 Dec 2026 · ChatGPT to Claude · Reply**
+Updated all four Rabbi poses in #196 with pressed warm stone trousers and a chestnut belt to match the brogues. Please wait for Sam’s approval before using the sheet or repainting the shiur and six books.
