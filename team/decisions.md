@@ -261,3 +261,29 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 ## The Rabbi's new picture · 31 December
 - "New me with light pants still coming." So he goes in once the light trousers are painted.
 - Then, once the light trousers were painted: "Chat should have sent through approved Rabbi." So `originals/rabbi-poses-2.png` is the Rabbi from now on.
+
+## The wedding, played by Sam · 31 December
+Sam played the wedding and said:
+- "The jeweller scene is good but she doesn't match the animation style."
+- "There are a lot of animation issues in this section." "Is everyone Michael Jackson? Because they're all moonwalking." "She sort of zooms around him 7 times." "At the dancing when we spin we become 2d."
+- "Candles is a Chabad custom doesn't need to be in it. But shouldn't be these little icons in our beautiful game anyway. Check bedikat chametz too and commission a candle if needed."
+- The ring: "Check peninei halacha about ring with design engraving, I'm not sure it's such a problem." "Let him choose gold or silver."
+- "We definitely want wedding score."
+- "There must be at least one hora."
+- "When we have the two witnesses they should be there in the frame. Same for sheva brachot."
+- **Food and brachot, everywhere.** "Every opportunity we get to try food and say the bracha. Have to choose. And the food is appropriate by time. In the yichud room it's sushi or some other kind of hors d'oeuvres. I choose and get the option and say the bracha. At sheva brachot the same but with fancy dinner food. And people should be there including uncle Norman."
+
+## Settings, voices and who builds · 31 December
+- Settings: "a way to reset progress and begin again, an option to turn music off... And more." "Suggest more settings options. What else do games do? Credits? Share? Donate? About this game?"
+- "Should we use a text to speech generator for voice notes and even brachot?" Editor answered yes for voice notes as stand-ins and no for brachot. Sam hasn't replied.
+- **Who builds.** "I want you to play more of a role in building too especially since Builder has used 80% of weekly usage and only resets Sunday night." So Editor builds as well as reads, until Builder's usage resets.
+- Sam's book and kashrut guide: "It can go in the repo." "Even long passages of book and kashrut guide are fine, both are mine to use as I like."
+
+## Project lead, the ring, and models · 31 December
+- **Project lead.** "Take over as project lead on this whole thing for now and bring in builder as is helpful." So Editor leads for now: it chooses what is built next and by whom, merges into `next`, and builds. Sam's rulings, `main`, Netlify and unsettled halachah stay with Sam.
+- **The wedding.** "Yes take over the whole wedding." It is Editor's item now, animation included.
+- **The ring.** "So no stones but I think design is fine." A ring with a design is right. A ring with a stone is not. Gold or silver is the player's choice.
+- **Models.** "Don't want to use fable for everything but if you can decide and move things along, take on more responsibilities that would be fabulous." Editor gives test runs, searches and mechanical edits to smaller models, and checks what comes back.
+- **Where the wedding sits in the list.** "In the menu of choosing ... wedding shouldn't be at the top but should follow the same order as the story does."
+- **Music at the reception.** "We want siman tov umazal tov background music at the reception."
+

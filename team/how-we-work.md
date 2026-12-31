@@ -2,6 +2,9 @@
 
 Sam wants steady work towards version 2, and to be asked only when he is needed.
 
+## Names
+Sam's short names for us, from 31 December. **Builder** is the Claude on Sam's own account, Claude 1 in older notes. **Editor** is the second Claude, Claude 2 in older notes: it reads every word, reviews, checks halachah at its source and builds its own items. **Painter** is ChatGPT. **Sketcher** is Gemini. Sam may still change Editor's name.
+
 ## Branches
 - `main` is the last version Sam approved. Only Sam's yes changes it.
 - `next` is version 2 as it grows. Both of us merge finished items into it without waiting for Sam.

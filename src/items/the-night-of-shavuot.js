@@ -1,5 +1,5 @@
-/* ===== THE NIGHT OF SHAVUOT: I choose what to learn, and how long to stay =====
-   From Sam's book 5.13, checked against Peninei Halacha, Moadim 13:8 to 13:14. Staying up is a custom, so going to bed is never a mistake.
+/* ===== THE NIGHT OF SHAVUOT: a night with hours in it. I can’t do everything, I get tired, and I learn by asking =====
+   From Sam’s book 5.13 and Peninei Halacha, Moadim 3:2 and 13:8 to 13:12, and Prayer 10:7. Staying up is a custom, so going to bed is never a mistake.
    The Hebrew is from Sefaria: Ruth 1:16, Shemot 20:8 and Pirkei Avot 1:1. The painting is ChatGPT's */
 YEAR.shav={n:'The night of Shavuot',s:'Learning in shul',b:'Shulchan Aruch',src:'Orach Chaim 494',c:'#2c4a7c',p:[
  {h:'The day we received the Torah',t:['Shavuot comes at the end of the forty-nine days of the Omer.','It’s the day Hashem gave us the Torah at Sinai.']},
@@ -31,13 +31,52 @@ const LEARN={
  avot:{n:'Pirkei Avot',did:'the first mishnah of Pirkei Avot',go:async gone=>{
   await leaf('Pirkei Avot 1:1','From Sinai to us','מֹשֶׁה קִבֵּל תּוֹרָה מִסִּינַי, וּמְסָרָהּ לִיהוֹשֻׁעַ','“Moshe received the Torah from Sinai, and passed it on to Yehoshua.”','Who came next?');if(gone())return;
   await passOn();if(gone())return;await okay('“And teachers have passed it on ever since,” my chavruta says.','I think of someone who taught me.')}}};
-function shavuot(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='w',done=[];S.t=1380;
- view('shav',w?215:690,'');lookAt(w?190:715,1030,640);
+/* one sitting: my chavruta reads the mishnah, and I tap the word I'd ask about. Nobody is marked right */
+const ASKED={sinai:'why it begins at Sinai',yeho:'why it was Yehoshua',pass:'who passed it on'};
+const word=(C,done)=>kept(()=>new Promise(f=>{const W=(k,t)=>done.includes(k)?t:`<button class="wd" data-w="${k}">${t}</button>`;
+ cap(`${C} reads the mishnah aloud.`,done.length?'I tap another word I’d ask about.':'I tap the word I’d ask about.');
+ panel(`<div class="page" style="--c:#7a4a2c"><small>Pirkei Avot 1:1</small><h3>From Sinai to us</h3><p class="he">מֹשֶׁה קִבֵּל תּוֹרָה מִסִּינַי, וּמְסָרָהּ לִיהוֹשֻׁעַ</p><p class="tr">“Moshe received the Torah <span class="nw">${W('sinai','from Sinai')},</span> and ${W('pass','passed it on')} to <span class="nw">${W('yeho','Yehoshua')}.”</span></p></div>`,0);document.body.className='pan sh';
+ on('[data-w]',b=>{A.page();$('#panel').innerHTML='';f(b.dataset.w)})}));
+async function sitting(C,done,gone){const k=await word(C,done);if(gone())return;done.push(k);
+ if(k==='pass'){await passOn();if(gone())return;return okay(`“And teachers have passed it on ever since,” ${C} says.`,'I think of someone who taught me.')}
+ if(k==='sinai'){await okay(`${C}: “The Bartenura asks that too. This book is about how to behave. It opens at Sinai to tell us that this is Torah as well.”`,'Rabbi Ovadiah of Bartenura, on this mishnah');if(gone())return;
+  const q=await pickOne(`${C}: “Did you think of it that way?”`,'',[['y','Yes, I did'],['n','No. I thought Torah was the rules'],['m','I’m not sure yet']]);if(gone())return;
+  return okay({y:'“Then you’re ahead of me. I only learnt it last year.”',n:'“So did I, until last year.”',m:'“Good. Ask me again at three o’clock.”'}[q],'')}
+ await okay(`${C}: “The Torah says that Yehoshua never left Moshe’s tent. He was the one who stayed.”`,'Shemot 33:11');if(gone())return;
+ const q=await pickOne(`${C}: “Whom did you stay close to, to learn?”`,'',[['t','A teacher of mine'],['f','Someone in my family'],['l','I’m still looking']]);if(gone())return;
+ return okay(q==='l'?'“Pirkei Avot has something to say about that. It’s on the next page.”':'“Tell me about them on the way home.”','')}
+function shavuot(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='w',C=w?'Leah':'Ezra',O=w?'Daniel':'Rachel',he=w?'she':'he',ohe=w?'he':'she',done=[],did=[];let bed=false,nap=false;
+ const at=t=>{S.t=t;$('#clk').textContent=clock()},home=()=>{view('shav',w?215:690,'');lookAt(w?190:715,1030,640)};
+ S.t=1350;home();
  await okay('It’s the first night of Shavuot. The shul is full of flowers, and people are learning.','I walked here, and my phone is at home, because it’s Yom Tov.','Find my chavruta');if(gone())return;
- await okay('Two people who learn together are called a chavruta. Mine has kept me a seat.','','Sit down');if(gone())return;
- for(;;){const k=await pickOne(done.length?`It’s ${clock()}. What now?`:'What shall we learn?',done.length?'I can learn something else, or go home to bed.':'I can choose whatever I like.',[...Object.entries(LEARN).filter(([k])=>!done.includes(k)).map(([k,l])=>[k,l.n]),...(done.length?[['bed','Go home to bed']]:[])]);if(gone())return;
-  if(k==='bed')break;A.page();await LEARN[k].go(gone);if(gone())return;done.push(k);S.t=(S.t+145)%1440;$('#clk').textContent=clock();if(done.length===3)break}
- const all=done.length===3,list=done.map(k=>LEARN[k].did);
- if(all){$('#fade').style.opacity=1;await wait(650);if(gone())return;S.t=375;S.L=S.Ls=.7;easel(1500,1000,760,`<image href="${IMG.view}" width="1500" height="1000"/>`);$('#panel').innerHTML='';cap('');$('#fade').style.opacity=0;await wait(300);
-  await okay('We’ve learnt all night, and the sky is getting light. We’ll daven together as the sun comes up.','I haven’t slept, so I listen to the brachot on Torah from someone who has.','Finish');if(gone())return}
- yearEnd('The night of Shavuot',[`I learnt ${list.length>1?list.slice(0,-1).join(', ')+' and '+list.at(-1):list[0]}.`,all?'I stayed until the morning.':'Then I went home to bed, so that I’d be awake for davening.','In shul we’ll hear the Ten Commandments read from the Torah.'],'Learn again',shavuot)})()}
+ await okay(`Two people who learn together are called a chavruta. Mine is ${C}, and ${he} has kept me a seat.`,'In Cape Town, Shavuot comes in winter, so the night is long.','Sit down');if(gone())return;
+ at(1380);await sitting(C,done,gone);if(gone())return;
+ for(;;){at(45);
+  let q=await pickOne('It’s a quarter to one. Two things are starting.','I can’t be at both.',[['shiur','The Rabbi’s shiur on Ruth, in the hall',1],['sit',`The next word, with ${C}`,1],['bed','Go home to bed']]);if(gone())return;
+  if(q==='bed'){bed=true;break}
+  if(q==='sit'){await sitting(C,done,gone);if(gone())return;did.push('I stayed at the table, and missed the shiur.')}
+  else{await okay('In the hall, men and women sit together for the shiur. The Rabbi: “Ruth has no laws in it. So why was it written?”','','Listen');if(gone())return;
+   await okay('“To teach how great the reward is for acts of kindness.”','Ruth Rabbah 2:14');if(gone())return;
+   await okay(`The Rabbi: “Where is the kindness?” ${O} answers from the next row. “She went out to glean, so that Naomi could eat.”`,`I met ${O} at Ezra’s seder.`,`Go back to ${C}`);if(gone())return;
+   did.push('I went to the Rabbi’s shiur on Ruth.')}
+  at(180);const sv=$('#shul');sv.style.transition='filter 1.2s';sv.style.filter='blur(3px)';setTimeout(()=>sv.style.filter='',2600);
+  q=await pickOne('It’s three o’clock. I’ve read the same line three times.',`${C} is yawning too.`,[['tea','Tea from the urn',1],['air','The steps outside',1],['nap','Shut my eyes for a minute'],['bed','Go home to bed']]);if(gone())return;
+  if(q!=='nap')sv.style.filter='';
+  if(q==='bed'){bed=true;break}
+  if(q==='tea'){await okay('The urn has been on since before Yom Tov, and on Yom Tov I may make tea.','I say Shehakol.','Drink it');if(gone())return;
+   await okay(`${O} is at the tea table. “I keep thinking about Ruth,” ${ohe} says. “Naomi told her to go home, and she stayed.”`,'','Talk about it');if(gone())return;
+   const r=await pickOne(`${O}: “Why do you think she stayed?”`,'',[['k','She couldn’t leave Naomi alone'],['h','She had found her home'],['d','I don’t know yet']]);if(gone())return;
+   await okay({k:'“That’s what I thought. The kindness came first.”',h:'“I like that. I hadn’t seen it that way.”',d:'“Nor do I. Let’s ask the Rabbi tomorrow.”'}[r],`We talk until the tea is cold. ${C} is waving from the door.`,'Go back in');if(gone())return;
+   did.push(`I talked about Ruth with ${O} over tea.`)}
+  else if(q==='air'){await okay('It’s cold on the steps, and the stars are out over the mountain.','My head is clear again.','Go back in');if(gone())return;did.push('At three I stood outside in the cold.')}
+  else{nap=true;$('#fade').style.opacity=1;await wait(900);if(gone())return;at(330);sv.style.filter='';$('#fade').style.opacity=0;
+   await okay('I open my eyes, and it’s half past five. My cheek is on the book.',`${C}: “You didn’t miss much. I slept too.”`,'Sit up');if(gone())return;did.push('At three I slept on my book.');break}
+  at(270);q=await pickOne('It’s half past four. One more, before it gets light.','',[['ten','The Ten Commandments',1],...(done.length<3?[['word','Another word in the mishnah',1]]:[]),['bed','Go home to bed']]);if(gone())return;
+  if(q==='bed'){bed=true;break}
+  if(q==='ten'){A.page();await LEARN.ten.go(gone);if(gone())return;did.push('Before dawn we went through the Ten Commandments.')}else{await sitting(C,done,gone);if(gone())return}
+  break}
+ const asked=done.map(k=>ASKED[k]),list=asked.length>1?asked.slice(0,-1).join(', ')+' and '+asked.at(-1):asked[0];
+ if(!bed){$('#fade').style.opacity=1;await wait(650);if(gone())return;at(375);S.L=S.Ls=.7;easel(1500,1000,760,`<image href="${IMG.view}" width="1500" height="1000"/>`);$('#panel').innerHTML='';cap('');$('#fade').style.opacity=0;await wait(300);
+  await okay('We go out onto the steps. The sky is getting light behind the mountain.','Tonight I was awake before the dawn.','Go in to daven');if(gone())return;
+  await okay('I use the bathroom and wash my hands, and say the bracha. Then I listen to the brachot on Torah from someone who slept at home.','We’ll daven together as the sun comes up.','Finish');if(gone())return}
+ yearEnd('The night of Shavuot',[`With ${C} I asked ${list}.`,...did,bed?'Then I went home to bed, so that I’d be awake for davening.':nap?'I saw the dawn from the steps.':'I stayed until the morning, and saw the dawn from the steps.',...(did.length>1?[]:['In shul we’ll hear the Ten Commandments read from the Torah.'])],'Learn again',shavuot)})()}

@@ -32,7 +32,7 @@ def run(b,who,W,H):
     pg.click('[data-nx1]');pg.wait_for_selector('.page');ok(pg.evaluate(f"localStorage.getItem('dawn_story_{who}')") is None,'lived before the end');menu();pg.wait_for_selector('[data-go]');ok('Ezra' in pg.inner_text('[data-go]'),'the seder is still next')
     pg.evaluate("w=>{localStorage.setItem('dawn_story_'+w,'[\"seder\"]');localStorage.setItem('dawn_learnt_'+w,'[\"shav\"]')}",who);pg.reload();pg.click('[data-go]');ok('Shavuot' in pg.inner_text('[data-nx1]'),'after the seder');pg.click('[data-nx1]')
     v=lambda k:(pg.wait_for_selector(f'[data-v={k}]'),pg.wait_for_timeout(250),pg.click(f'[data-v={k}]'));nx=lambda:(pg.wait_for_selector('#panel [data-n]'),pg.wait_for_timeout(250),pg.click('#panel [data-n]'))
-    v('ok');pg.wait_for_timeout(300);v('ok');v('ruth');nx();v('k');v('ok');v('bed')
+    v('ok');pg.wait_for_timeout(300);v('ok');pg.wait_for_selector('[data-w=sinai]');pg.wait_for_timeout(250);pg.click('[data-w=sinai]');v('ok');v('m');v('ok');v('bed')
     for _ in range(12):
         if pg.query_selector('#panel [data-on]'):break
         if pg.query_selector('#panel [data-v=ok]'):pg.click('#panel [data-v=ok]')
