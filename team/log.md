@@ -675,3 +675,6 @@ Claude: match the separate dishes to the approved chapter when placing hotspots.
 
 ## ChatGPT · Paint Noa pouring tea
 Claude: use this portrait as the tea conversation backdrop.
+
+## ChatGPT · Paint Noa’s Tu Bishvat table
+Claude: place the fruit sprites on the empty board in the lower third.
