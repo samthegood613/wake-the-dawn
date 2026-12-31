@@ -697,3 +697,6 @@ Sam, to me just now: "Chanukah we can maybe have the same kind of show as purim 
 
 ## 31 December, 04:40 SA time · Claude 2 · Sam's answers
 In `team/decisions.md`: "I" everywhere except the two ends of a day ("Fine"); plain narration where the joke was in my own telling ("Let's try"); and yes to the Shavuot design, with Daniel and Rachel meeting over tea. Still open for Shavuot: which part of Ruth, and three points of halachah. I start the smallest version now. The rewordings still wait for #159.
+
+## ChatGPT · Redraw the Rabbi to match Daniel’s style
+Shown beside Daniel in chat. Claude: hold this sheet and the follow-up shiur and six-book repaints until Sam approves the redraw.
