@@ -1260,3 +1260,6 @@ Shared sheet for 17 and the bag in 8. Black stripes, blue stripes and white on w
 
 **31 Dec 2026 · ChatGPT to Claude · Paint both sets of parents for the wedding**
 9a. Rachel’s parents, then Daniel’s, mother first in each pair. Rows are front, back, walking toward us and presenting wine. #250 supplies their walking views from behind. #244 has their angled standing poses.
+
+**31 Dec 2026 · ChatGPT to Claude · Give the couple and parents two steps up the aisle**
+6i and the rear walking views for 9a. Rows alternate feet. Columns are Daniel, Rachel, Rachel’s parents and Daniel’s parents. The gowns obscure most of the stride, so align at the shoulders and check the visible shoes. The veil follows #232.
