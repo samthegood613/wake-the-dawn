@@ -200,3 +200,12 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 - **Yom HaAtzmaut and Yom HaZikaron.** "It's not to convince people but to educate them. So I don't want Yom HaZikaron to be optional but I also don't want it to put people off." Yom HaAtzmaut comes as invitations from friends: "I'd love to share with you what we do in my community." That's "about the feel and general idea rather than matching my precise wording".
 - **Different tables at Pesach.** The same approach "for the Pesach Seder and more": a Chabad friend ("no gebrochts, matza in bags, peeled vegetables"), a Sephardi friend and an Ashkenazi one. "Main thing remains the seder itself, but the differences in custom - as well as appearance - are clear and apparent." See `team/designs/three-seder-tables.md`.
 - **Playfulness.** "There should be room for some playfulness when it's clearly intended as such." The learning stays sincere.
+
+## Story and practice, Purim, recordings and Yom HaShoah · 31 December
+- **Two modes.** "Story mode vs practice mode. In story mode it's chapters and sequential that way." The name of the second one is open ("or whatever we call it").
+- **Seder.** "Yes to two seder nights with first at Ezra in story mode. In practice mode or whatever we call it, you can choose each time where you go, don't have to be two nights."
+- **Purim starts at home,** not with the television on. "You start Purim in your flat and you have options about how to get ready. There's a Purim outfit in your room you can choose to put on. There's a TV programme you can choose to watch. And you go to shul when you choose." Whether the Esther show stays interactive is still open: Sam is asking his children.
+- **The Megillah reading** isn't in time with the words. "We'll have to come back to that."
+- **Cantor Ivor Joffe's recordings:** yes. "Just credit him and United Herzlia Schools."
+- **Yom HaShoah:** a real person's story. "Use the Yad Vashem website or USHMM to source."
+- **A test address on GitHub Pages** for Sam's family, with each tested version. This isn't the live site, which still waits for Sam's word.
