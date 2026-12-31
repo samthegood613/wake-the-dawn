@@ -2,7 +2,7 @@ import sys,os
 from playwright.sync_api import sync_playwright
 # plays the Three Weeks: wrong answers first, then right. python3 tests/play_threeweeks.py m,390,780 w,320,568
 # The brachot scroll inside their own page, as everywhere, so only their place is checked there
-# Daniel decides before the fast, prepares worn shirts and buys a jersey; Rachel does neither and drops a top on the floor. Prints ERRORS [] if all is well
+# The water and rusk, the stone and the guavas are done by hand (dragged, touched or typed). Daniel decides before the fast, prepares worn shirts and buys a jersey; Rachel does neither and drops a top on the floor. Prints ERRORS [] if all is well
 def run(b,who,W,H):
     pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(20000);E=[];pg.on('pageerror',lambda e:(E.append(str(e)),print('PAGE',e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0];m=who=='m'
     pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_timeout(700);cap=lambda:pg.inner_text('#cap');pan=lambda:pg.inner_text('#panel')
@@ -37,14 +37,32 @@ def run(b,who,W,H):
         pg.wait_for_selector('#panel [data-r=x]',state='visible',timeout=30000);sh(shot);press('#panel [data-r=x]')
     def it(k):press(f'#panel [data-it={k}]')
     go=lambda:press('#panel [data-go]')
+    # drag by hand, from one point of the drawing to another; both in the drawing's own coordinates
+    def drag(a,b):
+        r=pg.evaluate("q=>{const m=document.querySelector('#shul svg').getScreenCTM();return q.map(([x,y])=>{const d=new DOMPoint(x,y).matrixTransform(m);return[d.x,d.y]})}",[a,b])
+        pg.mouse.move(*r[0]);pg.mouse.down();pg.mouse.move(*r[1],steps=8);pg.mouse.up();pg.wait_for_timeout(200)
+    # everything I can touch is on the screen, between the words and the buttons
+    def seen(q):
+        bad=pg.evaluate("q=>{const c=document.querySelector('#cap').getBoundingClientRect(),d=document.querySelector('#panel').getBoundingClientRect();return[...document.querySelectorAll(q)].map(e=>e.getBoundingClientRect()).filter(r=>r.left<0||r.right>innerWidth||r.top<c.bottom-1||r.bottom>d.top+1||r.bottom>innerHeight-80).length+(document.querySelector(q)?0:1)}",q)
+        if bad:E.append(f'{q} cut off or hidden')
     # 1 the night before
-    nxt('night');wrong('now','begins the evening before',None,'when');wrong('rise','goes by the sky','dawn');see('yes');sh('decide');v('yes' if m else 'no');nxt('sleep')
+    nxt('night');wrong('now','begins the evening before',None,'when');wrong('rise','goes by the sky','dawn');see('yes');sh('decide');seen('#shul [data-thing]')
+    # Daniel drags the water and the rusk over (letting go too soon first); Rachel uses the button to go to sleep
+    if m:
+        drag((257,625),(300,560))
+        if pg.query_selector('#shul [data-done]'):E.append('put down though I let go too soon')
+        drag((257,625),(497,625));sh('one_down');drag((320,640),(560,640))
+    else:v('no')
+    nxt('sleep')
     see('both');sh('before_dawn')
     if m:wrong('water','rusk is allowed','both')
     else:wrong('both','don’t eat now','water')
     nxt('dozed')
     # 2 the fast
-    nxt('wall');see('temple');sh('which');wrong('temple','three weeks later');wrong('tab','set for the breaking','wall');nxt('breached')
+    nxt('wall');see('temple');sh('which')
+    if not pg.query_selector('#shul image') or pg.query_selector('#shul [data-g=wall]'):E.append('the wall is not painted')
+    wrong('temple','three weeks later');wrong('tab','set for the breaking','wall')
+    nxt('breached')
     see('five');sh('today');wrong('five','That’s Tisha B’Av','food');nxt('wash_morning');nxt('mincha');see('modim');sh('aneinu');wrong('modim','Shema Koleinu','shema')
     see('sun');sh('evening');wrong('sun','until the stars','stars');nxt('stars')
     # 3 and 4 the phone
@@ -56,7 +74,13 @@ def run(b,who,W,H):
     if not m:nxt();reply('I need it','from 17 Tammuz');reply('Just a trim','still a haircut');reply('After Tisha');done('haircut_w')
     nxt();reply('I can','until the end of Tammuz');reply('won’t dance','joy of a mitzvah');reply('love to come');done('wedding')
     # 5 something new
-    see('eat');sh('guavas');wrong('eat','on a weekday','keep');nxt('fridge');see('wear');sh('jersey');wrong('wear','that waits','save' if m else 'socks');nxt('bought')
+    see('eat');sh('guavas');seen('#shul #tw_fruit, #shul [data-g=keep]');wrong('eat','on a weekday')
+    if m:
+        drag((220,385),(300,250))
+        if 'fridge they go' in cap():E.append('kept though I let go outside the fridge')
+        drag((220,385),(600,330))
+    else:v('keep')
+    nxt('fridge');see('wear');sh('jersey');wrong('wear','that waits','save' if m else 'socks');nxt('bought')
     nxt('shabbat_guava');say('sheh');nxt('tasted')
     if m:see('today');sh('wear_today');v('today');say('sheh_j');nxt('jersey_on')
     # 6 before Av

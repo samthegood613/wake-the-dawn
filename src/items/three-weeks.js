@@ -15,6 +15,31 @@ const tw_wallS=broken=>{let s='';for(let r=0;r<6;r++)for(let c=0;c<10;c++){const
  for(let c=0;c<10;c+=1){const x=c*90-15;if(!(broken&&Math.abs(x+25-400)<200))s+=`<rect x="${x}" y="212" width="50" height="40" rx="5" fill="#c9a870" stroke="#4a3a2c" stroke-width="3"/>`}
  if(broken)s+=[[330,548,-18],[402,562,9],[470,546,24],[368,520,6]].map(([x,y,a])=>`<rect x="${x-34}" y="${y-18}" width="68" height="36" rx="7" fill="#c9a870" stroke="#4a3a2c" stroke-width="3" transform="rotate(${a} ${x} ${y})"/>`).join('');
  return s};
+/* ---- what I do with my hand. All wireframe, one function a group, to be painted later ---- */
+/* something in the picture that I can touch: the white dot shows where. The dot is at (cx,cy) */
+const tw_dot=(cx,cy)=>`<circle cx="${cx}" cy="${cy}" r="9" fill="#fff" stroke="#ffffff66" stroke-width="8" pointer-events="none"/>`,
+ tw_touch=(g,name,art,cx,cy)=>`<g class="tp twh" data-g="${g}" tabindex="0" role="button" aria-label="${name}">${art}${tw_dot(cx,cy)}</g>`,
+ tw_st='stroke="#4a3a2c" stroke-width="4" stroke-linejoin="round"',
+ /* the Temple on its hill behind the wall: x 130 to 330, y 70 to where the wall hides it */
+ tw_templeS=()=>`<g ${tw_st}><path d="M130 260v-150h200v150z" fill="#fbf3dc"/><path d="M118 110v-22h224v22z" fill="#e2b04a"/><path d="M175 88v-18h110v18z" fill="#fbf3dc"/><path d="M205 260v-105h50v105z" fill="#6a4a34"/><path d="M152 260v-128M182 260v-128M278 260v-128M308 260v-128" fill="none" stroke="#e2b04a" stroke-width="10"/></g>`,
+ /* the two Tablets, cracked, standing on the ground in front of the wall: x 575 to 725, y 490 to 612 */
+ tw_tabletsS=()=>`<ellipse cx="650" cy="612" rx="88" ry="10" fill="#3a2417" opacity=".3"/><g ${tw_st}>${[578,654].map(x=>`<path d="M${x} 612v-92a34 32 0 0 1 68 0v92z" fill="#b9b4ad"/>`).join('')}<path d="M590 522l22 20-12 20 18 22M706 530l-20 18 14 18-16 24" fill="none" stroke-width="3"/></g>`,
+ /* one stone in the middle of the wall, x 360 to 448, y 360 to 413, with the dark gap it leaves behind it */
+ tw_stoneHoleS=()=>`<rect x="360" y="360" width="88" height="53" rx="8" fill="#3a2a1e"/>`,
+ tw_stoneS=()=>`<rect x="329" y="326" width="150" height="120" fill="#0000"/><rect x="360" y="360" width="88" height="53" rx="8" fill="#c9a870" stroke="#fff6d8" stroke-width="5"/>`,
+ /* my fridge, open, standing on the floor: x 540 to 790, y 110 to 560. The shelf for fruit is at y 390 */
+ tw_fridgeS=()=>`<ellipse cx="645" cy="560" rx="130" ry="12" fill="#3a2417" opacity=".25"/><g ${tw_st}><rect x="540" y="110" width="200" height="450" rx="16" fill="#e8ecef"/><rect x="556" y="126" width="168" height="414" rx="8" fill="#cfe8f5"/><path d="M556 250h168M556 390h168M556 470h168" fill="none"/><path d="M740 116l48 24v396l-48 18z" fill="#dfe4e8"/><path d="M752 280v90" fill="none" stroke-width="10" stroke-linecap="round"/></g>`,
+ /* the table the fruit is on: its top at y 430, its legs to the floor at 560 */
+ tw_fruitTableS=()=>`<g ${tw_st}><path d="M90 450v110M430 450v110" fill="none" stroke="#8a5c34" stroke-width="18"/><rect x="60" y="430" width="400" height="28" rx="8" fill="#8a5c34"/></g>`,
+ /* a tray on a stool, x 215 to 365, where the water and the rusk wait before I put them by the bed */
+ tw_trayS=()=>`<g stroke="#3a2417" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M240 676v74M340 676v74" fill="none" stroke-width="9"/><path d="M215 660h150v16h-150z" fill="#c9ccd4"/></g>`;
+/* drag a thing on the picture. It stays where I let go only if drop(point) says so. A tap without moving is left to the click */
+const tw_drag=(e,drop)=>{const sv=$('#shul svg'),pt=v=>new DOMPoint(v.clientX,v.clientY).matrixTransform(sv.getScreenCTM().inverse());let s0,held=0,moved=0;
+ e.style.cursor='grab';e.style.touchAction='none';
+ e.onpointerdown=v=>{held=1;moved=0;s0=pt(v);try{e.setPointerCapture(v.pointerId)}catch(x){}v.preventDefault()};
+ e.onpointermove=v=>{if(!held)return;const p=pt(v),x=p.x-s0.x,y=p.y-s0.y;if(Math.hypot(x,y)>8)moved=1;if(moved)e.setAttribute('transform',`translate(${x} ${y})`)};
+ e.onpointerup=e.onpointercancel=v=>{if(!held)return;held=0;if(moved&&!(v.type==='pointerup'&&drop(pt(v))))e.removeAttribute('transform')};
+ return()=>moved};
 THUMB.weeks=()=>`<svg viewBox="0 0 800 660" preserveAspectRatio="xMidYMid slice"><rect x="-200" y="-200" width="1200" height="1100" fill="#e8b878"/>${tw_wallS(1)}<rect x="-200" y="580" width="1200" height="300" fill="#8d6a4a"/></svg>`;
 
 function threeWeeks(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==='w',pal=W?'Noa':'Ezra',face=W?['N','#8c5a7a']:['E','#3f6f5a'],top=W?'top':'shirt',o={};let q;
@@ -49,11 +74,21 @@ function threeWeeks(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who=
 
  /* ================= 1. The night before 17 Tammuz: the Three Weeks begin now (8:1, note 1); water and food before dawn (7:4) ================= */
  S.L=S.Ls=1;NO=0;
- const bedside=(set,x='')=>room('bed','_n',(set?`<g ${L}><path d="M455 660h150v16h-150z" fill="#8a5c34"/><path d="M470 676v74M590 676v74" fill="none" stroke-width="9"/></g><g transform="translate(530 660) scale(.66)">${glass(-50,0,'#7fc1e8')}${rusk(45,-24)}</g>`:'')+x,440,540,500,500);
+ /* the bedside table, x 455 to 605. With hand set, the water and the rusk still wait on the tray, 240 to the left */
+ const bedTable=()=>`<g ${L}><path d="M455 660h150v16h-150z" fill="#8a5c34"/><path d="M470 676v74M590 676v74" fill="none" stroke-width="9"/></g>`,
+  byBed=(k,x,art,cy,hand)=>`<g${hand?` class="twh" data-thing="${k}" tabindex="0" role="button" aria-label="${k==='glass'?'The glass of water':'The rusk'}"`:''}><g transform="translate(${x} 660) scale(.66)">${art}</g>${hand?`<rect x="${x-(k==='glass'?28:55)}" y="590" width="${k==='glass'?56:110}" height="80" fill="#0000"/>${tw_dot(x,cy)}`:''}</g>`,
+  things=(x,hand)=>byBed('glass',x-33,glass(0,0,'#7fc1e8'),626,hand)+byBed('rusk',x+30,rusk(0,-24),640,hand),
+  bedside=(set,x='',hand)=>room('bed','_n',(set?bedTable()+(hand?tw_trayS()+things(290,1):things(530)):'')+x,440,540,500,500);
  await next(1290,()=>bedside(0,me(330,760,400)));if(gone())return;
  await okay('The night of the 17th of Tammuz. The Three Weeks begin tonight, and tomorrow is a fast.','The weeks end with Tisha B’Av. In them we remember how Jerusalem was lost.','Get ready for bed');if(gone())return;
  await until('weeks','When does tomorrow’s fast begin?','',[['now','Now, as the night begins'],['dawn','At daybreak'],['rise','When I get up']],'dawn',{now:'Tisha B’Av begins the evening before. This fast begins at daybreak, with the first light.',rise:'It goes by the sky and not by my alarm. It begins at daybreak, with the first light.'});if(gone())return;
- q=await pickOne('I might wake before daybreak. What do I decide before I sleep?','',[['yes','I may eat and drink if I wake early'],['no','Nothing. I’ll just sleep']]);if(gone())return;o.stip=q==='yes'?1:0;
+ /* if I decide that I may, I put the water and the rusk by my bed myself */
+ {bedside(1,'',1);const asked=pickOne('I might wake before daybreak. What do I decide before I sleep?','To eat if I wake, I put the water and the rusk by my bed.',[['yes','I may eat and drink if I wake early'],['no','Nothing. I’ll just sleep']]);
+  let left=2;
+  $$('#shul [data-thing]').forEach(e=>{const put=()=>{if(e.dataset.done)return;e.dataset.done=1;e.setAttribute('transform','translate(240 0)');e.onpointerdown=null;e.querySelector('circle').remove();A.tick();if(!--left)$('#panel [data-v=yes]').click()},
+   moved=tw_drag(e,p=>{if(Math.hypot(p.x-530,p.y-640)>130)return false;put();return true});
+   e.onclick=()=>{if(!moved())put()};e.onkeydown=k=>k.key==='Enter'&&put()});
+  q=await asked}if(gone())return;o.stip=q==='yes'?1:0;
  bedside(o.stip,me(330,760,400));
  await okay(o.stip?'I say to myself that I may eat if I wake before the fast, and I set out water and a rusk.':'I switch off the light and go straight to sleep.','','Sleep');if(gone())return;
 
@@ -63,10 +98,16 @@ function threeWeeks(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who=
  A.glug();await okay(o.stip?'I drink my water, eat the rusk, and go back to sleep.':'I drink some water and go back to sleep. Another year I’ll decide before I lie down.','','Morning');if(gone())return;
 
  /* ================= 2. 17 Tammuz: what it is for (6:3), what waits today (7:2, 7:5), Aneinu (7:10), when it ends (7:3) ================= */
- const wall=b=>draw(`<rect x="-2000" y="580" width="5000" height="3000" fill="#8d6a4a"/><circle cx="650" cy="110" r="60" fill="#ffe2a0"/>${tw_wallS(b)}`,'#e8c48a',[30,60,740,560]);
+ /* pick: the Temple, the stone and the Tablets can each be touched */
+ /* painted: the wall whole, and the same wall broken through. With the painting there is nothing to touch, and the three answers are the buttons */
+ const wall=(b,pick)=>IMG.tw_wall?draw(`<image href="${IMG[b?'tw_wall1':'tw_wall']}" x="-100" y="-470" width="1000" height="1490" preserveAspectRatio="xMidYMid slice"/>`,'#e8c48a',[30,60,740,560]):draw(`<rect x="-2000" y="580" width="5000" height="3000" fill="#8d6a4a"/><circle cx="650" cy="110" r="60" fill="#ffe2a0"/>${pick?tw_touch('temple','The Temple',tw_templeS(),230,120):tw_templeS()}${tw_wallS(b)}${pick?tw_touch('tab','The Tablets',tw_tabletsS(),650,560)+tw_stoneHoleS()+tw_touch('wall','A stone in the wall of Jerusalem',tw_stoneS(),404,386):tw_tabletsS()}`,'#e8c48a',[30,60,740,560]);
  await next(480,()=>wall(0));if(gone())return;
  await okay('The 17th of Tammuz. Five hard things happened on this day, long ago.','The Tablets were broken, the daily offering stopped, the city wall was breached, a Torah scroll was burnt, and an idol was put in the Temple.','Go on');if(gone())return;
- await until('weeks','Which of them is the one the fast was set for?','',shuffle([['wall','The wall of Jerusalem was broken through'],['temple','The Temple was burnt'],['tab','The Tablets were broken']]),'wall',{temple:'That came three weeks later, on the ninth of Av. Today is for what led up to it.',tab:'That happened today too. The fast was set for the breaking through of the city wall.'});if(gone())return;
+ wall(0,1);
+ {const right=until('weeks','Which of them is the one the fast was set for?',IMG.tw_wall?'':'For the wall, I take out a stone.',shuffle([['wall','The wall of Jerusalem was broken through'],['temple','The Temple was burnt'],['tab','The Tablets were broken']]),'wall',{temple:'That came three weeks later, on the ninth of Av. Today is for what led up to it.',tab:'That happened today too. The fast was set for the breaking through of the city wall.'}),
+   stone=$('#shul [data-g=wall]');
+  if(stone)tw_drag(stone,()=>{stone.onclick&&stone.onclick();return true});
+  await right}if(gone())return;
  wall(1);A.noise(200,.4,.14,0,.7);
  await okay('The wall was broken through, and three weeks later the Temple was burnt.','Those are the weeks I’m in now.','Start my day');if(gone())return;
  await next(540,()=>room('bath','',me(266,740,400),266,520,420,520));if(gone())return;
@@ -118,10 +159,17 @@ function threeWeeks(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who=
   ['I’d love to come.','Wonderful. I’ll tell her to seat us together.']]}],'Put my phone down');if(gone())return;
 
  /* ================= 5. Something new: no Shehecheyanu on a weekday (8:7, 8:8) ================= */
- await next(900,()=>draw(`<rect x="0" y="430" width="800" height="170" fill="#8a5c34"/><ellipse cx="400" cy="440" rx="220" ry="46" fill="#c9a66b" ${L}/>${guava(320,400)}${guava(410,385)}${guava(495,405)}`,'#e9d9bd',[120,200,560,320]));if(gone())return;
- await until('weeks','The first guavas of the winter! I haven’t had one since last year.','What shall I do?',[['eat','Eat one now, with Shehecheyanu'],['keep','Keep them for Shabbat']],'keep',{eat:'In the Three Weeks we don’t say Shehecheyanu on a weekday. They’ll keep until Shabbat, so I wait.'});if(gone())return;
+ /* the guavas on their plate, on the table (in) or on the fridge shelf */
+ const plateful=()=>IMG.tw_guavas?pic('tw_guavas',110,300,300,300*META.tw_guavas[1]/META.tw_guavas[0]):`<ellipse cx="260" cy="420" rx="160" ry="30" fill="#c9a66b" ${L}/>${guava(185,385)}${guava(265,372)}${guava(340,388)}`,
+  fridge=(kept1,pick)=>draw(`<rect x="-2000" y="560" width="5000" height="3000" fill="#b9824c"/>${tw_fruitTableS()}${pick?tw_touch('keep','The fridge',tw_fridgeS(),640,320):tw_fridgeS()}${kept1?IMG.tw_guavas?pic('tw_guavas',572,312,140,140*META.tw_guavas[1]/META.tw_guavas[0]):[590,640,690].map(x=>guava(x,358,.6)).join(''):pick?`<g id="tw_fruit" class="twh" aria-label="The guavas"><rect x="100" y="320" width="320" height="130" fill="#0000"/>${plateful()}${tw_dot(265,380)}</g>`:plateful()}`,'#e9d9bd',[80,100,720,480]);
+ await next(900,()=>fridge(0,1));if(gone())return;
+ {const right=until('weeks','The first guavas of the winter! I haven’t had one since last year.','What shall I do? To keep them, I put them in the fridge.',[['eat','Eat one now, with Shehecheyanu'],['keep','Keep them for Shabbat']],'keep',{eat:'In the Three Weeks we don’t say Shehecheyanu on a weekday. They’ll keep until Shabbat, so I wait.'}),
+   fruit=$('#shul #tw_fruit');
+  if(fruit)tw_drag(fruit,p=>{if(p.x<500)return false;const b=$('#shul [data-g=keep]');b&&b.onclick&&b.onclick();return true});
+  await right}if(gone())return;
+ A.cloth();fridge(1);
  await okay('Into the fridge they go. On Shabbat I may say Shehecheyanu.','If they would spoil before then, I’d eat one now and say it.','Out to the shops');if(gone())return;
- const rail=()=>draw(`<path d="M40 120h720M210 120v62M530 120v82M590 120v82" fill="none" ${L}/>${jersey(210,260)}${socks(560,270)}<rect x="0" y="500" width="800" height="100" fill="#8a5c34"/>${words(210,430,'A warm jersey',34)}${words(560,430,'Socks',34)}`,'#f1e4c8',[90,100,600,350]);
+ const rail=()=>draw(`${IMG.tw_rail?pic('tw_rail',110,40,580,580*META.tw_rail[1]/META.tw_rail[0]):`<path d="M40 120h720M210 120v62M530 120v82M590 120v82" fill="none" ${L}/>${jersey(210,260)}${socks(560,270)}<rect x="0" y="500" width="800" height="100" fill="#8a5c34"/>`}${IMG.tw_rail?'':words(210,430,'A warm jersey',34)+words(560,430,'Socks',34)}`,IMG.tw_rail?'#fefefe':'#f1e4c8',[90,100,600,350]);
  await next(960,rail);if(gone())return;
  {let c='It’s cold. What shall I buy?',s='A jersey brings Shehecheyanu. Socks don’t.';
   for(;;){q=await pickOne(c,s,[['socks','Only the socks'],['save','The jersey, for later'],['wear','The jersey, to wear now']]);if(gone())return;s='';if(q!=='wear')break;wrong();c='Wearing it for the first time brings Shehecheyanu, and that waits. What do I do?'}}
