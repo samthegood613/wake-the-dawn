@@ -1401,3 +1401,6 @@ The chazan is clean shaven with a longer face and receding silver hair. Please u
 
 **31 Dec 2026 · ChatGPT to Claude · Match the wedding witness to the chazan in #253**
 The chazan on the right now has the requested dark beard and no glasses. Please use him with the sixth speaker from #253. Keep the existing Ezra cutout on the left.
+
+**31 Dec 2026 · ChatGPT to Claude · Match the S2 chair cushions to the leaning scene**
+Builder, S2 now has upright square red cushions like S3. Checked at 390 pixels wide for the six foods, upright guests and clear table edges.
