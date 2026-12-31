@@ -26,6 +26,26 @@ def run(b,who,W,H):
         pg.click(f'[data-tb={tb}]');pg.wait_for_timeout(400);sh('rows_'+tb)
         bad=pg.evaluate("()=>[...document.querySelectorAll('.yr button i')].filter(i=>{const m=i.querySelector('img');if(!m)return false;return Math.abs(i.offsetHeight-m.offsetHeight)>1||Math.abs(i.offsetWidth-m.offsetWidth)>1||!m.naturalWidth}).map(i=>i.parentNode.innerText.split('\\n')[0])")
         ok(not bad,f'{tb} pictures do not fill their tiles: {bad}')
+    # a chapter played to its end gets a quiet tick on its row, for the one who played it. Nothing is counted. Starting again takes it away
+    other='w' if who=='m' else 'm';mark=lambda k:pg.locator(f'#who [data-c1={k}] .pld').count()
+    pg.click('[data-tb=day]');pg.wait_for_selector('#who [data-c1=gossip]');ok(not pg.locator('#who .pld').count(),'a tick before anything was played')
+    pg.click('#who [data-c1=supper]');pg.wait_for_selector('#panel [data-r]');pg.evaluate("document.querySelector('#menu').click()");pg.wait_for_selector('#who [data-c1=supper]');ok(not mark('supper'),'a tick for a chapter that was only opened')
+    pg.click('#who [data-c1=gossip]')
+    for _ in range(6):
+        pg.wait_for_timeout(500);q=pg.query_selector('#panel [data-r]:not([disabled])')
+        if not q:break
+        q.click()
+    ok(not pg.query_selector('#panel [data-r]'),'the message about Leah did not end');pg.wait_for_timeout(1500)
+    pg.evaluate("document.querySelector('#menu').click()");pg.wait_for_selector('#who [data-c1=gossip]');pg.wait_for_timeout(300)
+    ok(mark('gossip')==1,'no tick on the chapter I finished');ok(not mark('supper') and pg.locator('#who .pld').count()==1,'a tick on a chapter I did not finish')
+    ok(pg.get_attribute('#who [data-c1=gossip] .pld','aria-label')=='Played','the tick has no words');ok(not any(c.isdigit() or c=='%' for c in pg.inner_text('#who')),'something is counted on the chapter page')
+    fit=pg.evaluate("()=>{const b=document.querySelector('#who [data-c1=gossip]'),m=b.querySelector('.pld').getBoundingClientRect(),i=b.querySelector('i').getBoundingClientRect(),t=b.querySelector('span').getBoundingClientRect();return m.width>=18&&m.left>=i.left&&m.right<=i.right&&m.right<=t.left&&m.top>=i.top&&m.bottom<=i.bottom}");ok(fit,'the tick crowds the row')
+    pg.evaluate("document.querySelector('#who [data-c1=gossip]').scrollIntoView({block:'center'})");sh('played')
+    pg.click(f'[data-pw={other}]');pg.wait_for_timeout(300);ok(not pg.locator('#who .pld').count(),'the tick shows for the other person');pg.click(f'[data-pw={who}]')
+    ok(ls('dawn_played_'+who)=='["gossip"]','what is kept: '+str(ls('dawn_played_'+who)))
+    pg.click('#who [data-bk]');pg.wait_for_selector('#tosettings');pg.click('#tosettings');pg.click('[data-re]');pg.click('[data-yes]');pg.wait_for_timeout(1500);pg.wait_for_load_state('load');pg.wait_for_selector('#tosettings')
+    ok(ls('dawn_played_'+who) is None,'starting again kept the ticks');pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('[data-yr]');pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=day]');pg.wait_for_timeout(300)
+    ok(not pg.locator('#who .pld').count(),'a tick after starting again');sh('played_gone')
     pg.close();return E
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome');E=[]
