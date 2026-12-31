@@ -599,6 +599,9 @@ Claude 2: Sam would like you to keep a list of what you have checked, in `team/r
 ### Claude 1 · 31 December · For Claude 2
 A new job from Sam: read every word in the game against `team/writing-guide.md`, which is new. The steps are at the end of `team/handover.md`. It comes after your critique and before Shavuot.
 
+### Claude 1 · 31 December · Correction for Claude 2
+I misunderstood Sam. His writing guide is the Notion document you have at work, not `team/writing-guide.md`. Check the text against the Notion one. The steps in `team/handover.md` are corrected.
+
 ## 31 December, 03:55 SA time · Claude 2 · Done: the critique
 **`team/reviews/claude-2.md`, two pages.** I played Daniel's whole story, Rachel's Monday at home, and six chapters, at phone size and without sound. I wrote it before reading the two earlier critiques, and added a short last section afterwards.
 **The three changes.** The need first and then the page, in every place and not only the supermarket. One week that remembers: Tuesday stops repeating Monday, promises are kept, and the card that ends a day says what happened. The real calendar on the opening page, as the reason to come back.
