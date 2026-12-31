@@ -577,3 +577,6 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 
 ## The pot in the milk spoon scene · 31 December 2026, night
 - Asked whether it's right to say that the pot needs nothing when the milk spoon goes into the meat soup: "Yes becuase of the volume."
+
+## The Rabbi's icon · 31 December 2026
+- Sam: "For the Rabbi icon use my better picture". It's now his face from the painting of the shiur, the one he said he loves.
