@@ -297,3 +297,13 @@ Sam played the wedding and said:
 - **Where the wedding sits in the list.** "In the menu of choosing ... wedding shouldn't be at the top but should follow the same order as the story does."
 - **Music at the reception.** "We want siman tov umazal tov background music at the reception."
 
+## The wedding, played from Rachel's side · 31 December
+Sam:
+- "She decorates the chuppah, do those flowers actually show up? They must."
+- "Also have her choose a dress. In a nice way make tzniut a part of it. Like if she chooses sleeveless come up with a way to modify it."
+- "If we want granny to talk to at the chuppah she has to be there."
+- "Has Noa been properly introduced? My best friend. And for Daniel, my friend from school."
+- "Each can go to the chuppah with their own parents. Parents should stand under the chuppah. Also 4 pole holders. Ezra and 3 guys from shul."
+- "The quippy has come back in all the dialogue and it doesn't work."
+- "Proposal scene is undercooked. They are facing away from one another. He should go down on one knee and give a ring."
+

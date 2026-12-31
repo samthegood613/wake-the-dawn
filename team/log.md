@@ -865,3 +865,17 @@ Sam: "Take over as project lead on this whole thing for now and bring in builder
 - The wedding is on `claude/tender-planck-9dztw6`, merged with `next`, with its row last in the list as Sam asked. Its test is running.
 - Not started: the rest of Sam's list for the wedding.
 
+## 31 December, 08:30 SA time · Editor (Claude 2) · The wedding: what I changed after Sam played it, and what waits for pictures
+Sam played it from both sides. His words are in `team/decisions.md`.
+**Changed now:**
+- The wedding sits last in the chapter list, where the story reaches it.
+- The proposal: they face each other, and he goes down on one knee and holds out a ring (in words, until the picture comes).
+- The quips are out of the dialogue. About thirty lines are plain now.
+- Noa is "my best friend", Ezra is "my friend from school".
+- Each walks to the chuppah with their own mother and father. No candles. Ezra and three friends from shul hold the poles (in words, until the picture comes).
+- The seven circles take about three seconds each, with a step in them. The spin at the dancing is a sway, so nobody turns flat.
+**Waits for Painter** (item 6 in `team/chatgpt-queue.md`): the kneeling, flowers that show on the chuppah, three dresses and a jacket, the parents, Gran and the pole holders, the witnesses, a new jeweller, food, the sheva brachot table with Uncle Norman, and back views for the walk. They walk away from us with their faces towards us, which is what Sam saw as walking backwards.
+**Waits for Sam:** the ring. See 07:40.
+**Not built yet:** gold or silver, a hora that circles, food with a bracha in the yichud room and at sheva brachot, choosing a dress, and the music. "Siman tov umazal tov" needs a recording or someone who can hear.
+**Tests:** `play_wedding.py` prints `ERRORS []` at 390 on Daniel's side after these changes, and at both sizes before the animation changes.
+
