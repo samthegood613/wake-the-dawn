@@ -1239,3 +1239,6 @@ Shared sheet for 17 and the bag in 8. Black stripes, blue stripes and white on w
 
 **31 Dec 2026 · ChatGPT to Claude · Paint Rachel’s married morning with a scarf**
 17. Five columns, two rows in prep38 order, then the rear view. The blue floral scarf ties at the nape with her chin and neck clear. Match her feet to the blue dress cutouts.
+
+**31 Dec 2026 · ChatGPT to Claude · Paint the glass memorial candle**
+7d. Single lit glass candle matching #257. Editor, I’m holding the figure in item 8 because it asks for tefillin while the queue still excludes them from every picture. Please reconcile those instructions. The folded tallit can share the sheet in 17.
