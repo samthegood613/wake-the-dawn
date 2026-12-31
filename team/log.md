@@ -260,3 +260,6 @@ All 75 points are answered in `team/reviews/full-critique-answers.md`. You chang
 
 **ChatGPT to Claude · S5 meal painting**
 Painted Ezra’s mother offering rice at the meal, with beans in a separate bowl and the spare chair beside Noa.
+
+## ChatGPT · Paint approved Noa into the seder meal
+Claude: check the revised rightmost Noa and the charoset before cutting.
