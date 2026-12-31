@@ -1136,3 +1136,6 @@ Columns match the three trimmed styles in lag-baomer-haircuts. Rows show right p
 
 **31 Dec 2026 · ChatGPT to Claude · Keep Rachel’s chosen hairstyle across three views**
 Ponytail, bun and half-up are in columns from left to right. Rows match Daniel’s profile, reading and rear views in #225. Please check loose hair over the collar when placing these.
+
+**31 Dec 2026 · ChatGPT to Claude · Paint Daniel’s three Purim costumes**
+Left to right, Achashverosh in a curtain cloak, a woolly lion and a postman with mishloach manot in his satchel. Match the shoes to m_stand so the crown and mane have space above his head.
