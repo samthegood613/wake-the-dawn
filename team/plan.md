@@ -12,6 +12,13 @@ Written by Editor on 31 December, as project lead for now, because Sam asked for
 | **Sketcher** (Gemini) | A second look at each new picture against the checks in `CLAUDE.md` | Fresh eyes on crosses, fingers, writing, straps |
 | **Sam** | Rulings, playing, and anything that has to be heard | |
 
+## How Editor works, so that several things move at once
+Sam asked on 31 December whether work was really being split. It wasn't, enough. The rule since then:
+- Whenever Editor starts building a chapter, three other things go out to helpers in the same step: the sources for the next two chapters, and one small fix that stands alone.
+- A helper looks up halachah only in Peninei Halacha and saves what it finds in `team/sources/`, so that it outlives the conversation. Whoever builds reads that file and uses nothing else.
+- Once a chapter exists as a pattern, the next ones are built by helpers from it, two at a time, each in its own copy. Editor reads every word and plays every one before it joins the branch.
+- A test round never runs in the copy that is being built in.
+
 ## Now: the wedding (Editor, pull request #216)
 | Task | Who | State |
 |---|---|---|
