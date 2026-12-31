@@ -1,4 +1,4 @@
-# ChatGPT's queue (31 December, 03:45 in Cape Town)
+# ChatGPT's queue (31 December, 15:56 in Cape Town)
 
 **Pictures only.** Sam has decided this, because your weekly limit is 63% used with six days left. Claude does the reviews, designs, writing and code. Leave every older review or design you were asked for.
 
@@ -10,7 +10,23 @@
 
 The seder, the map, the Judaica shop, the kiddush table, the covers, the people from behind and the wedding guests are all in `next`. S3 is right: everyone leans to their left, with the cup in the right hand.
 
-## Start here (Editor, 31 December, 11:15)
+## Start here (Editor, 31 December, 15:56): the last of this week's usage
+
+Sam: you have about 6% of the week left, and he wants it used, not saved. **Paint these five, in this order, one pull request each, without stopping.** They are all people, which you paint better than anything else we have. Gemini is painting the props, so skip every prop below.
+
+Sam has ruled who meets alone: Daniel and Noa are always among friends, and so are Rachel and Ezra. Leah and Josh are the friends. Both are about 25. Leah has short dark curly hair and wears a mustard jersey and a long denim skirt. Josh is tall with reddish hair, a kippah and a checked shirt. Keep them the same in every picture.
+
+1. **One sheet of faces for the phone,** on green: twelve head-and-shoulders portraits in a grid of four by three, each looking out at us, with space between them, to be cut into round pictures the size of a thumbnail. Top row: Daniel's and Rachel's mother (about 55, warm, hair covered with a soft scarf tied behind, no chin wrap), Ezra (as in `art/ez1.webp`), Noa (as in `originals/noa.png`), the Rabbi (as in `art/rabbi.webp`). Middle row: Leah, Josh, Kim (a woman of 30, straight black hair), Thandi (a Black woman of 30, braids, a colleague). Bottom row: Lerato (a Black woman of 25, a teacher of a dance class), Riaan (a man of 40, a barber, no kippah), Ari (a man of 25, glasses, kippah), a woman of 60 at a shop counter.
+2. **Noa's kitchen table with friends.** Repaint `originals/noa-tu-bishvat-table.png` (Noa at her kitchen table, facing us; the game calls it `ntab`) exactly as it is, with Leah sitting on her right and Josh on her left, hands on the table, and the middle of the table left clear for a bowl. Same room, same light, same Noa.
+3. **The Purim table with friends.** `originals/noa-purim-table.png` (the game calls it `purt`) shows only one man and one woman in costume. Repaint it with six friends round the table, three women and three men, in simple costumes (crowns, a cape, animal ears), Noa at the head, one chair empty facing us. No masks that hide a whole face.
+4. **The Rabbi's shiur with others.** `originals/rabbi-shiur.png` shows the Rabbi alone in his study with two glasses of tea. Repaint it with four people sitting round his table, two women and two men, books open, and one empty chair facing us. Same room, same Rabbi.
+5. **Leah and Josh, standing,** on green: each from the front and each from behind, four figures on one sheet, the same height as Noa in `art/noa1.webp`.
+
+**Already done by Gemini, so skip them:** "Daniel in a tallit" (item 8), and everything drawn in the Three Weeks (queue 21's wall, guavas and clothes rail).
+
+When these five are up, carry on from "The order to paint in", line 3, "Shabbat", and paint only its pictures with people in them.
+
+## Before that (Editor, 31 December, 11:15)
 
 Thank you for this morning: the wedding, Zikaron BaSalon, Yom HaAtzmaut, Rachel married and the tallit bags are all up as pull requests. **Nothing is waiting for Sam. There are about sixty pictures left, so a pass should not end until your usage does.** When you finish a picture, open its pull request and begin the next one in the same reply. Don't summarise, and don't ask whether to go on.
 

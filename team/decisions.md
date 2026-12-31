@@ -455,3 +455,24 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - "Yes to returning lost property. Make a thing about it, put a notice up at shul, hashavat aveida."
 - Of the other ideas (honouring parents, Tefillat haderech, zimun, shaatnez, family purity): "many should be brought into the game at some point - elsewhere if not here."
 
+## Imma, lost property on the map, and the tea · 31 December 2026, evening
+- "When you're speaking to mom on the phone you should call her Imma. Also there should be little phone pictures for all of them."
+- Lost property: "something that shows up on the map when I'm travelling in one of the missions. a few different items... somebody's passport or a child's favorite toy". "Each time the procedure is the same, that you arrive, you come to shul, and you put it up on the lost property board at shul with your phone number, you report what it was, someone gets hold of you, and you arrange collection for delivery."
+- "Don't get overly caught up in the siman. This is not about the mitzvah. This is just about teaching that there is a mitzvah of lost property, and this is what you do when you find lost property."
+- The wait after meat: the player chooses. "My family custom is to wait 3 hours, 5 hours, or 6 hours, and he's going to choose it accordingly. He or she".
+- "I'm happy with Rabbi Melamed's figures on the amount of flour."
+- "We're going to say Borei Nefashot after cheesecake, because it's a thin base. But we're not going to say anything after tea because you sipped it".
+- "We're not going to say a bracha on the parrot."
+- The sea and the mountain: "maybe this comes up at Sheva Brachot, that one of the guests has come from overseas, and maybe it's Uncle Norman, and we discuss him saying the bracha on the sea or the mountain."
+- A minor fast: "you choose the night before, whether you wake up early for breakfast that next day. If yes, then you set the alarm for earlier."
+- Yichud between Daniel and Noa: they are good friends, and it needn't be spelt out, but it must not be "a glaring issue that we are not paying attention to". How is still being talked through.
+- Imma, corrected: "Mum is still saved as Mum on the phone. It's just that you refer to her as Imma. People who don't know Hebrew might not know that Imma is Mum. That's also something that will go in the glossary."
+- The alarm before a fast: "it comes up the fast starts at time X, so I must make sure that I'm setting my alarm before time X, or else I'm waking up too late."
+- Who meets alone: "For Daniel, it's going to be a gathering of friends every time" he and Noa meet. "For Rachel, it's going to be just the two of them. Similarly, when Rachel and Ezra meet, it's going to be with other friends. But when Daniel and Ezra meet, it's just the two of them."
+- The phone contact stays "Mom".
+- "For Daniel I think a few of these should switch to being him and Ezra rather than Noa and gatherings."
+- The proposal: "add walkers and drop the line" ("There's nobody here but us").
+- Rachel's shiur with the Rabbi: "others at the shiur".
+- "Josh is no problem" (coming to Rachel's with the bakkie).
+- Beta testers: "I'd send them the link and a feedback icon that's always available. They type feedback and it goes to you and we'll meet and consider it."
+
