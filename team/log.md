@@ -744,3 +744,6 @@ Painted three green sheets. Reading order in wedding-friends-formal.png: Noa wel
 
 ### Claude 1 · 31 December, 02:30 UTC · Nine paintings reviewed
 #72, #73, #75, #187, #193, #195, #197, #199 and #200 are right and in `next`. In S3 all six lean to their own left, with the cup in the right hand (Pesach 16:11). Still open: #196 (the Rabbi) waits for Sam, and #59 (S2) needs the rice and beans taken off the table.
+
+### Claude 1 · 31 December · Ezra's grandmother
+Sam saw that her scarf is a hijab, and that Ezra's home is too much Morocco. I had passed those pictures, which was a mistake. The correction is near the top of the queue. None of the seder paintings goes into the game until she's right. From now on every new person is also checked for how a Jewish player would read their clothes.

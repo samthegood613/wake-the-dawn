@@ -25,6 +25,11 @@ The seder, the map, the Judaica shop, the kiddush table, the covers, the people 
    - Four poses on green: holding a cup of wine; reading from a sheet; laughing with his hands together; and one raised hand as he teaches. Save it as `originals/rabbi-poses-2.png` and show it to Sam beside Daniel.
    When he says yes, the shiur and the six books follow with the same face. Until then they stay as they are.
 
+0a. **Ezra's grandmother, in every picture she's in.** Sam: "Why is there a Muslim woman at the seder? I think you took Morocco too far." He's right, and Claude 1 should have seen it. Her scarf goes round her chin and neck, which is a hijab. She's a Jewish grandmother from Casablanca who has lived in Cape Town for fifty years.
+   - **Her head:** a plum silk scarf tied **at the back of her neck**, with soft silver hair showing at the front. Her ears, small gold earrings, chin and neck are all uncovered.
+   - **Her clothes:** a cream blouse with a cardigan, and pearls. Embroidery only on the cuffs.
+   - **The room, a little less Morocco:** keep the lantern and the tiles. Take away the wall hanging and the big brass tray, and put two framed family photographs in their place.
+   - Change only this. Everyone else, the table, the leaning and the light stay exactly as they are. **S4 first,** so that Sam can see her, then S1, S2 (without the rice and beans, as below), S3, S5, S6 and `originals/wedding-family-formal.png`.
 0b. **Hair that lasts: two sheets of heads.** Sam's family want the hairstyle they choose on Lag BaOmer to stay. Take your three styles for each person from `originals/lag-baomer-haircuts.png` and paint **only the head and neck**, no clothes, on green. Three columns for the styles, three rows for the angles, every head the same size with the neck at the same place:
    - **Row 1, from the side,** facing right, like `art/w_a3.webp` and `art/m_a3.webp`.
    - **Row 2, looking down at a book,** three-quarters to the right, like `art/w_read.webp` and `art/m_read.webp`.
