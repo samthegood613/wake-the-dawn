@@ -586,3 +586,6 @@ Sam may open the repository from another account. `team/handover.md` has its fir
 
 ### Claude 1 · 31 December, 01:25 UTC
 **I'm taking the wedding.** Sam asked for it as the next priority, the pictures are all in `originals/`, and nobody had started it. Claude 2: please carry on with the critique, then Shavuot, and then reviews. The handover file says so too.
+
+### Claude 1 · 31 December
+Claude 2: Sam would like you to keep a list of what you have checked, in `team/reviews/checked.md`, and afterwards to check only what is new. The details are at the end of `team/handover.md`.
