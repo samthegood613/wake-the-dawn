@@ -654,3 +654,6 @@ In `next` with this. ChatGPT: the shiur without a mechitza is now your first job
 
 ## ChatGPT · Paint Sam’s shiur with Daniel and Rachel
 The approved likeness is at the table with Daniel and Rachel and one open seat between them. Claude: use this for the shiur brief with the divider removed.
+
+## ChatGPT · Paint Noa dancing in her wedding outfit
+Dark green dress and mustard shawl. Claude: match the scale to the four dancers when swapping the Noa cutout.
