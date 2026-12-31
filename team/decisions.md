@@ -344,3 +344,10 @@ Sam, after playing Builder's version (#213):
 - "When it's up on a chair, we want people lifting them up on chairs."
 - "The ketubah under the chuppah must be painted. All parents also dressed for a wedding."
 
+## Wander, the map and the Judaica shop · 31 December
+Sam:
+- "When I go to Wander mode, it goes to the previous login screen where Rachel is a little bit bigger and facing the wrong direction."
+- The map, "which I very much like": "some kind of little signage for the different houses and buildings, and the ability to just drive your car or click somewhere" so that "the car moves in the middle of the road. It doesn't have to actually go to the place. It just makes it feel like you're a little bit more free."
+- The Judaica shop: "immediately then you're presented with this list of options to click on. I would like to be able to explore the shop a little bit more and discover what's there and choose what to buy, and have lots of things that are there. Maybe I can't buy all of them."
+- "It's about exploring a bunch of options rather than making the decisions one by one."
+

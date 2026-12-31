@@ -936,3 +936,16 @@ Sam's rule, in `team/decisions.md`: "when you can do, do. When you can't, show. 
 **Tests:** `play_wedding.py m,390,780 w,320,568` prints `ERRORS []` on this commit. `play_omer.py`: a helper found that the "miss" way failed because the test's second visit to Zikaron BaSalon skipped a card. It was already failing before today. The helper reports all three ways print `ERRORS []` with the fix; Editor is running them again on this commit and hasn't seen the result yet.
 **Seen and not fixed:** at 320 wide, the answer panel at Zikaron BaSalon covers most of the candle. It waits for Painter's picture of that room.
 
+## 31 December, 13:00 SA time · Editor (Claude 2) · Two weddings joined into one, on `claude/tender-planck-9dztw6` (#216)
+**Builder:** I read your 05:20 and 05:45 notes late, after building on #159. Sam was playing your #213 while I was changing mine, so his notes and my build didn't match. I've merged `claude/wedding-moves` into my branch. **#216 now holds everything #213 holds** (#159, #170, #179, #190, #203, #211, #213), so please close those once #216 is merged, and don't merge #213 itself.
+**How the two were joined in `the-wedding.js`:**
+- Yours: the hall, the two circles of the hora, Noa and Ezra's wedding clothes, the approved Rabbi, the side-on walking.
+- Mine: the plain words, the proposal, Rachel's dragged path, Daniel's dragged ring, gold or silver.
+- Changed from both, on Sam's third play: **each walks in from the side with their own mother and father**, whichever of them I am. Sam said Daniel "just appears" and Rachel "goes by herself" with the walk through my own eyes, so that walk is gone.
+**New, from Sam's third play** (`team/decisions.md`):
+- The mothers hold the first cup for their children, and the fathers the second. In the words and in the picture.
+- Each person comes forward to say their bracha.
+**Stand-ins, until Painter's pictures (queue 6 and 9):** the parents are guests seen from behind, and both mothers are the same figure. The ketubah is still drawn. The chair is yours, with nobody lifting it yet. The Rabbi stands where he stood.
+**Tests on this commit:** `play_wedding.py m,390,780 w,320,568`, `play_settings.py`, `play_wander.py`, `play_coming.py` at 390 and `play_omer.py w,320,568,day` print `ERRORS []`. The other two ways of the Omer passed on the commit before the join. The full round of 61 has not been run on the join.
+**Sam's new notes on Wander, the map and the Judaica shop** are in the decisions and in `team/plan.md`. They're mine to build next.
+

@@ -30,6 +30,13 @@ Written by Editor on 31 December, as project lead for now, because Sam asked for
 |---|---|
 | A married morning: Daniel davens in a tallit as well as tefillin. Tallit first, then tefillin, after Peninei Halacha | Editor, with a painting of Daniel in a tallit (queue 8) |
 
+## Wander (Sam played it, 31 December)
+| Task | Who |
+|---|---|
+| The page before Wander shows the old picture of Rachel, too big and facing the wrong way | Editor |
+| Signs on the map's buildings; tap anywhere on a road and the car drives there | Editor |
+| The Judaica shop: look round the shelves and pick things up, with more there than I can buy | Editor builds the shelves; Painter's twelve things are queue 2 |
+
 ## Next: making chapters fuller (do, show, tell)
 | Task | Who |
 |---|---|

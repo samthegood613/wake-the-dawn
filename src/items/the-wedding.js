@@ -49,8 +49,9 @@ const circlesW=who=>kept(()=>new Promise(f=>{const my=run,g=$('#brw'),bk=$('#bkw
  const tm=setInterval(()=>{if(my!==run)return stop();if(who==='w'&&++idle===330){const b=$('#panel [data-ci]');if(b)b.style.display=''}if(Math.abs(go)>.004){const d=Math.sign(go)*Math.min(Math.abs(go),who==='m'?.045:.075);go-=d;move(d)}},30);
  panel(`<p class="und" role="status"></p>${who==='w'?'<button class="btn" data-ci>Take a few steps</button>':'<button class="btn" data-sm>Smile at her</button>'}`,0);document.body.className='pan sh';{const b=$('#panel [data-ci]');if(b)b.style.display='none'}say();shulFit();draw(0);
  on('[data-ci]',()=>{A.step();go=Math.min(1.6,Math.max(0,go)+.8)});on('[data-sm]',()=>{A.tone(784,.2,.06);A.tone(988,.25,.05,.1);g.classList.remove('glw');void g.getBBox();g.classList.add('glw')})}));
+const PARW={m:[5,2],w:[9,4]},SAYW=[0,0,7,3,8,0,10];
 /* the seven brachot. The first two go to one person, so six people are honoured */
-const sevenW=()=>kept(()=>new Promise(f=>{let i=0;const draw=()=>{const[w,he,tr,en]=SEVEN[i];cap('');panel(`<div class="page wdp"><small>${w}</small><p class="he">${he}</p><p class="tl">${tr}</p><p class="tr">${en}</p></div><button class="btn" data-am>Amen</button>`,0);document.body.className='pan sh';shulFit();on('[data-am]',()=>{$$('#lmw .lw')[i].classList.add('on');A.tone([392,440,494,523,587,659,784][i],.6,.1);i++;if(i<7)return draw();$('#panel').innerHTML='';f('7')})};draw()}));
+const sevenW=()=>kept(()=>new Promise(f=>{let i=0;const draw=()=>{const[w,he,tr,en]=SEVEN[i];cap('');{const e=$('#svw');if(e)e.innerHTML=i<2?'':`<g class="svi">${shadeW(628,978,40)}${i===5?figW('ez1',628,978,352,1):guestW('m',SAYW[i],628,978,348)}</g>`;if(i>1)A.step()}panel(`<div class="page wdp"><small>${w}</small><p class="he">${he}</p><p class="tl">${tr}</p><p class="tr">${en}</p></div><button class="btn" data-am>Amen</button>`,0);document.body.className='pan sh';shulFit();on('[data-am]',()=>{$$('#lmw .lw')[i].classList.add('on');A.tone([392,440,494,523,587,659,784][i],.6,.1);i++;if(i<7)return draw();$('#panel').innerHTML='';f('7')})};draw()}));
 
 function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==='w',o={fl:'r',ring:0};let q;
  const next=async(fn,ms=650)=>{$('#fade').style.opacity=1;await wait(rewinding()?0:ms);if(gone())return;$('#panel').innerHTML='';cap('');fn();$('#fade').style.opacity=0;await wait(rewinding()?0:300)},
@@ -113,7 +114,7 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
 
  /* ---- to the chuppah ---- */
  /* each comes in from the side with their own mother and father, the way they're painted, so nobody slides */
- const comes=async(who,x0,x1)=>{const T=rewinding()?1:3600,t0=performance.now(),N=who==='m'?['wd_mw','wd_m']:['wd_wv'],H=who==='m'?385:372;put('wkw',`<ellipse cy="-3" rx="${who==='m'?40:58}" ry="8" fill="#1b2a12" opacity=".34"/>`+guestW('w',5,who==='m'?-92:-104,2,H-22)+guestW('m',2,who==='m'?92:104,2,H-8)+N.map((n,i)=>`<g data-f="${i}"${i?' style="display:none"':''}>${figW(n,0,0,H,0)}</g>`).join(''));let k=-1;
+ const comes=async(who,x0,x1)=>{const T=rewinding()?1:3600,t0=performance.now(),N=who==='m'?['wd_mw','wd_m']:['wd_wv'],H=who==='m'?385:372;put('wkw',`<ellipse cy="-3" rx="${who==='m'?40:58}" ry="8" fill="#1b2a12" opacity=".34"/>`+guestW('w',PARW[who][0],who==='m'?-92:-104,2,H-22)+guestW('m',PARW[who][1],who==='m'?92:104,2,H-8)+N.map((n,i)=>`<g data-f="${i}"${i?' style="display:none"':''}>${figW(n,0,0,H,0)}</g>`).join(''));let k=-1;
    while(!gone()){const p=Math.min(1,(performance.now()-t0)/T),st=p*11,j=Math.floor(st),g=$('#wkw');if(!g)return;g.setAttribute('transform',`translate(${(x0+(x1-x0)*p).toFixed(1)} ${(935-Math.abs(Math.sin(st*Math.PI))*4).toFixed(1)}) rotate(${who==='w'?(Math.sin(st*Math.PI)*.7).toFixed(2):0})`);if(j!==k){k=j;A.step();if(N[1])$$('#wkw [data-f]').forEach(e=>e.style.display=+e.dataset.f===(p>=1?1:j%2)?'':'none')}if(p>=1)break;await wait(16)}};
  await next(()=>{garden(1015,'<g id="wkw"></g>',{z:[450,740,860]})});if(gone())return;
  await under(W?'His mother and father walk him to the chuppah.':'My mother and father walk me to the chuppah.','Ezra and three friends from shul hold the four poles.',[['ok',W?'Watch him come':'Start walking',1]]);if(gone())return;$('#panel').innerHTML='';await comes('m',790,520);if(gone())return;
@@ -123,8 +124,8 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
  await circlesW(S.who);if(gone())return;
 
  /* ---- the ring ---- */
- await next(()=>garden(1032,pair(),{lamps:7,z:[450,740,700]}),350);if(gone())return;
- await under(W?'I stand on his right. The Rabbi says two brachot over a cup of wine.':'She stands on my right. The Rabbi says two brachot over a cup of wine.','We each take a sip.',[['ok','Amen',1]]);if(gone())return;A.good(2);
+ await next(()=>garden(1032,guestW('w',PARW.m[0],604,928,338)+pair(1,guestW('w',PARW.w[0],292,948,345)),{lamps:7,z:[450,740,700]}),350);if(gone())return;
+ await under(W?'I stand on his right. The Rabbi says two brachot over a cup of wine.':'She stands on my right. The Rabbi says two brachot over a cup of wine.',W?'My mother holds the cup for me to sip, and his mother holds it for him.':'My mother holds the cup for me to sip, and her mother holds it for her.',[['ok','Amen',1]]);if(gone())return;A.good(2);
  const FG={thumb:[2,118,58,110,'The thumb'],index:[48,18,52,160,'The forefinger'],mid:[98,0,48,160,'The middle finger'],ring:[146,14,48,160,'The ring finger'],pinky:[194,60,52,130,'The little finger']};
  await next(()=>{S.t=1035;easel(900,1350,450,`<g opacity=".9" style="filter:blur(7px)">${pic('chup',-450,-800,1800,2700)}</g><rect width="900" height="1350" fill="#fff6e6" opacity=".28"/><g transform="translate(170 250) scale(2)">${pic('hR',0,0,283,460)}<g id="rnw"></g><g id="hnw"><g id="rgd"></g></g>${W?Object.entries(FG).map(([k,[x,y,w,h,t]])=>TP(k,x,y,w,h,t).replace(/<circle.*?\/>/,'')).join(''):''}</g>`);Z=[450,700,1000];shulFit()},350);if(gone())return;
  {const why={thumb:'Not the thumb.',mid:'One finger over.',ring:'Many people wear it there afterwards. Under the chuppah it goes on another finger.',pinky:'It would fall off!'};let c='He’s holding the ring. Which finger do I hold out?',s='Tap a finger.';
@@ -145,12 +146,12 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
  put('rnw',ringOn);A.tone(1318,.9,.09);A.tone(1976,1.1,.05,.12);await okay(W?'The ring is on my finger, and two witnesses saw it.':'I’ve put the ring on her finger, and two witnesses saw it.','That’s the moment that makes it a marriage.','Look up');if(gone())return;
 
  /* ---- the ketubah, and the seven brachot ---- */
- await next(()=>garden(1040,pair(1,`<g id="ktw" class="${W?'':'mine'}"><rect x="425" y="730" width="54" height="70" rx="4" fill="#fffaf0" stroke="#8a4a3a" stroke-width="5"/><path d="M437 748h30M437 760h30M437 772h30" stroke="#6b6070" stroke-width="3"/></g>`,'rb_read'),{lamps:0,z:[450,740,700]}),350);if(gone())return;
+ await next(()=>garden(1040,pair(1,`<g id="ktw" class="${W?'':'mine'}"><rect x="425" y="730" width="54" height="70" rx="4" fill="#fffaf0" stroke="#8a4a3a" stroke-width="5"/><path d="M437 748h30M437 760h30M437 772h30" stroke="#6b6070" stroke-width="3"/></g><g id="svw"></g>`,'rb_read'),{lamps:0,z:[450,740,700]}),350);if(gone())return;
  if(W){q=await under('The Rabbi reads the ketubah aloud, and Daniel gives it to me. It’s mine.','Who shall keep it safe while we dance?',[['mum','My mom'],['noa','Noa']]);if(gone())return;await under(q==='mum'?'Mom puts it in her bag, and keeps the bag on her lap.':'Noa: “I’ll keep it with me all evening.”','',[['ok','Thank you',1]])}
  else await under('The Rabbi reads the ketubah aloud. It’s what I’ve promised her, so it belongs to her.','',[['ok','Give it to Rachel',1]]);
  if(gone())return;A.page();$('#ktw')?.classList.add('gn');await wait(500);if(gone())return;
- await under('Now a second cup of wine, and seven brachot.','We’ve asked six people to say them.',[['ok','Listen',1]]);if(gone())return;await sevenW();if(gone())return;
- await under(W?'Daniel drinks, and then he gives me the cup.':'I drink, and then I give Rachel the cup.',W?'The first time, my mother gave it to me. Now we’re married.':'The first time, her mother gave it to her. Now we’re married.',[['ok','L’chaim',1]]);if(gone())return;
+ await under('Now a second cup of wine, and seven brachot.','We’ve asked six people to say them. Each one comes forward.',[['ok','Listen',1]]);if(gone())return;await sevenW();if(gone())return;
+ {const e=$('#svw');if(e)e.innerHTML=guestW('m',PARW.m[1],610,950,350)+guestW('m',PARW.w[1],292,950,350)}await under(W?'This time our fathers hold the cup. Mine holds it for me, and his holds it for him.':'This time our fathers hold the cup. Mine holds it for me, and hers holds it for her.','The first cup came from our mothers. Now we’re married.',[['ok','L’chaim',1]]);if(gone())return;
 
  /* ---- the glass ---- */
  const fall=()=>petalsW(o.fl);
