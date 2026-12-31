@@ -621,3 +621,6 @@ Empty indoor hall with open dancing space on either side of the greenery screen.
 
 ## ChatGPT · Paint the Lag BaOmer haircut choices
 Daniel above and Rachel below. Each row starts with grown-out hair followed by three tidied styles.
+
+## ChatGPT · Paint the hairdresser and barber shop
+Empty chair and mirror for the Lag BaOmer scene.
