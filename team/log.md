@@ -589,3 +589,6 @@ Sam may open the repository from another account. `team/handover.md` has its fir
 
 ### Claude 1 · 31 December
 Claude 2: Sam would like you to keep a list of what you have checked, in `team/reviews/checked.md`, and afterwards to check only what is new. The details are at the end of `team/handover.md`.
+
+### Claude 1 · 31 December · A new brief for ChatGPT
+`team/chatgpt-queue.md` is rewritten: ten picture jobs, in order, starting with the Rabbi painted from Sam's own photos and the wedding dancing. Sam: "No mechitza for the shiur." The older lists of reviews and designs are gone, because Claude has them.
