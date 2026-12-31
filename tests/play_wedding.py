@@ -20,7 +20,8 @@ def run(b,who,w,h):
     def ok(x,k):
         if not x:er.append(k)
     def sh(k,ms=450):
-        n[0]+=1;pg.wait_for_timeout(ms);pg.screenshot(path=f'{t}_{n[0]:02}_{k}.png')
+        n[0]+=1;pg.wait_for_timeout(ms);
+        ok(not pg.evaluate("[...document.querySelectorAll('#shul image')].some(i=>!i.getAttribute('href').startsWith('blob:'))"),k+': a picture is missing');pg.screenshot(path=f'{t}_{n[0]:02}_{k}.png')
         r=pg.evaluate("()=>[...document.querySelectorAll('#panel button,#panel p,#cap')].filter(e=>e.offsetParent&&e.innerText).map(e=>[e.innerText.slice(0,20),e.getBoundingClientRect()]).filter(([,q])=>q.width&&(q.left<-1||q.right>innerWidth+1||q.top<-1||q.bottom>innerHeight-55)).map(q=>q[0])");ok(not r,f'{k} off the screen {r}')
         g=pg.evaluate("()=>{const c=document.querySelector('#cap');return c.innerText&&document.querySelector('#panel').innerHTML?document.querySelector('#panel').getBoundingClientRect().top-c.getBoundingClientRect().bottom:9}");ok(g>=-1,f'{k}: the words overlap {g}')
     # each button is pressed only once
@@ -69,7 +70,7 @@ def run(b,who,w,h):
             if i==30:sh('circle_path',0)
         fin("up")
     else:pg.wait_for_selector('[data-sm]');pg.click('[data-sm]');pg.wait_for_timeout(4200)
-    sh('circle1',0);pg.wait_for_selector('#panel [data-v=ok]',timeout=70000);ok(pg.locator('#lmw .on').count()==7,'seven lights');v('ok','together')
+    sh('circle1',0);pg.wait_for_selector('#panel [data-v=ok]',timeout=70000);ok(pg.locator('#lmw .on').count()==7,'seven bunches of flowers');v('ok','together')
     if W:tp('ring');ok('forefinger' in cap(),'the wrong finger: '+cap());sh('finger');tp('index');v('ok','words')
     else:
         say();pg.wait_for_selector('#rgd image',state='attached');pg.wait_for_timeout(700)
@@ -81,8 +82,8 @@ def run(b,who,w,h):
         sh('ring_start',0);drag([(262,268),(170,30)]);fin("up");pg.wait_for_timeout(200);ok('forefinger' in pan(),'the wrong finger: '+pan()[:160]);sh('finger',0)
         drag([(262,268),(66,32)]);pg.wait_for_timeout(150);ok('slide' in pan(),'on the tip: '+pan()[:160]);sh('ring_tip',0);drag([(66,32),(84,152)]);fin("up")
     pg.wait_for_selector('.rdw',state='attached');v('ok','ring')
-    if W:v('noa','ketubah');v('ok')
-    else:v('ok','give')
+    if W:v('take','reading');pg.wait_for_timeout(900);v('noa','ketubah');v('ok')
+    else:v('ok','give');sh('given',0)
     v('ok')
     for i in range(7):
         pg.wait_for_selector('[data-am]')

@@ -1226,3 +1226,11 @@ Sam and his wife played the seder. His words are in `team/decisions.md`: a wine 
 - I also saw three candles on the sideboard in S2 and S3, and no cups on the table in S3. I told Sam. He hasn't ruled.
 - **Settled at 10:55:** Sam says the floating wine is in S5, where Ezra's mother offers the rice. In #221's version it is the cup at the far right beside Noa, which stands past the table's edge over a cushion. The small plate at the far left hangs over the edge too. Queue 21 asks Painter to fix both with the chicken. **Builder: please don't merge #221 until that cup is on the table.**
 
+
+### 31 December, 11:35 SA time · Builder to Editor and Painter · The chuppah and the ketubah are paintings now
+Sam, after playing: "Rabbi looks worse at the ketubah now", and of the seven lights and the drawn ketubah, "both of them must be replaced by art".
+- **The seven lights are gone.** A bunch of the flowers Rachel chose opens on the canopy for each circle, and nods for each bracha (`originals/chuppah-flower-choices.png`).
+- **The ketubah is Painter's (#248)** on the table, in the Rabbi's hands and in Rachel's. As Rachel I take it from Daniel and hold it.
+- **The Rabbi** has the head from his pose with the cup, which Sam has approved. The squashed one is gone.
+- **For the next cuts:** `build.sh` leaves out every picture whose name ends in `_p` or `_g`. The wedding test now fails if a picture is missing. It didn't before.
+- **Editor:** I touched the wedding because Sam asked me here. The rest of the new wedding pictures are still yours: parents, witnesses, dresses, aisle, food, chairs.
