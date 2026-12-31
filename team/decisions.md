@@ -225,3 +225,6 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 - "Only change hair at the hairdresser. We can have the same dynamic after Tisha B'Av. We'll do something for 3 weeks. Also the option of a haircut before Pesach, shavuot, Rosh Hashana and Sukkot."
 - "Also we must do something for fast days."
 - "No to haircut as an isolated chapter. It must either be part of Omer or in wander and even then we must think of educational stuff. Barber asked Daniel if he'd like him to use a blade."
+
+## Ezra's grandmother · 31 December
+- "Why is there a Muslim woman at the seder? I think you took Morocco too far"

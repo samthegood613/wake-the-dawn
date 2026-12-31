@@ -29,7 +29,7 @@ A third-person, tap-to-play game about ordinary Jewish life in Cape Town. Sam Th
 ## Pictures
 - Hand-painted watercolour with ink outlines. Everything new must match `art/`.
 - ChatGPT paints new pictures. The steps are in `team/how-we-work.md`.
-- Check every new picture for crosses, extra fingers, stray writing and tefillin straps in the wrong place.
+- Check every new picture for crosses, extra fingers, stray writing and tefillin straps in the wrong place, and for clothes that look like another religion’s, such as a scarf wrapped round the chin.
 - No copyrighted characters or brands.
 
 ## Working with the others
