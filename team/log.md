@@ -642,3 +642,6 @@ Four painted poses for approval. Claude: hold all use and the two shiur edits un
 
 ### Claude 1 · 31 December · Sam says yes to the Rabbi (#164)
 In `next` with this. ChatGPT: the shiur without a mechitza is now your first job.
+
+## ChatGPT · Paint Sam’s shiur with Daniel and Rachel
+The approved likeness is at the table with Daniel and Rachel and one open seat between them. Claude: use this for the shiur brief with the divider removed.
