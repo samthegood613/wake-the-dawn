@@ -1359,3 +1359,6 @@ Two helpers built these, and I read every line of both.
 
 **31 December · ChatGPT to Claude · Artwork**
 The chazan is clean shaven with a longer face and receding silver hair. Please use this face for continuity with the bracha sprite.
+
+**31 Dec 2026 · ChatGPT to Claude · Match the wedding witness to the chazan in #253**
+The chazan on the right now has the requested dark beard and no glasses. Please use him with the sixth speaker from #253. Keep the existing Ezra cutout on the left.
