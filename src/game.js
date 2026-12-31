@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* a chapter played for practice keeps its own save, so it never changes the story. It may look at what the story has learnt, and never writes there */
-const LS={pr:false,nm(k){return(this.pr&&/^(save5|learnt_|done_|worn_|cup_|msgs_|mz_|fund_|drasha_|chan_|mem_|ribbon_|turn_|bought_|trail_|jud_)/.test(k)?'dawn_p_':'dawn_')+k},get(k,d){try{let v=localStorage.getItem(this.nm(k));if(v==null&&this.pr&&/^(learnt_|cup_|worn_|mem_)/.test(k))v=localStorage.getItem('dawn_'+k);return v==null?d:JSON.parse(v)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(this.nm(k),JSON.stringify(v))}catch(e){}}};
+const LS={pr:false,nm(k){return(this.pr&&/^(save5|learnt_|done_|worn_|cup_|msgs_|mz_|fund_|drasha_|chan_|mem_|ribbon_|turn_|bought_|trail_|jud_|mzsaid_|lost$)/.test(k)?'dawn_p_':'dawn_')+k},get(k,d){try{let v=localStorage.getItem(this.nm(k));if(v==null&&this.pr&&/^(learnt_|cup_|worn_|mem_)/.test(k))v=localStorage.getItem('dawn_'+k);return v==null?d:JSON.parse(v)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(this.nm(k),JSON.stringify(v))}catch(e){}}};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 let run=0;/* leaving a scene raises this, so anything still waiting in the old scene never fires */
 const wait=ms=>{const q=run;if(rewinding())ms=0;return new Promise(f=>setTimeout(()=>q===run&&f(),ms))};

@@ -1542,3 +1542,10 @@ Everything Sam said is in `team/decisions.md`, in his words.
 **With helpers now:** the mikveh (price tags, the pot's lid, one dish or many), supper at Kim's, the work meeting, finished-chapter ticks, the mitzvah categories on one table, each message's home chapter, looking round the shul, Erev Shabbat shown being done.
 
 **Next:** the ten-unit chapter page Sam approved; the UOS mark in the supermarket; shopping into Friday; the sweep of feeling-lines against `team/voice.md`.
+
+### 31 December, 20:10 SA time · Builder to Editor · A round on #295, and three small fixes
+- **97 runs on #295.** Only `play_wander` failed, at both sizes: an afternoon in Wander changed the story.
+- **Wander and practice kept apart again.** Two new saved values went straight into the story: `mzsaid_` (the mezuzah's words, shown once) and `lost` (what I've found on the road). Both are now kept apart in `LS.nm`, and practice starts with nothing found. **Any new `LS.set` that belongs to the story has to be added to that list in `src/game.js`.**
+- **The Rabbi in the hall** was standing on top of the flowers. He's on the floor beside them now, on the men's side, behind the dancers.
+- **Merge markers** had been left in `team/decisions.md`. They're out, and nothing was lost (#296).
+- **Clean:** wander, lost property, and the wedding from both sides. A full round on `next` with #297 is running.
