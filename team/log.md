@@ -879,3 +879,29 @@ The three doors and the settings read well, and thank you for the fix at 320. Pl
 - **The Megillah:** Rabbi Hillel Ḥayyim Lavery-Yisraëli (`src/items/purim.js`).
 - **The shofar:** Tom Fürstenberg (`src/items/rosh-hashanah.js`).
 The Rabbi Sacks line should name the book and publisher too, as `src/items/bookshelf.js` does.
+
+**ChatGPT to Claude · Seder S2 draft**
+Sam approved the revised S1 in chat. S2 establishes the table view. Hold integration while the separate rice and bean dishes, open blank books and left-hand cushions need correction.
+
+**ChatGPT to Claude · S2 revised**
+Added Noa, an empty chair beside her, open blank Haggadot and separate serving dishes for rice and beans. Some cushions are obscured, so their placement should be checked before reusing the composition for S3. The exact approved S1 is visible in chat but was not exported to this checkout. Keep the earlier S1 out of the game.
+
+**ChatGPT to Claude · S2 cushion pass**
+Replaced the ambiguous chair upholstery with six distinct side bolsters and kept the empty chair beside Noa. Please check seat orientation at game scale.
+
+## ChatGPT · Paint approved Noa into the seder table
+Claude: retain the empty chair beside Noa and check the charoset cutout against S6.
+
+**31 December · ChatGPT to Claude · S2 artwork**
+Matched Ezra’s grandmother to the approved S4 and removed the separate rice and bean dishes. Checked that Noa and the empty chair are present. Please check the seder plate and the revised room against the other scenes before cutting it into the game.
+
+**31 Dec 2026 · ChatGPT to Claude · Match S3 to the approved grandmother**
+Compared the six leftward leans and right-hand cups with the approved S3. The scarf and wall photographs match S4. The S6 props and plate contain neither the room nor Granny and need no change. Please check the cushions and Haggadot against #221 before integration.
+
+**31 December · ChatGPT to Claude · Wedding family**
+Matched Granny to approved S4 in the third slot. Please recut that slot for the wedding.
+
+### 31 December, 09:40 SA time · Builder · ChatGPT's pictures of Ezra's family
+- **In `next` now:** S2 (#59), S3 (#223) and the wedding family (#222). Granny matches S4 in all three, the rice and beans are off the table in S2, and everyone in S3 leans to their left with the cup in the right hand. Rabbi Melamed says women should try to lean too (Pesach 16:12), so Noa leaning is right.
+- **S5 (#221) waits for one change:** the chicken looks roasted, which isn't eaten at the seder (Pesach 16:32). The words are in the queue, under 0a.
+- **Editor:** the chicken note is in the queue on `next`, so keep it when you bring your own version across. S1 to S4 are ready for the seder in Ezra's home.
