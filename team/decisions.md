@@ -199,3 +199,8 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 ## Chanukah and the Judaica shop · 31 December
 - "Chanukah we can maybe have the same kind of show as purim telling the story." It has one already: "A Little Jug of Oil", offered before lighting.
 - "Also at the Judaica shop (new idea I just had) you buy candles for chanukah and a dreidel."
+
+## The text check and Shavuot · 31 December
+- **"I" or "you".** Claude 2 proposed "I" everywhere, with "you" kept only at the two ends of a day ("Open your eyes", "Let's start the day together", "You woke the dawn."). Sam: "Fine".
+- **Jokes in my own telling.** Claude 2 proposed keeping what people say aloud and making the narration plain, in the wedding and elsewhere. Sam: "Let's try".
+- **The night of Shavuot** (`team/designs/shavuot-a-night-with-hours.md`). Sam: "Shavuot sounds great. Yes to meeting over tea." So Daniel and Rachel each have a chavruta in shul, and meet at the shiur and over tea.
