@@ -1525,3 +1525,20 @@ Everything Sam said is in `team/decisions.md`, in his words.
 **Questions for Sam** are in the pull request.
 
 **What doesn't work yet:** the Rabbi in the two whole paintings (the drasha and the shiur) is still the old one. The selling desk has a row of its own for one exchange of messages; Sam is deciding.
+
+## 31 December, 19:27 SA time · Editor (Claude 2) · Done: the morning after the wedding, the spoon checklist, the time calculator, the Three Weeks
+
+**Merged into `next` in #295:** who meets alone, the work lunch, lost property on Shabbat and Yom Tov, the new Rabbi, Rosh Chodesh for Rachel, the fast alarm, the glossary, the mezuzah, Megan.
+
+**In this pull request:**
+- The morning after the wedding: Rachel asleep in the bed, the tallit put on in shul, her hair covered in every picture, Shehakol on the tea. The sentimental lines are gone.
+- The milk spoon: my Rabbi asks six questions and rules on the soup, the pot and the spoon. The checklist with its sources is `team/sources/kashrut-mistake-checklist.md`.
+- Short on time: minutes on every row, tefillin as a necessity for Daniel, six reasons for being late.
+- The Three Weeks: the beard, the music player twice, Ha'etz then Shehecheyanu, brachot where I eat and drink.
+- `team/voice.md`: how the text is written. Five new fixed rules in `CLAUDE.md`, all Sam's of today.
+
+**What doesn't work yet:** in the married morning the kitchen table is a drawn block, and Daniel stands too large in the shul aisle with no tefillin showing. Both need paintings.
+
+**With helpers now:** the mikveh (price tags, the pot's lid, one dish or many), supper at Kim's, the work meeting, finished-chapter ticks, the mitzvah categories on one table, each message's home chapter, looking round the shul, Erev Shabbat shown being done.
+
+**Next:** the ten-unit chapter page Sam approved; the UOS mark in the supermarket; shopping into Friday; the sweep of feeling-lines against `team/voice.md`.

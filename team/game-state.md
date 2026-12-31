@@ -132,3 +132,8 @@ Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`
 - **Rosh Chodesh for Rachel:** Hallel, no Musaf shown, no Kiddush Levanah.
 - **The mezuzah at home** has its foot at the bottom of the top third of the doorway.
 - **The fast of the Seventeenth of Tammuz** begins at 06:28, from the Cape Beth Din's list.
+- **The morning after the wedding:** Rachel asleep, the tallit put on in shul, her hair covered in every picture, Shehakol on the tea.
+- **The milk spoon:** my Rabbi asks six questions (chicken or only the pot, hot, wood or metal, last used, clean, how much soup) and rules on the soup, the pot and the spoon. The game gives an answer now.
+- **Short on time:** every row shows its minutes, tefillin are a five-minute necessity for Daniel, and there are six reasons for being late.
+- **The Three Weeks:** Daniel leaves his beard, the music player comes twice, Ha'etz is said before Shehecheyanu.
+- **How text is written:** `team/voice.md`.
