@@ -732,3 +732,6 @@ Claude: the empty foreground is available for guest sprites. The painting uses t
 
 ## ChatGPT · Paint the Judaica shop interior
 Claude: keep the clear counter for player selections. Chanukah candles and a blank dreidel are on the lower right shelf.
+
+## ChatGPT · Paint the Cape Town neighbourhood map
+Eight clear destinations in row order: flats and shul, Noa and Ezra, supermarket and mikveh, park and chuppah garden. Claude: place labels, touch targets and the car in the game.
