@@ -455,3 +455,15 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - "Yes to returning lost property. Make a thing about it, put a notice up at shul, hashavat aveida."
 - Of the other ideas (honouring parents, Tefillat haderech, zimun, shaatnez, family purity): "many should be brought into the game at some point - elsewhere if not here."
 
+## Imma, lost property on the map, and the tea · 31 December 2026, evening
+- "When you're speaking to mom on the phone you should call her Imma. Also there should be little phone pictures for all of them."
+- Lost property: "something that shows up on the map when I'm travelling in one of the missions. a few different items... somebody's passport or a child's favorite toy". "Each time the procedure is the same, that you arrive, you come to shul, and you put it up on the lost property board at shul with your phone number, you report what it was, someone gets hold of you, and you arrange collection for delivery."
+- "Don't get overly caught up in the siman. This is not about the mitzvah. This is just about teaching that there is a mitzvah of lost property, and this is what you do when you find lost property."
+- The wait after meat: the player chooses. "My family custom is to wait 3 hours, 5 hours, or 6 hours, and he's going to choose it accordingly. He or she".
+- "I'm happy with Rabbi Melamed's figures on the amount of flour."
+- "We're going to say Borei Nefashot after cheesecake, because it's a thin base. But we're not going to say anything after tea because you sipped it".
+- "We're not going to say a bracha on the parrot."
+- The sea and the mountain: "maybe this comes up at Sheva Brachot, that one of the guests has come from overseas, and maybe it's Uncle Norman, and we discuss him saying the bracha on the sea or the mountain."
+- A minor fast: "you choose the night before, whether you wake up early for breakfast that next day. If yes, then you set the alarm for earlier."
+- Yichud between Daniel and Noa: they are good friends, and it needn't be spelt out, but it must not be "a glaring issue that we are not paying attention to". How is still being talked through.
+
