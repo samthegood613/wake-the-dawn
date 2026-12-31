@@ -40,6 +40,26 @@ def run(b,who,W,H):
     def reply(t,why=None):
         pg.wait_for_selector(f'#panel [data-r]:has-text("{t}")');press(f'#panel [data-r]:has-text("{t}")')
         if why:has(why,'phone '+t)
+    # what I'm saying, by the name at the top of the page
+    def bless(*names):
+        for name in names:
+            try:pg.wait_for_function('t=>(document.querySelector("#panel h2")||{}).textContent?.startsWith(t)&&!!document.querySelector("#panel .lines")',arg=name,timeout=15000)
+            except Exception:E.append(f'no {name}: {pan()}')
+            i=0
+            while True:
+                h=pg.query_selector('#panel .lines') and pg.inner_text('#panel h2')
+                if not h or not h.startswith(name):break
+                i+=1;sh('bless',True);press('#panel [data-n]')
+    def fits():
+        bad=pg.evaluate("()=>{const a=document.querySelector('#panel .app'),d=document.querySelector('#panel .dev').getBoundingClientRect(),h=document.querySelector('#hud').getBoundingClientRect();return[a.scrollHeight-a.clientHeight,d.top<h.bottom-8,d.bottom>innerHeight-80]}")
+        if bad[0]>2 or bad[1] or bad[2]:E.append(f'music player does not fit {bad}')
+    def music(wrongs,right,fine,rav=False):
+        pg.wait_for_selector('#panel [data-m=none]');sh('music',True);fits()
+        if rav:
+            press('#panel [data-m=rav]');reply('Which music','Peninei Halacha');pg.wait_for_selector('#panel [data-r=x]',state='visible');pg.wait_for_timeout(1600);sh('rabbi',True);press('#panel [data-r=x]')
+        for k,why in wrongs:
+            press(f'#panel [data-m={k}]');has(why,'music '+k);sh('music_wrong',True);fits()
+        press(f'#panel [data-m={right}]');has(fine,'music right');sh('music_right',True);fits();press('#panel [data-m=x]')
     def done(shot):
         pg.wait_for_selector('#panel [data-r=x]',state='visible',timeout=30000);sh(shot);press('#panel [data-r=x]')
     def it(k):press(f'#panel [data-it={k}]')
@@ -73,12 +93,13 @@ def run(b,who,W,H):
     wrong('temple','three weeks later');wrong('tab','set for the breaking','wall')
     nxt('breached')
     see('five');sh('today');wrong('five','That’s Tisha B’Av','food');nxt('wash_morning');nxt('mincha');see('modim');sh('aneinu');wrong('modim','Shema Koleinu','shema')
-    see('sun');sh('evening');wrong('sun','until the stars','stars');nxt('stars')
+    see('sun');sh('evening');wrong('sun','until the stars','stars');nxt('supper_water');bless('Shehakol');nxt('water')
     # 3 and 4 the phone
     nxt('buzz');reply('What time','until after Tisha');reply('sad music','festive night');sh('concert_no');reply('Coffee');done('concert')
+    nxt('music_home');music([('dance','from the start')],'classical' if m else 'sad','until Rosh Chodesh' if m else 'all through',True)
     nxt('buzz2')
     if m:reply('I need it','from 17 Tammuz');reply('quick tidy','still a haircut');reply('After Tisha');done('haircut')
-    else:reply('dance class','dance classes');reply('up loud','turned down');reply('Music down');done('class')
+    else:reply('dance class','dance classes');reply('up loud','turned down');reply('Quiet music');done('class')
     nxt('after_phone')
     if not m:nxt();reply('I need it','from 17 Tammuz');reply('Just a trim','still a haircut');reply('After Tisha');done('haircut_w')
     nxt();reply('I can','until the end of Tammuz');reply('won’t dance','joy of a mitzvah');reply('love to come');done('wedding')
@@ -90,7 +111,9 @@ def run(b,who,W,H):
         drag((220,385),(600,330))
     else:v('keep')
     nxt('fridge');see('wear');sh('jersey');wrong('wear','that waits','save' if m else 'socks');nxt('bought')
-    nxt('shabbat_guava');say('sheh');nxt('tasted')
+    if m:
+        see('trim');sh('beard');wrong('trim','trimming the beard the same way');sh('beard_why');v('leave');nxt('beard_left')
+    nxt('shabbat_guava');bless('Borei Pri Ha’etz','Shehecheyanu');nxt('tasted')
     if m:see('today');sh('wear_today');v('today');say('sheh_j');nxt('jersey_on')
     # 6 before Av
     nxt('av_eve');pg.wait_for_selector('#panel [data-it=wash]')
@@ -101,10 +124,12 @@ def run(b,who,W,H):
         if pg.query_selector('#panel [data-v=worn]'):E.append('a worn top she never got ready')
         v('floor')
     nxt('dressed')
+    nxt('music_nine');music([('classical','waits from Rosh Chodesh'),('dance','since the Three Weeks')],'sad' if m else 'none','even in the Nine' if m else 'nothing that has to wait')
     # 7 supper
     pg.wait_for_selector('#panel [data-it=fish]')
-    for k in ['chicken','spud','grape','fish','beer']:it(k)
-    sh('supper_wrong');go();has('chicken is meat','meat');go();has('taken the taste','potatoes');go();has('counts as wine','grape');go();nxt('supper')
+    for k in ['chicken','spud','grape','fish','beer']+([] if m else ['pasta']):it(k)
+    sh('supper_wrong');go();has('chicken is meat','meat');go();has('taken the taste','potatoes');go();has('counts as wine','grape');go();nxt('sit')
+    bless(*([] if m else ['Borei Minei Mezonot'])+['Shehakol']);nxt('supper');bless(*([] if m else ['Al Hamichyah'])+['Borei Nefashot'])
     # 8 washing and swimming
     pg.wait_for_selector('#panel input');sh('shower_hot');press('#panel [data-go]');has('hot shower is a pleasure','hot')
     def slide(x):pg.wait_for_selector('#panel input');pg.eval_on_selector('#panel input',f"e=>{{e.value={x};e.dispatchEvent(new Event('input'))}}")
