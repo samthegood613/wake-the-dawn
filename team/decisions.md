@@ -513,3 +513,9 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 
 ## More from the list of ideas · 31 December 2026, night
 - "No to honouring parents. Yes to Tefillat HaDerech. Yes to Zimun as part of Shabbat. Sometimes we'll have 3 men at the meal and do the zimun and sometimes we don't."
+- Zimun: sometimes there are three men at the meal and we do it, and sometimes we "don't and won't".
+- "Yes to Shaatnez but I will have to figure that out. Maybe as Daniel when you're shopping for a suit for your wedding you choose from different options and read the labels and one with wool and linen is definitely no good, and one with wool only or linen only still needs to be checked. Polyester only probably doesn't."
+- "No to family purity except that sometimes they're in one bed and sometimes in two. It's just there in the design, not commented upon."
+- "Yes to Chol Hamoed, yes to Yizkor. No to Shiva, no to visiting the sick. Yes to the Chanukah show and other Chanukah items."
+- The glossary's meanings: "Look in my Herzlia lexicon files which will help you."
+- The contact's name: "Mom".
