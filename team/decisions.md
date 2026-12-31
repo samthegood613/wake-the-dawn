@@ -307,3 +307,14 @@ Sam:
 - "The quippy has come back in all the dialogue and it doesn't work."
 - "Proposal scene is undercooked. They are facing away from one another. He should go down on one knee and give a ring."
 
+## The Omer, played as Rachel, and a rule for everything · 31 December
+Sam:
+- **The rule.** "You fall a lot into the trap of telling only when there should be a lot more showing and also doing. So here's the rule, when you can do, do. When you can't, show. When you can't, tell. Let's take longer and make it more full with mechanics, choices, visuals and animation rather than just ticking boxes."
+- "Love the interactions. Could be a little more complete, like with Josh, saying you'd like to daven for his dad, what's his Hebrew name?"
+- "If you meet his dad, go over and meet during the bonfire."
+- "I went to Ezra's shul for Yom HaAtzmaut. Obviously can't sit next to Ezra, there's a mechitza."
+- "Shul should be decorated with Israeli flags. You said people are in blue and white, put them in blue and white. And give the baby a flag."
+- "Check that Rabbi Melamed is happy with her saying a bracha lechatchila." Editor looked: Peninei Halacha, Zemanim 2:9. An Ashkenazi woman may count with a bracha if she knows she can keep the count going, and knows to go on without a bracha if she misses a day. So Rachel's bracha stands.
+- **Zikaron BaSalon.** "You also have your funny candle. Illustrate it properly with Noa and a few friends and show painted versions of the story. Maybe Noa is showing us a book that we're using."
+- **The voice of the dialogue.** "Maybe go for heartfelt instead of quippy. Lovely and warm, not maudlin."
+

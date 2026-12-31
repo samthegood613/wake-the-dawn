@@ -39,4 +39,9 @@ The seder, the map, the Judaica shop, the kiddush table, the covers, the people 
    - **g. Food, each a small separate thing:** a plate of sushi, a small plate of savoury pastries, a glass of juice; and for sheva brachot a bowl of soup, a plate of chicken with rice, a challah, a glass of wine.
    - **h. The sheva brachot table** in the flat, seen from one end, with six guests seated. One is Uncle Norman: about sixty, a suit, a suitcase beside his chair.
    - **i. Walking to the chuppah, seen from behind.** They walk away from us up the aisle, and the paintings we have face us, so Sam saw them walk backwards. Daniel from behind in his wedding suit, and Rachel from behind in her dress and veil, each in two walking steps. The same for a mother and a father.
+7. **The Omer, after Sam played it.** From Editor.
+   - **a. Zikaron BaSalon at Noa's.** Night, her living room, one memorial candle in a glass on a low table. Noa and five friends sit close together on the couch and the floor. Noa holds a large book open towards us. Quiet faces, nobody smiling. Portrait, 900 by 1350, like `art/nr_open.webp`.
+   - **b. Three pages of that book,** each a painting on a cream page, in our hand, from no photograph: a small boy in a 1940s coat with a teddy bear tucked inside it; the bear alone, with a head made of different cloth from its body; the bear in a glass case in a museum. No writing on any page.
+   - **c. Yom HaAtzmaut in shul.** Strings of Israeli flags to hang across `art/shul3.webp`, on green. And a baby in a parent's arms holding a small flag, seen from behind like the people in `originals/shul-seated-backs.png`.
+   - **d. A memorial candle** in a small glass, lit, on green.
 

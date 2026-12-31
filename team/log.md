@@ -879,3 +879,14 @@ Sam played it from both sides. His words are in `team/decisions.md`.
 **Not built yet:** gold or silver, a hora that circles, food with a bracha in the yichud room and at sheva brachot, choosing a dress, and the music. "Siman tov umazal tov" needs a recording or someone who can hear.
 **Tests:** `play_wedding.py` prints `ERRORS []` at 390 on Daniel's side after these changes, and at both sizes before the animation changes.
 
+## 31 December, 09:20 SA time · Editor (Claude 2) · The Omer after Sam played it, and his rule
+Sam's rule, in `team/decisions.md`: "when you can do, do. When you can't, show. When you can't, tell." And for the voice: "heartfelt instead of quippy. Lovely and warm, not maudlin."
+**Changed in the Omer:**
+- If I ask Josh whether everything is all right, I ask his father's Hebrew name and choose the bracha of the Amidah to say it in. Refa'einu is right; the first and last brachot explain themselves. Peninei Halacha, Prayer 17:11.
+- At the bonfire I can go over and meet his father.
+- At shul on Yom HaAtzmaut Rachel sits next to Leah, on her side of the mechitza.
+- The candle at Zikaron BaSalon is the painted one.
+- Rachel's bracha on the count stands: Peninei Halacha, Zemanim 2:9.
+**Waits for Painter** (item 7 in the queue): Zikaron BaSalon with Noa, friends and a book, three painted pages of the story, flags for the shul, the baby with a flag, a memorial candle.
+**Tests, honestly:** `play_omer.py` is running on these changes and I haven't seen its result. `play_wedding.py` passes on Daniel's side. On Rachel's side it stopped at the seven circles because the test tapped faster than the slower circles turn; I've changed the test's wait and haven't re-run it yet. PR #216 is not merged.
+

@@ -53,9 +53,9 @@ def run(b,who,w,h):
         for _ in range(9):
             q=pg.query_selector('#panel [data-ci]')
             if not q:break
-            q.dispatch_event('click');pg.wait_for_timeout(1250)
+            q.dispatch_event('click');pg.wait_for_timeout(3300)
     else:pg.wait_for_selector('[data-sm]');pg.click('[data-sm]');pg.wait_for_timeout(4200)
-    sh('circle1',0);pg.wait_for_selector('#panel [data-v=ok]',timeout=30000);ok(pg.locator('#lmw .on').count()==7,'seven lights');v('ok','together')
+    sh('circle1',0);pg.wait_for_selector('#panel [data-v=ok]',timeout=70000);ok(pg.locator('#lmw .on').count()==7,'seven lights');v('ok','together')
     tp('ring');ok('forefinger' in cap(),'the wrong finger: '+cap());sh('finger');tp('index')
     if W:v('ok','words')
     else:say()
