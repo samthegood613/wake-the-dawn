@@ -8,7 +8,7 @@ YEAR.kip={n:'Yom Kippur',s:'From saying sorry to the last shofar',b:'Shulchan Ar
  {h:'The day before',t:['It’s a mitzvah to eat, and we give tzedakah.','“For wrongs between a person and another, Yom Kippur does not atone until he has made peace with the other.”']},
  {h:'Five services',t:['Ma’ariv with Kol Nidrei, then Shacharit, Mussaf, Minchah and Ne’ilah.','Ne’ilah means the closing of the gates. We say it as the sun sets, and it ends with one blast of the shofar.']}],go:kippur};
 THUMB.kip=()=>`<img src="${IMG.ark}" alt="" style="object-position:50% 34%">`;
-{const m=MONTHS.find(q=>q[0]==='Tishrei')[2];m.splice(m.indexOf('Yom Kippur and Sukkot'),1,'kip','Sukkot')}
+{const m=MONTHS.find(q=>q[0]==='Tishrei')[2];m.splice(m.indexOf('Yom Kippur and Sukkot'),1,'kip','suk')}
 const KIPB=[B1,K1,['לְהַדְלִיק נֵר שֶׁל יוֹם הַכִּפּוּרִים','lehadlik ner shel yom hakippurim','to light the candle of Yom Kippur.']],
  PAGE5=(he,en,src)=>`<div class="page mz5" style="--c:#59636f"><p class="he">${he}</p><p class="tr">${en}</p>${src?`<p class="tr" style="opacity:.7;font-size:.86em">${src}</p>`:''}</div>`;
 /* a page of the machzor, for as long as I like */
