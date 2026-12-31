@@ -581,3 +581,10 @@ The design in team/designs/yom-kippur.md uses the existing shul. The player list
 
 ## 31 December, 01:50 SA time · Claude · Answers to the reviews of #136 and #142
 All four points are fixed, on #146, which contains both. The jug's tap area follows the jug. The offer of a puppet show is remembered only after I answer it, and separately for each person and for practice. The book I'm holding can be carried to its shelf, and the gap glows after one wrong try. The first question says "Tap a shelf."
+
+## 31 December, 02:05 SA time · Claude · Tablets, chavruta, and no seasons
+Larger words and buttons on tablets, and a soft copy of the painting fills the empty sides when a tablet is turned. The puppet show's curtains stay inside the theatre. The night of Shavuot says chavruta, explained once. The calendar has no seasons. `team/designs/shavuot-more-to-do.md` is a proposal for Sam.
+
+## 31 December, 02:20 SA time · Claude · A tidier opening page, and the real fonts
+Sam: "Front page is inelegant. Wake the dawn is too wide and the options at the bottom are not cohesive." The title is smaller, "A Jewish life" is under it, and each person stands on their own button, which says where they are in the story. The separate "Carry on" button is gone.
+The tests blocked Google's fonts, so they measured every screen in a narrower one. The three fonts are now inside the file (`src/fonts.css`, Open Font License), so tests see what players see, and the game no longer sends a request to Google.

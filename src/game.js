@@ -351,9 +351,12 @@ async function leave(){busy=true;cap('');await mezuzah();$('#fade').style.opacit
 /* one painted place at a time. Each has one thing to do, and nowhere to wander */
 const TP=(g,x,y,w,h,n)=>`<g class="tp" data-g="${g}" tabindex="0" role="button" aria-label="${n}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#0000"/><circle cx="${x+w/2}" cy="${y+h/2}" r="${h>400?12:9}" fill="#fff" stroke="#ffffff66" stroke-width="8"/></g>`;
 const view=(k,cx,inner)=>easel(...META[k],cx,`<image href="${IMG[k]}" width="${META[k][0]}" height="${META[k][1]}"/>`+inner);
+const bigScreen=()=>vw>=700&&vh>=700;
+/* on a wide screen, a soft copy of the painting fills what the painting doesn't reach */
+function sides(){const h=$('#shul'),i=h.querySelector('svg image'),b=h.querySelector('.bdp');if(b)b.remove();if(vw<=vh||!i||(+i.getAttribute('width')||0)<600)return;h.insertAdjacentHTML('afterbegin',`<img class="bdp" alt="" src="${i.getAttribute('href')}">`)}
 function easel(W,H0,cx,inner){Z=null;mode='shul';busy=false;tx=null;document.body.className='pan sh';$('#shul').style.display='block';$('#stage').style.visibility='hidden';
  $('#shul').innerHTML=`<svg viewBox="0 0 ${W} ${H0}">${inner}</svg>`;const sv=$('#shul svg');
- shulFit=()=>{if(Z)return closer(W,H0,sv);const room=vh-165,s=H0>W&&vw>vh?room/H0:Math.max(room/H0,vw/W),x=W*s<vw?(vw-W*s)/2:Math.min(0,Math.max(vw-W*s,vw/2-cx*s));sv.style.cssText=`width:${W*s}px;height:${H0*s}px;left:${x}px;top:${Math.min(0,room-H0*s)}px`};shulFit();$('#clk').textContent=clock()}
+ shulFit=()=>{sides();if(Z)return closer(W,H0,sv);const room=vh-(bigScreen()?210:165),s=H0>W&&vw>vh?room/H0:Math.max(room/H0,vw/W),x=W*s<vw?(vw-W*s)/2:Math.min(0,Math.max(vw-W*s,vw/2-cx*s));sv.style.cssText=`width:${W*s}px;height:${H0*s}px;left:${x}px;top:${Math.min(0,room-H0*s)}px`};shulFit();$('#clk').textContent=clock()}
 function scene(k,cx,inner,c,sub,skip){view(k,cx,inner);cap(c,S.day===1?sub:'');
  return new Promise(f=>{$$('#shul .tp').forEach(e=>{e.onclick=()=>f(e.dataset.g);e.onkeydown=q=>q.key==='Enter'&&f(e.dataset.g)});$('#panel').innerHTML=`<button class="btn alt" data-g2>${skip}</button>`;on('[data-g2]',()=>f('skip'))})}
 /* out of the front door, into the car, along the road, through the doors of the shul */
@@ -445,7 +448,7 @@ function shulInner(w,out=''){let n=0;
   return `<g ${me?'id="you"':'class="cg"'} clip-path="url(#row${r})">${xs.map((x,i)=>`<g style="--d:${me?0:(n++*.13%.42).toFixed(2)}s">${G(`translate(${q==='m'?x:1024-x} ${(fl-feet*s).toFixed(1)}) scale(${s.toFixed(3)})`,back(q,me?(q==='m'?0:3):[1,2,q==='m'?3:0,1,2][(r+i*2)%5],me?out:''))}</g>`).join('')}</g>`}).join('');
  return `<defs>${ROWS.map((q,r)=>`<clipPath id="row${r}"><path d="M0 0H1024V${q[0]}H0Z"/></clipPath>`).join('')}</defs><image href="${IMG.shul2}" width="1024" height="1536"/><g id="cong">${side(w==='m'?'w':'m')}${side(w)}</g>`}
 /* the view from the back, on my own side, with the ark and the mechitza in sight. It keeps its size and only slides up when the buttons need more room */
-function shulNear(){const sv=$('#shul svg'),p=$('#panel').innerHTML?$('#panel').getBoundingClientRect():null,b=p&&p.height?p.top-8:vh-90,wide=vw>vh,s=wide?Math.max(vw*.62/1024,vh/1000):vw/600,x=wide?(vw-1024*s)/2:S.who==='m'?vw-1024*s:0;sv.style.cssText=`width:${1024*s}px;height:${1536*s}px;left:${x}px;top:${Math.min(0,b-1330*s)}px;transition:top .45s ease`}
+function shulNear(){sides();const sv=$('#shul svg'),p=$('#panel').innerHTML?$('#panel').getBoundingClientRect():null,b=p&&p.height?p.top-8:vh-90,wide=vw>vh,s=wide?Math.max(vw*.62/1024,vh/1000):vw/600,x=wide?(vw-1024*s)/2:S.who==='m'?vw-1024*s:0;sv.style.cssText=`width:${1024*s}px;height:${1536*s}px;left:${x}px;top:${Math.min(0,b-1330*s)}px;transition:top .45s ease`}
 function shul(after){run++;$('#clk').textContent=clock();after=typeof after==='function'?after:null;$('#vista').style.display='none';busy=false;tx=null;shut();mode='shul';document.body.className='';A.on();$('#title').classList.remove('on');$('#shul').style.display='block';$('#stage').style.visibility='hidden';const w=S.who,rowA=[0,1,2,3,4,0,1];
  $('#shul').innerHTML=`<svg viewBox="0 0 1024 1536">${shulInner(w,F().out||'')}</svg>`;
  const sv=$('#shul svg');Z=null;shulFit=shulNear;shulFit();
@@ -474,9 +477,9 @@ function title(){LS.pr=false;run++;mode='title';busy=false;tx=null;shut();cap(''
  const w=S.who;S=fresh(w);S.Ls=.12;S.L=.12;lastL=-1;build();place(true);
  pickWho()}
 /* the opening page has two doors: carry on with the story, or choose any chapter (src/items/two-doors.js) */
-function pickWho(){const fig=(k,b)=>`<button data-w="${k}"><img src="${IMG[k+'_stand']}" alt=""><span>${namedW(k)}</span></button>`,l=lastWho();pickWho.fig=fig;$('#whoq').textContent='Whose story shall I follow?';$('#who').className='who';if(!$('#sky').innerHTML)$('#sky').innerHTML=`<img src="${IMG.view}" alt=""><img class="nt1" src="${IMG.view_n}" alt="">`;
- $('#who').innerHTML=fig('m')+fig('w')+(l?`<button class="btn on1" data-go><b>Carry on with ${namedW(l)}</b><small>${whatNext(l)}</small></button>`:'')+yearCard();
- $$('#who [data-w]').forEach(b=>b.onclick=()=>{A.on();A.tick();carryOn(b.dataset.w)});if(l)$('#who [data-go]').onclick=()=>{A.on();carryOn(l)};$('#who [data-yr]').onclick=()=>{A.on();A.tick();chapters()};
+function pickWho(){const fig=(k,b)=>`<button data-w="${k}"><img src="${IMG[k+'_stand']}" alt=""><span>${namedW(k)}</span></button>`,l=lastWho();pickWho.fig=fig;$('#whoq').textContent=l?'':'Whose story shall I follow?';$('#who').className='who two6';if(!$('#sky').innerHTML)$('#sky').innerHTML=`<img src="${IMG.view}" alt=""><img class="nt1" src="${IMG.view_n}" alt="">`;
+ $('#who').innerHTML=['m','w'].map(k=>`<button data-w="${k}"${k===l?' data-go':''}><img src="${IMG[k+'_stand']}" alt=""><i class="pl6${!l||k===l?' nx6':''}"><b>${namedW(k)}</b><small>${whatNext(k)}</small></i></button>`).join('')+yearCard();
+ $$('#who [data-w]').forEach(b=>b.onclick=()=>{A.on();A.tick();carryOn(b.dataset.w)});$('#who [data-yr]').onclick=()=>{A.on();A.tick();chapters()};
  $('#tonotes').style.display=notes().length?'':'none'}
 function begin(){clearHint();mode='play';document.body.className='';$('#title').classList.remove('on');$('#shul').style.display='none';$('#stage').style.visibility='';$('#lamp').style.opacity=F().lamp?1:0;lastL=-1;build();place(true)}
 function start(who,day){clearHint();S=fresh(who,day);S.Ls=.04;busy=true;$('#lids').className='';begin();cap(`${NAME()}’s home in Cape Town. ${DAY()}, early in the morning.`);wait(700).then(()=>A.bird());

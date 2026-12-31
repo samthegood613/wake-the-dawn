@@ -14,7 +14,7 @@ const ROAD6=[['The Torah','','',4,894],
  ['The Mishnah Berurah','from about 120 years ago','“The Mishnah Berurah goes through it line by line, and explains.”',612,843],
  ['Peninei Halacha','from our own time','“And this one was written in our own time. It talks about electric urns.”',798,824]];
 /* how a 900 by 1350 scene lies on this screen: its scale, where its top is, how much of its width shows, and how far down the Rabbi sits so that the words never cover him */
-const fit6=()=>{const room=vh-165,s=vw>vh?room/1350:Math.max(room/1350,vw/900),top=Math.min(0,room-1350*s);return{s,top,V:Math.min(900,vw/s),d:Math.max(130,(180-top)/s-261)}};
+const fit6=()=>{const room=vh-(bigScreen()?210:165),s=vw>vh?room/1350:Math.max(room/1350,vw/900),top=Math.min(0,room-1350*s);return{s,top,V:Math.min(900,vw/s),d:Math.max(130,((bigScreen()?222:180)-top)/s-261)}};
 function shiurAt(who,tale){run++;S=fresh(who,2);S.yr='shiur';S.tale=tale;S.pose='up';S.t=1185;F().dressed=1;busy=false;tx=null;clearHint();$('#title').classList.remove('on');$('#lids').className='open';shiur6()}
 function shiur6(){const my=++run,gone=()=>my!==run;(async()=>{let q;const k=900/1024,d6=fit6().d,
  land=i=>{const[,,,x,y]=ROAD6[i],[w,h]=META['bk6_'+i];$('#shul #bks').insertAdjacentHTML('beforeend',`<g class="lnd">${pic('bk6_'+i,450+(x*k-450)*.84,y*k-(d6>250?60:0),w*k*.84,h*k*.84)}</g>`);A.cloth();A.tone(140,.12,.12)};
