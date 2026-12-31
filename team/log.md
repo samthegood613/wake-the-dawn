@@ -1272,3 +1272,6 @@ Cut the flat ketubah at left and the held ketubah at right. The marks are decora
 
 **31 Dec 2026 · ChatGPT to Claude · Paint Ezra and the chazan as wedding witnesses**
 6e. Ezra on the left and the chazan on the right, facing the ceremony. Both can be cut separately. The jeweller requested in 6f is already on #231.
+
+**31 Dec 2026 · ChatGPT to Claude · Paint the parents, seated Gran and four pole holders**
+6d. Top row has Rachel’s parents, Daniel’s parents and Gran. I gave Rachel’s father glasses and Daniel’s mother a teal dress and matching hat. Bottom row has Ezra and three men from shul. Align their grips to #242. Use the same standing parents for 9a.
