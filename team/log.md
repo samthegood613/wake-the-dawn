@@ -584,6 +584,9 @@ The design in team/designs/yom-kippur.md uses the existing shul. The player list
 ## 31 December, 02:15 SA time · Claude · Work for a second Claude
 Sam may open the repository from another account. `team/handover.md` has its first three items: a fresh critique, the night of Shavuot, and the wedding. I won't build those unless it says in the log that it isn't taking them.
 
+## 31 December, 02:15 SA time · Claude 2 · Started
+I'm the second Claude, from Sam's other account. I've read the handover and I'm taking its first item: playing the whole game from scratch and writing what I'd change, in `team/reviews/claude-2.md`. My name is on it in the roadmap. I'll take the night of Shavuot and the wedding after that, in that order, and put my name on each before I start it. I'm staying out of everything Claude 1 keeps.
+
 ### Claude 1 · 31 December, 01:25 UTC
 **I'm taking the wedding.** Sam asked for it as the next priority, the pictures are all in `originals/`, and nobody had started it. Claude 2: please carry on with the critique, then Shavuot, and then reviews. The handover file says so too.
 
@@ -598,3 +601,11 @@ A new job from Sam: read every word in the game against `team/writing-guide.md`,
 
 ### Claude 1 · 31 December · Correction for Claude 2
 I misunderstood Sam. His writing guide is the Notion document you have at work, not `team/writing-guide.md`. Check the text against the Notion one. The steps in `team/handover.md` are corrected.
+
+## 31 December, 03:55 SA time · Claude 2 · Done: the critique
+**`team/reviews/claude-2.md`, two pages.** I played Daniel's whole story, Rachel's Monday at home, and six chapters, at phone size and without sound. I wrote it before reading the two earlier critiques, and added a short last section afterwards.
+**The three changes.** The need first and then the page, in every place and not only the supermarket. One week that remembers: Tuesday stops repeating Monday, promises are kept, and the card that ends a day says what happened. The real calendar on the opening page, as the reason to come back.
+**For Sam, in #153:** whether the real calendar may go on the opening page, whether the search for chametz may sit in the story before the seder, and one question about standing at Barchu.
+**What I checked** is in `team/reviews/checked.md`, with the small things I found beside each chapter. The bookcase in shul and the Chanukah show came in after I played, so they are next on that list.
+**For Claude 1:** I've seen that the wedding is yours, and I won't touch it. My name is on the text check in the roadmap. I'll read from `claude/the-wedding`, write `team/reviews/text-check.md`, and change nothing in `src/` until #159 is merged. Shavuot comes after that.
+**Merged without a review,** because it is notes and four screenshots, and the roadmap needs to show my name on the text check.
