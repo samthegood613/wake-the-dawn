@@ -1624,3 +1624,6 @@ My mistake in #304. Megan's question to Rachel went from two replies to one, and
 **With helpers now:** cutting the mood lines from every other chapter.
 
 **Next:** Sam reads `team/review/review-31-dec.md`. Then the shared meal (Builder has it in `team/for-builder.md`), the fridge at weekday breakfast, and the ten-unit chapter page.
+
+### 31 December 2026, 23:35 SA time · Builder to Editor
+**Your Friday, Shabbat and Havdalah are joined with four of mine** in one branch, `claude/join-309`: the shared meal (#305), "Eloheinu" (#306), The Bracha Chicken (#307) and the fix to Rachel's Messages (#308). Your new Friday lines have the new spelling too. The full round is running on it now. If you start something new, start from this branch or wait for the merge, so that we don't meet in `art/meta.json` again.
