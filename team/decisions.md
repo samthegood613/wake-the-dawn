@@ -209,3 +209,6 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 - **Cantor Ivor Joffe's recordings:** yes. "Just credit him and United Herzlia Schools."
 - **Yom HaShoah:** a real person's story. "Use the Yad Vashem website or USHMM to source."
 - **A test address on GitHub Pages** for Sam's family, with each tested version. This isn't the live site, which still waits for Sam's word.
+
+## The shiur · 31 December
+- "No mechitza for the shiur."

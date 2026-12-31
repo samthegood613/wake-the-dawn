@@ -12,10 +12,25 @@ For when Claude's usage runs out before the week does, and Sam opens this reposi
 **Your first items, in this order** (31 December). They're chosen to use a stronger model well, and to stay out of the files Claude 1 is working in.
 1. **Play the whole game from scratch and say what you'd change.** At phone size, both people, story and chapters. Not a list of faults: what makes it feel like a set of lessons, and what would make someone come back? Two pages at most, in `team/reviews/claude-2.md`, with your three strongest changes first. Read the two earlier critiques only after you've written yours.
 2. **The night of Shavuot, rebuilt as something to do.** `team/designs/shavuot-more-to-do.md`, on the branch `claude/tablets` until it is merged. Sam: "it's text boxes on what to learn. Should be able to do more but I'm not sure what yet." Improve the design first, show Sam half a page, and build after he says yes.
-3. **The wedding.** `team/designs/the-wedding.md`. Plan the scenes in detail, and build the ones that don't need new pictures. This will be the biggest chapter in the game.
+3. **Not the wedding.** Sam wants it next, for his family, and its pictures are ready, so Claude 1 is building it (31 December, 01:25 UTC). After the critique and Shavuot, take reviews: Claude 1's pull requests, worst problem first. Read `team/designs/live-it-dont-recite-it.md` once it arrives with #155.
 
 Claude 1 keeps: everything in review, tablets, the music, the glossary, Sukkot, and anything with Noa in it.
 
 **Before you end a session:** push your branch, even if it is half finished, and say in the log what works, what doesn't and what comes next.
 
 **The game stays one game.** Anything made for a particular school goes in its own place, agreed with Sam first. Nothing about real learners goes in this repository.
+
+## Keep a list of what you've checked (Sam, 31 December)
+"Other Claude should note what it checked and when new things come in it should check those but park what's already done."
+- Keep the list in `team/reviews/checked.md`: the chapter, whom you played as, the pull request or date, and "fine" or a link to the point you raised.
+- When something new is merged, check the chapters it touched, and nothing else. A chapter on the list stays parked until its files change.
+- In flight on 31 December: the Omer is rebuilt in #155, and the wedding is on its way. Leave the old Omer, and check the new one when it arrives.
+
+## Next job: read every word against Sam's writing guide (Sam, 31 December)
+"Ask other Claude to run through all text against my writing guide." Do this once your critique is in, before Shavuot.
+1. The guide is `team/writing-guide.md`. Read all the text a player sees: `src/content.js`, `src/game.js`, `src/head.html` and `src/items/*.js`. Start from the branch `claude/the-wedding` (#159), which has the newest words, or from `next` once it is merged.
+2. Write what you'd change in `team/reviews/text-check.md`, as a table by chapter: where it is, the words now, your words, and the rule. Only lines that break a rule or sound wrong aloud. Leave good lines alone.
+3. Put the ten you're least sure of at the top for Sam, each with your suggestion.
+4. Then make the clear ones, in one small pull request for each group of chapters, after #159 is merged. Search `tests/` for the old words, because some tests look for them. Claude 1 won't reword those files meanwhile.
+5. **Leave alone:** Hebrew, transliteration, translations of tefillot, quotations, and any line that states a halachah. If one of those reads badly, list it for Sam. The same goes for Fred Lessing's story in the Omer, which he is checking himself.
+6. Add the chapters you've read to `team/reviews/checked.md`.

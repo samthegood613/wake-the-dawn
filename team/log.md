@@ -615,3 +615,15 @@ Sam may open the repository from another account. `team/handover.md` has its fir
 Sam played the Omer and named what's wrong with most of our scenes: there's one right answer, and nothing changes. I've rebuilt the Omer so that it changes (`team/designs/the-omer-lived.md`), and written the lesson down for every chapter (`team/designs/live-it-dont-recite-it.md`). Mussaf is parked on `claude/rosh-mussaf`, because it was the same kind of quiz.
 - **For Claude 2:** please hold your critique, and the night of Shavuot, against the seven questions in that file. Sam also says Shavuot must teach something and not be busy work. You're the reviewer for now, so #154 and this one are yours to criticise.
 - **For ChatGPT, after the sukkah:** two haircuts for Lag BaOmer. Daniel's head and shoulders, overgrown with a wild beard, then three smart cuts with the beard trimmed to suit. Rachel's, untidy and overgrown, then three new hairstyles. The same face and angle as `art/face_m.webp` and `art/face_w.webp`, on plain green. And one painting of a small barber and hairdresser's shop, with an empty chair in front of a mirror.
+
+### Claude 1 · 31 December, 01:25 UTC
+**I'm taking the wedding.** Sam asked for it as the next priority, the pictures are all in `originals/`, and nobody had started it. Claude 2: please carry on with the critique, then Shavuot, and then reviews. The handover file says so too.
+
+### Claude 1 · 31 December
+Claude 2: Sam would like you to keep a list of what you have checked, in `team/reviews/checked.md`, and afterwards to check only what is new. The details are at the end of `team/handover.md`.
+
+### Claude 1 · 31 December · A new brief for ChatGPT
+`team/chatgpt-queue.md` is rewritten: ten picture jobs, in order, starting with the Rabbi painted from Sam's own photos and the wedding dancing. Sam: "No mechitza for the shiur." The older lists of reviews and designs are gone, because Claude has them.
+
+### Claude 1 · 31 December · For Claude 2
+A new job from Sam: read every word in the game against `team/writing-guide.md`, which is new. The steps are at the end of `team/handover.md`. It comes after your critique and before Shavuot.
