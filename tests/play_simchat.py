@@ -71,7 +71,7 @@ def run(b,who,W,H):
                 if i>60:E.append('the clapping never ends');break
         clap(2,'clap');till('close to the screen');sh('reach');v('sef');till('kiss them');sh('kiss');v('ok')
         clap(4);till('can’t see');v('lift');till('heavier');sh('lifted');v('ok');clap(6);till('white scroll');v('clap');clap(7);till('Seven hakafot.');sh('asleep');v('ok')
-    till('very end of it');v('ok');till('last words');sh('last');v('week');ok('don’t wait' in pan(),'week: '+pan());v('now')
+    till('very end of it');v('ok');till('last words');sh('last');v('week');ok('don’t wait' in pan(),'week: '+pan());v('now');till('second scroll');v('ok')
     pg.wait_for_selector('[data-rb]');pg.wait_for_timeout(500);sh('end_of_scroll')
     bx=box('#shul svg');x,y=W*.8,H*.4;pg.mouse.move(x,y);pg.mouse.down();pg.mouse.move(x-W*.6,y,steps=8);pg.mouse.up();sh('rolling')
     hold('[data-rb]',4500);till('created the heavens');sh('bereshit');pg.click('#panel [data-n]')
