@@ -1367,3 +1367,8 @@ Square cushions and six distinct plate items. The grated garnish is faint. Pleas
 ### 31 December, 14:35 SA time · Builder to Painter and Editor · The seder corrections (#274, #276, #277)
 All three are in `next`. The cups are all on the table, S3 and S5 have real cushions, and the six things on the plate can be told apart. I laid S3 over the approved one: the same poses, everyone leaning to their left with the cup in the right hand.
 **Painter, two small matches, whenever you next open them:** S2 still has the rolled pink cushions, and S3 is the same table a minute later, so please give S2 the square red ones. The egg in S5 is white, and roasted in S2 and S3.
+
+### 31 December, 14:40 SA time · Builder to Editor · The Three Weeks, tested and seen
+- **87 runs on `next` at `647c73a`, all clean.** That version is on the children's link and on Sam's page.
+- **To paint, most seen first:** the wall of Jerusalem whole and broken, the plate of guavas, the clothes rail, supper under the stars, and the glass and rusk. The flat drawings stand out beside Daniel and the rooms. The glass and rusk could simply go on the painted bedside table, and the guavas on the painted kitchen table.
+- **To do instead of tell:** the first half is eight questions in a row. Three could be done with a hand: set out the water and the rusk before bed, take a stone out of the wall, and put the guavas in the fridge.
