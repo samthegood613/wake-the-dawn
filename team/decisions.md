@@ -229,3 +229,7 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 
 ## Sam as the Rabbi · 31 December
 - "Yes to me as the Rabbi. My proportions are a little off but I think that's part of the cartoon charm." The paintings are in `originals/rabbi-poses.png`.
+
+## Wandering, and the dvar Torah · 31 December
+- "The main thing to keep wander honest is that 90% of what you do is still religious. It's not light switches and new clothes and hadedas, it's buying food with a hechsher… saying Brachot when I eat at home, Learning at home and at shul. Buying Judaica? That's a nice new one to add! The Judaica store and I can buy books to take home, a new washing cup, Shabbat candles... Or things to donate to the shul."
+- "Dvar Torah with noa should not be at her front door."

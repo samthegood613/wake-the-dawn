@@ -48,6 +48,27 @@ A chapter on this list stays parked until its files change. "Review" means the p
 | The rooms | At some places in a room the exit labels are cut off at the left edge ("tchen", "droom") |
 | A book page | An empty caption bar stays at the top while the page is open |
 
+## The words
+Read on 31 December, every line a player sees, from `claude/the-wedding` (#159) at `7758f8c`, against Sam's writing guide. What I'd change is in `team/reviews/text-check.md`. When a chapter's words change, I read only that chapter again.
+
+| Read | Result |
+|---|---|
+| The mornings, and the card that ends a day | "You" where the rest says "I". One line about the kettle |
+| Shacharit in shul | "You" where the rest says "I" |
+| Tefillin, breakfast, the two foods, the milk spoon, the phone and its messages | Fine |
+| Noa's mezuzot, new dishes, the dvar Torah, tea with Noa | Fine. One opening line of a dvar Torah is for Sam |
+| The supermarket, my own shopping, the meeting at work, selling my desk | Fine |
+| The bookshelf, the two shiurim, Short on time | A wrong heading when a book closes. One "you". The only long dashes in the game. Two of the Rabbi's lines are for Sam |
+| A visit to shul and its bookcase | Fine. One opening line is for Sam |
+| Rosh Hashanah, Yom Kippur | One closing line. A spelling and two translations are for Sam |
+| Chanukah, the search for chametz, the three puppet shows | Fine. One joke in the Pesach show is for Sam |
+| Purim | Fine. Two lines of halachah read heavily, and are for Sam |
+| A seder with friends | Two lines on the last card. "Bentch" is never explained |
+| The Omer, as rebuilt | Three lines are for Sam. Fred Lessing's story read and not judged |
+| The night of Shavuot | Fine. It says chavruta. Two sayings have no source named |
+| The wedding | Five jokes in my own telling are for Sam. What people say aloud is fine |
+| The chapter list, the luach, the clothes, the page's description | Fine, but the description a search shows is out of date |
+
 ## Not played yet
 Rachel's Tuesday and her errands. The year's chapters as Daniel. A visit to shul. Chanukah's other nights. Anything with the sound on.
 
