@@ -564,3 +564,4 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - "Add different brachot for whether it's one or many items." (toivelling)
 - "In the mikveh level, the pot is floating in the water before I remove the sticker. The sticker should be more clearly a price tag, with writing and or barcode."
 - "For the pot, the lid needs to come off. Do a proper illustration of me toivelling it so that someone can see how to actually do it."
+- "A lot of these chapters are too granular and speak to what we've dealt with already, that chapters should be more substantial. Work on what else can and should be grouped together as a unit."
