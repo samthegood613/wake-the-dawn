@@ -209,3 +209,10 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 - **Cantor Ivor Joffe's recordings:** yes. "Just credit him and United Herzlia Schools."
 - **Yom HaShoah:** a real person's story. "Use the Yad Vashem website or USHMM to source."
 - **A test address on GitHub Pages** for Sam's family, with each tested version. This isn't the live site, which still waits for Sam's word.
+
+## The wedding, the flat and the Rabbi · 31 December
+- "Next real priority for the kids is the wedding, they're desperate to see that."
+- "Give the dude a pocket square, draw on my fashion style."
+- "I'm thinking to make myself the Rabbi, for the wedding as well as the teaching. I think it's less a vanity and more a signature, like Rabbi alkabetz and lecha dodi." His photos aren't in this repository, because it is public. He gives them to the painter himself.
+- "Should Daniel and Rachel have different apartments? For continuity and story yes, but for practicality and familiarity no. Maybe when they get married we change the furniture?" Suggested: the same flat for both, a few things of their own in it, and new furniture after the wedding.
+- "Other Claude should note what it checked and when new things come in it should check those but park what's already done."

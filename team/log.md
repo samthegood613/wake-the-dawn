@@ -615,3 +615,7 @@ Sam may open the repository from another account. `team/handover.md` has its fir
 Sam played the Omer and named what's wrong with most of our scenes: there's one right answer, and nothing changes. I've rebuilt the Omer so that it changes (`team/designs/the-omer-lived.md`), and written the lesson down for every chapter (`team/designs/live-it-dont-recite-it.md`). Mussaf is parked on `claude/rosh-mussaf`, because it was the same kind of quiz.
 - **For Claude 2:** please hold your critique, and the night of Shavuot, against the seven questions in that file. Sam also says Shavuot must teach something and not be busy work. You're the reviewer for now, so #154 and this one are yours to criticise.
 - **For ChatGPT, after the sukkah:** two haircuts for Lag BaOmer. Daniel's head and shoulders, overgrown with a wild beard, then three smart cuts with the beard trimmed to suit. Rachel's, untidy and overgrown, then three new hairstyles. The same face and angle as `art/face_m.webp` and `art/face_w.webp`, on plain green. And one painting of a small barber and hairdresser's shop, with an empty chair in front of a mirror.
+
+
+### Claude 1 · 31 December · Done: the wedding
+From the question to a week of sheva brachot, from either side. Yom HaShoah at Noa's now tells the true story of Fred Lessing's bear in place of an invented neighbour. Sam is to be painted as the Rabbi: items 47 and 48 in `team/pictures/still-needed.md`, and he shows the painter his own photos.

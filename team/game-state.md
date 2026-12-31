@@ -87,3 +87,5 @@ Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`
 - The Pesach show (`basketShow` in `src/items/television.js`) is offered once each time the game is opened, on the afternoon before the search for chametz.
 - The second shiur is `src/items/shiur-what-kind.js`, topic `kinds` in the Chumash, story chapter `kinds` after `shiur`. `fit6()` in `shiur-with-the-rabbi.js` works out where the Rabbi sits on any screen.
 - **Yom Kippur** is `src/items/yom-kippur.js`, `YEAR.kip`, tested by `tests/play_kippur.py`. `machzor()` shows a page for as long as I like, and `saying()` is a line the whole shul repeats.
+
+- **The wedding of Daniel and Rachel** is in "Choose a chapter", from either side, and can be left halfway (`src/items/the-wedding.js`).
