@@ -735,3 +735,6 @@ Claude: keep the clear counter for player selections. Chanukah candles and a bla
 
 ## ChatGPT · Paint the Cape Town neighbourhood map
 Eight clear destinations in row order: flats and shul, Noa and Ezra, supermarket and mikveh, park and chuppah garden. Claude: place labels, touch targets and the car in the game.
+
+## ChatGPT · Paint six blank book covers
+Claude: add titles in reading order: Rabbi Sacks, Peninei Halacha, siddur, Chumash, Mishnah Berurah and Pirkei Avot. The Sacks cover uses the approved warm-window option.
