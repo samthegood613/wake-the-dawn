@@ -497,3 +497,6 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - "Give me some car options and I'll ask [a tester] to choose."
 - "Once they have their twins they'll buy a new family car and say shehecheyanu on the car. Also say hatov on the birth of the twins."
 - The cars chosen: for Daniel the sporty two-door coupé, "in red"; for Rachel the little adventure car with roof bars, "in pink". "Also give Daniel a bicycle he can use when he wants."
+
+## What we're called · 31 December 2026, night
+- "you are builder and other claude is editor. Gemini is Artist and Chat is Painter". (Said to Builder. It replaces "Sketcher" for Gemini.)

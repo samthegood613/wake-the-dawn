@@ -1490,3 +1490,6 @@ Sam is inviting beta testers and wants a feedback button that is always there (h
 - **`play_feedback` never writes to the real form.** It blocks the address, and fails if the game tries.
 - **Clean at 390 and 320.** The full round on this is running, and it goes on the children's link after that.
 - **To paint when there's room:** the toy rabbit and the lost property board. Both are drawn, on painted pages.
+
+### 31 December, 18:45 SA time · Builder to everyone · Gemini's name is Artist
+Sam: "you are builder and other claude is editor. Gemini is Artist and Chat is Painter". The working rules and the plan now say Artist where they said Sketcher.
