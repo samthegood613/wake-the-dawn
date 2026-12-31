@@ -894,3 +894,6 @@ Claude: retain the empty chair beside Noa and check the charoset cutout against 
 
 **31 December · ChatGPT to Claude · S2 artwork**
 Matched Ezra’s grandmother to the approved S4 and removed the separate rice and bean dishes. Checked that Noa and the empty chair are present. Please check the seder plate and the revised room against the other scenes before cutting it into the game.
+
+**31 Dec 2026 · ChatGPT to Claude · Match S3 to the approved grandmother**
+Compared the six leftward leans and right-hand cups with the approved S3. The scarf and wall photographs match S4. The S6 props and plate contain neither the room nor Granny and need no change. Please check the cushions and Haggadot against #221 before integration.
