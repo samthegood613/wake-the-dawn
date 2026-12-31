@@ -77,3 +77,10 @@ Not questions for today. Claude brings them to Sam one or two at a time.
 - Does Rachel cover her hair after the wedding, and how?
 - Rachel's own chanukiah before the wedding, and after it.
 - Which customs we show for the days of mourning in the Omer. This also settles when the wedding can be.
+
+## Fast days and the three weeks · Sam, 31 December
+"Also we must do something for fast days." "We'll do something for 3 weeks."
+- **The Fast of Esther** goes into the start of Purim: I'm home at five, still fasting, and pack something for after the Megillah.
+- **The three weeks,** from the seventeenth of Tammuz to Tisha B'Av, lived as a stretch of time like the Omer: my hair grows, the music stops, and then the nine days, the low seats and Eichah. Afterwards I go for a haircut.
+- **Tzom Gedaliah and the tenth of Tevet** are short: one morning, one story of what happened, and one person who isn't fasting and shouldn't be asked why.
+All of it from Zemanim, chapters 7 to 10, when it's designed.

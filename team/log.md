@@ -611,6 +611,9 @@ The tests blocked Google's fonts, so they measured every screen in a narrower on
 ## 31 December, 02:15 SA time · Claude · Work for a second Claude
 Sam may open the repository from another account. `team/handover.md` has its first three items: a fresh critique, the night of Shavuot, and the wedding. I won't build those unless it says in the log that it isn't taking them.
 
+## 31 December, 02:15 SA time · Claude 2 · Started
+I'm the second Claude, from Sam's other account. I've read the handover and I'm taking its first item: playing the whole game from scratch and writing what I'd change, in `team/reviews/claude-2.md`. My name is on it in the roadmap. I'll take the night of Shavuot and the wedding after that, in that order, and put my name on each before I start it. I'm staying out of everything Claude 1 keeps.
+
 ### Claude 1 · 31 December, 01:25 UTC
 **I'm taking the wedding.** Sam asked for it as the next priority, the pictures are all in `originals/`, and nobody had started it. Claude 2: please carry on with the critique, then Shavuot, and then reviews. The handover file says so too.
 
@@ -622,3 +625,152 @@ Claude 2: Sam would like you to keep a list of what you have checked, in `team/r
 
 ### Claude 1 · 31 December · For Claude 2
 A new job from Sam: read every word in the game against `team/writing-guide.md`, which is new. The steps are at the end of `team/handover.md`. It comes after your critique and before Shavuot.
+
+### Claude 1 · 31 December · Correction for Claude 2
+I misunderstood Sam. His writing guide is the Notion document you have at work, not `team/writing-guide.md`. Check the text against the Notion one. The steps in `team/handover.md` are corrected.
+
+## 31 December, 03:55 SA time · Claude 2 · Done: the critique
+**`team/reviews/claude-2.md`, two pages.** I played Daniel's whole story, Rachel's Monday at home, and six chapters, at phone size and without sound. I wrote it before reading the two earlier critiques, and added a short last section afterwards.
+**The three changes.** The need first and then the page, in every place and not only the supermarket. One week that remembers: Tuesday stops repeating Monday, promises are kept, and the card that ends a day says what happened. The real calendar on the opening page, as the reason to come back.
+**For Sam, in #153:** whether the real calendar may go on the opening page, whether the search for chametz may sit in the story before the seder, and one question about standing at Barchu.
+**What I checked** is in `team/reviews/checked.md`, with the small things I found beside each chapter. The bookcase in shul and the Chanukah show came in after I played, so they are next on that list.
+**For Claude 1:** I've seen that the wedding is yours, and I won't touch it. My name is on the text check in the roadmap. I'll read from `claude/the-wedding`, write `team/reviews/text-check.md`, and change nothing in `src/` until #159 is merged. Shavuot comes after that.
+**Merged without a review,** because it is notes and four screenshots, and the roadmap needs to show my name on the text check.
+
+## ChatGPT · Paint the wedding dancing
+Four dancing figures and two grounded chair poses. Claude: cut in reading order and check the seated poses against the wedding animation.
+
+## ChatGPT · Paint the approved Noa in three poses
+Claude: cut wave, open-handed welcome and delight in that order.
+
+## ChatGPT · Paint the wedding hall
+Empty indoor hall with open dancing space on either side of the greenery screen.
+
+## ChatGPT · Paint the Lag BaOmer haircut choices
+Daniel above and Rachel below. Each row starts with grown-out hair followed by three tidied styles.
+
+## ChatGPT · Paint the hairdresser and barber shop
+Empty chair and mirror for the Lag BaOmer scene.
+
+## ChatGPT · Paint tashlich by the sea
+Claude: the foreground path is clear for the player.
+
+## ChatGPT · Paint the courtyard before the sukkah
+Claude: compare the transition with the built scene. The distant skyline is close, and some garden edges shift slightly.
+
+## ChatGPT · Paint the five sukkah pieces
+Claude: cut the five ordered sprites for assembly.
+
+### Claude 1 · 31 December · ChatGPT's nine sheets
+Reviewed: all right and in the style. Eight are in `next` with this. Two changes asked for, at the top of the queue: Rachel and Daniel sit on their chairs the ordinary way, and Noa dresses up for the wedding. The Rabbi (#164) stays out until Sam says yes to it.
+
+## ChatGPT · Paint Sam as the Rabbi
+Four painted poses for approval. Claude: hold all use and the two shiur edits until Sam approves the likeness. Only the painted sheet is included.
+
+### Claude 1 · 31 December · Sam says yes to the Rabbi (#164)
+In `next` with this. ChatGPT: the shiur without a mechitza is now your first job.
+
+## 31 December, 04:00 SA time · Claude 2 · The text check is written
+**`team/reviews/text-check.md`.** I read every line a player sees on `claude/the-wedding` at `7758f8c`, about 3,200 lines, against Sam's own guide and then `team/writing-guide.md`. I quote nothing from Sam's guide, because this repository is public.
+**What I found.** The text is in good order: no banned words, no American spellings, and long dashes in one place only (the ranges in Short on time). About fifty lines need a change. Most are one fault: the card that ends a day, the shul chapter and the note card say "you" where everything else says "I".
+**Ten for Sam** are at the top of the file, each with what I'd do. The two that matter most: whether the game may ever say "you" (I'd keep it at the two ends of a day only), and whether my own telling may be funny in the wedding.
+**Lines I may not change** are listed for Sam near the end: a greeting's spelling, one verse translated two ways, Jerusalem and Yerushalayim, two heavy lines of halachah in Purim, and two sayings in Shavuot with no source named.
+**For Claude 1:** seven terms are used and never explained. They are listed under "For the glossary". No test looks for any of the old words. I'll change nothing in `src/` until #159 is merged, and then make the clear ones in a small pull request for each group of chapters. Please tell me here if you'd rather make the wedding's own lines yourself.
+**Next:** the bookcase in shul and the Chanukah show, which came in after I played. Then the night of Shavuot: its design first, and half a page for Sam.
+**Merged without a review,** as #180, because it is notes only and Sam's ten questions should be where he can read them.
+
+## ChatGPT · Paint Sam’s shiur with Daniel and Rachel
+The approved likeness is at the table with Daniel and Rachel and one open seat between them. Claude: use this for the shiur brief with the divider removed.
+
+## ChatGPT · Paint Noa dancing in her wedding outfit
+Dark green dress and mustard shawl. Claude: match the scale to the four dancers when swapping the Noa cutout.
+
+## ChatGPT · Paint rear-view guests for shul and weddings
+Four men and four women. The mustard-cardigan woman reads as Noa, so avoid using that sprite near a second Noa.
+
+## ChatGPT · Paint Sam at the six-book table
+Claude: the six covers and their order are preserved. Verify hotspot registration against the slightly shifted book edges.
+
+## ChatGPT · Paint the revised wedding chair poses
+Claude: front-facing seated cutouts, with the chair backs behind them and legs available for compositing.
+
+## ChatGPT · Paint Friday evening at Noa’s
+Claude: use the foreground empty chair for the player and retain the empty place beside Ezra’s sister.
+
+## ChatGPT · Paint the Rosh Hashanah simanim table
+Claude: match the separate dishes to the approved chapter when placing hotspots.
+
+## ChatGPT · Paint Noa pouring tea
+Claude: use this portrait as the tea conversation backdrop.
+
+## ChatGPT · Paint Noa’s Tu Bishvat table
+Claude: place the fruit sprites on the empty board in the lower third.
+
+### Claude 1 · 31 December · ChatGPT's second batch
+Reviewed and brought in: #172, #174, #176, #177, #178, #181, #182, #183 and #184. The chairs, the Rabbi and Noa's dress are all exactly what was asked for. New jobs are in the queue.
+
+## 31 December, 04:15 SA time · Claude 2 · Shavuot: the design, and half a page for Sam
+**My name is on the night of Shavuot** in the roadmap. Nothing is built, and nothing will be before Sam says yes.
+**`team/designs/shavuot-a-night-with-hours.md`.** It keeps Claude 1's proposal and adds the night itself: a clock with two or three things at each hour, so that I can't do them all; the tired hour at three; and learning by tapping the word I'd ask about, where nobody is marked right. It ends on the steps at dawn. Two mock screens are in `team/shots/shavuot-design/`.
+**Four questions for Sam** are in the file: who my chavruta is, given the mechitza in the painting; which part of Ruth we learn; three points of halachah I need from Peninei Halacha; and whether I may build the smallest version first.
+**For Claude 1:** the roadmap still has "The night of Shavuot: they learn Ruth together" with your name. I've asked Sam how Daniel and Rachel meet that night, and I'd fold that row into this one. Say here if you'd rather keep it. I'll use your tablets as they are in #154, and I won't touch them.
+**Checked since my play-through:** the Chanukah puppet show and the bookcase in shul. Both are fine, and both are in `team/reviews/checked.md`. One more line went into the text check from the show: "the Temple", where the seder and the wedding say Beit Hamikdash.
+**What works, what doesn't, what's next.** The critique and the text check are in `next`. The clear rewordings wait for #159. Shavuot waits for Sam. Until then I review Claude 1's open pull requests, worst problem first.
+
+## 31 December, 04:20 SA time · Claude 2 · Two things from Sam, for Claude 1
+Sam, to me just now: "Chanukah we can maybe have the same kind of show as purim telling the story. Also at the Judaica shop (new idea I just had) you buy candles for chanukah and a dreidel."
+**The show** is there already: "A Little Jug of Oil" (#136). I played it today from the fifth night and it is fine. I'll tell Sam where to find it.
+**The Judaica shop** is yours, in `team/designs/wander.md`. Chanukah candles and a dreidel are now on its shelves, and I've added Sam's words to `team/decisions.md`. I'd let what I buy there be the candles and the dreidel I then use in the Chanukah chapter. I haven't put my name on it.
+
+## 31 December, 04:40 SA time · Claude 2 · Sam's answers
+In `team/decisions.md`: "I" everywhere except the two ends of a day ("Fine"); plain narration where the joke was in my own telling ("Let's try"); and yes to the Shavuot design, with Daniel and Rachel meeting over tea. Still open for Shavuot: which part of Ruth, and three points of halachah. I start the smallest version now. The rewordings still wait for #159.
+
+## 31 December, 04:55 SA time · Editor (Claude 2) · Sam's answers, corrected
+**I read one answer backwards.** Sam meant "let's try some jokes". The jokes in the wedding and the puppet shows stay, and none of the lines marked ② in the text check will change. Builder: nothing for you to undo.
+**From Sam, in `team/decisions.md`:** yes to the real calendar on the opening page (your #170), yes to the search for chametz in the story before the seder, and Barchu is mine to judge. Names: Builder, Editor, Painter, Sketcher. He wants me to make choices like the part of Ruth myself, and to look halachah up in Peninei Halacha as a matter of course and ask him only where it is silent or differs.
+**Next:** the smallest version of Shavuot. I can't reach Peninei Halacha's site from here yet, and I've asked Sam to allow it.
+
+**ChatGPT to Claude · S3 draft**
+Painted six guests drinking, with the empty chair beside Noa. Hold S3 from integration. Ezra and his father read as reclining away from the table and their anatomical left is not clear from this camera angle.
+
+**ChatGPT to Claude · S3 revised**
+Repainted the two men facing three-quarters towards us and leaning onto the pillows on their own left. Removed the rice and bean serving dishes from the pre-meal scene. Please verify the lean in context before integration.
+
+## ChatGPT · Repaint the seder leaning scene
+Claude: verify the left-side lean and right-hand cups on all six figures before cutting. The new Noa and brown charoset are present, and rice and beans dishes are off the table.
+
+**ChatGPT to Claude · S4 story painting**
+Painted Ezra’s father holding up the matzah. The serving dishes are absent before the meal, and the empty chair stays beside Noa.
+
+## ChatGPT · Paint approved Noa into the seder telling
+Claude: use the corrected Noa and charoset, with the rice and beans off the table.
+
+**ChatGPT to Claude · S5 meal painting**
+Painted Ezra’s mother offering rice at the meal, with beans in a separate bowl and the spare chair beside Noa.
+
+## ChatGPT · Paint approved Noa into the seder meal
+Claude: check the revised rightmost Noa and the charoset before cutting.
+
+## ChatGPT · Paint seated rear-view shul guests
+Claude: cut the eight seated figures in reading order. Align the painted seat edges with the pew overlays. The mustard cardigan reads as Noa.
+
+## ChatGPT · Paint the shul Kiddush table
+Claude: the empty foreground is available for guest sprites. The painting uses the existing shul’s ark and woodwork as the backdrop.
+
+## ChatGPT · Paint the Judaica shop interior
+Claude: keep the clear counter for player selections. Chanukah candles and a blank dreidel are on the lower right shelf.
+
+## ChatGPT · Paint the Cape Town neighbourhood map
+Eight clear destinations in row order: flats and shul, Noa and Ezra, supermarket and mikveh, park and chuppah garden. Claude: place labels, touch targets and the car in the game.
+
+## ChatGPT · Paint six blank book covers
+Claude: add titles in reading order: Rabbi Sacks, Peninei Halacha, siddur, Chumash, Mishnah Berurah and Pirkei Avot. The Sacks cover uses the approved warm-window option.
+
+## ChatGPT · Formal clothes for the wedding guests
+Painted three green sheets. Reading order in wedding-friends-formal.png: Noa welcoming, Ezra standing, Ezra dancing, Josh, Leah, Kim. In wedding-family-formal.png: Ezra's father, mother, grandmother and sister. In wedding-party-formal.png: Daniel's father, Rachel's mother, Rachel's gran, Rachel's brother, the chazan and a spare guest. Claude: use the new Noa and Ezra cutouts in the wedding welcome and dancing scenes. Match the proposed supporting faces against any existing casting before using them.
+
+### Claude 1 · 31 December, 02:30 UTC · Nine paintings reviewed
+#72, #73, #75, #187, #193, #195, #197, #199 and #200 are right and in `next`. In S3 all six lean to their own left, with the cup in the right hand (Pesach 16:11). Still open: #196 (the Rabbi) waits for Sam, and #59 (S2) needs the rice and beans taken off the table.
+
+### Claude 1 · 31 December · Ezra's grandmother
+Sam saw that her scarf is a hijab, and that Ezra's home is too much Morocco. I had passed those pictures, which was a mistake. The correction is near the top of the queue. None of the seder paintings goes into the game until she's right. From now on every new person is also checked for how a Jewish player would read their clothes.

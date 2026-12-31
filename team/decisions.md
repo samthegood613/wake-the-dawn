@@ -192,3 +192,47 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 
 ## The shiur · 31 December
 - "No mechitza for the shiur."
+
+## Sam as the Rabbi · 31 December
+- "Yes to me as the Rabbi. My proportions are a little off but I think that's part of the cartoon charm." The paintings are in `originals/rabbi-poses.png`.
+
+## Wandering, and the dvar Torah · 31 December
+- "The main thing to keep wander honest is that 90% of what you do is still religious. It's not light switches and new clothes and hadedas, it's buying food with a hechsher… saying Brachot when I eat at home, Learning at home and at shul. Buying Judaica? That's a nice new one to add! The Judaica store and I can buy books to take home, a new washing cup, Shabbat candles... Or things to donate to the shul."
+- "Dvar Torah with noa should not be at her front door."
+
+## Kashrut and book covers · 31 December
+- "You can ask other Claude for my kashrut guide… which has got good stuff. For kashrut we can also include checking eggs when you make food."
+- "For the books we should make them look more like the actual books when we can. Rabbi Sacks is modern, maybe a watercolour image of him on the cover. Or imitating the existing cover. Same with Peninei Halacha."
+
+## Chanukah and the Judaica shop · 31 December
+- "Chanukah we can maybe have the same kind of show as purim telling the story." It has one already: "A Little Jug of Oil", offered before lighting.
+- "Also at the Judaica shop (new idea I just had) you buy candles for chanukah and a dreidel."
+
+## The text check and Shavuot · 31 December
+- **"I" or "you".** Claude 2 proposed "I" everywhere, with "you" kept only at the two ends of a day ("Open your eyes", "Let's start the day together", "You woke the dawn."). Sam: "Fine".
+- **Jokes in my own telling.** Sam: "Let's try", and then: "I meant let's try some jokes as you suggested." So the jokes in the wedding and the puppet shows stay for now, as a trial, and the wording notes treat them as the exception. Claude 2 first read this the other way round, and that reading is withdrawn.
+- **The night of Shavuot** (`team/designs/shavuot-a-night-with-hours.md`). Sam: "Shavuot sounds great. Yes to meeting over tea." So Daniel and Rachel each have a chavruta in shul, and meet at the shiur and over tea.
+- On the wedding pictures: "Something's not working here in the design or proportions. Am I insufficiently cartoony?" The Rabbi is to be redrawn as simply as Daniel, and shown to him again.
+
+## Answers to the critique, names, and who decides what · 31 December
+- **The real calendar on the opening page.** Sam: "Yes".
+- **The search for chametz in the story,** the night before the seder. Sam: "Yes".
+- **Barchu: does standing count?** Sam: "Stand and bow? Use your judgment".
+- **Names.** "Builder reader painter sketcher is good start but I want you to be more than reader." Builder is the Claude on Sam's Gmail account (Claude 1 in the log). Painter is ChatGPT. Sketcher is Gemini. Claude 2 takes "Editor" until Sam says otherwise: it plays, reads, designs and builds its own items.
+- **Ruth on the night of Shavuot:** her kindness and the gleaning. Sam: "Yes to that part of Ruth. But these kinds of decisions I want you to make yourself."
+- **Halachic questions.** "Look at peninei halacha. Again, do this as a matter of course." So a point of halachah is looked up in Peninei Halacha first, and the source is cited. Sam is asked only where it is silent, or differs from his book or an earlier ruling.
+
+## Wander, hechsherim and the Rabbi's clothes · 31 December
+- Wander: "Yes." It comes after the haircuts and Purim.
+- Real hechsherim on the packets: "Can we do cartoon versions of their logos? This will be most helpful. Ultimately that's definitely what we want."
+- The Rabbi: "For my clothes, can we make the trousers still formal but more contrasting?… Top half is great."
+- "Yes my kashrut guide has plus the actual logos. UOS will be delighted for us to use." So the real marks may go in every version, in our own watercolour style.
+
+## Hair that lasts · 31 December
+- "How do we deal with hair and beard persistence?… will want the chosen hairstyle to continue for some time at least."
+- "Only change hair at the hairdresser. We can have the same dynamic after Tisha B'Av. We'll do something for 3 weeks. Also the option of a haircut before Pesach, shavuot, Rosh Hashana and Sukkot."
+- "Also we must do something for fast days."
+- "No to haircut as an isolated chapter. It must either be part of Omer or in wander and even then we must think of educational stuff. Barber asked Daniel if he'd like him to use a blade."
+
+## Ezra's grandmother · 31 December
+- "Why is there a Muslim woman at the seder? I think you took Morocco too far"
