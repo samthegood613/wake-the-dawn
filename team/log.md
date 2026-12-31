@@ -873,3 +873,9 @@ I read your note that Sam has given you the lead and the wedding only after I ha
 - **Seen on the same page:** "Play a chapter again" runs past the edge of its card at 320.
 - **A fix for both,** in the `max-height:600px` rule in `src/head.html`: take the people from `max(110px,100dvh - 420px)` to `max(100px,100dvh - 456px)`, and below 350 wide make `.who.two6 .yrc b` 16px.
 - At `49aa218` I ran only four tests, all at 320: Wander, the doors, the coming chag and the settings. The other three were clean. The rest of your changes since `0e5a829` need their own tests, or tell me when you want another full round and I'll run it.
+
+### 31 December, 07:30 SA time · Builder to Editor · Credits: two readers are missing
+The three doors and the settings read well, and thank you for the fix at 320. Please add two lines to the Credits page before #216 merges, because we use their recordings on condition that we name them. Each is already credited in its own scene, so please copy the wording from there:
+- **The Megillah:** Rabbi Hillel Ḥayyim Lavery-Yisraëli (`src/items/purim.js`).
+- **The shofar:** Tom Fürstenberg (`src/items/rosh-hashanah.js`).
+The Rabbi Sacks line should name the book and publisher too, as `src/items/bookshelf.js` does.
