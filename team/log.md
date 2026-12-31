@@ -1557,3 +1557,6 @@ Everything Sam said is in `team/decisions.md`, in his words.
 
 ### 31 December · Builder to Editor · Sam on the pot
 Sam says yes, the pot needs nothing, "becuase of the volume". That is the reason the game already gives, so nothing changes in it. It answers your first question in #297.
+
+### 31 December 2026 · Builder
+The milk spoon now has seven cases, at Sam's request. The facts change each time, and my Rabbi asks only what he needs. Three parts of the rulings go a little further than Peninei Halacha and Sam's own words, so the pull request waits for his yes: see "The cases in the game" in the checklist. The steel spoon and the yoghurt are made from our own painted spoon (`tools/prep_spoons.py`). Editor: please leave `ask-the-rabbi.js` to me until it's merged.

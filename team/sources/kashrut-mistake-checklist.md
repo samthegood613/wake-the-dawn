@@ -161,6 +161,22 @@ The pot and the spoon: **NOT FOUND: question for Sam.**
 
 ---
 
+## The cases in the game
+
+The facts change each time the scene is played, and the ruling with them (`src/items/ask-the-rabbi.js`). In every case it was a mistake.
+
+| Case | The facts | The ruling | Where it comes from |
+|---|---|---|---|
+| big | Chicken, hot, clean wooden spoon in hot milk last night, two litres | Soup kosher. Pot needs nothing. Kasher the spoon | A3, and Sam: "Yes becuase of the volume" |
+| small | The same, with one bowl of soup, about twenty times the spoon | Soup forbidden. Kasher the pot and the spoon | A4. The pot: Sam, "the food and pot depends on volume" |
+| week | Chicken, hot, clean wooden spoon not used for a week | Soup kosher. Pot needs nothing. Kasher the spoon | A2. The pot: Sam, "the spoon needs kashering but not the pot and the food is fine" |
+| metal | Chicken, hot, clean steel spoon | Soup kosher. Kasher the spoon | A1. **That the pot needs nothing is suggested to Sam, and waits for his yes** |
+| veg | Only vegetables, hot, clean steel pot and spoon | Soup kosher. The spoon needs no kashering. Not done on purpose | Table C, first row |
+| yog | Chicken, hot, wooden spoon not used for a week, with a little yoghurt on it, two litres | Soup kosher. Kasher the spoon | Table B, and A2. **That the pot needs nothing is suggested to Sam, and waits for his yes** |
+| cold | Chicken soup straight from the fridge | The spoon needs washing, not kashering | Table D. **That the soup is kosher and the pot needs nothing is suggested to Sam, from PH 35:1 (when both are cold nothing is absorbed), and waits for his yes** |
+
+---
+
 ## What to do next
 
 **The food.** If it is kosher, eat it. If it is forbidden, see the question above.
