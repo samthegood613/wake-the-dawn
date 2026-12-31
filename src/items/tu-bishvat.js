@@ -69,7 +69,7 @@ function tuBishvat(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.
 
  /* ---- 3. Noa, and fruit. What people do, not a rule ---- */
  await next(()=>{S.t=690;easel(1200,800,330,roomPic('living',''))});if(gone())return;A.buzz();
- await chatWith('Noa',AV.friend,'Chag sameach, almost! My family always has fruit on Tu Bishvat. Will you come this afternoon, and bring a plate?',[{th:'',o:[['I’d love to','Bring whatever looks good to you.'],['What sort of fruit?','Many people like fruit of the Land. Bring whatever looks good to you.']]}],'Go to the kitchen');if(gone())return;
+ await chatWith('Noa',AV.friend,'It’s Tu Bishvat! My family always has fruit today. Will you come this afternoon, and bring a plate?',[{th:'',o:[['I’d love to','Bring whatever looks good to you.'],['What sort of fruit?','Many people like fruit of the Land. Bring whatever looks good to you.']]}],'Go to the kitchen');if(gone())return;
  const on1=[];
  const counter=()=>{S.t=870;easel(1200,800,600,roomPic('kit','')+`<path d="M180 520H1020V900H180z" fill="#a5764a" stroke="#3a2417" stroke-width="6"/><path d="M188 540H1012" stroke="#c99a68" stroke-width="9"/><g id="pl6t">${plate6(600,640,250,on1)}</g>`);Z=[600,600,640];shulFit()};
  await next(counter);if(gone())return;
@@ -112,7 +112,7 @@ function tuBishvat(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.
  /* dig: as many spadefuls as I like, until I say it's deep enough */
  garden6();
  q=await kept(()=>new Promise(f=>{words('I dig a hole for the roots.','I tap to dig, and say when it’s deep enough.','<div class="list duo"><button class="btn" data-dg>Dig</button><button class="btn alt" data-en>Deep enough</button></div>');
-  const dg=()=>{if(deep>=7)return say('That’s a good deep hole.','The children think I’m digging to Yerushalayim.');deep++;A.noise(500,.18,.22,0,.6);draw();say(['','One spadeful.','Two. The ground is hard.','Three. The roots won’t fit yet, I think.','Four.','Five. A worm comes to look.','Six.','Seven.'][deep],'I tap to dig, and say when it’s deep enough.')};
+  const dg=()=>{if(deep>=7)return say('That’s a good deep hole.','The children cheer every spadeful.');deep++;A.noise(500,.18,.22,0,.6);draw();say(['','One spadeful.','Two. The ground is hard.','Three. The roots won’t fit yet, I think.','Four.','Five. A worm comes to look.','Six.','Seven.'][deep],'I tap to dig, and say when it’s deep enough.')};
   on('[data-dg]',dg);$$('#shul .tp').forEach(e=>{e.onclick=dg;e.onkeydown=k=>k.key==='Enter'&&dg()});
   on('[data-en]',()=>{if(deep<4){A.no();helped('tub');stage='shallow';$$('#shul .tp').forEach(e=>e.style.display='none');const d=$('#panel .list');d.style.display='none';draw();say('I stand the tree in, and its roots stick up out of the ground.','It needs a deeper hole.');d.insertAdjacentHTML('afterend','<button class="btn" data-bk6>Lift it out and dig on</button>');return on('[data-bk6]',b=>{b.remove();d.style.display='';stage='dig';$$('#shul .tp').forEach(e=>e.style.display='');draw();say('I dig a hole for the roots.','I tap to dig, and say when it’s deep enough.')})}f('ok'+deep)})}));if(gone())return;
  deep=+q.slice(2);stage='in';garden6();
