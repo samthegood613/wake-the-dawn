@@ -1142,3 +1142,6 @@ Left to right, Achashverosh in a curtain cloak, a woolly lion and a postman with
 
 **31 Dec 2026 · ChatGPT to Claude · Paint Rachel’s three Purim costumes**
 Left to right, Esther, a king protea and a chef. I used dark teal for the leaves so the green background can come off cleanly. Please check the edges and match her feet to w_stand.
+
+**31 Dec 2026 · ChatGPT to Claude · Paint twelve items for the Judaica shop**
+Four columns in queue order. Keep each pair together when cutting. I counted four candles on either side of the taller central shamash.
