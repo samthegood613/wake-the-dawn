@@ -424,6 +424,9 @@ const SAY={
  nefashot:{n:'Borei Nefashot',he:'בורא נפשות',en:'After fruit, yoghurt, water and many other foods',ph:[[BA,BAt,'Blessed are You, Hashem our God, King of the universe,'],['בּוֹרֵא נְפָשׁוֹת רַבּוֹת וְחֶסְרוֹנָן','borei nefashot rabbot vechesronan','who creates many living things and what they need,'],['עַל כָּל מַה שֶּׁבָּרָאתָ','al kol mah shebarata','for all that You have created'],['לְהַחֲיוֹת בָּהֶם נֶפֶשׁ כָּל חָי','lehachayot bahem nefesh kol chai','to give life to every living soul.'],['בָּרוּךְ חֵי הָעוֹלָמִים','baruch chei ha’olamim','Blessed is the life of the worlds.']]},
  likboa:{n:'Al Kevi’at Mezuzah',he:'על קביעת מזוזה',en:'Before putting up a mezuzah',ph:[[BA,BAt,'Blessed are You, Hashem our God, King of the universe,'],[KID,KIDt,'who made us holy with His mitzvot and commanded us'],['עַל קְבִיעַת מְזוּזָה','al kevi’at mezuzah','concerning the placing of a mezuzah.']]},
  tevilah:{n:'Al Tevilat Kelim',he:'על טבילת כלים',en:'Before dipping new dishes in the mikveh',ph:[[BA,BAt,'Blessed are You, Hashem our God, King of the universe,'],[KID,KIDt,'who made us holy with His mitzvot and commanded us'],['עַל טְבִילַת כֵּלִים','al tevilat kelim','concerning the immersion of dishes.']]},
+ /* grape juice. Peninei Halacha, Berakhot 7:6 before, 7:3 and 10:2 after (al hagefen) */
+ hagafen:{n:'Borei Pri Hagafen',he:'בורא פרי הגפן',en:'Before wine and grape juice',ph:[[BA,BAt,'Blessed are You, Hashem our God, King of the universe,'],['בּוֹרֵא פְּרִי הַגָּפֶן','borei pri hagafen','who creates the fruit of the vine.']]},
+ algefen:{n:'Al Hagefen',he:'על הגפן',en:'After wine and grape juice',part:'This is how Al Hagefen begins. All of it is in the siddur.',ph:[[BA,BAt,'Blessed are You, Hashem our God, King of the universe,'],['עַל הַגֶּפֶן וְעַל פְּרִי הַגֶּפֶן','al hagefen ve’al pri hagefen','for the vine and the fruit of the vine …']]},
  shehakol:{n:'Shehakol',he:'שהכל',en:'Before water, milk, yoghurt and many other foods',ph:[[BA,BAt,'Blessed are You, Hashem our God, King of the universe,'],['שֶׁהַכֹּל נִהְיָה בִּדְבָרוֹ','shehakol nihyah bidvaro','by whose word everything came to be.']]}};
 /* the pilot uses three window moments; TEN keeps the full set for later */
 const WIN=['eyes','clothes','shoes'],THINK={eyes:['I opened my eyes this morning. These words say thank you for that.','What was the first thing you saw today?'],clothes:['I had clothes to put on. These words say thank you for them.','What did getting dressed make you ready for?'],shoes:['When I put on my shoes, I can go where I need to go.','What did your shoes make possible for you today?']};
@@ -603,7 +606,7 @@ function davenNow(){const f=F();if(!f.wc)return nudge('I need the toilet first.'
 function notYet(n){const f=F();panel(`<h2>${n}</h2><p>I’m hungry too. ${M()?'I daven first, then I sit down to eat.':'I say Shema and the Amidah first, then I sit down to eat.'}</p><p class="soft">Berachot 10b</p><div class="list"><button class="btn" data-a>${S.day===2?'I’ll come back for it':!f.dressed||!f.shoes?'I’ll get ready':f.boker&&f.torah?'Daven now':'Start davening now'}</button><button class="btn alt" data-b>Have a glass of cold water</button></div>`,null,1);on('[data-a]',()=>{shut();S.day===2?cap(''):davenNow()});on('[data-b]',()=>{shut();walk(3130,drink)})}
 /* water is allowed before davening, with its bracha */
 /* what we say afterwards. On Monday the character says it; on Tuesday the player remembers */
-function after(what,done,right='nefashot'){if(S.day===1)return recite(right,done);panel(`<h2>I’ve finished ${what}</h2><p class="soft" id="wt">What do I say now?</p><div class="list">${shuffle([['nefashot','Borei Nefashot'],['bentch','Birkat Hamazon'],right==='nefashot'?['x','Nothing, for this food']:[right,SAY[right].n]]).map(q=>`<button class="btn alt" data-q="${q[0]}">${q[1]}</button>`).join('')}</div>`,null);on('[data-q]',q=>{if(q.dataset.q===right){A.good(3);shut();recite(right,done)}else{A.no();helped('eat');shake(q);q.style.opacity=.45;$('#wt').textContent=q.dataset.q==='bentch'?'Birkat Hamazon is for a meal with bread.':q.dataset.q==='nefashot'?'This is made from grain, so it has its own bracha afterwards.':'There’s a short bracha to say afterwards.'}})}
+function after(what,done,right='nefashot'){if(S.day===1)return recite(right,done);panel(`<h2>I’ve finished ${what}</h2><p class="soft" id="wt">What do I say now?</p><div class="list">${shuffle([['nefashot','Borei Nefashot'],['bentch','Birkat Hamazon'],right==='nefashot'?['x','Nothing, for this food']:[right,SAY[right].n]]).map(q=>`<button class="btn alt" data-q="${q[0]}">${q[1]}</button>`).join('')}</div>`,null);on('[data-q]',q=>{if(q.dataset.q===right){A.good(3);shut();recite(right,done)}else{A.no();helped('eat');shake(q);q.style.opacity=.45;$('#wt').textContent=q.dataset.q==='bentch'?'Birkat Hamazon is for a meal with bread.':q.dataset.q==='nefashot'?(right==='algefen'?'Grape juice comes from the vine, so it has its own bracha afterwards.':'This is made from grain, so it has its own bracha afterwards.'):'There’s a short bracha to say afterwards.'}})}
 function drink(){const f=F();if(!f.modeh)return nudge('I’d like to say '+MA()+' first.');if(!clean())return needWash('have some water');cover();recite('shehakol',async()=>{await bites('A glass of cold water',['gl1','gl0'],'Tap to drink',()=>{for(let i=0;i<3;i++)A.noise(420,.12,.12,i*.22,.7,'lowpass',700)});after('my water',()=>F().davened?cap('That was refreshing.'):cap('I may drink water before davening.','Shulchan Aruch, Orach Chaim 89:3'))})}
 const clean=()=>F().washed&&!(F().wc&&!F().rinsed);
 /* washing is needed for what the player tried: say so, offer help, and remember what they wanted */
@@ -633,13 +636,14 @@ function phone(open){const f=F(),said=f.chat=f.chat||{},K=[...late(),'shul','mom
   on('[data-ms2]',b=>{shut();mission(b.dataset.ms2)});on('[data-r]',q=>{said[k]=+q.dataset.r;const r=a[said[k]];if(S.day===1){LS.set('msgs_'+S.who,{...LS.get('msgs_'+S.who,{}),[k]:[t,r[0],r[1],n]})}S.t+=1;save();A.tone(880,.12,.08);thread(k);typing($('#rp'),r[1])})};
  open?thread(open):home()}
 /* something to eat or drink, gone in a few taps */
-const bites=(t,pics,label,snd)=>new Promise(f=>{let i=0;const draw=()=>{panel(`<h2>${t}</h2><button class="food" data-bt aria-label="${label}"><img src="${IMG[pics[i]]}" alt=""></button><p class="soft" style="text-align:center;margin:0">${label}</p>`,0);on('[data-bt]',async()=>{if(i===pics.length-1)return;snd();i++;$('#panel .food img').src=IMG[pics[i]];if(i===pics.length-1){await wait(900);shut();f()}})};draw()});
+const bites=(t,pics,label,snd)=>new Promise(f=>{let i=0;const draw=()=>{panel(`<h2>${t}</h2><button class="food" data-bt aria-label="${label}"><img src="${IMG[pics[i]]}" alt=""></button><p class="soft" style="text-align:center;margin:0">${label}</p>`,0);on('[data-bt]',async()=>{if(i===pics.length-1)return;snd();i++;const m=$('#panel .food img');m.src=IMG[pics[i]];if(pics[i]===pics[i-1]){m.style.transform=`scale(${1-i*.25})`;m.style.opacity=1-i*.2}if(i===pics.length-1){await wait(900);shut();f()}})};draw()});
 /* bread is a meal: wash, two brachot, eat, and thank Hashem afterwards */
-function bread(){const f=F();if((f.eaten||{}).bread)return cap('I’ve had enough bread for now.');panel(`<h2>Bread for breakfast</h2><p>${S.day===1?'Bread is a meal, so it has more to it. I wash my hands first, and I say a longer thank you afterwards.':'Bread is a meal. What do I do first?'}</p><div class="list"><button class="btn" data-a>${S.day===1?'Wash for bread':'Wash my hands'}</button>${S.day===2?'<button class="btn alt" data-h1>Say Hamotzi</button>':''}<button class="btn alt" data-b>Something smaller</button></div>`,null,1);on('[data-b]',()=>{shut();table(1)});on('[data-h1]',b=>{A.no();helped('eat');shake(b);b.style.opacity=.45});on('[data-a]',()=>{shut();walk(3080,washBread)})}
-function washBread(){let n=0,lock=false;panel(`<h2>Washing for bread</h2><p class="soft" id="wt">${S.day===1?'This isn’t like the morning. I pour twice on the right hand, then twice on the left.':'How do I wash for bread?'}</p>${POUR()}<div class="two">${['L','R'].map((h,i)=>`<button class="btn alt hd" data-h="${h}">${i?'Right hand':'Left hand'}<svg viewBox="0 0 32 12" width="32" height="12" aria-hidden="true">${[0,1].map(k=>`<circle class="d${h}" cx="${8+k*16}" cy="6" r="5" fill="#5a669f"/>`).join('')}</svg></button>`).join('')}</div>`,120,1);
+const LOAF={k:'bread',t:'Bread for breakfast',my:'My bread',pics:['br0','br1','br2'],g:'That was a good breakfast',no:'I’ve had enough bread for now.'};
+function bread(o=LOAF){const f=F();if((f.eaten||{})[o.k])return cap(o.no);panel(`<h2>${o.t}</h2><p>${S.day===1?'Bread is a meal, so it has more to it. I wash my hands first, and I say a longer thank you afterwards.':'Bread is a meal. What do I do first?'}</p><div class="list"><button class="btn" data-a>${S.day===1?'Wash for bread':'Wash my hands'}</button>${S.day===2?'<button class="btn alt" data-h1>Say Hamotzi</button>':''}<button class="btn alt" data-b>${o===LOAF?'Something smaller':'Not now'}</button></div>`,null,1);on('[data-b]',()=>{shut();o===LOAF?table(1):cap('')});on('[data-h1]',b=>{A.no();helped('eat');shake(b);b.style.opacity=.45});on('[data-a]',()=>{shut();walk(3080,()=>washBread(o))})}
+function washBread(o){let n=0,lock=false;panel(`<h2>Washing for bread</h2><p class="soft" id="wt">${S.day===1?'This isn’t like the morning. I pour twice on the right hand, then twice on the left.':'How do I wash for bread?'}</p>${POUR()}<div class="two">${['L','R'].map((h,i)=>`<button class="btn alt hd" data-h="${h}">${i?'Right hand':'Left hand'}<svg viewBox="0 0 32 12" width="32" height="12" aria-hidden="true">${[0,1].map(k=>`<circle class="d${h}" cx="${8+k*16}" cy="6" r="5" fill="#5a669f"/>`).join('')}</svg></button>`).join('')}</div>`,120,1);
  on('[data-h]',async b=>{if(lock)return;const h=b.dataset.h;if(h!==(n<2?'R':'L')){A.no();helped('eat');shake(b);$('#wt').textContent=n?'For bread, I finish the right hand and then do the left.':'I start with the right hand.';return}lock=true;if(!await pourOn(h))return;$$('#panel .d'+h)[n%2].setAttribute('fill','#ffc75e');n++;lock=false;if(n<4)return;await wait(250);shut();
   recite('netilat',()=>{panel(`<h2>Washing for bread</h2><p class="soft">Now I dry my hands. I don’t talk until I’ve tasted the bread.</p><button class="tow" data-t aria-label="Dry my hands on the towel"><img src="${IMG.towel}" alt=""></button>`,120);on('[data-t]',async()=>{A.cloth();$('#panel .tow').outerHTML=`<img class="pic" src="${IMG.dry}" alt="Drying my hands">`;await wait(1400);shut();
-   recite('hamotzi',async()=>{await bites('My bread',['br0','br1','br2'],'Tap to eat',()=>{for(let i=0;i<3;i++)A.noise(1500,.12,.14,i*.2,.8)});recite('bentch',()=>{const f=F();f.eaten={...f.eaten,bread:1};f.ate=1;did('eat');S.t+=15;save();panel(`<h2>That was a good breakfast</h2><p>I washed, said Hamotzi, and thanked Hashem afterwards.</p><div class="list">${moreFood()}<button class="btn" data-a>What’s next?</button><button class="btn alt" data-b>Stay at home a little longer</button></div>`);on('[data-mf]',()=>{shut();table()});on('[data-a]',startDay);on('[data-b]',()=>{shut();go1('There’s no hurry.')})})})})})})}
+   recite('hamotzi',async()=>{await bites(o.my,o.pics,'Tap to eat',()=>{for(let i=0;i<3;i++)A.noise(1500,.12,.14,i*.2,.8)});recite('bentch',()=>{const f=F();f.eaten={...f.eaten,[o.k]:1};f.ate=1;did('eat');S.t+=15;objects();hots();save();panel(`<h2>${o.g}</h2><p>I washed, said Hamotzi, and thanked Hashem afterwards.</p><div class="list">${moreFood()}<button class="btn" data-a>What’s next?</button><button class="btn alt" data-b>Stay at home a little longer</button></div>`);on('[data-mf]',()=>{shut();table()});on('[data-a]',startDay);on('[data-b]',()=>{shut();go1('There’s no hurry.')})})})})})})}
 function finish(){shut();if(F().out!=null)LS.set('worn_'+S.who,F().out);LS.set('done_'+S.who+S.day,true);A.good(5);review();LS.set('save5',null)}
 /* the sun comes up as they daven, at home or in shul */
 async function sunrise(g){busy=true;await dawn();await vista(0);$('#acts').style.visibility='';busy=false;F().davened=1;hots();lastL=-1;g()}
@@ -1032,7 +1036,7 @@ function choose(...ks){ks=ks.filter(k=>have(k)&&!had(k));if(ks.length<2)return e
 const larder=small=>[...Object.keys(FOOD).filter(k=>have(k)&&!had(k)),...(small||had('bread')?[]:['bread'])],moreFood=()=>larder().length?'<button class="btn alt" data-mf>Have something else</button>':'';
 function table(small){const ks=larder(small);if(!ks.length)return cap('I’ve had enough for now.');panel(`<h2>What shall I have?</h2><div class="two2">${ks.map(k=>`<button data-k="${k}"><img src="${IMG[k==='bread'?'br0':FOOD[k].p+0]}" alt="">${k==='bread'?'Bread':FOOD[k].n[0].toUpperCase()+FOOD[k].n.slice(1)}</button>`).join('')}</div>`,null,1);on('[data-k]',b=>{shut();b.dataset.k==='bread'?bread():eat(b.dataset.k)})}
 /* say it, and eat it */
-const eatIt=(k,done)=>{const q=FOOD[k];recite(q.b,async()=>{await bites(q.m[0].toUpperCase()+q.m.slice(1),[0,1,2].map(i=>q.p+i),q.drink?'Tap to drink':'Tap to eat',()=>{for(let i=0;i<3;i++)A.noise(q.hz,.13,.16,i*.2,.8)});F().eaten={...F().eaten,[k]:1};done()})};
+const eatIt=(k,done)=>{const q=FOOD[k];recite(q.b,async()=>{await bites(q.m[0].toUpperCase()+q.m.slice(1),q.pics||[0,1,2].map(i=>q.p+i),q.drink?'Tap to drink':'Tap to eat',()=>{for(let i=0;i<3;i++)A.noise(q.hz,.13,.16,i*.2,.8)});F().eaten={...F().eaten,[k]:1};objects();hots();done()})};
 const fed=(g,more)=>{F().ate=1;did('eat');save();return()=>{panel(`<h2>${g}</h2><p>I davened, I ate, and I’ve said thank you.</p><div class="list">${moreFood()}<button class="btn" data-a>What’s next?</button><button class="btn alt" data-b>Stay at home a little longer</button></div>`);on('[data-mf]',()=>{shut();table()});on('[data-a]',startDay);on('[data-b]',()=>{shut();go1('There’s no hurry.')})}};
 /* which bracha? */
 function askBracha(k,go,extra=''){const q=FOOD[k];panel(`<h2>I’ll have ${q.n}</h2><p class="soft" id="wt">Which bracha do I say?</p><div class="list">${shuffle([[q.b],...q.no]).map(([b])=>`<button class="btn alt" data-q="${b==='hamotzi'?'x':b}">${SAY[b].n}</button>`).join('')}${extra}</div>`,null,1);
@@ -1227,6 +1231,7 @@ function dyeAll(){const st=new Set;for(const w of 'mw')for(const p of['','p_']){
    It goes by the date and never the hour, because the game doesn't know where somebody is. It says nothing on Yom Tov itself, or about anything missed,
    and it doesn't say which day of the Omer it is */
 const COMING=[
+ {m:4,d:17,n:'The time of the Three Weeks',k:'weeks',and:'and there’s a fast to begin it'},
  {m:5,d:9,n:'Tisha B’Av',k:'av',and:'and there’s a last meal to make ready'},
  {m:7,d:1,n:'Rosh Hashanah',k:'rosh',and:'and the shofar has three sounds to learn'},
  {m:7,d:10,n:'Yom Kippur',k:'kip',and:'and there’s something to say to Noa first'},
@@ -1651,8 +1656,27 @@ const MINE={
  apple:['Apples','ap0'],banana:['Bananas','ba0'],bagel:['Bagels','bagel'],dnut:['Doughnuts','dnut'],crack:['Crackers','p_crack',0],chee:['Cheese','p_chee',2],juice:['Grape juice','p_juice',1],sweet:['Sweets','p_sweet',3]};
 const bought=()=>LS.get('bought_'+S.who,[]);
 /* on the counter at home: x, height and where it stands in the kitchen painting */
-const PLACE={crack:[668,60,468],juice:[704,58,470],sweet:[734,44,472],chee:[795,26,480],banana:[848,22,482],bagel:[894,21,482],dnut:[938,22,482]};
-const unpacked=()=>bought().filter(k=>PLACE[k]).map(k=>{const[x,h,y]=PLACE[k],g=MINE[k][1],w=h*META[g][0]/META[g][1];return im(g,2533+x-w/2,y-h,w,h)}).join('');
+const PLACE={apple:[628,32,472],crack:[668,60,468],juice:[704,58,470],sweet:[734,44,472],chee:[795,26,480],banana:[848,22,482],bagel:[894,21,482],dnut:[938,22,482]};
+/* what I bought, I can eat. Every bracha is from Rabbi Melamed's Peninei Halacha, Berakhot. The sweets wait for Sam */
+const one=g=>[g,g,g];/* one painting, which gets smaller with each bite */
+Object.assign(FOOD,{
+ /* 6:10, a doughnut fried in deep oil is a cooked food: Mezonot and Al Hamichyah, even as a meal */
+ dnut:{b:'mezonot',a:'hamichyah',n:'a doughnut',m:'my doughnut',g:'That was a good doughnut',f:'doughnuts',p:'dnut',pics:one('dnut'),hz:900,why:'A doughnut is made from grain and fried in deep oil. Its bracha is Borei Minei Mezonot.',no:[['hamotzi','Hamotzi is for bread. A doughnut is fried in oil, so it isn’t bread.'],['haadamah','Grain grows from the ground, but food made from it has its own bracha.']]},
+ /* 6:2, crackers are pat haba'ah bekisnin: Mezonot and Al Hamichyah when I don't make a meal of them */
+ crack:{b:'mezonot',a:'hamichyah',n:'some crackers',m:'my crackers',g:'Those were good crackers',f:'crackers',p:'p_crack',pics:one('p_crack'),hz:2600,why:'Crackers are made from grain, and I’m having them as a snack. Their bracha is Borei Minei Mezonot.',no:[['hamotzi','Hamotzi is for bread. I’m only having a few crackers as a snack.'],['haadamah','Grain grows from the ground, but food made from it has its own bracha.']]},
+ /* 8:3, cheese is Shehakol. 10:4, Borei Nefashot afterwards */
+ chee:{b:'shehakol',n:'some cheese',m:'my cheese',g:'That was good cheese',f:'cheese',p:'p_chee',pics:one('p_chee'),hz:600,why:'Cheese is made from milk, and its bracha is Shehakol.',no:[['haetz','That one is for fruit that grows on trees.'],['hamotzi','Hamotzi is for bread.']]},
+ /* 7:6, grape juice is Hagafen, like wine. 7:3 and 10:2, Al Hagefen afterwards */
+ gjuice:{b:'hagafen',a:'algefen',n:'grape juice',m:'my grape juice',g:'That was good grape juice',f:'grape juice',p:'p_juice',pics:one('p_juice'),hz:420,drink:1,why:'Grape juice comes from the vine, like wine. Its bracha is Borei Pri Hagafen.',no:[['shehakol','Most juice is Shehakol. Grape juice is like wine, and has its own bracha.'],['haetz','Grapes are Ha’etz. Their juice has the same bracha as wine.']]}});
+/* 6:1, a bagel is baked dough, so it is bread: washing, Hamotzi and Birkat Hamazon */
+const BAGEL={k:'bagel',t:'A bagel',my:'My bagel',pics:one('bagel'),g:'That was a good bagel',no:'I’ve had enough bagel for now.'};
+/* which food each thing is, and what it's called before davening */
+const EATS={apple:['apple','An apple'],banana:['banana','A banana'],bagel:['bagel','A bagel'],dnut:['dnut','A doughnut'],crack:['crack','Crackers'],chee:['chee','Cheese'],juice:['gjuice','Grape juice']};
+const here=k=>bought().includes(k)&&!(EATS[k]&&(F().eaten||{})[EATS[k][0]]);
+const size=k=>{const[x,h,y]=PLACE[k],g=MINE[k][1];return[2533+x,y,h*META[g][0]/META[g][1],h,g]};
+const unpacked=()=>Object.keys(PLACE).filter(here).map(k=>{const[x,y,w,h,g]=size(k);return im(g,x-w/2,y-h,w,h)}).join('');
+/* each one can be tapped where it stands */
+Object.keys(EATS).forEach(k=>HS.push({id:'my_'+k,get x(){return size(k)[0]-24},get y(){return PLACE[k][2]-Math.max(PLACE[k][1],18)},w:44,get h(){return Math.max(PLACE[k][1],44)},get sx(){return size(k)[0]},n:'My '+MINE[k][0].toLowerCase(),if:()=>here(k),go:()=>F().davened?(k==='bagel'?bread(BAGEL):eat(EATS[k][0])):notYet(EATS[k][1])}));
 async function myShop(gone){
  const IN=[],choose=packets(gone),pos=[[372,968],[540,955],[452,985],[392,1008],[520,1002]],TH={crack:190,juice:190,chee:104,sweet:130,apple:96,banana:96,bagel:84,dnut:84},
   scene1=()=>view('aisle',450,`<g>${IN.map((k,i)=>{const[w,h]=META[MINE[k][1]],H=TH[k],W=H*w/h;return pic(MINE[k][1],pos[i][0]-W/2,pos[i][1]-H,W,H)}).join('')}${IN.length?pic('trol',250,790,...META.trol):''}</g>`);
@@ -4232,6 +4256,211 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
  await until('wed','Our own home! For a week, friends make us supper, and after bentching they say the sheva brachot again. We have a minyan. Who else must come?','',[['us','Only the two of us'],['ez','Ezra. He knows all the tunes'],['un','Uncle Norman, whose plane was late']],'un',{us:'It’s a celebration, so we need company.',ez:'He’s coming! But we need somebody who wasn’t at the wedding, so that the joy is new.'});if(gone())return;
  yearEnd('The wedding of Daniel and Rachel',[o.at==='hill'?'It began on the hill, at sunset.':'It began at Ezra’s gate, under the stars.',W?`${FLW[o.fl][0]} on the chuppah, seven circles, and a ring on my forefinger.`:`A plain ${o.metal==='silver'?'silver':'gold'} ring, seven circles, and one broken glass.`,'We remembered Yerushalayim, and then everyone danced.'],'The wedding again',()=>wedding(1))})()}
 
+/* ===== THE THREE WEEKS: from 17 Tammuz to the week of Tisha B'Av =====
+   Sam: "when you can, do. When you can't, show. When you can't, tell", with choices that have consequences.
+   It leads up to Tisha B'Av (tisha-bav.js) and leaves that day to it.
+   Built in wireframe: the rooms, the shul and the people we have stand in, and the small things are drawn here.
+   Halachah: only Peninei Halakha, Zemanim (book 5), chapters 6 to 8, English, ph.yhb.org.il/en/05-CC-SS, read for this chapter.
+   The section is noted beside each rule as C:S. Where Ashkenazim and Sephardim differ, this follows the Ashkenazi custom it gives.
+   Left out until Sam rules: shaving before Rosh Chodesh Av (8:11), recorded music (8:4, 8:5) and women's haircuts (8:10).
+   The Shehecheyanu and Havdalah words are the ones the game already has (yom-tov-kitchen.js, shabbat-day.js) */
+YEAR.weeks={n:'The Three Weeks',s:'From 17 Tammuz to Tisha B’Av',b:'Peninei Halacha',src:'Zemanim 6 to 8',c:'#6b4a3a',own:1,p:[],go:threeWeeks};
+MONTHS.splice(MONTHS.findIndex(q=>q[2].includes('av')),0,['Tammuz and Av','three weeks',['weeks']]);
+
+/* ---- the drawings ---- */
+/* the wall of Jerusalem, whole or broken through */
+const tw_wallS=broken=>{let s='';for(let r=0;r<6;r++)for(let c=0;c<10;c++){const x=c*90-(r%2)*45,y=250+r*55;if(broken&&Math.abs(x+45-400)<(r<2?190-r*30:110-r*6))continue;s+=`<rect x="${x}" y="${y}" width="88" height="53" rx="8" fill="${(r+c)%3?'#d9bc86':'#c9a870'}" stroke="#4a3a2c" stroke-width="3"/>`}
+ for(let c=0;c<10;c+=1){const x=c*90-15;if(!(broken&&Math.abs(x+25-400)<200))s+=`<rect x="${x}" y="212" width="50" height="40" rx="5" fill="#c9a870" stroke="#4a3a2c" stroke-width="3"/>`}
+ if(broken)s+=[[330,548,-18],[402,562,9],[470,546,24],[368,520,6]].map(([x,y,a])=>`<rect x="${x-34}" y="${y-18}" width="68" height="36" rx="7" fill="#c9a870" stroke="#4a3a2c" stroke-width="3" transform="rotate(${a} ${x} ${y})"/>`).join('');
+ return s};
+THUMB.weeks=()=>`<svg viewBox="0 0 800 660" preserveAspectRatio="xMidYMid slice"><rect x="-200" y="-200" width="1200" height="1100" fill="#e8b878"/>${tw_wallS(1)}<rect x="-200" y="580" width="1200" height="300" fill="#8d6a4a"/></svg>`;
+
+function threeWeeks(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==='w',pal=W?'Noa':'Ezra',face=W?['N','#8c5a7a']:['E','#3f6f5a'],top=W?'top':'shirt',o={};let q;
+ const L='stroke="#3a2417" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"',
+  wrong=()=>{A.no();helped('weeks')},
+  clk=()=>$('#clk').textContent=clock(),
+  pause=ms=>wait(rewinding()?0:ms),
+  next=async(t,fn)=>{$('#panel').innerHTML='';cap('');$('#fade').style.opacity=1;await pause(600);if(gone())return;S.t=t;fn();clk();$('#fade').style.opacity=0;await pause(250)},
+  /* a picture with one part of it (box) kept between the words and the buttons */
+  scene=(W0,H0,inner,box)=>{easel(W0,H0,W0/2,inner);const sv=$('#shul svg');Z=[0,0,0];
+   shulFit=()=>{const c=$('#cap').getBoundingClientRect(),d=$('#panel'),ph=d.innerHTML?d.offsetHeight:0,t=$('#cap').innerText&&c.height?c.bottom+6:62,b=ph?vh-(parseFloat(getComputedStyle(d).bottom)||88)-ph-6:vh-90,[x,y,w,h]=box,s=Math.max(.1,Math.min((vw-8)/w,(b-t)/h,2));
+    sv.style.cssText=`width:${W0*s}px;height:${H0*s}px;left:${vw/2-(x+w/2)*s}px;top:${(t+b)/2-(y+h/2)*s}px;overflow:visible`};shulFit();clk()},
+  draw=(inner,bg='#d9c3a0',box=[0,0,800,600])=>scene(800,600,`<rect x="-2000" y="-2000" width="5000" height="5000" fill="${bg}"/>${inner}`,box),
+  /* a room that fills the screen, keeping a part of itself (w wide, h high, around cx,cy) between the words and the buttons */
+  room=(k,n,x,cx,cy=520,w=640,h=520)=>{easel(ROOMS[k][1],800,cx,roomPic(k,n)+(x||''));const base=shulFit;shulFit=()=>{const c=$('#cap').getBoundingClientRect(),p=$('#panel').innerHTML?$('#panel').getBoundingClientRect():null,t=c.height?c.bottom+6:62,b=p&&p.height?p.top-6:vh-90;Z=[cx,cy,Math.max(h,(b-t)*w/vw)];base()};Z=[cx,cy,h];shulFit();clk()},
+  person=(k,x,y,H)=>{const[w,h]=META[k];return`<ellipse cx="${x}" cy="${y}" rx="${H*.17}" ry="${H*.024}" fill="#0a0f2a55"/>${pic(k,x-H*w/h/2,y-H,H*w/h,H)}`},
+  me=(x,y=744,H=410)=>person(S.who+'_stand',x,y,H),
+  them=(x,y=744,H=420)=>person(W?'noa1':'ez1',x,y,H),
+  words=(x,y,t,sz=30,c='#2a1c22')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${sz}" font-weight="700" fill="${c}" pointer-events="none">${t}</text>`,
+  sh=()=>{document.body.className='pan sh';shulFit&&shulFit()},
+  /* several things chosen at once */
+  several=(c,sub,items,on1,label,show)=>kept(()=>new Promise(f=>{cap(c,sub);panel(`<div class="list duo sm6">${items.map(([k,t])=>`<button class="btn alt" data-it="${k}" aria-pressed="${on1.has(k)}">${t}</button>`).join('')}</div><button class="btn" data-go style="margin-top:8px">${label}</button>`,0);show();sh();
+   on('[data-it]',b=>{const k=b.dataset.it;on1.has(k)?on1.delete(k):on1.add(k);b.setAttribute('aria-pressed',on1.has(k));A.tick();show()});on('[data-go]',()=>f([...on1].join(',')||'none'))})),
+
+  /* ---- small things ---- */
+  glass=(x,y,c)=>`<g transform="translate(${x} ${y})"><path d="M-26 -90h52l-7 90h-38z" fill="#dff1ff99" ${L}/><path d="M-22 -60h44l-5 56h-34z" fill="${c}"/></g>`,
+  rusk=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cy="6" rx="80" ry="22" fill="#fdf6e6" ${L}/><rect x="-50" y="-22" width="100" height="30" rx="8" fill="#c8893f" ${L}/><path d="M-30 -10h6M-4 -14h6M22 -8h6" ${L}/></g>`,
+  guava=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="40" ry="46" fill="#d9d25a" ${L}/><path d="M-10 -46q10 -16 20 0M0 -52v-12" fill="none" ${L}/><circle cx="-12" cy="-10" r="4" fill="#b8a83a"/><circle cx="14" cy="12" r="4" fill="#b8a83a"/></g>`,
+  socks=(x,y)=>`<g transform="translate(${x} ${y})">${[-34,30].map(a=>`<path d="M${a-18} -70h36v80q30 8 34 34q-6 24 -34 16q-36 -14 -36 -36z" fill="#3f6f9a" ${L}/><path d="M${a-18} -50h36" ${L}/>`).join('')}</g>`,
+  jersey=(x,y,c='#8a3f4a',s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-44 -80h30q14 18 28 0h30l48 52-24 26-20-18v104h-96v-104l-20 18-24-26z" fill="${c}" ${L}/><path d="M-48 46h96" ${L}/></g>`,
+  shirt=(x,y,c,creased,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-42 -70h24l18 16 18-16h24l42 40-22 26-18-14v88h-88v-88l-18 14-22-26z" fill="${c}" ${L}/>${creased?'<path d="M-30 -20l24 14M8 6l26 -12M-26 30l30 8M-44 -50l16 8" fill="none" stroke="#6a625c" stroke-width="4" stroke-linecap="round"/>':'<path d="M0 -54v120" fill="none" stroke="#3a2417" stroke-width="2"/>'}</g>`;
+
+ /* ================= 1. The night before 17 Tammuz: the Three Weeks begin now (8:1, note 1); water and food before dawn (7:4) ================= */
+ S.L=S.Ls=1;NO=0;
+ const bedside=(set,x='')=>room('bed','_n',(set?`<g ${L}><path d="M455 660h150v16h-150z" fill="#8a5c34"/><path d="M470 676v74M590 676v74" fill="none" stroke-width="9"/></g><g transform="translate(530 660) scale(.66)">${glass(-50,0,'#7fc1e8')}${rusk(45,-24)}</g>`:'')+x,440,540,500,500);
+ await next(1290,()=>bedside(0,me(330,760,400)));if(gone())return;
+ await okay('The night of the 17th of Tammuz. The Three Weeks begin tonight, and tomorrow is a fast.','The weeks end with Tisha B’Av. In them we remember how Jerusalem was lost.','Get ready for bed');if(gone())return;
+ await until('weeks','When does tomorrow’s fast begin?','',[['now','Now, as the night begins'],['dawn','At daybreak'],['rise','When I get up']],'dawn',{now:'Tisha B’Av begins the evening before. This fast begins at daybreak, with the first light.',rise:'It goes by the sky and not by my alarm. It begins at daybreak, with the first light.'});if(gone())return;
+ q=await pickOne('I might wake before daybreak. What do I decide before I sleep?','',[['yes','I may eat and drink if I wake early'],['no','Nothing. I’ll just sleep']]);if(gone())return;o.stip=q==='yes'?1:0;
+ bedside(o.stip,me(330,760,400));
+ await okay(o.stip?'I say to myself that I may eat if I wake before the fast, and I set out water and a rusk.':'I switch off the light and go straight to sleep.','','Sleep');if(gone())return;
+
+ /* what I decided comes back (7:4) */
+ await next(330,()=>bedside(o.stip));if(gone())return;
+ await until('weeks','I wake while it’s still dark, before daybreak. I’m thirsty and hungry. What may I have?','',[['both','Water and a rusk'],['water','Only water'],['none','Nothing at all']],o.stip?'both':'water',o.stip?{water:'I made up my mind last night that I might eat, so the rusk is allowed too, until daybreak.',none:'It isn’t daybreak yet, and I decided last night that I may.'}:{both:'I went to sleep without deciding that I might eat, so I don’t eat now. If I’m thirsty I may still drink.',none:'It isn’t daybreak yet. If I’m thirsty I may still drink.'});if(gone())return;
+ A.glug();await okay(o.stip?'I drink my water, eat the rusk, and go back to sleep.':'I drink some water and go back to sleep. Another year I’ll decide before I lie down.','','Morning');if(gone())return;
+
+ /* ================= 2. 17 Tammuz: what it is for (6:3), what waits today (7:2, 7:5), Aneinu (7:10), when it ends (7:3) ================= */
+ const wall=b=>draw(`<rect x="-2000" y="580" width="5000" height="3000" fill="#8d6a4a"/><circle cx="650" cy="110" r="60" fill="#ffe2a0"/>${tw_wallS(b)}`,'#e8c48a',[30,60,740,560]);
+ await next(480,()=>wall(0));if(gone())return;
+ await okay('The 17th of Tammuz. Five hard things happened on this day, long ago.','The Tablets were broken, the daily offering stopped, the city wall was breached, a Torah scroll was burnt, and an idol was put in the Temple.','Go on');if(gone())return;
+ await until('weeks','Which of them is the one the fast was set for?','',shuffle([['wall','The wall of Jerusalem was broken through'],['temple','The Temple was burnt'],['tab','The Tablets were broken']]),'wall',{temple:'That came three weeks later, on the ninth of Av. Today is for what led up to it.',tab:'That happened today too. The fast was set for the breaking through of the city wall.'});if(gone())return;
+ wall(1);A.noise(200,.4,.14,0,.7);
+ await okay('The wall was broken through, and three weeks later the Temple was burnt.','Those are the weeks I’m in now.','Start my day');if(gone())return;
+ await next(540,()=>room('bath','',me(266,740,400),266,520,420,520));if(gone())return;
+ await until('weeks','What do I leave out today?','',[['food','Eating and drinking'],['five','Food, drink, washing and leather shoes']],'food',{five:'That’s Tisha B’Av. On this fast it’s only eating and drinking.'});if(gone())return;
+ await okay('I wash in lukewarm water and put on my usual shoes.','Someone who is ill doesn’t fast. Nor does a woman who is pregnant or nursing.','Later in the day');if(gone())return;
+ await next(1035,()=>{shulView()});if(gone())return;
+ await okay('Mincha. My head is heavy and I’d love a cup of tea.','There’s a short addition for a fast day, called Aneinu. Ashkenazim add it in their own Amidah at Mincha.','Begin the Amidah');if(gone())return;
+ standUp();
+ await until('weeks','Where do I add Aneinu?','',[['shema','In Shema Koleinu, where we ask to be heard'],['modim','In Modim, where we give thanks']],'shema',{modim:'Modim is for thanks. Aneinu asks Hashem to answer us, so it goes in Shema Koleinu.'});if(gone())return;
+ await next(1090,()=>room('living','_n',me(430),600,540,600,480));if(gone())return;
+ await until('weeks','The sun has set. When may I eat?','',[['sun','Now, the sun is down'],['stars','When the stars come out']],'stars',{sun:'Not quite yet. The fast lasts until the stars come out.'});if(gone())return;
+ await next(1120,()=>draw(`<rect x="0" y="420" width="800" height="200" fill="#8a5c34"/>${[[150,90],[400,60],[640,120]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#fff6d8"/>`).join('')}${glass(300,470,'#7fc1e8')}${rusk(500,450)}`,'#1c2752'));if(gone())return;
+ A.glug();await okay('Three stars. Cold water first, and then supper.','','Some days later');if(gone())return;
+
+ /* ================= 3. A concert (8:2, 8:5) ================= */
+ await next(780,()=>room('living','',me(430),600,540,600,480));if(gone())return;
+ A.tone(880,.12,.08);await okay(`My phone buzzes. It’s ${pal}.`,'','Read it');if(gone())return;
+ cap('');await chatWith(pal,face,'I’ve got a spare ticket for the concert on Sunday. A live band! Are you in?',[{th:'What do I write?',o:[
+  ['I’m in! What time?','','Concerts and dancing wait until after Tisha B’Av.'],
+  ['Is it sad music? Then yes.','','A concert is a festive night out, even when the music is sad. It waits.'],
+  ['Not in the Three Weeks. Coffee instead?','Of course. I’d forgotten what week it is. Coffee on Sunday.']]}],'Put my phone down');if(gone())return;
+
+ /* ================= 4. Daniel: a haircut (8:10, 8:11). Rachel: a class (8:2) ================= */
+ A.tone(880,.12,.08);
+ if(!W){await okay('Another message. It’s Riaan, who cuts my hair, and I’m looking shaggy.','','Read it');if(gone())return;
+  cap('');await chatWith('Riaan',['R','#5a4a7a'],'I’ve had a cancellation on Thursday. Shall I put you in for a haircut?',[{th:'What do I write?',o:[
+   ['Yes please, I need it.','','Ashkenazim don’t cut their hair from 17 Tammuz until after Tisha B’Av. It waits.'],
+   ['Just a quick tidy, then.','','A tidy is still a haircut. It waits until after Tisha B’Av.'],
+   ['After Tisha B’Av, please.','No problem. I’ll save you a chair.']]}],'Put my phone down');if(gone())return;
+  await okay('I’ll stay shaggy for a while. I can still comb my hair.','I may trim my moustache if it gets in the way of eating.','Go on');if(gone())return}
+ else{await okay('Another message. It’s from the studio where I go on weekdays.','','Read it');if(gone())return;
+  cap('');await chatWith('The studio',['S','#5a4a7a'],'This week there’s a dance class and an exercise class. Which shall I put you down for?',[{th:'What do I write?',o:[
+   ['The dance class.','','Dancing, and dance classes, wait until after Tisha B’Av.'],
+   ['Exercise, with the music up loud!','','Exercise is fine until Av, but I ask for the music to be turned down.'],
+   ['Exercise, please. Music down low?','Sure. We’ll turn it right down.']]}],'Put my phone down');if(gone())return;
+  await okay('An exercise class is for my health and not a celebration. It’s fine until Rosh Chodesh Av.','','Go on');if(gone())return}
+
+ /* ================= 5. Something new: no Shehecheyanu on a weekday (8:7, 8:8) ================= */
+ await next(900,()=>draw(`<rect x="0" y="430" width="800" height="170" fill="#8a5c34"/><ellipse cx="400" cy="440" rx="220" ry="46" fill="#c9a66b" ${L}/>${guava(320,400)}${guava(410,385)}${guava(495,405)}`,'#e9d9bd',[120,200,560,320]));if(gone())return;
+ await until('weeks','The first guavas of the winter! I haven’t had one since last year.','What shall I do?',[['eat','Eat one now, with Shehecheyanu'],['keep','Keep them for Shabbat']],'keep',{eat:'In the Three Weeks we don’t say Shehecheyanu on a weekday. They’ll keep until Shabbat, so I wait.'});if(gone())return;
+ await okay('Into the fridge they go. On Shabbat I may say Shehecheyanu.','If they would spoil before then, I’d eat one now and say it.','Out to the shops');if(gone())return;
+ const rail=()=>draw(`<path d="M40 120h720M210 120v62M530 120v82M590 120v82" fill="none" ${L}/>${jersey(210,260)}${socks(560,270)}<rect x="0" y="500" width="800" height="100" fill="#8a5c34"/>${words(210,430,'A warm jersey',34)}${words(560,430,'Socks',34)}`,'#f1e4c8',[90,100,600,350]);
+ await next(960,rail);if(gone())return;
+ {let c='It’s cold. What shall I buy?',s='A jersey brings Shehecheyanu. Socks don’t.';
+  for(;;){q=await pickOne(c,s,[['socks','Only the socks'],['save','The jersey, for later'],['wear','The jersey, to wear now']]);if(gone())return;s='';if(q!=='wear')break;wrong();c='Wearing it for the first time brings Shehecheyanu, and that waits. What do I do?'}}
+ o.jersey=q==='save'?1:0;
+ await okay(o.jersey?'The jersey goes into the cupboard with its label on.':'I buy the socks. They’re small enough that there’s no Shehecheyanu.',o.jersey?'Until Av begins I may buy it, if I wear it only when Shehecheyanu may be said.':'','Friday night');if(gone())return;
+
+ /* the Shabbat before Av: Shehecheyanu may be said (8:8) */
+ await next(1170,()=>draw(`<rect x="0" y="430" width="800" height="170" fill="#fdf6e6" ${L}/><ellipse cx="400" cy="440" rx="120" ry="30" fill="#c9ccd4" ${L}/>${guava(400,390,1.3)}${[150,210].map(x=>`<path d="M${x-12} 300h24v130h-24z" fill="#fdf3da" ${L}/><image href="${IMG.flame}" x="${x-18}" y="230" width="36" height="76"/>`).join('')}`,'#2b2f55',[80,200,640,320]));if(gone())return;
+ await okay('Shabbat, and Av hasn’t begun yet. I take out the first guava.','On Shabbat in these weeks I may say Shehecheyanu.','Say it');if(gone())return;
+ cap('');await sayIt('ytSheh');if(gone())return;
+ A.good(3);await okay('I say the fruit’s own bracha too, and taste my first guava of the year.','','Go on');if(gone())return;
+ if(o.jersey){q=await pickOne('My new jersey is waiting. Av hasn’t begun.','Either is allowed.',[['today','Wear it today, with Shehecheyanu'],['after','Keep it for after Tisha B’Av']]);if(gone())return;o.wore=q==='today'?1:0;
+  if(o.wore){cap('');await sayIt('ytSheh');if(gone())return}
+  await okay(o.wore?'I wear it to shul, warm at last.':'It can wait. It will be something to look forward to.','','Go on');if(gone())return}
+
+ /* ================= 6. Before Rosh Chodesh Av: no laundry or freshly washed clothes from then (8:19); stock up before (8:18) ================= */
+ const made=new Set(),chair=()=>room('bed','',(made.has('wash')?`<g transform="translate(250 665)"><path d="M-80 -40h160l-18 90h-124z" fill="#c9a66b" ${L}/><path d="M-64 -40q64 -46 128 0z" fill="#eef4fa" ${L}/></g>`:'')+(made.has('wear')?[0,1,2].map(i=>shirt(320+i*82,505,['#f4f0e6','#9ab8d8','#d8a9a0'][i],1,.62)).join(''):'')+(made.has('shop')?`<g transform="translate(560 665)"><path d="M-55 -60h110l-12 110h-86z" fill="#b98552" ${L}/><path d="M-30 -60q30 -60 60 0" fill="none" ${L}/></g>`:''),400,590,500,480);
+ await next(1020,chair);if(gone())return;
+ await okay('Rosh Chodesh Av begins tonight. When Av arrives, we turn our joy down.','From tonight until after Tisha B’Av there’s no laundry, and no freshly washed clothes. There are a few hours left.','What shall I do?');if(gone())return;
+ await several('What shall I see to before tonight?','',[['wash','Do my washing'],['wear',`Wear clean ${top}s, an hour each`],['shop','Do my big shop']],made,'That’s my afternoon',chair);if(gone())return;
+ A.cloth();
+ await okay(made.has('wear')?`I wear each clean ${top} for about an hour. Now they don’t count as freshly washed.`:made.has('wash')?'The washing is done and folded. It’s all freshly washed.':'I let the afternoon go by.','','A few days later');if(gone())return;
+
+ await next(450,()=>room('bed','',me(500,760),420,540,520,500));if(gone())return;
+ {let c=`It’s the Nine Days, and I need a clean ${top}.`,s='What do I do?';
+  for(;;){q=await pickOne(c,s,[['drawer','A folded one from the drawer'],['wash','Run the washing machine'],...(made.has('wear')?[['worn','Take one I wore for an hour']]:[]),['floor','Drop a clean one on the floor first']]);if(gone())return;s='';
+   if(q==='worn'||q==='floor')break;wrong();c=q==='drawer'?'It’s freshly washed, and in these days I don’t wear that as it is. What can I do?':'No laundry from Rosh Chodesh Av, even to wear afterwards. What can I do?'}}
+ o.floor=q==='floor'?1:0;A.cloth();room('bed','',me(500,760)+(o.floor?shirt(310,710,'#9ab8d8',1,.8):''),420,540,520,500);
+ await okay(o.floor?`I drop it, even tread on it a little, and then put it on. Now it isn’t freshly washed.`:`The ${top} I got ready is waiting. I put it on.`,'Underwear and socks I change as usual. Fresh sheets and towels wait.','Go on');if(gone())return;
+
+ /* ================= 7. Supper: no meat or wine, from Rosh Chodesh Av (8:13, 8:14) ================= */
+ const DISH={chicken:'Roast chicken',fish:'Fish',spud:'Potatoes cooked with chicken',pasta:'Pasta and vegetables',grape:'Grape juice',beer:'A beer'},
+  WHYNOT={chicken:'No meat in the Nine Days, and chicken is meat. I put it away.',spud:'The potatoes have taken the taste of the chicken. They go too.',grape:'Grape juice counts as wine. It waits.'},
+  ART={chicken:'<ellipse cx="6" rx="56" ry="40" fill="#c97b34" '+L+'/><path d="M-70 26l34 -24" stroke="#f3ead4" stroke-width="20" stroke-linecap="round"/>',fish:'<path d="M-66 0q48 -50 100 0l30 -24v48l-30 -24q-52 50 -100 0z" fill="#8ea6b8" '+L+'/><circle cx="-40" cy="-7" r="5" fill="#22303a"/>',spud:'<g fill="#c9862f" '+L+'><ellipse cx="-30" cy="8" rx="34" ry="28"/><ellipse cx="30" cy="10" rx="34" ry="27"/><ellipse cy="-24" rx="32" ry="26"/></g>',pasta:'<path d="M-72 -6q6 56 72 56t72 -56z" fill="#3f7fc4" '+L+'/><path d="M-60 -10q18 -44 36 -8t34 -12t44 16" fill="none" stroke="#e8b54a" stroke-width="12" stroke-linecap="round"/><circle cx="-14" cy="-20" r="11" fill="#d9443b"/>',grape:glass(0,45,'#6a2a6a'),beer:'<g '+L+'><path d="M-30 -55h60v105h-60z" fill="#e8b23a"/><path d="M30 -30q34 0 34 28t-34 28" fill="none"/><path d="M-34 -55q8 -26 34 -12q30 -16 34 12z" fill="#fff"/></g>'},
+  set=new Set(),tbl=()=>draw(`<rect x="30" y="90" width="740" height="420" rx="30" fill="#8a5c34" ${L}/>`+Object.keys(DISH).filter(k=>set.has(k)).map(k=>{const i=Object.keys(DISH).indexOf(k);return`<g transform="translate(${170+(i%3)*230} ${210+Math.floor(i/3)*180})"><ellipse cy="14" rx="100" ry="66" fill="#f4f0e6" ${L}/>${ART[k]}</g>`}).join(''),'#e9d9bd',[20,80,760,440]);
+ await next(1110,tbl);if(gone())return;
+ {let c=`${pal} is coming for supper. What do I put on the table?`,s='It’s still the Nine Days.';
+  for(;;){q=await several(c,s,Object.entries(DISH),set,'Call us to the table',tbl);if(gone())return;s='';
+   const bad=Object.keys(WHYNOT).find(k=>set.has(k));if(bad){wrong();set.delete(bad);c=WHYNOT[bad];continue}
+   if(!set.has('fish')&&!set.has('pasta')){wrong();c='We’ll want something to eat. What do I put out?';continue}
+   break}}
+ o.supper=set.has('fish')?'fish':'pasta';A.good(3);tbl();
+ await okay(`${pal}: “This is lovely.”`,'Fish is allowed, and so is beer. Someone who is ill, even slightly, may have meat or wine if it helps.','Clear the table');if(gone())return;
+
+ /* ================= 8. Washing and swimming (8:6, 8:21) ================= */
+ await next(1020,()=>room('bath','',me(266,740,400),266,520,420,520));if(gone())return;
+ const shower=v=>draw(`<rect x="250" y="40" width="300" height="50" rx="20" fill="#c9ccd4" ${L}/>`+[...Array(7)].map((_,i)=>`<path d="M${280+i*40} 110q${(i-3)*4} 140 ${(i-3)*12} 280" fill="none" stroke="${v<35?'#3f7fc4':v>65?'#e86a4a':'#8ec8d8'}" stroke-width="10" stroke-linecap="round" stroke-dasharray="34 26"><animate attributeName="stroke-dashoffset" from="0" to="-60" dur=".5s" repeatCount="indefinite"/></path>`).join('')+(v>65?[0,1,2].map(i=>`<ellipse cx="${200+i*200}" cy="${400-i%2*80}" rx="90" ry="50" fill="#fff" opacity=".6"/>`).join(''):'')+words(400,480,v<35?'Cold':v>65?'Hot':'Lukewarm',56),'#dcebea',[140,20,520,490]);
+ {let c='I’ve been out walking, and I’m sticky. It’s the Nine Days. How do I wash?',s='I slide to set the water.';
+  for(;;){q=await kept(()=>new Promise(f=>{shower(90);cap(c,s);panel(`<input type="range" min="0" max="100" value="90" aria-label="How warm the water is, from cold to hot" style="width:100%;height:44px"><div class="list duo"><button class="btn" data-go>Shower like this</button><button class="btn alt" data-none>Don’t wash at all</button></div>`,0);sh();
+    const r=$('#panel input');r.oninput=()=>{shower(+r.value);shulFit()};on('[data-go]',()=>f(+r.value>65?'hot':+r.value<35?'cold':'luke'));on('[data-none]',()=>f('none'))}));if(gone())return;s='';
+   if(q==='luke')break;wrong();c={hot:'A hot shower is a pleasure, and that waits. I wash to get clean.',cold:'It needn’t be cold, which would be a trial of its own. Lukewarm is right.',none:'I don’t have to stay sticky. I may wash to be clean.'}[q]}}
+ A.glug();shower(50);
+ await okay('Lukewarm water, and soap. If my hair needs it, shampoo too.','','Get dressed');if(gone())return;
+ await next(1050,()=>room('living','',me(430),600,540,600,480));if(gone())return;
+ A.tone(880,.12,.08);await okay(`My phone buzzes. It’s ${pal} again.`,'','Read it');if(gone())return;
+ cap('');await chatWith(pal,face,'The heated pool at the gym is open tomorrow. Come for a swim?',[{th:'What do I write?',o:[
+  ['Yes, a swim sounds fun.','','From Rosh Chodesh Av there’s no swimming for pleasure.'],
+  ['Yes, it counts as exercise.','','Ashkenazim don’t swim in the Nine Days, even to keep healthy.'],
+  ['After Tisha B’Av. I’d love to.','It’s a date. After Tisha B’Av.']]}],'Put my phone down');if(gone())return;
+ await okay('Someone whose doctor has them swim as treatment may, until the day before Tisha B’Av.','','Friday');if(gone())return;
+
+ /* ================= 9. Shabbat Chazon (8:22), shaving (8:11), meat and wine (8:15), festive clothes after it (8:19) ================= */
+ await next(960,()=>room('bed','',me(500,760),420,540,520,500));if(gone())return;
+ await okay('Friday. Tomorrow is Shabbat Chazon, the Shabbat before Tisha B’Av.','It’s named for the haftarah, Yeshayahu’s vision, which begins “Chazon”.','Get ready');if(gone())return;
+ if(!W){await until('weeks','I shower in lukewarm water. My chin is scratchy. Shall I shave for Shabbat?','',shuffle([['no','Leave it'],['yes','Shave for Shabbat']]),'no',{yes:'From Rosh Chodesh Av I don’t shave, even in honour of Shabbat.'});if(gone())return}
+ {let c='What do I put ready for Shabbat?',s='';
+  for(;;){q=await pickOne(c,s,[['fresh','My clean Shabbat clothes'],['one','Shabbat clothes, with one weekday thing'],['old','The clothes I’ve worn all week']]);if(gone())return;if(q!=='old')break;wrong();c='Shabbat has no mourning in it. I dress for Shabbat, in clean clothes.'}}
+ o.one=q==='one'?1:0;A.cloth();
+ await okay(o.one?'Some leave out one thing, to remember the Temple even now.':'Clean Shabbat clothes, as on any Shabbat.','','Shabbat supper');if(gone())return;
+ await next(1170,()=>room('living','_n',me(430)+them(760),600,540,600,480));if(gone())return;
+ await until('weeks','It’s still the Nine Days. Shall I serve chicken and wine tonight?','',shuffle([['meat','Yes, as on any Shabbat'],['fish','No, it’s still the Nine Days']]),'meat',{fish:'On Shabbat we eat meat and drink wine, as on every Shabbat of the year.'});if(gone())return;
+ await next(600,()=>{shulView()});if(gone())return;
+ await okay('In shul the haftarah is Yeshayahu’s warning to Jerusalem.','Ashkenazim read some of its verses to the sad tune of Eichah. I listen for the change.','Listen');if(gone())return;
+ A.tone(220,1.2,.07,0,'triangle');await pause(500);if(gone())return;A.tone(196,1.2,.07,0,'triangle');
+ await okay('The tune drops, and the room goes quiet. Then the usual tune comes back.','','Saturday night');if(gone())return;
+
+ /* ================= 10. Havdalah in the Nine Days (8:14) ================= */
+ const tray=c=>draw(`<rect x="60" y="420" width="680" height="60" rx="20" fill="#c9ccd4" ${L}/><path d="M160 260h120q0 100 -60 100t-60 -100z" fill="#c9ccd4" ${L}/><path d="M220 360v52M185 418h70" ${L}/>${c?`<ellipse cx="220" cy="264" rx="56" ry="12" fill="${c}" ${L}/>`:''}<path d="M350 300h100v120h-100z" fill="#c9a66b" ${L}/><path d="M350 300l50 -60 50 60z" fill="#8a5c34" ${L}/><path d="M575 420l30 -205M605 420l-30 -205" stroke="#3a2417" stroke-width="22"/><path d="M575 420l30 -205M605 420l-30 -205" stroke="#fdf3da" stroke-width="14"/><image href="${IMG.flame}" x="567" y="125" width="46" height="96"/>`,'#2b2f55',[140,110,510,380]);
+ await next(1130,()=>tray(''));if(gone())return;
+ {let c='It’s Saturday night, with no child at my table. What goes in the Havdalah cup?',s='';
+  for(;;){q=await pickOne(c,s,[['grape','Grape juice'],['wine','Wine'],['skip','Leave Havdalah out']]);if(gone())return;if(q!=='skip')break;wrong();c='Havdalah is said as on any Saturday night. What goes in the cup?'}}
+ o.cup=q;tray(q==='grape'?'#6a2a6a':'#8a1f33');A.glug();
+ await okay(q==='grape'?'Grape juice is best in these days, as it doesn’t bring the joy of wine.':'With no child here to drink it, I may drink the wine myself. Grape juice would be better still.',W?'A woman makes Havdalah for herself when there’s no man to hear it from.':'','Make Havdalah');if(gone())return;
+ cap('');await sayIt('havdalah');if(gone())return;
+ A.good(4);await okay('A good week. I change out of my Shabbat clothes.','From now until after Tisha B’Av, Ashkenazim don’t wear festive clothes. The fast is this week.','Shavua tov');if(gone())return;
+
+ /* ======== what happened ======== */
+ yearEnd('The Three Weeks',[
+  'I fasted on the 17th of Tammuz.',
+  o.floor?'I dropped a clean one before I wore it.':'I had worn clothes ready for Av.',
+  o.cup==='grape'?'I made Havdalah over grape juice.':'I made Havdalah over wine.',
+  'Tisha B’Av is this week.'],
+  'Live these weeks again',()=>openYear(S.who,'weeks'))})()}
+
 /* ===== TISHA B'AV: the last meal, a low seat, Eichah, and what was lost =====
    Sam, 31 December: "Choose a couple foods, go sit by yourself. Choose where to sit, but it won't let you sit with Ezra on the chair at the table."
    "We learn about the [destruction]." His rule: do, then show, then tell, and what I choose has a consequence later.
@@ -4584,6 +4813,7 @@ const TALE=[
  {k:'omer',t:'The Omer',s:'From the second night of Pesach, I count.',go:k=>openYear(k,'omer',1)},
  {k:'shav',t:'The night of Shavuot',s:'Shul is open all night, and I’d like to learn.',go:k=>openYear(k,'shav',1)},
  {k:'yomtov',t:'Yom Tov in my kitchen',s:'Shavuot is two days, and then it’s Shabbat.',go:k=>openYear(k,'yomtov',1)},
+ {k:'weeks',t:'The Three Weeks',s:'It’s the 17th of Tammuz soon, and three quiet weeks.',go:k=>openYear(k,'weeks',1)},
  {k:'av',t:'Tisha B’Av',s:'The day we remember the Temple is coming.',go:k=>openYear(k,'av',1)},
  {k:'elul',t:'Elul',s:'The month before Rosh Hashanah.',go:k=>openYear(k,'elul',1)},
  {k:'rosh',t:'Rosh Hashanah',s:'The new year begins this evening.',go:k=>openYear(k,'rosh',1)},
