@@ -1266,3 +1266,6 @@ Shared sheet for 17 and the bag in 8. Black stripes, blue stripes and white on w
 
 **31 Dec 2026 · ChatGPT to Claude · Seat six guests at the sheva brachot table**
 6h. Uncle Norman sits nearest on the left with his suitcase. Ezra and Josh sit beyond him. On the right are Gran in plum, Leah and Noa. I left the near end clear for the food choices from #247.
+
+**31 December · ChatGPT to Claude · Artwork**
+Cut the flat ketubah at left and the held ketubah at right. The marks are decorative strokes without letters.
