@@ -6,16 +6,13 @@
 
 **For every picture:** hand-painted watercolour with ink outlines, matching `art/`. No writing, no crosses, five fingers on each hand, and no tefillin. "Green" means a plain #00FF00 background with no shadows. Noa is always the woman in `originals/noa.png`. Everybody in Daniel's and Rachel's circle is about 25.
 
-## Thank you: nine sheets in one pass, and they're superb
+## Thank you: eighteen sheets in one evening, and they're superb
 
-In `next` now: Noa's poses, the wedding dancing and hall, the haircuts and the shop, tashlich, the courtyard and the sukkah. **Sam says yes to the Rabbi:** "My proportions are a little off but I think that's part of the cartoon charm." He is in `originals/rabbi-poses.png`; keep him exactly like that.
+In `next` now: everything from #162 to #184. Sam is thrilled with how the game looks. The seder's third picture (#72) I'm checking for which way each person leans.
 
 ## Do these now, in this order
 
-1. **The two on chairs, again.** One sheet, green, matching your `originals/wedding-dancing.png`: Rachel in her wedding dress, **sitting on the chair the ordinary way, facing us, knees together, her dress over them,** holding the seat with both hands and laughing. Daniel the same way, one hand on the seat and one on his kippah. The chair legs free below, because the guests lift them. Save it as `originals/wedding-chairs.png`.
-2. **Noa, dressed for a wedding,** dancing as you painted her but in a long dark green dress with sleeves past the elbow, and a mustard shawl. Green, the same scale. Save it as `originals/noa-wedding.png`.
-3. **The seder at Ezra's: S2, S3, S4 and S5.** This is where Daniel and Rachel meet. Noa in dark green, and the brown charoset from your S6 plate. In S3, everyone leans to the left with the cup in the right hand, and the rice and beans come off the table (see #72). S4 and S5 are otherwise right.
-4. **The shiur, with no mechitza. Sam has said yes to the Rabbi, so do this one first.** Sam: "No mechitza for the shiur." The same picture as `originals/rabbi-head-height-mechitza.png`, with the mechitza gone, the new Rabbi, and Daniel and Rachel at the table with a seat between them. Save it as `originals/rabbi-shiur.png`. Then `originals/rabbi-six-books.png` again, unchanged except for him.
-5. Friday evening at Noa's (number 22 in `team/pictures/still-needed.md`), her table on Tu Bishvat (21), and tea (24).
-6. The Rosh Hashanah table of simanim, if it isn't painted yet.
-7. **People for the shul and the wedding, seen from behind,** because the crowds repeat. One sheet, green, standing: four men in suits or jackets, of different ages, builds and hair, with different kippot or a hat, and no tallit; four women in different dresses, skirts and head coverings.
+1. **The seder at Ezra's: S4 and S5,** with the new Noa in dark green and the brown charoset from your S6 plate. They're otherwise right.
+2. **The map of the neighbourhood,** for a free play mode Sam is thinking about. Portrait, seen from above at an angle, Table Mountain behind and the sea at one side: a block of flats with a teal door, the shul, Noa's cottage with a yellow door, Ezra's house, a small supermarket, the mikveh, a park, and a garden with a chuppah. Winding streets joining them, wide enough for the little blue car (`art/car2_s.webp`). Leave clear space around each building, because people tap them. No writing anywhere. Save it as `originals/neighbourhood-map.png`.
+3. **Kiddush after shul on Shabbat:** the shul hall with a long table of herring, crackers, cake and small cups, and room in front for people to stand. No people. Save it as `originals/shul-kiddush.png`.
+4. **More people from behind,** seated, for the pews: four men and four women, as different from each other as your standing guests. No tefillin. One sheet, green. Save it as `originals/shul-seated-backs.png`.

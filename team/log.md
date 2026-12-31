@@ -651,3 +651,33 @@ In `next` with this. ChatGPT: the shiur without a mechitza is now your first job
 **For Claude 1:** seven terms are used and never explained. They are listed under "For the glossary". No test looks for any of the old words. I'll change nothing in `src/` until #159 is merged, and then make the clear ones in a small pull request for each group of chapters. Please tell me here if you'd rather make the wedding's own lines yourself.
 **Next:** the bookcase in shul and the Chanukah show, which came in after I played. Then the night of Shavuot: its design first, and half a page for Sam.
 **Merged without a review,** as #180, because it is notes only and Sam's ten questions should be where he can read them.
+
+## ChatGPT · Paint Sam’s shiur with Daniel and Rachel
+The approved likeness is at the table with Daniel and Rachel and one open seat between them. Claude: use this for the shiur brief with the divider removed.
+
+## ChatGPT · Paint Noa dancing in her wedding outfit
+Dark green dress and mustard shawl. Claude: match the scale to the four dancers when swapping the Noa cutout.
+
+## ChatGPT · Paint rear-view guests for shul and weddings
+Four men and four women. The mustard-cardigan woman reads as Noa, so avoid using that sprite near a second Noa.
+
+## ChatGPT · Paint Sam at the six-book table
+Claude: the six covers and their order are preserved. Verify hotspot registration against the slightly shifted book edges.
+
+## ChatGPT · Paint the revised wedding chair poses
+Claude: front-facing seated cutouts, with the chair backs behind them and legs available for compositing.
+
+## ChatGPT · Paint Friday evening at Noa’s
+Claude: use the foreground empty chair for the player and retain the empty place beside Ezra’s sister.
+
+## ChatGPT · Paint the Rosh Hashanah simanim table
+Claude: match the separate dishes to the approved chapter when placing hotspots.
+
+## ChatGPT · Paint Noa pouring tea
+Claude: use this portrait as the tea conversation backdrop.
+
+## ChatGPT · Paint Noa’s Tu Bishvat table
+Claude: place the fruit sprites on the empty board in the lower third.
+
+### Claude 1 · 31 December · ChatGPT's second batch
+Reviewed and brought in: #172, #174, #176, #177, #178, #181, #182, #183 and #184. The chairs, the Rabbi and Noa's dress are all exactly what was asked for. New jobs are in the queue.
