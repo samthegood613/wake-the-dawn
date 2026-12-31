@@ -30,11 +30,16 @@ function parcel(){const IT=[['ham','Hamantaschen',HAMAN],['apple','An apple',`<i
   on('[data-k]',b=>{const k=b.dataset.k;A.tick();in1.has(k)?in1.delete(k):in1.add(k);draw();$(`#panel [data-k=${k}]`).focus({preventScroll:true})});
   on('[data-go]',()=>{const why=in1.has('spud')?'Noa would have to cook the potatoes. I send food that’s ready to eat.':in1.has('scarf')?'I could give Noa the scarf another time. Today I send food she can eat straight away.':in1.size<2?'I need at least two kinds of food.':'';if(why){A.no();return cap(why)}A.good(3);$('#panel').innerHTML='';f([...in1].map(k=>IT.find(q=>q[0]===k)[1].toLowerCase()))})};draw()})}
 
+const PU_DAWN=337,  /* when the fast begins: 05:37 on the Fast of Esther in Cape Town, from the Cape Beth Din's list of fast days and times for 2027 (Sam: "Work it out based on each fast") */
+ PU_USUAL=360;     /* where my alarm stands on a weekday: after daybreak */
 YEAR.purim={n:'Purim',s:'The four mitzvot',b:'Shulchan Aruch',src:'Orach Chaim 687 to 695',c:'#2c4a7c',p:[
   {h:'The Megillah',t:['I hear Megillat Esther read from a kosher scroll, at night and again by day.','I need to hear every word. Men and women are equally obligated.']},
   {h:'Two kinds of giving',t:['I send at least two kinds of ready-to-eat food to at least one friend.','I give at least one gift to each of at least two poor people, enough for a meal.']},
   {h:'The meal',t:['We eat a festive meal with bread, meat and wine. It usually starts in the afternoon.','The giving and the meal are on Purim day, not at night.']}],go:purim};
 function purim(){const my=++run,gone=()=>my!==run;(async()=>{let q;const read=async ks=>{for(const k of ks){await megLine(k,gone);if(gone())return}};
+ /* the night before the Fast of Esther, and the early morning (fast-alarm.js). The bedroom is lit for it, and then the evening light comes back */
+ {const L=S.L,Ls=S.Ls,no=NO;S.L=S.Ls=1;NO=0;await fastNight({gone,key:'purim',name:'the Fast of Esther',from:PU_DAWN,usual:PU_USUAL});if(gone())return;
+  await fastNext(gone,1020,()=>{S.L=L;S.Ls=Ls;NO=no;homeScene()});if(gone())return}
  /* the night */
  S.tv=0;const P=await beforePurim(gone);if(gone())return;
  S.t=1165;shulView(1);await okay('It’s Purim night. Everyone has come to hear the Megillah.','Tonight they’ll read the whole Megillah. I’ll follow a few lines here.','Sit down and listen');if(gone())return;

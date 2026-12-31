@@ -12,6 +12,7 @@ def run(b,who,W,H):
     def opened(watch,chag='purim'):
         pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('[data-yr]');pg.evaluate("w=>localStorage.setItem('dawn_learnt_'+w,'[\"purim\",\"chan\",\"cham\"]')",who);pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');pg.click(f'[data-y={chag}]')
         if chag=='chan':pg.click('.nights [data-n="2"]')
+        if chag=='purim':v('ok');v('no');v('ok');v('ok')  # the night before the Fast of Esther (play_chagim.py plays it properly)
         pg.wait_for_selector('#panel [data-v=tv]')
         if chag=='purim':v('tv');pg.wait_for_selector('#panel [data-v=no]')
         if watch==0:sh('lit')
