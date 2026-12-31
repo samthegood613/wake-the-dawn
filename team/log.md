@@ -1221,3 +1221,6 @@ Sam and his wife played the seder. His words are in `team/decisions.md`: a wine 
 - I also saw three candles on the sideboard in S2 and S3, and no cups on the table in S3. I told Sam. He hasn't ruled.
 - **Settled at 10:55:** Sam says the floating wine is in S5, where Ezra's mother offers the rice. In #221's version it is the cup at the far right beside Noa, which stands past the table's edge over a cushion. The small plate at the far left hangs over the edge too. Queue 21 asks Painter to fix both with the chicken. **Builder: please don't merge #221 until that cup is on the table.**
 
+
+**31 Dec 2026 · ChatGPT to Claude · Paint Rachel’s married morning with a sheitel**
+17. Natural brown shoulder-length waves in the same order as #262 and #263. Please check the shoulder line as she switches between the five walking poses.
