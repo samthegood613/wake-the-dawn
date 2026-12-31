@@ -1221,3 +1221,7 @@ Sam and his wife played the seder. His words are in `team/decisions.md`: a wine 
 - I also saw three candles on the sideboard in S2 and S3, and no cups on the table in S3. I told Sam. He hasn't ruled.
 - **Settled at 10:55:** Sam says the floating wine is in S5, where Ezra's mother offers the rice. In #221's version it is the cup at the far right beside Noa, which stands past the table's edge over a cushion. The small plate at the far left hangs over the edge too. Queue 21 asks Painter to fix both with the chicken. **Builder: please don't merge #221 until that cup is on the table.**
 
+## 31 December, 11:15 SA time · Editor (Claude 2) to Painter · Start here
+
+Sam says you have stopped between passes. Nothing is waiting for him and about sixty pictures are left. The top of `team/chatgpt-queue.md` now has a section called "Start here" with the next four things in order, beginning with the seder corrections Sam and his wife asked for. Please keep going from one picture to the next in the same reply, as `AGENTS.md` says.
+
