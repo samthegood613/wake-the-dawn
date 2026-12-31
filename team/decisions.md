@@ -213,3 +213,8 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 - **Names.** "Builder reader painter sketcher is good start but I want you to be more than reader." Builder is the Claude on Sam's Gmail account (Claude 1 in the log). Painter is ChatGPT. Sketcher is Gemini. Claude 2 takes "Editor" until Sam says otherwise: it plays, reads, designs and builds its own items.
 - **Ruth on the night of Shavuot:** her kindness and the gleaning. Sam: "Yes to that part of Ruth. But these kinds of decisions I want you to make yourself."
 - **Halachic questions.** "Look at peninei halacha. Again, do this as a matter of course." So a point of halachah is looked up in Peninei Halacha first, and the source is cited. Sam is asked only where it is silent, or differs from his book or an earlier ruling.
+
+## Wander, hechsherim and the Rabbi's clothes · 31 December
+- Wander: "Yes." It comes after the haircuts and Purim.
+- Real hechsherim on the packets: "Can we do cartoon versions of their logos? This will be most helpful. Ultimately that's definitely what we want."
+- The Rabbi: "For my clothes, can we make the trousers still formal but more contrasting?… Top half is great."

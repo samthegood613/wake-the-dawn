@@ -1,6 +1,6 @@
 # Wander: a free play mode
 
-Claude 1, 31 December. Sam asked how to do "a free play mode, where you can just explore the flat, town, shul etc". **Not started: he hasn't yet said to build it.**
+Claude 1, 31 December. Sam asked how to do "a free play mode, where you can just explore the flat, town, shul etc". **Sam has said yes. It comes after the haircuts and Purim.**
 
 ## Sam's rule for it
 "The main thing to keep wander honest is that 90% of what you do is still religious. It's not light switches and new clothes and hadedas, it's buying food with a hechsher, saying brachot when I eat at home, learning at home and at shul. Buying Judaica? That's a nice new one to add! The Judaica store and I can buy books to take home, a new washing cup, Shabbat candles... Or things to donate to the shul."
