@@ -16,7 +16,7 @@ def run(b,who,W,H):
     for i in range(3):pg.wait_for_selector('.page');sh(f'learn{i}');nx();pg.wait_for_timeout(200)
     pg.wait_for_selector('[data-v=go]');sh('before');v('pray');ok('make peace' in cap(),cap());v('all');ok('sorry for' in cap(),cap());sh('why');v('go')
     pg.wait_for_selector('[data-v=ok]');sh('noa');v('ok');sh('thinks');v('ask' if who=='m' else 'help');sh('told');v('ok');sh('glad');v('ok')
-    v('ok');v('lea');ok('leather' in cap(),cap());sh('shoes');v('slip');v('ok');pg.wait_for_selector('.page');sh('candles');nx();pg.wait_for_timeout(200);sh('shehecheyanu');nx()
+    v('ok');v('heavy');ok('thirsty' in cap(),cap());v('none');ok('mitzvah' in cap(),cap());sh('meal');v('light');v('go');sh('together');v('ok');v('tea');ok('a little early' in cap(),cap());v('stop');v('lea');ok('leather' in cap(),cap());sh('shoes');v('slip');v('ok');pg.wait_for_selector('.page');sh('candles');nx();pg.wait_for_timeout(200);sh('shehecheyanu');nx()
     pg.wait_for_selector('[data-v=ok]');sh('kolnidrei');v('ok');sh('answer');nx();v('show' if who=='m' else 'share');sh('beside');v('ok')
     pg.wait_for_timeout(900);pg.wait_for_selector('[data-v=ok]');sh('morning');v('ok');pg.wait_for_selector('[data-v=run]');sh('yonah');v('run' if who=='m' else 'go');v('ok');sh('nineveh');nx()
     pg.wait_for_timeout(900);pg.wait_for_selector('[data-v=ok]');sh('neilah');v('ok');pg.wait_for_selector('.page');sh('shema');nx()

@@ -1026,3 +1026,8 @@ My last three entries were stamped 13:00, 15:30 and 15:50. I've corrected them t
 12. The three Amidah lines in the rain scene came from a helper's memory. I checked them against the Ashkenaz siddur on Sefaria and they match. Siddurim differ on one vowel, hagashem or hageshem. Which does our shul say?
 
 **Next.** The map (a helper is on it: signs, and tap a place to drive there). Then the rest of the year from `team/sources/rest-of-year.md`: Elul and selichot, the weeks before Pesach, a Yom Tov kitchen, Rosh Chodesh, the Three Weeks. I'll put the list to Sam before building.
+
+## 31 December, 08:20 SA time · Editor (Claude 2) · The meal before Yom Kippur
+
+**Done.** Sam asked for the last meal "also for Yom Kippur". It was one line, and is now something I do: I choose what goes on the table (a heavy, spicy meal and no meal at all each get a reason), Ezra or Noa invites me to eat with them and either answer is fine, and I stop a few minutes before sunset. The source is Yamim Nora'im 5:9, 5:10 and 7:8. It is a happy meal with bread, so nobody sits alone as before Tisha B'Av (that was question 4 for Sam in the 07:40 entry). `play_kippur.py` prints `ERRORS []` at 390 and 320.
+
