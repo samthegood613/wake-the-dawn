@@ -36,7 +36,7 @@ def run(b,who,W,H):
         v('cw');ok('anticlockwise' in cap(),'clockwise: '+cap());v('acw')
         pg.wait_for_selector('[data-wk]');pg.wait_for_timeout(600);sh('circle');drag(1,.4);ok('round anticlockwise' in pan(),'dragged the wrong way: '+pan());sh('wrongway');drag(-1,.5);ok(pg.query_selector('[data-wk]'),'round already')
         for i in range(10):
-            if pg.query_selector('[data-wk]'):pg.click('[data-wk]');pg.wait_for_timeout(400)
+            pg.evaluate("()=>{const b=document.querySelector('[data-wk]');if(b)b.click()}");pg.wait_for_timeout(400)
         v('ok')
     else:
         till('I watch from');v('ok');till('What do I hold');sh('watch');v('lul')
