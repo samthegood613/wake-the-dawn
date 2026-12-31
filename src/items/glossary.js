@@ -1,7 +1,7 @@
 /* ===== WORDS: the Hebrew and Yiddish in the game, each with a plain meaning =====
    Sam: "People who don't know Hebrew might not know that Imma is Mum. That's also something that will go in the glossary."
    One row: the word as the game spells it, what it is, the Hebrew if the game shows it, other spellings the game uses.
-   These are dictionary meanings. They say what a thing is, never what anybody must do.
+   These are dictionary meanings, checked against Sam's lexicon. They say what a thing is, never what anybody must do.
    tools/glossary_words.py lists the words to look for. meaning(word) is for other code and for tests; glossary() opens the page */
 const GLOSS=[
 ['Adar','A Hebrew month, around February or March.','אדר'],
@@ -24,6 +24,7 @@ const GLOSS=[
 ['Ashrei','A psalm that begins “Happy are those”.'],
 ['Av','A Hebrew month, around July or August.','אב'],
 ['Bamidbar','The book of Numbers.','במדבר'],
+['bar mitzvah','Coming of age in Jewish law: boys at thirteen, girls at twelve.','','bat mitzvah'],
 ['Barchu','The chazan’s call to everyone to bless Hashem.'],
 ['Baruch','“Blessed”: the first word of a bracha.'],
 ['Baruch hamavdil','“Blessed is the One who separates”, holy from weekday.'],
@@ -70,6 +71,7 @@ const GLOSS=[
 ['Elul','A Hebrew month, around August or September.','אלול'],
 ['Emet Veyatziv','The paragraph after the Shema in the morning.'],
 ['eruv','A Shabbat carrying boundary, or food set aside before Yom Tov.'],
+['eruv tavshilin','Food set aside before a Yom Tov that runs into Shabbat.'],
 ['etrog','A lemon-like fruit taken with the lulav on Sukkot.','','etrogim'],
 ['gabbai','The person who helps run the shul service.'],
 ['gelt','Money, in Yiddish. At Chanukah, often chocolate coins.'],
@@ -130,6 +132,7 @@ const GLOSS=[
 ['lulav','A palm branch, waved on Sukkot.','','lulavim'],
 ['Ma’ariv','The evening prayers.'],
 ['ma’aser','A tenth, often of income, given to charity.'],
+['Magen David','The Star of David, a six-pointed Jewish sign.'],
 ['Maggid','The part of the seder that tells the story.','מגיד'],
 ['Mah Nishtanah','The four questions asked at the seder.','מה נשתנה'],
 ['Ma’oz Tzur','A Chanukah song about being saved.','מעוז צור'],
@@ -147,16 +150,18 @@ const GLOSS=[
 ['mezuzah','A small scroll fixed to a doorpost.','','mezuzot'],
 ['mikveh','A pool of water for dipping, to make ready or pure.'],
 ['Mincha','The afternoon prayers.','','Minchah'],
-['minyan','Ten Jewish adults, the number needed for some prayers.'],
+['minyan','Ten Jewish men, the number needed for some prayers.'],
 ['Mishloach manot','Gifts of food sent to friends on Purim.'],
 ['Mishnah','The first written collection of the spoken Torah.'],
 ['Mishnah Berurah','A well-known book explaining the daily laws of the Shulchan Aruch.','משנה ברורה'],
 ['Mishpatim','“Judgements”: mitzvot whose reasons are clear to us.'],
-['mitzvah','A commandment from Hashem; also, a good deed.','','mitzvot'],
+['mitzvah','A commandment from the Torah or the Sages; also, a good deed.','','mitzvot'],
 ['Modeh Ani','“I thank You”: the first words on waking.','מודה אני','Modah Ani'],
 ['Modim','The thank-you blessing in the Amidah.'],
+['Mordechai','Esther’s relative, a hero of the Purim story.'],
 ['Moshe','Moses.'],
 ['Motzi','The seder step of the bracha over bread.','מוציא'],
+['muktzeh','Things set aside from Shabbat and Yom Tov use, like money.'],
 ['Mussaf','The extra Amidah on Shabbat, new months and festivals.','','Musaf'],
 ['Nachem','A prayer for comfort, said on Tisha B’Av.'],
 ['Ne’ilah','“Locking”: the last prayer of Yom Kippur.'],
@@ -165,6 +170,7 @@ const GLOSS=[
 ['netilat yadayim','Washing the hands from a cup, with a bracha.','על נטילת ידיים','Al Netilat Yadayim'],
 ['Nirtzah','The last step of the seder.','נרצה'],
 ['Nisan','A Hebrew month, around March or April.','ניסן'],
+['Noach','Noah.'],
 ['Nun','A Hebrew letter, one of four on a dreidel.','נ'],
 ['Omer','The forty-nine days counted from Pesach to Shavuot.'],
 ['Orach Chaim','The part of the Shulchan Aruch about daily life.'],
@@ -197,6 +203,7 @@ const GLOSS=[
 ['shalom','Peace; also hello and goodbye.'],
 ['Shalom aleichem','“Peace be with you”, a greeting.'],
 ['shamash','The helper candle that lights the other Chanukah lights.'],
+['Shanah tovah','“A good year”, a greeting around Rosh Hashanah.'],
 ['Shavua tov','“A good week”, said after Shabbat.'],
 ['Shavuot','The festival of receiving the Torah at Sinai.'],
 ['Shehakol','A bracha for water, milk and many other foods.','שהכל'],
@@ -257,6 +264,7 @@ const GLOSS=[
 ['yad','“Hand”: a pointer for reading the Torah scroll.'],
 ['Yad Vashem','The Holocaust museum and memorial in Yerushalayim.'],
 ['Yehoshua','Joshua, who led after Moshe.'],
+['Yehudah','Judah; in the Chanukah story, the leader of the Maccabees.'],
 ['Yerushalayim','Jerusalem.'],
 ['Yeshayahu','Isaiah, one of the prophets.'],
 ['Yisrael','Israel; also a Jew who isn’t a Kohen or Levi.'],

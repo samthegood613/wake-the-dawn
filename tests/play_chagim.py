@@ -61,6 +61,16 @@ def run(b,who,w,h):# the puppet show has its own test, play_television.py
     again('chan');pg.click('.nights [data-n="8"]');night(8);sh('eighth');pg.click('#panel [data-b]');pg.wait_for_timeout(500)
     # ---- Purim
     again('purim');learn()
+    # the night before the Fast of Esther: one of us sets the alarm (too late first), the other sleeps until the usual time
+    pg.wait_for_selector('#panel [data-v=ok]',timeout=20000);ok('Fast of Esther' in cap(),'the night before: '+cap());sh('fast_night');v('ok');pg.wait_for_selector('#panel [data-v=yes]');ok('05:37' in cap() and '06:00' in pan(),'the fast: '+cap()+pan());sh('fast_decide')
+    if who=='m':
+        v('yes');pg.wait_for_selector('#panel [data-set]');set1=lambda:(pg.click('#panel [data-set]'),pg.wait_for_timeout(200));earlier=lambda:(pg.click('#panel [data-al="-15"]'),pg.wait_for_timeout(200))
+        set1();ok('too late' in pan(),'06:00 accepted: '+pan());sh('fast_toolate');earlier();set1();ok('too late' in pan(),'05:45 accepted: '+pan());earlier();sh('fast_earlier');set1()
+        pg.wait_for_selector('#panel [data-v=put]');ok('05:30' in cap() and '7 minutes' in cap(),'time to eat: '+cap());sh('fast_tray')
+        for k in('glass','rusk'):pg.focus(f'#shul [data-thing={k}]');pg.keyboard.press('Enter');pg.wait_for_timeout(200)
+        v('ok');v('both');sh('fast_ate');v('ok')
+    else:
+        v('no');v('ok');pg.wait_for_selector('#panel [data-v=ok]');ok('06:00' in cap() and '05:37' in cap(),'slept: '+cap());sh('fast_slept');v('ok')
     # getting ready at home: one of us does all of it, the other goes straight to shul
     pg.wait_for_selector('[data-v=go]');sh('purim_home');full=who=='m'
     if full:

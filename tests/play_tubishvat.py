@@ -35,7 +35,9 @@ def run(b,who,W,H):
     c('#panel [data-r="0"]');c('#panel [data-r="x"]')
     pg.wait_for_selector('[data-fr]');c('[data-go]');ok('still empty' in pan(),'empty: '+pan());c('[data-fr=sweets]');c('[data-go]');ok('asked for fruit' in pan(),'sweets only: '+pan());sh('sweets')
     for k in (('sweets','apple','naartjie') if who=='m' else ('grapes','figs','pom','dates','olives','apple','naartjie')):c(f'[data-fr={k}]')
-    sh('plate');c('[data-go]');till('Come in');ok(('add some dates' if who=='m' else 'Grapes') in cap(),'noa: '+cap());sh('noa');v('ok');till('seven kinds');sh('seven');v('ok')
+    sh('plate');c('[data-go]');till('Come in');ok(('add some dates' if who=='m' else 'Grapes') in cap(),'noa: '+cap());sh('noa');v('ok')
+    if who=='m':till('Leah and Josh');sh('friends');v('ok')
+    till('seven kinds');sh('seven');v('ok')
     if who=='w':till('Sweets too');sh('sweets_noa');v('ok')
     v('eat');ok('thank Hashem first' in cap(),'eat first: '+cap());v('bless');nx();till('taste it');sh('taste');tap('eat');till('I start with');sh('eaten');v('ok');v('learn');v('ok')
     # the tree

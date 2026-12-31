@@ -498,5 +498,78 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - "Once they have their twins they'll buy a new family car and say shehecheyanu on the car. Also say hatov on the birth of the twins."
 - The cars chosen: for Daniel the sporty two-door coupé, "in red"; for Rachel the little adventure car with roof bars, "in pink". "Also give Daniel a bicycle he can use when he wants."
 
+<<<<<<< HEAD
+## Sam's answers · 31 December 2026, evening
+- The work lunch, on Peninei Halacha's "avoid going into a restaurant that isn't kosher": "He's writing in Israel, we're all abroad. Make it that you suggest a kosher place but they are not available."
+- The new family car: "Hatov."
+- The twins: "One of each so hatov for the pair."
+- The times on a fast day: "Work it out based on each fast. You can see the times in my email from the Beth Din."
+- Sam sent two photographs of himself as the reference for the Rabbi. They are for the painting tool only and are not in this repository.
+- The Rabbi's new sheet: "Proportions and style are right. Let the tie reach my belt and give me a pocket square in a TV fold. I still don't think it looks like me but we can't spend more time and vanity on this."
+- Leah's clothes: "Change Leah clothes. Otherwise too much yellow with her blonde hair and yellow clothes. Something purple and floral."
+
+## The work lunch has more than one good answer · 31 December 2026, night
+- "Work lunch there is more than one viable option. The Beth Din meal is good and explain the justification for it. The fish or salad are not good. The coke only is also fine and explain that too. Refusing to go altogether is also an option and also explained, but note that there are opinions to go under other conditions. Also therefore an option to ask the Rabbi who advises going and getting the hechsher food but saying that there are other legitimate opinions."
+- The fast's time from the Beth Din's list: "Fast time is great, and apply that to other fasts as well. The way you're saying it is fine."
+
+## More from the list of ideas · 31 December 2026, night
+- "No to honouring parents. Yes to Tefillat HaDerech. Yes to Zimun as part of Shabbat. Sometimes we'll have 3 men at the meal and do the zimun and sometimes we don't."
+- Zimun: sometimes there are three men at the meal and we do it, and sometimes we "don't and won't".
+- "Yes to Shaatnez but I will have to figure that out. Maybe as Daniel when you're shopping for a suit for your wedding you choose from different options and read the labels and one with wool and linen is definitely no good, and one with wool only or linen only still needs to be checked. Polyester only probably doesn't."
+- "No to family purity except that sometimes they're in one bed and sometimes in two. It's just there in the design, not commented upon."
+- "Yes to Chol Hamoed, yes to Yizkor. No to Shiva, no to visiting the sick. Yes to the Chanukah show and other Chanukah items."
+- The glossary's meanings: "Look in my Herzlia lexicon files which will help you."
+- The contact's name: "Mom".
+- The journey for Tefillat HaDerech: "For their honeymoon they'll take a trip somewhere on the coast where Kosher food is more limited so they'll have to take things like grape juice/wine, challah, meat, and kasher the place they're staying."
+
+## Four older questions answered · 31 December 2026, night
+- Shaving in the Three Weeks (Daniel): "Leave for the three weeks".
+- Recorded music: "You open the music player on your phone and choose between no music, sad music, classical music dance music. If you're not sure you can ask your rabbi - who gives you rabbi melamed's ruling." Asked whether it comes before Rosh Chodesh Av or in the Nine Days: "Once in each".
+- A new fruit: "Haetz and then shehecheyanu".
+- "Rachel is not there for Kiddush levana. She does say Hallel, it's a women's festival. Not Mussaf."
+- Gemini's name, now that it paints everything: "Artist."
+
+## The morning after the wedding · 31 December 2026, night
+- "he wakes up and Rachel is still sleeping but she's not in the bed. She should be. Also the tallis bag shouldnt be on the floor. And he should put on the tallis in Shul. It says Rachel is there with her hair covered but I don't see it. In the kitchen she doesn't have her hair covered anymore. And once again she is facing away from me and bigger in proportions (equal height but since she's supposed to be shorter it doesn't work)"
+- "I'm finding the writing overly sentimental and AI - 'Breakfast, in a kitchen that belong to both of us.' and describing the smell of the tallis. It's hard for me to put my finger on what doesn't work for me about this but it doesn't. I do want the warmth but..."
+- "Things like 'The first morning, married' that also breaks my writing preferences. And I don't think there's enough tachlis to this. Throughout the game there's plenty of stuff like he makes the tea too strong and she only tells him afterwards. That's very sweet but that's not what the game is about. Where's her shehakol on the tea for example?"
+- "The wedding chapter description - from the proposal to the dancing. I like the Rachel scene, but the washing cup is a little intrusive. She should get her own bedside table."
+- "I think the mezuzah at home is too low, like 50-60% of the height of the doorway?" (It was: now its foot is at the bottom of the top third.)
+=======
 ## What we're called · 31 December 2026, night
 - "you are builder and other claude is editor. Gemini is Artist and Chat is Painter". (Said to Builder. It replaces "Sketcher" for Gemini.)
+>>>>>>> c0559e6de5696c9b4dab12a51cc473f75ea5906e
+
+## The spoon and the pot · 31 December 2026, night
+- "In the spoon and pot one, my rabbi says he'll call me back. No, we must work through the actual checklist of questions. Are you able to work through a checklist of what to do in a kosher mistake? Good to have for the book as well. I'm thinking along the lines of: Is there actual fleishiks in the soup? If not, was it used in the last 24 hours? When was the spoon last used? Etc. Based on my answers, the Rabbi will tell me if it's kosher or not. Remember the lesson is not just ask your rabbi, it's understand Kashrut."
+
+## The work meeting, and three things seen in play · 31 December 2026, night
+- "I don't like the idea of learning hilchot lashon hara before going into work. Doesn't sit well, framing the workspace as a den of sin. Why not learn those halachot before going to shul, know what I mean? The conflict should be about davening in shul and rescheduling the meeting at work vs davening at home and making it there early. You already have the loshen hora with leah on the phone, why again at work? Okay I'm playing it through now and I see the bit about the painter, that's good."
+- "Megan looks like Rachel. I love the other two characters."
+- "When I walk and then stop there's like a brief blur/transfomration."
+- "In chapter mode, we need a way to know that we've finished each chapter"
+- "Lashon hara halachot moved to a regular learning slot, self study or a shiur with the rabbi sometime."
+- "Don't need touch the mezuzah and kiss fingers text every time, only the first time. After that it just happens."
+- Megan repainted so she does not look like Rachel: "Yes".
+- The selling desk: "Yes, remove it and leave it as a Tuesday message".
+- "I really don't love the blue kite and sun story and really think we should be using real hechshers otherwise we aren't teaching what we're looking for. I also don't think we need to do two sequential chapters on shopping, they should be spread out or part of something else."
+
+## The time calculator, the UOS mark, and shopping · 31 December 2026, night
+- "On the how much time one, give an estimate for each activity, like how long birkat hatorah says. See if you can work that out from the chart. Also we need 5 minutes to put on and take off Tefillin so factor that in even if the BD document didn't. So each thing I tick is like a time calculator adding towards my total. And add Tefilin to the checklist as a necessity."
+- "I asked the UOS and they said I can use their mark for this game."
+- "Shopping is right for friday."
+- Short on time: "let's give a different explanation each time. Let's justify why I'm late. Here are some that occur to me. I'm on my way to the airport, and it's winter so I can only start davening a few minutes before my lift comes (can be phrased more elegantly) Oh no! I woke up late and can't push off my first appointment. Come up with some others."
+- "When he's walking in the 2 brachot chapter I see him with blurring arms sometimes. When you learn Mishna Brura like there, try to give an actual quote not just the general sense across 9 chapters."
+- "In the toivelling, you make it look like shulchan aruch says not to toivel china. I don't think that's the case. For contemporary stuff like this we should look at peninei halacha rather."
+- "Add different brachot for whether it's one or many items." (toivelling)
+- "In the mikveh level, the pot is floating in the water before I remove the sticker. The sticker should be more clearly a price tag, with writing and or barcode."
+- "For the pot, the lid needs to come off. Do a proper illustration of me toivelling it so that someone can see how to actually do it."
+- "A lot of these chapters are too granular and speak to what we've dealt with already, that chapters should be more substantial. Work on what else can and should be grouped together as a unit."
+- Supper at Kim's: "With the Kim kosher I'm uneasy about it. He shouldn't ask someone who keeps kosher to just do it. Check if it's kosher and what they mean by that. If they ordered it in from a kosher caterer, that's different to if she looked up online how to do kosher in her non kosher kitchen. And you learn nothing from saying no to Sunday."
+- "several of these phone conversations end unresolved and that should never be the case."
+- The painting of the Rabbi teaching the shiur: "I do love the phone of me teaching the shiur. I know it's not as artsy as some of the others but I wonder if we can keep it?" It stays.
+- "Yes to the pot paintings" (the pot held above the water, the pot under, the lid under on its own).
+- "Yes to the gropuings." (the chapter page in ten units: Monday morning; Tuesday morning; Davening; Brachot on food; Keeping kosher; A day at work; Noa's new home; Careful words; Learning with the Rabbi; A life together. My own shopping and the food fund go into Friday.)
+- Writing: "Here's another one of wrong writing style. 'Let's ask them questions instead'. What do you mean that you're asking mitzvot questions? It's strange. That's not how I talk and write. Please please look up my notion rules and write in my style. study my transcripts of shiurim and come up with more rules if that's helpfuls."
+- The second shiur: "The mitzva categorisation. This is a great start. The writing goes over rest the land int he Shmitta year. But the whole thing is rushed and too sequential. It's much better if it's done with all categories on the table at the same time and different categories are different colours so that they overlay. Give people a bit more time to learn it. Explain the categories and the logic a little more. Give it time to breathe."
+- "eACH time I chose a new chapter there are 3 messages on my phone and they keep resetting etc. Give each of those a home in a chapter and don't make them keep popping up."

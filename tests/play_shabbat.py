@@ -30,6 +30,7 @@ def run(b,who,W,H):
         v('hang');ok('has to be the buckle' in cap(),'dangling key: '+cap());sh('dangle');v('clasp');v('ok');v('ok')
     till('What comes with me');sh('check');v('book');ok('in my hand would be carried' in cap(),'book: '+cap());v('tissue');ok('Even a tissue' in cap(),'tissue: '+cap());v('worn')
     ok(('my tallit' in cap())==(who=='m'),'tallit: '+cap());sh('wear');v('ok')
+    till('soft toy');sh('toy');ok(pg.query_selector('#shul .lying[data-k=toy]') is not None,'no toy');v('carry');ok('don’t carry it in the street' in cap(),'carry: '+cap());sh('toy_why');v('leave')
     till('fuller and slower');sh('shul');v('ok')
     v('ask');ok('seven brachot' in cap(),'ask: '+cap());v('seven');v('ok')
     pg.wait_for_selector('[data-up]');pg.click('[data-dn]');ok('more than that' in pan(),'none called: '+pan())
@@ -62,7 +63,7 @@ def run(b,who,W,H):
     hold(1850);ok('runs over' in pan(),'a level cup passed: '+pan());sh('level');hold(900)
     if who=='w':v('ok')
     pg.wait_for_selector('#panel [data-n]');nx();v('look');ok('nails' in cap(),'look: '+cap());sh('nails');v('nails');ok('cinnamon' in cap(),'spice forgotten: '+cap());v('ok')
-    v('tv');ok('like a queen' in cap(),'tv: '+cap());v('lay');v('ok');sh('phone');v('ok');v('ok');till('Judaica shop is open');v('ok');till('old books');sh('shop');v('go');ok('came for a Havdalah candle' in cap(),'left without it: '+cap());tap('drei');v('spin');ok('falls on' in cap(),'dreidel: '+cap());sh('dreidel');v('n');tap('hav');v('one');ok('single wick' in cap(),'one wick: '+cap());sh('candles');v('blue');tap('bes');v('wood');v('mix');sh('spices');v('go');pg.wait_for_selector('#panel [data-b]');sh('end');t=pan()
+    v('tv');ok('like a queen' in cap(),'tv: '+cap());v('lay');v('ok');sh('phone');v('ok');v('ok');till('still where I left it');sh('sunday_toy');v('ok');pg.wait_for_selector('#shul .lnd',state='attached');ok('a soft toy' in pg.text_content('#shul'),'board');sh('notice');v('ok');till('on the board');v('ok');till('Judaica shop is open');v('ok');till('old books');sh('shop');v('go');ok('came for a Havdalah candle' in cap(),'left without it: '+cap());tap('drei');v('spin');ok('falls on' in cap(),'dreidel: '+cap());sh('dreidel');v('n');tap('hav');v('one');ok('single wick' in cap(),'one wick: '+cap());sh('candles');v('blue');tap('bes');v('wood');v('mix');sh('spices');v('go');pg.wait_for_selector('#panel [data-b]');sh('end');t=pan()
     ok(('brought Ari home' if who=='m' else 'met Noa in the park') in t,'end: '+t);ok(pg.evaluate(f"localStorage.getItem('dawn_need_hav_{who}')")=='null','the candle is still on my list')
     pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
 with sync_playwright() as p:

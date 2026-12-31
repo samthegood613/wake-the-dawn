@@ -1,7 +1,7 @@
 import sys,os
 from playwright.sync_api import sync_playwright
 # plays the Omer, a different way each time: python3 tests/play_omer.py m,390,780,miss w,320,568,day m,360,640,together
-# miss: I forget a whole day, and am sharp with Josh, then go back and live both again. day: I count by day, and tell Ezra too much. together: I count at Noa's.
+# miss: I forget a whole day, and am sharp with Josh, then go back and live both again. day: I count by day, and tell Ezra too much. together: I count at supper (Noa's, or Ezra's for Daniel).
 # Prints ERRORS [] if all is well
 er=[]
 def run(b,who,w,h,way):

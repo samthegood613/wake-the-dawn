@@ -1,7 +1,8 @@
 import sys,os
 from playwright.sync_api import sync_playwright
 # plays Rosh Chodesh: wrong answers first, then right. python3 tests/play_roshchodesh.py m,390,780 w,320,568
-# Daniel catches the slip in time and packs his tefillin; Rachel davens at home at night, is late with the slip and watches the moon. Prints ERRORS [] if all is well
+# Daniel catches the slip in time and packs his tefillin; Rachel davens at home at night, is late with the slip, says Hallel,
+# and has no Musaf and no Kiddush Levanah. Prints ERRORS [] if all is well
 def run(b,who,W,H):
     pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(20000);E=[];pg.on('pageerror',lambda e:(E.append(str(e)),print('PAGE',e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0];m=who=='m'
     pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_timeout(700);cap=lambda:pg.inner_text('#cap');pan=lambda:pg.inner_text('#panel')
@@ -53,7 +54,7 @@ def run(b,who,W,H):
     if m:press('[data-fix]');nxt('caught')
     see('here');sh('in_modim');wrong('here','go back to Retzeh',None);wrong('all','only go back as far','back')
     wrong('back','feet have moved back','all','stepped_back');wrong('fine','Habit is strong','again','unsure');nxt('had_in_mind')
-    nxt('hallel');see('sit');sh('how');wrong('sit','witnesses stand','stand');wrong('whole','two paragraphs','half','whole_half');wrong('no','Ashkenazi custom','yes','bracha_q');say('hallel')
+    see('ok');sh('hallel_intro');ok(('women’s festival' in cap())!=m,'festival: '+cap());nxt('hallel');see('sit');sh('how');wrong('sit','witnesses stand','stand');wrong('whole','two paragraphs','half','whole_half');wrong('no','Ashkenazi custom','yes','bracha_q');say('hallel')
     for i in range(5):
         if i==2:pg.wait_for_selector('#panel [data-n]');sh('psalms')
         press('#panel [data-n]')
@@ -69,33 +70,31 @@ def run(b,who,W,H):
             press('#panel [data-n]')
             if i==1:sh('winding')
         btn('Into the bag','wound')
+        btn('Finish Musaf','musaf')
     else:nxt('across')
-    btn('Finish Musaf','musaf')
     see('fast');sh('food');wrong('fast','We don’t fast','make');see('usual');sh('supper');wrong('usual','add a special dish',None);v('chick' if m else 'pud')
     see('yes');sh('bread');v('yes' if m else 'no')
     btn('Spread a cloth');btn('Add flowers');sh('table');btn('Sit down to eat')
     if m:
         nxt('ate');see('first');sh('bentch');wrong('first','joins Rachem',None);wrong('good','joins Rachem','rachem');wrong('yes','don’t repeat bentching','no','forgot_bentch')
     else:nxt('no_bread')
-    nxt('saturday');see('old');sh('wear');wrong('old','nicely dressed','nice')
-    pg.wait_for_selector('[data-b]');sh('doorway');press('[data-b]');has('still a roof','roof');sh('roof')
-    for i in range(3):press('[data-s]')
-    sh('out');press('[data-b]');nxt('cloud');see('say');sh('covered');wrong('say','doesn’t count','wait')
-    pg.wait_for_selector('[data-d=n13]');sh('nights');day('n12','Friday night');day('n16','Too late');day('n6','here to stay');sh('nights_no');press('[data-d=n13]' if m else '[data-d=n9]');nxt('that_night')
-    pg.wait_for_selector('[data-s]')
-    for i in range(3):press('[data-s]')
-    press('[data-b]');btn('Look again','cloud_again');see('now');sh('veil');v('now' if m else 'clear')
-    if not m:nxt('clear')
     if m:
+        nxt('saturday');see('old');sh('wear');wrong('old','nicely dressed','nice')
+        pg.wait_for_selector('[data-b]');sh('doorway');press('[data-b]');has('still a roof','roof');sh('roof')
+        for i in range(3):press('[data-s]')
+        sh('out');press('[data-b]');nxt('cloud');see('say');sh('covered');wrong('say','doesn’t count','wait')
+        pg.wait_for_selector('[data-d=n13]');sh('nights');day('n12','Friday night');day('n16','Too late');day('n6','here to stay');sh('nights_no');press('[data-d=n13]');nxt('that_night')
+        pg.wait_for_selector('[data-s]')
+        for i in range(3):press('[data-s]')
+        press('[data-b]');btn('Look again','cloud_again');see('now');sh('veil');v('now')
         see('sit');sh('stand_moon');wrong('sit','said standing','stand');btn('Look at the moon','look');say('moon');btn('Turn to the others','david')
         for k in 'abc':
             pg.wait_for_selector(f'#shul [data-g={k}]')
             if k=='b':sh('greet')
             pg.click(f'#shul [data-g={k}]');pg.wait_for_timeout(250)
         see('night');sh('answer');wrong('night','turns his words round','back');see('dance');sh('dance_q');v('dance');pg.wait_for_timeout(600);nxt('dancing')
-    else:nxt('listen');btn('Look up','david');nxt('greeting')
-    pg.wait_for_selector('#panel [data-b]');sh('end');lines=pg.eval_on_selector_all('#panel p','e=>e.map(x=>x.innerText)');ok(len(lines)==3 and all(len(x)<=45 for x in lines),f'lines {lines}')
-    ok(('Saturday night' in lines[2]) if m else ('weeknight' in lines[2]),f'end {lines}')
+    pg.wait_for_selector('#panel [data-b]');sh('end');lines=pg.eval_on_selector_all('#panel p','e=>e.map(x=>x.innerText)');ok(len(lines)==(3 if m else 2) and all(len(x)<=45 for x in lines),f'lines {lines}')
+    ok('Saturday night' in lines[2] if m else not any(x in pan() for x in ('moon','Musaf')),f'end {pan()}')
     pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);E=[]

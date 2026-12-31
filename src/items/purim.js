@@ -30,11 +30,16 @@ function parcel(){const IT=[['ham','Hamantaschen',HAMAN],['apple','An apple',`<i
   on('[data-k]',b=>{const k=b.dataset.k;A.tick();in1.has(k)?in1.delete(k):in1.add(k);draw();$(`#panel [data-k=${k}]`).focus({preventScroll:true})});
   on('[data-go]',()=>{const why=in1.has('spud')?'Noa would have to cook the potatoes. I send food that’s ready to eat.':in1.has('scarf')?'I could give Noa the scarf another time. Today I send food she can eat straight away.':in1.size<2?'I need at least two kinds of food.':'';if(why){A.no();return cap(why)}A.good(3);$('#panel').innerHTML='';f([...in1].map(k=>IT.find(q=>q[0]===k)[1].toLowerCase()))})};draw()})}
 
+const PU_DAWN=337,  /* when the fast begins: 05:37 on the Fast of Esther in Cape Town, from the Cape Beth Din's list of fast days and times for 2027 (Sam: "Work it out based on each fast") */
+ PU_USUAL=360;     /* where my alarm stands on a weekday: after daybreak */
 YEAR.purim={n:'Purim',s:'The four mitzvot',b:'Shulchan Aruch',src:'Orach Chaim 687 to 695',c:'#2c4a7c',p:[
   {h:'The Megillah',t:['I hear Megillat Esther read from a kosher scroll, at night and again by day.','I need to hear every word. Men and women are equally obligated.']},
   {h:'Two kinds of giving',t:['I send at least two kinds of ready-to-eat food to at least one friend.','I give at least one gift to each of at least two poor people, enough for a meal.']},
   {h:'The meal',t:['We eat a festive meal with bread, meat and wine. It usually starts in the afternoon.','The giving and the meal are on Purim day, not at night.']}],go:purim};
 function purim(){const my=++run,gone=()=>my!==run;(async()=>{let q;const read=async ks=>{for(const k of ks){await megLine(k,gone);if(gone())return}};
+ /* the night before the Fast of Esther, and the early morning (fast-alarm.js). The bedroom is lit for it, and then the evening light comes back */
+ {const L=S.L,Ls=S.Ls,no=NO;S.L=S.Ls=1;NO=0;await fastNight({gone,key:'purim',name:'the Fast of Esther',from:PU_DAWN,usual:PU_USUAL});if(gone())return;
+  await fastNext(gone,1020,()=>{S.L=L;S.Ls=Ls;NO=no;homeScene()});if(gone())return}
  /* the night */
  S.tv=0;const P=await beforePurim(gone);if(gone())return;
  S.t=1165;shulView(1);await okay('It’s Purim night. Everyone has come to hear the Megillah.','Tonight they’ll read the whole Megillah. I’ll follow a few lines here.','Sit down and listen');if(gone())return;
@@ -42,7 +47,7 @@ function purim(){const my=++run,gone=()=>my!==run;(async()=>{let q;const read=as
  await okay(P.book==='mine'?`${S.who==='w'?'A woman':'A man'} slips in beside me without a book.`:'My copy is old and soft. Inside the cover it says “The Katz family, Purim 1961.”',P.book==='mine'?'I hold my Megillah between us.':'','Find the first page');if(gone())return;
  cap(`I follow along, with my ${P.pasta?'box of pasta':'gragger'} ready.`);await read(['crown','angry','plan']);if(gone())return;if(S.tv)cap('This is where she tells the king, as in the puppet show.');await read(['esther','light']);if(gone())return;
  await until('purim','That was the whole story. Have I finished with the Megillah?','',[['y','Yes, I’ve heard it'],['n','No, I’ll hear it again by day']],'n',{y:'Not yet. I hear it at night, and again by day.'});if(gone())return;
- if(P.snack){await okay('It’s dark, and I’ve heard the Megillah. The fast is over.','I share my apple and biscuits with Ezra on the steps.','Happy Purim!');if(gone())return}
+ if(P.snack){await okay('It’s dark, and I’ve heard the Megillah. The fast is over.',S.who==='w'?'I share my apple and biscuits with Ezra, Leah and Josh on the steps.':'I share my apple and biscuits with Ezra on the steps.','Happy Purim!');if(gone())return}
  /* the day */
  $('#fade').style.opacity=1;await wait(700);if(gone())return;S.t=510;shulView();$('#fade').style.opacity=0;cap('Purim morning. We read it all again, after Shacharit.');await read(['plan','light']);if(gone())return;
  const left={food:'Send food to a friend',poor:'Give to people who are poor'};let c='I’ve heard the Megillah twice. What next?',sent='';S.t=600;
@@ -50,11 +55,11 @@ function purim(){const my=++run,gone=()=>my!==run;(async()=>{let q;const read=as
   if(q==='meal'){c='The meal is this afternoon. I’ll do my giving first.';continue}delete left[q];
   if(q==='food'){cap('What shall I put in it?');const p=await parcel();if(gone())return;sent=p.length>1?p.slice(0,-1).join(', ')+' and '+p[p.length-1]:p[0];
    view('noadoor',450,`<g id="noa">${noaPic(1,1)}</g>`);lookAt(450,860,1000);await okay(P.crown?'Noa: “Happy Purim! Two crowns on one doorstep!”':'Noa: “Happy Purim! I’m Queen Esther. Can you tell?”','','Happy Purim! This is for you');if(gone())return;put('noa',noaPic(3,1));A.good(5);
-   await okay('Noa: “For me? Thank you! Will you come to us for the meal this afternoon?”','','I’d love to');if(gone())return;c='Mishloach manot is done. What next?'}
+   await okay(S.who==='m'?'Noa: “For me? Thank you! Leah and Josh are coming for the meal this afternoon. Will you come too?”':'Noa: “For me? Thank you! Will you come to us for the meal this afternoon?”','','I’d love to');if(gone())return;c='Mishloach manot is done. What next?'}
   else{q=await until('purim','I give through the shul, and it reaches people today. How shall I give?','',shuffle([['one','One big gift, to one person'],['two','A gift for each of two people'],['wk','A gift next week']]),'two',{one:'That’s generous. Today I give to at least two people.',wk:'I give on Purim itself, so that they can celebrate today too.'});if(gone())return;
    await okay('Each gift is enough for a meal. I send it from my phone.','','Send both gifts');if(gone())return;A.tone(880,.12,.08);A.tone(1175,.16,.07,.12);c=P.pasta?'My box of pasta goes in the food collection too. What next?':'The shul has my gifts for two people. What next?'}}
  /* the meal */
- $('#fade').style.opacity=1;await wait(700);if(gone())return;S.t=930;view('noadoor',450,`<g id="noa">${noaPic(1,1)}</g>`);lookAt(450,860,1000);$('#fade').style.opacity=0;await okay('Noa: “Come in! We’ve saved you a place.”','It’s half past three, and still Purim day.','Go in to the table');if(gone())return;view('purt',450,'');lookAt(450,760,1000);
+ $('#fade').style.opacity=1;await wait(700);if(gone())return;S.t=930;view('noadoor',450,`<g id="noa">${noaPic(1,1)}</g>`);lookAt(450,860,1000);$('#fade').style.opacity=0;await okay(S.who==='m'?'Noa: “Come in! We’ve saved you a place, next to Josh.”':'Noa: “Come in! We’ve saved you a place.”','It’s half past three, and still Purim day.'+(S.who==='m'?' Leah: “Happy Purim, Daniel!”':''),'Go in to the table');if(gone())return;view('purt',450,'');lookAt(450,760,1000);
  await until('purim','Everyone is at the table. How do we start?','',[['eat','Start with the meat'],['wash','Wash, and say Hamotzi']],'wash',{eat:'There’s bread, so we wash and say Hamotzi first.'});if(gone())return;await sayIt('hamotzi');if(gone())return;
  await feast(gone);if(gone())return;
  await until('purim','We’ve eaten and sung. What do we add in bentching today?','',[['h','Hallel'],['a','Al Hanissim'],['x','Nothing extra']],'a',{h:'We don’t say Hallel on Purim. Reading the Megillah is our Hallel.',x:'On Purim we thank Hashem for the miracle.'});if(gone())return;await sayIt('hanis');if(gone())return;

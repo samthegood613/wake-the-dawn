@@ -7,7 +7,7 @@ const COMING=[
  {m:4,d:17,n:'The time of the Three Weeks',k:'weeks',and:'and there’s a fast to begin it'},
  {m:5,d:9,n:'Tisha B’Av',k:'av',and:'and there’s a last meal to make ready'},
  {m:7,d:1,n:'Rosh Hashanah',k:'rosh',and:'and the shofar has three sounds to learn'},
- {m:7,d:10,n:'Yom Kippur',k:'kip',and:'and there’s something to say to Noa first'},
+ {m:7,d:10,n:'Yom Kippur',k:'kip',get and(){return 'and there’s something to say to '+(lastWho()==='m'?'Ezra':'Noa')+' first'}},
  {m:7,d:15,n:'Sukkot',k:'suk',and:'and there’s a sukkah to build'},
  {m:7,d:23,n:'Simchat Torah',k:'simt',and:'and there’ll be dancing'},
  {m:9,d:25,n:'Chanukah',k:'chan',and:'and your front window is ready',nights:8},

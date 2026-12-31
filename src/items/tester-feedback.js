@@ -45,7 +45,7 @@ function feedbackOpen(){if($('#fbk'))return;const where=fbWhere(),screen=innerWi
  document.body.insertAdjacentHTML('beforeend',`<div id="fbk"><div class="fbs" role="dialog" aria-modal="true" aria-labelledby="fbh" tabindex="-1"><h2 id="fbh">Tell Sam what you think</h2>
  <textarea maxlength="2000" aria-label="What happened, or what would make this better?" placeholder="What happened, or what would make this better?"></textarea>
  <div class="fbc" role="group" aria-label="What kind, if you like">${FB_KINDS.map(k=>`<button data-k="${k}" aria-pressed="${fbDraft.kind===k}">${k}</button>`).join('')}</div>
- <p>Sends what you typed, which page of the game you were on, and your screen size. Nothing else, and not your name.</p><p role="status"></p>
+ <p>This goes to Sam and the people making the game: what you typed, which page you were on, and your screen size. Nothing else. Please leave out names, yours and other people’s.</p><p role="status"></p>
  <button class="btn alt" data-cp hidden>Copy it, to send to Sam yourself</button><div class="fbn"><button class="btn" data-send>Send</button><button class="btn alt" data-x>Close</button></div></div></div>`);
  const e=$('#fbk'),q=s=>e.querySelector(s),box=q('textarea'),say=t=>q('[role=status]').textContent=t;let m=null,done=false;e.back=back;box.value=fbDraft.text;q('.fbs').focus({preventScroll:true});
  box.oninput=()=>{fbDraft.text=box.value;say('')};

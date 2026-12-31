@@ -32,7 +32,7 @@ const countIt=(n,o)=>kept(()=>new Promise(f=>{const[h,t,e]=COUNT[n];panel(`${ome
 const under=(t,sub,b)=>{const q=pickOne('','',b);if($('#panel .list')){$('#panel').insertAdjacentHTML('afterbegin',`<p class="und" role="status">${t}${sub?`<small>${sub}</small>`:''}</p>`);shulFit()}return q};
 
 /* ---- the calendar on the wall. It's a real one: every square can be tapped ---- */
-const DAY6={9:'Supper at Noa’s',12:'Yom HaShoah',18:'Yom HaZikaron',19:'Yom HaAtzmaut',33:'Lag BaOmer',43:'Yom Yerushalayim'};
+const DAY6={get 9(){return S.who==='w'?'Supper at Noa’s':'Supper at Ezra’s'},12:'Yom HaShoah',18:'Yom HaZikaron',19:'Yom HaAtzmaut',33:'Lag BaOmer',43:'Yom Yerushalayim'};
 const wallCal=(cls,txt)=>`<div class="omb"><div class="omh" aria-hidden="true">${['S','M','T','W','T','F','Sh'].map(q=>`<span>${q}</span>`).join('')}</div><div class="omg">${[...Array(49)].map((_,q)=>`<button data-n6="${q+1}" class="${cls(q+1)}" aria-label="Day ${q+1}${DAY6[q+1]?', '+DAY6[q+1]:''}">${txt?txt(q+1):q+1}</button>`).join('')}</div></div>`;
 /* which days a community keeps as sad days. First part: Pesach to Lag BaOmer. Second: Rosh Chodesh Iyar until three days before Shavuot (Zemanim 3:2, 3:4 and 3:5) */
 const SAD={a:n=>n<33,b:n=>n>14&&n<47&&n!==33},PART={a:'The first part',b:'The second part'};
@@ -47,19 +47,24 @@ function omer(a){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who=
   home=(t=1170,n='_n')=>{S.t=t;easel(1200,800,560,roomPic('living',n)+me());Z=[640,470,620];shulFit()},
   bed=()=>{S.t=430;easel(1200,800,330,roomPic('bed',''))},
   noas=(t,n,x='')=>{S.t=t;const[w,h]=META['noa'+n];view('nr_kit',450,`<g>${pic('noa'+n,345,560,540*w/h,540)}</g>${x}<rect width="900" height="1350" fill="#141a45" opacity=".3"/>`);lookAt(450,780,1050)},
+  /* Daniel has supper with Ezra, just the two of us, in Ezra's kitchen: the night kitchen turned the other way round, with soup on the table */
+  ezras=(t,n)=>{S.t=t;const[w,h]=META['ez'+n],H=500,bowl=x=>`<ellipse cx="${x}" cy="640" rx="74" ry="20" fill="#f4efe4" stroke="#3a2417" stroke-width="4"/><ellipse cx="${x}" cy="636" rx="54" ry="12" fill="#d99a3a"/>`;easel(1200,800,600,`<g transform="translate(1200 0) scale(-1 1)">${roomPic('kit')}</g>`+pic('ez'+n,600-H*w/h/2,210,H*w/h,H)+`<path d="M180 560H1020V900H180z" fill="#8a6440" stroke="#3a2417" stroke-width="6"/><path d="M188 580H1012" stroke="#b98e5c" stroke-width="9"/>`+bowl(420)+bowl(780)+'<rect x="-900" y="-900" width="3000" height="2600" fill="#141a45" opacity=".25" pointer-events="none"/>');Z=[600,480,640];shulFit()},
+  /* supper on the ninth evening: whose it is */
+  sup=W?noas:ezras,pal=W?'Noa':'Ezra',
+
   next=async fn=>{$('#fade').style.opacity=1;await wait(rewinding()?0:650);if(gone())return;fn();$('#panel').innerHTML='';cap('');$('#fade').style.opacity=0;await wait(rewinding()?0:250)},
   night=async(n,br,c)=>{cap(c||'');if(n>6){await weeks(n,o);if(gone())return}if(br){await sayIt('omer');if(gone())return}cap(br?'And now I count.':'I count, without the bracha.');await countIt(n,o)};
 
  /* ---- the ninth evening: whether I count, and when, is up to me ---- */
  const ninth=async()=>{o.nine='';await next(()=>home(1020,''));if(gone())return;A.buzz();
-  await chatWith('Noa',AV.friend,'Do you want to come for supper tonight? Come at five, while it’s still light.',[{th:'',o:[['I’d love to','Come hungry.']]}],'Put it away');if(gone())return;
-  q=await pickOne('Tonight is a new day of the Omer, and I can only count after dark.','I’ll be at Noa’s by then.',[['stay','Count at home first, and go late'],['bag','Take the calendar with me'],['late','Count when I get home']]);if(gone())return;
-  if(q==='stay'){await next(()=>home(1130));if(gone())return;await night(9,1,'I wait until it’s dark.');if(gone())return;o.nine='c';await next(()=>noas(1185,1));if(gone())return;await okay('Noa: “There you are. I kept you a plate.”','I missed the beginning, and the soup.','Sit down');return}
-  if(q==='bag'){await next(()=>noas(1135,1));if(gone())return;await okay('Noa: “Is that a calendar? It’s dark already, and I haven’t counted either.”','We stand up between the soup and the chicken.','Count together');if(gone())return;await night(9,1);if(gone())return;o.nine='c';await okay('Noa: “I’m putting mine on the fridge tomorrow.”','','Sit down again');return}
-  await next(()=>noas(1215,3));if(gone())return;
+  await chatWith(pal,W?AV.friend:['E','#7a4a2c','ezra'],'Do you want to come for supper tonight? Come at five, while it’s still light.',[{th:'',o:[['I’d love to','Come hungry.']]}],'Put it away');if(gone())return;
+  q=await pickOne('Tonight is a new day of the Omer, and I can only count after dark.',`I’ll be at ${pal}’s by then.`,[['stay','Count at home first, and go late'],['bag','Take the calendar with me'],['late','Count when I get home']]);if(gone())return;
+  if(q==='stay'){await next(()=>home(1130));if(gone())return;await night(9,1,'I wait until it’s dark.');if(gone())return;o.nine='c';await next(()=>sup(1185,1));if(gone())return;await okay(pal+': “There you are. I kept you a plate.”','I missed the beginning, and the soup.','Sit down');return}
+  if(q==='bag'){await next(()=>sup(1135,1));if(gone())return;await okay(pal+': “Is that a calendar? It’s dark already, and I haven’t counted either.”','We stand up between the soup and the chicken.','Count together');if(gone())return;await night(9,1);if(gone())return;o.nine='c';await okay(pal+': “I’m putting mine on the fridge tomorrow.”','','Sit down again');return}
+  await next(()=>sup(1215,3));if(gone())return;
   if(o.rem==='card')await okay('We talk until the candles are nearly out.','There was something I wanted to do tonight. What was it?','I’ll remember later');
-  else{if(o.rem==='alarm')A.buzz();q=await pickOne(o.rem==='alarm'?'My phone buzzes in my bag. “Count the Omer.”':'Noa: “We said we’d remind each other. Have you counted?”','',[['now','Count here'],['no','I’ll do it at home']]);if(gone())return;
-   if(q==='now'){await night(9,1,'We all go quiet for a moment.');if(gone())return;o.nine='c';await okay('Noa: “Now, who’s having pudding?”','','I am');return}}
+  else{if(o.rem==='alarm')A.buzz();q=await pickOne(o.rem==='alarm'?'My phone buzzes in my bag. “Count the Omer.”':pal+': “We said we’d remind each other. Have you counted?”','',[['now','Count here'],['no','I’ll do it at home']]);if(gone())return;
+   if(q==='now'){await night(9,1,W?'We all go quiet for a moment.':'We both go quiet for a moment.');if(gone())return;o.nine='c';await okay(W?'Noa: “Now, who’s having pudding?”':'Ezra: “Now, will you have some pudding?”','','I am');return}}
   if(gone())return;await next(()=>home(1405));if(gone())return;
   q=await pickOne('I’m home, and I can hardly keep my eyes open.',o.rem==='card'?'The calendar is by the kettle. Day nine is still empty.':'',[['now','Count before I lie down'],['bed','Just lie down for a minute']]);if(gone())return;
   if(q==='now'){await night(9,1,'It’s late, but it’s still night.');if(gone())return;o.nine='c';await okay('Done. And now I can sleep.','','Good night');return}
@@ -114,7 +119,7 @@ function omer(a){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who=
  home();await okay('It’s the second night of Pesach, and it’s dark outside. Tonight I begin to count.',W?'Women don’t have to count the Omer. I’ve chosen to, and by Ashkenazi custom I may say the bracha.':'','Stand up');if(gone())return;
  await sayIt('omer');if(gone())return;cap('And now I count.');await countIt(1,o);if(gone())return;
  await next(()=>home(1000,''));if(gone())return;
- o.rem=await pickOne('One day, and forty-eight to go. The first days of Pesach are over. How will I remember every evening?','',[['alarm','An alarm on my phone'],['card','A calendar by the kettle'],['noa','Noa and I will remind each other']]);if(gone())return;
+ o.rem=await pickOne('One day, and forty-eight to go. The first days of Pesach are over. How will I remember every evening?','',[['alarm','An alarm on my phone'],['card','A calendar by the kettle'],['noa',(W?'Noa':'Ezra')+' and I will remind each other']]);if(gone())return;
  /* the eighth: a question that's easy to answer too quickly (Zemanim 2:10) */
  await next(()=>home());if(gone())return;A.buzz();
  const say8=await chatWith('Ezra',['E','#7a4a2c','ezra'],'Quick question! Which day of the Omer is it tonight?',[{th:'I haven’t counted yet.',o:[['Tonight is eight days: one week and one day','Thanks! Going to count now.'],['Last night was seven','Clever! So tonight I know.'],['I’ll tell you in a minute','I’m waiting!']]}],'Put it away');if(gone())return;

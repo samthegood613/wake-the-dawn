@@ -48,9 +48,9 @@ The plan is `team/designs/the-year-and-a-life.md`: guests first, then the weddin
 | Now | The testers' button, shown with `?beta=1` (`src/items/tester-feedback.js`). Editor | Built. Waiting for the form's address from Builder |
 | Now | Words: a glossary in Settings (`src/items/glossary.js`). Editor | Done |
 | Now | A car each, chosen by a tester (`src/items/cars.js`). Editor | Done. Daniel's bicycle is painted and not yet ridden |
-| Now | A work lunch at a restaurant that isn't kosher. Editor | Built on the branch `worklunch`. Waiting for Sam on Peninei Halacha, Kashrut 38:10 |
+| Done | A work lunch at a restaurant that isn't kosher (`src/items/work-lunch.js`). Editor | To Sam's ruling: I ask for the kosher place and it is full; a sealed meal, a cold drink only, and not going are each good, and my Rabbi can be asked. Fish and salad are not |
 | Now | The Rabbi's character again: the game's style, recognisably Sam, good proportions. Editor | Three tries with Gemini, none right. A study with measurements comes first |
-| Next | Returning lost property, with a notice at shul. Editor | Built on the branch `lostproperty`, held back: Peninei Halacha has no chapter on it, so the rules wait for Sam |
+| Done | Lost property on Shabbat and Yom Tov. Editor | A toy on the Shabbat walk is left until after Shabbat; on Yom Tov the toy may be carried and a purse may not. Questions for Sam in the log |
 | Later | Checking eggs and vegetables. A pet, fed before I eat | Sam asked, not started |
 | Rosh Hashanah | Hearing the shofar (`team/designs/rosh-hashanah.md`). Claude | Done, in `next` |
 | Yom Kippur | A seat beside me (`team/designs/yom-kippur.md`). ChatGPT designed it, Claude | In review |
@@ -85,5 +85,9 @@ Parked: matching the light to real times. Later places: Beit Midrash, butcher, J
 | Wireframe | The meal before Yom Kippur | Editor. Built, in #216 |
 | Wireframe | Tisha B'Av, with the meal before it | Built by a helper, read by Editor, in #216. Pictures: queue 12 |
 | Wireframe | Tu Bishvat | Built by a helper, read by Editor, in #216. The customs aren't in the English Peninei Halacha: for Sam. Pictures: queue 11 |
-| Wireframe | The first morning, married, with a tallit | Editor. Built, in #216. The tallit is drawn until queue 8 comes |
+| Now | The morning after the wedding, redone to Sam's notes | A helper: Rachel asleep in the bed, the tallit put on at shul, her hair covered in the pictures, plain words, a bracha on the tea |
 | To think through | The rest of the year: the Three Weeks and the fasts, Elul and selichot, Chol HaMoed, Pesach Sheni, a bar mitzvah, a shiva visit, a brit | Editor proposes, Sam chooses |
+| Done | Who meets alone: Daniel's gatherings at Noa's have Leah and Josh, some of his scenes moved to Ezra; Rachel and Ezra meet with friends | Editor, with a helper |
+| Done | The Rabbi redrawn in the game's style, cut into every scene (`tools/prep60.py`) | Editor. The two whole paintings of him (`rabbi`, `rabbi6`) still show the old Rabbi |
+| Now | The night-before alarm for every daybreak fast; the kashrut checklist with my Rabbi; the music player in the Three Weeks | Helpers |
+| Next | Tefillat HaDerech on the honeymoon drive; zimun on Shabbat; shaatnez when Daniel buys his suit; Chol HaMoed; Yizkor; the Chanukah show; the twins and the family car | Sam's yes is in `team/decisions.md` |

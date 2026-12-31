@@ -226,6 +226,16 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
  await next(905,()=>scene(1190,898,`<image href="${IMG.street}" width="1190" height="898"/><g><animateTransform attributeName="transform" type="translate" from="-260 0" to="240 0" dur="3.2s" fill="freeze"/>${me(450,880,440)}<g transform="translate(505 690) scale(1.3)">${S_('M-44 -4h88l-10 28h-68z','#3f7fc4')+S_('M-36 -26h72v22h-72z','#f5e2b0')}</g></g>`,[200,400,700,500]));if(gone())return;
  await okay(`${pal}: “Chag sameach! You carried it over!”`,'We eat it in the winter sun, and talk until the afternoon is nearly gone.','Walk home');if(gone())return;
 
+ /* two things lost on the way home (lost-property.js; Moadim 6:1, 6:5): the toy comes with me, the money stays where it is.
+    Shabbat follows this Yom Tov, so both notices wait for Saturday night */
+ const walk=(k,late)=>scene(1190,898,`<image href="${IMG.street}" width="1190" height="898"/>`+(late?'<rect width="1190" height="898" fill="#141a45" opacity=".4"/>':'')+me(470,880,430)+lostLying(k,700,810,1.1),[280,400,640,500]);
+ await next(950,()=>walk('toy'));if(gone())return;
+ await until('yomtov','A child’s soft toy is lying on the pavement. On Yom Tov I may carry it, if it isn’t muktzeh.','Muktzeh means things set aside from Shabbat and Yom Tov use, like money.',[['leave','Leave it there'],['take','Take it to shul']],'take',{leave:'Returning it is a mitzvah. A soft toy isn’t muktzeh, so on Yom Tov it can come with me.'});if(gone())return;
+ await next(960,()=>shulView());if(gone())return;
+ await okay('I leave the toy rabbit somewhere safe at shul.','The notice can go up when Yom Tov and Shabbat are over.','Carry on home');if(gone())return;
+ await next(975,()=>walk('purse'));if(gone())return;
+ await until('yomtov','A purse is lying on the pavement, with money in it.','What do I do now?',[['take','Pick it up and take it to shul'],['leave','Leave it, and come back after Shabbat']],'leave',{take:'Money is muktzeh, so on Yom Tov I don’t move it. I come back when Yom Tov and Shabbat are over.'});if(gone())return;
+
  /* ================= 5. the second night: nothing made ready early; light after nightfall (09-05) ================= */
  await next(1000,()=>kitchen());if(gone())return;
  await until('yomtov','Late afternoon. Tomorrow is Yom Tov too, and I’m tempted to lay the table now, while it’s light.','',[['lay','Lay it now'],['cloth','Just put out the plates'],['sit','Sit down with a cup of tea']],'sit',{lay:'I don’t get the second day ready on the first. The table waits for tonight.',cloth:'Even the plates are getting ready for tomorrow. They wait for tonight.'});if(gone())return;
@@ -285,6 +295,14 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
   tray()}
  await sayIt('havdalah');if(gone())return;
  A.good(4);await okay('A good week.','After a Yom Tov that ends on a weekday, Havdalah is shorter: the wine and HaMavdil, with no spices or flame.','Shavua tov');if(gone())return;
+
+ /* ================= 8. back for the purse, and both notices go up ================= */
+ await next(1160,()=>walk('purse',1));if(gone())return;
+ await okay('Shabbat is over, and the purse is still there.','Now I can take it to shul.','Pick it up');if(gone())return;
+ A.cloth();await next(1170,()=>lostBoard('toy'));if(gone())return;
+ await lostPin('toy');if(gone())return;A.tick();
+ await lostPin('purse');if(gone())return;A.good(3);
+ await okay('My notices are on the board. Now their owners can find me.','','Go on');if(gone())return;
 
  yearEnd('Yom Tov at home',[o.eruv?'I set my eruv before Yom Tov.':'I forgot my eruv, and asked the Rabbi.',
   o.borrowed?'I borrowed a flame from next door.':'I cooked from a flame I left burning.',

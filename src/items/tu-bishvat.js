@@ -69,7 +69,7 @@ function tuBishvat(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.
 
  /* ---- 3. Noa, and fruit. What people do, not a rule ---- */
  await next(()=>{S.t=690;easel(1200,800,330,roomPic('living',''))});if(gone())return;A.buzz();
- await chatWith('Noa',AV.friend,'It’s Tu Bishvat! My family always has fruit today. Will you come this afternoon, and bring a plate?',[{th:'',o:[['I’d love to','Bring whatever looks good to you.'],['What sort of fruit?','Many people like fruit of the Land. Bring whatever looks good to you.']]}],'Go to the kitchen');if(gone())return;
+ await chatWith('Noa',AV.friend,W?'It’s Tu Bishvat! My family always has fruit today. Will you come this afternoon, and bring a plate?':'It’s Tu Bishvat! My family always has fruit today. Leah and Josh are coming this afternoon. Will you come too, and bring a plate?',[{th:'',o:[['I’d love to','Bring whatever looks good to you.'],['What sort of fruit?','Many people like fruit of the Land. Bring whatever looks good to you.']]}],'Go to the kitchen');if(gone())return;
  const on1=[];
  const counter=()=>{S.t=870;easel(1200,800,600,roomPic('kit','')+`<path d="M180 520H1020V900H180z" fill="#a5764a" stroke="#3a2417" stroke-width="6"/><path d="M188 540H1012" stroke="#c99a68" stroke-width="9"/><g id="pl6t">${plate6(600,640,250,on1)}</g>`);Z=[600,600,640];shulFit()};
  await next(counter);if(gone())return;
@@ -82,6 +82,7 @@ function tuBishvat(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.
  const noas=(n=1,tp='')=>{S.t=960;const[w,h]=META['noa'+n],H=500;view('nr_kit',450,pic('noa'+n,450-H*w/h/2,560,H*w/h,H)+`<path d="M-10 960H910V1370H-10z" fill="#8a6440" stroke="#3a2417" stroke-width="6"/><path d="M-10 978H910" stroke="#b98e5c" stroke-width="9"/><g id="pl6n">${plate6(450,1070,230,shown)}</g>${tp}`);lookAt(450,920,720)};
  await next(()=>noas(1));if(gone())return;
  await okay(seven.length?`Noa: “Come in! Oh, look. ${named(seven).replace(/^./,x=>x.toUpperCase())}.”`:'Noa: “Come in! That looks lovely. I’ll add some dates.”',seven.length?'':'“My family always has them.”','Go in');if(gone())return;
+ if(!W){await okay('Leah and Josh are already at the table.','Josh: “Good. We were waiting for you.”','Say hello');if(gone())return}
  await okay('Noa: “The Torah praises the Land for seven kinds.”','“Wheat, barley, grapes, figs, pomegranates, olives and dates.”','Sit down');if(gone())return;
  if(!seven.length){shown.push('dates');noas(1)}
  if(on1.includes('sweets')){await okay('Noa: “Sweets too! My little cousin will find those.”','','She will');if(gone())return}
@@ -95,7 +96,7 @@ function tuBishvat(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.
  await okay(`I start with ${named([first])}. It’s very good.`,'Noa: “In my family, everyone says one thing they hope will grow this year.”','Think about it');if(gone())return;
  o.grow=await pickOne('What do I hope will grow?','',[['learn','My learning'],['friend','My friendships'],['patient','My patience']]);if(gone())return;
  const GROW={learn:'my learning',friend:'my friendships',patient:'my patience'}[o.grow];
- await okay(`Noa: “${{learn:'Then we’ll learn something together. Even ten minutes.',friend:'Good. You can start by having another fig with me.',patient:'Mine too. My boxes are still not unpacked.'}[o.grow]}”`,'She wraps up what’s left on the plate.','Take it to shul');if(gone())return;
+ await okay(`Noa: “${{learn:W?'Then we’ll learn something together. Even ten minutes.':'Then we’ll all learn something together. Even ten minutes.',friend:W?'Good. You can start by having another fig with me.':'Good. You can start by having another fig with us.',patient:'Mine too. My boxes are still not unpacked.'}[o.grow]}”`,'She wraps up what’s left on the plate.','Take it to shul');if(gone())return;
 
  /* ---- 4. a tree in the shul garden. The children are planting, and I help ---- */
  const left=shown.filter(k=>k!=='sweets').slice(0,4);let deep=0,fill=0,wet=0,lean=24,stage='dig';

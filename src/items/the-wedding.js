@@ -60,7 +60,7 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
   /* the garden. mid is drawn under the canopy, and top over everyone */
   garden=(t,mid,{crowd=1,lamps=0,z=[450,790,900],top=''}={})=>{S.t=t;view('chup',450,bloomsW(lamps,o.fl)+mid+(crowd?guestsW():'')+top);Z=z;if(crowd)dressAll();shulFit()},
   /* the Rabbi is Sam */
-  rabbiW=(n='rb_cup')=>`<g id="rbw">${shadeW(668,907,46)+figW(n,668,905,356,0)}</g>`,
+  rabbiW=(n='rb_cup')=>`<g id="rbw">${shadeW(668,907,46)+figW(n,668,905,390,0)}</g>`,
   pair=(v=1,x2='',rb='rb_cup')=>rabbiW(rb)+shadeW(385,935,60)+shadeW(520,935,42)+figW(v?'wd_wv':'wd_w',385,935,372,0)+figW('wd_m',520,935,385,0)+x2;
  a=await pickUp('wed','I stopped halfway through the wedding.',a);if(gone())return;
 
@@ -70,7 +70,7 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
  await next(()=>{S.t=q==='hill'?1100:1230;if(q==='hill')easel(1500,1000,700,pic('view',0,0,1500,1000)+'<path d="M-10 900Q400 850 760 885T1510 870V1010H-10z" fill="#6d7a3c" stroke="#33401c" stroke-width="5"/>'+shadeW(590,965,85)+shadeW(810,965,85)+figW('m_a3',610,965,470,0)+figW('w_a3',790,965,440,1)+'<rect width="1500" height="1000" fill="#f08a3c" opacity=".13"/>');
   else easel(1190,898,600,pic('street',0,0,1190,898)+'<rect width="1190" height="898" fill="#101a4a" opacity=".5"/><defs><radialGradient id="lgw"><stop offset="0" stop-color="#ffd27a" stop-opacity=".6"/><stop offset="1" stop-color="#ffc75e" stop-opacity="0"/></radialGradient></defs><circle cx="505" cy="560" r="260" fill="url(#lgw)"/>'+shadeW(515,850,62)+shadeW(680,850,62)+figW('m_a3',530,850,340,0)+figW('w_a3',665,850,318,1));Z=q==='hill'?[700,700,620]:[600,640,560];shulFit()});if(gone())return;
  if(W){q=await under('Daniel goes down on one knee and holds out a ring. “Rachel, will you marry me?”','',[['y','Yes!'],['long','Yes. I hoped you would ask'],['noa','Yes. I can’t wait to tell Noa']]);if(gone())return;o.said=q;A.good(5);
-  await under(q==='y'?'Daniel: “She said yes!”':q==='long'?'Daniel: “I’ve wanted to ask you since Shavuot.”':'Daniel: “Tell her tonight. She introduced us.”',q==='y'?'There’s nobody here but us, and he says it again.':q==='long'?'So have I.':'Yes, Daniel. Yes.',[['ok','Phone our parents',1]])}
+  await under(q==='y'?'Daniel: “She said yes!”':q==='long'?'Daniel: “I’ve wanted to ask you since Shavuot.”':'Daniel: “Tell her tonight. She introduced us.”',q==='y'?(o.at==='hill'?'People are walking on the hill, and he says it again.':'People are passing on the road, and he says it again.'):q==='long'?'So have I.':'Yes, Daniel. Yes.',[['ok','Phone our parents',1]])}
  else{q=await under('I go down on one knee and hold out a ring. How do I say it?','',[['s','Will you marry me?'],['l','I love learning with you. Shall we do it all our lives?'],['r','You make me want to be better. Will you marry me?']]);if(gone())return;o.said=q;A.good(5);
   await under(q==='s'?'Rachel: “Yes!”':q==='l'?'Rachel: “All our lives. Yes!”':'Rachel: “Yes. You do that for me too.”',q==='r'?'She puts the ring on, and neither of us can stop smiling.':'We both forget what we were going to say next.',[['ok','Phone our parents',1]])}
  if(gone())return;

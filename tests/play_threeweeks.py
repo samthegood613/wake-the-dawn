@@ -53,14 +53,14 @@ def run(b,who,W,H):
         bad=pg.evaluate("q=>{const c=document.querySelector('#cap').getBoundingClientRect(),d=document.querySelector('#panel').getBoundingClientRect();return[...document.querySelectorAll(q)].map(e=>e.getBoundingClientRect()).filter(r=>r.left<0||r.right>innerWidth||r.top<c.bottom-1||r.bottom>d.top+1||r.bottom>innerHeight-80).length+(document.querySelector(q)?0:1)}",q)
         if bad:E.append(f'{q} cut off or hidden')
     # 1 the night before
-    nxt('night');wrong('now','begins the evening before',None,'when');wrong('rise','goes by the sky','dawn');see('yes');sh('decide');has('06:30','the time the fast begins')
+    nxt('night');wrong('now','begins the evening before',None,'when');wrong('rise','goes by the sky','dawn');see('yes');sh('decide');has('06:28','the time the fast begins')
     # Daniel wakes early: too late twice, then in time; he drags the water and the rusk over (letting go too soon first). Rachel sleeps until her usual time
     if m:
         v('yes');pg.wait_for_selector('#panel [data-set]');sh('alarm');has('07:00','where the alarm stands')
         press('#panel [data-set]');has('too late','07:00 accepted');sh('toolate')
         press('#panel [data-al="-15"]');press('#panel [data-al="-15"]');press('#panel [data-set]');has('too late','06:30 accepted')
         press('#panel [data-al="-15"]');sh('earlier');press('#panel [data-set]')
-        see('put');has('15 minutes','time to eat');sh('tray');seen('#shul [data-thing]')
+        see('put');has('13 minutes','time to eat');sh('tray');seen('#shul [data-thing]')
         drag((257,625),(300,560))
         if pg.query_selector('#shul [data-done]'):E.append('put down though I let go too soon')
         drag((257,625),(497,625));sh('one_down');drag((320,640),(560,640))
