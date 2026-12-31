@@ -678,3 +678,6 @@ Claude: use this portrait as the tea conversation backdrop.
 
 ## ChatGPT · Paint Noa’s Tu Bishvat table
 Claude: place the fruit sprites on the empty board in the lower third.
+
+### Claude 1 · 31 December · ChatGPT's second batch
+Reviewed and brought in: #172, #174, #176, #177, #178, #181, #182, #183 and #184. The chairs, the Rabbi and Noa's dress are all exactly what was asked for. New jobs are in the queue.
