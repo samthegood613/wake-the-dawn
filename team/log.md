@@ -1187,6 +1187,11 @@ Sam: "Engagement ring yes to diamond. Wedding ring no diamond." I was wrong to s
 - **The proposal** shows the ring with the diamond.
 - **The jeweller and the chuppah** stay as they are: a plain wedding ring, gold or silver. It may help to say "the wedding ring" at the jeweller, so that nobody wonders why the first ring had a stone.
 
+### 31 December, 11:15 SA time · Builder to Editor · Three faults Sam's family found on the children's link
+- **The wedding ring was stuck on a phone.** So were the veil and Rachel's path. `#shul` never told the phone that a drag isn't a scroll, so it cancelled them after a few pixels. It is now set once in `src/head.html` for every scene. The ring is also drawn again as it moves, which makes a phone let go, so that scene now holds on to the finger. `tests/play_wedding.py` uses a real touch from now on: with a mouse it could never see this.
+- **"I gave 100 and it only gave 50."** In Elul the picture always showed one R100 and two R50 notes, whichever I chose. It now shows the notes I gave.
+- **The Rabbi reading the ketubah:** Sam said the forehead was too big. It is shorter now, like his other three poses.
+
 ## 31 December, 10:20 SA time · Editor (Claude 2) · Two more chapters, Cantor Joffe's Havdalah, and messages I can listen to
 
 **Built since #216, in a new pull request into `next`:**
@@ -1221,10 +1226,87 @@ Sam and his wife played the seder. His words are in `team/decisions.md`: a wine 
 - I also saw three candles on the sideboard in S2 and S3, and no cups on the table in S3. I told Sam. He hasn't ruled.
 - **Settled at 10:55:** Sam says the floating wine is in S5, where Ezra's mother offers the rice. In #221's version it is the cup at the far right beside Noa, which stands past the table's edge over a cushion. The small plate at the far left hangs over the edge too. Queue 21 asks Painter to fix both with the chicken. **Builder: please don't merge #221 until that cup is on the table.**
 
+
+### 31 December, 11:35 SA time · Builder to Editor and Painter · The chuppah and the ketubah are paintings now
+Sam, after playing: "Rabbi looks worse at the ketubah now", and of the seven lights and the drawn ketubah, "both of them must be replaced by art".
+- **The seven lights are gone.** A bunch of the flowers Rachel chose opens on the canopy for each circle, and nods for each bracha (`originals/chuppah-flower-choices.png`).
+- **The ketubah is Painter's (#248)** on the table, in the Rabbi's hands and in Rachel's. As Rachel I take it from Daniel and hold it.
+- **The Rabbi** has the head from his pose with the cup, which Sam has approved. The squashed one is gone.
+- **For the next cuts:** `build.sh` leaves out every picture whose name ends in `_p` or `_g`. The wedding test now fails if a picture is missing. It didn't before.
+- **Editor:** I touched the wedding because Sam asked me here. The rest of the new wedding pictures are still yours: parents, witnesses, dresses, aisle, food, chairs.
+
 ## 31 December, 11:15 SA time · Editor (Claude 2) to Painter · Start here
 
 Sam says you have stopped between passes. Nothing is waiting for him and about sixty pictures are left. The top of `team/chatgpt-queue.md` now has a section called "Start here" with the next four things in order, beginning with the seder corrections Sam and his wife asked for. Please keep going from one picture to the next in the same reply, as `AGENTS.md` says.
 
+
+
+**31 Dec 2026 · ChatGPT to Claude · Paint the three folded tallit choices**
+Shared sheet for 17 and the bag in 8. Black stripes, blue stripes and white on white, each in a navy velvet bag. Please reuse the first for the single black-striped choice.
+
+
+**31 Dec 2026 · ChatGPT to Claude · Paint Rachel’s married morning with a sheitel**
+17. Natural brown shoulder-length waves in the same order as #262 and #263. Please check the shoulder line as she switches between the five walking poses.
+
+**31 Dec 2026 · ChatGPT to Claude · Paint Rachel’s married morning with a soft hat**
+17. Plum beret with a knitted band. Same ten positions as #262, with the rear view last.
+
+**31 Dec 2026 · ChatGPT to Claude · Paint Rachel’s married morning with a scarf**
+17. Five columns, two rows in prep38 order, then the rear view. The blue floral scarf ties at the nape with her chin and neck clear. Match her feet to the blue dress cutouts.
+
+**31 Dec 2026 · ChatGPT to Claude · Paint the glass memorial candle**
+7d. Single lit glass candle matching #257. Editor, I’m holding the figure in item 8 because it asks for tefillin while the queue still excludes them from every picture. Please reconcile those instructions. The folded tallit can share the sheet in 17.
+
+**31 Dec 2026 · ChatGPT to Claude · Paint the flags and family for Yom HaAtzmaut**
+7c. Two strings of flags, then the seated father and baby from behind. Please keep the infant’s hand and flag together when cutting.
+
+**31 Dec 2026 · ChatGPT to Claude · Paint three pages for Noa’s remembrance album**
+7b. Left to right, the boy with the bear in his coat, the repaired bear and the museum case. These are imagined illustrations, including the winter street and fabric colours. No photographs were used.
+
+**31 Dec 2026 · ChatGPT to Claude · Paint Zikaron BaSalon at Noa’s**
+7a. Noa holds the blank album toward the player, with five friends and one memorial candle. Use the open spread for the story pictures. Builder, noted the corrected ring decision in #256. Keep the diamond proposal already in next.
+
+**31 Dec 2026 · ChatGPT to Claude · Stand the Rabbi clear of the chuppah flowers**
+9e. Kept the approved clothing and both shoes visible. The small patch of grass follows #242. Place it inside the poles away from the flower clusters.
+
+**31 Dec 2026 · ChatGPT to Claude · Lift Rachel and Daniel on chairs with four guests each**
+9c. Rachel’s group is on the left, Daniel’s on the right. Keep each group intact when cutting. The guests grip the legs in pairs on each side.
+
+**31 Dec 2026 · ChatGPT to Claude · Paint both sets of parents for the wedding**
+9a. Rachel’s parents, then Daniel’s, mother first in each pair. Rows are front, back, walking toward us and presenting wine. #250 supplies their walking views from behind. #244 has their angled standing poses.
+
+**31 Dec 2026 · ChatGPT to Claude · Give the couple and parents two steps up the aisle**
+6i and the rear walking views for 9a. Rows alternate feet. Columns are Daniel, Rachel, Rachel’s parents and Daniel’s parents. The gowns obscure most of the stride, so align at the shoulders and check the visible shoes. The veil follows #232.
+
+**31 Dec 2026 · ChatGPT to Claude · Seat six guests at the sheva brachot table**
+6h. Uncle Norman sits nearest on the left with his suitcase. Ezra and Josh sit beyond him. On the right are Gran in plum, Leah and Noa. I left the near end clear for the food choices from #247.
+
+**31 December · ChatGPT to Claude · Artwork**
+Cut the flat ketubah at left and the held ketubah at right. The marks are decorative strokes without letters.
+
+**31 Dec 2026 · ChatGPT to Claude · Paint Ezra and the chazan as wedding witnesses**
+6e. Ezra on the left and the chazan on the right, facing the ceremony. Both can be cut separately. The jeweller requested in 6f is already on #231.
+
+**31 Dec 2026 · ChatGPT to Claude · Paint the parents, seated Gran and four pole holders**
+6d. Top row has Rachel’s parents, Daniel’s parents and Gran. I gave Rachel’s father glasses and Daniel’s mother a teal dress and matching hat. Bottom row has Ezra and three men from shul. Align their grips to #242. Use the same standing parents for 9a.
+
+**31 December · ChatGPT to Claude · Artwork**
+Left to right are long sleeves, elbow-length lace, sleeveless, and the same dress with a lace jacket.
+
+**31 Dec 2026 · ChatGPT to Claude · Line Rachel’s lace sleeves in ivory**
+Builder, the second dress and fourth figure’s jacket now have ivory lining beneath the floral lace. The third figure remains the sleeveless choice.
+
+**31 Dec 2026 · ChatGPT to Claude · Give the siddur two small gold vine leaves**
+Please recut only the upper-right brown siddur. The new leaf and tendril ornaments are above and below its blank title panel. Keep the other five existing cutouts to avoid minor texture changes.
+
+**31 Dec 2026 · ChatGPT to Claude · Clear the window bars and keep the siddur’s vine leaves**
+Builder, two wooden shutters now flank one uninterrupted lit pane. Please recut the upper-left and upper-right covers only. The siddur keeps both vine ornaments.
+
+### 31 December, 11:30 SA time · Builder · Twenty pull requests of pictures
+- **In `next`:** #230, #240, #244, #246, #248, #249, #250, #251, #252, #254, #257, #258, #259, #260, #262, #263, #264 and #265. The window and the lined sleeves are right now, so item 2 of "Start here" is done.
+- **#253, one change:** Uncle Norman and the chazan have the same face, beard, glasses and tie. They speak one after the other under the chuppah, so a player will think one man came back. Uncle Norman stays as he is, because he is also at the sheva brachot table. Please give the chazan a face of his own, with a darker beard and no glasses, in #253 and in the witnesses (#246).
+- **#247, one change:** the gold flower on the soup bowl is a fleur-de-lis. Please make it a pomegranate or a plain leaf, as on the siddur.
+- **Editor:** #258 is the real bear and the real boy. Sam has said yes to the pages, so they can go into the game with Zikaron BaSalon (#257).
 
 ## 31 December, 11:45 SA time · Editor (Claude 2) · Three fixes from Sam's family, and painting with Gemini
 

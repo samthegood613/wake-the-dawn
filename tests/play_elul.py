@@ -33,7 +33,8 @@ def run(b,who,W,H):
         chat('anything I’ve done');has('doesn’t say what I did','general to Mom');chat('bad time');has('asking about what I did','about her');sh('mum_chat');chat('short with you');pg.wait_for_selector('#panel [data-r=x]',state='visible');sh('mum_yes');done()
     def friend(night,again):
         see('pay');sh('door');v('sorry');has('paid back first','sorry before money');v('pay')
-        pg.wait_for_selector('[data-it=a]');sh('notes');notes('a','b');has('I owe R200','too little');sh('too_little');notes('c','d');has('only owe R200','too much');notes('d')
+        pg.wait_for_selector('[data-it=a]');sh('notes');notes('a','b');has('I owe R200','too little');sh('too_little');notes('c','d');has('only owe R200','too much');notes('d');
+        pg.wait_for_selector('[data-gave]',state='attached');ok(pg.get_attribute('[data-gave]','data-gave')=='100,50,50','the notes shown: '+str(pg.get_attribute('[data-gave]','data-gave')))
         see('gen');sh('paid');v('gen');has('I name it','general to friend');v('name');nxt('not_ready')
         see('three');sh('what_now');v('stop');has('isn’t the end','stop');v('argue');has('still hurt','argue');v('three')
         pg.wait_for_selector('[data-it]');sh('three_people');k=pg.eval_on_selector_all('[data-it]','e=>e.map(x=>x.dataset.it)')
