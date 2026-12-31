@@ -63,7 +63,7 @@ Parked: matching the light to real times. Later places: Beit Midrash, butcher, J
 | Added by Sam, 31 December | The whole game in wireframe first, with pictures dropped in afterwards. Three ways in: the story, chapters, Wander | Editor. The doors and the settings are in #216 |
 | Wireframe | Friday, and Shabbat comes in | Editor. Built, in #216. Pictures: queue 10 |
 | Wireframe | Shabbat day, Havdalah and the Judaica shop | Editor. Built, in #216. Pictures: queue 10 |
-| Wireframe | Sukkot: the sukkah, the etrog, the first night, the lulav | A helper is building it from `team/sources/sukkot.md` |
+| Wireframe | Sukkot: the sukkah, the etrog, the first night, the lulav | Built by a helper, read by Editor, in #216. Pictures: queue 14 |
 | Wireframe | Hoshanot, Shemini Atzeret and Simchat Torah | Built by a helper, read by Editor, in #216. Pictures: queue 13 |
 | Wireframe | Tisha B'Av, with the meal before it | Built by a helper, read by Editor, in #216. Pictures: queue 12 |
 | Wireframe | Tu Bishvat | Built by a helper, read by Editor, in #216. The customs aren't in the English Peninei Halacha: for Sam. Pictures: queue 11 |

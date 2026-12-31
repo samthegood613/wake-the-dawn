@@ -90,4 +90,14 @@ The seder, the map, the Judaica shop, the kiddush table, the covers, the people 
    - **e. The women's section,** looking down through its screen at the dancing below, with Rachel from behind, three women beside her, and children at the front: Tali, about four, with a paper flag, held up to see. 900 by 1350.
    - **f. Kol Hane'arim:** a large tallit held up by four men over a crowd of small children on the bimah, one child peeping out. On green, and Daniel holding one corner.
    - **g. Inside a sukkah at night:** a table laid for two, paper chains and fruit hanging, branches overhead with stars between them. 1200 by 800.
+14. **Sukkot,** from Editor. It is playing with plain drawings.
+   - **a. A back yard in Cape Town,** seen from the kitchen door: the house wall with the roof's edge on the left, a big tree on the right, a tall neighbour's wall at the back, a washing line across one corner, and open lawn in the middle. Day and night. 1200 by 800.
+   - **b. The sukkah, on green, to stand in that yard:** a wooden frame; then walls of wooden panels, of canvas tied down, and of a loose sheet flapping; with two, three and four sides. Then its roof: palm branches and bamboo poles laid a few at a time, in five steps from bare to very thick.
+   - **c. On green:** a pile of boards; a pile of palm branches and bamboo; a plastic sheet; a sheet of corrugated iron; an old wooden door; flattened cardboard; a vine growing on a wall.
+   - **d. Decorations on green:** paper chains, children's drawings on string, apples and pomegranates on strings, a string of small lights.
+   - **e. Six etrogim on green,** each small and again large and close: a perfect one; one with a brown scab low on the side; one with a dark spot on the sloping top; one with its woody tip snapped off; one that grew with no tip, smooth on top; one smaller than a hen's egg, with the egg beside it.
+   - **f. The Judaica shop's Sukkot table:** boxes of etrogim in flax, lulavim standing in a bucket, and the lady at the counter. 900 by 1350, like `art/jshop.webp`.
+   - **g. My own two hands,** from my own eyes: the bound lulav in the right, the etrog in the left, upside down and then upright; then the pair tilted forward, right, back, left, up and down. On green.
+   - **h. In the sukkah at night,** from inside: Daniel and Ezra at the table, and Rachel and Noa at the table, bread and a Kiddush cup, stars between the branches.
+   - **i. A woman in shul holding out her lulav and etrog** to Rachel, both from the side. On green.
 

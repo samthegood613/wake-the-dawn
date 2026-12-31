@@ -136,7 +136,7 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
 
  /* ---- decorating: no wrong answer ---- */
  const DC=[['chain','Paper chains'],['pics','Pictures'],['fruit','Fruit on strings'],['lights','Fairy lights']];
- q=await sheet('Now the good part. Decorating the sukkah is a mitzvah. What shall I hang?',`<div class="list duo sm6">${DC.map(([k,t])=>`<button class="btn alt" data-dc="${k}" aria-pressed="false">${t}</button>`).join('')}</div><button class="btn" data-go style="margin-top:8px">That looks like mine</button>`,f=>{on('[data-dc]',b=>{const k=b.dataset.dc;o.deco.has(k)?o.deco.delete(k):o.deco.add(k);b.setAttribute('aria-pressed',o.deco.has(k));A.tick();redraw()});on('[data-go]',()=>f([...o.deco].join(',')||'-'))});if(gone())return;
+ q=await sheet('Decorating the sukkah is a mitzvah too. What shall I hang?',`<div class="list duo sm6">${DC.map(([k,t])=>`<button class="btn alt" data-dc="${k}" aria-pressed="false">${t}</button>`).join('')}</div><button class="btn" data-go style="margin-top:8px">That looks like mine</button>`,f=>{on('[data-dc]',b=>{const k=b.dataset.dc;o.deco.has(k)?o.deco.delete(k):o.deco.add(k);b.setAttribute('aria-pressed',o.deco.has(k));A.tick();redraw()});on('[data-go]',()=>f([...o.deco].join(',')||'-'))});if(gone())return;
  o.deco=new Set(q==='-'?[]:q.split(','));yard({},1);A.good(2);
  await okay(o.deco.size?'I hang it all close under the roof, and step back to look.':'I leave it plain. Just the walls, and the green overhead.',o.deco.size?'Decorations hang within about 30 cm of the sechach.':'','Take a photo');if(gone())return;
 
@@ -144,7 +144,7 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
  const snap=()=>{IMG.sukphoto='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-340 -640 680 940" width="340" height="470"><rect x="-340" y="-640" width="680" height="640" fill="#bfe0ee"/><rect x="-340" y="0" width="680" height="300" fill="#8dbb5f"/>${{tree:'',roof:'',wall:'<rect x="-340" y="-300" width="680" height="240" fill="#c99a7c"/>',line:'<path d="M-340 -590Q0 -550 340 -590" fill="none" stroke="#3a2417" stroke-width="6"/>',lawn:''}[o.spot]}${sukArt(o)}</svg>`)};
  const WHERE={wall:'It stands beside the neighbours’ wall. Shade from the side is fine.',line:'The washing line over it is no trouble.',lawn:'Open lawn, open sky. Good.'},
   WALLS={bit:'Two walls and a little of a third is enough. Four with a door would be better still.',three:'Three walls, good.',four:'Four walls and a door. That’s the nicest way.'},
-  MAT={wood:'The wooden walls will stand up to the wind.',canvas:'Canvas tied top and bottom. Well done, it won’t flap.'};
+  MAT={wood:'The wooden walls will stand up to the wind.',canvas:'Canvas tied top and bottom. It won’t flap.'};
  const thickTalk=()=>o.thick>6?'But that roof is very thick. If rain can’t get through, some say it isn’t valid. Take some off before tonight.':o.thick===6?'The roof is good and shady. Look up tonight, and see that a star or two shows.':'The roof is right: more shade than sun, and you’ll still see the stars.',
   NICE={lawn:'I like that you chose the open sky.',wall:'I like that you saw nothing is over your head by that wall.',line:'I like that you didn’t let a washing line put you off.'}[o.spot];
  snap();cap('');$('#panel').innerHTML='';
