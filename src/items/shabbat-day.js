@@ -76,7 +76,7 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
  else if(q==='pal'){await okay(`${pal}: “Shabbat shalom! Last night was lovely. Walk in the park later? About four.”`,'','“I might see you there.”');if(gone())return;o.park=1}
  else{await okay('The Rabbi: “Shabbat shalom! I’m teaching for ten minutes, before everyone goes home to eat. Come and sit.”','','Sit down');if(gone())return}
  /* ---- the Rabbi's shiur ---- */
- await next(()=>{S.t=720;hallK(them('rabbi',760,760,440))});if(gone())return;
+ await next(()=>{S.t=720;hallK(them('rb_show',760,760,440))});if(gone())return;
  q=await und('The Rabbi: “One question this week. What would you like to ask about Shabbat?”','',[['two','Why two challot?'],['rest','What kind of rest is it?'],['walk','May I hurry on Shabbat?']]);if(gone())return;
  await okay({two:'“In the desert, bread fell from heaven every morning. On Friday a double portion fell, so that nobody had to gather on Shabbat. Two loaves, to remember it.”',rest:'“Not the rest of being tired. On the seventh day the world was finished, and nothing was missing from it. For one day, we live as if that’s true.”',walk:'“We walk slowly on Shabbat. All week I’m going somewhere. Today I’ve already arrived.”'}[q],'','Thank you, Rabbi');if(gone())return;
 
