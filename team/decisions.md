@@ -363,3 +363,23 @@ Sam, spoken (the transcription garbled a few words, marked):
   - Stepping over chapters that aren't made: "That's a stop gap, the solution is to make the whole game. If chat is the bottleneck how about you even do the whole thing in wireframe and just pull in illustrations as we go?"
   - Credits: "yes my own name. Make a suggestion re painting etc." About: "yes you go for it." Share: "live. If it goes big we can make its own site not just Netlify."
 
+## Shabbat, Sukkot, Tisha B'Av, Tu Bishvat, and working on · 31 December
+Sam, spoken. The transcription garbled some words; Editor's reading of each is in square brackets.
+- **Go ahead with all five** (Shabbat, Sukkot, a married morning, Tisha B'Av, Tu Bishvat): "work on all continuously until you have completed it." "The main thing here is to be thorough and clear and well designed." "It's do, then show, then tell. It's explore and have consequences, not just go on the rails."
+- "Don't only do what I'm telling you. Take all of these kinds of examples, build on them, develop it further." "Look through the Jewish year, think about what else we're not doing." "Just post through stuff for chat [ChatGPT] to paint for you as needed."
+- **Shabbat** is "this kind of rich full thing":
+  - "Some pressure before Shabbat to get Shabbat in time." "Preparing the house before Shabbat. So it's things like switch off the light inside the fridge, put the phones away, put tissue paper in the bathroom."
+  - "Candles for Rachel." "New Shabbat clothes for everyone, which is different to how they dress during the week."
+  - "Going to shul and having some different things in the shul service."
+  - "The Shabbat dinner, so that's Kiddush and Hamotzi and all that kind of stuff."
+  - "Shabbat morning service, there is people you chat to at the bracha [the kiddush after shul], there's the Rabbi's shiur, there is the Kiddush as part of the bracha, the Shabbat Kiddush, there is Shabbat lunch."
+  - "Daniel returns to shul for Mincha, Rachel doesn't."
+  - Shabbat afternoon is chosen: "You can go visit a friend, you can go to the park, you can have a nap. If you go to the park, sometimes you meet a friend, things like that, play with the dog."
+  - "Then everyone has [seudah shlishit]. Daniel has it at shul, Rachel has it at home with a friend, depending on her choices."
+  - "Then Shabbat comes out, we've got [Havdalah], so we make [Havdalah]. And then we've got a Melaveh Malka."
+  - "You can also realize that you finished your [Havdalah] candle and you need to get a new one from the Judaica store. Maybe that's the prompt in going to the Judaica store." "You have a particular style of Kiddush cup and you are able to get a new and upgraded one, but there's no need to. But that new [Havdalah] candle you do have to get. You have some options of what you'd like to choose for the besamim."
+  - "We would like to use [Cantor Joffe's, as Editor reads it] music and words for the [Havdalah]."
+- **Sukkot:** "You're going to choose where to build the sukkah, you're going to design the sukkah, you're going to learn about the laws of Sukkot, so that when you build your sukkah, you built it correctly. If you've got any questions, you ask the Rabbi, send him photos. Then you go to the Judaica store, you buy an etrog. You choose from amongst the options there because there's some with common problems." "If you are Rachel, you don't buy your own etrog, but you're welcome to take someone else's." "In shul the next day, you've got the shul service, including Hallel and Hoshanot." "Shemini Atzeret's pretty straightforward." "Simchat Torah you've got some dancing. My thinking at this point is that we don't have the women dancing with the Torah. See if my wife challenges me on that one." "We've got no alcohol."
+- **Tisha B'Av:** "We've got the [seudah mafseket]. By the way, we've got that for Yom Kippur as well. Choose a couple foods, go sit by yourself. Choose where to sit, but it won't let you sit with Ezra on the chair at the table." "We learn about the [destruction]."
+- **Tu Bishvat:** "You go to shul and they announce that you're skipping Tachanun. And what about the customs? Rabbi [Melamed] speaks about if you get a tree, you plant a tree."
+
