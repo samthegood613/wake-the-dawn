@@ -24,6 +24,8 @@ def run(b,who,W,H):
     x0=pg.evaluate("parseFloat(document.querySelector('#shul svg').style.left)");pg.mouse.move(W*.7,H*.17);pg.mouse.down();pg.mouse.move(W*.2,H*.17,steps=6);pg.mouse.up();pg.wait_for_timeout(200)
     x1=pg.evaluate("parseFloat(document.querySelector('#shul svg').style.left)");ok(x1<x0-40,f'the room does not drag {x0} {x1}');ok('minutes until' in pan(),'a drag was taken as a tap');sh('dragged')
     if who=='m':
+        tap('door');pg.wait_for_selector('[data-pk]');sh('pockets');pg.click('[data-pk=key]');pg.click('[data-pk=tissue]');pg.click('[data-pk=phone]');pg.click('[data-go]')
+        v('hang');ok('has to be the buckle' in cap(),'dangling key: '+cap());sh('dangle');v('pocket');ok('is carried' in cap(),'key in pocket: '+cap());v('clasp');v('ok');sh('belt');v('ok')
         tap('tv');ok('twenty' in cap(),'tv: '+cap());v('ok');tap('books');v('ok')
         tap('table');pg.wait_for_selector('[data-it]');pg.click('[data-it=one]');pg.click('[data-go]');pg.wait_for_timeout(300);ok('two whole loaves' in cap(),'sliced: '+cap());sh('sliced')
         pg.click('[data-go]');pg.wait_for_timeout(300);ok('double portion' in cap(),'missing: '+cap())
@@ -35,8 +37,13 @@ def run(b,who,W,H):
         tap('table');pg.wait_for_selector('[data-it]')
         for k in('two','cover','cup','salt'):pg.click(f'[data-it={k}]')
         sh('table');pg.click('[data-go]');v('ok');v('r_kit');sh('kitchen');tap('fridge');v('off');v('ok');v('r_bath');sh('bath');tap('paper');v('box');v('ok');tap('shower');v('ok')
-        v('r_bed');tap('clothes');v('_t');v('ok');tap('phone');v('mom');v('ok');sh('ready');ok('Everything is ready' in pan(),'not ready: '+pan());v('light');till('What do I do first')
+        v('r_bed');tap('clothes');v('_t');v('ok');tap('phone');v('mom');v('ok');v('r_living')
+        tap('door');pg.wait_for_selector('[data-pk]');ok(pg.locator('[data-pk=phone]').count()==0,'the phone is in the drawer and in my pocket')
+        for k in('key','tissue','coins'):pg.click(f'[data-pk={k}]')
+        sh('pockets');pg.click('[data-go]');v('clasp');v('ok');sh('belt');v('ok');sh('ready');ok('Everything is ready' in pan(),'not ready: '+pan());v('light');till('What do I do first')
         v('bracha');ok('light first' in cap(),'woman says first: '+cap());v('light');v('bracha');ok('cover my eyes' in cap(),'eyes: '+cap());v('eyes');pg.wait_for_selector('#panel [data-n]');nx();v('fam');sh('lit');v('ok');v('home')
+    if who=='m':
+        till('finds some coins');sh('atdoor');v('take');ok('carried' in cap(),'coins taken: '+cap());v('home')
     till('Lecha Dodi');v('ok');v('sit');ok('turn to the door' in cap(),'sit: '+cap());v('turn');sh('turned');v('ok')
     if who=='m':v('gs');sh('greet');v('ok')
     till('It smells wonderful');sh('guest');v('ok')
@@ -46,12 +53,13 @@ def run(b,who,W,H):
     pg.mouse.down();pg.wait_for_timeout(2400);pg.mouse.up()
     v('un');ok('stay covered' in cap(),'uncover: '+cap());v('cov');pg.wait_for_selector('#panel [data-n]');nx();v('ok')
     pg.wait_for_selector('[data-hd]');pg.click('[data-hd=L]');ok('right hand' in pan(),'left first: '+pan());pg.click('[data-hd=R]');pg.click('[data-hd=R]');pg.click('[data-hd=R]');ok('then do the left' in pan(),'three on the right: '+pan());sh('wash');pg.click('[data-hd=L]');pg.click('[data-hd=L]')
-    v('ok');v('one');ok('two whole loaves' in cap(),'one loaf: '+cap());v('two');nx();v('ok');v('honey');ok('Rosh Hashanah' in cap(),'honey: '+cap());v('salt')
+    v('ok');v('one');ok('two whole loaves' in cap(),'one loaf: '+cap());v('two');nx();v('ok');v('honey');ok('Rosh Hashanah' in cap(),'honey: '+cap());v('plain');ok('at its best' in cap(),'plain: '+cap());v('dip' if who=='m' else 'on')
+    ok('like an altar' in cap(),'salt not explained: '+cap());ok(('dip each' if who=='m' else 'sprinkle') in cap(),'salt: '+cap());sh('salt');v('ok')
     v('here');sh('talk');v('ok')
     if who=='m':
         v('open');ok('stays shut' in cap(),'fridge: '+cap());sh('fridge');v('shut');v('ok');v('ok');sh('paper');v('ok')
     else:ok('dark inside' in cap(),'fridge dark: '+cap());v('ok')
-    till('bentch');v('ok');pg.wait_for_selector('#panel [data-b]');sh('end');t=pan();ok(('2 of the six' if who=='m' else '6 of the six') in t,'count: '+t);pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
+    till('bentch');v('ok');pg.wait_for_selector('#panel [data-b]');sh('end');t=pan();ok(('2 of the seven' if who=='m' else '7 of the seven') in t,'count: '+t);pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);E=[]
     for a in sys.argv[1:]:

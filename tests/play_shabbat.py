@@ -20,8 +20,17 @@ def run(b,who,W,H):
     def tap(k):pg.wait_for_selector(f'#shul .tp[data-g={k}]',state='attached');pg.wait_for_timeout(200);pg.evaluate(f"document.querySelector('#shul .tp[data-g={k}]').dispatchEvent(new MouseEvent('click',{{bubbles:true}}))");pg.wait_for_timeout(250)
     def hold(ms):
         pg.wait_for_selector('[data-pr]');bx=pg.locator('[data-pr]').bounding_box();pg.mouse.move(bx['x']+bx['width']/2,bx['y']+bx['height']/2);pg.mouse.down();pg.wait_for_timeout(ms);pg.mouse.up();pg.wait_for_timeout(250)
+    # m: a married Daniel whose Friday left coins behind, and no belt. w: a Friday done with care
+    if who=='m':pg.evaluate("""localStorage.setItem('dawn_story_m','["wed"]');localStorage.setItem('dawn_shab_door_m',JSON.stringify({left:['coins'],found:[],belt:0}))""")
+    else:pg.evaluate("localStorage.setItem('dawn_shab_door_w',JSON.stringify({left:[],found:[],belt:1}))")
     pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');pg.click('[data-y=shday]')
-    v('eggs');ok('glass of water' in cap(),'eggs: '+cap());sh('morning');v('water');till('fuller and slower');sh('shul');v('ok')
+    v('eggs');ok('glass of water' in cap(),'eggs: '+cap());sh('morning');v('water')
+    if who=='m':
+        till('some coins');sh('door');v('take');ok('it’s carried' in cap(),'coins: '+cap());v('home')
+        v('hang');ok('has to be the buckle' in cap(),'dangling key: '+cap());sh('dangle');v('clasp');v('ok');v('ok')
+    till('What comes with me');sh('check');v('book');ok('in my hand would be carried' in cap(),'book: '+cap());v('tissue');ok('Even a tissue' in cap(),'tissue: '+cap());v('worn')
+    ok(('my tallit' in cap())==(who=='m'),'tallit: '+cap());sh('wear');v('ok')
+    till('fuller and slower');sh('shul');v('ok')
     v('ask');ok('seven brachot' in cap(),'ask: '+cap());v('seven');v('ok')
     pg.wait_for_selector('[data-up]');pg.click('[data-dn]');ok('more than that' in pan(),'none called: '+pan())
     for i in range(8):pg.click('[data-up]')
@@ -38,7 +47,7 @@ def run(b,who,W,H):
     v('low');ok('upper one' in cap(),'low: '+cap());v('up');nx();v('ok')
     till('whole afternoon');sh('afternoon')
     if who=='m':v('nap');till('window open');sh('nap');v('ok');v('ok')
-    else:v('park');till('ten-minute walk');sh('walk');v('fast');ok('easy pace' in cap(),'fast: '+cap());v('slow');ok('Pretzel' in cap(),'no friend in the park: '+cap());sh('park');v('ok');v('ok')
+    else:v('park');till('ten-minute walk');ok('Nothing in my hands' in cap(),'hands: '+cap());sh('walk');v('fast');ok('easy pace' in cap(),'fast: '+cap());v('slow');ok('Pretzel' in cap(),'no friend in the park: '+cap());sh('park');v('ok');v('ok')
     if who=='m':till('Mincha');v('ok')
     else:till('Noa walked back');sh('noa');v('ok')
     v('skip');ok('three meals' in cap(),'skip: '+cap());v('fruit');ok('Bread is best' in cap(),'fruit: '+cap());v('bread');sh('third');v('ok')
