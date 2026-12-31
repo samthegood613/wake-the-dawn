@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 def run(b,who,w,h):
     t=f'o_{who}{w}';er=[];n=[0]
     c=b.new_context(viewport={'width':w,'height':h},has_touch=True,is_mobile=True);pg=c.new_page();pg.set_default_timeout(9000);pg.on('pageerror',lambda e:er.append(str(e)[:300]));pg.route('**/fonts.*/**',lambda r:r.abort())
-    pg.goto('file://'+os.path.abspath('index.html'))
+    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload()
     def sh(k):n[0]+=1;pg.wait_for_timeout(550);pg.screenshot(path=f'{t}_{n[0]:02}_{k}.png')
     def ok(x,k):
         if not x:er.append(k)

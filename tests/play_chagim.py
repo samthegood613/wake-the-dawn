@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 def run(b,who,w,h):# the puppet show has its own test, play_television.py
     t=f'c_{who}{w}';er=[];n=[0]
     c=b.new_context(viewport={'width':w,'height':h},has_touch=True,is_mobile=True);pg=c.new_page();pg.set_default_timeout(9000);pg.on('pageerror',lambda e:er.append(str(e)[:300]));pg.route('**/fonts.*/**',lambda r:r.abort())
-    pg.goto('file://'+os.path.abspath('index.html'));pg.wait_for_selector('#who [data-w]')
+    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('#who [data-w]')
     cap=lambda:pg.inner_text('#cap');pan=lambda:pg.inner_text('#panel')
     def ok(x,k):
         if not x:er.append(k)

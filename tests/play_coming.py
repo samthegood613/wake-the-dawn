@@ -18,7 +18,7 @@ def missing():
 def run(b,w,W,H):
     E=[];t=f'{w}{W}';c=b.new_context(viewport={'width':W,'height':H});pg=c.new_page();pg.set_default_timeout(15000)
     pg.on('pageerror',lambda e:E.append(str(e)[:200]));pg.route('**/fonts.*/**',lambda r:r.abort());url='file://'+os.path.abspath('index.html')
-    pg.clock.set_fixed_time(datetime.datetime(2027,4,8,10));pg.goto(url);pg.wait_for_selector('[data-yr]')
+    pg.clock.set_fixed_time(datetime.datetime(2027,4,8,10));pg.goto(url);pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('[data-yr]')
     for d,words,k in D:
         pg.clock.set_fixed_time(datetime.datetime.fromisoformat(d+'T10:00'));pg.reload();pg.wait_for_selector('[data-yr]')
         q=pg.query_selector('.cmg');got=q.inner_text() if q else '';opens=bool(pg.query_selector('button.cmg'))

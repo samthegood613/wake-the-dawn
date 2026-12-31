@@ -3,7 +3,7 @@ import sys,os
 from playwright.sync_api import sync_playwright
 def run(b,who,W,H):
     pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(20000);E=[];pg.on('pageerror',lambda e:E.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0]
-    pg.goto('file://'+os.path.abspath('index.html'));pg.wait_for_timeout(700);cap=lambda:pg.inner_text('#cap')
+    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_timeout(700);cap=lambda:pg.inner_text('#cap')
     def ok(x,m):
         if not x:E.append(m)
     def sh(k):

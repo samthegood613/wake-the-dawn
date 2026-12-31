@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 def run(p,who,W,H,part=0):
     on=lambda k:part in(0,k)
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome');pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(12000);E=[];pg.on('pageerror',lambda e:E.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort())
-    pg.goto('file://'+os.path.abspath('index.html'));pg.wait_for_timeout(600);t=f'p_{who}{W}_{part}';n=[0]
+    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_timeout(600);t=f'p_{who}{W}_{part}';n=[0]
     def sh(k):
         n[0]+=1;pg.screenshot(path=f'{t}_{n[0]:02d}_{k}.png')
         o=pg.evaluate("()=>[document.querySelector('#panel').getBoundingClientRect().bottom,innerHeight,(document.querySelector('#panel .ms1')||{clientHeight:999}).clientHeight]")

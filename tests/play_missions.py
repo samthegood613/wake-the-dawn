@@ -2,7 +2,7 @@ import sys
 from playwright.sync_api import sync_playwright
 def run(p,who,W,H,day):
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome');pg=b.new_page(viewport={'width':W,'height':H});pg.set_default_timeout(12000);E=[];pg.on('pageerror',lambda e:E.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort())
-    pg.goto('file://'+__import__('os').path.abspath('index.html')+'');pg.wait_for_timeout(600)
+    pg.goto('file://'+__import__('os').path.abspath('index.html')+'');pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_timeout(600)
     pg.evaluate("""([w,d])=>localStorage.setItem('dawn_save5',JSON.stringify({who:w,day:d,cup:false,f:{modeh:1,washed:1,netilat:1,wc:1,rinsed:1,asher:1,kippah:1,corners:1,tz:1,dressed:1,shoes:1,boker:1,torah:1,davened:1,made:1,chat:{}},x:425,pose:'up',log:{},help:[],got:[],L:1,t:480}))""",[who,day]);pg.reload();pg.wait_for_timeout(900)
     t=f'n_{who}{W}_{day}';n=[0]
     def sh(k):

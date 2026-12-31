@@ -24,7 +24,7 @@ def run(b,who,W,H):
             if q:q.click()
             pg.wait_for_timeout(350)
         s=cap();sh('since');v('ok');sh('friday');v(fri);sh('answer');v('ok');pg.wait_for_selector('#panel [data-on]');sh('end');return s
-    pg.goto('file://'+os.path.abspath('index.html'));pg.wait_for_selector('#who [data-yr]')
+    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('#who [data-yr]')
     s=visit({'mez':1,'dv':'say','tea':'roo'},1,'roo','few',True);ok('one box every day' in s,'she forgot what I shared: '+s)
     g=json.loads(pg.evaluate(f"localStorage.getItem('dawn_mem_{who}')"));ok(g=={'mez':1,'dv':'say','tea':'roo','fri':'few'},f'kept {g}')
     pg.click('#panel [data-on]');pg.wait_for_selector('[data-nx1]');ok(not pg.query_selector('[data-tea]'),'she asks twice')

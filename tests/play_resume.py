@@ -8,8 +8,8 @@ def run(b,who,W,H):
     def sh(k):n[0]+=1;pg.wait_for_timeout(500);pg.screenshot(path=f'rs_{who}{W}_{n[0]:02}_{k}.png')
     def v(q):pg.wait_for_selector(f'#panel [data-v="{q}"]');pg.wait_for_timeout(120);pg.click(f'#panel [data-v="{q}"]')
     def opened():
-        pg.goto('file://'+os.path.abspath('index.html'));pg.wait_for_selector('[data-yr]');pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');pg.click('[data-y=seder]')
-    pg.goto('file://'+os.path.abspath('index.html'));pg.wait_for_selector('[data-yr]');pg.evaluate("w=>localStorage.setItem('dawn_learnt_'+w,'[\"seder\"]')",who)
+        pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('[data-yr]');pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');pg.click('[data-y=seder]')
+    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('[data-yr]');pg.evaluate("w=>localStorage.setItem('dawn_learnt_'+w,'[\"seder\"]')",who)
     # as far as the third step, then away
     pg.evaluate("([k,l])=>localStorage.setItem(k,JSON.stringify({a:0,n:2,l}))",[key,ALL[:5]]);opened();pg.wait_for_selector('#panel [data-v=on]');sh('asked');v('on')
     pg.wait_for_selector('#panel [data-v=l]');ok('first cup' in cap(),'came back to: '+cap());pg.wait_for_timeout(600);ok(pg.evaluate("getComputedStyle(document.querySelector('#fade')).opacity")=='0','still dark');sh('back')

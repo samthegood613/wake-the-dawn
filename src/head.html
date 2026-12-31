@@ -264,7 +264,7 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 .plt{display:block;width:min(260px,66vw);margin:0 auto 8px}
 /* the two doors */
 .on1{display:flex;flex-direction:column;align-items:center;gap:1px;padding-top:8px;padding-bottom:8px}.on1 small{font-size:14.5px;font-weight:500}
-.setl{display:grid;gap:8px;text-align:left;margin-bottom:12px}.setl p{margin:10px 2px 0;color:#fff6e2;text-shadow:0 1px 6px #0b1140}.setl p b{color:#ffc75e}.setl p span{display:block;font-size:14px;opacity:.9}
+.setl{display:grid;gap:8px;text-align:left;margin-bottom:12px}.setl.abt p{margin:6px 2px}.who.yrs .setl{overflow-y:auto;flex:1;min-height:0;align-content:start;touch-action:pan-y;padding-right:4px}html.bgw #panel,html.bgw #cap{zoom:1.13}.setl p{margin:10px 2px 0;color:#fff6e2;text-shadow:0 1px 6px #0b1140}.setl p b{color:#ffc75e}.setl p span{display:block;font-size:14px;opacity:.9}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#0d1337c0;border-radius:24px;padding:4px}.seg button{min-height:44px;border-radius:20px;color:#fff6e2;font-size:16px;font-weight:600}.seg button[aria-pressed=true]{background:#fff6e2;color:#2a2050}
 .days{padding-left:4px}.days>p{margin:8px 0 6px}.who:not(.one):has(.on1){--h:min(270px,29vh)}@media (max-height:600px){.who:not(.one):has(.on1){--h:21vh}.who:has(.on1) .yrc{height:88px}.who:has(.on1) .yrc i{bottom:48px}#title:has(.on1) .ver{display:none}}@media (min-height:620px){#title #who.one:not(.yrs) [data-w] img{height:30vh}}.far{grid-column:1/-1;margin:10px 0 0;font-size:16px}
 @media (min-width:700px) and (min-height:700px){#panel:has(.case){width:min(440px,calc(100% - 16px),calc((80dvh - var(--strip) - 66px)*.732))}}@media (min-width:700px) and (min-height:700px) and (max-height:900px){.ten{padding-top:6px;padding-bottom:6px;font-size:14px;line-height:1.36}}
@@ -312,7 +312,7 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 .rgw{transition:transform .35s;transform-box:fill-box;transform-origin:50% 50%}.rgw.up{transform:translateY(-70px) scale(1.35)}
 .ptw ellipse{animation:ptw 3.4s linear infinite}@keyframes ptw{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(38px,700px) rotate(200deg)}100%{transform:translate(-20px,1420px) rotate(400deg)}}
 #shul.shw svg{animation:shw .45s}@keyframes shw{25%{margin-left:-7px}50%{margin-left:7px}75%{margin-left:-4px}}
-.wkw{animation:wkw 3.4s linear forwards,stw .3s ease-in-out 11 alternate}@keyframes stw{to{translate:0 -7px}}.svi{animation:svi 1s ease-out both,stw .25s ease-in-out 4 alternate}@keyframes svi{from{transform:translateX(300px)}}@keyframes wkw{from{transform:translateX(260px)}to{transform:translateX(0)}}
+.wkw{animation:wkw 3.4s linear forwards,stw .3s ease-in-out 11 alternate}@keyframes stw{to{translate:0 -7px}}.yr button[disabled]{opacity:.45}.pb6{min-height:40px;font-size:14px}.svi{animation:svi 1s ease-out both,stw .25s ease-in-out 4 alternate}@keyframes svi{from{transform:translateX(300px)}}@keyframes wkw{from{transform:translateX(260px)}to{transform:translateX(0)}}
 .glw image{animation:glw .7s}@keyframes glw{50%{filter:brightness(1.12) drop-shadow(0 0 12px #ffd98a)}}
 .sgw{stroke-dasharray:1;stroke-dashoffset:1}.sgw.go{animation:sgw .7s forwards}.sgw.go+.sgw.go{animation-delay:.7s}@keyframes sgw{to{stroke-dashoffset:0}}
 .rdw{animation:rdw .6s ease-out}@keyframes rdw{from{transform:translate(-6px,-130px)}}

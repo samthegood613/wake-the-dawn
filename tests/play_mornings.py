@@ -6,7 +6,7 @@ BAD=set()
 def run(p,who,vp=(390,780),messy=False,cup=False):
     flip=cup;cup=(who=='w')!=cup
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome');pg=b.new_page(viewport={'width':vp[0],'height':vp[1]});pg.set_default_timeout(9000)
-    errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort());pg.goto('file://'+__import__('os').path.abspath('index.html')+'');pg.wait_for_timeout(900)
+    errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort());pg.goto('file://'+__import__('os').path.abspath('index.html')+'');pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_timeout(900)
     tag=f'{who}{vp[0]}{"x" if messy else ""}{"c" if flip else ""}';n=[0]
     def sh(t):n[0]+=1;pg.screenshot(path=f'w_{tag}_{n[0]:02d}_{t}.png')
     def cap(t):print(f'  [{t}]',pg.inner_text('#cap').replace('\n',' | '))
