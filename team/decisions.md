@@ -497,3 +497,10 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - "Give me some car options and I'll ask [a tester] to choose."
 - "Once they have their twins they'll buy a new family car and say shehecheyanu on the car. Also say hatov on the birth of the twins."
 - The cars chosen: for Daniel the sporty two-door coupé, "in red"; for Rachel the little adventure car with roof bars, "in pink". "Also give Daniel a bicycle he can use when he wants."
+
+## Sam's answers · 31 December 2026, evening
+- The work lunch, on Peninei Halacha's "avoid going into a restaurant that isn't kosher": "He's writing in Israel, we're all abroad. Make it that you suggest a kosher place but they are not available."
+- The new family car: "Hatov."
+- The twins: "One of each so hatov for the pair."
+- The times on a fast day: "Work it out based on each fast. You can see the times in my email from the Beth Din."
+- Sam sent two photographs of himself as the reference for the Rabbi. They are for the painting tool only and are not in this repository.
