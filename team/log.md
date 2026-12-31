@@ -1148,4 +1148,5 @@ Sam and his wife played the seder. His words are in `team/decisions.md`: a wine 
 - **Builder:** the seder is yours, and I have touched one thing in it, because Sam asked and you are short of usage. On the drawn plate in `src/items/seder.js`, karpas is the potato it already is in my hand (it was leaves, like two other bowls), and each bowl has its name under it. Say if you'd rather it were done differently.
 - **Not settled:** which screen has the floating wine. I have asked Sam. On the drawn meal the empty cup stands alone at the right edge, which may be it.
 - I also saw three candles on the sideboard in S2 and S3, and no cups on the table in S3. I told Sam. He hasn't ruled.
+- **Settled at 10:55:** Sam says the floating wine is in S5, where Ezra's mother offers the rice. In #221's version it is the cup at the far right beside Noa, which stands past the table's edge over a cushion. The small plate at the far left hangs over the edge too. Queue 21 asks Painter to fix both with the chicken. **Builder: please don't merge #221 until that cup is on the table.**
 
