@@ -189,3 +189,14 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 - "Shul should be packed on Rosh Hashana and Yom Kippur."
 - "Should be two pews on each side with a corridor between and they go up right close to the mechitza."
 - "On both the men and women's sides there's far too much conformity in dress."
+
+## Choices that matter, the Omer, and playfulness · 31 December
+- **Real choices, throughout the game.** "You're on rails playing through a script. You make no meaningful choices... 'Yes and' not just instead of. But generalise this lesson." See `team/designs/live-it-dont-recite-it.md`.
+- **Help when I'm stuck.** "Eventually it must give you hints or the right answer."
+- **The Omer.** "Omer period should therefore not just be counting the Omer but the Omer period. Therefore lag BaOmer becomes a real thing, as do the yoms." Yom HaShoah is Zikaron BaSalon or the communal commemoration, "and each option means you're not seeing the other option". A decision leads to missing a day, and the player can explore both ways. A friend asks which part of the Omer they can celebrate in.
+- **Yom HaShoah.** "Not in shul." The ceremony is outside, at the community's memorial. It says what the day is for: "The entire community has come together to commemorate the victims of the Holocaust as well as to mark heroes of this difficult time."
+- **How people talk.** Not "at mine": "that's not how we talk in SA."
+- **Lag BaOmer.** The words mustn't cover the bonfire. A haircut for Daniel, with his beard, and for Rachel: "you arrive looking dishevelled and overgrown and leave like a movie star."
+- **Yom HaAtzmaut and Yom HaZikaron.** "It's not to convince people but to educate them. So I don't want Yom HaZikaron to be optional but I also don't want it to put people off." Yom HaAtzmaut comes as invitations from friends: "I'd love to share with you what we do in my community." That's "about the feel and general idea rather than matching my precise wording".
+- **Different tables at Pesach.** The same approach "for the Pesach Seder and more": a Chabad friend ("no gebrochts, matza in bags, peeled vegetables"), a Sephardi friend and an Ashkenazi one. "Main thing remains the seder itself, but the differences in custom - as well as appearance - are clear and apparent." See `team/designs/three-seder-tables.md`.
+- **Playfulness.** "There should be room for some playfulness when it's clearly intended as such." The learning stays sincere.

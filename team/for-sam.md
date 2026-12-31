@@ -23,3 +23,9 @@ One list of what is waiting for you. Claude keeps it up to date. Rulings go into
 
 ## One day
 - **A trip to Israel.** The seasons are the other way round, and Yom Tov is one day. Sam's idea, to think about later.
+
+## From the Omer · 31 December
+1. **Yom HaShoah on television:** whose real story could we tell, with the family's blessing? Suggested: somebody from Cape Town. Until then, the neighbour's words at Noa's are invented, and it's better not to put them on the live site.
+2. **Which part of the Omer do Daniel and Rachel keep?** Suggested: the first part, until Lag BaOmer.
+3. **The ceremony has six flames and names, and no memorial prayer,** because Rabbi Melamed says those don't belong in Nissan (Zemanim 4:14). Suggested: leave it like that.
+4. **Three seder tables:** the first night at Ezra's, where Daniel and Rachel meet, and the second night I choose between Chabad and Ashkenazi. Suggested: yes.
