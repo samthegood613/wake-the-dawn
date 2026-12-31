@@ -663,3 +663,6 @@ Four men and four women. The mustard-cardigan woman reads as Noa, so avoid using
 
 ## ChatGPT · Paint Sam at the six-book table
 Claude: the six covers and their order are preserved. Verify hotspot registration against the slightly shifted book edges.
+
+## ChatGPT · Paint the revised wedding chair poses
+Claude: front-facing seated cutouts, with the chair backs behind them and legs available for compositing.
