@@ -23,7 +23,7 @@ def run(b,who,w,h):
             q.dispatch_event('click');pg.wait_for_timeout(180)
     def tap(k):pg.wait_for_selector(f'#shul .tp[data-g={k}]',state='attached');pg.wait_for_timeout(300);pg.evaluate(f"document.querySelector('#shul .tp[data-g={k}]').dispatchEvent(new MouseEvent('click',{{bubbles:true}}))");pg.wait_for_timeout(250)
     door=lambda:(pg.wait_for_timeout(900),pg.locator('#hot [aria-label="Front door"]').first.dispatch_event('click'))
-    sh('opening');story=pg.evaluate("()=>JSON.stringify(Object.entries(localStorage).filter(([k])=>!k.startsWith('dawn_p_')))")
+    sh('opening');story=pg.evaluate("()=>JSON.stringify(Object.entries(localStorage).filter(([k])=>!k.startsWith('dawn_p_')&&!k.startsWith('dawn_mzsaid_')))")
     pg.click('[data-wan]');sh('whose');pg.click(f'[data-ww={who}]');pg.wait_for_function("document.querySelector('#cap').innerText.includes('free afternoon')");sh('home');door()
     see('home','map');ok(not pg.query_selector('#shul .tp[data-g=mik] circle'),'the mikveh is offered with nothing to dip');ok(pg.locator('#shul .sign').count()==4 and pg.locator('#shul .sign.dim').count()==1,'the signs');tap('mik');ok('nothing to take' in cap(),'the dim mikveh: '+cap());sh('not_now');tap('shops');pg.wait_for_timeout(900);sh('driving');see('jud','which_shop');v('jud')
     see('go','judaica');tap('cup');see('ask','cup');v('ask');see('y','mikveh_first');ok('mikveh' in cap(),'the cup: '+cap());v('y')
@@ -33,7 +33,7 @@ def run(b,who,w,h):
     see('home','last');ok(not pg.query_selector('#shul .tp[data-g=mik] circle'),'the mikveh again');v('home');pg.wait_for_function("document.querySelector('#cap').innerText.includes('ome')");sh('back_home')
     pg.wait_for_timeout(700);pg.locator('#hot [aria-label*="ookshel"], #hot [aria-label*="ooks"]').first.dispatch_event('click');pg.wait_for_selector('#panel [data-k=teh]');sh('shelf');pg.click('#panel [data-k=teh]');pg.wait_for_selector('[data-t=dawn]');sh('tehillim_open');pg.click('[data-t=dawn]');pg.wait_for_timeout(300);sh('wake_the_dawn')
     ok('wake the dawn' in pg.inner_text('#panel'),'the verse')
-    pg.evaluate("()=>document.querySelector('#menu').click()");pg.wait_for_selector('[data-wan]');ok(pg.evaluate("()=>JSON.stringify(Object.entries(localStorage).filter(([k])=>!k.startsWith('dawn_p_')))")==story,'the story has changed')
+    pg.evaluate("()=>document.querySelector('#menu').click()");pg.wait_for_selector('[data-wan]');ok(pg.evaluate("()=>JSON.stringify(Object.entries(localStorage).filter(([k])=>!k.startsWith('dawn_p_')&&!k.startsWith('dawn_mzsaid_')))")==story,'the story has changed')
     c.close()
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])

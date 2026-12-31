@@ -26,22 +26,12 @@ const ASKS={
  gossip:{n:'Josh',av:['J','#6a5a9a','josh'],m:'Have you heard why Leah left her job? I’ll send you the voice note. Can you forward it to the group?',
   s:[{o:[['No, what happened?',0,'Leah isn’t here. Listening to lashon hara is forbidden too, not only saying it.'],['Only tell me if it’s true',0,'It can be true and still be lashon hara. Even a true story could change how I see Leah.'],['I’d rather not hear it, or pass it on. How are you?','That’s fair. I’m well, thanks. It’s been a busy week.']]}],end:'I didn’t listen to the story, and I won’t pass it on. I’ll write to Leah myself.',to:'leah'},
  leah:{n:'Leah',av:['L','#a0526b','leah'],m:'',
-<<<<<<< HEAD
-  s:[{o:[['Josh was talking about you this morning',0,'If I tell Leah what Josh said, I’m carrying tales. That’s called rechilut.'],['Why did you leave your job?',0,'Leah can tell me about that if she wants to. I’d just like to say hello.'],['I’m thinking of you. Coffee on Thursday?','Thank you, I’d love that. See you on Thursday.']]}],end:''},
- supper:{n:'Kim',av:['K','#3f7d7a','kim'],m:'Come for supper on Sunday! I’m making lasagne.',get s(){return KIM[M()?'cater':'cook'].s},get end(){return KIM[M()?'cater':'cook'].end},get todo(){return KIM[M()?'cater':'cook'].todo}},
-=======
   s:[{o:[['Josh was talking about you this morning',0,'If I tell Leah what Josh said, I’m carrying tales. That’s called rechilut.'],['Why did you leave your job?',0,'Leah can tell me about that if she wants to. I’d just like to say hello.'],['I’m thinking of you. Coffee on Thursday?','Thank you, I’d love that. See you on Thursday.']]}],end:'I’m meeting Leah for coffee on Thursday. I said nothing about Josh’s message.'},
- supper:{n:'Kim',av:['K','#3f7d7a','kim'],m:'Come for supper on Sunday! I’m making lasagne.',
-  s:[{o:[['Yes please! I’ll eat anything',0,'I keep kosher. First I need to know about the food, the pots and the plates.'],['I’d love that! I keep kosher. May I ask what’s in the food, and how you’ll make it?','Of course! Ask me anything. I’d like to get it right.'],['Thank you, but I can’t on Sunday','No problem. Another time!',1]]}],end:'I’ll find out first, and then decide.'},
->>>>>>> msgs
+ supper:{n:'Kim',av:['K','#3f7d7a','kim'],m:'Come for supper on Sunday! I’m making lasagne.',get s(){return KIM[M()?'cater':'cook'].s},get end(){return KIM[M()?'cater':'cook'].end},get todo(){return KIM[M()?'cater':'cook'].todo}},
  /* my Rabbi's questions and his ruling are in ask-the-rabbi.js: they depend on what is in my kitchen */
  rabbi:{n:'My Rabbi',av:['R','#3a4a7a','rabbi'],m:'',get s(){return rabbiSteps()},get end(){return rabbiEnd()}}};
 
 /* the messages that come after davening. f.ask keeps the replies that were sent */
-<<<<<<< HEAD
-/* a saved reply that the thread no longer has, or that is now a wrong one, ends the saved thread there, and I choose again from that point */
-const sent=k=>{const c=(F().ask||{})[k]||[],s=ASKS[k].s,i=c.findIndex((j,n)=>!s[n]||!s[n].o[j]||!s[n].o[j][1]);return i<0?c:c.slice(0,i)},answered=k=>{const c=sent(k),s=ASKS[k].s,n=c.length;return n>0&&(n===s.length||!!s[n-1].o[c[n-1]][2])},late=()=>F().davened?[...(S.day===2&&F().stir?['rabbi']:[]),...LATE[S.day].flatMap(k=>k==='gossip'&&answered(k)?['leah',k]:[k])]:[],waiting=()=>late().filter(k=>ASKS[k].m&&!answered(k)),given=()=>S.day===2&&LS.get('fund_'+S.who,0);
-=======
 /* Sam, 31 December: "Give each of those a home in a chapter and don't make them keep popping up."
    From the chapter page (LS.pr), a conversation is only on the phone in the chapter that is its home: HOME, by the row's key (LS.ch).
    In the story it comes once, on its day. When it's finished the replies are kept in asked_<who>, so on a later day it's there to read
@@ -61,7 +51,6 @@ const fit=(k,c)=>{const s=ASKS[k].s,a=[];for(const j of Array.isArray(c)?c:[]){c
 
 /* for tests/play_messages.py only: what is waiting, and the phone in my hand. f sets parts of the morning first */
 window.MSGS={waiting:()=>waiting(),late:()=>late(),closed:k=>closed(k),sent:k=>sent(k),unread:()=>unread(),phone:f=>{Object.assign(F(),f);if(f)S.pose='up';shut();phone()},keep:()=>save()};
->>>>>>> msgs
 
 /* a decision. The wrong reply is never sent: the reason appears, and that reply fades */
 function askThread(k,{show,wire,av,bub,typing}){if(OPENS[k]&&!knows(k)&&!closed(k))return learnFirst(k);const f=F(),q=ASKS[k],c=told(k),old1=k==='fund'&&given(),end=old1||closed(k),st=q.s[c.length],say=x=>[].concat(x).map(b=>bub(b)).join(''),line=(i,j)=>bub(q.s[i].o[j][0],1)+`<div${i===c.length-1?' id="rp"':''}>${say(q.s[i].o[j][1])}</div>`,rows=old1?line(0,0)+bub(q.next):c.map((j,i)=>line(i,j)).join('');
