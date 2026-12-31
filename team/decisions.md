@@ -219,3 +219,6 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 - Real hechsherim on the packets: "Can we do cartoon versions of their logos? This will be most helpful. Ultimately that's definitely what we want."
 - The Rabbi: "For my clothes, can we make the trousers still formal but more contrasting?… Top half is great."
 - "Yes my kashrut guide has plus the actual logos. UOS will be delighted for us to use." So the real marks may go in every version, in our own watercolour style.
+
+## Hair that lasts · 31 December
+- "How do we deal with hair and beard persistence?… will want the chosen hairstyle to continue for some time at least."

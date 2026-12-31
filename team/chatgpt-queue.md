@@ -25,6 +25,11 @@ In `next` now: everything from #162 to #184. Sam is thrilled with how the game l
    - Four poses on green: holding a cup of wine; reading from a sheet; laughing with his hands together; and one raised hand as he teaches. Save it as `originals/rabbi-poses-2.png` and show it to Sam beside Daniel.
    When he says yes, the shiur and the six books follow with the same face. Until then they stay as they are.
 
+0b. **Hair that lasts: two sheets of heads.** Sam's family want the hairstyle they choose on Lag BaOmer to stay. Take your three styles for each person from `originals/lag-baomer-haircuts.png` and paint **only the head and neck**, no clothes, on green. Three columns for the styles, three rows for the angles, every head the same size with the neck at the same place:
+   - **Row 1, from the side,** facing right, like `art/w_a3.webp` and `art/m_a3.webp`.
+   - **Row 2, looking down at a book,** three-quarters to the right, like `art/w_read.webp` and `art/m_read.webp`.
+   - **Row 3, from behind,** like `art/km0s_x.webp` for Daniel, without tefillin, and the same angle for Rachel.
+   Daniel keeps his blue kippah. Save them as `originals/hair-rachel.png` and `originals/hair-daniel.png`.
 1. **The seder at Ezra's: S4 and S5,** with the new Noa in dark green and the brown charoset from your S6 plate. They're otherwise right.
 2. **The map of the neighbourhood,** for a free play mode Sam is thinking about. Portrait, seen from above at an angle, Table Mountain behind and the sea at one side: a block of flats with a teal door, the shul, Noa's cottage with a yellow door, Ezra's house, a small supermarket, the mikveh, a park, and a garden with a chuppah. Winding streets joining them, wide enough for the little blue car (`art/car2_s.webp`). Leave clear space around each building, because people tap them. No writing anywhere. Save it as `originals/neighbourhood-map.png`.
 3. **Kiddush after shul on Shabbat:** the shul hall with a long table of herring, crackers, cake and small cups, and room in front for people to stand. No people. Save it as `originals/shul-kiddush.png`.
