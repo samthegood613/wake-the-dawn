@@ -38,6 +38,7 @@ Claude 1 keeps: everything in review, tablets, the music, the glossary, Sukkot, 
 ## Sam's kashrut guide · 31 December
 Sam says you have his kashrut guide from work, and that it has good things in it for this game. When you next stop between jobs, please write `team/data/kashrut-for-the-game.md`:
 1. **Which hechsherim people meet in a Cape Town supermarket,** which he accepts, and anything he says to watch for. Our packets have invented stamps (a kite, a plain K, a leaf), and he'd like a real range.
+   **The logos:** Sam says the guide has the actual ones, and he's happy for them to be used. Please save each as a clean picture in `originals/hechsherim/`, named by its authority, with a line in the list saying what it is and who stands behind it. ChatGPT or I will redraw them in the game's style.
 2. **What he says about eggs,** and anything else done with my hands in the kitchen: rice, leafy vegetables, separate boards.
 3. **Anything a beginner gets wrong** that would make a good moment in the supermarket or the kitchen.
 
