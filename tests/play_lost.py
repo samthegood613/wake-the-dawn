@@ -11,7 +11,7 @@ def run(b,who,W,H):
         n[0]+=1;pg.wait_for_timeout(900);pg.screenshot(path=f'{t}_{n[0]:02}_{k}.png')
         r=pg.evaluate("()=>[...document.querySelectorAll('#panel button,#panel p,#panel h2,#cap,#nxt button')].filter(e=>e.offsetParent&&e.innerText&&!e.closest('.ms1,.app')).map(e=>[e.innerText.slice(0,20),e.getBoundingClientRect(),e.closest('#panel')?80:0]).filter(([,q,m])=>q.width&&(q.left<-1||q.right>innerWidth+1||q.top<-1||q.bottom>innerHeight-m+1)).map(q=>q[0])");ok(not r,f'{k}: does not fit {r}')
     def begin():
-        F={**{k:1 for k in'modeh washed netilat wc rinsed asher dressed shoes boker torah davened tz corners made ph'.split()},'kippah':1,'chat':{'shul':1,'mom':0,'pal':0,'friend':1},'ask':{'gossip':[2],'supper':[1],'rabbi':[1],'desk':[2]},'kel':1}
+        F={**{k:1 for k in'modeh washed netilat wc rinsed asher dressed shoes boker torah davened tz corners made ph'.split()},'kippah':1,'chat':{'shul':1,'mom':0,'pal':0,'friend':1},'ask':{'gossip':[2],'supper':[1],'rabbi':[1,1,0,1,0 if who=='m' else 1,0,1],'desk':[2]},'kel':1}
         pg.evaluate("([w,f])=>{localStorage.clear();localStorage.setItem('dawn_all','true');localStorage.setItem('dawn_save5',JSON.stringify({who:w,day:2,cup:false,f,x:2200,pose:'up',log:{},help:[],got:[],L:1,t:480}))}",[who,F]);pg.reload();pg.click('#who [data-go]');pg.wait_for_timeout(900)
     state=lambda:pg.evaluate("w=>(JSON.parse(localStorage.getItem('dawn_lost')||'{}')[w]||{})",who)
     def v(q):
