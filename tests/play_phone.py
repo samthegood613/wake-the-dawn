@@ -61,7 +61,7 @@ def run(p,who,W,H,part=0):
         reply(1 if who=='m' else 2)
         if who=='m':reply(2)
         has(pg.inner_text('#panel'),'on Sunday with disposable plates');has(todo(),'Kim')
-        begin(2,{'ask':{'supper':[2]}});door();pg.click('#panel [data-ph]');msgs();pg.click('#panel [data-ms]');pg.click('#panel [data-c=supper]');sh('old_no')
+        pg.evaluate("()=>Object.keys(localStorage).filter(k=>k.startsWith('dawn_asked_')).forEach(k=>localStorage.removeItem(k))");begin(2,{'ask':{'supper':[2]}});door();pg.click('#panel [data-ph]');msgs();pg.click('#panel [data-ms]');pg.click('#panel [data-c=supper]');sh('old_no')
         if pg.locator('#panel .bub').count()!=1 or pg.locator('#panel [data-r]').count()!=3:E.append('the old no did not start again')
         if 'Kim' in todo():E.append('supper on the list before I reply')
         # nothing arrives before davening
