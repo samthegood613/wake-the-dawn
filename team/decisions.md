@@ -552,3 +552,4 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - "Don't need touch the mezuzah and kiss fingers text every time, only the first time. After that it just happens."
 - Megan repainted so she does not look like Rachel: "Yes".
 - The selling desk: "Yes, remove it and leave it as a Tuesday message".
+- "I really don't love the blue kite and sun story and really think we should be using real hechshers otherwise we aren't teaching what we're looking for. I also don't think we need to do two sequential chapters on shopping, they should be spread out or part of something else."
