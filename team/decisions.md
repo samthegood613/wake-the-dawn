@@ -226,3 +226,6 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 ## The coming chag, on the opening page · 31 December
 - "Nice idea about the upcoming Chag, can that be a persistent part of the build?" It is now a fixed rule in `CLAUDE.md`. His words for it: "Pesach is in two weeks, and Ezra has sent you a message."
 - His writing guide is a long Notion document that the other Claude has at work.
+
+## Sam as the Rabbi · 31 December
+- "Yes to me as the Rabbi. My proportions are a little off but I think that's part of the cartoon charm." The paintings are in `originals/rabbi-poses.png`.
