@@ -29,3 +29,5 @@ One list of what is waiting for you. Claude keeps it up to date. Rulings go into
 2. **Which part of the Omer do Daniel and Rachel keep?** Suggested: the first part, until Lag BaOmer.
 3. **The ceremony has six flames and names, and no memorial prayer,** because Rabbi Melamed says those don't belong in Nissan (Zemanim 4:14). Suggested: leave it like that.
 4. **Three seder tables:** the first night at Ezra's, where Daniel and Rachel meet, and the second night I choose between Chabad and Ashkenazi. Suggested: yes.
+5. **The cantor's recordings in Sam's Drive.** They cover most of what the game needs: Modeh Ani, Al Netilat Yadayim, Hamotzi, Ha'adamah, the morning brachot, Shema, the aliyah brachot, the Chanukah brachot and Maoz Tzur, Kiddush and Mah Nishtanah for the seder, Shalom Aleichem and Avinu Malkeinu. Several come as instrumentals too. Nothing goes into the repository until the cantor, and whoever owns the recordings, have said yes to a public website. Sam then only needs to record what's missing.
+6. **A test address for quick updates** (GitHub Pages, free). Waiting for Sam's yes.
