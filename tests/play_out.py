@@ -1,6 +1,6 @@
 import sys,os
 from playwright.sync_api import sync_playwright
-# plays what Sam's testers asked for: the phone, all the breakfast foods, Noa's door, the car, the yad and a visit to shul.
+# plays what Sam's testers asked for: the phone, all the breakfast foods, Noa's door, the car, the yad, and looking round the shul.
 # python3 tests/play_out.py m,390,780 w,360,640
 def run(b,who,w,h):
     t=f'o_{who}{w}';er=[];n=[0]
@@ -43,9 +43,14 @@ def run(b,who,w,h):
     clear('up','#shul #mz image');sh('up');v('ok');pg.wait_for_selector('#shul [data-g=r]');pg.wait_for_timeout(600);sh('bedroom');g('l');pg.wait_for_timeout(200);ok('left' in cap(),'bed left: '+cap());g('w');pg.wait_for_timeout(200);ok('too low' in cap(),'bed low: '+cap());g('r');ham();sh('bed_up');v('ok');pg.wait_for_timeout(600);g('r');ham(v,g);sh('kit_up');v('ok');v('ok');sh('noa3')
     v('n');v('ok')
     v('q');pg.wait_for_selector('#panel [data-sd]');sh('photo');pg.click('#panel [data-sd]');pg.wait_for_selector('#panel [data-pd]',timeout=9000);sh('answer');pg.click('#panel [data-pd]');v('ok');v('ok');pg.wait_for_timeout(900);ok('first mezuzot' in cap(),'home: '+cap())
-    # shul, just to visit
-    pg.click('#go');pg.click('#panel [data-r=shul]');g('to');pg.wait_for_selector('#shul [data-g=ark]',timeout=20000);sh('visit')
-    for q in('ark','lamp','win','mec'):g(q);pg.wait_for_selector('#panel [data-v=b]');sh('v_'+q);v('b')
+    # shul on another morning, by the old way in. Every thing can be tapped, in any order, and none has to be
+    dots=lambda:sorted(pg.evaluate("()=>[...document.querySelectorAll('#shul .tp')].filter(e=>e.querySelector('circle')).map(e=>e.dataset.g)"))
+    def big(k):  # each thing is big enough for a finger, and clear of the badge
+        for r in pg.evaluate("()=>[...document.querySelectorAll('#shul .tp rect')].map(e=>{const r=e.getBoundingClientRect();return[e.parentNode.dataset.g,Math.round(Math.min(r.right,innerWidth)-Math.max(r.left,0)),Math.round(r.height)]})"):ok(min(r[1:])>=40,f'{k}: too small to tap {r}')
+        ok(pg.evaluate("()=>innerHeight-document.querySelector('#panel').getBoundingClientRect().bottom")>=80,k+': the buttons reach the badge')
+    pg.click('#go');pg.click('#panel [data-r=shul]');g('to');pg.wait_for_selector('#shul [data-g=ark]',timeout=20000);sh('visit');big('visit');ok(dots()==['ark','lamp','mec','seat'],'dots: '+str(dots()));ok('Leave' in pan(),'no way to leave: '+pan())
+    for q in('seat','mec','lamp'):g(q);pg.wait_for_selector('#panel [data-v=b]');sh('v_'+q);v('b');pg.wait_for_timeout(250)
+    ok(dots()==['ark'],'tapped things still glow: '+str(dots()));ok(pg.locator('#shul .tp').count()==4,'a tapped thing has gone');ok(not cap().strip(),'words about looking: '+cap());ok(not any(q in cap()+pan() for q in'0123456789'),'something is counted: '+cap())
     v('case')
     for i,wrong in((0,2),(1,0),(2,1)):
         g(f'sh{i}');pg.wait_for_selector('.page.opening');pg.wait_for_timeout(400);sh(f'shulbook{i}');pg.click('#panel [data-n]');pg.wait_for_timeout(300)
@@ -54,39 +59,50 @@ def run(b,who,w,h):
     sh('bookcase');v('b')
     v('home');pg.wait_for_timeout(600);ok('home from shul' in cap(),'visit: '+cap())
     # the yad
-    begin(1,2300,davened=0);pg.click('.hs[data-h=door]');
-    for _ in range(12):
-        pg.wait_for_timeout(500)
-        q=pg.query_selector('#panel .btn:has-text("Go to shul")')
-        if q:q.click()
-        if pg.query_selector('#shul [data-g=car]'):break
-    sh('street');g('car');pg.wait_for_timeout(1300);sh('off');g('shul');pg.wait_for_timeout(900);ok(not pan().strip(),'a button stays while driving');ok(not pg.is_visible('#phb'),'phone button in shul');g('door')
-    if who=='m':  # tefillin first
-        pg.wait_for_selector('#panel .btn:has-text("Put on my tefillin")',timeout=20000);pg.click('#panel [data-x]')
-        for _ in range(60):
-            pg.wait_for_timeout(300)
-            if pg.query_selector('#panel .btn:has-text("Open the siddur")'):break
-            for q in'[data-v=ok] [data-v=arm] [data-v=left] [data-v=heart] [data-v=nod] [data-v=hair] [data-ok] .btn'.split():
-                if pg.query_selector('#panel '+q):pg.locator('#panel '+q).last.click();break
-    pg.wait_for_selector('#panel .btn:has-text("Open the siddur")',timeout=20000);pg.click('#panel .btn')
-    for _ in range(14):
-        pg.wait_for_selector('#panel [data-v]');he=pg.inner_text('#cap .he');k={'בָּרוּךְ שֶׁאָמַר וְהָיָה הָעוֹלָם':'stand','אַשְׁרֵי יוֹשְׁבֵי בֵיתֶךָ':'sit','בָּרְכוּ אֶת ה׳ הַמְבֹרָךְ':'bow','שְׁמַע יִשְׂרָאֵל':'cover','ה׳ שְׂפָתַי תִּפְתָּח':'steps','בָּרוּךְ אַתָּה ה׳':'bow','קָדוֹשׁ קָדוֹשׁ קָדוֹשׁ':'toes','וַיְהִי בִּנְסֹעַ הָאָרֹן':'stand','קְרִיאַת הַתּוֹרָה':'sit'}[he.strip()]
-        pg.click(f'#panel [data-v={k}]')
-        if k=='sit' and 'ת' in he and he.startswith('ק'):break
+    def daven():
+        begin(1,2300,davened=0);pg.click('.hs[data-h=door]');
+        for _ in range(12):
+            pg.wait_for_timeout(500)
+            q=pg.query_selector('#panel .btn:has-text("Go to shul")')
+            if q:q.click()
+            if pg.query_selector('#shul [data-g=car]'):break
+        sh('street');g('car');pg.wait_for_timeout(1300);sh('off');g('shul');pg.wait_for_timeout(900);ok(not pan().strip(),'a button stays while driving');ok(not pg.is_visible('#phb'),'phone button in shul');g('door')
+        if who=='m':  # tefillin first
+            pg.wait_for_selector('#panel .btn:has-text("Put on my tefillin")',timeout=20000);pg.click('#panel [data-x]')
+            for _ in range(60):
+                pg.wait_for_timeout(300)
+                if pg.query_selector('#panel .btn:has-text("Open the siddur")'):break
+                for q in'[data-v=ok] [data-v=arm] [data-v=left] [data-v=heart] [data-v=nod] [data-v=hair] [data-ok] .btn'.split():
+                    if pg.query_selector('#panel '+q):pg.locator('#panel '+q).last.click();break
+        pg.wait_for_selector('#panel .btn:has-text("Open the siddur")',timeout=20000);pg.click('#panel .btn')
+        for _ in range(14):
+            pg.wait_for_selector('#panel [data-v]');he=pg.inner_text('#cap .he');k={'בָּרוּךְ שֶׁאָמַר וְהָיָה הָעוֹלָם':'stand','אַשְׁרֵי יוֹשְׁבֵי בֵיתֶךָ':'sit','בָּרְכוּ אֶת ה׳ הַמְבֹרָךְ':'bow','שְׁמַע יִשְׂרָאֵל':'cover','ה׳ שְׂפָתַי תִּפְתָּח':'steps','בָּרוּךְ אַתָּה ה׳':'bow','קָדוֹשׁ קָדוֹשׁ קָדוֹשׁ':'toes','וַיְהִי בִּנְסֹעַ הָאָרֹן':'stand','קְרִיאַת הַתּוֹרָה':'sit'}[he.strip()]
+            pg.click(f'#panel [data-v={k}]')
+            if k=='sit' and 'ת' in he and he.startswith('ק'):break
+            pg.click('#panel [data-x]')
+        pg.wait_for_selector('#yad',timeout=5000);a=pg.get_attribute('#yad','transform');sh('yad');cx=w/2;pg.mouse.move(cx,h*.35);pg.mouse.down();pg.mouse.move(cx-60,h*.42,steps=6);pg.mouse.up();ok(a!=pg.get_attribute('#yad','transform'),'yad did not move');a=pg.get_attribute('#yad','transform');pg.focus('#yad');pg.keyboard.press('ArrowRight');pg.keyboard.press('ArrowUp');ok(a!=pg.get_attribute('#yad','transform'),'yad keys');sh('yad2')
+        # the rest of davening, and the drasha
         pg.click('#panel [data-x]')
-    pg.wait_for_selector('#yad',timeout=5000);a=pg.get_attribute('#yad','transform');sh('yad');cx=w/2;pg.mouse.move(cx,h*.35);pg.mouse.down();pg.mouse.move(cx-60,h*.42,steps=6);pg.mouse.up();ok(a!=pg.get_attribute('#yad','transform'),'yad did not move');a=pg.get_attribute('#yad','transform');pg.focus('#yad');pg.keyboard.press('ArrowRight');pg.keyboard.press('ArrowUp');ok(a!=pg.get_attribute('#yad','transform'),'yad keys');sh('yad2')
-    # the rest of davening, and the drasha
-    pg.click('#panel [data-x]')
-    for _ in range(30):
-        if pg.query_selector('#panel [data-ds]'):break
-        z=pg.query_selector('#panel [data-v=ok]') or pg.query_selector('#panel [data-v=hand]')
-        if z:z.click();pg.wait_for_timeout(500);continue  # carrying the Torah, and taking off tefillin
-        for k in'stand sit bow'.split():
-            if pg.query_selector('#panel [data-x]') or pg.query_selector('#panel [data-ds]'):break
-            pg.click(f'#panel [data-v={k}]');pg.wait_for_timeout(1000)
-        q=pg.query_selector('#panel [data-x]')
-        if q:q.click();pg.wait_for_timeout(200)
+        for _ in range(30):
+            if pg.query_selector('#panel [data-ds]'):break
+            z=pg.query_selector('#panel [data-v=ok]') or pg.query_selector('#panel [data-v=hand]')
+            if z:z.click();pg.wait_for_timeout(500);continue  # carrying the Torah, and taking off tefillin
+            for k in'stand sit bow'.split():
+                if pg.query_selector('#panel [data-x]') or pg.query_selector('#panel [data-ds]'):break
+                pg.click(f'#panel [data-v={k}]');pg.wait_for_timeout(1000)
+            q=pg.query_selector('#panel [data-x]')
+            if q:q.click();pg.wait_for_timeout(200)
+    daven()
     pg.click('#panel [data-ds]');pg.wait_for_timeout(500);sh('rabbi');pg.click('#panel [data-ls]');pg.wait_for_timeout(500);sh('drasha');ok('Rambam' in pan(),'no drasha')
+    # after the drasha I look round: the ark, behind its curtain, the bookcase, one book, and I leave
+    pg.click('#panel [data-lk]');pg.wait_for_selector('#shul [data-g=ark]',timeout=20000);sh('round');big('round');ok(cap().strip()=='Davening has finished.','round: '+cap())
+    g('ark');pg.wait_for_timeout(700);big('curtain');sh('r_curtain');g('in');pg.wait_for_timeout(300);ok('Torah scrolls' in cap(),'inside: '+cap());sh('r_ark');v('b');pg.wait_for_timeout(250);ok('ark' not in dots() and len(dots())==3,'ark dot: '+str(dots()))
+    v('case');g('sh0');pg.wait_for_selector('.page.opening');pg.wait_for_timeout(400);sh('r_book');pg.click('#panel [data-n]');pg.wait_for_timeout(300);g('sh0');pg.wait_for_timeout(300);v('b');pg.wait_for_timeout(250);sh('r_back')
+    v('home');pg.wait_for_function("()=>document.querySelector('#cap').innerText.trim()",timeout=40000);sh('r_home');ok('home from shul' in cap(),'home after looking: '+cap())
+    # another morning: I daven, glance round and leave at once. Nothing is said about it
+    daven()
+    sh('after');ok(all(q in pan() for q in('Stay and listen','Go home for breakfast','Look round the shul')),'the offer: '+pan());ok(pg.evaluate("()=>innerHeight-document.querySelector('#panel').getBoundingClientRect().bottom")>=80,'the offer reaches the badge')
+    pg.click('#panel [data-lk]');pg.wait_for_selector('#shul [data-g=ark]',timeout=20000);pg.wait_for_timeout(300);v('home');pg.wait_for_function("()=>document.querySelector('#cap').innerText.trim()",timeout=40000);sh('left');ok(cap().strip().startswith('I’m home from shul.'),'left at once: '+cap())
     print(t,'ERRORS',er);c.close()
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome')

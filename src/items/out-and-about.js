@@ -30,15 +30,28 @@ function yad(){$$('#shul .tpic').forEach(e=>e.remove());$('#shul').insertAdjacen
  y.setAttribute('tabindex','0');y.setAttribute('role','application');y.setAttribute('aria-label','The yad. Move it with the arrow keys');y.onkeydown=e=>{const d={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[e.key];if(!d)return;e.preventDefault();at=[Math.max(330,Math.min(860,at[0]+d[0])),Math.max(170,Math.min(590,at[1]+d[1]))];put1()}}
 
 /* the Rabbi's drasha: he quotes, and leaves it there. Rambam, Hilchot Mezuzah 6:13, Sefaria Community Translation (CC0) */
-function drasha(after,pan2){view('rabbi',450,'');lookAt(450,560,800);cap('The Rabbi opens the Rambam.');pan2('<button class="btn" data-ls>Listen</button>');on('[data-ls]',()=>{A.page();lookAt(440,440,470);pan2(`<div class="page"><small>Rambam · Hilchot Mezuzah 6:13</small><h3>The mezuzah on my door</h3><p class="he">כָל זְמַן שֶׁיִּכָּנֵס וְיֵצֵא יִפְגַּע בְּיִחוּד הַשֵּׁם… וְיִזְכֹּר אַהֲבָתוֹ וְיֵעוֹר מִשְּׁנָתוֹ</p><p>“Any time they go out or come in, they will brush against the unity of the name of the Holy Blessed One and remember God’s love and wake up from their sleep.”</p></div><button class="btn" style="margin-top:10px" data-a>Go home for breakfast</button>`);LS.set('drasha_'+S.who,1);on('[data-a]',after)})}
+function drasha(after,pan2){view('rabbi',450,'');lookAt(450,560,800);cap('The Rabbi opens the Rambam.');pan2('<button class="btn" data-ls>Listen</button>');on('[data-ls]',()=>{A.page();lookAt(440,440,470);pan2(`<div class="page"><small>Rambam · Hilchot Mezuzah 6:13</small><h3>The mezuzah on my door</h3><p class="he">כָל זְמַן שֶׁיִּכָּנֵס וְיֵצֵא יִפְגַּע בְּיִחוּד הַשֵּׁם… וְיִזְכֹּר אַהֲבָתוֹ וְיֵעוֹר מִשְּׁנָתוֹ</p><p>“Any time they go out or come in, they will brush against the unity of the name of the Holy Blessed One and remember God’s love and wake up from their sleep.”</p></div><div class="list" style="margin:10px 0 0"><button class="btn" data-a>Go home for breakfast</button><button class="btn alt" data-lk>Look round the shul</button></div>`);LS.set('drasha_'+S.who,1);on('[data-a]',after);on('[data-lk]',()=>visit(null,after))})}
 
-/* shul when nobody is davening: come in, look round, go home */
-async function visit(g0){const my=g0?0:++run,gone=g0||(()=>my!==run),k='shul3',P={ark:['The ark','The Torah scrolls are kept in here, behind the curtain. We face the ark when we daven.',[512,850,480]],lamp:['The light above the ark','This is the ner tamid, the light that always burns.',[512,700,330]],win:['The coloured windows','The morning sun comes through them and lands on the floor.',M()?[900,760,520]:[124,760,520]],mec:['The mechitza',M()?'The women sit on the other side of it, and the men sit here.':'The men sit on the other side of it, and the women sit here.',[M()?480:544,1130,760]]};
- let c=g0?'The shul is quiet in the afternoon.':'Davening has finished, and the shul is quiet. I can look round for as long as I like.',s='Tap something to look closely.';
+/* looking round the shul: after davening, or on a free afternoon. Sam: "It's click on the ark or don't. Select the bookshelf or don't. Select the books or don't."
+   So nothing here has an order and nothing is counted. Each thing has a soft dot until it's been tapped once, and I can leave whenever I like.
+   Sam: "You don't have to explain the game to people." A thing says what it is and what is done there, and no more.
+   The painting of the hall has no bimah in it, so there's none to tap. after: where I go when I leave (home, after davening) */
+async function visit(g0,after){const my=g0?0:++run,gone=g0||(()=>my!==run),k='shul3',seen=new Set(),m=M(),
+  P={ark:['The ark','The Torah scrolls are kept in here, behind the curtain. We face the ark when we daven.',[512,850,480],[410,800,204,200]],
+   lamp:['The light above the ark','This is the ner tamid, the light that always burns.',[512,700,330],[437,650,150,150]],
+   mec:['The mechitza',m?'The women sit on the other side of it, and the men sit here.':'The men sit on the other side of it, and the women sit here.',[m?480:544,1130,760],[m?400:454,1010,170,440]],
+   seat:['The seats',`I sit in the back row, on the ${m?'men':'women'}’s side.`,[m?800:224,1230,620],[m?640:24,1020,360,300]]};
+ let c=g0?'Nobody is davening now.':'Davening has finished.',s='';
  const said=await lostNotice(gone);if(gone())return;if(said){c=said;s=''}
- for(;;){view(k,512,TP('ark',420,800,190,190,'The ark')+TP('lamp',450,640,124,130,'The light above the ark')+TP('win',M()?850:20,600,150,330,'The windows')+TP('mec',M()?400:454,1010,170,440,'The mechitza'));if(!M())$('#shul svg image').setAttribute('transform','translate(1024 0) scale(-1 1)');roam();
-  const g=await pickOne(c,s,[['case','The bookcase at the back'],...(g0&&jud().sid?[['sid','The siddur I gave']]:[]),['home',g0?'Back to the car':'Go home']]);if(gone())return;if(g==='home')break;if(g==='sid'){await mySiddur(gone);if(gone())return;c='What else is here?';s='';continue}if(g==='case'){await shulBooks(gone);if(gone())return;c='What else is here?';s='';continue}const q=P[g];$$('#shul .tp').forEach(e=>e.remove());lookAt(...q[2]);A.good(1);await pickOne(q[0]+'.',q[1],[['b','Step back',1]]);if(gone())return;c='What else is here?';s=''}
- if(g0)return;S.t+=15;indoors('I’m home from shul.')}
+ for(;;){view(k,512,Object.entries(P).map(([id,q])=>TP(id,...q[3],q[0])).join(''));if(!m)$('#shul svg image').setAttribute('transform','translate(1024 0) scale(-1 1)');roam();
+  $$('#shul .tp').forEach(e=>{const d=e.querySelector('circle');if(seen.has(e.dataset.g))d.remove();else{d.setAttribute('r',14);d.setAttribute('stroke-width',12)}});
+  const g=await pickOne(c,s,[['case','The bookcase behind me'],...(g0&&jud().sid?[['sid','The siddur I gave']]:[]),['home','Leave']]);if(gone())return;c='';s='';if(g==='home')break;
+  if(g==='sid'){await mySiddur(gone);if(gone())return;continue}if(g==='case'){await shulBooks(gone);if(gone())return;continue}
+  const q=P[g];seen.add(g);$$('#shul .tp').forEach(e=>e.remove());lookAt(...q[2]);A.good(1);
+  /* the ark is closed now. Tapping the curtain shows what is kept behind it; I don't open it myself */
+  if(g==='ark')$('#shul svg').insertAdjacentHTML('beforeend',TP('in',448,872,128,150,'The curtain'));
+  if(await pickOne(q[0]+'.',q[1],[['b','Step back',1]])==='in'){if(gone())return;view('ark',450,'');A.page();await pickOne('The Torah scrolls.','The ark is opened when the Torah is read.',[['b','Step back',1]])}if(gone())return}
+ if(g0)return;if(after)return after();S.t+=15;indoors('I’m home from shul.')}
 /* wide pictures can be pushed left and right with a finger */
 function roam(){const sv=$('#shul svg');let x0=null,l0=0,mv=false;sv.style.touchAction='none';sv.onpointerdown=e=>{x0=e.clientX;l0=parseFloat(sv.style.left)||0;mv=false};sv.onpointermove=e=>{if(x0==null||Z)return;const d=e.clientX-x0;if(Math.abs(d)>8)mv=true;if(mv){sv.style.transition='none';sv.style.left=Math.min(0,Math.max(vw-parseFloat(sv.style.width),l0+d))+'px'}};sv.onpointerup=sv.onpointerleave=()=>x0=null;sv.addEventListener('click',e=>{if(mv){e.stopPropagation();mv=false}},true)}
 /* back through my own front door */
