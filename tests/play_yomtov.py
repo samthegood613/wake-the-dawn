@@ -82,6 +82,10 @@ def run(b,who,W,H):
     pick('coins');go();has('coins have no use','coins');pick('work');go();has('weekday','work');pick('phone');go();has('won’t use my phone','phone')
     go();has('cheesecake is why','no dish');pick('dish');go();has('get back in','no key');pick('key','siddur','jersey');sh('basket');go()
     pg.wait_for_selector('#panel [data-v=ok]',timeout=30000);pg.wait_for_timeout(2500);sh('walk');v('ok')
+    # on the way home: the toy comes with me, the purse stays
+    pg.wait_for_selector('#panel [data-v=take]');has('if it isn’t muktzeh','rule');has('set aside from Shabbat','what muktzeh is');sh('toy');v('leave');has('isn’t muktzeh, so on Yom Tov','leave the toy');sh('toy_why');v('take')
+    pg.wait_for_selector('#panel [data-v=ok]');has('safe at shul','toy at shul');sh('toy_shul');v('ok')
+    pg.wait_for_selector('#shul .lying[data-k=purse]',state='attached');pg.wait_for_selector('#panel [data-v=take]');has('money in it','purse');sh('purse');v('take');has('Money is muktzeh','move the purse');sh('purse_why');v('leave')
     # 5. second night
     pg.wait_for_selector('#panel [data-v=lay]');sh('tempted');v('lay');has('second day ready','lay early');v('sit')
     pg.wait_for_selector('#panel [data-v=light]');sh('sky_day');v('light');has('after nightfall','early');v('wait');v('wait');sh('sky_night');v('light')
@@ -106,6 +110,11 @@ def run(b,who,W,H):
     pg.wait_for_selector('#panel [data-v=ok]');sh('lunch');v('ok')
     pg.wait_for_selector('#panel [data-it=wine]');pick('wine');go();has('smell spices','no spices');pick('spice');go();has('bracha on a flame','no flame');pick('fire');sh('tray');go()
     nx();pg.wait_for_selector('#panel [data-v=ok]');sh('shavua_tov');v('ok')
+    # after Shabbat: back for the purse, and both notices
+    pg.wait_for_selector('#panel [data-v=ok]');has('purse is still there','purse waits');sh('purse_night');v('ok')
+    for k,t in(('toy','a soft toy'),('purse','a purse')):
+        pg.wait_for_selector('#shul .lnd',state='attached');pg.wait_for_function('t=>document.querySelector("#shul").textContent.includes(t)',arg=t);sh(k+'_notice');v('ok')
+    pg.wait_for_selector('#panel [data-v=ok]');has('notices are on the board','both pinned');v('ok')
     pg.wait_for_selector('#panel [data-a]');sh('end');t=pan()
     ok(('set my eruv' if who=='m' else 'forgot my eruv') in t and ('left burning' if who=='m' else 'next door') in t,'end: '+t)
     pg.close();return E

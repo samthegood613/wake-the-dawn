@@ -161,6 +161,7 @@ const GLOSS=[
 ['Mordechai','Esther’s relative, a hero of the Purim story.'],
 ['Moshe','Moses.'],
 ['Motzi','The seder step of the bracha over bread.','מוציא'],
+['muktzeh','Things set aside from Shabbat and Yom Tov use, like money.'],
 ['Mussaf','The extra Amidah on Shabbat, new months and festivals.','','Musaf'],
 ['Nachem','A prayer for comfort, said on Tisha B’Av.'],
 ['Ne’ilah','“Locking”: the last prayer of Yom Kippur.'],
