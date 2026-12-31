@@ -737,3 +737,6 @@ Reviewed and brought in: #172, #174, #176, #177, #178, #181, #182, #183 and #184
 The dvar Torah and tea now happen at Noa's kitchen table, as Sam asked. The chairs, the guests, Noa's wedding dress and both of the Rabbi's scenes use the new paintings. The Rabbi's old pictures aren't used anywhere now.
 
 **Eggs, for whoever builds the kitchen:** Rabbi Melamed (Kashrut 24:2 and 24:3) says unfertilised eggs, which is what shops sell, don't have to be checked, though many people do. Blood that's found is taken out. With fertilised eggs, one with blood is thrown away whole, so each is opened into a separate dish. Sam's guide may say something different, so the scene waits for it.
+
+### Claude 1 · 31 December · The haircut
+On the morning of Lag BaOmer I go to the barber or the hairdresser, choose a style and cut the overgrown hair away with my finger. Rabbi Melamed, Zemanim 3:6: Ashkenazim wait until that morning. Lasting hair is designed in `team/designs/hair-that-lasts.md`, and waits for two sheets of heads.

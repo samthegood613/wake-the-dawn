@@ -3,7 +3,7 @@
    My face is in the mirror. The overgrown picture lies over the new one, and my finger cuts it away */
 const HAIR={m:{s:[['1','Loose on top, short at the sides'],['2','Short all over'],['3','A proper side parting']],pts:[[70,70],[105,40],[150,50],[55,105],[75,150],[215,90],[300,110],[315,165],[300,215],[285,255],[150,320],[190,310]],d:'I can see my own face again.'},
  w:{s:[['1','A low ponytail'],['2','A soft bun'],['3','Half up, half down']],pts:[[60,130],[55,200],[70,250],[60,310],[40,370],[290,170],[330,220],[310,290],[345,340],[350,400],[260,330],[280,100]],d:'It feels lighter already.'}};
-async function haircut(next,gone){const W=S.who==='w',H=HAIR[S.who],p='h'+S.who,[fw,fh]=META[p+0],k=1.02,X=302,Y=666-fh*k,who=W?'Zanele':'Riaan',
+async function haircut(next,gone){const W=S.who==='w',H=HAIR[S.who],p='h'+S.who,[fw,fh]=META[p+0],k=.92,X=312,Y=668-fh*k,who=W?'Zanele':'Riaan',
   at=(n,x='')=>`<image href="${IMG[p+n]}" x="${X}" y="${Y}" width="${fw*k}" height="${fh*k}" ${x}/>`,
   shop=(inner,z=[496,520,640])=>{view('hshop',496,`<clipPath id="hmr"><rect x="280" y="264" width="430" height="404" rx="26"/></clipPath><g clip-path="url(#hmr)">${inner}</g><g id="hfl"></g>`);lookAt(...z)};
  await next(()=>{S.t=570;shop(at(0))});if(gone())return;
