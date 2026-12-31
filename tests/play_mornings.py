@@ -136,7 +136,7 @@ def run(p,who,vp=(390,780),messy=False,cup=False):
     sh('title');pg.click(f'[data-w="{who}"]');morning(1)
     if not messy:
         pg.click('#panel [data-g="next"]');morning(2)
-        pg.click('#panel [data-g="note"]');pg.fill('#nt','I never thought about <shoes>.');sh('note');pg.click('#panel [data-sv]');pg.wait_for_timeout(300);sh('notes');pg.click('#panel [data-bk]');pg.click('#panel [data-g="title"]');pg.wait_for_timeout(500);sh('title2');assert 'Ezra' in pg.inner_text('#who [data-go]'),'the story does not go on'
+        pg.click('#panel [data-g="note"]');pg.fill('#nt','I never thought about <shoes>.');sh('note');pg.click('#panel [data-sv]');pg.wait_for_timeout(300);sh('notes');pg.click('#panel [data-bk]');pg.click('#panel [data-g="title"]');pg.wait_for_timeout(500);sh('title2');assert 'Purim' in pg.inner_text('#who [data-go]'),'the story does not go on'
     print(tag,'LABELS',sorted(BAD));print(tag,'ERRORS',errs);b.close()
 with sync_playwright() as p:
     for a in sys.argv[1:]:
