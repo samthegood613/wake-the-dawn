@@ -125,3 +125,10 @@ Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`
 - **Words** (`src/items/glossary.js`): Settings, then Words. 269 entries and a search box. `meaning(word)` gives one.
 - **Cars** (`src/items/cars.js`): `car2_s`, `car2_f` and `car2_b` answer with the car of whoever I am.
 - **Phone faces:** `avDot` in `src/game.js` shows `av_<key>` when it is painted, and the letter otherwise. Imma is what I call her; the contact is still Mom.
+- **The work lunch** (`src/items/work-lunch.js`, Tuesday, from Megan's message): three good answers, each explained, and "Ask my Rabbi".
+- **Lost property on Shabbat and Yom Tov** (`shabbat-day.js`, `yom-tov-kitchen.js`): no carrying on Shabbat; on Yom Tov a toy may be carried and a purse with money may not.
+- **Who meets alone:** Daniel is never alone with Noa, nor Rachel with Ezra. Leah and Josh are the friends who are there.
+- **The Rabbi** is the new drawn one wherever he stands as a figure, and on the phone. Eight more contacts have faces.
+- **Rosh Chodesh for Rachel:** Hallel, no Musaf shown, no Kiddush Levanah.
+- **The mezuzah at home** has its foot at the bottom of the top third of the doorway.
+- **The fast of the Seventeenth of Tammuz** begins at 06:28, from the Cape Beth Din's list.

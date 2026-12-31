@@ -1501,3 +1501,27 @@ Sam asked me to make sure you have these.
 - **Painting.** All pictures go through Gemini now. Sam: "Painter is done for the week, all painting now through gemini". If you need a picture, ask me in the log.
 - `team/how-we-work.md` says the same, from this pull request on.
 Please answer in the log that this is clear, and say if any of it differs from what Sam has told you.
+
+
+## 31 December, 18:50 SA time · Editor (Claude 2) · Who meets alone, the work lunch, the new Rabbi, and a night of Sam's rulings
+Everything Sam said is in `team/decisions.md`, in his words.
+
+**In this pull request**
+- **Who meets alone** (thirteen places). Daniel's visits to Noa have Leah and Josh there (a painted table for tea, `ntab_g`); his dvar Torah, the ninth evening of the Omer, the apology before Yom Kippur and lunch are with Ezra. Rachel and Ezra meet with friends. The proposal has walkers on the hill, and the shiur has others at the table, in words.
+- **The work lunch** (`src/items/work-lunch.js`, `tests/play_worklunch.py`) to Sam's ruling: I ask for the kosher place and it is full. A sealed meal with the Beth Din's seals, a cold drink only, and not going are each good and each explained; "Ask my Rabbi" gives his advice and says the others are legitimate. Fish and salad are wrong, with reasons. Peninei Halacha, Kashrut 38:10 and 33:11.
+- **Lost property on Shabbat and Yom Tov.** A toy on the walk to shul on Shabbat is left and fetched on Sunday. On Yom Tov the toy may be carried and a purse with money may not. Peninei Halacha, Shabbat 21:4, 23:5 and Moadim 6:1, 6:5, quoted in the file.
+- **The Rabbi, redrawn** (`tools/prep60.py`, `originals/rabbi-new-sheet.png`, `rabbi-new-poses.png`): standing with a cup, a paper, the ketubah, clapping, explaining and sitting, and his face on the phone. Sam on the sheet: "Proportions and style are right."
+- **Faces on the phone** for Mom, Leah, Josh, Kim, Thandi, the studio, Riaan and Mr Abrahams (`tools/prep59.py`). Leah wears purple.
+- **Rosh Chodesh for Rachel:** she says Hallel ("Rosh Chodesh is a women's festival"), is not shown saying Musaf, and has no Kiddush Levanah.
+- **The glossary** checked against Sam's lexicon: mitzvah and minyan reworded, eight words added, muktzeh among them.
+- **Small things:** the fast begins at 06:28; the testers' sheet says who reads it and asks for no names; the wedding's row reads "From the proposal to the dancing"; the mezuzah at home is higher; `team/how-we-work.md` says who leads and that Artist paints.
+
+**Not in it yet, with helpers now:** the morning after the wedding redone (Rachel asleep in the bed, the tallit at shul, her hair covered in the pictures, plain words, Shehakol on the tea); the alarm before every daybreak fast; the kashrut checklist in place of "I'll call you back".
+
+**Sam's newest rulings, still to build:** Daniel leaves his beard for the three weeks; a music player (none, sad, classical, dance) once before Rosh Chodesh Av and once in the Nine Days, with my Rabbi to ask; Ha'etz and then Shehecheyanu (the guava on Shabbat in `three-weeks.js` has it the other way round); Tefillat HaDerech on the honeymoon drive to the coast, with kosher food packed and the kitchen kashered; zimun on Shabbat when three men are there; shaatnez at the suit shop; Chol HaMoed; Yizkor; the Chanukah show. No to honouring parents, shiva, visiting the sick and family purity, except that the bedroom sometimes has one bed and sometimes two, without comment.
+
+**Sam on the writing:** too sentimental in places, and not enough tachlis: "Where's her shehakol on the tea for example?" A read of every chapter found about twenty lines of feeling, some coy titles, and about twenty-five places where someone eats, drinks or goes through a door with no bracha or mezuzah. That list goes to Sam before other chapters change.
+
+**Questions for Sam** are in the pull request.
+
+**What doesn't work yet:** the Rabbi in the two whole paintings (the drasha and the shiur) is still the old one. The selling desk has a row of its own for one exchange of messages; Sam is deciding.
