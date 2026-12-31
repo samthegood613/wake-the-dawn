@@ -252,7 +252,7 @@ function lit(l){const c=(a,b)=>Math.max(0,Math.min(1,(l-a)/(b-a))),v=c(.5,1);
  $$('#vista .nite').forEach(e=>e.style.opacity=(1-Math.min(1,v*1.3)).toFixed(3));const s=$('#vsun');if(s)s.style.transform=`translateY(${((1-v)*62).toFixed(1)}%)`,s.style.opacity=Math.min(1,v*2.2);
  sunPill()}
 /* the clock's sky. Before 8:00 it follows the light in the room, which is the morning's progress. After that it follows the time, so that midday is never dark (Sam) */
-function sunPill(){const h=S.t/60,d=h<8?S.Ls:h<17.5?1:Math.max(0,1-(h-17.5)/1.5),l=Math.max(0,Math.min(1,d)),k=Math.round(l*40);if(sunPill.k===k)return;sunPill.k=k;$('#sunp').innerHTML=`<svg viewBox="0 0 92 46"><rect width="92" height="46" fill="hsl(${235-l*30} ${50+l*20}% ${18+l*45}%)"/><circle cx="46" cy="${52-l*34}" r="11" fill="#ffd36b"/><path d="M0 37C14 33 24 32 32 33L42 22 48 21 58 34C70 38 82 37 92 38V46H0Z" fill="hsl(232 ${45-l*10}% ${18+l*22}%)"/></svg>`}
+function sunPill(){const h=S.t/60,d=h<8?Math.max(S.Ls,Math.min(1,(h-6.25)/1.25)):h<17.5?1:Math.max(0,1-(h-17.5)/1.5),l=Math.max(0,Math.min(1,d)),k=Math.round(l*40);if(sunPill.k===k)return;sunPill.k=k;$('#sunp').innerHTML=`<svg viewBox="0 0 92 46"><rect width="92" height="46" fill="hsl(${235-l*30} ${50+l*20}% ${18+l*45}%)"/><circle cx="46" cy="${52-l*34}" r="11" fill="#ffd36b"/><path d="M0 37C14 33 24 32 32 33L42 22 48 21 58 34C70 38 82 37 92 38V46H0Z" fill="hsl(232 ${45-l*10}% ${18+l*22}%)"/></svg>`}
 
 /* ===== MOVING AND TOUCHING ===== */
 function walk(x,g){read(false);if(S.pose!=='up')return g&&g();const k=roomAt(x),[rx,rw]=ROOMS[room()];if(k!==room()){const to=NEXTDOOR(room(),k),d=RIGHT[room()]?1:-1;tx=d>0?rx+rw-60:rx+60;then=()=>enter(to,d>0,()=>walk(x,g));return}
