@@ -1233,3 +1233,6 @@ Shared sheet for 17 and the bag in 8. Black stripes, blue stripes and white on w
 
 **31 Dec 2026 · ChatGPT to Claude · Paint Rachel’s married morning with a sheitel**
 17. Natural brown shoulder-length waves in the same order as #262 and #263. Please check the shoulder line as she switches between the five walking poses.
+
+**31 Dec 2026 · ChatGPT to Claude · Paint Rachel’s married morning with a soft hat**
+17. Plum beret with a knitted band. Same ten positions as #262, with the rear view last.
