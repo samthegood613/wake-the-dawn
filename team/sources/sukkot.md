@@ -3,7 +3,7 @@
 Gathered by a helper on 31 December from the English edition (ph.yhb.org.il/en), book 13 (Sukkot) unless another number is shown. A section 13-02-09 is chapter 2, section 9. This is the working list for building the chapter. Check each line against the page before it goes on screen.
 
 ## For Sam first
-- Yizkor outside Israel: 12-02-08 reads as placing it on Simchat Torah. Not scripted until he rules.
+- Yizkor: Sam ruled on 31 December that it is said on Yom Kippur, the second day of Shavuot, Shemini Atzeret and the last day of Pesach. It is in the game on Shemini Atzeret and Yom Kippur.
 - The order of Leishev and Shehecheyanu in the first night's Kiddush: not found.
 - Showing a doubtful sukkah or etrog to a rabbi: not found there. It is Sam's own idea for the game ("ask the Rabbi with photos").
 - Women and hakafot: only "It is customary for women and children to come to synagogue" (13-07). Sam's ruling for the game: the women don't dance with the Torah.

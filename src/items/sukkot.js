@@ -140,7 +140,7 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
  o.deco=new Set(q==='-'?[]:q.split(','));yard({},1);A.good(2);
  await okay(o.deco.size?'I hang it all close under the roof, and step back to look.':'I leave it plain. Just the walls, and the green overhead.',o.deco.size?'Decorations hang within about 30 cm of the sechach.':'','Take a photo');if(gone())return;
 
- /* ---- a photo for the Rabbi. My own habit, and not a rule ---- */
+ /* ---- a photo for the Rabbi. Sam: "Asking Rabbi is normal and fun." ---- */
  const snap=()=>{IMG.sukphoto='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-340 -640 680 940" width="340" height="470"><rect x="-340" y="-640" width="680" height="640" fill="#bfe0ee"/><rect x="-340" y="0" width="680" height="300" fill="#8dbb5f"/>${{tree:'',roof:'',wall:'<rect x="-340" y="-300" width="680" height="240" fill="#c99a7c"/>',line:'<path d="M-340 -590Q0 -550 340 -590" fill="none" stroke="#3a2417" stroke-width="6"/>',lawn:''}[o.spot]}${sukArt(o)}</svg>`)};
  const WHERE={wall:'It stands beside the neighbours’ wall. Shade from the side is fine.',line:'The washing line over it is no trouble.',lawn:'Open lawn, open sky. Good.'},
   WALLS={bit:'Two walls and a little of a third is enough. Four with a door would be better still.',three:'Three walls, good.',four:'Four walls and a door. That’s the nicest way.'},
