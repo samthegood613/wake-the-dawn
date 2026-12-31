@@ -150,7 +150,7 @@ function shabbatF(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
  {let c='I cut a piece for each of us. The salt is on the table. Before we eat:',s='';
   for(;;){q=await pickOne(c,s,[['on','Sprinkle salt on it'],['dip','Dip it in salt'],['honey','Dip it in honey'],['plain','Eat it as it is']]);if(gone())return;if(q==='on'||q==='dip')break;A.no();helped('shab');s='';
    c=q==='honey'?'Honey is for Rosh Hashanah. The rest of the year it’s salt.':'Our challah has salt in it, so I could. Many take care to add a little, to have this first piece at its best.'}}
- await okay(q==='on'?'I sprinkle a little salt on each piece.':'I dip each piece in the salt.','Salt stays on the table, as salt went on every offering in the Temple. My table is like an altar, and my food gives me strength to serve God.','Eat');if(gone())return;
+ await okay(q==='on'?'I sprinkle a little salt on each piece.':'I dip each piece in the salt.','Salt stays on the table, as salt went on every offering in the Temple. My table is like an altar, and my food gives me strength to serve Hashem.','Eat');if(gone())return;
  A.good(4);
  /* ---- the meal, and what I left undone ---- */
  q=await und(`${pal}: “This is so good. What was the best thing in your week?”`,'',[['here','“This. Sitting down.”'],['learn','“Something I learnt.”'],['you','“You tell me yours first.”']]);if(gone())return;
