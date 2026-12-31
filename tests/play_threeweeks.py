@@ -2,7 +2,7 @@ import sys,os
 from playwright.sync_api import sync_playwright
 # plays the Three Weeks: wrong answers first, then right. python3 tests/play_threeweeks.py m,390,780 w,320,568
 # The brachot scroll inside their own page, as everywhere, so only their place is checked there
-# The water and rusk, the stone and the guavas are done by hand (dragged, touched or typed). Daniel decides before the fast, prepares worn shirts and buys a jersey; Rachel does neither and drops a top on the floor. Prints ERRORS [] if all is well
+# The water and rusk, the stone and the guavas are done by hand (dragged, touched or typed). Daniel wakes early for the fast (too late first) and Rachel sleeps; Daniel prepares worn shirts and buys a jersey; Rachel does neither and drops a top on the floor. Prints ERRORS [] if all is well
 def run(b,who,W,H):
     pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(20000);E=[];pg.on('pageerror',lambda e:(E.append(str(e)),print('PAGE',e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0];m=who=='m'
     pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_timeout(700);cap=lambda:pg.inner_text('#cap');pan=lambda:pg.inner_text('#panel')
@@ -46,18 +46,20 @@ def run(b,who,W,H):
         bad=pg.evaluate("q=>{const c=document.querySelector('#cap').getBoundingClientRect(),d=document.querySelector('#panel').getBoundingClientRect();return[...document.querySelectorAll(q)].map(e=>e.getBoundingClientRect()).filter(r=>r.left<0||r.right>innerWidth||r.top<c.bottom-1||r.bottom>d.top+1||r.bottom>innerHeight-80).length+(document.querySelector(q)?0:1)}",q)
         if bad:E.append(f'{q} cut off or hidden')
     # 1 the night before
-    nxt('night');wrong('now','begins the evening before',None,'when');wrong('rise','goes by the sky','dawn');see('yes');sh('decide');seen('#shul [data-thing]')
-    # Daniel drags the water and the rusk over (letting go too soon first); Rachel uses the button to go to sleep
+    nxt('night');wrong('now','begins the evening before',None,'when');wrong('rise','goes by the sky','dawn');see('yes');sh('decide');has('06:30','the time the fast begins')
+    # Daniel wakes early: too late twice, then in time; he drags the water and the rusk over (letting go too soon first). Rachel sleeps until her usual time
     if m:
+        v('yes');pg.wait_for_selector('#panel [data-set]');sh('alarm');has('07:00','where the alarm stands')
+        press('#panel [data-set]');has('too late','07:00 accepted');sh('toolate')
+        press('#panel [data-al="-15"]');press('#panel [data-al="-15"]');press('#panel [data-set]');has('too late','06:30 accepted')
+        press('#panel [data-al="-15"]');sh('earlier');press('#panel [data-set]')
+        see('put');has('15 minutes','time to eat');sh('tray');seen('#shul [data-thing]')
         drag((257,625),(300,560))
         if pg.query_selector('#shul [data-done]'):E.append('put down though I let go too soon')
         drag((257,625),(497,625));sh('one_down');drag((320,640),(560,640))
-    else:v('no')
-    nxt('sleep')
-    see('both');sh('before_dawn')
-    if m:wrong('water','rusk is allowed','both')
-    else:wrong('both','don’t eat now','water')
-    nxt('dozed')
+        nxt('sleep');see('both');has('06:15','the alarm');sh('before_dawn');wrong('water','rusk is allowed','both');nxt('dozed')
+    else:
+        v('no');nxt('sleep');see('ok');has('had to decide last night','why');has('07:00','usual time');nxt('slept')
     # 2 the fast
     nxt('wall');see('temple');sh('which')
     if not pg.query_selector('#shul image') or pg.query_selector('#shul [data-g=wall]'):E.append('the wall is not painted')
