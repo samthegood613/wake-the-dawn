@@ -466,4 +466,7 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - The sea and the mountain: "maybe this comes up at Sheva Brachot, that one of the guests has come from overseas, and maybe it's Uncle Norman, and we discuss him saying the bracha on the sea or the mountain."
 - A minor fast: "you choose the night before, whether you wake up early for breakfast that next day. If yes, then you set the alarm for earlier."
 - Yichud between Daniel and Noa: they are good friends, and it needn't be spelt out, but it must not be "a glaring issue that we are not paying attention to". How is still being talked through.
+- Imma, corrected: "Mum is still saved as Mum on the phone. It's just that you refer to her as Imma. People who don't know Hebrew might not know that Imma is Mum. That's also something that will go in the glossary."
+- The alarm before a fast: "it comes up the fast starts at time X, so I must make sure that I'm setting my alarm before time X, or else I'm waking up too late."
+- Who meets alone: "For Daniel, it's going to be a gathering of friends every time" he and Noa meet. "For Rachel, it's going to be just the two of them. Similarly, when Rachel and Ezra meet, it's going to be with other friends. But when Daniel and Ezra meet, it's just the two of them."
 
