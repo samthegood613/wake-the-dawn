@@ -89,7 +89,7 @@ async function cupMikveh(gone){let off=0,br=0,c='What do I do first?';const[w,h]
  for(;;){const q=await pickOne(c,'',[...(off?[]:[['lab','Take off the price']]),...(br?[]:[['br','Say the bracha']]),['dip','Dip the cup']]);if(gone())return;
   if(q==='lab'){off=1;A.cloth();draw();c='Now the water can touch every part.';continue}
   if(!off){A.no();c='The price is still stuck on. The water has to touch every part.';continue}
-  if(q==='br'){await sayIt('tevilah');if(gone())return;br=1;c='Now I dip it, straight away.';continue}
+  if(q==='br'){await sayIt('tevilah1');if(gone())return;br=1;c='Now I dip it, straight away.';continue}
   if(!br){A.no();c='I say the bracha just before I dip it.';continue}break}
  $('#it').innerHTML='';$('#panel').innerHTML='';cap('All the way under, inside and out.');put('dp',`<defs><clipPath id="wc1"><path d="M60 700L425 640L760 930L570 985L590 1160L235 1270Z"/></clipPath></defs><g clip-path="url(#wc1)"><g class="sink">${pic('jcup',330,880,W,H)}</g></g><g class="rip">${[60,110,160].map(r=>`<ellipse cx="380" cy="975" rx="${r}" ry="${r*.42}" fill="none" stroke="#eafcff" stroke-width="3"/>`).join('')}</g>`);A.plunge();await wait(2900);if(gone())return;
  judSet({cup:2});A.good(4);view('mikveh',400,pic('jcup',560,1010-H,W,H));await pickOne('My cup is ready for Kiddush.','',[['ok','Dry it and wrap it up',1]])}
