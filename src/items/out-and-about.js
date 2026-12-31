@@ -1,7 +1,7 @@
 /* ===== OUT AND ABOUT: the car, looking closely, the photo for the Rabbi, the yad, a visit to shul, and what's next ===== */
 
 /* the car drives along the painted road, smaller as it goes further away */
-const CAR=()=>`<g id="me">${pic('car2_f',-80,-62,160,121,'class="cf"')}${pic('car2_b',-80,-60,160,115,'class="cb" opacity="0"')}</g>`;
+const CAR=()=>`<g id="me" transform="translate(400 1535) scale(-1 1)">${pic('car2_f',-80,-62,160,121,'class="cf"')}${pic('car2_b',-80,-60,160,115,'class="cb" opacity="0"')}</g>`;
 function motor(t){A.noise(150,t,.3,0,.8,'lowpass',210);A.tone(62,t,.05,0,'triangle',74)}
 function carAt(me,q,ahead){const k=Math.max(.5,Math.min(1,.5+(q.y-700)/1500)),d=ahead?ahead.x-q.x:0;if(Math.abs(d)>1.5)me.flip=d<0?-1:1;if(ahead&&Math.abs(ahead.y-q.y)>1.5){const up=ahead.y<q.y;$('#me .cf').setAttribute('opacity',up?0:1);$('#me .cb').setAttribute('opacity',up?1:0)}me.setAttribute('transform',`translate(${q.x} ${q.y}) scale(${k*(me.flip||-1)} ${k})`)}
 function follow(gone){const rd=$('#rd'),L=rd.getTotalLength(),me=$('#me'),T=Math.max(3000,L*4.2);rd.setAttribute('opacity','.55');$('#panel').innerHTML='';Z=null;shulFit();const sv=$('#shul svg'),k=sv.clientWidth/900,tall=1600*k-innerHeight,pan=q=>{if(tall>0)sv.style.top=Math.max(-tall-90,Math.min(0,innerHeight*.5-q.y*k))+'px'};motor(T/1000);
@@ -41,8 +41,15 @@ async function visit(g0){const my=g0?0:++run,gone=g0||(()=>my!==run),k='shul3',P
 function roam(){const sv=$('#shul svg');let x0=null,l0=0,mv=false;sv.style.touchAction='none';sv.onpointerdown=e=>{x0=e.clientX;l0=parseFloat(sv.style.left)||0;mv=false};sv.onpointermove=e=>{if(x0==null||Z)return;const d=e.clientX-x0;if(Math.abs(d)>8)mv=true;if(mv){sv.style.transition='none';sv.style.left=Math.min(0,Math.max(vw-parseFloat(sv.style.width),l0+d))+'px'}};sv.onpointerup=sv.onpointerleave=()=>x0=null;sv.addEventListener('click',e=>{if(mv){e.stopPropagation();mv=false}},true)}
 /* back through my own front door */
 function indoors(c){run++;mode='play';document.body.className='';shut();$('#shul').style.display='none';$('#stage').style.visibility='';$('#char').style.opacity=1;S.x=2360;face=-1;busy=false;objects.s='';build();place(true);door(1,true);door(0);save();cap(c)}
-async function goVisit(){if(S.pose!=='up'||busy)return;walk(2360,async()=>{fast=false;busy=true;cap('');await mezuzah();$('#fade').style.opacity=1;await wait(500);$('#fade').style.opacity=0;if(await drive(ROAD.shul,TP('to',70,960,260,260,'The shul'),'I’d like to see the shul.','Tap the shul.','On my way to shul.'))return;S.t+=15;save();visit()})}
-const ROAD={shul:'M404 1491C330 1450 290 1405 335 1345C365 1310 395 1290 364 1248C330 1215 280 1205 254 1183'};
+async function goVisit(){if(S.pose!=='up'||busy)return;walk(2360,async()=>{fast=false;busy=true;cap('');await mezuzah();$('#fade').style.opacity=1;await wait(500);$('#fade').style.opacity=0;if(await drive(ROAD.shul,TP('to',70,960,260,310,'The shul'),'I’d like to see the shul.','Tap the shul.','On my way to shul.',['shul']))return;S.t+=15;save();visit()})}
+/* along the middle of the painted roads: from my gate to the shul's, then on to work, up to Noa's, and past the park to the shops */
+const R_SHUL='M400 1535C300 1505 238 1460 240 1415C244 1380 320 1352 385 1322',R_WORK=R_SHUL+'C460 1288 532 1250 534 1200C536 1165 505 1145 470 1122',R_PARK=R_WORK+'C425 1090 374 1045 374 990C376 935 460 905 560 862C640 828 692 800 690 765';
+const ROAD={shul:R_SHUL,work:R_WORK,noa:R_PARK+'C688 748 676 735 655 724',shops:R_PARK+'C686 728 625 708 540 678C450 648 330 612 250 578C190 552 158 532 165 515C185 485 320 468 430 446'};
+/* a little signboard, so I know what each place is. A place that isn't open just now has a fainter one */
+const sign=(x,y,n,open,post=0)=>{const w=n.length*20+30;return`<g class="sign${open?'':' dim'}" transform="translate(${x} ${y})" opacity="${open?1:.66}" pointer-events="none">${post?`<path d="M0 20V${post}" stroke="#2b1c10" stroke-width="10" stroke-linecap="round"/>`:''}<rect x="${-w/2}" y="-25" width="${w}" height="50" rx="9" fill="#fdf6e3" stroke="#2b1c10" stroke-width="4"/><text y="12" text-anchor="middle" font-size="34" font-weight="700" fill="#2b1c10" font-family="Inter,sans-serif">${n}</text></g>`};
+/* the signs on the big map. The kelim mikveh is next to the shul */
+const SIGNS={shops:[430,372,'Shops',80],noa:[255,852,'Noa'],work:[720,1082,'Work'],shul:[160,1236,'Shul'],mik:[160,1294,'Mikveh'],home:[715,1238,'Home']};
+const mapSigns=open=>Object.entries(SIGNS).map(([k,[x,y,n,p]])=>sign(x,y,n,open.includes(k),p)).join('');
 
 /* the phone stays with me once I leave the bedroom, or once I've picked it up */
 const carry=()=>{const f=F();if(!f.ph&&f.modeh&&S.pose==='up'&&room()!=='bed'){f.ph=1;objects();hots()}return f.ph};

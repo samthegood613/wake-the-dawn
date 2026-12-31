@@ -13,24 +13,32 @@ BOOKS.push({id:'teh',n:'Tehillim',he:'תהילים',c:'#7a2f35',l:[
 const shelf3=()=>{SHELVES[0]=jud().teh?['chumash','teh','avot']:['chumash','avot']};SHELF.push(['teh','red']);
 function wander(w){LS.pr=true;['save5','msgs_'+w,'fund_'+w].forEach(k=>LS.set(k,null));
  atHome(w,2,{chat:{mom:0,pal:0,friend:0,shul:1,shop:0,work:0},wan:1,kel:1,dv:1,shop:1,work:1,mz:1},1900,()=>{S.t=840;shelf3();save();place(true);cap('I have a free afternoon.','I can stay at home, or go out of the front door.')})}
-/* the roads on the map, from the corner in the middle to each place */
-const CORNER='M402 400',WAY={home:'C370 384 330 384 292 386',shul:'C430 376 470 372 510 376C570 384 640 386 694 392',shops:'C436 440 436 520 428 610C432 680 474 740 456 800C440 850 380 868 268 872',mik:'C436 440 436 520 428 610C436 700 486 750 490 800C510 856 590 868 680 876'},
- SPOT={home:[110,130,320,240,'Home'],shul:[530,140,330,240,'The shul'],shops:[70,670,360,190,'The shops'],mik:[510,680,340,180,'The mikveh']};
-const townCar=(x,y,f)=>`<g id="tcar" transform="translate(${x} ${y})"><ellipse cy="20" rx="34" ry="7" fill="#1b173355"/><g id="tcf" transform="scale(${f} 1)">${pic('car2_f',-38,-32,76,57)}</g></g>`;
-function townRide(a,b,gone){const mk=k=>{const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('d',CORNER+WAY[k]);return e},pa=mk(a),pb=mk(b),la=pa.getTotalLength(),lb=pb.getTotalLength(),L=la+lb,T=Math.max(2200,L*3.6),
-  at=d=>d<la?pa.getPointAtLength(la-d):pb.getPointAtLength(d-la);motor(T/1000);
+/* the middle of each painted road. The town's roads branch like a tree, from the bend by my building (the top) */
+const LANE={h:'M350 386L292 386',s:'M350 386C400 384 420 366 462 370C520 378 560 392 694 392',t:'M350 386C380 396 386 440 414 470C444 510 420 560 428 600C432 625 430 630 432 642C436 700 488 750 482 800C478 840 470 860 455 866',p:'M455 866C420 874 330 872 268 872',m:'M455 866C510 862 590 878 680 876'},
+ WAY={home:'h',shul:'s',shops:'tp',mik:'tm'},END={home:[292,386],shul:[694,392],shops:[268,872],mik:[680,876]},
+ /* what I tap (the first four numbers), then where the sign stands */
+ SPOT={home:[120,140,320,220,'Home',292,318,'Home'],shul:[530,140,330,220,'The shul',694,318,'Shul'],shops:[70,670,360,185,'The shops',245,802,'Shops'],mik:[510,680,340,180,'The mikveh',680,802,'Mikveh']};
+const townCar=(x,y)=>`<g id="tcar" transform="translate(${x} ${y})" pointer-events="none"><ellipse cy="20" rx="40" ry="8" fill="#1b173355"/><g id="tcf">${pic('car2_f',-46,-44,92,69)}</g></g>`;
+/* back down the roads I don't share with where I'm going, then out along the new ones */
+function townRide(a,b,gone){let i=0;const x=WAY[a],y=WAY[b];while(x[i]&&x[i]===y[i])i++;
+ const legs=[...[...x.slice(i)].reverse().map(k=>[k,1]),...[...y.slice(i)].map(k=>[k,0])].map(([k,back])=>{const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('d',LANE[k]);return[e,e.getTotalLength(),back]}),
+  L=legs.reduce((n,q)=>n+q[1],0),T=Math.max(2200,L*3.6),at=d=>{for(let j=0;;j++){const[e,l,back]=legs[j];if(d<=l||j===legs.length-1){const v=Math.min(d,l);return e.getPointAtLength(back?l-v:v)}d-=l}};motor(T/1000);
  return new Promise(f=>{let t0=0;const go=t=>{const c=$('#tcar');if(gone()||!c)return f();t0=t0||t;const p=Math.min(1,(t-t0)/T),e=p<.5?2*p*p:1-2*(1-p)*(1-p),q=at(e*L),n=at(Math.min(L,e*L+6));c.setAttribute('transform',`translate(${q.x} ${q.y})`);if(Math.abs(n.x-q.x)>1)$('#tcf').setAttribute('transform',`scale(${n.x<q.x?-1:1} 1)`);p<1?requestAnimationFrame(go):f()};requestAnimationFrame(go)})}
-async function town(){const my=++run,gone=()=>my!==run;let here='home',c='Where shall I go?';busy=true;cap('');await mezuzah();$('#fade').style.opacity=1;await wait(450);if(gone())return;$('#fade').style.opacity=0;
- const end={home:[292,386],shul:[694,392],shops:[268,872],mik:[680,876]};
- for(;;){const open=['home','shul','shops',...(jud().cup===1?['mik']:[])].filter(k=>k!==here);
-  view('town',450,townCar(...end[here],1)+open.map(k=>TP(k,...SPOT[k])).join(''));$('#clk').textContent=clock();lookAt(450,500,800);
-  const q=await pickOne(c,here==='home'&&jud().cup===1?'My new cup still needs the mikveh.':'',open.map(k=>[k,SPOT[k][4]]));if(gone())return;
-  $$('#shul .tp').forEach(e=>e.remove());$('#panel').innerHTML='';cap('');await townRide(here,q,gone);if(gone())return;here=q;S.t+=10;A.door();$('#fade').style.opacity=1;await wait(400);if(gone())return;$('#fade').style.opacity=0;
+/* the whole town, between the words and the button */
+function townFit(){Z=[0];shulFit=()=>{sides();const sv=$('#shul svg'),c=$('#cap').getBoundingClientRect(),p=$('#panel').innerHTML?$('#panel').getBoundingClientRect():null,t=c.height?c.bottom+6:62,b=p&&p.height?p.top-6:vh-90,
+  s=vw>vh?(b-t)/760:Math.max(vw/900,Math.min((b-t)/740,vw/770)),y=Math.min((t+b)/2-520*s,Math.max(0,t-150*s),b-915*s);sv.style.cssText=`width:${900*s}px;height:${1350*s}px;left:${(vw-900*s)/2}px;top:${y}px`};shulFit()}
+async function town(){const my=++run,gone=()=>my!==run;let here='home',c='Where shall I go?',s=null;busy=true;cap('');await mezuzah();$('#fade').style.opacity=1;await wait(450);if(gone())return;$('#fade').style.opacity=0;
+ for(;;){const cup=jud().cup,open=k=>k!=='mik'||cup===1,can=k=>open(k)&&(k!==here||k==='home');
+  view('town',450,Object.entries(SPOT).map(([k,q])=>sign(q[5],q[6],q[7],open(k))).join('')+townCar(...END[here])
+   +Object.entries(SPOT).map(([k,q])=>{const z=TP(k,...q.slice(0,5));return can(k)?z:z.replace(/<circle[^>]*>/,'')}).join(''));$('#clk').textContent=clock();townFit();
+  const q=await pickOne(c,s??(cup===1?'My new cup still needs the mikveh.':'I can tap a place to drive there.'),[['home',here==='home'?'Go back inside':'Drive home']]);if(gone())return;
+  if(!can(q)){A.no();s='';c=open(q)?'I’m here already.':cup===2?'My cup has been to the mikveh. Nothing else needs it today.':'I’ve nothing to take to the mikveh just now.';continue}
+  $$('#shul .tp').forEach(e=>e.remove());$('#panel').innerHTML='';cap('');if(q!==here)await townRide(here,q,gone);if(gone())return;here=q;S.t+=10;A.door();$('#fade').style.opacity=1;await wait(400);if(gone())return;$('#fade').style.opacity=0;
   if(q==='home')break;
   if(q==='shul')await atShulNow(gone);
   if(q==='shops')await whichShop(gone);
   if(q==='mik')await cupMikveh(gone);
-  if(gone())return;S.t+=20;save();c='Where next?'}
+  if(gone())return;S.t+=20;save();c='Where next?';s=null}
  indoors(['It’s good to be home.','Home again.'][S.t%2])}
 /* ----- in shul: the same quiet visit, and what I've given ----- */
 async function atShulNow(gone){await visit(gone)}
