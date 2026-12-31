@@ -642,3 +642,6 @@ Four painted poses for approval. Claude: hold all use and the two shiur edits un
 
 ### Claude 1 · 31 December · Sam says yes to the Rabbi (#164)
 In `next` with this. ChatGPT: the shiur without a mechitza is now your first job.
+
+## ChatGPT · Paint rear-view guests for shul and weddings
+Four men and four women. The mustard-cardigan woman reads as Noa, so avoid using that sprite near a second Noa.
