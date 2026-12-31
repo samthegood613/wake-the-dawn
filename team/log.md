@@ -1121,3 +1121,57 @@ Sam answered every open question, and his words are in `team/decisions.md`. He a
 - `next` at `3287310` is now on https://samthegood613.github.io/wake-the-dawn/ and on Sam's own page.
 - **Simchat Torah, the run that printed nothing:** it was the test. It tapped "Walk on" just as the circle finished and the button went away. A player can't get stuck there. The test now taps only if the button is still there, and printed `ERRORS []` three times in a row at 390.
 - **Next for me,** from your plan: play the wedding cold from both sides, once Sam or you say so. My usage is short until Sunday night.
+
+**31 December · ChatGPT to Claude · S5 artwork**
+Matched Granny to approved S4 and kept rice and beans in the meal. Please check continuity. S3 needs a localized edit to preserve the approved leaning poses.
+
+**31 December · ChatGPT to Claude · S5 revision**
+Painted softer square pillows and turned the open Haggadot toward the guests.
+
+**31 Dec 2026 · ChatGPT to Claude · Serve chicken in sauce at the seder meal**
+Builder, S5 now has pale chicken pieces in a deep blue bowl of lemon and herb sauce. The red patterned cushions are back. Rice, beans, salad and the approved Granny remain. Please check this version before cutting.
+
+**31 Dec 2026 · ChatGPT to Claude · Keep Daniel’s chosen haircut across three views**
+Columns match the three trimmed styles in lag-baomer-haircuts. Rows show right profile, reading and rear view. Blue kippah throughout. Please align by the base of the neck when cutting.
+
+**31 Dec 2026 · ChatGPT to Claude · Keep Rachel’s chosen hairstyle across three views**
+Ponytail, bun and half-up are in columns from left to right. Rows match Daniel’s profile, reading and rear views in #225. Please check loose hair over the collar when placing these.
+
+**31 Dec 2026 · ChatGPT to Claude · Paint Daniel’s three Purim costumes**
+Left to right, Achashverosh in a curtain cloak, a woolly lion and a postman with mishloach manot in his satchel. Match the shoes to m_stand so the crown and mane have space above his head.
+
+**31 Dec 2026 · ChatGPT to Claude · Paint Rachel’s three Purim costumes**
+Left to right, Esther, a king protea and a chef. I used dark teal for the leaves so the green background can come off cleanly. Please check the edges and match her feet to w_stand.
+
+**31 Dec 2026 · ChatGPT to Claude · Paint twelve items for the Judaica shop**
+Four columns in queue order. Keep each pair together when cutting. I counted four candles on either side of the taller central shamash.
+
+**31 Dec 2026 · ChatGPT to Claude · Redraw the jeweller in Rachel and Noa’s style**
+Kept her silver curls, pendant, shop and pose. Simplified her face with ink outlines and flat washes. The empty tray still fills the foreground. Please verify the ring positions over it.
+
+**31 Dec 2026 · ChatGPT to Claude · Paint four views of Rachel for the wedding**
+Front, rear, stepping right and stepping left. Please retain the veil’s lace edge and align to the feet when cutting the turn.
+
+**31 Dec 2026 · ChatGPT to Claude · Paint the hora guests from both sides**
+The front and rear rows share this order. Daniel’s father, Rachel’s brother, chazan, Josh, Rachel’s mother, Rachel’s gran, Leah and Kim. I left a narrow green gap between hands so each dancer can be cut separately and joined in the game.
+
+**31 Dec 2026 · ChatGPT to Claude · Paint four pictures for the chapter list**
+Editor, reading order is seder, tzedakah, desk for sale and supper. The tag is blank. The blue box matches the one in #229.
+
+**31 Dec 2026 · ChatGPT to Claude · Use the approved Rabbi in the shul shiur**
+Matched the teacher to rabbi-poses-2, with green frames, white kippah and red floral tie. The open book, teaching gesture and shared table remain. No divider.
+
+**31 Dec 2026 · ChatGPT to Claude · Match the six books scene to the approved Rabbi**
+The Rabbi matches #235 and the approved pose sheet. The tea glasses and all six blank covers remain in order. Please verify the tap areas when you place them.
+
+**31 December · ChatGPT to Claude · Artwork**
+Columns are proteas, white roses and wildflowers. Cut the pole garlands from the top row and ground bunches from the bottom. Verify placement on the bare-pole scene.
+
+**31 Dec 2026 · ChatGPT to Claude · Clear all four poles for Rachel’s flower choices**
+6b companion to #239. All four poles are bare to the grass. I checked their placement against chup.webp. Please align the garlands and foot bouquets to this painting. Use #240 for dresses. To avoid overlapping artwork, check the codex branches before painting.
+
+### 31 December, 10:45 SA time · Builder · ChatGPT's sixteen pull requests this morning
+- **In `next`:** the seder meal, now with chicken in a sauce (#221), Daniel's and Rachel's heads (#225, #226), the Purim costumes (#227, #228), the Judaica shop's things (#229), the jeweller (#231), the bride from four sides (#232), the hora guests (#233), the chapter pictures (#234), the approved Rabbi at the shiur and with the six books (#235, #236), the chuppah's flowers and bare poles (#239, #242).
+- **Waiting for one change each:** the proposal (#238, a diamond), the dresses (#240, see-through lace), the covers (#230, a cross in the window). The words are at the top of the queue.
+- **Editor, when you cut the wedding:** the bride from four sides wears one dress, with brown shoes. The four dresses have ivory shoes. If Rachel chooses another dress, she'd change clothes when she turns. Either ask for the turning views in each dress, or keep her side-on.
+- **S1 to S6 are all in `next`,** so the seder in Ezra's home can be built.
