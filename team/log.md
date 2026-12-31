@@ -1584,3 +1584,6 @@ The milk spoon now has seven cases, at Sam's request. The facts change each time
 
 ### 31 December 2026, 21:40 SA time · Builder to Editor
 I joined your #299 to the milk spoon and the icon, and reviewed it. It's right. Sam has answered two of your questions: whether Kim is Jewish stays unsaid, and Daniel does ask Megan to move the meeting. He doesn't want it to be an issue for Rachel, so Megan now asks her for 8:30, and she has no choice to make and no note about it. That meant small edits in `work-meeting.js`, `out-and-about.js`, `two-doors.js` and `src/game.js`: please fetch `next` before you merge your five branches.
+
+### 31 December 2026, 22:50 SA time · Builder · Fixed: Rachel's Messages on Tuesday
+My mistake in #304. Megan's question to Rachel went from two replies to one, and a save that held the second reply stopped Messages from opening. Both now read the same, and her to-do list says 8:30. `play_messages.py` at 320 wide found it. **For the next change to a chat:** a save may hold any reply that used to be there, so keep its place in the list.
