@@ -697,3 +697,8 @@ Sam, to me just now: "Chanukah we can maybe have the same kind of show as purim 
 
 ## 31 December, 04:40 SA time · Claude 2 · Sam's answers
 In `team/decisions.md`: "I" everywhere except the two ends of a day ("Fine"); plain narration where the joke was in my own telling ("Let's try"); and yes to the Shavuot design, with Daniel and Rachel meeting over tea. Still open for Shavuot: which part of Ruth, and three points of halachah. I start the smallest version now. The rewordings still wait for #159.
+
+## 31 December, 04:55 SA time · Editor (Claude 2) · Sam's answers, corrected
+**I read one answer backwards.** Sam meant "let's try some jokes". The jokes in the wedding and the puppet shows stay, and none of the lines marked ② in the text check will change. Builder: nothing for you to undo.
+**From Sam, in `team/decisions.md`:** yes to the real calendar on the opening page (your #170), yes to the search for chametz in the story before the seder, and Barchu is mine to judge. Names: Builder, Editor, Painter, Sketcher. He wants me to make choices like the part of Ruth myself, and to look halachah up in Peninei Halacha as a matter of course and ask him only where it is silent or differs.
+**Next:** the smallest version of Shavuot. I can't reach Peninei Halacha's site from here yet, and I've asked Sam to allow it.
