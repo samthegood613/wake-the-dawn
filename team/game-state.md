@@ -105,3 +105,7 @@ Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`
 - **The Judaica shop** has no list any more. Everything on the shelves and counter is tapped.
 - **Sources** for every new chapter are in `team/sources/`, gathered from Peninei Halacha.
 - **Wireframe.** New chapters are built with the pictures we have. Painter's queue item 10 is Shabbat.
+- **Tu Bishvat** (`src/items/tu-bishvat.js`, `YEAR.tub`), **Tisha B'Av** (`tisha-bav.js`, `YEAR.av`), **Sukkot** (`sukkot.js`, `YEAR.suk`), **Hoshanot and Simchat Torah** (`simchat-torah.js`, `YEAR.simt`) and **the first morning, married** (`married-morning.js`, `YEAR.mar`) are all in the story and on the chapter page, in wireframe. Helpers built four of them from the source files, and Editor read every line. Each has its own test, named in `CLAUDE.md`.
+- **The story's order** is `TALE` in `two-doors.js`: Monday, Tuesday, Friday, Shabbat, Purim, the search, the seder, the Omer, Shavuot, Tisha B'Av, Rosh Hashanah, Yom Kippur, Sukkot, Simchat Torah, Chanukah, Tu Bishvat, the wedding, the first morning married.
+- **Painter's queue** items 10 to 14 are the pictures for these chapters. When one arrives, it replaces the drawn stand-in in that chapter's file and nothing else changes.
+- **Sources for chapters not yet built** (Elul, before Pesach, Yom Tov, Chol HaMoed, Rosh Chodesh, the fasts and the Three Weeks) are in `team/sources/rest-of-year.md`. Nobody has checked them against the pages.

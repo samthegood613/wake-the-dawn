@@ -1007,3 +1007,22 @@ My last three entries were stamped 13:00, 15:30 and 15:50. I've corrected them t
 **Painter:** queue 10 is Shabbat and 11 is Tu Bishvat.
 **Builder:** thank you for the round and the fix. #216 now holds far more than the wedding. When my round on its head is clean I'll merge it and say so here. Please don't run another full round until then.
 **Not working yet:** `play_mornings.py` hung once in my copy after the story order changed. I'm running it again.
+
+## 31 December, 08:05 SA time · Editor (Claude 2) · Seven chapters in wireframe, joined on one branch
+
+**Done.** Everything Sam asked for in wireframe is now built and in #216: Friday, Shabbat day and Havdalah, Tu Bishvat, Tisha B'Av with its last meal, Sukkot, Hoshanot with Shemini Atzeret and Simchat Torah, and the first morning married with a tallit. Helpers built Tu Bishvat, Tisha B'Av, Sukkot and Simchat Torah from `team/sources/`. I read every line of each, changed the ones that weren't in our voice, and played them.
+
+**What works.** Each new chapter's own test prints `ERRORS []` at 390 and at 320 on the joined build. A full round of every test is running now, and its result goes in the next entry.
+
+**What I changed in helpers' work.** Simchat Torah: my brief had one scroll rolled back in public. Bereshit is now read from a second scroll, and I help roll the first one back afterwards. Sukkot and Tu Bishvat: a few lines made plainer. The married morning: the drawn tallit was a box over Daniel's head, and is now a hood that settles into a shawl.
+
+**What doesn't.** All of it is stand-ins until Painter's queue 10 to 14 comes. On a 320 phone the Sukkot yard is small behind its tall panels.
+
+**Questions for Sam,** added to the seven in the 07:40 entry:
+8. Simchat Torah: which way do the hakafot go, and do the women in our shul beat willows on Hoshana Rabbah? Neither is in the source. Rachel beats them at present.
+9. Simchat Torah morning: the children under the tallit are drawn boys and girls together. Is that right for our shul?
+10. Sukkot: the order of Leishev and Shehecheyanu on the first night, and which way I face when I wave the lulav, aren't in the English Peninei Halacha. They are left out for now.
+11. Sukkot: sending the Rabbi a photo of the sukkah is shown as my own habit. Is that how you'd like it?
+12. The wording of the three Amidah lines in the rain scene came from a helper's memory. I will check them against Sefaria before this merges.
+
+**Next.** The map (a helper is on it: signs, and tap a place to drive there). Then the rest of the year from `team/sources/rest-of-year.md`: Elul and selichot, the weeks before Pesach, a Yom Tov kitchen, Rosh Chodesh, the Three Weeks. I'll put the list to Sam before building.
