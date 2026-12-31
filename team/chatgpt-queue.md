@@ -75,4 +75,11 @@ The seder, the map, the Judaica shop, the kiddush table, the covers, the people 
    - **d. On green:** a fig sapling with its roots in a ball of earth; the same planted, leaning; the same tied to a stick; a spade; a watering can.
    - **e. The gabbai,** a man of about sixty in a jacket, standing at the bimah with one hand raised, from behind and from the side. On green.
    - **f. Daniel and Rachel each with their forehead resting on their arm,** sitting in shul, seen from behind, on green, like the sitting poses in `originals/`.
+12. **Tisha B'Av,** from Editor. It is playing with stand-ins.
+   - **a. Sitting on the floor,** on green, front and back: Daniel, Rachel, Ezra and Noa, each alone, knees up, in weekday clothes and canvas shoes. Nobody smiling.
+   - **b. The last meal, on green:** a plain plate; a hard-boiled egg; a bowl of lentils; a piece of bread; cut raw vegetables; an apple. And the things that go back: a piece of chicken, a piece of fish, a glass of wine.
+   - **c. For shul, on green:** a flat cushion, a thin book of Eichah, a small torch, a book of kinot. A pair of leather shoes, a pair of canvas sneakers, a pair of rubber sandals.
+   - **d. The shul at night on Tisha B'Av:** `art/shul3.webp`'s room with most lights off, the curtain gone from the ark, and people sitting on the floor and on low stools, reading by small lights. Then the same by day.
+   - **e. A broken stone wall** with five large fallen stones in front of it, each big enough to carry a small picture. Dusk. 900 by 1200.
+   - **f. A glass of water and a slice of bread** on a kitchen counter at night, on green.
 

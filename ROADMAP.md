@@ -65,7 +65,7 @@ Parked: matching the light to real times. Later places: Beit Midrash, butcher, J
 | Wireframe | Shabbat day, Havdalah and the Judaica shop | Editor. Built, in #216. Pictures: queue 10 |
 | Wireframe | Sukkot: the sukkah, the etrog, the first night, the lulav | A helper is building it from `team/sources/sukkot.md` |
 | Wireframe | Hoshanot, Shemini Atzeret and Simchat Torah | A helper is building it |
-| Wireframe | Tisha B'Av, with the meal before it | A helper is building it from `team/sources/tisha-bav-tu-bishvat.md` |
-| Wireframe | Tu Bishvat | A helper is building it. The customs aren't in the English Peninei Halacha: for Sam |
-| Wireframe | A married morning, with a tallit | Editor, next. Needs Painter's Daniel in a tallit (queue 8) |
+| Wireframe | Tisha B'Av, with the meal before it | Built by a helper, read by Editor, in #216. Pictures: queue 12 |
+| Wireframe | Tu Bishvat | Built by a helper, read by Editor, in #216. The customs aren't in the English Peninei Halacha: for Sam. Pictures: queue 11 |
+| Wireframe | The first morning, married, with a tallit | Editor. Built, in #216. The tallit is drawn until queue 8 comes |
 | To think through | The rest of the year: the Three Weeks and the fasts, Elul and selichot, Chol HaMoed, Pesach Sheni, a bar mitzvah, a shiva visit, a brit | Editor proposes, Sam chooses |
