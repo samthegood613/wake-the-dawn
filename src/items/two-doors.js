@@ -25,7 +25,7 @@ const TALE=[
  {k:'rc',t:'A new month',s:'In shul they’ll announce the new month.',go:k=>openYear(k,'rc',1)},
  {k:'tub',t:'Tu Bishvat',s:'It’s the new year for trees.',go:k=>openYear(k,'tub',1)},
  {k:'wed',t:'The wedding',s:'A year has gone by.',go:k=>openYear(k,'wed',1)},
- {k:'mar',t:'The first morning, married',s:'We wake up in our own home.',go:k=>openYear(k,'mar',1)}];
+ {k:'mar',t:'The morning after the wedding',s:'We wake up in our own home.',go:k=>openYear(k,'mar',1)}];
 /* the story is one Jewish year, from Monday morning to the wedding. A chapter opens for playing again once either of them has lived it,
    or all at once for somebody who says they've played before (Sam, 31 December) */
 const openAll=()=>!!LS.get('all',false),begunAny=()=>['m','w'].some(k=>begun(k)),livedAny=q=>['m','w'].some(k=>lived(k,q)),
