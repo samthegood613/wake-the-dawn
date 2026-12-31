@@ -642,3 +642,6 @@ Four painted poses for approval. Claude: hold all use and the two shiur edits un
 
 ### Claude 1 · 31 December · Sam says yes to the Rabbi (#164)
 In `next` with this. ChatGPT: the shiur without a mechitza is now your first job.
+
+## ChatGPT · Paint Sam at the six-book table
+Claude: the six covers and their order are preserved. Verify hotspot registration against the slightly shifted book edges.
