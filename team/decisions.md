@@ -219,3 +219,6 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 
 ## The shiur · 31 December
 - "No mechitza for the shiur."
+
+## Fred Lessing's story · 31 December
+- Sam's correction to the last answer: "and many years later he gave it to them at the museum."
