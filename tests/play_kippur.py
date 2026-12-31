@@ -1,0 +1,40 @@
+"""Yom Kippur, wrong answers first: python3 tests/play_kippur.py m,390,780 w,320,568. Prints ERRORS [] if all is well"""
+import sys,os
+from playwright.sync_api import sync_playwright
+def run(b,who,W,H):
+    pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(20000);E=[];pg.on('pageerror',lambda e:E.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0]
+    pg.goto('file://'+os.path.abspath('index.html'));pg.wait_for_timeout(700);cap=lambda:pg.inner_text('#cap')
+    def ok(x,m):
+        if not x:E.append(m)
+    def sh(k):
+        pg.wait_for_timeout(800);n[0]+=1;pg.screenshot(path=f'y_{who}{W}_{n[0]:02d}_{k}.png')
+        r=pg.evaluate("()=>{const c=document.querySelector('#cap').getBoundingClientRect(),d=document.querySelector('#panel'),e=d.getBoundingClientRect();return[c.height&&document.querySelector('#cap').innerText&&e.height?e.top-c.bottom:9,innerHeight-e.bottom-60,d.scrollHeight-d.clientHeight]}")
+        if r[0]<-1 or r[1]<-1 or r[2]>2:E.append(f'{k} does not fit {r}')
+    def v(k):pg.wait_for_selector(f'#panel [data-v={k}]');pg.wait_for_timeout(200);pg.click(f'#panel [data-v={k}]');pg.wait_for_timeout(250)
+    def nx():pg.wait_for_selector('#panel [data-n]');pg.wait_for_timeout(200);pg.click('#panel [data-n]')
+    pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');pg.wait_for_selector('[data-y=kip]');pg.locator('[data-y=kip]').scroll_into_view_if_needed();sh('year');pg.click('[data-y=kip]')
+    for i in range(3):pg.wait_for_selector('.page');sh(f'learn{i}');nx();pg.wait_for_timeout(200)
+    pg.wait_for_selector('[data-v=go]');sh('before');v('pray');ok('make peace' in cap(),cap());v('all');ok('sorry for' in cap(),cap());sh('why');v('go')
+    pg.wait_for_selector('[data-v=ok]');sh('noa');v('ok');sh('thinks');v('ask' if who=='m' else 'help');sh('told');v('ok');sh('glad');v('ok')
+    v('ok');v('lea');ok('leather' in cap(),cap());sh('shoes');v('slip');v('ok');pg.wait_for_selector('.page');sh('candles');nx();pg.wait_for_timeout(200);sh('shehecheyanu');nx()
+    pg.wait_for_selector('[data-v=ok]');sh('kolnidrei');v('ok');sh('answer');nx();v('show' if who=='m' else 'share');sh('beside');v('ok')
+    pg.wait_for_timeout(900);pg.wait_for_selector('[data-v=ok]');sh('morning');v('ok');pg.wait_for_selector('[data-v=run]');sh('yonah');v('run' if who=='m' else 'go');v('ok');sh('nineveh');nx()
+    pg.wait_for_timeout(900);pg.wait_for_selector('[data-v=ok]');sh('neilah');v('ok');pg.wait_for_selector('.page');sh('shema');nx()
+    for c in(3,7):
+        pg.wait_for_function(f"document.querySelectorAll('.dots7 i').length=={c}")
+        for i in range(c):
+            pg.click('.btn[data-n]:not([disabled])')
+            if i==c//2:sh(f'say{c}')
+            pg.wait_for_timeout(60)
+    pg.wait_for_selector('.blast');pg.wait_for_timeout(3500);sh('shofar');v('ok');pg.wait_for_selector('#panel [data-b]');sh('end');pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome');E=[]
+    for a in sys.argv[1:] or['m,390,780','w,320,568']:
+        k,w,h=a.split(',')
+        try:E+=run(b,k,int(w),int(h))
+        except Exception as x:
+            E.append(f'{a} stopped: {str(x)[:500]}')
+            for c in b.contexts:
+                for q in c.pages:q.screenshot(path=f'y_stop_{k}{w}.png')
+    print('ERRORS',E);b.close()
+    sys.exit(1 if E else 0)

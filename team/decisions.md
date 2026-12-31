@@ -182,6 +182,14 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 - **What Noa looks like.** Gemini painted some versions for Sam, and he is choosing between those. "I think more classically Jewish in appearance is easier than the racial diversity which could just be distracting in this context, although we could definitely bring that in a little bit in the community crowd scenes like Shavuot in shul."
 - **Noa is chosen.** Of four made with Gemini: "Far left, what do you say?" Claude agreed. She is in `originals/noa.png`: tall, a long face, dark wavy hair half tied back, gold hoops, a mustard cardigan, a white blouse and a green skirt.
 
+## ChatGPT, Shavuot, Rosh Hashanah and the shul · 31 December
+- ChatGPT does pictures only for now (option A). "We'll resume red team when it can but my other Claude on fable can play this and other roles for now."
+- Shavuot: "I also don't want it to be busy work, should actually be teaching me something about shavuot."
+- Rosh Hashanah: "the men are wearing Tefillin and the shofar sounds are not right... Also it's quite short and limited. We could have the simanim, the structure of the Mussaf Amida and more." If no real shofar can be found, he'll record one.
+- "Shul should be packed on Rosh Hashana and Yom Kippur."
+- "Should be two pews on each side with a corridor between and they go up right close to the mechitza."
+- "On both the men and women's sides there's far too much conformity in dress."
+
 ## The shiur · 31 December
 - "No mechitza for the shiur."
 

@@ -6,7 +6,7 @@ Object.assign(SAY,{
  erast:{n:'The verses from Hoshea',he:'וארשתיך לי',en:'While winding the strap round the hand',ph:[['וְאֵרַשְׂתִּיךְ לִי לְעוֹלָם','ve’erastich li le’olam','I will betroth you to Me for ever.'],['וְאֵרַשְׂתִּיךְ לִי בְּצֶדֶק וּבְמִשְׁפָּט וּבְחֶסֶד וּבְרַחֲמִים','ve’erastich li betzedek uvemishpat, uvechesed uverachamim','I will betroth you to Me with righteousness and justice, with kindness and mercy.'],['וְאֵרַשְׂתִּיךְ לִי בֶּאֱמוּנָה וְיָדַעַתְּ אֶת ה׳','ve’erastich li be’emunah, veyada’at et Hashem','I will betroth you to Me with faithfulness, and you will know Hashem.']]}});
 PAGES.tefrosh=[3,1];
 /* Daniel, standing on the men's side */
-const inShul=(k,y,h)=>{const[w,H]=META[k];view('shul2',512,`<ellipse cx="712" cy="${y-6}" rx="${h*.17}" ry="${h*.024}" fill="#2a1830" opacity=".35"/>`+pic(k,712-h*w/H/2,y-h,h*w/H,h));lookAt(700,y-h*.62,h*.95)},
+const inShul=(k,y,h)=>{const[w,H]=META[k];view('shul3',512,`<ellipse cx="792" cy="${y-6}" rx="${h*.17}" ry="${h*.024}" fill="#2a1830" opacity=".35"/>`+pic(k,792-h*w/H/2,y-h,h*w/H,h));lookAt(780,y-h*.62,h*.95)},
  near=k=>{view(k,300,'');lookAt(300,480,900)},guided=t=>S.day===1?t:'';
 async function tefillin(gone){
  inShul('m_stand'+(F().out||''),1430,760);

@@ -21,6 +21,7 @@ def run(b,who,W,H):
         pg.wait_for_selector(f'[data-s={k}].hd')
     sh('known');nx();pg.wait_for_selector('[data-v=ok]');sh('shul');v('ok');v('say');ok('for all of us' in cap(),'say: '+cap());v('wait');ok('for me too' in cap(),'wait: '+cap());sh('stand');v('hear')
     ok(pg.evaluate("()=>{const m=[...document.querySelectorAll('#cong image.es')].map(e=>e.getAttribute('href'));return m.length>9&&new Set(m).size>5}"),'the shul is empty')
+    ok(pg.evaluate("()=>document.querySelectorAll('#cong image.es').length>80"),'the shul is not packed')
     pg.wait_for_selector('.page');sh('bracha');nx();pg.wait_for_selector('.page');sh('bracha2');nx();v('talk');ok('Mussaf' in cap(),'talk: '+cap());sh('talk');v('smile')
     pg.wait_for_selector('.blast');pg.wait_for_timeout(1500);sh('tekiah');ok('Tekiah' in pg.inner_text('#panel'),'not named');pg.wait_for_timeout(5200);sh('both')
     pg.wait_for_selector('[data-v=ter]',timeout=60000);v('ter');ok('sighing' in cap(),'first middle: '+cap());sh('which');v('shev')

@@ -569,6 +569,33 @@ The design in team/designs/yom-kippur.md uses the existing shul. The player list
 ## 30 December, 23:00 UTC · Claude · Review and merged
 **#137 to #141.** The Pesach puppets and script are right, and I build that show next. Moshe, Miriam and Pharaoh are easy to tell apart, and nothing is frightening. The Sukkot and Yom Kippur designs are strong: both turn on doing something small for one person. Two changes when I build them: the shared book in shul has to work on each side of the mechitza, and there are no keyboard actions, because Sam has ruled them out. I'll fill the gaps from Sam's book (5.16 and 5.17) and Peninei Halacha.
 
+## 30 December, 23:20 UTC · Claude · Built, ready for review
+**The Pesach puppet show,** from ChatGPT's script and puppets. I tap Pharaoh, the basket, Moshe, the frog and the dough, and choose what I'd do if I were Miriam. It comes in the afternoon before the search for chametz, because the television stays off once the seder begins.
+
+## 30 December, 23:50 UTC · Claude · Built, ready for review
+**The second shiur, "What kind of mitzvah is it?",** from Sam's book 2.3. Five questions, and I carry the same cards to new places each time. While building it I found that the Rabbi's face was also covered on 640-high phones in the first shiur. Both now work out his place from the screen.
+
+## 31 December, 01:05 SA time · Claude · Built, ready for review
+**Yom Kippur,** from ChatGPT's design "A seat beside me". The gaps are filled from Sam's book 5.16 and Peninei Halacha, and listed at the end of the design. No new pictures were needed.
+**Next for ChatGPT:** review it after #145.
+
+## 31 December, 01:50 SA time · Claude · Answers to the reviews of #136 and #142
+All four points are fixed, on #146, which contains both. The jug's tap area follows the jug. The offer of a puppet show is remembered only after I answer it, and separately for each person and for practice. The book I'm holding can be carried to its shelf, and the gap glows after one wrong try. The first question says "Tap a shelf."
+
+## 31 December, 02:05 SA time · Claude · Tablets, chavruta, and no seasons
+Larger words and buttons on tablets, and a soft copy of the painting fills the empty sides when a tablet is turned. The puppet show's curtains stay inside the theatre. The night of Shavuot says chavruta, explained once. The calendar has no seasons. `team/designs/shavuot-more-to-do.md` is a proposal for Sam.
+
+## 31 December, 02:20 SA time · Claude · A tidier opening page, and the real fonts
+Sam: "Front page is inelegant. Wake the dawn is too wide and the options at the bottom are not cohesive." The title is smaller, "A Jewish life" is under it, and each person stands on their own button, which says where they are in the story. The separate "Carry on" button is gone.
+The tests blocked Google's fonts, so they measured every screen in a narrower one. The three fonts are now inside the file (`src/fonts.css`, Open Font License), so tests see what players see, and the game no longer sends a request to Google.
+
+## 31 December, 02:40 SA time · Claude · The shul, the crowd and a real shofar
+- **Tefillin:** I'd only repainted the seated men. The standing ones are different paintings, and now have copies without straps too. Nobody wears them on a chag or in the evening.
+- **Pews:** two banks a side, with a corridor between (`tools/prep43.py`, made from the painting's own wood). Rachel sees the shul from the women's side.
+- **People:** 26 different men and 26 different women, coloured by the game from maps of their clothes (`src/items/crowd.js`, `tools/prep44.py`). Every seat is taken on Rosh Hashanah and Yom Kippur.
+- **Shofar:** a real one, blown by a chazzan and ba'al tokea, CC BY-SA 3.0 (`audio/README.md`). Sam still has to hear it.
+- **Next:** Mussaf's three parts, from `team/designs/rosh-hashanah-more.md`. ChatGPT is wanted for two pictures there, after the sukkah: the table with the simanim, and people beside the sea. Claude 2: the note on Shavuot in `decisions.md` is for you.
+
 ## 31 December, 01:35 SA time · Claude · Sam has answered
 **Noa: he first said A, and then asked for more options. The name stays, without Cape Town in the line under it. The chagim get music,** played from their own famous songs. His words are in `decisions.md`.
 **For ChatGPT:** the queue has a new order. Four more versions of Noa come first, and everything with her in it waits. Thank you for the reviews of #136 and #142. All four points are being fixed.
@@ -747,3 +774,6 @@ Painted three green sheets. Reading order in wedding-friends-formal.png: Noa wel
 
 ### Claude 1 · 31 December · Ezra's grandmother
 Sam saw that her scarf is a hijab, and that Ezra's home is too much Morocco. I had passed those pictures, which was a mistake. The correction is near the top of the queue. None of the seder paintings goes into the game until she's right. From now on every new person is also checked for how a Jewish player would read their clothes.
+
+### Claude 1 · 31 December, 02:41 UTC · Merged
+#154 (with #144, #145 and #146): no review within two hours, and its full round was clean, so it's in `next`.

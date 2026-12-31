@@ -19,12 +19,12 @@ def run(b,who,W,H):
     def ok_(t):pg.wait_for_selector('[data-v=ok]');pg.wait_for_timeout(150);ok(t in cap(),f'{t}: '+cap());sh('said');v('ok')
     pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');pg.wait_for_selector('[data-y=shav]');sh('list');pg.click('[data-y=shav]')
     for i in range(3):pg.wait_for_selector('.page');sh(f'learn{i}');nx()
-    pg.wait_for_selector('[data-v=ok]');sh('shul');v('ok');pg.wait_for_selector('[data-v=ten]');ok(not pg.query_selector('[data-v=bed]'),'bed before learning');sh('choose')
+    pg.wait_for_selector('[data-v=ok]');sh('shul');v('ok');pg.wait_for_timeout(300);ok_('chavruta');pg.wait_for_selector('[data-v=ten]');ok(not pg.query_selector('[data-v=bed]'),'bed before learning');sh('choose')
     v('ten');sh('shabbat');nx();pg.wait_for_selector('.ten');sh('ten');tap('Put up a mezuzah');ok('isn’t one of the ten' in cap(),'wrong: '+cap());sh('notten');tap('Honour your father and mother');sh('found');nx();pg.wait_for_timeout(200);tap('Don’t steal');nx();ok_('morning')
     pg.wait_for_selector('[data-v=bed]');sh('later');v('avot');sh('avot');nx();pg.wait_for_selector('.chn');tap('The prophets');ok('Not yet' in cap(),'order: '+cap());sh('chain')
     for t in('Yehoshua','The elders','The prophets','The Great Assembly'):tap(t)
     sh('chained');nx();ok_('ever since');ruth();pg.wait_for_timeout(1200);sh('dawn');ok('all night' in cap(),'dawn: '+cap());v('ok');pg.wait_for_selector('#panel [data-b]');sh('end');ok('until the morning' in pg.inner_text('#panel'),'end')
-    pg.click('#panel [data-a]');v('ok');ruth();v('bed');pg.wait_for_selector('#panel [data-b]');sh('bed');ok('home to bed' in pg.inner_text('#panel'),'bed end');pg.click('#panel [data-b]');pg.wait_for_timeout(500);pg.close();return E
+    pg.click('#panel [data-a]');v('ok');pg.wait_for_timeout(300);v('ok');ruth();v('bed');pg.wait_for_selector('#panel [data-b]');sh('bed');ok('home to bed' in pg.inner_text('#panel'),'bed end');pg.click('#panel [data-b]');pg.wait_for_timeout(500);pg.close();return E
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome');E=[]
     for a in sys.argv[1:] or['m,390,780','w,320,568']:

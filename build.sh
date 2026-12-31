@@ -1,7 +1,7 @@
 python3 - <<'P'
 import json,base64,os,re
 m=json.load(open('art/meta.json'))
-old={'shul','shul_w'}  # paintings no longer in the game, still in art/
+old={'shul','shul_w','shul2'}  # paintings no longer in the game, still in art/
 im={f[:-5]:base64.b64encode(open('art/'+f,'rb').read()).decode() for f in sorted(os.listdir('art')) if f.endswith('.webp') and f[:-5] not in old and not f.endswith(('_g.webp','_p.webp'))}  # the game colours the clothes itself (src/items/clothes.js)
 vo={f[:-4]:base64.b64encode(open('audio/'+f,'rb').read()).decode() for f in sorted(os.listdir('audio')) if f.endswith('.mp3')}  # recordings, credited in audio/README.md
 js=''.join(open('src/'+f).read()+'\n' for f in ['art.js','rig.js','content.js','game.js']+['items/'+f for f in sorted(os.listdir('src/items')) if f.endswith('.js')])
@@ -10,6 +10,6 @@ d=[k for k,n in collections.Counter(re.findall(r'^(?:async )?function (\w+)',js,
 if d:raise SystemExit('Two functions share a name: '+', '.join(d))
 pre="const META="+json.dumps(m)+";\n/* the paintings, turned into picture links once so each is decoded only once */\nconst IMG={};for(const [k,b] of Object.entries(window.PAINT)){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);IMG[k]=URL.createObjectURL(new Blob([u],{type:'image/webp'}))}window.PAINT=null;\nconst VOX={};for(const [k,b] of Object.entries(window.VOX64)){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);VOX[k]=URL.createObjectURL(new Blob([u],{type:'audio/mpeg'}))}window.VOX64=null;\n"
 open('/tmp/chk.js','w').write('{\n'+pre+js+'}\n')
-open('index.html','w').write(open('src/head.html').read()+'<script>window.PAINT='+json.dumps(im)+';window.VOX64='+json.dumps(vo)+'</script>\n<script>\n{\n'+pre+js+'}\n</script>\n</body>\n</html>\n')
+open('index.html','w').write(open('src/head.html').read().replace('/*FONTS*/',open('src/fonts.css').read(),1)+'<script>window.PAINT='+json.dumps(im)+';window.VOX64='+json.dumps(vo)+'</script>\n<script>\n{\n'+pre+js+'}\n</script>\n</body>\n</html>\n')
 P
 [ $? = 0 ] && node --check /tmp/chk.js && ls -la index.html
