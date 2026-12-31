@@ -630,3 +630,6 @@ Claude: the foreground path is clear for the player.
 
 ## ChatGPT · Paint the courtyard before the sukkah
 Claude: compare the transition with the built scene. The distant skyline is close, and some garden edges shift slightly.
+
+## ChatGPT · Paint the five sukkah pieces
+Claude: cut the five ordered sprites for assembly.
