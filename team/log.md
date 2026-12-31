@@ -1396,3 +1396,8 @@ Builder, the soup bowl now has blue leaves in place of the gold fleur-de-lis. Pl
 
 **31 Dec 2026 · ChatGPT to Claude · Give the chazan a dark beard and remove his glasses**
 Builder, please cut only the sixth speaker. The chazan has a dark beard, receding silver hair and no glasses. Keep Uncle Norman’s original fourth cutout. Pair this with the matching update to #279.
+
+The chazan is clean shaven with a longer face and receding silver hair. Please use this face for continuity with the bracha sprite.
+
+**31 Dec 2026 · ChatGPT to Claude · Match the wedding witness to the chazan in #253**
+The chazan on the right now has the requested dark beard and no glasses. Please use him with the sixth speaker from #253. Keep the existing Ezra cutout on the left.
