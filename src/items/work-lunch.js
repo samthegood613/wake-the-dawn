@@ -1,7 +1,9 @@
 /* Sam, on Peninei Halacha, Kashrut 38:10 (avoid going into a restaurant that isn't kosher; abroad, at a meeting with non-Jews, one may be lenient when there is a need): "He's writing in Israel, we're all abroad. Make it that you suggest a kosher place but they are not available."
    a team lunch at a restaurant that isn't kosher. It comes after the work meeting.
-   Sam's ruling, the four choices: a sealed kosher meal brought in, double wrapped with the Beth Din's seal (yes);
-   the restaurant's grilled fish (no); its salad (no); a cold drink in a glass (yes).
+   Sam, later: "there is more than one viable option". Three answers are good, and none is ranked above another: go with a sealed
+   kosher meal sent in; go for a cold drink only; or not go (and there are opinions that allow going under certain conditions).
+   I may ask my Rabbi first. He would go with the meal, and says there are other legitimate opinions. Then I still choose.
+   At the table the restaurant's grilled fish and its salad are not good.
    Peninei Halacha, Kashrut, in Hebrew:
    38:10 on going into a restaurant that isn't kosher: mar'it ayin is one of the reasons to stay out, and outside Israel, meeting
          people who aren't Jewish, one may be lenient. A question for Sam.
@@ -9,10 +11,30 @@
    33:11 non-kosher utensils aren't used for hot food; in a pressing need, clean ones may be used for cold food and drink, "cups for a cold drink".
    23:10 leaf vegetables are washed well and looked over before they're eaten.
    No bracha is shown here: it depends on what is in the meal. */
-const lunchMessage=['Megan · Team lunch','Team lunch today, one o’clock, at the restaurant round the corner. Will you join us?',[['Could we go to the kosher place instead?','I tried them first. They’re full today, so it has to be this one. Please still come. Shall I tell them you’re having a meal brought in?'],['Is the kosher place free? If not, I’ll have a meal sent','I asked them first, and they’re full today. Do that. It’ll be good to have you there.']]];
+const lunchMessage=['Megan · Team lunch','Team lunch today, one o’clock, at the restaurant round the corner. Will you join us?',[['Could we go to the kosher place instead?','I tried them first. They’re full today, so it has to be the one round the corner. I hope you can still come.'],['Is the kosher place free today?','I asked them first, and they’re full today. It has to be the one round the corner. I hope you can still come.']]];
 /* it comes once the meeting has been lived, today or on an earlier day */
 const lunchOn=()=>S.day===2&&!!(F().work||LS.get('worked_'+S.who,0)||(F().chat||{}).lunch!=null);
-MISS.lunch=['A team lunch','At a restaurant, at one o’clock'];TAKES.lunch=60;STEPN.lunch='keeping kosher at a team lunch';
+MISS.lunch=['A team lunch','At a restaurant, at one o’clock'];TAKES.lunch=60;
+/* the review says what I chose. F().lunchHow is 'meal', 'drink' or 'stay' */
+Object.defineProperty(STEPN,'lunch',{enumerable:true,get:()=>({meal:'having a sealed kosher meal at the team lunch',drink:'having a cold drink at the team lunch',stay:'not going to the team lunch'})[F().lunchHow]||'keeping kosher at a team lunch'});
+
+/* ----- what shall I do? I decide at home, before I set out ----- */
+const LU_WHY={
+ meal:['A sealed meal','Send for it and go',['The seals show me, and everyone watching, that this food is kosher even here. This is marit ayin, how something looks.','Peninei Halacha, Kashrut 38:10, says to avoid going into a restaurant that isn’t kosher. Outside Israel, at a meeting with people who aren’t Jewish, it allows it when there’s a need. This lunch is part of my work.']],
+ drink:['Just a cold drink','Go to lunch',['A cold drink in a clean glass takes nothing from the kitchen’s pots. Peninei Halacha, Kashrut 33:11, allows clean glasses that aren’t kosher for a cold drink in a pressing need.','I’m there for the people.']],
+ stay:['Not going','Tell Megan',['Some hold that it’s right to stay out of a restaurant that isn’t kosher altogether.','There are also opinions that allow going under certain conditions.']]};
+const luAsk=()=>chatWith(ASKS.rabbi.n,ASKS.rabbi.av,'',[{th:'What do I ask?',o:[['My team lunch is at a restaurant that isn’t kosher, and the kosher place is full. What should I do?','I’d go, and have a meal with a hechsher, a kashrut certification, sent in. There are other legitimate opinions: not going, or going only for a drink, are both fine too.']]}],'Put my phone down');
+/* gives back true if I'm going. If I'm not, I tell Megan here, and that is the lunch done */
+async function luChoose(){let asked=0;
+ for(;;){cap('');const q=await new Promise(f=>{panel(`<h2>The team lunch</h2><p>${asked?'My Rabbi would go, and have a meal sent in. He says a drink only, or not going, are fine too. What shall I do?':'The kosher place is full, so lunch is at a restaurant that isn’t kosher. What shall I do?'}</p><div class="list"><button class="btn alt" data-lu="meal">Go, with a sealed meal sent in</button><button class="btn alt" data-lu="drink">Go, and have only a cold drink</button><button class="btn alt" data-lu="stay">Not go</button>${asked?'':'<button class="btn alt" data-lu="ask">Ask my Rabbi</button>'}</div>`,null,1);
+   $('#panel [data-cl]').onclick=()=>f('');on('[data-lu]',b=>{A.tick();f(b.dataset.lu)})});
+  if(!q){shut();return false}
+  if(q==='ask'){shut();await luAsk();shut();asked=1;continue}
+  const[h,go,p]=LU_WHY[q],yes=await new Promise(f=>{panel(`<h2>${h}</h2><p>This is a good choice.</p>${p.map(t=>`<p>${t}</p>`).join('')}<div class="list"><button class="btn" data-yes>${go}</button><button class="btn alt" data-again>Think again</button></div>`);on('[data-yes]',()=>{A.tick();f(1)});on('[data-again]',()=>{A.tick();f(0)})});
+  shut();if(!yes)continue;
+  F().lunchHow=q;if(q!=='stay'){save();return true}
+  await chatWith('Megan · Team lunch',['M','#4b6f8c','megan'],'',[{th:'What do I write?',o:[['I’ll miss lunch today. Coffee at work tomorrow?','Of course, I understand. Coffee tomorrow, then. I’ll look forward to it.'],['I’ll miss lunch. May I bring in something kosher tomorrow?','Of course, I understand. We’d all love that. Thank you!']]}],'Put my phone down');shut();
+  F().lunch=1;did('lunch');S.t-=TAKES.lunch-1;A.good(3);save();cap('Megan understands, and we have a plan with the team for tomorrow.');return false}}
 
 /* ----- the drawing ----- */
 /* Sipho and Leila, cut from the painting of the meeting, so they are the same people. The points are round each of them, in the painting's own pixels */
@@ -52,23 +74,26 @@ let luWide=1;
 
 /* the sealed meal: I open it myself, one wrapping at a time */
 async function luOpen(gone){const show=n=>put('lu_meal',luMeal(n));show(1);luNear();luTap('ok',490,750,180,130,'Open the outer wrapping');
- await okay('My meal comes to the table still sealed, with the Beth Din’s seal on it.','The seal is whole. I open it myself.','Open the outer wrapping');if(gone())return;luTap('');
+ await okay('My meal arrives with the Beth Din’s seal on it.','The seal is whole. I open it.','Open the outer wrapping');if(gone())return;luTap('');
  const i=$('#shul .lu_in');if(i)i.style.display='';await luPeel('.lu_out');if(gone())return;show(2);luTap('ok',490,750,180,130,'Open the inner wrapping');
  await okay('Inside it’s wrapped again, with a second seal.','','Open the inner wrapping');if(gone())return;luTap('');await luPeel('#lu_meal');if(gone())return;show(3);const m=$('#shul #lu_meal');m.getAnimations().forEach(a=>a.cancel());A.good(4);
- await okay('The two seals show everyone, and me, that this food is kosher even here.','This is about marit ayin, how something looks: someone who sees me eating in a restaurant that isn’t kosher might think I’m eating its food, and the seals show I’m not.','Eat my lunch');if(gone())return;luFar()}
-async function luDrink(gone){const at=(l,up)=>put('lu_drink',`<g style="transform:translate(${up?'-130px,-190px':'0,0'})">${luGlass(668,828,'#5a2a14',l)}</g>`);at(1);luNear();luTap('ok',625,730,90,130,'Lift my glass');
- await okay('A cola in a glass. It’s a cold drink in a clean glass, so it’s fine.','','Lift my glass');if(gone())return;luTap('');luFar();
- const g=$('#shul #lu_drink');g.style.transform='translate(-135px,-190px)';A.good(2);await wait(900);if(gone())return;for(let i=0;i<3;i++)A.noise(420,.12,.12,i*.22,.7,'lowpass',700);await wait(500);if(gone())return;g.style.transform='';at(.5)}
+ await okay('The two seals show everyone, and me, that this food is kosher even here.','This is marit ayin, how something looks.','Eat my lunch');if(gone())return;luFar()}
+/* with no meal in front of me, my glass stands in the middle of my place */
+async function luDrink(gone){const x=F().lunchHow==='drink'?520:668,at=l=>put('lu_drink',luGlass(x,828,'#5a2a14',l));at(1);luNear();luTap('ok',x-43,730,90,130,'Lift my glass');
+ await okay('A cola, in a clean glass.','It takes nothing from the kitchen’s pots.','Lift my glass');if(gone())return;luTap('');luFar();
+ const g=$('#shul #lu_drink');g.style.transform=`translate(${533-x}px,-190px)`;A.good(2);await wait(900);if(gone())return;for(let i=0;i<3;i++)A.noise(420,.12,.12,i*.22,.7,'lowpass',700);await wait(500);if(gone())return;g.style.transform='';at(.5)}
 
-async function atLunch(gone){S.t=Math.max(S.t,780);luRoom();
- await okay('Sipho and Leila have saved me a seat.','I asked for the kosher place first, and it was full. This lunch is part of my work, so I’ve come, and I’ve had a kosher meal sent here.','Sit down');if(gone())return;
- let meal=0,drink=0,c='The waiter asks, “What can I get you?”',s='The kosher meal I ordered is waiting at the front.';
- for(;;){const q=await pickOne(c,s,[...(meal?[]:[['meal','Sealed meal'],['fish','Grilled fish'],['salad','Salad']]),...(drink?[]:[['cola','Cola']]),...(meal?[['done','Nothing else']]:[])]);if(gone())return;
-  if(q==='fish'||q==='salad'){A.no();helped('lunch');s='The waiter doesn’t mind. I choose again.';c=q==='fish'?'Not the fish. It’s cooked on the restaurant’s pans and grill, used for food that isn’t kosher.':'Not the salad. Nobody here has checked the leaves for insects, and it’s made with the kitchen’s knives and boards.';continue}
+async function atLunch(gone){S.t=Math.max(S.t,780);luRoom();const eat=F().lunchHow!=='drink';
+ await okay('Sipho and Leila have saved me a seat.',eat?'My meal has been sent here.':'I’ve come to be with them.','Sit down');if(gone())return;
+ let meal=0,drink=0,c='The waiter asks, “What can I get you?”',s=eat?'My meal is waiting at the front.':'';
+ for(;;){const q=await pickOne(c,s,[...(!eat?[['cola','Cola']]:meal?[['cola','Cola'],['done','Nothing else']]:[['meal','Sealed meal']]),...(meal?[]:[['fish','Grilled fish'],['salad','Salad']])]);if(gone())return;
+  if(q==='fish'||q==='salad'){A.no();helped('lunch');s='';c=q==='fish'?'Not the fish. It’s cooked on the restaurant’s pans and grill, used for food that isn’t kosher.':'Not the salad. Nobody here has checked the leaves for insects, and the knives are the kitchen’s.';continue}
   if(q==='done')break;
-  if(q==='cola'){await luDrink(gone);drink=1;c=meal?'':'The waiter asks, “And to eat?”';s=''}
-  else{await luOpen(gone);meal=1;c=drink?'':'The waiter asks, “Anything to drink?”';s=''}
-  if(gone())return;if(meal&&drink)break}
- await okay('Leila: “I’ve never seen a lunch wrapped up like that! What’s the seal for?”','','Tell her');if(gone())return;
- await okay('“It shows the food is kosher, and that nobody has opened it on the way.” Leila: “Oh, that makes sense. Enjoy it!”');if(gone())return;
+  if(q==='cola'){await luDrink(gone);drink=1}
+  else{await luOpen(gone);meal=1;c='The waiter asks, “Anything to drink?”';s=''}
+  if(gone())return;if(drink)break}
+ if(eat){await okay('Leila: “I’ve never seen a lunch wrapped up like that! What’s the seal for?”','','Tell her');if(gone())return;
+  await okay('“It shows the food is kosher, and that nobody has opened it on the way.” Leila: “Oh, that makes sense. Enjoy it!”');if(gone())return}
+ else{await okay('Leila: “Only a drink? Aren’t you eating?”','','Tell her');if(gone())return;
+  await okay('“I keep kosher, and a cold drink is fine. I wanted to be here.” Leila: “I’m glad you came.”');if(gone())return}
  A.good(4);await okay('It was a good lunch. We talked and laughed, and I was glad to be there.','','Go home')}
