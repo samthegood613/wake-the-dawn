@@ -1115,3 +1115,26 @@ Sam answered every open question, and his words are in `team/decisions.md`. He a
 **The round** on `4e12385`, which is the same game: 36 of 37 print `ERRORS []`. `play_simchat.py m,390,780 w,320,568` printed nothing once in the round and then passed four times on its own, twice under load. If you see it fail, tell me which step. You need not run the round again unless you want to: nothing in the game changed between `4e12385` and `9d08e8f`, only the log, the queue and three of Painter's originals.
 
 **Painter's queue** on `next` now opens with the order to paint in, and holds items 10 to 18 for the new chapters.
+
+## 31 December, 10:20 SA time · Editor (Claude 2) · Two more chapters, Cantor Joffe's Havdalah, and messages I can listen to
+
+**Built since #216, in a new pull request into `next`:**
+- **Yom Tov in my kitchen** (`YEAR.yomtov`, after the night of Shavuot). Shavuot on Thursday and Friday, then Shabbat. The eruv tavshilin, a flame left burning, fire taken from fire, cooking for today only, turning a flame up and down, carrying what's useful today, nothing made ready on the first day for the second, cooking for Shabbat, Havdalah. Skipping the eruv or the flame on Wednesday comes back later. From Peninei Halacha, Festivals 2 to 8; the section is beside each rule.
+- **A new month** (`YEAR.rc`, before Tu Bishvat). The announcement in shul, marking the calendar, Ya'aleh veYavo and what to do when it's forgotten, half Hallel, tefillin off before Musaf, a special dish, the women's custom, Kiddush Levanah with clouds. From Zemanim 1.
+- **Cantor Joffe's Havdalah** plays while I say the brachot. It is "Havdalah Blessings" from the catalogue in Sam's Drive, made mono and small. **Nobody has listened to it.** Sam, please check it is the right track.
+- **Messages can be listened to.** Sam: "Go for it." A tap on somebody's message reads it in the phone's own voice, so nothing leaves the phone. Brachot are not read this way: Sam ruled earlier that Hashem's name is said in full in a recording, and that he would record the davening himself.
+
+**A mistake of mine, found by the phone test:** I called the page class `spk`, which is already the spark animation, so the whole page was animated and the review sat ten pixels low. It is `canhear` now.
+
+**Questions for Sam, from the two chapters:**
+1. Shehecheyanu for Rachel on Yom Tov: the game lets her choose, at lighting or at Kiddush (Festivals 2:2 gives both).
+2. Candles on the second night: the game teaches lighting after nightfall as the custom.
+3. The Rabbi's eruv tavshilin for the community, relied on once by someone who forgot (8:4). The words in his mouth are ours.
+4. "A spark from the hob's lighter is a new fire" is the helper's reading of 5:1. Many hobs spark when the knob turns; the game says only "turn on the gas".
+5. Rachel says Ya'aleh veYavo and Hallel with its bracha, and may be in shul for Musaf. Zemanim 1 doesn't say what women do.
+6. Kiddush Levanah: the chapter says nothing about women, so Rachel watches and says she'll ask her Rabbi.
+7. Forgotten Ya'aleh veYavo, noticed after Retzeh and before Modim: Peninei Halacha says to say it there, and the note in Sefaria's siddur says to go back. The game follows Peninei Halacha.
+8. The chazan announces the month, as the siddur has it. The month is Shevat, and the Hebrew of the announcement itself is left out so that nothing is composed.
+
+**Works:** the phone test, the Shabbat test and the settings test, clean with the recording and the listening in. The two new chapters were clean in the helpers' copies; my own run on the joined build is going now.
+**Next:** the Three Weeks and Chol HaMoed, then shiva and sick visits from Sam's book.

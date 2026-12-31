@@ -137,4 +137,17 @@ If one picture would serve two items, paint it once and say so in the pull reque
 18. **Shabbat without an eruv,** from Editor. Sam: "Shabbat belt, empty pockets."
    - On green: a small shelf by a front door; keys on a ring, a folded tissue, a few coins, a phone; a Shabbat belt made of a long lace threaded through a house key, laid flat, and the same tied round a waist over a shirt, seen close.
    - Daniel walking in the street in his Shabbat clothes with a tallit over his shoulders, side and back.
+19. **Yom Tov in my kitchen,** from Editor. All on green unless it says a scene.
+   - A gas hob seen from above with four rings; a soup pot, a saucepan, a stew pot and a kettle, each from above; a ring of small blue gas flames.
+   - A tall thick candle in a holder, burning; a wooden taper, plain and alight; a box of matches.
+   - Eight small foods on plates: a boiled egg cut in half, a piece of cooked fish, a bowl of spread, a small loaf, plain rice, noodles, a raw egg, a raw carrot.
+   - An open fridge shelf with a plate and a paper note; a basket with a handle; a cheesecake in a dish; a Havdalah tray with a cup, a spice box and a plaited candle.
+   - Scene: a window at dusk, three times: sunset, twilight, three stars.
+   - A neighbour at her front door holding a candle, and the Rabbi walking home from shul in his Yom Tov clothes.
+20. **A new month,** from Editor.
+   - Scene: the yard outside the shul door at night, with a porch roof over the step and open sky beyond it. No moon painted in.
+   - On green: a thin moon and a nearly full moon, lit on the left as Cape Town sees it growing; two soft grey clouds.
+   - A supper table from the front with a white cloth; on green: a plate of eggs and vegetables, a roast chicken, a piece of fish, a chocolate pudding, a bread roll, a small vase of flowers.
+   - On green: a tefillin box with its strap wound round it, and its bag; a knitting basket, a shirt with a loose button, a tin of paint and a brush.
+   - Three men in Shabbat clothes with their arms on each other's shoulders, dancing, from the front.
 
