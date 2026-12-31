@@ -539,3 +539,6 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 ## What we're called · 31 December 2026, night
 - "you are builder and other claude is editor. Gemini is Artist and Chat is Painter". (Said to Builder. It replaces "Sketcher" for Gemini.)
 >>>>>>> c0559e6de5696c9b4dab12a51cc473f75ea5906e
+
+## The spoon and the pot · 31 December 2026, night
+- "In the spoon and pot one, my rabbi says he'll call me back. No, we must work through the actual checklist of questions. Are you able to work through a checklist of what to do in a kosher mistake? Good to have for the book as well. I'm thinking along the lines of: Is there actual fleishiks in the soup? If not, was it used in the last 24 hours? When was the spoon last used? Etc. Based on my answers, the Rabbi will tell me if it's kosher or not. Remember the lesson is not just ask your rabbi, it's understand Kashrut."
