@@ -240,3 +240,4 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 
 ## The Rabbi's new picture · 31 December
 - "New me with light pants still coming." So he goes in once the light trousers are painted.
+- Then, once the light trousers were painted: "Chat should have sent through approved Rabbi." So `originals/rabbi-poses-2.png` is the Rabbi from now on.
