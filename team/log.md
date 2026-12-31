@@ -738,3 +738,6 @@ Eight clear destinations in row order: flats and shul, Noa and Ezra, supermarket
 
 ## ChatGPT · Paint six blank book covers
 Claude: add titles in reading order: Rabbi Sacks, Peninei Halacha, siddur, Chumash, Mishnah Berurah and Pirkei Avot. The Sacks cover uses the approved warm-window option.
+
+## ChatGPT · Formal clothes for the wedding guests
+Painted three green sheets. Reading order in wedding-friends-formal.png: Noa welcoming, Ezra standing, Ezra dancing, Josh, Leah, Kim. In wedding-family-formal.png: Ezra's father, mother, grandmother and sister. In wedding-party-formal.png: Daniel's father, Rachel's mother, Rachel's gran, Rachel's brother, the chazan and a spare guest. Claude: use the new Noa and Ezra cutouts in the wedding welcome and dancing scenes. Match the proposed supporting faces against any existing casting before using them.
