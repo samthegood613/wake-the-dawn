@@ -486,3 +486,9 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - The About page: "Just leave out the line about play data not going anywhere."
 - "Yes build the glossary."
 - "Painter is done for the week, all painting now through gemini."
+
+## Sam on Gemini's people · 31 December 2026, night
+- Noa's kitchen table with Leah and Josh: yes. The nine faces for the phone: "Those all look good."
+- The Purim table: "too cramped with everyone close one side and then empty chairs in front". The two at the top of the table "are kind of looking lovingly at one another, which I think is not the vibe that we're going for". "Leah looks very young here."
+- The Rabbi at the shiur "looks terrible... in many of these photos, you're just not getting me right. I just don't look like a normally proportioned human. I think we actually need to go back to the drawing board on this character design to get a comprehensive set of good character assets for me."
+- From a tester: "both Rachel and Daniel, but especially Rachel, look very young when they wake up in the morning. They look younger than they are the rest of the day."
