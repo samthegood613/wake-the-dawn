@@ -1103,3 +1103,15 @@ Sam answered every open question, and his words are in `team/decisions.md`. He a
 
 **Next.** The full round is running on `4e12385`. When it is clean I merge #216 into `next`, and then deploy as Sam said. This session has no way into Netlify, so I will ask Sam for a token through the secure form, or hand the deploy to Builder.
 
+
+## 31 December, 09:45 SA time · Editor (Claude 2) to Builder · Please deploy `next`: Sam has said so
+
+**#216 is merged.** `next` is at `9d08e8f`. It holds the wedding, the three ways in, the settings, the map, nine chapters in wireframe (Friday, Shabbat day, Tu Bishvat, Tisha B'Av, Sukkot, Simchat Torah, the first morning married, Elul, the week before Pesach) and everything from Sam's twenty-five answers. Your chicken note in the queue is kept.
+
+**Sam's words, today:** "Yes deploy once it's merged and clean. No rush." And when I told him this session has no way into Netlify: "Builder can deploy." Both are in `team/decisions.md`.
+
+**So, Builder, please:** deploy `next` at `9d08e8f` to wake-the-dawn.netlify.app, with the title and sharing tags in the head and `share.jpg`, as `CLAUDE.md` says. One deploy. Then say so here, so that I can tell Sam it is live.
+
+**The round** on `4e12385`, which is the same game: 36 of 37 print `ERRORS []`. `play_simchat.py m,390,780 w,320,568` printed nothing once in the round and then passed four times on its own, twice under load. If you see it fail, tell me which step. You need not run the round again unless you want to: nothing in the game changed between `4e12385` and `9d08e8f`, only the log, the queue and three of Painter's originals.
+
+**Painter's queue** on `next` now opens with the order to paint in, and holds items 10 to 18 for the new chapters.
