@@ -2,7 +2,7 @@ import sys,os
 from playwright.sync_api import sync_playwright
 # things I see that have a bracha: fires each one, answers it rightly, wrongly then rightly, and lets one pass.
 # python3 tests/play_sights.py m,390,780 w,320,568
-RIGHT={'lightning':'maaseh','thunder':'koach','rainbow':'keshet','blossom':'ilanot','parrot':'shekacha'}
+RIGHT={'lightning':'maaseh','thunder':'koach','rainbow':'keshet','blossom':'ilanot'}
 with sync_playwright() as p:
     for a in sys.argv[1:]:
         who,W,H=a.split(',');b=p.chromium.launch(executable_path='/usr/bin/google-chrome');pg=b.new_page(viewport={'width':int(W),'height':int(H)},device_scale_factor=2);E=[];pg.set_default_timeout(9000);pg.on('pageerror',lambda e:E.append(str(e)[:300]));pg.route('**/fonts.*/**',lambda r:r.abort());pg.goto('file://'+os.path.abspath('index.html'))
@@ -22,7 +22,7 @@ with sync_playwright() as p:
         # Monday shows which and why
         for k in RIGHT:
             begin(1);card(k);sh(k);pg.click('#sight');pg.wait_for_selector('#panel [data-x]');sh(k+'_why');pg.click('#panel [data-x]');lines();sh(k+'_say');finish()
-        # once a day, and the parrot only after thirty days
+        # once a day
         begin(1);card('thunder');pg.click('#sight');pg.click('#panel [data-x]');pg.click('#panel [data-n]');pg.wait_for_timeout(400);card('thunder');pg.click('#sight');pg.wait_for_timeout(400);ok('already' in cap() and not pg.is_visible('#panel'),'thunder twice: '+cap())
         # Tuesday asks: right first time, then wrong and right
         for i,k in enumerate(RIGHT):

@@ -5,14 +5,16 @@
    Only the story writes there. With nothing to remember she talks about her own week, and nobody is told off.
    Halachah: only Peninei Halakha, noted beside each rule as book and chapter:section.
    Kashrut 11 is challah and Tefila 24 and 17 are Mincha (ph.yhb.org.il/en). Meat and milk is Kashrut 26, read in the Hebrew (ph.yhb.org.il/17-26-SS).
-   The cheesecake's bracha is Berakhot 8:3 and 9:5, Hebrew. The Hebrew of the prayers is the siddur's (Sefaria, Psalms 84:5, 51:17, Deuteronomy 32:3) */
+   The cheesecake's bracha is Berakhot 8:3 and 9:5, Hebrew; it has a thin base, and Borei Nefashot follows it, with nothing for tea that is sipped (Sam, 31 December). The Hebrew of the prayers is the siddur's (Sefaria, Psalms 84:5, 51:17, Deuteronomy 32:3) */
 
 /* ---- the numbers a custom could change, for Sam ---- */
-const TN_WAIT=6,            /* hours after meat before milk: the most widespread custom (Kashrut 26:2), counted in full (26:3). Some wait 3, some 1 */
+/* hours after meat before milk. Sam, 31 December: "My family custom is to wait 3 hours, 5 hours, or 6 hours", and the player chooses. All three are right.
+   It is asked once and kept in dawn_wait_<who>. Counted in full (Kashrut 26:3) */
+const TN_CUSTOMS=[3,5,6],
  TN_NOBRACHA=1.25,          /* kg of white flour: from here challah is taken, without a bracha (Kashrut 11:6, table) */
  TN_BRACHA=1.55,            /* kg of white flour: from here it is taken with a bracha (Kashrut 11:6, table) */
  TN_NUSACH=['לְהַפְרִישׁ חַלָּה מִן הָעִסָּה','lehafrish challah min ha’issa','to separate challah from the dough.'], /* many Ashkenazim (Kashrut 11:5) */
- TN_LUNCH=[660,675,720,780],/* when I might have had my chicken: the first two are six hours ago by teatime, the last two are not */
+ TN_LUNCH={3:[720,780,870,885],5:[660,720,780,810],6:[660,675,720,780]},/* when I might have had my chicken, for each custom: after the first two I may have milk by teatime, after the last two I may not yet */
  TN_SUNSET=19*60+45;        /* sunset on this summer day in Cape Town */
 const tn_hm=t=>String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
 Object.assign(SAY,{
@@ -62,7 +64,7 @@ async function teaTime(){let drink='';const my=++run,gone=()=>my!==run,m=mem(),D
   /* ---- tea, the cheesecake and the clock, all on the table ---- */
   face=(x,y)=>{const a=(v,len,w)=>`<path d="M0 -90L${(len*Math.sin(v*Math.PI/180)).toFixed(1)} ${(-90-len*Math.cos(v*Math.PI/180)).toFixed(1)}" stroke="#2a1c22" stroke-width="${w}" stroke-linecap="round"/>`;
    return `<g transform="translate(${x} ${y})"><ellipse cy="4" rx="80" ry="13" fill="#3a2417" opacity=".25"/><g ${L}><path d="M-52 0l18 -26M52 0l-18 -26" stroke-width="12" fill="none"/><circle cy="-90" r="82" fill="#8a3f4a"/><circle cy="-90" r="66" fill="#fffaf0"/></g>${[...Array(12)].map((_,i)=>`<path d="M0 -150v${i%3?6:14}" stroke="#2a1c22" stroke-width="4" transform="rotate(${i*30} 0 -90)"/>`).join('')}${a((S.t%720)/2,34,9)}${a(S.t%60*6,52,6)}<circle cy="-90" r="7" fill="#2a1c22"/></g>`},
-  cake=(x,y)=>`<g transform="translate(${x} ${y})" ${L}><ellipse cy="24" rx="118" ry="30" fill="#fdf6e6"/><path d="M-78 -26v40q78 36 156 0v-40z" fill="#f6e3a8"/><ellipse cy="-26" rx="78" ry="28" fill="#d99a48"/><path d="M0 -26L62 -9M0 -26V2" fill="none"/></g>`,
+  cake=(x,y)=>`<g transform="translate(${x} ${y})" ${L}><ellipse cy="24" rx="118" ry="30" fill="#fdf6e6"/><path d="M-78 -26v40q78 36 156 0v-40z" fill="#f6e3a8"/><path d="M-78 6v8q78 36 156 0v-8q-78 36 -156 0z" fill="#b9793a"/><ellipse cy="-26" rx="78" ry="28" fill="#d99a48"/><path d="M0 -26L62 -9M0 -26V2" fill="none"/></g>`,
   milk=`<g transform="translate(450 1235)" ${L}><ellipse cy="2" rx="50" ry="10" fill="#3a2417" opacity=".25" stroke="none"/><path d="M-32 0q-18 -44 0 -76l-6 -16h60l20 -10l-10 30q18 32 0 72z" fill="#fff"/><path d="M-36 -68q-34 6 -26 32t28 20" fill="none"/></g>`,
   mugs=`<g transform="translate(500 690) scale(.61)">${pic('k_mug',0,0,150,135)}</g><g transform="translate(360 1010) scale(.9)">${pic('k_mug',0,0,150,135)}</g>`,
   /* the two paintings have their tables at different heights, so each thing has its place on each */
@@ -133,26 +135,35 @@ async function teaTime(){let drink='';const my=++run,gone=()=>my!==run,m=mem(),D
  await okay(burnt?'It goes on the floor of the oven by itself, not on a baking tray.':'I wrap it up nicely, and then it goes in the bin.','Now the rest of the dough can be baked and eaten.','Cover the dough to rise');if(gone())return;
 
  /* ================= 2. Meat and milk ================= */
- /* chicken is waited after like meat (Kashrut 26:2); six full hours by the clock (26:3) */
- const lunch=TN_LUNCH[Math.random()*TN_LUNCH.length|0],free=lunch+TN_WAIT*60;S.t=1040;A.cloth();
+ /* chicken is waited after like meat (Kashrut 26:2); my family's hours, counted in full by the clock (26:3) */
+ S.t=1040;A.cloth();
  /* someone there to remind me, so I may eat before Mincha (Tefila 24:6) */
- table(1,1);await okay('Noa: “While it rises: tea with milk? And I’ve made cheesecake.”',D?'“Eat something. I’ll remind you about Mincha.”':'It smells wonderful.','Look at the clock');if(gone())return;
- const had=`I had chicken for lunch, at ${tn_hm(lunch)}.`,HRS=[...new Set([1,3,TN_WAIT,6])];
- table(1,1);await ask(`${had} From when may I have milk?`,'',shuffle(HRS.map(h=>[String(lunch+h*60),'From '+tn_hm(lunch+h*60)])),String(free),Object.fromEntries(HRS.map(h=>[String(lunch+h*60),`Some families wait ${h===1?'one hour':h+' hours'} and keep to that. I wait ${TN_WAIT} full hours after meat, and chicken counts.`])));if(gone())return;
+ table(1,1);await okay('Noa: “While it rises: tea with milk? And I’ve made cheesecake.”',D?'“Eat something. I’ll remind you about Mincha.”':'It smells wonderful.','Think about lunch');if(gone())return;
+ /* first what we do at home: said once, kept, and said back the next time */
+ let fam=LS.get('wait_'+S.who,0);table(1,1);
+ if(TN_CUSTOMS.includes(fam))await okay(`In my family we wait ${fam} hours after meat before milk.`,'','Look at the clock');
+ else{fam=+await pickOne('In my family we wait…','How long after meat do we wait before milk?',TN_CUSTOMS.map(h=>[String(h),h+' hours']));if(!gone())LS.set('wait_'+S.who,fam)}
+ if(gone())return;
+ const L4=TN_LUNCH[fam],lunch=L4[Math.random()*L4.length|0],free=lunch+fam*60;
+ const had=`I had chicken for lunch, at ${tn_hm(lunch)}.`,HRS=[1,3,5,6];
+ table(1,1);await ask(`${had} From when may I have milk?`,`My family waits ${fam} hours.`,shuffle(HRS.map(h=>[String(lunch+h*60),'From '+tn_hm(lunch+h*60)])),String(free),Object.fromEntries(HRS.map(h=>[String(lunch+h*60),`Chicken counts as meat. I count ${fam} full hours from ${tn_hm(lunch)}.`])));if(gone())return;
  const may=S.t>=free,gap=S.t-lunch;
- await ask(`It’s ${clock()}. May I have milk now?`,had,[['yes','Yes, milk now'],['no','Not yet']],may?'yes':'no',may?{no:`It’s been more than ${TN_WAIT} hours since ${tn_hm(lunch)}. I may.`}:{yes:`It’s only been ${gap/60|0} hours and ${gap%60} minutes. I wait until ${tn_hm(free)}.`});if(gone())return;
+ await ask(`It’s ${clock()}. May I have milk now?`,had,[['yes','Yes, milk now'],['no','Not yet']],may?'yes':'no',may?{no:`It’s been more than ${fam} hours since ${tn_hm(lunch)}. I may.`}:{yes:`It’s only been ${gap/60|0} hours and ${gap%60} minutes. I wait until ${tn_hm(free)}.`});if(gone())return;
  if(!may){await okay('“Black for me, please. I had chicken at lunch.”',`Noa: “Then I’ll wrap your slice, for after ${tn_hm(free)}.”`,'Thank you');if(gone())return}
 
  /* tea, and the bracha before it */
  table(may,1);const t=await pickOne('Noa: “Which tea?”','',[['roo','Rooibos'],['mint','Mint from the garden']]);if(gone())return;drink=t;const same=m.tea===t;remember('tea',t);
- const served=()=>table(may,0,1,may&&t==='roo'?milk:'');
- served();A.pour();await okay((same?'Noa: “The same as last time.” ':'')+(t==='roo'?(may?'Noa pours the rooibos, with a splash of milk.':'Noa pours the rooibos, black. It smells like home.'):'Noa picks a few mint leaves and pours the water over them.'),may?'The cheesecake has no base and no flour, so its bracha is Shehakol too.':'','Say Shehakol');if(gone())return;
+ const served=(cake=may)=>table(cake,0,1,may&&t==='roo'?milk:'');
+ served();A.pour();await okay((same?'Noa: “The same as last time.” ':'')+(t==='roo'?(may?'Noa pours the rooibos, with a splash of milk.':'Noa pours the rooibos, black. It smells like home.'):'Noa picks a few mint leaves and pours the water over them.'),may?'The cheesecake has a thin base. Its bracha is Shehakol too.':'','Say Shehakol');if(gone())return;
  /* cheese is Shehakol (Berakhot 8:3); one bracha covers what else of its kind I have in mind (9:5). The cake is the food, so I hold it */
  await sayIt('shehakol');if(gone())return;
- served();if(may){await okay('I had the cake and my tea in mind together, so one Shehakol covers both.','','Enjoy them');if(gone())return}
+ /* afterwards Borei Nefashot for the cheesecake, and nothing more for tea that was sipped (Sam, 31 December) */
+ served();let eaten=0;if(may){await okay('I had the cake and my tea in mind together, so one Shehakol covers both.','','Enjoy them');if(gone())return;
+  eaten=1;cap('');table(0,0,1);await new Promise(f=>{after('my cheesecake',()=>{document.body.className='pan sh';f()});document.body.className='pan sh';shulFit()});if(gone())return;
+  table(0,0,1);await okay('I sipped my tea slowly, so nothing more is said for it.','','Go on');if(gone())return}
  /* what I say here is hers to use, when she has guests (team/designs/friday-evening.md) */
- served();const f=await under('Noa: “I’d love to have people here on a Friday evening, but I’ve never done it. What would you do first?”','',[['ask','Ask the people first'],['few','Start small, with three or four friends'],['food','Choose one thing you cook well']]);if(gone())return;remember('fri',f);
- served();await okay({ask:'“You’re right. I’ll ask them this week, before I change my mind.”',few:'“Three or four. I can do that. I have four chairs.”',food:'“My chicken soup. That’s settled, then.”'}[f],f==='few'?'“And you’re one of them.”':'“And you’re coming.”','Of course');if(gone())return;
+ served(may&&!eaten);const f=await under('Noa: “I’d love to have people here on a Friday evening, but I’ve never done it. What would you do first?”','',[['ask','Ask the people first'],['few','Start small, with three or four friends'],['food','Choose one thing you cook well']]);if(gone())return;remember('fri',f);
+ served(may&&!eaten);await okay({ask:'“You’re right. I’ll ask them this week, before I change my mind.”',few:'“Three or four. I can do that. I have four chairs.”',food:'“My chicken soup. That’s settled, then.”'}[f],f==='few'?'“And you’re one of them.”':'“And you’re coming.”','Of course');if(gone())return;
 
  /* ================= 3. Mincha, for Daniel ================= */
  if(D){

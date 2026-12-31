@@ -54,11 +54,11 @@ const tilt=async(on)=>{const t=$('#tbl');if(!t)return;t.style.transition=NO||mat
 /* three weeks before: Ezra invites me, I ask before I bring someone, and I invite Noa */
 async function invited(gone){S.t=1125;S.L=S.Ls=.35;easel(1200,800,560,roomPic('living'));$('#clk').textContent=clock();A.buzz();
  await okay('Pesach is in three weeks. There’s a message on my phone.','','Look at my phone');if(gone())return;cap('');
- await chatWith('Ezra',['E','#b07a2a'],'Will you come to us for seder? It’ll be my parents, my sister, my grandmother and me.',[
+ await chatWith('Ezra',['E','#b07a2a','ezra'],'Will you come to us for seder? It’ll be my parents, my sister, my grandmother and me.',[
   {th:'Choose a reply',o:[['Thank you, I’d love to!','Wonderful! I’ll tell my mother. She’ll be so happy.']]},
   {th:'Noa has just moved here. She may have nowhere to go.',o:[['I’ll bring Noa with me',0,'It’s their home, and they’re doing the cooking. I ask first.'],['May I invite my friend Noa too?','Of course! There’s always room. Please ask her.']]},
   {th:'I don’t want to come with empty hands.',o:[['I’ll bake a cake',0,'On Pesach the food and the kitchen need special care. I ask what would help.'],['What can we bring?','Only yourselves. But my mother loves flowers. Send them before Yom Tov!']]}],'Write to Noa');if(gone())return;
- await chatWith('Noa',['N','#5b7f56'],'',[
+ await chatWith('Noa',['N','#5b7f56','noa'],'',[
   {th:'How shall I invite her?',o:[['I’m going to a seder. You can come if you want',0,'I want her to know that she’s really welcome. I’ll ask her properly.'],['Would you come with me to seder at Ezra’s family? They’d love to have you.','I’d love to! I had nowhere to go this year. Thank you for thinking of me.']]},
   {th:'Choose a reply',o:[['They’re Sephardi, so some things will be new to me too','Then we’ll learn together. I can’t wait!']]}],'Put my phone away');if(gone())return;
  $('#fade').style.opacity=1;await wait(700);if(gone())return;$('#fade').style.opacity=0}

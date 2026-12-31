@@ -9,6 +9,14 @@
 YEAR.weeks={n:'The Three Weeks',s:'From 17 Tammuz to Tisha B’Av',b:'Peninei Halacha',src:'Zemanim 6 to 8',c:'#6b4a3a',own:1,p:[],go:threeWeeks};
 MONTHS.splice(MONTHS.findIndex(q=>q[2].includes('av')),0,['Tammuz and Av','three weeks',['weeks']]);
 
+/* ---- the times on the morning of 17 Tammuz, in minutes after midnight, for Sam ---- */
+const TW_DAWN=390,  /* daybreak, when the fast begins: about 06:30 in Cape Town in July */
+ TW_USUAL=420,      /* where my alarm stands on a winter morning: after daybreak */
+ tw_hm=t=>String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0'),
+ /* my alarm clock, standing on its two feet */
+ tw_alarmS=t=>{const hand=(a,l,w)=>`<line x1="60" y1="64" x2="${(60+l*Math.sin(a*6.2832)).toFixed(1)}" y2="${(64-l*Math.cos(a*6.2832)).toFixed(1)}" stroke="#2a1c22" stroke-width="${w}" stroke-linecap="round"/>`;
+  return`<svg viewBox="0 0 120 118" style="display:block;margin:0 auto;width:auto;height:min(108px,15vh)" aria-hidden="true"><g stroke="#3a2417" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M34 100l-10 14M86 100l10 14" fill="none"/><path d="M18 34q-4 -26 26 -22zM102 34q4 -26 -26 -22z" fill="#e2b04a"/><circle cx="60" cy="64" r="44" fill="#8a3f4a"/><circle cx="60" cy="64" r="35" fill="#fffaf0"/></g>${[...Array(12)].map((_,i)=>`<path d="M60 33v${i%3?3:7}" stroke="#2a1c22" stroke-width="2" transform="rotate(${i*30} 60 64)"/>`).join('')}${hand(t%720/720,18,5)}${hand(t%60/60,27,3)}<circle cx="60" cy="64" r="4" fill="#2a1c22"/></svg>`};
+
 /* ---- the drawings ---- */
 /* the wall of Jerusalem, whole or broken through */
 const tw_wallS=broken=>{let s='';for(let r=0;r<6;r++)for(let c=0;c<10;c++){const x=c*90-(r%2)*45,y=250+r*55;if(broken&&Math.abs(x+45-400)<(r<2?190-r*30:110-r*6))continue;s+=`<rect x="${x}" y="${y}" width="88" height="53" rx="8" fill="${(r+c)%3?'#d9bc86':'#c9a870'}" stroke="#4a3a2c" stroke-width="3"/>`}
@@ -42,7 +50,7 @@ const tw_drag=(e,drop)=>{const sv=$('#shul svg'),pt=v=>new DOMPoint(v.clientX,v.
  return()=>moved};
 THUMB.weeks=()=>`<svg viewBox="0 0 800 660" preserveAspectRatio="xMidYMid slice"><rect x="-200" y="-200" width="1200" height="1100" fill="#e8b878"/>${tw_wallS(1)}<rect x="-200" y="580" width="1200" height="300" fill="#8d6a4a"/></svg>`;
 
-function threeWeeks(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==='w',pal=W?'Noa':'Ezra',face=W?['N','#8c5a7a']:['E','#3f6f5a'],top=W?'top':'shirt',o={};let q;
+function threeWeeks(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==='w',pal=W?'Noa':'Ezra',face=W?['N','#8c5a7a','noa']:['E','#3f6f5a','ezra'],top=W?'top':'shirt',o={};let q;
  const L='stroke="#3a2417" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"',
   wrong=()=>{A.no();helped('weeks')},
   clk=()=>$('#clk').textContent=clock(),
@@ -72,7 +80,8 @@ function threeWeeks(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who=
   jersey=(x,y,c='#8a3f4a',s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-44 -80h30q14 18 28 0h30l48 52-24 26-20-18v104h-96v-104l-20 18-24-26z" fill="${c}" ${L}/><path d="M-48 46h96" ${L}/></g>`,
   shirt=(x,y,c,creased,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-42 -70h24l18 16 18-16h24l42 40-22 26-18-14v88h-88v-88l-18 14-22-26z" fill="${c}" ${L}/>${creased?'<path d="M-30 -20l24 14M8 6l26 -12M-26 30l30 8M-44 -50l16 8" fill="none" stroke="#6a625c" stroke-width="4" stroke-linecap="round"/>':'<path d="M0 -54v120" fill="none" stroke="#3a2417" stroke-width="2"/>'}</g>`;
 
- /* ================= 1. The night before 17 Tammuz: the Three Weeks begin now (8:1, note 1); water and food before dawn (7:4) ================= */
+ /* ================= 1. The night before 17 Tammuz: the Three Weeks begin now (8:1, note 1); water and food before dawn (7:4).
+    Sam, 31 December: I choose the night before whether to wake early. If I do, I set the alarm earlier myself, and I am told if it is too late ================= */
  S.L=S.Ls=1;NO=0;
  /* the bedside table, x 455 to 605. With hand set, the water and the rusk still wait on the tray, 240 to the left */
  const bedTable=()=>`<g ${L}><path d="M455 660h150v16h-150z" fill="#8a5c34"/><path d="M470 676v74M590 676v74" fill="none" stroke-width="9"/></g>`,
@@ -82,20 +91,29 @@ function threeWeeks(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who=
  await next(1290,()=>bedside(0,me(330,760,400)));if(gone())return;
  await okay('The night of the 17th of Tammuz. The Three Weeks begin tonight, and tomorrow is a fast.','The weeks end with Tisha B’Av. In them we remember how Jerusalem was lost.','Get ready for bed');if(gone())return;
  await until('weeks','When does tomorrow’s fast begin?','',[['now','Now, as the night begins'],['dawn','At daybreak'],['rise','When I get up']],'dawn',{now:'Tisha B’Av begins the evening before. This fast begins at daybreak, with the first light.',rise:'It goes by the sky and not by my alarm. It begins at daybreak, with the first light.'});if(gone())return;
- /* if I decide that I may, I put the water and the rusk by my bed myself */
- {bedside(1,'',1);const asked=pickOne('I might wake before daybreak. What do I decide before I sleep?','To eat if I wake, I put the water and the rusk by my bed.',[['yes','I may eat and drink if I wake early'],['no','Nothing. I’ll just sleep']]);
+ /* the alarm: earlier or later by a quarter of an hour, and then I set it. At daybreak or after is too late, and I set it again */
+ const setAlarm=()=>kept(()=>new Promise(f=>{let t=TW_USUAL,why='';const show=()=>{cap('I set my alarm.',`The fast begins at daybreak, at ${tw_hm(TW_DAWN)}.`);
+   panel(`${tw_alarmS(t)}<p role="status" aria-live="polite" style="text-align:center;margin:2px 0;font-size:26px;font-weight:700" id="twt">${tw_hm(t)}</p>${why?`<p class="soft" id="wt" role="status" style="margin:0 0 6px;text-align:center">${why}</p>`:''}<div class="two"><button class="btn alt" data-al="-15">Earlier</button><button class="btn alt" data-al="15">Later</button></div><button class="btn" data-set style="margin-top:8px">Set the alarm</button>`,0);sh();
+   on('[data-al]',b=>{t=Math.max(180,Math.min(480,t+ +b.dataset.al));why='';A.tick();show()});
+   on('[data-set]',()=>{if(t>=TW_DAWN){wrong();why=`That’s too late. The fast begins at ${tw_hm(TW_DAWN)}, so I’d have no time to eat. I choose an earlier time.`;return show()}A.good(2);$('#panel').innerHTML='';f(t)})};show()}));
+ q=await pickOne(`The fast begins at daybreak, at ${tw_hm(TW_DAWN)} tomorrow. Will I wake early to eat before it?`,`To eat then, I decide it before I go to sleep. My alarm is set for ${tw_hm(TW_USUAL)}.`,[['yes','Yes, I’ll wake early'],['no',`No, I’ll sleep until ${tw_hm(TW_USUAL)}`]]);if(gone())return;o.stip=q==='yes'?1:0;
+ if(o.stip){o.al=+await setAlarm();if(gone())return;
+  /* I put the water and the rusk by my bed myself */
+  bedside(1,'',1);const asked=pickOne(`My alarm is set for ${tw_hm(o.al)}. I put water and a rusk by my bed.`,`That gives me ${TW_DAWN-o.al} minutes to eat and drink before the fast.`,[['put','Put them by my bed',1]]);
   let left=2;
-  $$('#shul [data-thing]').forEach(e=>{const put=()=>{if(e.dataset.done)return;e.dataset.done=1;e.setAttribute('transform','translate(240 0)');e.onpointerdown=null;e.querySelector('circle').remove();A.tick();if(!--left)$('#panel [data-v=yes]').click()},
+  $$('#shul [data-thing]').forEach(e=>{const put=()=>{if(e.dataset.done)return;e.dataset.done=1;e.setAttribute('transform','translate(240 0)');e.onpointerdown=null;e.querySelector('circle').remove();A.tick();if(!--left)$('#panel [data-v=put]').click()},
    moved=tw_drag(e,p=>{if(Math.hypot(p.x-530,p.y-640)>130)return false;put();return true});
    e.onclick=()=>{if(!moved())put()};e.onkeydown=k=>k.key==='Enter'&&put()});
-  q=await asked}if(gone())return;o.stip=q==='yes'?1:0;
+  await asked;if(gone())return}
  bedside(o.stip,me(330,760,400));
- await okay(o.stip?'I say to myself that I may eat if I wake before the fast, and I set out water and a rusk.':'I switch off the light and go straight to sleep.','','Sleep');if(gone())return;
+ await okay(o.stip?'I say to myself that I may eat if I wake before the fast.':`I switch off the light and go to sleep. My alarm stays at ${tw_hm(TW_USUAL)}.`,'','Sleep');if(gone())return;
 
  /* what I decided comes back (7:4) */
- await next(330,()=>bedside(o.stip));if(gone())return;
- await until('weeks','I wake while it’s still dark, before daybreak. I’m thirsty and hungry. What may I have?','',[['both','Water and a rusk'],['water','Only water'],['none','Nothing at all']],o.stip?'both':'water',o.stip?{water:'I made up my mind last night that I might eat, so the rusk is allowed too, until daybreak.',none:'It isn’t daybreak yet, and I decided last night that I may.'}:{both:'I went to sleep without deciding that I might eat, so I don’t eat now. If I’m thirsty I may still drink.',none:'It isn’t daybreak yet. If I’m thirsty I may still drink.'});if(gone())return;
- A.glug();await okay(o.stip?'I drink my water, eat the rusk, and go back to sleep.':'I drink some water and go back to sleep. Another year I’ll decide before I lie down.','','Morning');if(gone())return;
+ if(o.stip){await next(o.al,()=>bedside(1));if(gone())return;A.buzz();
+  await until('weeks',`My alarm wakes me at ${tw_hm(o.al)}, while it’s still dark. I’m thirsty and hungry. What may I have?`,'',[['both','Water and a rusk'],['water','Only water'],['none','Nothing at all']],'both',{water:'I made up my mind last night that I might eat, so the rusk is allowed too, until daybreak.',none:'It isn’t daybreak yet, and I decided last night that I may.'});if(gone())return;
+  A.glug();await okay(`I drink my water and eat the rusk before ${tw_hm(TW_DAWN)}, and lie down again.`,'','Morning');if(gone())return}
+ else{await next(TW_USUAL,()=>room('bed','',me(330,760,400),440,540,500,500));if(gone())return;
+  await okay(`It’s ${tw_hm(TW_USUAL)}. The fast began at ${tw_hm(TW_DAWN)}, while I was asleep, so I don’t eat or drink now.`,'To eat before it, I had to decide last night. Without that, if I woke thirsty in the dark, I could still drink.','Get up');if(gone())return}
 
  /* ================= 2. 17 Tammuz: what it is for (6:3), what waits today (7:2, 7:5), Aneinu (7:10), when it ends (7:3) ================= */
  /* pick: the Temple, the stone and the Tablets can each be touched */
@@ -133,20 +151,20 @@ function threeWeeks(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who=
  /* ================= 4. Daniel: a haircut (8:10, 8:11). Rachel: a class (8:2) ================= */
  A.tone(880,.12,.08);
  if(!W){await okay('Another message. It’s Riaan, who cuts my hair, and I’m looking shaggy.','','Read it');if(gone())return;
-  cap('');await chatWith('Riaan',['R','#5a4a7a'],'I’ve had a cancellation on Thursday. Shall I put you in for a haircut?',[{th:'What do I write?',o:[
+  cap('');await chatWith('Riaan',['R','#5a4a7a','riaan'],'I’ve had a cancellation on Thursday. Shall I put you in for a haircut?',[{th:'What do I write?',o:[
    ['Yes please, I need it.','','Ashkenazim don’t cut their hair from 17 Tammuz until after Tisha B’Av. It waits.'],
    ['Just a quick tidy, then.','','A tidy is still a haircut. It waits until after Tisha B’Av.'],
    ['After Tisha B’Av, please.','No problem. I’ll save you a chair.']]}],'Put my phone down');if(gone())return;
   await okay('I’ll stay shaggy for a while. I can still comb my hair.','I may trim my moustache if it gets in the way of eating.','Go on');if(gone())return}
  else{await okay('Another message. It’s from the studio where I go on weekdays.','','Read it');if(gone())return;
-  cap('');await chatWith('The studio',['S','#5a4a7a'],'This week there’s a dance class and an exercise class. Which shall I put you down for?',[{th:'What do I write?',o:[
+  cap('');await chatWith('The studio',['S','#5a4a7a','studio'],'This week there’s a dance class and an exercise class. Which shall I put you down for?',[{th:'What do I write?',o:[
    ['The dance class.','','Dancing, and dance classes, wait until after Tisha B’Av.'],
    ['Exercise, with the music up loud!','','Exercise is fine until Av, but I ask for the music to be turned down.'],
    ['Exercise, please. Music down low?','Sure. We’ll turn it right down.']]}],'Put my phone down');if(gone())return;
   await okay('An exercise class is for my health and not a celebration. It’s fine until Rosh Chodesh Av.','','Go on');if(gone())return;
   /* Sam, 31 December: Rachel's haircut waits as Daniel's does (8:10) */
   A.tone(880,.12,.08);await okay('And one more. It’s Lerato, who cuts my hair.','','Read it');if(gone())return;
-  cap('');await chatWith('Lerato',['L','#5a4a7a'],'I’ve had a cancellation on Thursday. Shall I put you in for a cut?',[{th:'What do I write?',o:[
+  cap('');await chatWith('Lerato',['L','#5a4a7a','lerato'],'I’ve had a cancellation on Thursday. Shall I put you in for a cut?',[{th:'What do I write?',o:[
    ['Yes please, I need it.','','Ashkenazim don’t cut their hair from 17 Tammuz until after Tisha B’Av. It waits.'],
    ['Just a trim, then.','','A trim is still a haircut. It waits until after Tisha B’Av.'],
    ['After Tisha B’Av, please.','No problem. I’ll save you a chair.']]}],'Put my phone down');if(gone())return}

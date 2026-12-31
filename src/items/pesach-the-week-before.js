@@ -49,7 +49,7 @@ function beforePesach(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.wh
    on('[data-it]',b=>{const k=b.dataset.it;on1.has(k)?on1.delete(k):on1.add(k);b.setAttribute('aria-pressed',on1.has(k));A.tick();show()});on('[data-go]',()=>f([...on1].join(',')||'none'))})),
 
   /* ---- my phone ---- */
-  phone_=(body,btns)=>{cap('');panel(`<div class="dev"><div class="pscr">${bar()}<div class="app th"><div class="phd"><span class="av" style="background:${ASKS.rabbi.av[1]}">${ASKS.rabbi.av[0]}</span><b>${ASKS.rabbi.n}</b></div><div class="ms1">${body}${btns.map(([k,t],i)=>`<button class="btn${btns.length>1?' alt':''}" data-v="${k}" style="margin-top:8px;flex:none${btns.length>1?';background:#3a4a7a':''}">${t}</button>`).join('')}</div></div></div></div>`,0);document.body.className='pan sh';$('#panel .ms1').scrollTop=9999},
+  phone_=(body,btns)=>{cap('');panel(`<div class="dev"><div class="pscr">${bar()}<div class="app th"><div class="phd">${avDot(ASKS.rabbi.av)}<b>${ASKS.rabbi.n}</b></div><div class="ms1">${body}${btns.map(([k,t],i)=>`<button class="btn${btns.length>1?' alt':''}" data-v="${k}" style="margin-top:8px;flex:none${btns.length>1?';background:#3a4a7a':''}">${t}</button>`).join('')}</div></div></div></div>`,0);document.body.className='pan sh';$('#panel .ms1').scrollTop=9999},
   step_=(body,btns)=>kept(()=>new Promise(f=>{phone_(body,btns);on('[data-v]',b=>{A.tick();f(b.dataset.v)})})),
   bub=(t,me)=>`<p class="bub${me?' me':''}" style="flex:none">${t}</p>`;
 
