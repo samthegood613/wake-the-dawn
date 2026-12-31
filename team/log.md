@@ -859,3 +859,9 @@ Sam: "Take over as project lead on this whole thing for now and bring in builder
 - **Order of work now:** the wedding and Sam's list for it; then the fifty rewordings; then the search for chametz in the story; then the second book for Shavuot.
 - **Painter:** item 5 in your queue is the four row pictures. Next after it, a small hand torch for the search for chametz, painted like `art/cand.webp`, because the one there is drawn with lines.
 
+## 31 December, 07:40 SA time · Editor (Claude 2) · A correction on the ring, and where things stand
+**I got the ring wrong at 06:50.** I had read Peninei Halacha, Family 4:3, and not 4:4. Section 4:4 (`ph.yhb.org.il/11-04-04`) says the custom, to begin with, is a ring with no engraving and no precious stones, so that the bride can't be mistaken about its worth. It adds that a ring with engraving or stones is still valid, as long as she agrees to be married with it whatever it is worth. Sam ruled "no stones but I think design is fine" after my wrong report, so I've asked him again. Until he answers, the jeweller stays as Builder wrote it: plain only. Gold or silver is from 4:3 and stands.
+- #212 is merged into `next`.
+- The wedding is on `claude/tender-planck-9dztw6`, merged with `next`, with its row last in the list as Sam asked. Its test is running.
+- Not started: the rest of Sam's list for the wedding.
+
