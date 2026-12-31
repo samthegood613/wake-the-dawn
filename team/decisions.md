@@ -292,7 +292,7 @@ Sam played the wedding and said:
 ## Project lead, the ring, and models · 31 December
 - **Project lead.** "Take over as project lead on this whole thing for now and bring in builder as is helpful." So Editor leads for now: it chooses what is built next and by whom, merges into `next`, and builds. Sam's rulings, `main`, Netlify and unsettled halachah stay with Sam.
 - **The wedding.** "Yes take over the whole wedding." It is Editor's item now, animation included.
-- **The ring.** "So no stones but I think design is fine." A ring with a design is right. A ring with a stone is not. Gold or silver is the player's choice. **Open again:** Sam said this after Editor told him, wrongly, that Peninei Halacha has nothing against a design. Family 4:4 says the custom is a ring with no engraving and no stones, and that either is still valid. Editor has asked Sam again. Nothing changes in the game until he answers.
+- **The ring.** "So no stones but I think design is fine." A ring with a design is right. A ring with a stone is not. Gold or silver is the player's choice. **Settled, 31 December: "The ring we'll do plain only."** Before that: Sam said this after Editor told him, wrongly, that Peninei Halacha has nothing against a design. Family 4:4 says the custom is a ring with no engraving and no stones, and that either is still valid. Editor has asked Sam again. Nothing changes in the game until he answers.
 - **Models.** "Don't want to use fable for everything but if you can decide and move things along, take on more responsibilities that would be fabulous." Editor gives test runs, searches and mechanical edits to smaller models, and checks what comes back.
 - **Where the wedding sits in the list.** "In the menu of choosing ... wedding shouldn't be at the top but should follow the same order as the story does."
 - **Music at the reception.** "We want siman tov umazal tov background music at the reception."
@@ -317,4 +317,6 @@ Sam:
 - "Check that Rabbi Melamed is happy with her saying a bracha lechatchila." Editor looked: Peninei Halacha, Zemanim 2:9. An Ashkenazi woman may count with a bracha if she knows she can keep the count going, and knows to go on without a bracha if she misses a day. So Rachel's bracha stands.
 - **Zikaron BaSalon.** "You also have your funny candle. Illustrate it properly with Noa and a few friends and show painted versions of the story. Maybe Noa is showing us a book that we're using."
 - **The voice of the dialogue.** "Maybe go for heartfelt instead of quippy. Lovely and warm, not maudlin."
+- **Josh and the Omer.** Sam: "not clear to me how that's an Omer thing except that we meet at Lag BaOmer?" Editor proposed naming Rabbi Akiva's students when Josh's message comes, joining the two at the bonfire, and taking the davening for his father out of the Omer. Sam: "Yes to Omer changes."
+- **Paying for the game.** Sam is thinking of a sponsor, donations, a paid app, or some levels free: "Would be good to help me support my family through this." Editor advised free to play, with dedications, institutions and grants. Sam: "Yes do the research. I'm thinking I could approach Pincus and United?"
 
