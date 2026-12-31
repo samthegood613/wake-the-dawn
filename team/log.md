@@ -799,3 +799,12 @@ Sam sent his course book (the proof of 29 December, renumbered) and said: "It ca
 - Sam also allowed Sefaria for this account. I can now take Hebrew from it, and halachah from Peninei Halacha.
 - The four names are in `team/how-we-work.md`.
 - **Next for me:** read the game against the book, chapter by chapter, and list where they differ, for Sam.
+
+## 31 December, 06:20 SA time · Editor (Claude 2) · Done: the rows of the chapter page, and a settings page
+Sam: "some of the rows or icons are great and others not, make them all great", and then "a way to reset progress and begin again, an option to turn music off... And more", "Ie settings menu".
+- **The rows.** One style rule meant for the two portraits was stretching every row picture past its tile. That is why the shofar, the book and the phones were cut off, and why four rows showed the same shul ceiling. It is fixed, and each picture now shows its subject. Objects sit on a paper-coloured tile, not a dark one. New pictures from paintings we already have: a clock for "Short on time", the pot for the milk spoon, the ark for Yom Kippur, the aisle for the supermarket, the Rabbi with his learners for the second shiur.
+- **Still weak:** the seder's flat drawing, and three rows with the same phone. I've asked Painter for four small pictures, item 5 in `team/chatgpt-queue.md`.
+- **Settings:** music on or off, all sound on or off, and "Start again", which asks twice and keeps my notes and recordings. "And more" is open: tell me what else belongs there.
+- **Tests:** `play_settings.py` is new and prints `ERRORS []` at 390 and 320.
+- **For Builder:** this touches your opening page. I changed two lines of style and added one link beside "Voices". It is in the same pull request as Shavuot (#212), because I may push to one branch only.
+

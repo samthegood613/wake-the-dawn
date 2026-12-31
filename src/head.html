@@ -237,13 +237,13 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 .luach li span{text-align:right}
 .luach .soft{font-size:14px}
 /* the chagim on the opening page, and the year in order */
-.yrc{grid-column:1/-1;position:relative;height:clamp(116px,18vh,160px);background:#fff6e2;margin-top:10px;border-radius:20px;overflow:hidden;box-shadow:0 6px 18px #0008,0 0 0 2px #ffc75e;padding:0;color:#fff6e2}.yrc i{position:absolute;inset:0 0 52px;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#ffc75e}.yrc img,.yr i img{width:100%;height:100%;object-fit:cover;display:block}.yrc img{min-height:0}.hk{object-fit:contain!important;padding:8px 10px 10px;background:linear-gradient(#101a45,#2b3978)}
+.yrc{grid-column:1/-1;position:relative;height:clamp(116px,18vh,160px);background:#fff6e2;margin-top:10px;border-radius:20px;overflow:hidden;box-shadow:0 6px 18px #0008,0 0 0 2px #ffc75e;padding:0;color:#fff6e2}.yrc i{position:absolute;inset:0 0 52px;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#ffc75e}.yrc img,.yr i img{width:100%;height:100%;object-fit:cover;display:block}.yrc img{min-height:0}.hk{object-fit:contain!important;box-sizing:border-box;padding:8px 10px 10px;background:radial-gradient(circle at 50% 45%,#fff6dc,#e9d3a4)}
 .yrc>span{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 14px 6px;text-align:center;color:#2a2050}.yrc b{font:500 22px/1.1 "Young Serif",Georgia,serif}.yrc small{font-size:14px;font-weight:500}
 .who:not(.one){--h:min(300px,33vh)}
 #title:has(.yrs) .tt{display:none}#title:has(.yrs){overflow:hidden;padding-top:14px}#title:has(.yrs) .ch{flex:1;min-height:0;display:flex;flex-direction:column}#title:has(.yrs) #whoq{font:500 clamp(19px,6vw,24px)/1.2 "Young Serif",Georgia,serif;margin:0 0 8px}#title:has(.yrs) .who{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
 .yr{list-style:none;margin:0;padding:2px 4px 10px 22px;overflow-y:auto;flex:1;min-height:0;text-align:left;touch-action:pan-y}.yr li{position:relative;padding:0 0 14px}.yr li::before{content:"";position:absolute;left:-15px;top:12px;bottom:-12px;width:3px;background:#ffc75e80}.yr li:last-child::before{display:none}.yr li::after{content:"";position:absolute;left:-20px;top:6px;width:13px;height:13px;border-radius:50%;background:#ffc75e;box-shadow:0 0 0 3px #0d1337}.yr .soon::after{background:#0d1337;box-shadow:inset 0 0 0 3px #ffc75e80}
 .yr p{margin:0 0 6px;font-size:14px}.yr p b{color:#ffd98d;font-size:16px}.yr p span{opacity:.85}.yr em{font-size:14.5px;opacity:.85}
-.yr button{display:flex;width:100%;align-items:stretch;text-align:left;background:#fff6e2;color:#2a2050;border-radius:16px;overflow:hidden;margin:0 0 8px;padding:0;min-height:84px;box-shadow:0 4px 12px #0006}.yr button i{position:relative;flex:0 0 38%;height:92px;overflow:hidden}.yr button i svg{position:absolute;inset:0;width:100%;height:100%}.yr button>span{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:8px 14px}.yr button b{font:500 19px/1.2 "Young Serif",Georgia,serif}.yr button small{font-size:14px;color:#5b5178}
+.yr button{display:flex;width:100%;align-items:stretch;text-align:left;background:#fff6e2;color:#2a2050;border-radius:16px;overflow:hidden;margin:0 0 8px;padding:0;min-height:84px;box-shadow:0 4px 12px #0006}.yr button i{position:relative;flex:0 0 38%;height:92px;overflow:hidden}.yr button i svg{position:absolute;inset:0;width:100%;height:100%}.yr button i>img{position:absolute;inset:0;height:100%!important}.yr button>span{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:8px 14px}.yr button b{font:500 19px/1.2 "Young Serif",Georgia,serif}.yr button small{font-size:14px;color:#5b5178}
 @media (max-height:600px){.who:not(.one){--h:29vh}.yrc{height:104px;margin-top:6px}.yrc i{bottom:44px}.yrc b{font-size:19px}.yrc small{font-size:12.5px}.yr button i{height:78px}.yr button{min-height:78px}}
 .ico{width:34px;height:34px;flex:none;margin:-5px 0}.btn:has(.ico){display:flex;align-items:center;justify-content:center;gap:10px}
 /* the shofar */
@@ -264,6 +264,7 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 .plt{display:block;width:min(260px,66vw);margin:0 auto 8px}
 /* the two doors */
 .on1{display:flex;flex-direction:column;align-items:center;gap:1px;padding-top:8px;padding-bottom:8px}.on1 small{font-size:14.5px;font-weight:500}
+.setl{display:grid;gap:8px;text-align:left;margin-bottom:12px}.setl p{margin:10px 2px 0;color:#fff6e2;text-shadow:0 1px 6px #0b1140}.setl p b{color:#ffc75e}.setl p span{display:block;font-size:14px;opacity:.9}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#0d1337c0;border-radius:24px;padding:4px}.seg button{min-height:44px;border-radius:20px;color:#fff6e2;font-size:16px;font-weight:600}.seg button[aria-pressed=true]{background:#fff6e2;color:#2a2050}
 .days{padding-left:4px}.days>p{margin:8px 0 6px}.who:not(.one):has(.on1){--h:min(270px,29vh)}@media (max-height:600px){.who:not(.one):has(.on1){--h:21vh}.who:has(.on1) .yrc{height:88px}.who:has(.on1) .yrc i{bottom:48px}#title:has(.on1) .ver{display:none}}@media (min-height:620px){#title #who.one:not(.yrs) [data-w] img{height:30vh}}.far{grid-column:1/-1;margin:10px 0 0;font-size:16px}
 @media (min-width:700px) and (min-height:700px){#panel:has(.case){width:min(440px,calc(100% - 16px),calc((80dvh - var(--strip) - 66px)*.732))}}@media (min-width:700px) and (min-height:700px) and (max-height:900px){.ten{padding-top:6px;padding-bottom:6px;font-size:14px;line-height:1.36}}
@@ -307,7 +308,7 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 <section class="scr on" id="title">
  <div class="sky" id="sky" aria-hidden="true"></div>
  <div class="tt"><h1>Wake the Dawn</h1><p class="he">אָעִירָה שָּׁחַר</p><p class="ver">A Jewish life</p></div>
- <div class="ch"><p id="whoq">Loading the pictures…</p><div class="who" id="who"></div><div class="sub"><button id="tonotes" style="display:none">My notes</button><button id="tostudio">Voices</button></div></div>
+ <div class="ch"><p id="whoq">Loading the pictures…</p><div class="who" id="who"></div><div class="sub"><button id="tonotes" style="display:none">My notes</button><button id="tosettings">Settings</button><button id="tostudio">Voices</button></div></div>
 </section>
 <section class="scr" id="late" aria-label="Short on time"></section>
 <section class="scr" id="studio"><div class="in"></div></section>
