@@ -1,0 +1,92 @@
+import sys,os
+from playwright.sync_api import sync_playwright
+# plays the Three Weeks: wrong answers first, then right. python3 tests/play_threeweeks.py m,390,780 w,320,568
+# The brachot scroll inside their own page, as everywhere, so only their place is checked there
+# Daniel decides before the fast, prepares worn shirts and buys a jersey; Rachel does neither and drops a top on the floor. Prints ERRORS [] if all is well
+def run(b,who,W,H):
+    pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(20000);E=[];pg.on('pageerror',lambda e:(E.append(str(e)),print('PAGE',e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0];m=who=='m'
+    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_timeout(700);cap=lambda:pg.inner_text('#cap');pan=lambda:pg.inner_text('#panel')
+    pg.evaluate(f"openYear('{who}','weeks')")
+    def sh(k,says=False):
+        pg.wait_for_timeout(350);n[0]+=1;pg.screenshot(path=f'tw_{who}{W}_{n[0]:02d}_{k}.png')
+        r=pg.evaluate("()=>{const c=document.querySelector('#cap').getBoundingClientRect(),d=document.querySelector('#panel'),e=d.getBoundingClientRect();return[e.height&&c.height&&document.querySelector('#cap').innerText?e.top-c.bottom:9,e.height?innerHeight-e.bottom-60:0,d.scrollHeight-d.clientHeight]}")
+        if r[0]<-1 or r[1]<-1 or(r[2]>2 and not says):E.append(f'{k} does not fit {r}')
+    def has(t,msg):
+        try:pg.wait_for_function('t=>(document.querySelector("#cap").innerText+document.querySelector("#panel").innerText).includes(t)',arg=t,timeout=8000)
+        except Exception:E.append(f'{msg}: {cap()} | {pan()}')
+    def see(k):pg.wait_for_selector(f'#panel [data-v={k}]',timeout=60000)
+    def v(k):see(k);pg.wait_for_timeout(150);pg.click(f'#panel [data-v={k}]');pg.wait_for_timeout(150)
+    def nxt(t=None):
+        see('ok')
+        if t:sh(t)
+        v('ok')
+    def press(q):pg.wait_for_selector(q,state='visible');pg.wait_for_timeout(150);pg.click(q);pg.wait_for_timeout(150)
+    def say(k):
+        pg.wait_for_selector('#panel .lines');i=0
+        while pg.query_selector('#panel .lines'):
+            i+=1;sh(f'{k}{i}',True);press('#panel [data-n]')
+    def wrong(k,t,right=None,shot=None):
+        see(k)
+        if shot:sh(shot)
+        v(k);has(t,f'wrong {k}')
+        if right:v(right)
+    def reply(t,why=None):
+        pg.wait_for_selector(f'#panel [data-r]:has-text("{t}")');press(f'#panel [data-r]:has-text("{t}")')
+        if why:has(why,'phone '+t)
+    def done(shot):
+        pg.wait_for_selector('#panel [data-r=x]',state='visible',timeout=30000);sh(shot);press('#panel [data-r=x]')
+    def it(k):press(f'#panel [data-it={k}]')
+    go=lambda:press('#panel [data-go]')
+    # 1 the night before
+    nxt('night');wrong('now','begins the evening before',None,'when');wrong('rise','goes by the sky','dawn');see('yes');sh('decide');v('yes' if m else 'no');nxt('sleep')
+    see('both');sh('before_dawn')
+    if m:wrong('water','rusk is allowed','both')
+    else:wrong('both','don’t eat now','water')
+    nxt('dozed')
+    # 2 the fast
+    nxt('wall');see('temple');sh('which');wrong('temple','three weeks later');wrong('tab','set for the breaking','wall');nxt('breached')
+    see('five');sh('today');wrong('five','That’s Tisha B’Av','food');nxt('wash_morning');nxt('mincha');see('modim');sh('aneinu');wrong('modim','Shema Koleinu','shema')
+    see('sun');sh('evening');wrong('sun','until the stars','stars');nxt('stars')
+    # 3 and 4 the phone
+    nxt('buzz');reply('What time','until after Tisha');reply('sad music','festive night');sh('concert_no');reply('Coffee');done('concert')
+    nxt('buzz2')
+    if m:reply('I need it','from 17 Tammuz');reply('quick tidy','still a haircut');reply('After Tisha');done('haircut')
+    else:reply('dance class','dance classes');reply('up loud','turned down');reply('Music down');done('class')
+    nxt('after_phone')
+    # 5 something new
+    see('eat');sh('guavas');wrong('eat','on a weekday','keep');nxt('fridge');see('wear');sh('jersey');wrong('wear','that waits','save' if m else 'socks');nxt('bought')
+    nxt('shabbat_guava');say('sheh');nxt('tasted')
+    if m:see('today');sh('wear_today');v('today');say('sheh_j');nxt('jersey_on')
+    # 6 before Av
+    nxt('av_eve');pg.wait_for_selector('#panel [data-it=wash]')
+    for k in (['wear','shop'] if m else ['wash']):it(k)
+    sh('tonight');go();nxt('tonight_done');see('drawer');sh('clean');wrong('drawer','freshly washed');wrong('wash','No laundry')
+    if m:v('worn')
+    else:
+        if pg.query_selector('#panel [data-v=worn]'):E.append('a worn top she never got ready')
+        v('floor')
+    nxt('dressed')
+    # 7 supper
+    pg.wait_for_selector('#panel [data-it=fish]')
+    for k in ['chicken','spud','grape','fish','beer']:it(k)
+    sh('supper_wrong');go();has('chicken is meat','meat');go();has('taken the taste','potatoes');go();has('counts as wine','grape');go();nxt('supper')
+    # 8 washing and swimming
+    pg.wait_for_selector('#panel input');sh('shower_hot');press('#panel [data-go]');has('hot shower is a pleasure','hot')
+    def slide(x):pg.wait_for_selector('#panel input');pg.eval_on_selector('#panel input',f"e=>{{e.value={x};e.dispatchEvent(new Event('input'))}}")
+    slide(10);press('#panel [data-go]');has('needn’t be cold','cold');pg.wait_for_selector('#panel input');press('#panel [data-none]');has('stay sticky','none');slide(50);sh('shower');press('#panel [data-go]')
+    nxt('washed');nxt('buzz3');reply('sounds fun','for pleasure');reply('as exercise','even to keep healthy');reply('Tisha');done('swim');nxt('doctor')
+    # 9 Shabbat Chazon
+    nxt('friday')
+    if m:see('yes');sh('shave');wrong('yes','don’t shave','no')
+    see('old');sh('clothes');wrong('old','no mourning','fresh' if m else 'one');nxt('ready')
+    see('fish');sh('shabbat_table');wrong('fish','as on every Shabbat','meat');nxt('haftarah');nxt('tune')
+    # 10 Havdalah
+    see('skip');sh('cup');wrong('skip','any Saturday night','grape' if m else 'wine');nxt('poured');say('havdalah');nxt('clothes_off')
+    pg.wait_for_selector('#panel [data-b]');sh('end');lines=pg.eval_on_selector_all('#panel p','e=>e.map(x=>x.innerText)')
+    if not(len(lines)==4 and all(len(x)<=45 for x in lines)):E.append(f'lines {lines}')
+    pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);E=[]
+    for a in sys.argv[1:]:
+        who,W,H=a.split(',');E+=run(b,who,int(W),int(H))
+    b.close();print('ERRORS',E)

@@ -14,6 +14,7 @@ const TALE=[
  {k:'omer',t:'The Omer',s:'From the second night of Pesach, I count.',go:k=>openYear(k,'omer',1)},
  {k:'shav',t:'The night of Shavuot',s:'Shul is open all night, and I’d like to learn.',go:k=>openYear(k,'shav',1)},
  {k:'yomtov',t:'Yom Tov in my kitchen',s:'Shavuot is two days, and then it’s Shabbat.',go:k=>openYear(k,'yomtov',1)},
+ {k:'weeks',t:'The Three Weeks',s:'It’s the 17th of Tammuz soon, and three quiet weeks.',go:k=>openYear(k,'weeks',1)},
  {k:'av',t:'Tisha B’Av',s:'The day we remember the Temple is coming.',go:k=>openYear(k,'av',1)},
  {k:'elul',t:'Elul',s:'The month before Rosh Hashanah.',go:k=>openYear(k,'elul',1)},
  {k:'rosh',t:'Rosh Hashanah',s:'The new year begins this evening.',go:k=>openYear(k,'rosh',1)},
