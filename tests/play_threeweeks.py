@@ -60,7 +60,7 @@ def run(b,who,W,H):
         press('#panel [data-set]');has('too late','07:00 accepted');sh('toolate')
         press('#panel [data-al="-15"]');press('#panel [data-al="-15"]');press('#panel [data-set]');has('too late','06:30 accepted')
         press('#panel [data-al="-15"]');sh('earlier');press('#panel [data-set]')
-        see('put');has('15 minutes','time to eat');sh('tray');seen('#shul [data-thing]')
+        see('put');has('13 minutes','time to eat');sh('tray');seen('#shul [data-thing]')
         drag((257,625),(300,560))
         if pg.query_selector('#shul [data-done]'):E.append('put down though I let go too soon')
         drag((257,625),(497,625));sh('one_down');drag((320,640),(560,640))
