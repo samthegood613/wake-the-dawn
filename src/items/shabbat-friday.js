@@ -3,7 +3,8 @@
    before Shabbat. So it's things like switch off the light inside the fridge, put the phones away, put tissue paper in the bathroom", candles,
    Shabbat clothes, shul, and "the Shabbat dinner, so that's Kiddush and Hamotzi". His rule for all of it: do, then show, then tell, and what I
    leave undone has a consequence later.
-   The props are painted (tools/prep62.py): the candlesticks, the tissues, the belt. What is still drawn here in SVG waits for Painter (team/chatgpt-queue.md, item 10).
+   The props are painted (tools/prep62.py): the candlesticks, the tissues, the belt; and (tools/prep63.py) the challot, their cover, the cup, the wine, the
+   salt, the salad and the urn. Still drawn: the cloth, the urn's water and its red light, the shelf and dish by the door, the switch, the phone.
    Halachah: Peninei Halacha, Shabbat: 2:4 and 2:5 (washing and clothes), 4:2 to 4:4 and 4:7 (candles), 5:11 and 5:14 (davening), 6:2, 6:5, 6:7 and 6:8
    (Kiddush), 7:3 (two loaves, the lower cut at night), 13:11 (paper), 17:9 (the fridge), 21:5 (nothing carried, not even in a pocket), 21:15 (the
    key as the belt's buckle), 23:4 (the phone), and Berakhot 3:5, in Hebrew (salt on the bread). Sam: there is no eruv in our neighbourhood.
@@ -49,6 +50,8 @@ const POCKET={key:'My house key',tissue:'A tissue',coins:'Some coins',phone:'My 
  DEFSF='<defs><filter id="ntf"><feColorMatrix type="matrix" values=".58 0 0 0 0 0 .58 0 0 0 0 0 .74 0 0 0 0 0 1 0"/></filter><clipPath id="tcl"><path clip-rule="evenodd" d="M0 0H1200V800H0Z M645 570V500Q646 490 660 488L732 486Q744 487 745 498V570Z"/></clipPath><clipPath id="tvc"><rect x="801" y="401" width="165" height="85"/></clipPath></defs>',
  /* the television, on: a picture that keeps changing, and its light on the wall. The sound follows it (sounds-and-icons.js) */
  TVON=`<g id="tvon"><circle class="gl7" cx="883" cy="444" r="120" fill="#bfe0ff" opacity=".5"/><g clip-path="url(#tvc)"><rect x="801" y="401" width="165" height="85" fill="#9cc7e6"><animate attributeName="fill" values="#9cc7e6;#f0cf8e;#86b596;#e09a80;#9cc7e6" dur="8s" repeatCount="indefinite"/></rect><circle cx="930" cy="424" r="11" fill="#fff6cf"><animate attributeName="cx" values="930;840;930" dur="11s" repeatCount="indefinite"/></circle><path d="M801 486v-28q28 -20 56 -6t52 -12t57 6v40z" fill="#3f7a5c"><animate attributeName="fill" values="#3f7a5c;#7a5c3f;#3f5c7a;#3f7a5c" dur="6s" repeatCount="indefinite"/></path><path d="M801 486v-12q40 -14 82 -2t83 -6v20z" fill="#2c5a48" opacity=".8"><animate attributeName="opacity" values=".8;.3;.8" dur="3.1s" repeatCount="indefinite"/></path></g></g>`,
+ /* where the painted things stand: the middle of the foot, and how wide. The urn's glass is measured on its painting: top and bottom with the lid on and off, left, width */
+ CHALF=[522,497,84],WINEF=[478,478,15.5],CUPF=[570,498,29],SALTF=[599,499,13],SALADF=[629,500,36],URNW=40,URNG=[[100,200],[41,141],109,8],
  THINGF={key:()=>pic('o_keys',-6,-13,12,12.5),tissue:()=>'<path d="M-6 0l1.500 -9 4.500 2.500 4.500 -2.500 1.500 9z" fill="#fff"/>',coins:()=>'<circle cx="-2.500" cy="-3.500" r="3.500" fill="#d8b04a"/><circle cx="3" cy="-3" r="3.500" fill="#c9c9c9"/>',phone:()=>'<rect x="-4" y="-14" width="8" height="14" rx="1.500" fill="#2b2f3a"/>'};
 /* Shabbat morning (shabbat-day.js) stands at the same door and puts on the same belt: the door with its shelf, the belt held up close
    (a picture needs a <g id="blt">), and the question of how the key comes with me */
@@ -68,20 +71,20 @@ function shabbatF(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
   me=(x,y,H,pose='stand')=>{let k=S.who+'_'+pose+(o.out||'');if(!IMG[k])k=S.who+'_stand'+(o.out||'');const [w,h]=META[k]||META[k.replace(o.out||'~','')]||META[S.who+'_stand'],fw=H*w/h,L=x-fw/2,T=y-H,bw=fw*(W?.36:.52);
    return`<ellipse cx="${x}" cy="${y}" rx="${H*.17}" ry="${H*.024}" fill="#0a0f2a55"/>${pic(k,L,T,fw,H)}${o.bk===2&&k.includes('_stand')?pic('sh_beltw',L+fw*(W?.585:.54)-bw/2,T+H*(W?.415:.44),bw,bw*128/520,'data-belt="1"'):''}`},
   /* ---- what each room shows now. Every picture is drawn from what I have done, so what I do stays done ---- */
-  /* the table: the cloth, the challot on their board, their cover, the cup and the wine, the salt */
-  tableOn=n=>{const T=o.tab||[],h=k=>T.includes(k),loaf=(x,y,r,rx=27)=>`<g transform="translate(${x} ${y}) rotate(${r})" ${INKF}><ellipse rx="${rx}" ry="9.500" fill="#c8893a"/><path d="M${-rx+8} -3q6.500 -9 13 0q6.500 -9 13 0${rx>20?'q6.500 -9 12 0':''}M${-rx+14} 5q6 -6 12 0${rx>20?'q6 -6 12 0':''}" fill="none" stroke="#7a4a1c" stroke-width="1.600"/></g>`;let s='',t='';
+  /* the table: the cloth, the challot on their board, their cover, the cup and the wine, the salt. The salad stands in front of the candles' tray, so it is drawn after them (living) */
+  /* a painted thing, standing with the middle of its foot on x,y */
+  prop=(k,x,y,w,a='')=>{const [pw,ph]=META[k],h=w*ph/pw;return pic(k,x-w/2,y-h,w,h,`data-p="${k.slice(3)}" ${a}`)},
+  tableOn=n=>{const T=o.tab||[],h=k=>T.includes(k);let s='',t='';
    if(h('cloth'))s+=`<g clip-path="url(#tcl)"><path d="M459 478A138 22.500 0 0 0 735 478L733 507Q700 524 665 520Q630 529 597 525Q560 530 528 521Q495 523 461 507Z" fill="#f1ece0" ${INKF}/><ellipse cx="597" cy="478" rx="138" ry="22.500" fill="#fffdf6" ${INKF}/><path d="M520 505q4 8 2 16M597 503v22M672 505q-3 8 -1 15" fill="none" stroke="#b9ad98" stroke-width="1.500"/></g>`;
-   if(h('cup'))s+=`<g transform="translate(480 477)" ${INKF}><path d="M-7 0v-30q0 -6 4 -9v-14h6v14q4 3 4 9v30z" fill="#4a1f2e"/><rect x="-7" y="-24" width="14" height="11" fill="#efe3c4" stroke-width="1"/></g>`;
-   if(h('two'))s+=`<ellipse cx="522" cy="485" rx="42" ry="8.500" fill="#b98a52" ${INKF}/>`+loaf(512,475,-4)+(o.cut?loaf(524,482,3,18)+[546,555].map(x=>`<ellipse cx="${x}" cy="483" rx="4.500" ry="8" fill="#f3dca6" ${INKF}/>`).join(''):loaf(533,481,3));
-   if(h('cover'))s+=`<path d="M480 487Q484 461 522 459Q560 461 564 487Q543 494 522 493Q501 494 480 487Z" fill="#f6f3fb" ${INKF}/><path d="M492 480Q522 466 552 480" fill="none" stroke="#3b5ea8" stroke-width="2"/><path d="M486 489v4M496 491v4M508 492.500v4M522 493v4M536 492.500v4M548 491v4M558 489v4" stroke="#3b5ea8" stroke-width="1.500"/>`;
-   if(h('cup'))t+=`<g transform="translate(572 497)" ${INKF}><path d="M-8 -31h16q0 15 -8 17q-8 -2 -8 -17z" fill="#dfe3e8"/><path d="M0 -14v9" fill="none"/><path d="M-7 0q7 -7 14 0z" fill="#dfe3e8"/></g>`;
-   if(h('salt'))t+=`<g transform="translate(612 499)" ${INKF}><path d="M-5.500 0v-10h11v10z" fill="#fdfdfd"/><path d="M-5.500 -10q5.500 -8 11 0z" fill="#c9ccd4"/></g>`;
-   if(o.salad===2)t+=`<g transform="translate(652 500)" ${INKF}><path d="M-15 -8q15 -13 30 0z" fill="#6fa35a"/><path d="M-17 -8h34q-2 9 -17 9t-17 -9z" fill="#e8eef2"/></g>`;
+   if(h('cup'))s+=prop('sh_wine',WINEF[0],WINEF[1],WINEF[2]);
+   if(h('two'))s+=prop(o.cut?'sh_challot_cut':h('cover')?'sh_challot_cover':'sh_challot',CHALF[0],CHALF[1],CHALF[2]);
+   if(h('cup'))t+=prop('sh_kcup',CUPF[0],CUPF[1],CUPF[2]);
+   if(h('salt'))t+=prop('sh_salt',SALTF[0],SALTF[1],SALTF[2]);
    return dim(n,s)+(h('cloth')?pic('sh_vase'+n,578,448,44,32):'')+dim(n,t)},
   /* beside the front door: the shelf my Shabbat belt lies on, and the dish my pockets are emptied into */
   doorIn=n=>{const D=o.dish||[],k=o.bk||0;return dim(n,`<path d="M944 372h86l-5 8h-76z" fill="#b8874f" ${INKF}/><path d="M953 380l4 13M1020 380l-4 13" fill="none" ${INKF}/>${k<2?pic(k?'sh_belt':'sh_belt0',951,341,72,33.4):''}<ellipse cx="968" cy="497" rx="30" ry="5.500" fill="#cfd6dc" ${INKF}/>${D.filter(q=>q!=='key'||!k).map((q,i)=>`<g transform="translate(${949+i*13} 496)" stroke="#3a3530" stroke-width="1.200">${THINGF[q]()}</g>`).join('')}<path d="M938 497q30 10 60 0" fill="none" ${INKF}/>`)},
   living=n=>(o.clr?pic('sh_tab'+n,620,412,82,80):'')+tableOn(n)+`<g id="drs">${doorIn(n)}</g>`+(o.cand!=null?`<rect width="1200" height="800" fill="#141a45" opacity="${o.cand?.34:.2}"/>`:'')+(o.tv?'':TVON)
-   +(o.cand!=null?(o.cand?'<circle class="gl7" cx="672" cy="385" r="230" fill="#ffc75e" opacity=".5"/>':'')+pic('sh_candles'+o.cand,622,490-(o.cand?134.4:127),100,o.cand?134.4:127):''),
+   +(o.cand!=null?(o.cand?'<circle class="gl7" cx="672" cy="385" r="230" fill="#ffc75e" opacity=".5"/>':'')+pic('sh_candles'+o.cand,622,490-(o.cand?134.4:127),100,o.cand?134.4:127):'')+(o.salad===2?dim(n,prop('sh_salad',SALADF[0],SALADF[1],SALADF[2])):''),
   /* the bathroom: the switch, the paper or the tissues, the drawer under the basin, and the mirror after a shower. Unlit, it is dark */
   bath=n=>{const p=o.pp||0;let s=`<g ${INKF}><rect x="32" y="284" width="20" height="30" rx="3" fill="#f3ead6"/><rect x="37.500" y="${o.lamp?290:300}" width="9" height="9" rx="1.500" fill="#d8ccb0"/></g>`;
    if(o.paper==='box')s+=pic('sh_noroll',408,474,40,52);
@@ -91,8 +94,10 @@ function shabbatF(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
    if(o.shower)s+='<path d="M214 376V250a55 52 0 0 1 110 0V376Z" fill="#fff" opacity=".6"/>';
    return dim(n,s)+(o.lamp?'':`<rect width="533" height="800" fill="#10163c" opacity="${night?.8:.58}"/><path d="M167 262h22l2 32h-26zM344 262h22l2 32h-26z" fill="#77746c"/>`)},
   /* the kitchen: the urn on the counter, or at the tap being filled, with its red light once it is on; and the fridge when it is open (fridge-open.js) */
-  urn=(x,y,lvl,on,run)=>`<g transform="translate(${x} ${y})" ${INKF}><path d="M-19 0v-5h38v5z" fill="#2f3138"/><path d="M-17 -5v-48h34v48z" fill="#cfd4da"/>${run?'':'<path d="M-17 -53q17 -13 34 0z" fill="#b9bfc7"/><circle cx="0" cy="-62" r="3" fill="#2f3138"/>'}<path d="M-17 -44h-6v15h6M17 -44h6v15h-6" fill="none"/><rect x="-11" y="-47" width="5" height="34" fill="#f4f6f8" stroke-width="1.200"/><rect x="-11" y="${-13-34*lvl}" width="5" height="${34*lvl}" fill="#5aa9de" stroke="none">${run?'<animate attributeName="height" from="0" to="34" dur="1.8s" fill="freeze"/><animate attributeName="y" from="-13" to="-47" dur="1.8s" fill="freeze"/>':''}</rect><path d="M2 -15h8v5h-3v4" fill="none" stroke-width="3"/><circle cx="11" cy="-25" r="3.200" fill="${on?'#ff3b2f':'#6b2a2a'}" stroke-width="1"/></g>`,
-  kitOn=n=>{const u=o.us||0;return dim(n,u===1?`<path d="M611 408v16" stroke="#5aa9de" stroke-width="4" stroke-linecap="round"><animate attributeName="opacity" values="1;.5;1" dur=".5s" repeatCount="indefinite"/></path>${urn(606,476,1,0,1)}<g ${INKF}><path d="M640 474q17 -13 34 0z" fill="#b9bfc7"/><circle cx="657" cy="465" r="3" fill="#2f3138"/></g>`:urn(444,474,u?1:0,o.urn))+(o.urn?`<circle cx="455" cy="449" r="9" fill="#ff3b2f" opacity=".35"/>`:'')+(o.fr?fridgeOpen({lit:!o.fridge,items:Object.keys(FRIDGE_FOOD).filter(k=>k!=='salad'||!o.salad),night:!!n}):'')},
+  /* the painted urn, with its water drawn in the glass up its front and its red light; run is the urn at the tap with its lid off, filling */
+  urn=(x,y,lvl,on,run)=>{const k=run?'sh_urn_open':'sh_urn',w=URNW,f=w/META.sh_urn[0],H=META[k][1]*f,[a,b]=run?URNG[1]:URNG[0],gy=y-H+a*f,gh=(b-a)*f,gx=x-w/2+URNG[2]*f,gw=URNG[3]*f;
+   return prop(k,x,y,w)+`<rect x="${gx}" y="${gy+gh*(1-lvl)}" width="${gw}" height="${gh*lvl}" fill="#3f9be0" opacity=".8">${run?`<animate attributeName="height" from="0" to="${gh}" dur="1.8s" fill="freeze"/><animate attributeName="y" from="${gy+gh}" to="${gy}" dur="1.8s" fill="freeze"/>`:''}</rect>${run?'':`<circle cx="${x+w*.42}" cy="${y-H*.17}" r="1.800" fill="${on?'#ff3b2f':'#6b2a2a'}" stroke="#4a3018" stroke-width=".600"/>`}`},
+  kitOn=n=>{const u=o.us||0;return dim(n,u===1?`<path d="M611 408v${476-META.sh_urn_open[1]*URNW/META.sh_urn[0]-406}" stroke="#5aa9de" stroke-width="4" stroke-linecap="round"><animate attributeName="opacity" values="1;.5;1" dur=".5s" repeatCount="indefinite"/></path>${urn(606,476,1,0,1)}${prop('sh_urn_lid',512,475,URNW*.72)}`:urn(444,474,u?1:0,o.urn))+(o.urn?`<circle cx="${444+URNW*.42}" cy="${474-URNW*META.sh_urn[1]/META.sh_urn[0]*.17}" r="8" fill="#ff3b2f" opacity=".35"/>`:'')+(o.fr?fridgeOpen({lit:!o.fridge,items:Object.keys(FRIDGE_FOOD).filter(k=>k!=='salad'||!o.salad),night:!!n}):'')},
   bedOn=()=>o.phone?'':`<g ${INKF} stroke-width="1.500"><path d="M503 480l27 -6l10 13l-28 7z" fill="#2b2f3a"/><path d="M507.500 480.500l20 -4.500l7 9l-21 5z" fill="${o.phoff?'#3a3f4c':'#9fc4ff'}" stroke="none"/></g>`,
   state=(k,n)=>k==='living'?living(n):k==='bath'?bath(n):k==='kit'?kitOn(n):bedOn(),
   /* a room is wider than a phone, so I drag it to look round. Where I was looking is kept for each room */
@@ -102,7 +107,7 @@ function shabbatF(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
    sv.onpointerdown=e=>{x0=e.clientX;l0=parseFloat(sv.style.left)||0;mv=0};sv.onpointerup=sv.onpointercancel=()=>{x0=null};
    sv.onpointermove=e=>{if(x0==null)return;const d=e.clientX-x0;if(Math.abs(d)>8)mv=1;if(mv){seen[k]=lim(l0+d);sv.style.left=seen[k]+'px'}};
    sv.addEventListener('click',e=>{if(mv){e.stopPropagation();mv=0}},true)},
-  near=(k,n,z,x='')=>{room(k,n,x);Z=z;shulFit()},
+  near=(k,n,z,x='')=>{room(k,n,x);if(z===FRIDGE_Z)return fridgeNear();Z=z;shulFit()},
   spots=k=>Object.entries(JOBSF).filter(([j,v])=>v[0]===k&&!o[j]).map(([j,[r,[x,y,w,h],t]])=>TP(j,x,y,w,h,t)).join(''),
   und=(t,sub,b)=>{const p=pickOne('','',b);if($('#panel .list')){$('#panel').insertAdjacentHTML('afterbegin',`<p class="und" role="status">${t}${sub?`<small>${sub}</small>`:''}</p>`);shulFit&&shulFit()}return p},
   /* the front door, close to: the shelf, the dish and the belt */
@@ -121,7 +126,7 @@ function shabbatF(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
  await next(()=>room('living'));if(gone())return;
  await okay('It’s Friday afternoon. Shabbat begins when I light the candles, and after that I don’t switch anything on or off until tomorrow night.',`${pal} is coming to eat with me. Candle lighting is at ${HM(LIGHTF)}.`,'Look round my home');if(gone())return;
  const does={
-  fridge:async()=>{const sc=x=>near('kit','',FRIDGE_Z,x),SH=TP('shut',4,340,96,210,'The fridge door');o.fr=1;A.latch();sc(fridgeSpots([],1)+SH);
+  fridge:async()=>{const sc=x=>near('kit','',FRIDGE_Z,x),SH=fridgeDoor();o.fr=1;A.latch();sc(fridgeSpots([],1)+SH);
    q=await pickOne('Opening the fridge switches its little light on, so on Shabbat I couldn’t open it.','',[['shut','Close the door']]);if(gone())return;
    if(q==='bulb'){o.fridge=1;A.click();tick(3);sc(SH);await pickOne('','',[['shut','Close the door',1]]);if(gone())return}
    o.fr=0;A.latch()},
@@ -150,7 +155,7 @@ function shabbatF(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
   /* the table is laid piece by piece: each thing I tap goes on to it */
   table:async()=>{const IT=[['cloth','A white cloth'],['two','Two whole challot'],['cover','A cover for the challot'],['cup','The Kiddush cup, and wine'],['salt','Salt'],['one','One challah, sliced']],NEED=['cloth','two','cover','cup','salt'],T=o.tab=o.tab||[];
    let said='What goes on a Shabbat table?',sub='';
-   for(;;){near('living','',[597,440,300]);if(NEED.every(k=>T.includes(k)))break;
+   for(;;){near('living','',[597,450,360]);if(NEED.every(k=>T.includes(k)))break;
     q=await kept(()=>new Promise(f=>{cap(said,sub);panel(`<div class="list duo sm6">${IT.filter(([k])=>!T.includes(k)).map(([k,t])=>`<button class="btn alt" data-it="${k}">${t}</button>`).join('')}</div><button class="btn" data-go style="margin-top:8px">That’s everything</button>`,0);document.body.className='pan sh';shulFit&&shulFit();on('[data-it]',b=>f(b.dataset.it));on('[data-go]',()=>f('go'))}));if(gone())return;sub='';
     if(q==='one'){A.no();helped('shab');said='Hamotzi on Shabbat is said over two whole loaves, because a double portion of manna fell on Fridays. A sliced one doesn’t count.';continue}
     if(q==='go'||(q!=='cloth'&&!T.includes('cloth'))||(q==='cover'&&!T.includes('two'))){const miss=q==='go'?NEED.find(k=>!T.includes(k)):q==='cover'&&T.includes('cloth')?'under':'cloth';A.no();if(q==='go')helped('shab');

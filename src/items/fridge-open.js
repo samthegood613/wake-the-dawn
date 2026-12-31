@@ -2,29 +2,27 @@
    Sam, 31 December: "If you're getting the next course, go to the kitchen and get the next course - get the actual food from the fridge. It
    shouldn't be totally dark, but it should be darker than during the week. And during the week we'll open the fridge too, that's how we'll
    get the yoghurt etc."
-   One drawing for every chapter, in the kitchen painting's own measure (kit and kit_n, 1200 by 800), over the fridge's upper doors.
+   One painting for every chapter (originals/fridge-open.png, cut by tools/prep63.py), laid over the kitchen painting (kit and kit_n, 1200 by
+   800) where the fridge stands, and seen close to: it is larger than the fridge in the room, so the room behind it is dimmed.
    How to call it:
-     easel(1200,800,600,roomPic('kit','')+fridgeOpen({lit:true,items:['juice','milk','yog']})+fridgeSpots(['yog']));Z=FRIDGE_Z;shulFit()
-   lit:true is a weekday, with the little light on. lit:false is Shabbat, when the light was switched off beforehand: dimmer, and the food can
-   still be seen. night:true goes with kit_n. items are the foods on the shelves (leave one out once it is taken). fridgeSpots gives a place to
-   tap for each food named, and the tap answers 'f_' and the food's name, like any other TP. fridgeSpots(items,1) adds the light's own place,
-   which answers 'bulb'.
-   Drawn in SVG until it is painted (team/chatgpt-queue.md) */
-const FRIDGE_Z=[150,402,300],
- /* each food: its shelf (0 the top one), where it stands along it, its name, and its picture standing on 0,0 */
- FRIDGE_FOOD={juice:[0,122,'The juice','<path d="M-7 0v-32q0 -5 3 -7v-8h8v8q3 2 3 7v32z" fill="#e8a23c"/><path d="M-4 -47h8v-4h-8z" fill="#d9d4c6"/>'],
-  milk:[0,170,'The milk','<path d="M-8 0v-30l5 -9h6l5 9v30z" fill="#fdfdfd"/><path d="M-3 -39h6v-5h-6z" fill="#6f9fd0"/><path d="M-8 -22h16" fill="none" stroke="#6f9fd0"/>'],
-  salad:[1,124,'The salad','<path d="M-15 -11q15 -13 30 0z" fill="#6fa35a"/><path d="M-6 -17l3 4M5 -18l-2 5" fill="none" stroke="#c9566a"/><path d="M-17 -11h34q-2 11 -17 11t-17 -11z" fill="#e8eef2"/>'],
-  yog:[1,172,'The yoghurt','<path d="M-10 0l-2 -21h24l-2 21z" fill="#fdfdfd"/><path d="M-13 -21h26v-4h-26z" fill="#7fb0d8"/>'],
-  cheese:[2,124,'The cheese','<path d="M-15 0v-9l30 -9v18z" fill="#f2c94c"/><circle cx="-4" cy="-6" r="2" fill="#d9a92c" stroke="none"/><circle cx="7" cy="-9" r="1.600" fill="#d9a92c" stroke="none"/>'],
-  pot:[2,172,'The pot','<path d="M-14 0v-17h28v17z" fill="#8fa7b8"/><path d="M-17 -17h34M-14 -10h-5M14 -10h5" fill="none"/><path d="M-4 -17q4 -6 8 0" fill="none"/>']},
- FRIDGE_Y=(x,s)=>{const t=[.3,.56,.8][s];return 262+286*t+(x-97)/101*(34-44*t)};
-function fridgeOpen({lit=true,items=Object.keys(FRIDGE_FOOD),night=false}={}){const K='stroke="#4a3018" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"',IN='M97 262L198 296V538L97 548Z';
- const s=`<path d="M97 262L56 240V572L97 548Z" fill="#d9d4c6" ${K}/><path d="M62 330l30 6M62 420l30 2M62 500l30 -3" fill="none" stroke="#8a8f99" stroke-width="2"/><path d="M198 296L238 286V556L198 538Z" fill="#cfc9ba" ${K}/><path d="${IN}" fill="${lit?'#fff3cf':'#d6d9de'}" ${K}/>`
-  +[0,1,2].map(i=>`<path d="M97 ${FRIDGE_Y(97,i)}L198 ${FRIDGE_Y(198,i)}" stroke="#8a8f99" stroke-width="2.500"/>`).join('')
-  +items.map(k=>{const [sh,x,,d]=FRIDGE_FOOD[k];return`<g transform="translate(${x} ${FRIDGE_Y(x,sh)})" ${K} stroke-width="1.500">${d}</g>`}).join('')
-  +`<circle cx="148" cy="290" r="6.500" fill="${lit?'#fff7b0':'#8a8a84'}" ${K}/><rect x="161" y="290" width="10" height="7" rx="1.500" fill="#e9e4d6" ${K} stroke-width="1.500"/>`
-  +(lit?'':`<path d="${IN}" fill="#12152a" opacity="${night?.3:.42}"/>`);
- return(night?`<g filter="url(#frn)"><filter id="frn"><feColorMatrix type="matrix" values=".6 0 0 0 0 0 .6 0 0 0 0 0 .76 0 0 0 0 0 1 0"/></filter>${s}</g>`:s)+(lit?'<circle class="gl7" cx="148" cy="390" r="130" fill="#fff3b0" opacity=".5"/>':'')}
-/* a food alone on its shelf gets the whole shelf to tap, which is 44 pixels on the smallest phone; two on one shelf share it */
-function fridgeSpots(items,bulb){return(bulb?TP('bulb',98,248,100,80,'The little light'):'')+items.map(k=>{const [sh,x,n]=FRIDGE_FOOD[k],two=items.some(j=>j!==k&&FRIDGE_FOOD[j][0]===sh);return TP('f_'+k,two?x-25:98,FRIDGE_Y(x,sh)-66,two?50:100,72,n)}).join('')}
+     easel(1200,800,600,roomPic('kit','')+fridgeOpen({lit:true,items:['juice','milk','yog']})+fridgeSpots(['yog']));fridgeNear()
+   lit:true is a weekday, with the little light on. lit:false is Shabbat, when the light was switched off beforehand: the same painting, darker
+   and cooler, and the food can still be seen. night:true goes with kit_n. items are the foods on the shelves (leave one out once it is taken,
+   and its place is painted empty). fridgeSpots gives a place to tap for each food named, and the tap answers 'f_' and the food's name, like any
+   other TP. fridgeSpots(items,1) adds the light's own place, which answers 'bulb'.
+   fridgeNear looks at it close to: from the light down to the apples at least, and more when the phone is tall, until both doors are in view.
+   On the smallest phone (320 by 568, under a caption of three lines) that leaves each shelf 45 pixels high and each of its two foods 50 wide.
+   The light's place is as big as that when no food on the top shelf is asked for with it; asked for together, it has only the strip above them */
+const FRIDGE_AT=[0,226,372],FRIDGE_K=FRIDGE_AT[2]/848,FX=x=>FRIDGE_AT[0]+x*FRIDGE_K,FY=y=>FRIDGE_AT[1]+y*FRIDGE_K,
+ FRIDGE_Z=[FX(424),FY(615),970*FRIDGE_K],
+ /* each food: the place to tap for it, measured on the painting (left, top, right, bottom), and its name. Two foods share a shelf, half each */
+ FRIDGE_FOOD={juice:[208,232,424,455,'The juice'],milk:[424,232,640,455,'The milk'],yog:[208,455,424,690,'The yoghurt'],cheese:[424,455,640,690,'The cheese'],
+  salad:[208,690,424,905,'The salad'],pot:[424,690,640,905,'The pot'],apples:[208,905,640,1100,'The apples']},
+ FRIDGE_DOOR=[0,420,208,900];
+function fridgeNear(){const base=shulFit,[cx,cy,h]=FRIDGE_Z;shulFit=()=>{const c=$('#cap').getBoundingClientRect(),p=$('#panel').innerHTML?$('#panel').getBoundingClientRect():null,t=c.height?c.bottom+6:62,b=p&&p.height?p.top-6:vh-90;Z=[cx,cy,Math.max(h,(b-t)*FRIDGE_AT[2]/vw)];base()};Z=FRIDGE_Z;shulFit()}
+function fridgeOpen({lit=true,items=Object.keys(FRIDGE_FOOD),night=false}={}){const [X,Y,W]=FRIDGE_AT,k=FRIDGE_K,m=lit?(night?[.8,.8,.92]:null):night?[.5,.54,.72]:[.58,.62,.8];
+ const s=pic('fr_open',X,Y,W,1264*k)+Object.keys(FRIDGE_FOOD).filter(f=>!items.includes(f)).map(f=>{const [w,h,x,y]=META['fr_no_'+f];return pic('fr_no_'+f,FX(x),FY(y),w*k,h*k)}).join('');
+ return`<rect width="1200" height="800" fill="#1a1208" opacity=".3"/>`+(m?`<g filter="url(#frn)" data-dim="${lit?0:1}"><filter id="frn"><feColorMatrix type="matrix" values="${m[0]} 0 0 0 0 0 ${m[1]} 0 0 0 0 0 ${m[2]} 0 0 0 0 0 1 0"/></filter>${s}</g>`:s)+(lit?`<circle class="gl7" cx="${FX(424)}" cy="${FY(420)}" r="120" fill="#fff3b0" opacity=".4"/>`:'')}
+function fridgeSpots(items,bulb){const sp=(g,[a,b,c,d],n)=>TP(g,FX(a),FY(b),(c-a)*FRIDGE_K,(d-b)*FRIDGE_K,n);return(bulb?sp('bulb',[208,130,640,items.includes('juice')||items.includes('milk')?232:340],'The little light'):'')+items.map(k=>sp('f_'+k,FRIDGE_FOOD[k],FRIDGE_FOOD[k][4])).join('')}
+/* the open door, to close it by */
+function fridgeDoor(){const [a,b,c,d]=FRIDGE_DOOR;return TP('shut',FX(a),FY(b),(c-a)*FRIDGE_K,(d-b)*FRIDGE_K,'The fridge door')}

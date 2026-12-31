@@ -66,7 +66,7 @@ def run(b,who,W,H):
         if first:
             pg.click('[data-go]');pg.wait_for_timeout(300);ok('double portion' in cap(),'missing: '+cap());pg.click('[data-it=cover]');pg.wait_for_timeout(300);ok('challot go on first' in cap(),'cover first: '+cap())
         for k in('two','cover','cup','salt'):pg.wait_for_selector(f'[data-it={k}]');pg.click(f'[data-it={k}]');pg.wait_for_timeout(250)
-        pg.wait_for_selector('[data-v=ok]');has('path[fill="#f6f3fb"]','the challot are not under their cover');sh('table_laid');v('ok')
+        pg.wait_for_selector('[data-v=ok]');has('image[data-p=challot_cover]','the challot are not under their cover');sh('table_laid');v('ok')
     if who=='m':
         tap('door');pg.wait_for_selector('[data-pk]');sh('pockets');pg.click('[data-pk=key]');pg.click('[data-pk=tissue]');pg.click('[data-pk=phone]');has(img('o_keys'),'the key is not in the dish');pg.click('[data-go]')
         belt();tap('books');ok('twelve minutes' in cap(),'books: '+cap());t0=hm(pg.inner_text('#clk'));sh('reading');v('ok')
@@ -75,7 +75,7 @@ def run(b,who,W,H):
         ok('still lying out' in cap(),'phone: '+cap());v('ok');ok('television is still on' in cap(),'the television: '+cap());has('#tvon','the television went off by itself');sh('tv_left');v('ok')
     else:
         table(0);tap('tv');hasnt('#tvon','the television is still on');ok('television goes off' in cap(),'tv: '+cap());sh('tv_off');v('ok')
-        v('r_kit');sh('kitchen');big();tap('fridge');big();has('.gl7','the fridge is not lit');sh('fridge_lit');tap('bulb');hasnt('.gl7','the fridge light is still on');has('path[fill="#12152a"]','the fridge is not dimmer');sh('fridge_dark');tap('shut')
+        v('r_kit');sh('kitchen');big();tap('fridge');big();has('.gl7','the fridge is not lit');sh('fridge_lit');tap('bulb');hasnt('.gl7','the fridge light is still on');has('[data-dim="1"]','the fridge is not dimmer');sh('fridge_dark');tap('shut')
         tap('urn');has('animate[attributeName="height"]','the urn is not seen filling');big();sh('urn_fill');tap('urn');tap('urn');ok('boiling water is cooking' in cap(),'urn on: '+cap());has('circle[fill="#ff3b2f"]','no red light');sh('urn_on');v('ok')
         v('r_bath');has('rect[fill="#10163c"]','the bathroom is lit before I switch it on');sh('bath_dark');big();tap('lamp');hasnt('rect[fill="#10163c"]','the bathroom is still dark');sh('bath_lit');v('ok')
         tap('paper');v('box');tap('drawer');sh('drawer');big();tap('box');has(img('sh_tissues'),'no tissues');tap('roll');has(img('sh_noroll'),'the roll is still there');sh('tissues')
@@ -95,18 +95,18 @@ def run(b,who,W,H):
     pg.wait_for_selector('[data-pr]');bx=pg.locator('[data-pr]').bounding_box();cx,cy=bx['x']+bx['width']/2,bx['y']+bx['height']/2
     pg.mouse.move(cx,cy);pg.mouse.down();pg.wait_for_timeout(500);pg.mouse.up();pg.wait_for_timeout(200);ok('filled right up' in pan(),'half a cup passed: '+pan());sh('half')
     pg.mouse.down();pg.wait_for_timeout(2400);pg.mouse.up()
-    pg.wait_for_selector('[data-v=un]');has('path[fill="#f6f3fb"]','the challot are not covered');sh('covered');v('un');ok('stay covered' in cap(),'uncover: '+cap());v('cov');pg.wait_for_selector('#panel [data-n]');nx();v('ok')
+    pg.wait_for_selector('[data-v=un]');has('image[data-p=challot_cover]','the challot are not covered');sh('covered');v('un');ok('stay covered' in cap(),'uncover: '+cap());v('cov');pg.wait_for_selector('#panel [data-n]');nx();v('ok')
     wash()
-    pg.wait_for_selector('[data-v=one]');hasnt('path[fill="#f6f3fb"]','the cover is still on');has('ellipse[fill="#c8893a"]','no challot');sh('uncovered');v('one');ok('two whole loaves' in cap(),'one loaf: '+cap());v('two');nx()
-    pg.wait_for_selector('[data-v=ok]');has('ellipse[fill="#f3dca6"]','the challah is not cut');sh('cut');v('ok');v('honey');ok('Rosh Hashanah' in cap(),'honey: '+cap());v('plain');ok('at its best' in cap(),'plain: '+cap());v('dip' if who=='m' else 'on')
-    ok('like an altar' in cap(),'salt not explained: '+cap());ok(('dip each' if who=='m' else 'sprinkle') in cap(),'salt: '+cap());has('ellipse[fill="#c8893a"]','no challah when it is spoken of');sh('salt');v('ok')
+    pg.wait_for_selector('[data-v=one]');hasnt('image[data-p=challot_cover]','the cover is still on');has('image[data-p=challot]','no challot');sh('uncovered');v('one');ok('two whole loaves' in cap(),'one loaf: '+cap());v('two');nx()
+    pg.wait_for_selector('[data-v=ok]');has('image[data-p=challot_cut]','the challah is not cut');sh('cut');v('ok');v('honey');ok('Rosh Hashanah' in cap(),'honey: '+cap());v('plain');ok('at its best' in cap(),'plain: '+cap());v('dip' if who=='m' else 'on')
+    ok('like an altar' in cap(),'salt not explained: '+cap());ok(('dip each' if who=='m' else 'sprinkle') in cap(),'salt: '+cap());has('image[data-p=challot_cut]','no challah when it is spoken of');sh('salt');v('ok')
     pg.wait_for_function("document.querySelector('#panel [data-v=ok]')&&document.querySelector('#panel [data-v=ok]').innerText=='Fetch the salad'");v('ok')
     if who=='m':
         till('hand is on the fridge');v('open');ok('stays shut' in cap(),'fridge: '+cap());sh('fridge');v('shut');v('ok')
         till('buzzes');v('ok');till('bathroom light is off');has('rect[fill="#10163c"]','the bathroom is lit');sh('bath_night');v('ok');till('I use tissues');tap('drawer');tap('box');has(img('sh_tissues'),'no tissues at night');sh('paper');v('ok')
     else:
         pg.wait_for_selector('#shul .tp[data-g=fridge]',state='attached');big();tap('fridge');ok('light stays off' in cap(),'fridge dim: '+cap());hasnt('.gl7','the fridge is lit on Shabbat');big();sh('fridge_shabbat');tap('f_salad');sh('salad_out');v('ok')
-        till('zemirot');has('path[fill="#6fa35a"]','the salad is not on the table');sh('salad_table')
+        till('zemirot');has('image[data-p=salad]','the salad is not on the table');sh('salad_table')
     till('zemirot');v('tzur' if who=='m' else 'menuchah');ok(('Tzur mishelo' if who=='m' else 'Menuchah vesimchah') in cap(),'zemer: '+cap());sh('zemer');v('ok')
     ok('Retzei' in cap(),'bentching: '+cap());v('ok');pg.wait_for_selector('#panel [data-n]');sh('retzei');ok('רְצֵה' in pan(),'Retzei is not shown: '+pan()[:80]);nx()
     pg.wait_for_selector('#panel [data-b]');sh('end');t=pan();ok(('I took care of 2 of the 10' if who=='m' else 'I took care of 10 of the 10') in t,'count: '+t)
