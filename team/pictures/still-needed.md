@@ -123,3 +123,21 @@ For the outfits and the bagel, use GREEN BACKGROUND as described at the top.
 **45. The courtyard before the sukkah.** The same picture as `cape-town-sukkah.png`, 1024 by 1536, with the sukkah, table and chairs taken away: grass, flowers, roofs, the mountain and open sky. Everything else stays in exactly the same place, so that one can fade into the other.
 
 **46. The pieces of the sukkah.** One sheet on flat green, matching `cape-town-sukkah.png`: one wooden wall panel seen from the front, one side panel, a bundle of palm branches, a paper chain, and a bunch of hanging fruit. Clear space between them, no writing.
+
+# More versions of Noa (31 December)
+
+**Not needed. Noa is chosen: `originals/noa.png`.**
+
+47. NOA, FOUR MORE TO CHOOSE FROM. One sheet, GREEN BACKGROUND, four women side by side, labelled C, D, E and F in small plain letters below their feet. Each is full length, facing three-quarters left with one hand raised in a wave, with a small close-up of her face beside her, laid out like `originals/noa-character-choices.png`. The same style and ink line as `art/w_stand.webp`, at the same scale, so that their heights can be compared.
+   She is Noa: about 25, the same age as Daniel, Rachel and all their friends, warm, quick to laugh, a little disorganised, and she has just moved into her first home. Someone you'd want as a friend. She must look at home beside Daniel, Rachel and Ezra, with the same natural proportions and faces as theirs. 
+   **Sam doesn't love A or B, so don't start from them.** What to change:
+   - **Loose clothes.** In A, the clinging top and the tightly pulled-in waist draw the eye to her figure. Her clothes should hang loosely, with no tight waistband and no shaping round the bust. A long cardigan, an open overshirt or a straight dress all help.
+   - **Small, quiet features,** like Rachel's: small eyes, a soft closed or gentle smile, and light shading. No big round eyes, wide grin or hard outline.
+   - **Soft watercolour,** as in `art/w_stand.webp` and `art/m_stand.webp`. A and B were flatter and brighter.
+   - **Feminine and friendly,** whatever her build.
+   All four are different from Rachel, from A and B, and from each other, in the shape of the face, the colouring, the height and the build, and not only in hair and clothes:
+   (C) Tall and slim, long straight black hair worn loose, an oval face and dark eyes. Persian or Iraqi family.
+   (D) Small and slight, a short light-brown bob with a fringe, a round face, freckles and grey eyes.
+   (E) Medium height with a soft, full build, brown skin, and black tight curls tied up high. Ethiopian family.
+   (F) Medium height and sporty, wavy dark-blonde hair in a loose low bun with strands escaping, a heart-shaped face and an easy smile.
+   Each has clothes of her own that suit her: sleeves past the elbow, a neckline at the collarbone, a skirt or dress below the knee. Keep one thing in mustard yellow on each, because that is Noa's colour. No denim, because that is Rachel's. No glasses on more than one of them. No crosses, five fingers on each hand, and no words except the four letters.

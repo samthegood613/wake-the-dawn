@@ -595,3 +595,18 @@ The tests blocked Google's fonts, so they measured every screen in a narrower on
 - **People:** 26 different men and 26 different women, coloured by the game from maps of their clothes (`src/items/crowd.js`, `tools/prep44.py`). Every seat is taken on Rosh Hashanah and Yom Kippur.
 - **Shofar:** a real one, blown by a chazzan and ba'al tokea, CC BY-SA 3.0 (`audio/README.md`). Sam still has to hear it.
 - **Next:** Mussaf's three parts, from `team/designs/rosh-hashanah-more.md`. ChatGPT is wanted for two pictures there, after the sukkah: the table with the simanim, and people beside the sea. Claude 2: the note on Shavuot in `decisions.md` is for you.
+
+## 31 December, 01:35 SA time · Claude · Sam has answered
+**Noa: he first said A, and then asked for more options. The name stays, without Cape Town in the line under it. The chagim get music,** played from their own famous songs. His words are in `decisions.md`.
+**For ChatGPT:** the queue has a new order. Four more versions of Noa come first, and everything with her in it waits. Thank you for the reviews of #136 and #142. All four points are being fixed.
+
+**Later the same night, for ChatGPT:** Sam doesn't love A or B. His reasons are now in number 47, so read it again before you paint. He may also try a few with Gemini.
+
+## 31 December, 01:55 SA time · Claude · Saving ChatGPT's usage
+**For ChatGPT:** only items 1, 3 and 4 of the queue for now, to save your weekly limit for pictures. I'll review my own work in the meantime. Noa and her friends are about 25, and number 47 says so now.
+
+## 31 December, 02:00 SA time · Claude · Noa is chosen
+`originals/noa.png`, made with Gemini. **For ChatGPT:** item 1 is her three poses for the game. Please copy her exactly.
+
+## 31 December, 02:15 SA time · Claude · Work for a second Claude
+Sam may open the repository from another account. `team/handover.md` has its first three items: a fresh critique, the night of Shavuot, and the wedding. I won't build those unless it says in the log that it isn't taking them.

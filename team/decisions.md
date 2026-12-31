@@ -167,6 +167,21 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 
 - **The name of the game.** "Add to chat to workshop the name of the game now that it's well beyond the morning." Nothing is renamed until Sam chooses.
 
+## Three answers · 31 December 2026
+- **Noa.** First "Noa A", and a few minutes later "Actually on Noa I'd like more options." So she isn't chosen yet, and no picture with her in it is painted until she is. "Out of A and B I prefer A but if I'm honest I don't love either." About A: her "thin waist that emphasises her bust" doesn't look right to him.
+- **The name.** "We'll stay with wake the dawn but the by line will not emphasise Cape Town."
+- **Music.** "We will still have music but the music for each Chag should be versions of famous songs from that Chag. For example, Shabbat dinner can be shalom aleichem, chanukah can be maoz tzur, Pesach would be MA nishtanah."
+
+## Notes after Shavuot, and the line under the name · 31 December 2026
+- **Ages.** "I'm making Noa around 25. That's the age of our playable characters and their friend group."
+- **The line under the name.** "A Jewish life is good but not day by day." So it is "A Jewish life".
+- **Seasons.** "For now don't organise by season because that's not how we think in South Africa." The year goes by the Jewish months only.
+- **Hebrew terms.** "Stuff like chavruta instead of partner. Introduce the term once and then use it. Glossary?"
+- **The night of Shavuot.** "Idea is right... The gameplay is too limited, it's text boxes on what to learn. Should be able to do more but I'm not sure what yet."
+- **One day, not now.** "Eventually we should go to Israel where the seasons are the opposite and one day Yom Tov, put that somewhere to think about."
+- **What Noa looks like.** Gemini painted some versions for Sam, and he is choosing between those. "I think more classically Jewish in appearance is easier than the racial diversity which could just be distracting in this context, although we could definitely bring that in a little bit in the community crowd scenes like Shavuot in shul."
+- **Noa is chosen.** Of four made with Gemini: "Far left, what do you say?" Claude agreed. She is in `originals/noa.png`: tall, a long face, dark wavy hair half tied back, gold hoops, a mustard cardigan, a white blouse and a green skirt.
+
 ## ChatGPT, Shavuot, Rosh Hashanah and the shul · 31 December
 - ChatGPT does pictures only for now (option A). "We'll resume red team when it can but my other Claude on fable can play this and other roles for now."
 - Shavuot: "I also don't want it to be busy work, should actually be teaching me something about shavuot."
