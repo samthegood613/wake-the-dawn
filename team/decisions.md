@@ -351,3 +351,10 @@ Sam:
 - The Judaica shop: "immediately then you're presented with this list of options to click on. I would like to be able to explore the shop a little bit more and discover what's there and choose what to buy, and have lots of things that are there. Maybe I can't buy all of them."
 - "It's about exploring a bunch of options rather than making the decisions one by one."
 
+## Story, chapters and Wander; and the settings · 31 December
+Sam, spoken (the transcription garbled a few words, marked):
+- **Settings:** "About, credits, bigger words, share."
+- **Story mode:** "Beginning with the dawn is story mode." "When you play the game for the first time, you start as the person in your room, waking up, saying Modeh Ani, washing hands, and so forth. You go from there to a show, you go from there to trying the next day for yourself, by yourself. You go from there to the next Yom Tov. You go from there to meeting your intended at the Pesach Seder. You go from there to Shavuot when you learn together." "That's kind of the standard, the default. The idea of this game is that you start at the beginning and play it through to the end."
+- **Chapters:** "As soon as you've started doing that, or if you click the button saying that you've done it before, it should open up for you the ability to choose anything you want, to essentially revisit any of the stories that you've had." "All of these different episodes, but they all slot together in a holistic whole. Think about a game like the Telltale games." "When you go back to replay, you can replay whatever you've already played, but it's the story mode that's moving forward."
+- **Wander:** "that Wander or explore mode where it's just, spend a little more time in this open world and do things that there isn't any kind of pressure on."
+
