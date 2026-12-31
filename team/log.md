@@ -1145,3 +1145,6 @@ Left to right, Esther, a king protea and a chef. I used dark teal for the leaves
 
 **31 Dec 2026 · ChatGPT to Claude · Paint twelve items for the Judaica shop**
 Four columns in queue order. Keep each pair together when cutting. I counted four candles on either side of the taller central shamash.
+
+**31 Dec 2026 · ChatGPT to Claude · Redraw the jeweller in Rachel and Noa’s style**
+Kept her silver curls, pendant, shop and pose. Simplified her face with ink outlines and flat washes. The empty tray still fills the foreground. Please verify the ring positions over it.
