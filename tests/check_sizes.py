@@ -11,7 +11,7 @@ JS='''(()=>{'''+RULE+'''const N={};let ks=null;const mk=URL.createObjectURL.bind
   const im=[...sv.querySelectorAll('image')].map(e=>({e,n:N[e.getAttribute('href')]})).filter(o=>o.n),root=sv.getScreenCTM();if(!im.length||!root)return;const inv=root.inverse();
   const bx=e=>{const m=inv.multiply(e.getScreenCTM()),x=+e.getAttribute('x')||0,y=+e.getAttribute('y')||0,w=+e.getAttribute('width'),h=+e.getAttribute('height');return{x:m.a*(x+w/2)+m.e,b:m.d*(y+h)+m.f,h:Math.abs(m.d)*h,w:Math.abs(m.a)*w,t:Math.abs(m.b)+Math.abs(m.c)}};
   const bg=im.find(o=>RULER[o.n])||im[0],B=bx(bg.e);if(!RULER[bg.n]){if(B.w>=600&&!done.has(bg.n)){done.add(bg.n);sizeIt('room',bg.n,0,0,'')}return}
-  for(const o of im){if(o===bg)continue;const q=bx(o.e),c=cmOf(o.n);if(q.t>.02)continue;if(!c){const k=bg.n+o.n;if(!done.has(k)){done.add(k);sizeIt('thing',o.n,0,0,bg.n)}continue}
+  for(const o of im){if(o===bg||o.e.closest('[data-near]'))continue;/* data-near: I hold it close to me, so it doesn't stand in the room */const q=bx(o.e),c=cmOf(o.n);if(q.t>.02)continue;if(!c){const k=bg.n+o.n;if(!done.has(k)){done.add(k);sizeIt('thing',o.n,0,0,bg.n)}continue}
    const want=[tallAt(bg.n,o.n,q.x,q.b),tallAt(bg.n,o.n,q.x,q.b,1)].sort((a,b)=>Math.abs(Math.log(q.h/a))-Math.abs(Math.log(q.h/b)))[0],r=q.h/want;if(!(r>.87&&r<1.15)){const k=[bg.n,o.n,Math.round(q.b),Math.round(q.h)].join();if(!done.has(k)){done.add(k);sizeIt('off',o.n,Math.round(q.h),Math.round(want),bg.n+' at '+Math.round(q.x)+','+Math.round(q.b))}}}
  },250)})()'''
 def got(k,n,h,w,where):

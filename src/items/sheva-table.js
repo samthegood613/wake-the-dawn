@@ -9,8 +9,10 @@
        end:()=>shevaTen(gone,hall,'eat')});                     before bentshing I count ten men
 
      hall.up      who has come forward with a cup: ezra, chaz, norm, bow, dadd, dadr, or rb (the Rabbi)
-     hall.on      1 when Uncle Norman has his own dish, hall.kcup where the cup of bentshing stands on the table (2255 is in front of the Rabbi), hall.bag 1 for the suitcase
+     hall.on      1 when Uncle Norman has his own dish, hall.kcup where the cup of bentshing stands on the table (2255 is in front of the Rabbi), hall.bag 1 for the suitcase, hall.day 1 for daylight in the windows,
+     hall.over   anything else that stands on the floor in front of the table
      hall.tags    {ezra:'Ezra'}: names over heads, hall.tap ['ezra']: who can be tapped
+     await shevaMix(gone,hall)   after the bracha on the wine I mix the wine of the two cups, and then everybody drinks
      shevaLook(x)    looks along the table; SHP[key][0] is where somebody sits
    meal() with ten:1 has the zimun of ten men; zimun:'wed' adds the words of a wedding. */
 /* Nobody's neighbour on the outer side may come forward if his own picture is cut there: dadd, norm, noa, bow and moust sit beside somebody who stays.
@@ -24,13 +26,14 @@ const shevaName=(k,h={})=>(h.names||{})[k]||SHP[k][4];
 function shevaPic(h={}){const out=h.out||[],U=h.up,sp=(n,x,y,w,hh)=>pic(n,x,y,w,hh);
  const seat=k=>{const[x,d,f]=SHP[k],y=786;if(k==='rb'){const w=640*META.rb_laugh[0]/700;return`<svg x="${x-d}" y="${y}" width="${w}" height="422" viewBox="0 0 ${w} 422">${sp('rb_laugh',0,0,w,640)}</svg>`}
    const[w,H]=META['sv_'+k];return f?`<g transform="translate(${x-d+w} ${y}) scale(-1 1)">${sp('sv_'+k,0,0,w,H)}</g>`:sp('sv_'+k,x-d,y,w,H)};
- let s=sp('sv_room',0,0,SVW,SVH);
+ let s=sp('sv_room',0,0,SVW,SVH)+(h.day?sp('sv_day',0,214.4,SVW,569):'');
  Object.keys(SHP).filter(k=>k[0]!=='f'&&!out.includes(k)&&k!==U).sort((a,b)=>Math.abs(SHP[a][0]-1370)-Math.abs(SHP[b][0]-1370)).forEach(k=>s+=seat(k));
  s+=sp('sv_table',0,890,2740,550);
  /* the dish that is added for the new face (Mishpacha 5:25), and the cup of bentshing in front of the Rabbi */
  if(h.on)s+=`<ellipse cx="1919" cy="1112" rx="62" ry="10" fill="#3a2010" opacity=".3"/>`+sp('sv_past',1857,1012,124,103);
- if(h.kcup)s+=`<ellipse cx="${h.kcup}" cy="1117" rx="26" ry="6" fill="#3a2010" opacity=".3"/>`+sp('sh_kcup',h.kcup-45,1030,90,90);
+ if(h.kcup)s+=`<ellipse cx="${h.kcup}" cy="1117" rx="26" ry="6" fill="#3a2010" opacity=".3"/>`+thingAt('sv_room','sh_kcup',h.kcup,1119);
  if(h.bag)s+='<ellipse cx="1872" cy="1412" rx="62" ry="10" fill="#2a1208" opacity=".45"/>'+sp('sv_case',1820,1222,110,192);
+ s+=h.over||'';
  s+=sp('sv_fl',0,SVH-META.sv_fl[1],...META.sv_fl)+sp('sv_fr',SVW-META.sv_fr[0],SVH-META.sv_fr[1],...META.sv_fr);
  if(U){const rb=U==='rb',n=rb?'rb_cup':'sv_up_'+U,H=740,w=H*META[n][0]/META[n][1];s+=`<ellipse cx="1060" cy="1606" rx="${rb?92:170}" ry="15" fill="#2a1208" opacity=".4"/>`+sp(n,1060-w/2,1612-H,w,H)}
  return s+`<g id="svt">${shevaMarks(h)}</g>`}
@@ -87,3 +90,20 @@ const SHEVA7=(()=>{const B=[BA,BAt,'Blessed are You, Hashem our God, King of the
 /* one of the seven, a page at a time, said by whoever has come forward. I answer Amen at the end */
 const shevaSay=(who,i)=>kept(()=>new Promise(f=>{const[t,P7]=SHEVA7[i],pg=vh<700?P7.flat().map(q=>[q]):P7;let n=0;cap('');/* on a small phone one line at a time, so that whoever says it stays in sight */const draw=()=>{const last=n===pg.length-1;panel(`<div class="page wdp sv7"><small>${who} · ${i+1} of 7${n?'':' · '+t}</small>${pg[n].map(([a,b,c])=>`<p class="he">${a}</p><p class="tl">${b}</p><p class="tr">${c}</p>`).join('')}</div><button class="btn" ${last?'data-am':'data-nx'}>${last?'Amen':'Go on'}</button>`,0);document.body.className='pan sh';shulFit();
  on('[data-nx]',()=>{A.tone(330+n*30,.6,.05,0,'triangle');n++;draw()});on('[data-am]',()=>{A.tone([392,440,494,523,587,659,784][i],.6,.1);$('#panel').innerHTML='';f('ok')})};draw()}));
+
+/* Two cups, one from bentshing and one from the sheva brachot. Sam, 1 January 2027: "Yes, mix them", "At the meal". So after Hagafen, and before anyone drinks, I pour from one into the other and back.
+   Only at the meals: under the chuppah there are no two cups at once */
+async function shevaMix(gone,h={}){const X={ben:290,shv:610},Y=560,NM={ben:['The cup of','bentshing'],shv:['The cup of the','sheva brachot']},L={ben:.9,shv:.9};let first='',air=null;
+ const cup=(x,y,l,t=0)=>`<g data-near transform="translate(${x} ${y}) rotate(${t})"><svg x="-150" y="-262" width="300" height="300" viewBox="0 0 200 200" overflow="visible"><defs><clipPath id="svc${x}"><path d="M40 0H160V22L156 32L140 148Q138 165 102 166Q66 165 64 148L44 32L40 22Z"/></clipPath><clipPath id="svr${x}"><ellipse cx="100" cy="21" rx="52" ry="15"/></clipPath></defs><g clip-path="url(#svc${x})">${pic('sh_kcup',0,0,200,200)}</g>${l>.02&&Math.abs(t)<30?`<g clip-path="url(#svr${x})"><ellipse cx="100" cy="${24+(1-l)*26}" rx="${52-(1-l)*6}" ry="15" fill="#6d1b33"/><path d="M64 ${22+(1-l)*26}q20 -8 44 -8" stroke="#b0566c" stroke-width="3" fill="none" stroke-linecap="round"/></g>`:''}</svg></g>`,
+  dish=x=>`<ellipse cx="${x}" cy="${Y+8}" rx="138" ry="34" fill="#3a2010" opacity=".22"/><ellipse cx="${x}" cy="${Y-4}" rx="132" ry="32" fill="#dfe1e0" stroke="#3a2417" stroke-width="5"/><ellipse cx="${x}" cy="${Y-8}" rx="92" ry="20" fill="#c3c7c8" stroke="#8b8f90" stroke-width="3"/>`,
+  lab=(x,t)=>t.map((q,i)=>`<text x="${x}" y="${Y+78+i*34}" text-anchor="middle" font-size="29" font-weight="600" fill="#3a2417">${q}</text>`).join(''),
+  cloth=()=>`<g data-near transform="translate(-1468 -1255) scale(1.4)">${shevaPic({...h,up:'',kcup:0,tap:[],tags:{}})}</g><rect x="-2700" y="250" width="6300" height="3000" fill="#f3e3c8"/><path d="M-2700 250H3600" stroke="#3a2417" stroke-width="5"/>${[-3,-2,-1,0,1,2,3,4].map(i=>`<path d="M${i*420-60} 262Q${i*420+30} 560 ${i*420-120} 1500" stroke="#e2cca6" stroke-width="10" fill="none"/>`).join('')}${[[95,330],[805,330]].map(([x,y])=>`<ellipse cx="${x}" cy="${y+6}" rx="120" ry="27" fill="#3a2010" opacity=".18"/><ellipse cx="${x}" cy="${y}" rx="120" ry="26" fill="#fffaf0" stroke="#3a2417" stroke-width="4"/><ellipse cx="${x}" cy="${y-2}" rx="80" ry="15" fill="none" stroke="#cdbb97" stroke-width="3"/>`).join('')}`,
+  /* while it pours: the cup that is tipped, over the one that stands */
+  pour=()=>{if(!air)return'';const[a,b]=air,m=a==='ben'?1:-1,rim=X[b]-m*16;return`<path d="M${rim-m*9} ${Y-306}Q${rim+m*7} ${Y-296} ${rim+m*7} ${Y-222}" stroke="#6d1b33" stroke-width="13" fill="none" stroke-linecap="round"/>`+cup(rim-m*243,Y-324,0,m*75)},
+  back=()=>cloth()+dish(X.ben)+dish(X.shv)+lab(X.ben,NM.ben)+lab(X.shv,NM.shv)+(air?cup(X[air[1]],Y,L[air[1]]):'')+pour(),
+  rect=k=>[X[k]-130,Y-300,260,330];
+ await byHand({W:900,H:900,box:[130,70,640,600],bg:'#5b3a22',back,things:()=>air?[]:['ben','shv'].map(k=>{const[x,y,w,h]=rect(k);return{k,x,y,w,h,art:cup(X[k],Y,L[k]),name:NM[k].join(' '),dot:k===first?0:1}}),
+  places:k=>({[k==='ben'?'shv':'ben']:[...rect(k==='ben'?'shv':'ben'),'The other cup']}),
+  drop:(k,p,ui)=>{if(k===first){ui.say('I’ve poured from that one. Now from the other cup, back into this one.','',1);return false}
+   ui.busy=1;const last=!!first;first=k;air=[k,p];A.water();(async()=>{await ui.wait(1500);if(gone())return;L[k]=last?.9:.45;L[p]=last?.9:1;air=null;ui.draw();if(!last){ui.busy=0;ui.say('And now back again.');return}ui.say('Now there’s wine from both in each cup.');await ui.wait(1700);if(!gone())ui.done('mixed')})();return true},
+  say:'Before anyone drinks, I mix the wine of the two cups.',sub:'I pour from one into the other, and then back.'})}

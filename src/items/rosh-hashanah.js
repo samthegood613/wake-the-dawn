@@ -70,7 +70,7 @@ const KIDA=['אֲשֶׁר בָּחַר בָּנוּ מִכָּל עָם וְרו
 function kidWords(id,yt,tail){const D=KIDDAY[yt],pg=[['The bracha on the wine.',SAY.hagafen.ph],['The bracha on the day.',[B1,KIDA,...D[1]]],['',D[2]],...tail];
  SAY[id]={plain:1,n:'Kiddush for '+D[0],he:'קידוש',en:'Over a full cup',part:pg.map(q=>q[0]),ph:pg.flatMap(q=>q[1])};PAGES[id]=pg.map(q=>q[1].length)}
 /* the table before the meal: the challot under their cover, the wine and the cup. o.back() draws what else stands there */
-function kidTable(o,full){const T=MTAB[o.at||'home'],S5=T[1],z=T[3],[W,H]=META[T[0]];
+function kidTable(o,full){if(o.tab)return o.tab(full);/* a table of the chapter's own */const T=MTAB[o.at||'home'],S5=T[1],z=T[3],[W,H]=META[T[0]];
  easel(W,H,450,pic(T[0],0,0,W,H)+(o.back?o.back():'')+mThing('bread','ml_cov','The challot',S5[0][0],S5[0][1],235*z)+mThing('wine','sh_wine','The wine',S5[1][0],S5[1][1],74*z)+mThing('cup',full?'hv_cup1':'sh_kcup','The Kiddush cup',S5[2][0],S5[2][1],118*z));Z=[...T[2]];shulFit()}
 /* o: at, as in meal(); id, the words from kidWords(); k, the step a mistake is counted under; c and sub, what is said first; why, reasons for other things
    on the table; ask(), a question of the chapter's own once the cup is full */
