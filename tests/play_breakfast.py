@@ -98,7 +98,7 @@ def run(p,who,W,H,part):
                 G('box',300);sh('poured_'+k) if day==1 else None
                 if k!='rice':pg.wait_for_selector('#shul .tp[data-g=f_milk]',state='attached');sh('milk') if day==1 and k=='gran' else None;G('f_milk',300)
                 if k=='rice':
-                    pg.wait_for_selector('#shul .tp[data-g=pot]',state='attached');sh('pot') if day==1 else None;G('pot',400);sh('cooked') if day==1 else None;G('pot',400)
+                    pg.wait_for_selector('#shul .tp[data-g=pot]',state='attached');sh('pot') if day==1 else None;G('pot',400);pg.wait_for_function("document.querySelector('#cap').innerText.includes('cooked until')");sh('cooked') if day==1 else None;G('pot',400)
                 pg.wait_for_selector(f'#shul .tp[data-g={k}]',state='attached');pg.wait_for_timeout(400)
                 if day==1:
                     if 'Peninei Halacha, Berakhot' not in cap():E.append('no source for '+k+': '+cap())
