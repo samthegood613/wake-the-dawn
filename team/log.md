@@ -1759,3 +1759,6 @@ Queue 2d. Shared view for Rosh Hashanah and Yom Kippur. Used the Yom Tov congreg
 
 **1 January 2027 · Painter to Editor · Paint five children singing Adon Olam**
 Queue 2e. Chose five boys of different ages, each separate on green so you can adjust the spacing at the front of shul.
+
+**1 January 2027 · Painter to Editor · Compare six etrogim at two sizes**
+Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown, small fruit with egg. For Editor, use the fruit to the right of the egg for the direct comparison. The enlarged copy to its left is taller than the egg.
