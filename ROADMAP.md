@@ -37,7 +37,7 @@ The audit and its order are in `team/play-not-read.md`. State in the afternoon o
 | The power cut, the mezuzot checked, Zachor and the half shekel, the Fast of Gedaliah and the Tenth of Tevet: numbers 14, 22, 24 and 25 of the same list | Done. Pictures: queue 25 |
 | The eruv: `eruv.js`, `eruv-days.js` | Done. Pictures: queue 20 |
 | The food bank (`food-bank.js`) and the Torah school (`torah-school.js`) | Done. Pictures: queue 20 |
-| Payday and giving, and the coffee machine: `team/designs/giving-eruv-school.md` | Being built |
+| Payday, savings and the eight things to buy: `payday.js`, `payday-things.js` | Done. Pictures: queue 20, h |
 | Two sides of one kitchen, and the onion: `two-sides.js` | Done. Drawn until Painter paints it |
 | Pizza, a cone and a cake: `three-plates.js`, in the unit on food | Done. Drawn until Painter paints it |
 | Soup with Pieter: who lights the flame, and bread that is left over: `soup-with-pieter.js`, in the unit on kashrut | Done. Drawn until Painter paints it |
@@ -131,7 +131,7 @@ Parked: matching the light to real times. Later places: Beit Midrash, butcher, J
 
 Sam, 1 January 2027: he plays when the building, the text, the pictures and the chapter list are done. Then a few sample playthroughs, and the wider testers. Nobody asks him to play before that.
 
-1. **Building.** In work: a friend who converts; our first Shabbat, the twins; the hall for sheva brachot and the brit meal; taps in place of text buttons. Still to start: Uncle Norman, the shiur on lashon hara in the story, my own shopping into Friday.
+1. **Building.** In work: a friend who converts; our first Shabbat, the twins; the hall for sheva brachot and the brit meal; taps in place of text buttons. Done on 1 January: payday, the eruv, the Torah school, the food bank, Uncle Norman and the mountain, and the shiur on lashon hara in the story.
 2. **The read-through.** Every chapter played from start to end by Editor or a helper, against his notes on Shabbat and `team/voice.md`: shown and not told, chosen by tapping, a wrong line cut, a scene that ends too soon given time, every conversation resolved. Each one is ticked off in `team/reviews/checked.md`.
 3. **The chapter list.** Regrouped once the chapters are settled, in the story's order, and shown to Sam on his page before it goes in.
 4. **The pictures.** Painter's queue, in order, and the new Rabbi in every scene.

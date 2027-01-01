@@ -4,6 +4,8 @@ Each is one chapter: no review and no "Back to the start" between the parts, one
 Each is left halfway from the menu and carried on at the part I reached. Prints ERRORS [] if all is well"""
 import sys,os,shutil
 from playwright.sync_api import sync_playwright
+sys.path.insert(0,os.path.dirname(__file__))
+from pay_steps import Pay
 from taps import make
 WAYS=[('what',dict(steal='not',matz='do',shm='do'),['steal','matz','shm']),('whom',dict(steal='ppl',matz='hash'),['steal','matz']),('when',dict(steal='all',matz='set',shm='set'),['matz','steal','shm']),
       ('where',dict(steal='every',matz='every',shm='land'),['shm','matz','steal']),('why',dict(steal='mish',matz='eid',shm='eid'),['steal','matz','shm'])]
@@ -54,7 +56,9 @@ def run(p,who,W,H):
     pg.wait_for_selector('#shul .tp[aria-label="Work"]',state='attached',timeout=30000);pg.wait_for_timeout(600);pg.locator('#shul .tp[aria-label="Work"]').dispatch_event('click');pg.wait_for_selector('#shul .hnd[data-g=cola]',state='attached',timeout=60000)
     T.tap('cola');T.tap('tray') if pg.query_selector('#shul .tp[data-g=tray]:not(.hnd)') else None;pg.click('#panel [data-hb]')
     pg.wait_for_function("document.querySelector('#cap').innerText.includes('Only a drink')",timeout=60000);v('k' if m else 'h');T.snack([('cola','Shehakol')],['Nefashot']);pg.wait_for_function("document.querySelector('#cap').innerText.trim()==''");v('ok')
-    review('u_work','A day at work',['A meeting at work','A work lunch'],['only what they needed to know','only a cold drink'])
+    # and payday follows the lunch
+    P=Pay(pg,None,E);P.cap('My salary');between('lunch');P.envelopes();P.into('food','school/');P.say('Close the');P.bag('food','school');P.bills('rent','food','car','light','else')
+    review('u_work','A day at work',['A meeting at work','A work lunch','Payday'],['only what they needed to know','only a cold drink','The food fund got R2 000'])
     # start again is offered too: a unit left at its second part can be begun from the first
     pg.evaluate("w=>localStorage.setItem('dawn_p_unit_'+w,JSON.stringify({k:'u_work',i:1,l:[['A meeting at work',['x']]]}))",who);pg.click('[data-u=u_work]');pg.wait_for_selector('#who [data-new]');pg.click('#who [data-new]');pg.wait_for_selector('#panel [data-r]');ok(ls('dawn_p_unit_'+who)['i']==0,'did not start again');leave()
     # ---- Learning with the Rabbi: the shiur

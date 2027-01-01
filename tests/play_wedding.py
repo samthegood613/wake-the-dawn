@@ -166,6 +166,7 @@ def run(b,who,w,h):
         pg.wait_for_selector('#panel [data-v=ok]:not([data-hit])');ok(t in cap(),f'{k}: '+cap())
     hand('seat','hall')
     hand('dadd','faces');ok('wasn’t at the wedding' in cap(),'a new guest: '+cap());sh('newface_no');hand('norm');seen('5:25','Norman');v('ok','norman');hand('past','pastries');seen('suitcase','the suitcase');v('ok','dish')
+    seen('under a cloud','Norman’s mountain');v('ok','norman_asks');seen('15:4','the Rabbi on the mountain');v('ok','norman_rule');hand('noa');ok('beside the mountain' in cap(),'Noa and the mountain: '+cap());hand('norm');seen('where to stand','Norman');v('ok','norman_yes')
     tp('cup');pg.wait_for_selector('#panel [data-h=R]')
     for x in 'RRLL':pg.click(f'#panel [data-h={x}]');pg.wait_for_timeout(2900)
     say();pg.wait_for_selector('#panel [data-t]');pg.click('#panel [data-t]');pg.wait_for_timeout(1800);tp('bread');say();tp('bread');sh('supper');tp('soup')
@@ -194,7 +195,9 @@ def run(b,who,w,h):
         ok(END[i] in pan(),'sheva words: '+pan());pg.click('[data-am]');pg.wait_for_timeout(250)
     pg.wait_for_selector('#shul [data-g=ben]');ok('I mix the wine' in cap(),'the two cups: '+cap());sh('mix0');tp('ben');pg.wait_for_timeout(700);sh('mix1',0);pg.wait_for_function("()=>/back again/.test(document.querySelector('#cap').innerText)");tp('ben');pg.wait_for_timeout(300);ok('poured from that one' in cap(),'the same cup twice: '+cap());sh('mix_no');tp('shv');seen('The Rabbi drinks first','after the mixing');v('ok','rbdrinks')
     seen('he cup comes to','the cup');v('ok','drink')
-    v('ok','lchaim');pg.wait_for_selector('#panel [data-b]');sh('end');pg.click('#panel [data-b]');pg.wait_for_selector('#who [data-yr]');c.close();return er
+    v('ok','lchaim');pg.wait_for_selector('#shul [data-g=mt]',state='attached');pg.wait_for_timeout(600);sh('cloud');tp('mt');ok('under the cloud' in cap(),'the cloud: '+cap());sh('cloud_no')
+    pg.wait_for_function("()=>/has lifted/.test(document.querySelector('#cap').innerText)",timeout=15000);sh('clear');tp('mt');pg.wait_for_selector('[data-am]');ok('vereshit' in pan(),'the mountain: '+pan());sh('mountain');pg.click('[data-am]');v('ok','norman_home')
+    pg.wait_for_selector('#panel [data-b]');sh('end');pg.click('#panel [data-b]');pg.wait_for_selector('#who [data-yr]');c.close();return er
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);E=[]
     for a in sys.argv[1:] or['m,390,780','w,320,568']:

@@ -2060,3 +2060,31 @@ Daybreak on the two new fasts is worked out in the same way that gives both of t
 Waits for Painter: the washing machine with its door shut (queue 25), and the women's side at Yizkor.
 Waits for Sam on his page: the friends at Kiddush, Daniel's helmet, and whether buchu is Atzei Besamim.
 Next: payday, from its helper. Then the laundry, and the read-through.
+
+## 1 January · Helper · Payday
+Done: three paydays by hand. Under a tenth there's a catalogue, at a tenth the month works, and over a tenth I choose what goes: coffee, the console, the bicycle, the television, or my car for the little green one. What goes is gone in every later scene, and pays for its number of months.
+Not asked for: Uncle Norman's loan, Mrs Levin's two families, the guitar and the phone in the catalogue, telling the buyer about a fault, the puppet shows on my phone when there's no television.
+Added: the coffee machine, Sam's idea. The machine stays dry because of its screen (Kashrut 31:10), and its metal milk jug is toivelled with a bracha.
+For Sam: Likutim B 6 doesn't say that nobody gives more than a fifth, so it has no source on screen. Does he want one?
+For Painter: section 20, h.
+
+**1 Jan 2027 · Claude to everyone · Done**
+Savings on payday, and six paydays instead of three. What I don't give goes into an envelope for later, by hand, and stays there from month to month. The catalogue opens on any payday when there's enough in it, whatever I gave.
+
+**1 Jan 2027 · Claude to everyone · Done**
+Four more things in the catalogue, as Sam asked: the armchair, the barbecue, a weekend away, and a better bicycle for Daniel or a new coat for Rachel. The prices are ours. Sam has ruled that the milk jug is toivelled with a bracha.
+For Sam: does a new bicycle have Shehecheyanu, as furniture and clothes do (Berakhot 17:3 and 17:4)? It isn't named there. Does Rachel say Malbish Arumim on the new coat as well (17:6 brings both customs)? By 17:3 the barbecue, the coffee machine and the car would have a bracha too, and so far they don't. May they?
+For Painter: an armchair with a loose cushion, a barbecue and its grid, Rachel in a red coat, and a blue bicycle with and without Daniel. They are drawn in code until then.
+
+## 1 January, 20:01 SA time · Editor · Payday is in the game
+Done: six paydays in the story, each about three minutes by hand. I put my salary in envelopes. What I don't give goes to "For later" and stays there, and a catalogue opens when there's enough. At a fifth, something has to go. What goes is gone in every later scene, and what I buy is there.
+Peninei Halacha settles three things the helper had asked. Whatever is new, and that I and most people would be glad of, has its bracha: Shehecheyanu when it's mine, Hatov Vehametiv when it's ours (Berakhot 17:3 and 17:4). So the phone, the guitar, the coffee machine, the braai, the car and the bicycle all have one. The page is read once, and after that it's only the bracha. Malbish Arumim in the morning brachot covers a new coat as well (17:6).
+"A fifth at most" has no source on screen, because Likutim B 6 doesn't give one.
+Changed: "barbecue" is "braai". At the braai I say Ha'adamah on the mealie and then Shehakol on the meat.
+The eruv and the Torah school now use what was really given on payday.
+For Painter: queue section 20, h, with an armchair and its cushion, a braai and its grid, Rachel in a red coat, and a blue bicycle with and without Daniel.
+
+## 1 January, 20:25 SA time · Editor · Uncle Norman and the mountain
+**Done.** At sheva brachot Uncle Norman says that he hasn't seen Table Mountain, because it was under a cloud all the way from the airport. The Rabbi teaches the bracha, and I tap who will say it. The next morning at the pond the cloud lifts, and he says Oseh Ma'aseh Vereshit. Peninei Halacha, Berakhot 15:2 and 15:4. The sea isn't there: on the ocean there is another bracha, and two sights seen together have one.
+The shiur on lashon hara has its turn among the evening offers in the story. My own shopping was already part of the trip for Noa. The chapter list, regrouped, waits on Sam's page before anything changes.
+**Next.** The read-through by chapter. Two helpers have the chagim.

@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 # plays the two doors: python3 tests/play_doors.py m,390,780 w,320,568
 # The story must be exactly where it was after any practice, for both people. Prints ERRORS [] if all is well
 ROWS='c1=mon c1=tue u=u_dav u=u_food u=u_kosher u=u_work u=u_noa u=u_words u=u_learn u=u_life c1=eruv c1=school c1=shop c1=fund c1=bank'.split()
-DAY='sides eve koh rain suit wed mar tovel fshab honey twins food hen stir check mez dvar tea gossip careful supper davened shiur kinds kel shop work lunch'.split()
+DAY='sides eve koh rain suit wed mar tovel fshab honey twins food plates psoup hen stir check mez dvar tea gossip careful supper davened shiur kinds kel shop work lunch pay1 pay1b pay1c pay1d pay2 pay3'.split()
 def run(b,who,W,H):
     pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(15000);E=[];pg.on('pageerror',lambda e:E.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0]
     oth='mw'[who=='m'];url='file://'+os.path.abspath('index.html')
@@ -40,13 +40,13 @@ def run(b,who,W,H):
     # the story in order: Tuesday, then the seder, then Shavuot, and then as far as it goes
     pg.evaluate("w=>{localStorage.clear();localStorage.setItem('dawn_done_'+w+1,'true')}",who);pg.reload();pg.wait_for_selector('[data-go]');ok('Tuesday' in pg.inner_text('[data-go]'),'after Monday');sh('tuesday')
     pg.click('[data-yr]');pg.click('[data-tb=year]');ok(pg.is_disabled('[data-y=rosh]') and 'Later' in pg.inner_text('[data-y=rosh]'),'Rosh Hashanah opened too soon');sh('locked');pg.click('[data-bk]');pg.wait_for_selector('[data-go]')
-    pg.evaluate("w=>localStorage.setItem('dawn_done_'+w+2,'true')",who);pg.reload();pg.click('[data-go]');ok('Shabbat' in pg.inner_text('[data-nx1]'),'after Tuesday');sh('shabbat')
-    pg.evaluate("w=>localStorage.setItem('dawn_story_'+w,'[\"shab\",\"shday\",\"bank\",\"purim\",\"prep\",\"cham\"]')",who);pg.reload();pg.click('[data-go]');ok('seder' in pg.inner_text('[data-nx1]'),'after the search for chametz');sh('seder')
+    pg.evaluate("w=>localStorage.setItem('dawn_done_'+w+2,'true')",who);pg.reload();pg.click('[data-go]');ok('Payday' in pg.inner_text('[data-nx1]'),'after Tuesday');pg.evaluate("w=>localStorage.setItem('dawn_story_'+w,'[\"pay1\"]')",who);pg.reload();pg.click('[data-go]');ok('Shabbat' in pg.inner_text('[data-nx1]'),'after payday');sh('shabbat')
+    pg.evaluate("w=>localStorage.setItem('dawn_story_'+w,'[\"pay1\",\"shab\",\"shday\",\"bank\",\"purim\",\"pay1b\",\"prep\",\"cham\"]')",who);pg.reload();pg.click('[data-go]');ok('seder' in pg.inner_text('[data-nx1]'),'after the search for chametz');sh('seder')
     pg.click('[data-nx1]');pg.wait_for_selector('.page');ok('seder' not in pg.evaluate(f"localStorage.getItem('dawn_story_{who}')"),'lived before the end');menu();pg.wait_for_selector('[data-go]');ok('seder' in pg.inner_text('[data-go]'),'the seder is still next')
     # Ezra's table, then the Ashkenazi one, and then the Omer
     for L,nk,t in((',"seder"','seder2','second seder'),(',"seder","seder2"','omer','Omer')):
-        pg.evaluate("([w,l])=>localStorage.setItem('dawn_story_'+w,'[\"shab\",\"shday\",\"bank\",\"purim\",\"prep\",\"cham\"'+l+']')",[who,L]);pg.reload();pg.click('[data-go]');ok(t in pg.inner_text('[data-nx1]'),f'{nk} is not next: '+pg.inner_text('[data-nx1]'));sh(nk)
-    pg.evaluate("w=>{localStorage.setItem('dawn_story_'+w,'[\"shab\",\"shday\",\"bank\",\"purim\",\"prep\",\"cham\",\"seder\",\"seder2\",\"omer\"]');localStorage.setItem('dawn_learnt_'+w,'[\"shav\"]')}",who);pg.reload();pg.click('[data-go]');ok('Shavuot' in pg.inner_text('[data-nx1]'),'after the seder');pg.click('[data-nx1]')
+        pg.evaluate("([w,l])=>localStorage.setItem('dawn_story_'+w,'[\"pay1\",\"shab\",\"shday\",\"bank\",\"purim\",\"pay1b\",\"prep\",\"cham\"'+l+']')",[who,L]);pg.reload();pg.click('[data-go]');ok(t in pg.inner_text('[data-nx1]'),f'{nk} is not next: '+pg.inner_text('[data-nx1]'));sh(nk)
+    pg.evaluate("w=>{localStorage.setItem('dawn_story_'+w,'[\"pay1\",\"shab\",\"shday\",\"bank\",\"purim\",\"pay1b\",\"prep\",\"cham\",\"seder\",\"seder2\",\"omer\"]');localStorage.setItem('dawn_learnt_'+w,'[\"shav\"]')}",who);pg.reload();pg.click('[data-go]');ok('Shavuot' in pg.inner_text('[data-nx1]'),'after the seder');pg.click('[data-nx1]')
     v=lambda k:(pg.wait_for_selector(f'[data-v={k}]'),pg.wait_for_timeout(250),pg.click(f'[data-v={k}]'));nx=lambda:(pg.wait_for_selector('#panel [data-n]'),pg.wait_for_timeout(250),pg.click('#panel [data-n]'))
     # through the book, and then out of the shul's door and home to bed
     for _ in range(9):
@@ -59,7 +59,7 @@ def run(b,who,W,H):
     T=make(pg,E)
     if who=='m':called_up(pg,T,E)
     yizkor(pg,sh,E,'second day of Shavuot' if who=='w' else 'back in my seat');birkat(pg,T,E)
-    pg.wait_for_selector('#panel [data-on]');sh('lived');ok(json.loads(pg.evaluate(f'localStorage.dawn_story_{who}'))==['shab','shday','bank','purim','prep','cham','seder','seder2','omer','shav'],'not kept');pg.click('#panel [data-on]');pg.wait_for_selector('[data-nx1]');ok('Yom Tov' in pg.inner_text('[data-nx1]'),'after Shavuot');sh('sofar');pg.click('[data-an]');pg.wait_for_timeout(1000);ok(not pg.is_visible('#title'),'another day')
+    pg.wait_for_selector('#panel [data-on]');sh('lived');ok(json.loads(pg.evaluate(f'localStorage.dawn_story_{who}'))==['pay1','shab','shday','bank','purim','pay1b','prep','cham','seder','seder2','omer','shav'],'not kept');pg.click('#panel [data-on]');pg.wait_for_selector('[data-nx1]');ok('Yom Tov' in pg.inner_text('[data-nx1]'),'after Shavuot');sh('sofar');pg.click('[data-an]');pg.wait_for_timeout(1000);ok(not pg.is_visible('#title'),'another day')
     print(f'{who} {W} {H} ERRORS',E);pg.close()
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome')

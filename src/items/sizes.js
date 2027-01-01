@@ -34,6 +34,7 @@ RULER={
  dlight:{eye:420,up:136,tops:[[150,600,520,690,900,915]]},purt:{eye:-190,up:213,tops:[[0,560,900,1130,75]]},/* the man at the candles, and the wine bottle */
  town:{skip:1},map:{skip:1},theatre:{skip:1},sky3:{skip:1},hanuk:{skip:1},rabbi6:{skip:1},hv_hands:{skip:1},
  /* drawn in code */
+ balcony:{mark:'M-3000 596H4000V610H-3000Z',eye:390,up:120},
  candle_window:{mark:'M262 90H538V300H262Z',eye:500,up:160,tops:[[240,686,560,706,862,862]]},
  yz_side:{eye:740,up:149},kip_side:{mark:'M-2000 470H3000V650H-2000Z',eye:250,up:257},car_seat:{mark:'M70 90Q400 50 730 90L800 540H0Z',cm:8.3}
  ,ketu:{w:900,eye:575,up:165}
@@ -53,7 +54,7 @@ const CM={'w_*':165,'w_pstretch':173,'m_*':177,'m_pstretch':185,m_bike:195,'fm_*
  'km?l*':177,'kw?l*':165,adon0:150,adon1:140,adon2:141,adon3:134,adon4:123,
  /* for what is drawn in code: tallAt(room,'baby',x,y) */
  baby:50,child:120,'kd*':118,basket:45,cot:95,carseat:60,chair:85,table:75,worktop:90,door:205,pew:95,
- pretzel:62,'dog*':62,car2_s:150,car2_f:150,car2_b:150,'car_m_*':195,'car_w_*':165,carbig_m:130,carbig_w:165,bike:107,
+ pretzel:62,'dog*':62,car2_s:150,'car0_*':150,coffee_mach:40,milk_jug:11,bbq_grid:45,car2_f:150,car2_b:150,'car_m_*':195,'car_w_*':165,carbig_m:130,carbig_w:165,bike:107,
  sh_wine:31,hv_wine:31,sh_kcup:13,'hv_cup*':13,jcup:14,sh_candles0:38,sh_candles1:40,cand:22,hanuk:26,sh_challot_cover:26,sh_challot_cut:26,sh_challot:25,ml_cov:17,ml_two:16,ml_cut:13,
  ml_chick:13,ml_soup:19,ml_salad:12,sh_salad:12,ml_salt:9,sh_salt:9,'br*':21,'ap*':9.5,'ba*':14,bath:0,bath_n:0,'yo*':12,'oj*':13,'gl*':14,'ru*':17,rusk:5,rusk2:5,bagel:9.5,dnut:8,sv_past:20,tw_guavas:16,
  hv_candle0:25,hv_candle1:28,hv_match:9,hv_clove:11,hv_cinn:8,hv_box:12,hv_mint:11,sh_tissues:17,sh_tv:80,sh_urn:42,sh_urn_open:34,
@@ -75,7 +76,7 @@ const cmOf=n=>{if(n in CM)return CM[n];const k=Object.keys(CM).find(k=>/[*?]/.te
  tallAt=(room,n,x,y,floor)=>cmOf(n)*cmAt(room,x,y,floor)*(cmOf(n)<16?1.3:1),
  /* on a table or shelf seen close to, s pixels to a centimetre. Put the things in a group with data-cm="s", so that they can be checked */
  nearAt=(s,n,x,y)=>prop7(n,x,y,cmOf(n)*s*(cmOf(n)<16?1.3:1)*META[n][0]/META[n][1]),
- whoAt=(room,n,x,y)=>stand7(n,x,y,tallAt(room,n,x,y,1)),
+ whoAt=(room,n,x,y)=>stand7(n,x,y,tallAt(room,n,x,y,1))+(room==='street'&&/^w_stand/.test(n)&&S.who==='w'&&treat('coat')?coatOn(n,x,y,tallAt(room,n,x,y,1)):''),
  thingAt=(room,n,x,y,floor)=>prop7(n,x,y,tallAt(room,n,x,y,floor)*META[n][0]/META[n][1]);
 /* walking through our home, I'm as tall as the ruler says */
 if(typeof document!=='undefined'){for(const r of['bed','bath','living','kit'])Object.defineProperty(TALL,r,{get:()=>Math.round(tallAt(r,(S.who||'m')+'_stand',0,FEET[r],1))});

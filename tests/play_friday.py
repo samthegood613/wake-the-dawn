@@ -101,7 +101,8 @@ def run(b,who,W,H,power=0):
     # the candles
     pg.wait_for_selector('#shul .hnd[data-g=siddur]',state='attached');pg.wait_for_timeout(900);sh('candles')
     if who=='m':
-        T.tap('box');ok('bracha comes first' in cap(),'lights first: '+cap());T.tap('siddur');nx();T.tap('box');sh('match');drag('match','c1');has('#hf9','one candle');sh('one_lit');drag('match','c2');pg.wait_for_selector('[data-v=thanks]');has('image[width="1116"]','I am not seen lighting');sh('lit');v('thanks')
+        T.tap('box');ok('bracha comes first' in cap(),'lights first: '+cap());T.tap('siddur');nx();T.tap('box');sh('match');drag('match','c1');has('#hf9','one candle');sh('one_lit');drag('match','c2');pg.wait_for_selector('#shul [data-g=see]',state='attached');sh('lit');ok('stand at my candles' in cap(),'his request: '+cap());ok('finds' not in pg.text_content('#shul svg') and 'ask it for them' not in pg.text_content('#shul svg'),'he sees her words')
+        T.tap('fam');ok('my mother and father' in cap(),'asked: '+cap());sh('asked_m');k=pg.evaluate("[localStorage.dawn_prayer_m||localStorage.dawn_p_prayer_m||'',localStorage.dawn_herPrayer||'']");ok('"fam"' in k[0] and not k[1],f'kept: {k}');T.tap('see')
     else:
         T.tap('siddur');ok('light first' in cap(),'bracha first: '+cap());T.tap('me');ok('nothing to see' in cap(),'eyes first: '+cap());T.tap('box');drag('match','c2');drag('match','c1');till('cover my eyes');T.tap('siddur');ok('cover my eyes, say it' in cap(),'eyes: '+cap());T.tap('me');pg.wait_for_selector('#panel [data-n]');has('image[height^="507.8"]','my eyes are not covered');q=len(E);sh('eyes');del E[q:];nx()
         # her own prayer: last week's comes back once, she asks again, takes one away, adds one, says her own words, and looks at the lights
