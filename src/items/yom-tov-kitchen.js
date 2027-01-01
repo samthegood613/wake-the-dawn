@@ -110,7 +110,7 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
   overlay=`<g ${L} pointer-events="none"><rect x="392" y="496" width="128" height="134" fill="#9aa0ac"/><rect x="406" y="536" width="100" height="78" fill="#2a2d38"/><path d="M410 515h92" fill="none"/><rect x="396" y="470" width="120" height="14" fill="#4a4d5c"/></g>`,
   KBOX=deepBox([70,190,670,520],800),
   candS=(x,y,w,lit)=>{const n=lit?'sh_candles1':'sh_candles0',h=w*META[n][1]/META[n][0];return shade(x,y,w)+pic(n,x-w/2,y-h,w,h)},
-  kitchen=(x='',n='',box=KBOX)=>scene(1200,800,roomPic('kit',n)+overlay+(o.flame==='candle'||o.flame==='borrow'?`<g transform="translate(548 482) scale(.46)">${longc(0,0)}</g>`:GAS()?[0,1,2,3,4,5].map(i=>`<path d="M${402+i*7} 470q-3 -8 3 -14q6 6 3 14z" fill="#4a9be8"/>`).join(''):'')+x,box),
+  kitchen=(x='',n='',box=KBOX)=>scene(1200,800,'<path d="M-3000 -3000h7000v3002h-7000z" fill="#e4d8c5"/><path d="M-3000 798h7000v3000h-7000z" fill="#ccac88"/>'+roomPic('kit',n)+overlay+(o.flame==='candle'||o.flame==='borrow'?`<g transform="translate(548 482) scale(.46)">${longc(0,0)}</g>`:GAS()?[0,1,2,3,4,5].map(i=>`<path d="M${402+i*7} 470q-3 -8 3 -14q6 6 3 14z" fill="#4a9be8"/>`).join(''):'')+x,box),
   /* ---- two candles on my table. Their wicks are at CW ---- */
   CANW=tallAt('ml_home','sh_candles0',469,1085)*META.sh_candles0[0]/META.sh_candles0[1],cwk=CANW/300,CW={c0:[469-53*cwk,1085-373*cwk,'The first candle'],c1:[469+53*cwk,1085-373*cwk,'The second candle']},
   two=lit=>candS(469,1085,CANW,0)+Object.entries(CW).filter(([k])=>lit.has(k)).map(([,[x,y]])=>glow(x,y-16,50)+flame(x,y+5,50)).join(''),
