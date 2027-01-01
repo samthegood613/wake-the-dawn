@@ -12,6 +12,7 @@
      drop:(k,place,ui)=>…,      I put a thing in a place. Return true if it stays there
      front:()=>svg,             optional: in front of everything
      say:'…',sub:'…',           the first words, if any
+     over:(k,held)=>'table',    optional: a tap on thing k while I hold something else means I put it in this place
      bar:()=>['The table is laid',ui=>…]   optional: a button for when I think I'm done
    });
    ui.say(words,source,wrong)  ui.draw()  ui.done(value)  ui.wait(ms)  ui.busy
@@ -25,7 +26,7 @@ function byHand(o){return kept(()=>new Promise(res=>{const my=run,W=o.W||800,H=o
   dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="${Math.max(7,W/90)}" fill="#fff" stroke="#ffffff66" stroke-width="${Math.max(6,W/100)}" pointer-events="none"/>`,
   hit=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#0000"/>`,
   put=(k,p)=>{up=null;const ok=o.drop&&o.drop(k,p,ui);if(ok)A.tick();if(!end)draw();return ok},
-  tap=q=>{if(ui.busy||end)return;if(q.tap){up=null;q.tap(ui);return}const S0=Object.keys(spots(q.k));if(S0.length===1)return put(q.k,S0[0]);up=up===q.k?null:q.k;A.tick();draw()};
+  tap=q=>{if(ui.busy||end)return;if(up&&up!==q.k&&o.over){const p=o.over(q.k,up);if(p&&spots(up)[p])return put(up,p)}if(q.tap){up=null;q.tap(ui);return}const S0=Object.keys(spots(q.k));if(S0.length===1)return put(q.k,S0[0]);up=up===q.k?null:q.k;A.tick();draw()};
  function draw(){const T=list(),P=up?spots(up):{},was=$('#shul svg')&&$('#shul').dataset.hands===String(my)?$('#shul svg').style.cssText:'';
   easel(W,H,W/2,(o.bg?`<rect x="${-3*W}" y="${-3*H}" width="${7*W}" height="${7*H}" fill="${o.bg}"/>`:'')+(o.back?o.back():'')+Object.entries(P).map(([k,[x,y,w,h,n]])=>up?`<g class="tp" data-g="${k}" tabindex="0" role="button" aria-label="${n}">${hit(x,y,w,h)}${dot(x+w/2,y+h/2)}</g>`:'').join('')
    +T.map(q=>`<g class="tp hnd${up===q.k?' up':''}" data-g="${q.k}" tabindex="0" role="button" aria-label="${q.name}"${up===q.k?' aria-pressed="true"':''}>${q.art||''}${hit(q.x,q.y,q.w,q.h)}${q.dot===0||up?'':dot(q.x+q.w/2,q.y+q.h/2)}</g>`).join('')+(o.front?o.front():''));
