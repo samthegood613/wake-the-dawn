@@ -30,7 +30,7 @@ function shevaPic(h={}){const out=h.out||[],U=h.up,sp=(n,x,y,w,hh)=>pic(n,x,y,w,
  Object.keys(SHP).filter(k=>k[0]!=='f'&&!out.includes(k)&&k!==U).sort((a,b)=>Math.abs(SHP[a][0]-1370)-Math.abs(SHP[b][0]-1370)).forEach(k=>s+=seat(k));
  s+=sp('sv_table',0,890,2740,550);
  /* the dish that is added for the new face (Mishpacha 5:25), and the cup of bentshing in front of the Rabbi */
- if(h.on)s+=`<ellipse cx="1919" cy="1112" rx="62" ry="10" fill="#3a2010" opacity=".3"/>`+sp('sv_past',1857,1012,124,103);
+ if(h.on)s+=`<ellipse cx="1919" cy="1112" rx="44" ry="8" fill="#3a2010" opacity=".3"/>`+sp('sv_past',1876,1040,87,72);
  if(h.kcup)s+=`<ellipse cx="${h.kcup}" cy="1117" rx="26" ry="6" fill="#3a2010" opacity=".3"/>`+thingAt('sv_room','sh_kcup',h.kcup,1119);
  if(h.bag)s+='<ellipse cx="1872" cy="1412" rx="62" ry="10" fill="#2a1208" opacity=".45"/>'+sp('sv_case',1820,1222,110,192);
  s+=h.over||'';

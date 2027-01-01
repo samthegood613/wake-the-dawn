@@ -42,15 +42,15 @@ YEAR.purim={n:'Purim',s:'The four mitzvot',b:'Shulchan Aruch',src:'Orach Chaim 6
   {h:'The meal',t:['We eat a festive meal with bread, meat and a little wine, or grape juice. It usually starts in the afternoon.','Hamotzi doesn’t cover wine. It has its own bracha, Hagafen.','The giving and the meal are on Purim day, not at night.']}],go:purim};
 /* the bottle and the juice close to, and my own glass: I choose, pour a little, say Hagafen and drink. Hamotzi doesn't cover wine */
 async function purimGlass(gone){const wood=()=>wood7(-200)+'<path d="M-2000 560H2800V2800H-2000Z" fill="#efe3cd"/><path d="M-2000 560H2800" stroke="#cdb48f" stroke-width="10"/><path d="M-2000 590H2800" stroke="#cdb48f" stroke-width="3"/>',
-  /* lv: how much is in the glass, 0 to 1. A small pour is a third of it */
-  G=(lv,x=400,y=800)=>{const h=150*lv,w=58+lv*18;return`<ellipse cx="${x}" cy="${y}" rx="62" ry="10" fill="#3a2010" opacity=".25"/><path d="M${x-52} ${y-4}Q${x} ${y-22} ${x+52} ${y-4}Q${x} ${y+8} ${x-52} ${y-4}Z" fill="#dfeaf0" stroke="#3a2417" stroke-width="4"/><path d="M${x-5} ${y-14}V${y-110}H${x+5}V${y-14}Z" fill="#dfeaf0" stroke="#3a2417" stroke-width="3"/>${lv?`<path d="M${x-w} ${y-108-h}Q${x-w+6} ${y-112} ${x} ${y-110}Q${x+w-6} ${y-112} ${x+w} ${y-108-h}Z" fill="#7a1f3a"/><ellipse cx="${x}" cy="${y-108-h}" rx="${w}" ry="${w*.2}" fill="#98304c"/>`:''}<path d="M${x-72} ${y-280}Q${x-92} ${y-112} ${x} ${y-108}Q${x+92} ${y-112} ${x+72} ${y-280}" fill="#eef6fa" fill-opacity=".28" stroke="#3a2417" stroke-width="4"/><ellipse cx="${x}" cy="${y-280}" rx="72" ry="13" fill="#eef6fa" fill-opacity=".35" stroke="#3a2417" stroke-width="4"/>`},
+  /* Painter's glass: empty, a third full, a sixth full */
+  G=(lv,x=400,y=800)=>`<ellipse cx="${x}" cy="${y-6}" rx="62" ry="10" fill="#3a2010" opacity=".25"/>`+pic(lv>.3?'wg1':lv?'wg2':'wg0',x-74,y-350,148,350),
   draw=(lv,tap)=>box7(800,920,wood()+[['wine','The wine','hv_wine',170,760,118],['juice','The grape juice','p_juice',632,760,160]].map(([k,n,i,x,y,w])=>{const h=w*META[i][1]/META[i][0],a=prop7(i,x,y,w)+tag7(x,y-h*.42,k==='wine'?'Wine':'Juice',26);return tap==='pour'?thing7(k,n,x-100,y-h,200,h+10,a+dot7(x,y-h*.2)):a}).join('')+(tap==='glass'?thing7('glass','My glass',300,500,200,320,G(lv)+dot7(400,600)):G(lv)),[60,300,680,540]);
  draw(0,'pour');const k=await pickOne('Wine, or grape juice?','A little, in my own glass.',[]);if(gone())return;A.pour?A.pour():A.water();draw(.34);cap('');await wait(rewinding()?0:900);if(gone())return;
  await okay('Hamotzi covers what I eat, and the water I drink. Wine is so important that it has its own bracha.',(k==='juice'?'Grape juice has the same one. Peninei Halacha, Berakhot 7:3 and 7:6':'Peninei Halacha, Berakhot 7:3'),'Say Hagafen');if(gone())return;
  cap('');await sayIt('hagafen');if(gone())return;draw(.34,'glass');await pickOne('','',[]);if(gone())return;sipIt();draw(.17,'glass');await pickOne('','',[]);if(gone())return;sipIt();draw(0);await wait(rewinding()?0:700);return k}
 function purim(){const my=++run,gone=()=>my!==run;(async()=>{let q,drank;const read=async ks=>{for(const k of ks){await megLine(k,gone);if(gone())return}};
  /* the night before the Fast of Esther, and the early morning (fast-alarm.js). The bedroom is lit for it, and then the evening light comes back */
- {const L=S.L,Ls=S.Ls,no=NO;S.L=S.Ls=1;NO=0;await fastNight({gone,key:'purim',name:'the Fast of Esther',from:PU_DAWN,usual:PU_USUAL});if(gone())return;
+ {const L=S.L,Ls=S.Ls,no=NO;S.L=S.Ls=1;NO=0;/* the Shabbat before, and then the fast (purim-zachor.js) */await zachorDay(gone);if(gone())return;await fastNight({gone,key:'purim',name:'the Fast of Esther',from:PU_DAWN,usual:PU_USUAL});if(gone())return;await halfShekel(gone);if(gone())return;
   await fastNext(gone,1020,()=>{S.L=L;S.Ls=Ls;NO=no;homeScene()});if(gone())return}
  /* the night */
  S.tv=0;const P=await beforePurim(gone);if(gone())return;
@@ -108,7 +108,7 @@ function purim(){const my=++run,gone=()=>my!==run;(async()=>{let q,drank;const r
  await until('purim','We’ve eaten and sung. What do we add in bentshing today?','',[['h','Hallel'],['a','Al Hanissim'],['x','Nothing extra']],'a',{h:'We don’t say Hallel on Purim. Reading the Megillah is our Hallel.',x:'On Purim we thank Hashem for the miracle.'});if(gone())return;
  /* the shared bentshing, with Purim's own lines after the opening of Al Hanissim. The Purim lines should move into meal.js */
  {const base=MADD.hanis[1];MADD.hanis[1]=[...base,...SAY.hanis.ph];cap('');const p=mealBentsh(['hanis'],{day:['pur']});MADD.hanis[1]=base;await p;if(gone())return}
- yearEnd('Purim',['I heard the Megillah at night and by day.',`I sent Noa ${sent}.`,`I gave to two people, and ate the Purim meal with friends${ATE.length?'. I had '+(ATE.length>1?ATE.slice(0,-1).join(', ')+' and '+ATE[ATE.length-1]:ATE[0]):''}.`,`I said Hagafen over a little ${drank==='juice'?'grape juice':'wine'}.`],'Purim again',purim)})()}
+ yearEnd('Purim',['I heard Zachor, and the Megillah twice.',`I sent Noa ${sent}.`,`I gave to two people, and ate the Purim meal with friends${ATE.length?'. I had '+(ATE.length>1?ATE.slice(0,-1).join(', ')+' and '+ATE[ATE.length-1]:ATE[0]):''}.`,`I said Hagafen over a little ${drank==='juice'?'grape juice':'wine'}.`],'Purim again',purim)})()}
 
 /* I choose what I eat. The dishes are the ones in the painting, and what I take goes onto my plate */
 let ATE=[];

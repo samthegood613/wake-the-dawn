@@ -28,7 +28,7 @@ def run(b,who,W,H):
         if t:ok(t in cap(),f'{a} on {b}: '+cap())
         if no is not None:ok(red()==bool(no),f'{a} on {b}: the red outline')
     pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");start('tovel')
-    till('presents from our wedding');sh('home');tap('box');ok('First I look up' in cap() and red(),cap());tap('book')
+    till('the first of our wedding presents');sh('opened');tap('open');till('two boxes of them');sh('home');tap('box');ok('First I look up' in cap() and red(),cap());tap('book')
     for i in range(4):pg.wait_for_selector('#panel .pg7');sh(f'book{i}',0);pg.click('#panel [data-nx]');pg.wait_for_timeout(200)
     till('We take the boxes');tap('box');go('the one with the plates')
     till('I put each thing down');sh('box1')

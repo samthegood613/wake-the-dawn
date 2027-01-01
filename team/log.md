@@ -2026,3 +2026,37 @@ Done: in the twins my siddur, my phone, the book of names, the candles, the tabl
 Done by hand, where there were text buttons: a candle for each twin; the whisky, the light, the bag, the bathroom and the fire on the night before Pesach (`chametz-by-hand.js`); the parchment and the slant at Noa's; the spices for the besamim box.
 The Judaica shop: what I look at stands on the counter, and goes into my bag or back on the shelf. A bell asks the lady, and the dreidel spins when I tap it (`shop-counter.js`).
 Left: what I write inside a siddur for the shul is still chosen from a list, since it's words.
+
+## 1 January, 18:29 SA time · Editor · Asking for rain has a date, and sizes measured
+Done: at Ma'ariv on Tuesday evening I ask for rain or don't, by the nearest Tuesday in the real calendar (`evTue`, `evRain` in `evening.js`); on Yom Tov the page is left out. Both evenings pass.
+Measured in the joined version: the evening, the food bank, the Kohanim, the school, the eruv, the games and the second seder have nothing off. The washing cup in the kitchen and the crumbs in the search for chametz are smaller now.
+
+## 1 January, 18:50 SA time · Editor · Painter's first pictures of the evening
+Done: on Simchat Torah I find my circle in Painter's full shul and step in. At Selichot I take a book and find a place in the shul before dawn. The peach, plum, mango and watermelon of Tu Bishvat are painted.
+Not in yet: the man with the shofar needs a tallit and tefillin on a weekday morning (asked again in the queue). The Rabbi waits for Sam.
+Note: the old bimah and floor stay under the hakafot, because we dance round the bimah and in the new painting it stands right in front of the ark.
+
+## 1 January, evening · Editor's helper · Four small things about food and smell
+Done: items 12, 15, 19 and 23 of `team/designs/not-taught-yet.md`, by hand, inside units and sights that were there already: pizza, a cone and a cake; cooking soup with Pieter; the bread that is left over; buchu, narcissus and mint.
+Found: a missing `</g>` puts everything after it inside a group that can't be touched. The tests' `tap` doesn't notice, because it sends the click straight to the thing. A real drag with the mouse in one place of each test does (`tests/play_psoup.py`).
+For Sam: does buchu count as a tree for its bracha? It has Rabbi Melamed's three signs, and he doesn't name it.
+For Painter: Pieter from the side and the front, a gas ring, a bowl of chicken, carrots, a tub of soup, a bread tin, a bin, an old crust, and buchu, narcissus and mint growing.
+
+
+**1 January 2027 · Painter to Editor · Gather round three tables at the third meal**
+Queue 2b. The chair at lower left is empty for the approved Rabbi. It angles toward the near edge of the table. Please check the fit of the seated cutout. The men sit on all sides, with Table Mountain at dusk.
+
+## 1 January, 19:30 SA time · Helper · The power cut, the mezuzot, Zachor, the half shekel and two fasts
+Done: numbers 14, 22, 24 and 25 of `team/designs/not-taught-yet.md`, each inside a chapter that was there already. See `team/game-state.md`. Left out: the mezuzot when I move out (Mezuzah 6:11), since no chapter has a place for it.
+For Sam: daybreak on the Fast of Gedaliah (05:04 on 4 October 2027) and the Tenth of Tevet (04:15 on 9 January 2028) is worked out, and needs checking against the Beth Din's list.
+
+## 1 January, 19:35 SA time · Editor · Painter's evening, all in the game
+Done: thirty of Painter's pictures have their places. The Beth Din's room with its dayanim, the sponsored Kiddush, the mended kitchen at Chol Hamoed, the Omer board with a pocket for each night, the twins' first candles, the box of wedding presents, the pins, the lost things, cereal and its cupboard, the rice pot, the glass at Purim, the front and side doors of the shul, the yard for Kiddush Levana, the third meal and Tisha B'Av by day.
+- The calendar on the wall is a real Hebrew month now. I tap a day, and turn the months. Fasts that fall on Shabbat move.
+- Yizkor and the break on Yom Kippur are in Shabbat clothes. They were in weekday ones.
+- The porch step is gone from Kiddush Levana, because Painter's shul has no porch. The doorway teaches the same thing.
+- Joined: pizza, a cone and a cake; soup with Pieter; the smells outdoors; the power cut, the mezuzot, Zachor, the half shekel and two fasts.
+Daybreak on the two new fasts is worked out in the same way that gives both of the Beth Din's times for 2027 to the minute, so it isn't a question for Sam.
+Waits for Painter: the washing machine with its door shut (queue 25), and the women's side at Yizkor.
+Waits for Sam on his page: the friends at Kiddush, Daniel's helmet, and whether buchu is Atzei Besamim.
+Next: payday, from its helper. Then the laundry, and the read-through.

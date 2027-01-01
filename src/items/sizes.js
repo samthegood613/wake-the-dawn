@@ -26,7 +26,7 @@ RULER={
  yd:{eye:830,up:159},yn:{eye:830,up:159},sukday:{eye:661,up:140,tops:[[190,755,620,812,75]]},
  chup:{eye:409,up:257},/* the poles and the little table, which is where people stand. The chairs in front are painted smaller */
  /* in shul, from the pews (95): .96 at 1181 and 2.3 at 1480. The steps of the ark are painted bigger than the pews beside them, so they are measured from the ark */
- shul3:SHULR,shul_wd:SHULR,shul_sh:SHULR,shul_yt:SHULR,shul_hh:SHULR,shul_sn:SHULR,shul_sf:SHULR,
+ shul3:SHULR,shul_dawn:SHULR,shul_wd:SHULR,shul_sh:SHULR,shul_yt:SHULR,shul_hh:SHULR,shul_sn:SHULR,shul_sf:SHULR,
  shul_aisle:{eye:453,up:227},shav:{eye:827,up:175},
  /* halls and shops */
  hall:{eye:496,up:312},kiddush:{eye:640,up:215,tops:[[60,800,480,930,75],[870,800,1300,930,75]]},aisle:{eye:595,up:145,tops:[[270,830,650,1075,1204,1204]]},nr_bed:{eye:567,up:125},nr_kit:{eye:567,up:125},nr_open:{eye:567,up:125},hshop:{eye:400,up:165},
@@ -35,10 +35,10 @@ RULER={
  town:{skip:1},map:{skip:1},theatre:{skip:1},sky3:{skip:1},hanuk:{skip:1},rabbi6:{skip:1},hv_hands:{skip:1},
  /* drawn in code */
  candle_window:{mark:'M262 90H538V300H262Z',eye:500,up:160,tops:[[240,686,560,706,862,862]]},
- kip_side:{mark:'M-2000 470H3000V650H-2000Z',eye:250,up:257},car_seat:{mark:'M70 90Q400 50 730 90L800 540H0Z',cm:8.3}
+ yz_side:{eye:740,up:149},kip_side:{mark:'M-2000 470H3000V650H-2000Z',eye:250,up:257},car_seat:{mark:'M70 90Q400 50 730 90L800 540H0Z',cm:8.3}
  ,ketu:{w:900,eye:575,up:165}
  ,se_mine:{w:1024,eye:560,up:150,tops:[[30,850,860,1540,1229,2379]]},se_table:{w:1024,eye:560,up:150},se_lean:{w:1024,eye:560,up:150},se_story:{w:1024,eye:560,up:150,tops:[[30,850,860,1540,1229,2379]]},se_meal:{w:1024,eye:560,up:150},se_door:{w:1024,eye:560,up:150}
- ,tw_wall:{skip:1},tw_wall1:{skip:1},near:{cm:10},tw_book:{mark:"id=\"tw_book\"",cm:17},ah_flats:{mark:'id="ah_flats"',cm:1.36},ah_lane:{mark:'id="ah_lane"',eye:137,up:274},tw_bedside:{mark:"id=\"tw_bedside\"",cm:9}
+ ,tw_wall:{skip:1},tw_wall1:{skip:1},near:{cm:10},mz_door:{mark:'id="mz_door"',cm:5.2},tw_book:{mark:"id=\"tw_book\"",cm:17},ah_flats:{mark:'id="ah_flats"',cm:1.36},ah_lane:{mark:'id="ah_lane"',eye:137,up:274},tw_bedside:{mark:"id=\"tw_bedside\"",cm:9}
  ,sv_room:{w:2740,eye:560,up:252,tops:[[0,1060,2740,1135,1272,1379],[680,1180,2000,1290,1449,1559]]},mikveh:{w:800,eye:250,up:240,tops:[[490,545,800,640,613,730]]}
  /* the second seder: the table is as big as the one above, and the people sit, or stand, behind it */
  ,s2:{mark:'id="s2tab"',eye:560,up:150,pews:1,tops:[[-300,850,1324,1540,1229,2379]]}

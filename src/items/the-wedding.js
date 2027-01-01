@@ -314,7 +314,7 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
  /* ---- a few quiet minutes (5:5) ---- */
  /* the witnesses see us go in, and then wait outside. There is food on the table, I choose by tapping it, and the bracha is said.
     Burekas are Mezonot, and Al Hamichyah afterwards, however big they are, unless I make a meal of them (Berakhot 6:8) */
- const YF={bur:[['ml_bur','ml_bur','ru2'],560,1052,180,'mezonot','A plate of burekas'],apple:[['ap0','ap1','ap2'],690,1108,104,'haetz','An apple'],juice:[['oj0','oj1','oj2'],398,1004,96,'shehakol','A glass of orange juice']},ate={},
+ const YF={bur:[['ml_bur','ml_bur','ru2'],560,1052,180,'mezonot','A plate of burekas'],apple:[['ap0','ap1','ap2'],690,1108,104,'haetz','An apple'],juice:[['oj0','oj1','oj2'],383,1004,126,'shehakol','A glass of orange juice']},ate={},
   yroom=w=>{view('ketu',450,behindW((w?figR('ketu','wt_c',375,1130,0)+figR('ketu','wt_e',215,1130,0):'')+figR('ketu','wd_w',490,1130,0)+figR('ketu','wd_m',660,1130,0))+'<g id="yfw"></g><g id="wtw"></g>');aimW(415,850,660,640,'','#b14b25')},
   yfood=(sid=0,door=0)=>{put('yfw','<path d="M232 804Q470 794 716 804Q790 960 842 1128Q500 1152 148 1128Q184 960 232 804z" fill="#fdf8ec" stroke="#3a2417" stroke-width="3"/><path d="M248 820Q470 811 702 820Q770 965 816 1112Q500 1134 174 1112Q206 965 248 820z" fill="none" stroke="#7d9bb5" stroke-width="5"/><g data-cm="6.9">'+Object.entries(YF).map(([k,[n,x,y,w]])=>{const m=n[ate[k]||0],h=w*META[m][1]/META[m][0];return`<ellipse cx="${x}" cy="${y-4}" rx="${w*.42}" ry="8" fill="#3a2417" opacity=".22"/>`+pic(m,x-w/2,y-h,w,h)}).join('')+pic('o_siddur',178,985,135,130)+'</g>');
    spots(...Object.entries(YF).filter(([k])=>(ate[k]||0)<2&&!sid).map(([k,[n,x,y,w,,t]])=>[k,x-w/2,y-w*.72,w,w*.72,t]),...(sid?[]:[['sid',185,975,130,145,'The siddur']]),['door',80,930,110,220,'The door'])};
@@ -370,8 +370,10 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
  await okay('The Rabbi: “We need ten men at the meal. And we need a new face: somebody who hasn’t yet shared in your simcha. Because he has come, there is more of it.”','For Ashkenazim one new face is enough. On Shabbat and Yom Tov the day itself is enough.','Come to the table');if(gone())return;
  /* the hall, sheva-table.js. Peninei Halacha, Mishpacha: 5:23 the clothes and the week, 5:24 a mitzvah and not a duty every day, 5:25 ten men, seven of them with bread, a new face and a dish for him */
  const hall={bag:1,names:W?{bride:'Me',dadr:'My dad',mumr:'My mom',bro:'My brother'}:{groom:'Me',dadd:'My dad',mumd:'My mom'}},nm=k=>shevaName(k,hall);
- await next(()=>shevaHall(hall,1370,[0,1000,1000]));if(gone())return;
- await okay('Noa and Ezra have laid the tables for thirty people.','We sit in the middle of the long table. I can drag to look along it.','Sit down');if(gone())return;
+ await next(()=>{});if(gone())return;
+ /* Painter's hall: I come in and find my place beside the one I married */
+ {const me=W?[532,520,126,160]:[418,520,126,160];await byHand({W:1024,H:1536,full:1,box:[0,480,1024,900],say:'Noa and Ezra have laid the tables for thirty people.',sub:'We sit in the middle of the long table.',back:()=>pic('sv_wide',0,0,1024,1536),things:()=>[{k:'seat',x:me[0],y:me[1],w:me[2],h:me[3],name:'My place at the head table',tap:ui=>{A.step();ui.done(1)}}]})}if(gone())return;
+ shevaHall(hall,1370,[0,1000,1000]);
  {const K=['dadd','norm','noa'];hall.tap=K;hall.tags=Object.fromEntries(K.map(k=>[k,nm(k)]));shevaHall(hall,1850)}
  await until('wed','Uncle Norman’s plane landed this morning, so he missed the wedding. Who is the new face tonight?','Tap the new face.',[],'norm',{dadd:`${W?'Daniel’s dad':'My dad'} walked to the chuppah with ${W?'Daniel':'me'}. A new face is somebody who wasn’t at the wedding.`,noa:'Noa was at the wedding, and danced with us. A new face is somebody who wasn’t there.'});if(gone())return;
  hall.tap=[];hall.tags={norm:nm('norm')};shevaHall(hall,1907);

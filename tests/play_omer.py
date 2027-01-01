@@ -100,7 +100,7 @@ def run(b,who,w,h,way):
     else:
         for i in(2,3):tap(f'pot{i}')
         ok('need an hour' in cap(),'the potatoes: '+cap());tap('josh','potatoes');see('true','josh');v('true');v('ok')
-    blue=lambda:pg.locator('#shul rect[width="100"][fill="#3d5f96"]').count();pale=lambda:pg.locator('#shul rect[width="100"][fill="#f6e6b0"]').count()
+    blue=lambda:pg.locator('#shul .om0').count();pale=lambda:pg.locator('#shul .om_h').count()
     # the haircut: cut it myself with a finger, or let the hairdresser finish
     see('ok','shaggy');v('ok');see('ok','today');v('ok');see('2','styles');v({'miss':'1','day':'2'}.get(way,'3'))
     if who=='m':see('sc','blade');v('blade');pg.wait_for_timeout(200);v('why');see('sc','verse');v('sc');v('ok')

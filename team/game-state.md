@@ -119,7 +119,9 @@ Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`
 - **The map and the town** share one `sign()` helper. In Wander the town is tapped to drive. The roads are paths traced on the paintings.
 
 - **The visit to Noa has things to do** (`src/items/tea-at-noas.js`): challah (flour on a scale, water, kneading, the bracha, a piece dragged to a plate, burning or wrapping it), the wait after a chicken lunch whose time changes each visit, and Mincha for Daniel only. The numbers a custom could change are constants at the top: `TN_WAIT`, `TN_NOBRACHA`, `TN_BRACHA`, `TN_NUSACH`, `TN_SUNSET`.
-- **Brachot on what I see** (`src/items/sights.js`): a small window appears when I'm free at home after davening, or in town on a free afternoon. At most one in a sitting, after 90 to 270 free seconds. `dawn_sights` keeps what was said. `sight(k)` shows one at once. Under automated tests none comes by itself unless `SKY.auto` is set. A bracha marked `plain` in `SAY` shows its lines on Tuesday too.
+- **Brachot on what I see** (`src/items/sights.js`): a small window appears when I'm free at home after davening, or in town on a free afternoon. At most one in a sitting, after 90 to 270 free seconds. `dawn_sights` keeps what was said. `sight(k)` shows one at once. Under automated tests none comes by itself unless `SKY.auto` is set. A bracha marked `plain` in `SAY` shows its lines on Tuesday too. Buchu, narcissus and mint are smells (`smell` in `SIGHTS`, played by `sniff`): I feel the stem, say the bracha and then smell it. The first one is explained, and after that (`nose` in `dawn_sights`) I'm asked.
+- **Pizza, a cone and a cake** (`src/items/three-plates.js`, `openYear(who,'plates')`): a part of the unit on food. `CREAM7`, `WAFER7` and the slices are shared with `two-sides.js`. Test: `tests/play_plates.py`.
+- **Soup with Pieter** (`src/items/soup-with-pieter.js`, `openYear(who,'psoup')`): a part of the unit on kashrut, after the two sides. Pieter or I can do every step but the flame. Supper follows, and the bread that is left. Test: `tests/play_psoup.py`.
 - **Lost property** (`src/items/lost-property.js`): on a Tuesday drive there is sometimes something by the road. I bring it to shul, pin a notice with my number, the owner messages me, and it goes back. Random; off under test unless `LOSTS.auto` is set.
 - **The testers' button** (`src/items/tester-feedback.js`): only with `?beta=1`. `FB_URL` is empty until the form exists.
 - **Words** (`src/items/glossary.js`): Settings, then Words. 269 entries and a search box. `meaning(word)` gives one.
@@ -211,3 +213,16 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 - Married Rachel has her hair covered in the bathroom mirror. Between the fish and the chicken I change my plate and fork and drink something (Kashrut 36:4).
 
 - The night before Pesach (`chametz-by-hand.js`): the bottle goes to my Rabbi's form or the sink; I take a candle or a torch, and my siddur, before I open the door; I tie the bag; in the morning I read the time on the shul's calendar before the bag goes in the fire.
+
+## Four more of the year (1 January)
+- **Friday night, the power goes off** (`shabbat-friday.js`, `powerOut()`), about one Friday in three. For a test, `dawn_power` is 1 or 0.
+- **Elul, the mezuzot are checked** (`mezuzot-checked.js`, `mezuzahCheck()`).
+- **Purim** opens with Zachor on the Shabbat before, and the half shekel comes before Mincha on the Fast of Esther (`purim-zachor.js`).
+- **The Fast of Gedaliah** opens the Ten Days, and **the Tenth of Tevet** is on Chanukah's page of nights (`minor-fasts.js`; `YEAR.tevet` has no row of its own). `mfStars()` is three stars and then a glass and a rusk, for any fast. In `coming-up.js` a fast with `day:1` goes by its day, and has its line on the day too.
+
+## Painter's evening (1 January)
+- `tools/prep_painter_jan1.py` cuts every picture that Painter sent on 1 January. New ones are added before its last line.
+- **The wall calendar** (`wall-luach.js`): `luachDays` and `luachFasts` are the days it knows. `tests/play_coming.py` checks that each of `luachDays` has its line on the opening page.
+- **Yizkor** (`yom-kippur.js`): Daniel's side aisle is painted (`yz_side`). Rachel's is drawn until Painter sends the women's side.
+- **Kiddush Levana** (`rosh-chodesh.js`, `yard9`): in the doorway I'm farther off, so I'm smaller.
+- `art/out.webp` is the new front of the shul, everywhere.

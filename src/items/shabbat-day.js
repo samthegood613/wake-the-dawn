@@ -389,8 +389,10 @@ function shabbatD(only){const my=only&&only.done?run:++run,gone=()=>my!==run;(as
   THIRD='The third of Shabbat’s three meals. I’m still full from lunch, and it can be small.';
  if(!W){await next(()=>{S.t=1040;inShul('sn','My siddur, for Mincha')});if(gone())return;
   await pickOne('','',[]);if(gone())return;A.page();await okay('We daven Mincha, and hear the beginning of next week’s portion.','','Stay for the third meal');if(gone())return;
-  /* in the hall, with the light going */
-  S.t=1075;h.across='';h.back9=`<rect x="-3000" y="-3000" width="7000" height="4000" fill="#6b4630"/>${pic('kiddush',-200,-150,1300,1264)}<rect x="-3000" y="-3000" width="7000" height="6000" fill="#141a45" opacity=".16" pointer-events="none"/>`}
+  /* in the hall, with the light going: Painter's three tables. I take the empty chair beside the men who are singing */
+  await next(()=>{S.t=1070;view('third',420,TP('seat',8,1030,310,420,'An empty chair, beside the men who are singing'))});if(gone())return;
+  await pickOne('The third meal in the hall. There’s an empty chair at the table nearest me.','',[]);if(gone())return;A.step();
+  S.t=1075;h.across='';h.back9=`<rect x="-3000" y="-3000" width="7000" height="4000" fill="#6b4630"/>${pic('third',-62,-420,1024,1536)}`}
  else{S.t=1070;h.alone=o.saw?0:1;h.across='noa1'}
  await small(THIRD,'Peninei Halacha, Shabbat 7:2');if(gone())return;
  /* bentshing in two frames: all of it was said at lunch. The meal began on Shabbat, so it has Retzei even after the stars are out (7:6, and Berakhot 4:7) */

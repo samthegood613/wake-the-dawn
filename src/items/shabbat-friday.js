@@ -164,6 +164,10 @@ function shabbatF(use){[CHALF,WINEF,CUPF,SALTF,SALADF,URNW]=[whereF('living','sh
 const my=use?run:++run,gone=()=>my!==run;(async()=>{const o=use?use.o:{tab:[]},W=S.who==='w',pal=W?'Noa':'Ezra',hs=W?'her':'him',palK=W?'noa1':'ez2';let q,night=false;
  const next=async fn=>{$('#fade').style.opacity=1;await wait(rewinding()?0:600);if(gone())return;$('#panel').innerHTML='';cap('');fn();$('#fade').style.opacity=0;await wait(rewinding()?0:250)},
   left=()=>LIGHTF-S.t,tick=m=>{if(when!=='day')return;S.t=Math.min(LIGHTF,S.t+m);$('#clk').textContent=clock()},
+  /* o.pow: null, the power stays on tonight; 0, it will go off; 1, it is off; 2, it is back. lit9: is a thing that runs on electricity on now? */
+  lit9=k=>o[k]&&o.pow!==1,lamp9=(x,y,r=230)=>o.pow===0||o.pow===2?`<g pointer-events="none"><circle class="gl7" cx="${x}" cy="${y}" r="${r}" fill="#ffc75e" opacity=".5"/><ellipse cx="${x}" cy="${y}" rx="${r*.1}" ry="${r*.035}" fill="#fff3c0"/></g>`:'',
+  /* with the power off it is dark away from the candles at x,y */
+  dark9=(x,y,rad)=>o.pow===1?`<g pointer-events="none" data-dark="1"><defs><radialGradient id="dk9" gradientUnits="userSpaceOnUse" cx="${x}" cy="${y}" r="${rad}"><stop offset="0" stop-color="#05071c" stop-opacity="0"/><stop offset=".24" stop-color="#05071c" stop-opacity=".34"/><stop offset=".6" stop-color="#05071c" stop-opacity=".7"/><stop offset="1" stop-color="#05071c" stop-opacity=".76"/></radialGradient></defs><rect x="-4000" y="-3000" width="12000" height="8000" fill="url(#dk9)"/></g>`:'',
   dim=(n,s)=>n&&s?`<g filter="url(#ntf)">${s}</g>`:s,
   /* me, in the clothes I chose, and wearing the belt once it is on */
   me=(x,y,room,pose='stand')=>{const H=tallAt(room,S.who+'_stand',x,y,1);/* once I've changed, my Shabbat clothes are the painted ones */if(o.clothes&&pose==='stand'){const k=shabMe(),[w,h]=META[k],fw=H*w/h,s=k.includes('_shabs'),bw=fw*(W?s?.36:.37:.48);return`<ellipse cx="${x}" cy="${y}" rx="${H*.17}" ry="${H*.024}" fill="#0a0f2a55"/>${pic(k,x-fw/2,y-H,fw,H)}${o.bk===2?pic('sh_beltw',x+(s?fw*.085:0)-bw/2,y-H*(W?s?.585:.672:.588),bw,bw*128/520,'data-belt="1"'):''}`}let k=S.who+'_'+pose+(o.out||'');if(!IMG[k])k=S.who+'_stand'+(o.out||'');const [w,h]=META[k]||META[k.replace(o.out||'~','')]||META[S.who+'_stand'],fw=H*w/h,L=x-fw/2,T=y-H,bw=fw*(W?.36:.52);
@@ -183,7 +187,9 @@ const my=use?run:++run,gone=()=>my!==run;(async()=>{const o=use?use.o:{tab:[]},W
   doorIn=n=>{const D=o.dish||[],k=o.bk||0;return dim(n,`<path d="M944 372h86l-5 8h-76z" fill="#b8874f" ${INKF}/><path d="M953 380l4 13M1020 380l-4 13" fill="none" ${INKF}/>${k<2?pic(k?'sh_belt':'sh_belt0',951,341,72,33.4):''}<ellipse cx="968" cy="497" rx="30" ry="5.500" fill="#cfd6dc" ${INKF}/>${D.filter(q=>q!=='key'||!k).map((q,i)=>`<g transform="translate(${949+i*13} 496)" stroke="#3a3530" stroke-width="1.200">${THINGF[q]()}</g>`).join('')}<path d="M938 497q30 10 60 0" fill="none" ${INKF}/>${onFloor(o.flr||[])}`)},
   /* the two candles on their tray. half: the first is lit and the second isn't yet */
   candles=()=>o.cand==null&&!o.tab.includes('cand')?'':(o.cand?'<circle class="gl7" cx="672" cy="420" r="210" fill="#ffc75e" opacity=".5"/>':'')+prop('sh_candles'+(o.cand||0),672,490,wideF('living','sh_candles1',672,490),`data-c="${o.cand||0}"`)+(o.half?`<clipPath id="hf9"><path d="M${o.half==='l'?622:672} 300h50v200h-50z"/></clipPath><g clip-path="url(#hf9)">${prop('sh_candles1',672,490,wideF('living','sh_candles1',672,490))}</g>`:''),
-  living=n=>`<g pointer-events="none" ${INK7s}><rect x="980" y="372" width="27" height="37" rx="4" fill="#f3ead6"/><rect x="987" y="${o.path===0?379:390}" width="13" height="12" rx="2" fill="#c9a06a"/></g>`+(o.clr?pic('sh_tab'+n,620,412,82,80):'')+tableOn(n)+`<g id="drs">${doorIn(n)}</g>`+(o.cand!=null?`<rect width="1200" height="800" fill="#141a45" opacity="${o.cand?.34:.2}"/>`:'')+(o.tv?'':TVON)
+  /* the board of switches for the whole house, on the kitchen wall */
+  board9=()=>`<g ${INKF}><path d="M298 390H376V438H298Z" fill="#eceae2"/><path d="M306 402H368V426H306Z" fill="#c9ccd0"/>${[0,1,2,3,4].map(i=>`<path d="M${310+i*12} 406h7v16h-7z" fill="${i?'#3c404a':'#a8433b'}"/>`).join('')}</g>`,
+  living=n=>`<g pointer-events="none" ${INK7s}><rect x="980" y="372" width="27" height="37" rx="4" fill="#f3ead6"/><rect x="987" y="${o.path===0?379:390}" width="13" height="12" rx="2" fill="#c9a06a"/></g>`+(o.clr?pic('sh_tab'+n,620,412,82,80):'')+tableOn(n)+`<g id="drs">${doorIn(n)}</g>`+(o.cand!=null?`<rect width="1200" height="800" fill="#141a45" opacity="${o.cand?.34:.2}"/>`:'')+(o.tv||o.pow===1?'':TVON)+lamp9(602,282)
    +candles()+((o.brought||[]).includes('chick')?dim(n,prop('ml_chick',564,511,wideF('living','ml_chick',564,511))):'')+((o.brought||[]).includes('salad')?dim(n,prop(o.made?'se_salad':'sh_salad',SALADF[0],SALADF[1],SALADF[2])):'')+(o.guest?guest():''),
   guest=()=>whoAt('living',o.across||palK,812,744),
   /* the bathroom: the switch, the paper or the tissues, the drawer under the basin, and the mirror after a shower. Unlit, it is dark */
@@ -193,32 +199,32 @@ const my=use?run:++run,gone=()=>my!==run;(async()=>{const o=use?use.o:{tab:[]},W
    if(o.paper==='box'||o.paper==='night'||p>1)s+=prop('sh_tissues',480,492,wideF('bath','sh_tissues',480,492));
    if(o.sheets)s+=`<g ${INKF} stroke-width="1.200" data-sheets="${o.sheets}">${[...Array(o.sheets)].map((_,i)=>`<path d="M464 ${490-i*3}l5 -7h24l5 7z" fill="#fff"/>`).join('')}</g>`;
    if(o.shower)s+='<path d="M214 376V250a55 52 0 0 1 110 0V376Z" fill="#fff" opacity=".6"/>';
-   return dim(n,s)+(o.lamp?'':`<rect width="533" height="800" fill="#10163c" opacity="${night?.72:.58}"/>${night?'<path d="M0 800V600L170 560H360L533 690V800Z" fill="#ffe9b0" opacity=".26"/>':''}<path d="M167 262h22l2 32h-26zM344 262h22l2 32h-26z" fill="#77746c"/>`)},
+   return dim(n,s)+(lit9('lamp')?'':`<rect width="533" height="800" fill="#10163c" opacity="${night?.72:.58}"/>${night?'<path d="M0 800V600L170 560H360L533 690V800Z" fill="#ffe9b0" opacity=".26"/>':''}<path d="M167 262h22l2 32h-26zM344 262h22l2 32h-26z" fill="#77746c"/>`)},
   /* the painted urn, with its water drawn in the glass up its front and its red light; run is the urn at the tap with its lid off */
   urn=(x,y,lvl,on,run)=>{const k=run?'sh_urn_open':'sh_urn',w=URNW,f=w/META.sh_urn[0],H=META[k][1]*f,[a,b]=run?URNG[1]:URNG[0],gy=y-H+a*f,gh=(b-a)*f,gx=x-w/2+URNG[2]*f,gw=URNG[3]*f;
    return prop(k,x,y,w)+`<rect ${run?`id="ul" data-y="${gy}" data-h="${gh}"`:''} x="${gx}" y="${gy+gh*(1-lvl)}" width="${gw}" height="${gh*lvl}" fill="#3f9be0" opacity=".8"/>${run?'':`<circle cx="${x+w*.42}" cy="${y-H*.17}" r="1.800" fill="${on?'#ff3b2f':'#6b2a2a'}" stroke="#4a3018" stroke-width=".600"/>`}`},
-  kitOn=n=>{const u=o.us||0;return dim(n,(u===1?`<path id="us" d="M611 408v${476-META.sh_urn_open[1]*URNW/META.sh_urn[0]-406}" stroke="#5aa9de" stroke-width="4" stroke-linecap="round" opacity="0"/>${urn(606,476,0,0,1)}${prop('sh_urn_lid',566,478,URNW*.72)}`:urn(444,474,u?1:0,o.urn))+plateArt(505,478,62,o.plate)+(o.pot===1&&o.hand!=='chick'&&!(o.brought||[]).includes('chick')?potArt(504,472,44):'')
+  kitOn=n=>{const u=o.us||0;return dim(n,(u===1?`<path id="us" d="M611 408v${476-META.sh_urn_open[1]*URNW/META.sh_urn[0]-406}" stroke="#5aa9de" stroke-width="4" stroke-linecap="round" opacity="0"/>${urn(606,476,0,0,1)}${prop('sh_urn_lid',566,478,URNW*.72)}`:urn(444,474,u?1:0,lit9('urn')))+(o.pow!=null?board9()+thingAt('kit','tb_torch',724,478):'')+plateArt(505,478,62,lit9('plate'))+(o.pot===1&&o.hand!=='chick'&&!(o.brought||[]).includes('chick')?potArt(504,472,44):'')
     /* my list for Friday, on the door of the fridge */
     +`<g transform="rotate(-3 132 330)"><path d="M112 300H153V366H112Z" fill="#fffdf2" ${INKF}/><path d="M119 313H146M119 323H142M119 333H146M119 343H138M119 353H144" stroke="#8a7d64" stroke-width="2"/><circle cx="132" cy="302" r="4" fill="#d8433b" ${INKF}/></g>`)
-   +(o.urn?`<circle cx="${444+URNW*.42}" cy="${474-URNW*META.sh_urn[1]/META.sh_urn[0]*.17}" r="8" fill="#ff3b2f" opacity=".35"/>`:'')+(o.fr?fridgeOpen({lit:!o.fridge,items:Object.keys(FRIDGE_FOOD).filter(k=>!(k==='salad'&&(o.hand==='salad'||(o.brought||[]).includes('salad')))&&!(k==='pot'&&o.pot)),night:!!n}):'')},
+   +(n?lamp9(806,275):'')+(lit9('urn')?`<circle cx="${444+URNW*.42}" cy="${474-URNW*META.sh_urn[1]/META.sh_urn[0]*.17}" r="8" fill="#ff3b2f" opacity=".35"/>`:'')+(o.fr?fridgeOpen({lit:!o.fridge,items:Object.keys(FRIDGE_FOOD).filter(k=>!(k==='salad'&&(o.hand==='salad'||(o.brought||[]).includes('salad')))&&!(k==='pot'&&o.pot)),night:!!n}):'')},
   /* the bedside lamp is painted lit by day and unlit at night */
-  bedLamp=n=>n?(o.bedlamp?'':'<path d="M250 371H284L293 408H242Z" fill="#ffe6a8" stroke="#8a6a3a" stroke-width="1.500"/><circle class="gl7" cx="267" cy="392" r="130" fill="#ffc75e" opacity=".5"/>'):o.bedlamp?'<ellipse cx="267" cy="352" rx="74" ry="66" fill="#a08c70" opacity=".22"/><path d="M250 371H284L293 408H242Z" fill="#b3a68f" stroke="#6b5a42" stroke-width="1.500"/>':'',
+  bedLamp=n=>n?(o.bedlamp||o.pow===1?'':'<path d="M250 371H284L293 408H242Z" fill="#ffe6a8" stroke="#8a6a3a" stroke-width="1.500"/><circle class="gl7" cx="267" cy="392" r="130" fill="#ffc75e" opacity=".5"/>'):o.bedlamp?'<ellipse cx="267" cy="352" rx="74" ry="66" fill="#a08c70" opacity=".22"/><path d="M250 371H284L293 408H242Z" fill="#b3a68f" stroke="#6b5a42" stroke-width="1.500"/>':'',
   bedOn=n=>bedLamp(n)+(o.phone||n?'':`<g ${INKF} stroke-width="1.500"><path d="M503 480l27 -6l10 13l-28 7z" fill="#2b2f3a"/><path d="M507.500 480.500l20 -4.500l7 9l-21 5z" fill="${o.phoff?'#3a3f4c':'#9fc4ff'}" stroke="none"/></g>`),
   state=(k,n)=>k==='living'?living(n):k==='bath'?bath(n):k==='kit'?kitOn(n):bedOn(n),
   /* one room, seen close to */
-  room=(k,n='',x='')=>{night=n==='_n';if(k==='bath'&&!o.lamp)n='';const Wd=ROOMS[k][1];easel(Wd,800,Wd/2,DEFSF+roomPic(k,n)+state(k,n)+x);$('#clk').textContent=clock()},
+  room=(k,n='',x='')=>{night=n==='_n';if(k==='bath'&&!lit9('lamp'))n='';const Wd=ROOMS[k][1];easel(Wd,800,Wd/2,DEFSF+roomPic(k,n)+state(k,n)+x);$('#clk').textContent=clock()},
   near=(k,n,z,x='')=>{room(k,n,x);$('#panel').innerHTML='';if(z===FRIDGE_Z)return fridgeNear();Z=z;shulFit()};
 
  /* ---- the whole home. I drag it to look round, or tap a room's picture to go there. when: day, dusk (the candles are lit) or night ---- */
  let hx=HMID.living,cur='living',when='day',said=null,tell0='';
- const rn=k=>when!=='night'||k==='bath'&&!o.lamp?'':'_n',tell=(c,s='',no)=>{said={c,s,no}},
+ const rn=k=>when!=='night'||k==='bath'&&!lit9('lamp')?'':'_n',tell=(c,s='',no)=>{said={c,s,no}},
   /* where I stand in each room. In the bathroom I'm out of the picture. What I carry is in my hands */
-  meAt=()=>{const[x,y]={bed:[430,712],living:[when==='day'?250:398,744],kit:[when==='night'?300:975,752],bath:[0,0]}[cur];if(!x)return'';   const H=tallAt(cur,S.who+'_stand',x,y,1),d=o.hand==='chick'?'ml_chick':'ml_salad';
+  meAt=()=>{const[x,y]={bed:[430,712],living:[when==='day'?250:398,744],kit:[when==='night'&&o.pow!==1?300:975,752],bath:[0,0]}[cur];if(!x)return'';   const H=tallAt(cur,S.who+'_stand',x,y,1),d=o.hand==='chick'?'ml_chick':'ml_salad';
    return me(HX[cur]+x,y,cur)+(o.hand?`<g data-cm="${cmAt(cur,x,y,1)}">${prop(d,HX[cur]+x+6,y-H*.52,tallAt(cur,d,x,y,1)*META[d][0]/META[d][1],'data-held="1"')}</g>`:'')},
   house=()=>{night=when==='night';easel(3733,800,hx,DEFSF+Object.keys(HX).map(k=>`<svg x="${HX[k]}" y="0" width="${ROOMS[k][1]}" height="800" viewBox="0 0 ${ROOMS[k][1]} 800" style="overflow:hidden">${roomPic(k,rn(k))}${state(k,rn(k))}${when==='dusk'&&k!=='living'?`<rect width="1200" height="800" fill="#141a45" opacity=".34"/>`:''}</svg>`).join('')
    /* the ceiling goes on above, for when the picture stands lower, under the words (fit). After the rooms, because the ruler measures from the first */
    +(use?Object.keys(HX).map(k=>`<g transform="translate(${HX[k]} 0) scale(1 -1)">${pic(k+rn(k),0,-1,ROOMS[k][1],800)}</g>`).join(''):'')
-    +[800,1333,2533].map(x=>`<path d="M${x-13} 0h26v800h-26z" fill="${when==='day'?'#a5764a':'#57463c'}" ${INKF}/>`).join('')+Object.entries(HX).map(([k,x])=>`<path d="M${x-(k==='bed'?800:0)} 799H${x+ROOMS[k][1]+(k==='kit'?800:0)}V1800H${x-(k==='bed'?800:0)}Z" fill="${when==='day'||when==='dusk'&&k==='living'?{bed:'#c8ab8a',bath:'#dbc8aa',living:'#b99874',kit:'#cbaa84'}[k]:{bed:'#716968',bath:'#848388',living:'#635750',kit:'#7a6c65'}[k]}"/>`).join('')+`<g id="me7">${meAt()}</g><g id="tp7"></g>`);
+    +[800,1333,2533].map(x=>`<path d="M${x-13} 0h26v800h-26z" fill="${when==='day'?'#a5764a':'#57463c'}" ${INKF}/>`).join('')+Object.entries(HX).map(([k,x])=>`<path d="M${x-(k==='bed'?800:0)} 799H${x+ROOMS[k][1]+(k==='kit'?800:0)}V1800H${x-(k==='bed'?800:0)}Z" fill="${when==='day'||when==='dusk'&&k==='living'?{bed:'#c8ab8a',bath:'#dbc8aa',living:'#b99874',kit:'#cbaa84'}[k]:{bed:'#716968',bath:'#848388',living:'#635750',kit:'#7a6c65'}[k]}"/>`).join('')+`<g id="me7">${meAt()}</g>${dark9(HX.living+672,430,1150)}<g id="tp7"></g>`);
    $('#clk').textContent=clock()},
   tpH=(r,j,x,y,w,h,n)=>TP(j,HX[r]+x,y,w,h,n),
   /* the panel: what time it is or what is next, and a picture of each room. more: [key, picture, name] */
@@ -304,9 +310,9 @@ const my=use?run:++run,gone=()=>my!==run;(async()=>{const o=use?use.o:{tab:[]},W
  /* ---- my place at my own table, close to ----
     the front room behind it, my friend across from me, and what stands on the cloth. BXT: what always stays in sight */
  const day9=!!use,cloth9=`<path d="M-2400 904H3300V3000H-2400Z" fill="#8a5f3c"/><path d="M-60 900H960L1180 1700H-280Z" fill="#f4ecdc" ${INK7}/><path d="M-60 900H960L966 920H-66Z" fill="#dccfb4"/><path d="M180 960Q150 1150 90 1400M720 960Q760 1150 820 1400" fill="none" stroke="#cdbf9f" stroke-width="4" opacity=".7"/>`,BXT=[60,500,780,760],FT={br:'ml_cov',cup:0,cupOn:1,wine:1,natla:0,salt:1,food:[],grains:0},
-  T9=(x='',box=BXT)=>box7(900,1300,o.back9?o.back9+`<g transform="translate(-726 0) scale(2.2)">${o.across?whoAt('living',o.across,621,670):''}</g>`+cloth9+`<g data-cm="9">${x}</g>`:`<rect x="-3000" y="-3000" width="7000" height="4000" fill="${day9?'#f0e2c8':'#39405c'}"/><image href="${day9?IMG.living:IMG.living_n}" x="-726" y="0" width="2640" height="1760"/>${o.tv?'':'<rect x="860" y="860" width="400" height="60" fill="#9cc7e6" opacity=".5"/>'}${day9?'':'<circle class="gl7" cx="225" cy="840" r="420" fill="#ffc75e" opacity=".5"/>'}<g transform="translate(-726 0) scale(2.2)">${o.alone?'':whoAt('living',o.across||palK,621,670)}</g>
+  T9=(x='',box=BXT)=>box7(900,1300,o.back9?o.back9+`<g transform="translate(-726 0) scale(2.2)">${o.across?whoAt('living',o.across,621,670):''}</g>`+cloth9+`<g data-cm="9">${x}</g>`:`<rect x="-3000" y="-3000" width="7000" height="4000" fill="${day9?'#f0e2c8':'#39405c'}"/><image href="${day9?IMG.living:IMG.living_n}" x="-726" y="0" width="2640" height="1760"/>${lamp9(600,600,420)}${o.tv||o.pow===1?'':'<rect x="860" y="860" width="400" height="60" fill="#9cc7e6" opacity=".5"/>'}${day9?'':'<circle class="gl7" cx="225" cy="840" r="420" fill="#ffc75e" opacity=".5"/>'}<g transform="translate(-726 0) scale(2.2)">${o.alone?'':whoAt('living',o.across||palK,621,670)}</g>
    ${cloth9}
-   ${day9?'':`<rect x="-3000" y="-3000" width="7000" height="6000" fill="#141a45" opacity=".14" pointer-events="none"/><g data-cm="5.7">${nearAt(5.7,'sh_candles1',225,1010)}</g>`}`+`<g data-cm="9">${x}</g>`,box),
+   ${dark9(225,900,1150)}${day9?'':`<rect x="-3000" y="-3000" width="7000" height="6000" fill="#141a45" opacity=".14" pointer-events="none"/><g data-cm="5.7">${nearAt(5.7,'sh_candles1',225,1010)}</g>`}`+`<g data-cm="9">${x}</g>`,box),
   kg=(k,lv)=>{/* the cup: how much wine is in it */const[x,y,w]=[640,1215,150],h=w*239/237;return mThing('cup',lv>=1?'hv_cup1':'hv_cup0','The Kiddush cup',x,y,w,lv>0&&lv<1?`<ellipse cx="${x}" cy="${y-h*.85+10*(1-lv)}" rx="${w*(.15+.08*lv)}" ry="${5+4*lv}" fill="#7a1f3d" pointer-events="none"/>`:'')},
   items=()=>`<g data-cm="7.5">${FT.food.map((f,i)=>mThing(f,f==='salad'&&o.made?'se_salad':MFOOD[f][0],MFOOD[f][2],[450,668][i],1060,MFOOD[f][1]*.92)).join('')}</g>`
    +(FT.br?mThing('bread',FT.br,'The challot',325,1225,250,FT.grains?Array.from({length:16},(z,i)=>`<circle cx="${290+(i*37)%76}" cy="${1140+(i*23)%36}" r="2.600" fill="#fff" stroke="#b9ad98" stroke-width=".6"/>`).join(''):''):'')
@@ -342,12 +348,12 @@ const my=use?run:++run,gone=()=>my!==run;(async()=>{const o=use?use.o:{tab:[]},W
  bite();FT.grains=0;FT.salt=0;A.good(4);T9(items());await wait(rewinding()?0:600);if(gone())return;};
  /* the food is in the kitchen, and I go and get it. extra(): what else can be tapped. reach1: what those do */
  const can=()=>[!o.brought.includes('salad')&&o.fridge&&'salad',!o.brought.includes('chick')&&(o.pot===1||o.fridge)&&'chick'].filter(Boolean),meal9=use?'Lunch':'Supper',
- fetchF=async(extra,reachN)=>{o.brought=o.made?['salad']:[];o.tried=0;for(;;){q=await look(()=>extra()+tpH('living','table',470,400,250,180,'The table')+tpH('kit','fridge',...JOBSF.fridge[1],'The fridge')+(o.pot===1&&o.hand!=='chick'&&!o.brought.includes('chick')?tpH('kit','hot',...JOBSF.hot[1],'The pot on the hot plate'):''),
+ fetchF=async(extra,reachN)=>{o.brought=o.fed||(o.made?['salad']:[]);o.tried=0;for(;;){q=await look(()=>extra()+tpH('living','table',470,400,250,180,'The table')+tpH('kit','fridge',...JOBSF.fridge[1],'The fridge')+(o.pot===1&&o.hand!=='chick'&&!o.brought.includes('chick')?tpH('kit','hot',...JOBSF.hot[1],'The pot on the hot plate'):''),
    ()=>o.hand?'My hands are full. Back to the table.':!o.brought.length&&can().length?`${meal9} is in the kitchen.${o.alone?'':` ${use?o.guest:pal} is at the table.`}`:can().length?'I can fetch the other dish, or sit down.':!o.brought.length&&!o.tried?`${meal9} is in the kitchen.`:'We can sit down.');if(gone())return;
   if(reachN(q))continue;
   if(q==='table'){if(o.hand){o.brought.push(o.hand);if(o.hand==='salad')o.salad=2;o.hand='';A.clink?A.clink():A.cloth();continue}if(!o.brought.length&&(can().length||!o.tried)){tell(`${meal9} is still in the kitchen.`);continue}break}
   if(o.hand){tell('One dish at a time.');continue}
-  if(q==='hot'){o.hand='chick';A.cloth();S.t+=2;if(!o.plate)o.cold=1;tell(o.plate?'It’s hot, because the hot plate was on before Shabbat.':'It’s cold. I didn’t switch the hot plate on before Shabbat, so it’s eaten cold.');continue}
+  if(q==='hot'){o.hand='chick';A.cloth();S.t+=2;if(!o.plate)o.cold=1;tell(o.plate&&o.pow===2?'It cooled down, and now it’s hot again. We may eat it.':o.plate?'It’s hot, because the hot plate was on before Shabbat.':'It’s cold. I didn’t switch the hot plate on before Shabbat, so it’s eaten cold.',o.plate&&o.pow===2?'Peninei Halacha, Shabbat 26:6':'');continue}
   if(q==='fridge'){o.tried=1;if(!o.fridge){tell(`I never switched off the little light inside, and opening the door would switch it on. The fridge stays shut until ${till9}.`,'Peninei Halacha, Shabbat 17:9',1);continue}
    o.fr=1;A.latch();const inn=[...(o.brought.includes('salad')?[]:['salad']),...(o.pot?[]:['pot'])];near('kit',rn('kit'),FRIDGE_Z,fridgeSpots(inn)+fridgeDoor());
    q=await pickOne(inn.length?'The light stays off, because I switched it off before Shabbat.':'','',[]);if(gone())return;o.fr=0;A.latch();
@@ -472,6 +478,8 @@ const my=use?run:++run,gone=()=>my!==run;(async()=>{const o=use?use.o:{tab:[]},W
  /* ---- the table: Shalom Aleichem, Kiddush, washing, Hamotzi. Peninei Halacha, Shabbat 6 and 7 ---- */
  if(!o.path&&o.shul==='shul'){await next(()=>{});if(gone())return;await shPorch(shabMe(),gone);if(gone())return}
  await shRabbi(next,gone);if(gone())return;LS.set('shab_paste',1);/* shabbat-at-home.js */
+ /* about one Friday in three the power goes off during supper. Chosen once, and kept with my answers; a test asks for it with dawn_power */
+ o.pow=await kept(async()=>{const f=LS.get('power',null);return f!=null?+!!f:navigator.webdriver?0:+(Math.random()<1/3)})?0:null;if(gone())return;
  o.cand=1;o.guest=1;when='night';S.t=LIGHTF+80;
  if(!o.table){hx=HMID.living;cur='living';await next(()=>near('living','_n',[612,470,640],me(398,750,'living')));if(gone())return;await layTable('_n',`${pal}: “We can lay it together.”`);if(gone())return}
  await next(()=>T9(items()));if(gone())return;
@@ -485,9 +493,44 @@ const my=use?run:++run,gone=()=>my!==run;(async()=>{const o=use?use.o:{tab:[]},W
  /* ---- supper is in the kitchen, and I go and get it. What I left undone decides what we eat.
     A fridge whose light wasn't seen to may not be opened or closed on Shabbat (17:9) ---- */
  o.brought=[];hx=HMID.living;cur='living';
+ /* ---- the power goes off, and comes back. From Rabbi Melamed, Peninei Halacha, Shabbat, read on ph.yhb.org.il on 1 January 2027:
+    26:6 (and 17:5): when the power fails in a whole neighbourhood it may be repaired on Shabbat, because there are ill people who depend on electrical machines. Since it was
+      repaired permissibly, everybody may benefit, and food that cooled on the hot plate and warmed up again may be eaten.
+    25:2: what somebody who isn't Jewish lights for himself I may benefit from, and I don't ask him to light it for me. 17:2: I switch nothing on. 23:5: candlesticks are muktzeh ---- */
+ const PWNO={board:['The switches for the whole house. On Shabbat I don’t touch them.','Peninei Halacha, Shabbat 17:2'],torch:['A torch is electric too. I don’t switch it on.','Peninei Halacha, Shabbat 17:2'],cands:['The candles stay where they are. They’re muktzeh. I eat and talk by their light.','Peninei Halacha, Shabbat 23:5']};
+ /* across the road, from my front door. Every window is dark, and next door to them a gas lamp is lit */
+ async function roadDark(){const k=(x,y,w,h)=>`<path d="M${x} ${y}h${w}v${h}h-${w}z" fill="#12163a"/>`;
+  next9(()=>{easel(1190,897,690,pic('street_dusk',0,0,1190,897)+k(716,494,58,84)+k(119,540,20,78)+k(143,540,20,78)+`<rect x="-3000" y="-3000" width="8000" height="8000" fill="#080b2a" opacity=".62"/><circle class="gl7" cx="510" cy="600" r="210" fill="#ffd98a" opacity=".5"/>
+   <g transform="translate(510 628) scale(.9)" ${INKF}><path d="M-15 0h30l-4 -12h-22z" fill="#3f6f96"/><path d="M-9 -12q-9 -24 0 -36h18q9 12 0 36z" fill="#fff2b8"/><path d="M-4 -14q-5 -14 4 -24q9 10 4 24z" fill="#ffb43c" stroke="none"/><path d="M-12 -48h24l-4 -8h-16z" fill="#8b93a0"/><path d="M-11 -52q0 -24 11 -24t11 24" fill="none"/></g>`
+   +TP('gas',462,545,100,100,'The gas lamp on their garden wall')+`<g ${INKF} stroke-width="3"><path d="M704 -400H1400V1800H704Z" fill="#123f48"/><path d="M736 300H960V560H736ZM736 620H960V1000H736Z" fill="#0e343c"/><circle cx="722" cy="590" r="9" fill="#b8903c"/></g>`+TP('in',684,440,76,300,'My front door. Close it'));lookAt(600,590,440)});
+  let c='The whole road is dark.',sub='';for(;;){q=await pickOne(c,sub,[]);if(gone()||q!=='gas')return;c='They aren’t Jewish, and they lit it for themselves. If its light reaches me I may use it. I don’t ask them to light one for me.';sub='Peninei Halacha, Shabbat 25:2'}}
+ function next9(fn){$('#panel').innerHTML='';cap('');fn();$('#clk').textContent=clock()}
+ async function powerOut(){
+  cap('','');await wait(rewinding()?0:900);if(gone())return;A.click();A.tone(150,.6,.07,0,'sine',48);o.pow=1;T9(items());
+  await okay('The power has gone off.','Only my Shabbat candles are still burning.','Stand up carefully');if(gone())return;
+  o.brought=o.made?['salad']:[];tell(`Supper is in the kitchen. I leave the candles here with ${pal}.`);await next(()=>house());if(gone())return;
+  for(;;){const sal=o.fridge&&o.hand!=='salad'&&!o.brought.includes('salad');
+   q=await look(()=>tpH('living','table',466,400,150,180,'The table')+tpH('living','cands',622,380,100,120,'The Shabbat candles')+tpH('living','door',980,290,170,340,'The front door. Look outside')+tpH('kit','board',286,370,104,90,'The switches for the whole house')
+     +tpH('kit','torch',676,420,100,80,'The torch')+(sal?tpH('kit','fridge',...JOBSF.fridge[1],'The fridge'):'')+(o.pot===1?tpH('kit','hot',...JOBSF.hot[1],'The pot on the hot plate'):''),
+    ()=>o.hand?'My hands are full. Back to the table.':o.looked?'We can sit down and eat.':'It’s dark. I walk slowly.');if(gone())return;
+   if(PWNO[q]){tell(...PWNO[q],1);continue}
+   if(q==='door'){o.looked=1;await roadDark();if(gone())return;continue}
+   if(q==='hot'){tell('The hot plate went off with everything else. I leave the pot where it is.');continue}
+   if(o.hand&&q!=='table'){tell('One dish at a time.');continue}
+   if(q==='fridge'){o.fr=1;A.latch();near('kit',rn('kit'),FRIDGE_Z,fridgeSpots(['salad'])+fridgeDoor());q=await pickOne('The salad is cold anyway.','',[]);if(gone())return;o.fr=0;A.latch();if(q==='f_salad')o.hand='salad';continue}
+   if(o.hand){o.brought.push(o.hand);o.salad=2;o.hand='';A.clink?A.clink():A.cloth();continue}
+   break}
+  /* we eat by candlelight, and then it comes back by itself */
+  S.t+=10;FT.food=[...o.brought];await next(()=>T9(items()+TP('cands',165,800,120,210,'The Shabbat candles')));if(gone())return;
+  await tap9('We eat by the light of the candles.','That’s one of the things they’re for.',FT.food.length?['salad']:['bread'],{cands:PWNO.cands[0],bread:'I’ve had challah. Now the salad.'});if(gone())return;bite();await wait(rewinding()?0:1300);if(gone())return;
+  A.click();A.tone(50,.7,.07,0,'sine',150);o.pow=2;S.t+=25;T9(items());
+  await okay('The power is back, all along the road.','There are ill people who need it, so it may be repaired on Shabbat. Then everyone may use it. Peninei Halacha, Shabbat 26:6','See to the food');if(gone())return;
+  o.fed=o.brought;o.hand='';hx=HMID.living;cur='living';
+  tell(!o.tv?'The television has come on again, because I left it on before Shabbat.':o.pot===1&&o.plate?'The hot plate is on again. The pot is warming up.':'')}
  const nightSpots=()=>leftTP()+(o.paper?'':paperTP()),
   reachN=k=>{if(reach(k))return true;if(k==='roll'){tell('The paper is still on its roll, and on Shabbat I don’t tear it along its holes. I use tissues.','Peninei Halacha, Shabbat 13:11',1);return true}
    if(k==='drawer'||k==='box'){does[k]();said=null;if(k==='box'){o.paper='night';o.pp=0}return true}return false};
+ if(o.pow===0){await powerOut();if(gone())return}
  if(!o.phone){A.buzz();tell('My phone is buzzing in the bedroom. I don’t touch it until tomorrow night.')}
  await next(()=>house());if(gone())return;
  await fetchF(nightSpots,reachN);if(gone())return;
@@ -516,5 +559,5 @@ const my=use?run:++run,gone=()=>my!==run;(async()=>{const o=use?use.o:{tab:[]},W
  S.t=LIGHTF+250;room('bed','_n',me(430,712,'bed'));Z=[400,390,780];shulFit();
  await okay(o.bedlamp?'My room is dark, because I switched the lamp off before Shabbat.':'My bedside lamp is still on. I don’t touch it, and it stays on all night.','','Go to sleep');if(gone())return;
  const ALLF=Object.keys(JOBSF).filter(k=>JOBSF[k][4]),got=ALLF.filter(k=>k==='paper'?o.paper&&o.paper!=='night':k==='hot'?o.pot===1&&o.plate:k==='table'?o.before:o[k]&&(k!=='door'||!(o.found||o.pock).length)).length;
- yearEnd('Friday night',[`Before Shabbat I took care of ${got} of the ${ALLF.length} things at home.${o.lamp?'':' The bathroom light stayed off.'}`,'I lit the candles, made Kiddush, and said Hamotzi over two challot.',...(o.dv?[o.dv]:[])],'Live this Friday again',()=>openYear(S.who,'shab'))})()}
+ yearEnd('Friday night',[`Before Shabbat I took care of ${got} of the ${ALLF.length} things at home.${o.lamp?'':' The bathroom light stayed off.'}`,'I lit the candles, made Kiddush, and said Hamotzi over two challot.',...(o.pow===2?['The power went off for a while, and we ate by the light of the candles.']:[]),...(o.dv?[o.dv]:[])],'Live this Friday again',()=>openYear(S.who,'shab'))})()}
 document.head.insertAdjacentHTML('beforeend','<style>.pln{display:flex;gap:5px}.pln button{flex:1 1 0;min-width:0;height:48px;border-radius:12px;overflow:hidden;background:#cfe0e8;border:2.5px solid #0000;padding:0;display:grid;place-items:center}.pln img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block;min-height:0}.pln img.ct{object-fit:contain;padding:3px;background:#2b3470}.pln svg{width:34px;height:40px}.pln button[aria-current]{border-color:#ffc75e;box-shadow:0 0 0 1.500px #ffc75e}#panel:has(.pln){padding:10px 12px 12px}#panel:has(.pln) .und{margin:0 2px 7px;font-size:16px}.lst9 h3{margin-bottom:4px!important}.lst9 p{margin:0 0 5px!important;font-size:15px!important;line-height:1.32!important}.lst9 p b{display:block;color:#7a4a2c;font-size:14px}.lst9 span{display:block;padding-left:1.3em;text-indent:-1.3em}.lst9 .dn{color:#6f6a5c}@media(max-height:620px){.lst9 p{font-size:13px!important;line-height:1.17!important;margin-bottom:1px!important}.lst9 p b{font-size:12px}.pln button{height:44px}}</style>');

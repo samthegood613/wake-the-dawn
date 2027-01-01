@@ -37,12 +37,14 @@ Already settled, so there's no need to ask:
 - An item is done if its file is already in `originals/`. Look there first, and skip it.
 
 ## First of all: the Rabbi's character
-Sam, 1 January: "I want painter to prioritise my character page." **Open `team/rabbi/brief.md` and do that before anything on this page.** The brief, the references and Sam's answers are all in that folder. Stage 1, the head, is settled. Paint stage 2 again (`stage-2-body-b.png`, 6¾ heads), push it to the same pull request, and go straight on with the list below.
+Sam, 1 January: "I want painter to prioritise my character page." **Open `team/rabbi/brief.md` and do that before anything on this page.** The brief, the references and Sam's answers are all in that folder. Stage 1, the head, is settled. **Stage 2 is with Sam:** your `stage-2-body-b.png` measured 6.9 heads and its face had changed a little, so Editor put the settled head on your body at exactly 6¾ (`stage-2-body-c.png`). Paint nothing of the Rabbi until his yes is at the bottom of the brief. Then go on to stage 3 from that very picture. Until then, go straight on with the list below.
 
 ## Start here: the next two passes
-**Received on 1 January, checked and in, thank you:** `torah-dancers`, `children-tallit`, `tisha-shul-night`, `sukkot-shop`, `yard-places`, `yard-above`, `sechach-above`, `shul-lulav`; `chametz-coat`, `-desk`, `-window-seat`, `-work-bag`, `-foods`, `-fire`; `pesach-foods`, `-hob`, `-oven`, `-sink`, `-cupboard-open`, `-cupboard-taped`, `kashering-things`; `yom-tov-hob`, `yom-tov-plates`; `tisha-objects`; `elul-shore`. Don’t paint these again.
+**Received on 1 January, checked and in, thank you:** `torah-dancers`, `children-tallit`, `tisha-shul-night`, `sukkot-shop`, `yard-places`, `yard-above`, `sechach-above`, `shul-lulav`; `chametz-coat`, `-desk`, `-window-seat`, `-work-bag`, `-foods`, `-fire`; `pesach-foods`, `-hob`, `-oven`, `-sink`, `-cupboard-open`, `-cupboard-taped`, `kashering-things`; `yom-tov-hob`, `yom-tov-plates`; `tisha-objects`; `elul-shore`; `simchat-torah-shul` and its empty one; `shul-before-dawn`; `tu-bishvat-whole`. Don’t paint these again; `sheva-brachot-hall`, `beth-din-dayanim`, `beth-din-room`, `dayanim`, `leah-josh-seated`, `kiddush-sponsored`, `twins-props`; `kitchen-leak`, `kitchen-repaired`, `lost-and-korech`, `candles-dusk`, `rachel-candles-side`, `wedding-presents`, `omer-board`, `shul-yard-night`, `enamel-pins`, `blank-calendar`; `cereal-bowls`, `chol-hamoed-props`, `west-coast-lagoon`, `laundry-folded`, both washing machines, `oil-jug-broken`, `shul-exterior`, `shul-side-door`. `tisha-shul-day`. With Sam: `kiddush-with-friends`, `shul-third-meal-round-tables`, `daniel-helmet`.
 
-**Next, after the Rabbi: `simchat-torah-shul.png`, 1536 by 1024.** Our own shul on Simchat Torah, from the back, with the pews pushed against the side walls and the floor clear. **Men and women are side by side:** the mechitza runs from the back of the room towards the ark, as in `tisha-shul-night.png`, women on the left and men on the right. It never runs across the room. The ark is open in the middle at the front with the bimah before it. On the right, circles of men and boys, three of them holding a Sefer Torah, and only three. On the left, circles of women and girls holding hands. Evening, every light on, about ninety people. Then the same room again with nobody in it, `simchat-torah-shul-empty.png`. These replace `women-simchat-torah.png`, whose mechitza runs the wrong way; that was Editor's mistake in the brief, not yours.
+**One to paint again: `shofar-bimah.png`, as `shofar-bimah-b.png`.** The drawing is very good, and he must be dressed for a weekday morning in Elul: a tallit over his shirt, and tefillin on his head and on his left arm, with the strap wound seven times down to the hand. The same man, desk and views. Look at `art/m_stand.webp` for the style.
+
+**In our shul the two tablets over the ark are always plain,** with no lines or letters. Editor took the lines off `shul-before-dawn`.
 
 Two passes on 1 January gave about 25 pictures each before the usage ran out. So **plan on 25 pictures a pass**, in this order. Sheets on green hold **eight to twelve things each**, well apart, about the same size: one picture, many props. If a pass ends early, the next one goes on from the same place.
 
@@ -93,7 +95,17 @@ The game is being changed so that the player does things with their own hands. T
 22. **The Beth Din's room, again, and its three dayanim.** Sam: "Room design is wrong and we need better versions of these dayanim but fine in principle". A real office in Cape Town where a Beth Din sits: a long polished table, shelves of sefarim with plain spines, a window with the mountain, good light, two chairs on our side seen from behind, nobody in them. Not a courtroom and not a kitchen. Three dayanim on the far side, pleasant and friendly, in dark suits and ties, with kippot or black hats off on the table; three different ages, faces and beards, and nobody like the Rabbi, Ezra or anybody else in the game. No writing. Also the room with nobody in it, and each dayan on green at the table: listening, speaking, laughing.
 23. **The new month and the Omer,** one sheet on green and two pictures: a wooden board with forty-nine small empty pockets, and a blank card; an open siddur with empty pages, seen from straight above; potatoes in foil, and dry branches. Then the yard of the shul at night with room for a fire, and a blank month page of a wall calendar.
 24. **Enamel pins,** one sheet on green, all the same round size with a thin gold rim: a sukkah; an open front door with a set table behind it; a tefillin box with its strap; two Shabbat candles; an open book; a price tag; a purse; a lulav and etrog. Three backgrounds of each: deep green, blue and pink. No writing.
-25. Then go down the list below.
+25. **Six small things that go with what you've just sent.** One sheet on green unless it says otherwise.
+   - The washing machine from the same place as `washing-machine-loaded`, with **its door shut**, socks and towels and some water behind the glass. 700 by 900, with the same wall. It can't run with its door open.
+   - The two sandwiches in paper again, **on brown bread**. That Chol Hamoed is Sukkot, and yours are on matzah. The matzah ones stay for Pesach.
+   - Four more pins like yours, green only: a house with a wire from pole to pole over it, for the eruv; a blackboard with no letters and three children's heads from behind, for teaching; a full food parcel, for the food bank; two hands passing a coin.
+   - The shofar at the bimah on a weekday in Elul, **with his tallit and tefillin on**, as in the note on `shofar-bimah`.
+   - The side door of the shul again, `shul-side-door`, from the women's side: the same door, pews and ark, with two women in Shabbat clothes standing where the two men stand. 1024 by 1536.
+   - The yard at night again, `shul-yard-night`, with one change: the door square at the top, plain, like the new `shul-exterior`. The rest is right, and it's in the game.
+26. **Cooking with Pieter,** one sheet on green: Pieter, our neighbour from next door, about 60, grey hair, no beard, a knitted jersey, no kippah, from the front and from the side, stirring; a gas ring burning and the same out; a bowl of raw chicken; carrots on a board; a tub of soup with a lid; a bread tin open and shut; a kitchen bin; a heel of old bread.
+27. **Three things that smell good,** growing by a path, each 600 by 600 with the path behind it: buchu in flower, white narcissus, mint.
+28. **The twins' places,** four pictures of 1024 by 1536 with nobody in them: a hospital room with two clear cots; the same hospital's front door with a place to stop; a yard of cars for sale, with no names or numbers; a front room with two Moses baskets on stands.
+29. Then go down the list below.
 
 ## The list, in order
 
@@ -353,3 +365,11 @@ One sheet, each by itself on a plain background, straight from the front, no wri
 - a cloth bag, open, and the same bag tied with string
 - three white bowls: cloves, cinnamon bark, and both with dried orange peel
 - a rolled parchment tied with nothing, and an empty mezuzah case, open, lying flat. No letters on the case
+
+### 25. The power cut, the mezuzot, Zachor and two fasts (after section 24)
+All drawn in code until you paint them. No people.
+- a home's board of switches; a gas lamp on a gatepost, lit; our road at night with every house dark
+- a front doorway with a mezuzah, close; a mezuzah parchment open and rolled (no real letters); a magnifying glass; a screwdriver; a sofer's table with a quill and ink; a wooden box for genizah
+- a Chumash and a siddur, closed; a metal plate for coins; a 50c, R1 and R5 coin, plain, with no writing
+- a dry hillside with three terraces; a small ruin, smoking; a row of vines on a wire; a low wooden table with two cups; a scroll tied and open
+- an army's tent, striped; a memorial candle in a glass, unlit and lit; two old books, closed and open; a kitchen sink with a tap

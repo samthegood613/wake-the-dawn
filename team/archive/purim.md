@@ -9,3 +9,7 @@
 - "Each gift is enough for a meal. I send it from my phone." I take the envelopes to shul.
 - "My box of pasta goes in the food collection too." I put it in the box at shul.
 - "Happy Purim! This is for you." I hold out the basket.
+
+## A line of the review (1 January 2027)
+Replaced when Zachor was added:
+- I heard the Megillah at night and by day.

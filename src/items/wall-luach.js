@@ -22,40 +22,32 @@ function wallPage() {
   const h=hebrew(capeMorning());
   return `<b>${h.d}</b><small>${hname(h)[0]}</small>`;
 }
-// Selected first daytime dates, chapters 5.1 onwards. Purim follows the last Adar.
+/* the days to remember: month, day, name, and how many days it lasts here. Purim follows the last Adar. tests/play_coming.py reads this list */
 const luachDays = [
-  [7,1,'Rosh Hashanah'],[7,10,'Yom Kippur'],[7,15,'Sukkot'],
-  [7,22,'Shemini Atzeret'],[7,23,'Simchat Torah'],[9,25,'Chanukah'],
-  [11,15,'Tu Bishvat'],[12,14,'Purim'],[1,15,'Pesach'],[2,18,'Lag BaOmer'],[3,6,'Shavuot']
+  [7,1,'Rosh Hashanah',2],[7,10,'Yom Kippur'],[7,15,'Sukkot',7],
+  [7,22,'Shemini Atzeret'],[7,23,'Simchat Torah'],[9,25,'Chanukah',8],
+  [11,15,'Tu Bishvat'],[12,14,'Purim'],[1,15,'Pesach',8],[2,18,'Lag BaOmer'],[3,6,'Shavuot',2]
 ];
-function luachNext(n) {
-  const rows=[];
-  for(let i=1;i<=385 && rows.length<3;i++){
-    const h=hebrew(n+i);
-    const day=luachDays.find(([m,d])=>h.d===d && h.m===(m===12 && h.L?13:m));
-    if(!day) continue;
-    const when=new Date((n+i)*86400000).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
-    rows.push(`<li><b>${day[2]}</b><span>${h.d} ${hname(h)[0]} · ${when}</span></li>`);
-  }
-  return rows.join('');
-}
-function openLuach() {
-  const n=capeMorning(), h=hebrew(n), names=hname(h);
-  const civil=new Date(n*86400000).toLocaleDateString('en-GB',{timeZone:'UTC',dateStyle:'long'});
-  const sheet=panel(`<div class="luach">
-    <h2>My luach</h2>
-    <div class="leaf">
-      <small>This morning in Cape Town</small>
-      <h3 lang="he" dir="rtl">${hnum(h.d)} ${names[1]} ${hnum(h.y%1000)}</h3>
-      <b>${h.d} ${names[0]} ${h.y}</b><br>${civil}
-    </div>
-    <h3>Coming up</h3>
-    <ul>${luachNext(n)}</ul>
-    <p class="soft">This is today’s real date.</p>
-    <button class="btn" data-return>Back to my morning</button>
-  </div>`,0);
-  sheet.querySelector('[data-return]').onclick=()=>{
-    shut();
-    $('#hot [data-h="luach"]')?.focus({preventScroll:true});
-  };
-}
+/* the fasts. One that falls on Shabbat is on Sunday, and the Fast of Esther is on the Thursday before (Sam's book, 5.1) */
+const luachFasts=[[7,3,'The Fast of Gedaliah'],[10,10,'The Tenth of Tevet'],[12,13,'The Fast of Esther'],[4,17,'The 17th of Tamuz'],[5,9,'Tisha B’Av']];
+/* My calendar: this Hebrew month on Painter's leaf, from Sunday to Shabbat. Today is ringed, and the days to remember are coloured. I tap a day, or turn to the next month */
+function openLuach(){
+  const n0=capeMorning();let first=n0-hebrew(n0).d+1,pick=n0;
+  const last=(h,m)=>h.m===(m===12&&h.L?13:m),from=(n,m,d)=>{const h=hebrew(n);return last(h,m)&&h.d===d},
+   NOTE=n=>{for(const[m,d,t,k=1]of luachDays)for(let i=0;i<k;i++)if(from(n-i,m,d))return t;
+    if(wd(n)!==6)for(const[m,d,t]of luachFasts)if(from(n,m,d)||(d===13?wd(n)===4&&from(n+2,m,d):wd(n)===0&&from(n-1,m,d)))return t;
+    const h=hebrew(n);return h.d===30||h.d===1?'Rosh Chodesh':''},
+   wd=n=>(n+4)%7,civ=(n,o)=>new Date(n*86400000).toLocaleDateString('en-GB',{timeZone:'UTC',...o});
+  const draw=()=>{
+    const len=(()=>{let i=28;while(hebrew(first+i).d!==1)i++;return i})(),h0=hebrew(first),w0=wd(first),h=hebrew(pick),names=hname(h),rows=Math.ceil((w0+len)/7),top=vh<700?302:88;
+    const cell=i=>{const n=first+i,c=w0+i,x=37+107.3*(c%7),y=434+119*(c/7|0),t=NOTE(n);
+      return`<g data-d="${n}" tabindex="0" role="button" aria-label="${hebrew(n).d} ${hname(h0)[0]}${t?', '+t:''}" style="cursor:pointer;outline:none"><rect x="${x}" y="${y}" width="107" height="119" fill="${t?'#ffd98a':wd(n)===6?'#e3ecf3':'#fff'}" fill-opacity="${t?.85:wd(n)===6?.9:.01}"/>${n===n0?`<ellipse cx="${x+53}" cy="${y+50}" rx="46" ry="42" fill="none" stroke="#b5303a" stroke-width="7"/>`:''}${n===pick?`<rect x="${x+4}" y="${y+4}" width="99" height="111" rx="8" fill="none" stroke="#274a86" stroke-width="6"/>`:''}<text x="${x+53}" y="${y+66}" text-anchor="middle" font-size="46" font-weight="600" fill="#2a1c22">${hebrew(n).d}</text><text x="${x+53}" y="${y+103}" text-anchor="middle" font-size="27" fill="#5a4630">${civ(n,{day:'numeric'})}</text></g>`};
+    const sheet=panel(`<div class="luach"><svg viewBox="0 ${top} 820 ${(rows>5?1168:1038)-top}" role="group" aria-label="${hname(h0)[0]} ${h0.y}" style="display:block;width:100%;max-height:calc(100vh - ${vw>700?490:330}px);border-radius:10px;font-family:Lexend,sans-serif">${pic('lu_cal',0,0,820,1230)}
+      <text x="52" y="384" font-size="52" font-weight="700" fill="#274a86">${hname(h0)[0]} ${h0.y}</text><text x="768" y="384" text-anchor="start" font-size="52" font-weight="700" fill="#274a86" direction="rtl" lang="he">${hname(h0)[1]}</text>
+      ${[...Array(len)].map((_,i)=>cell(i)).join('')}</svg>
+      <div class="leaf"><h3 lang="he" dir="rtl">${hnum(h.d)} ${names[1]} ${hnum(h.y%1000)}</h3><b>${h.d} ${names[0]} ${h.y}</b>${NOTE(pick)?`<br><b class="dn">${NOTE(pick)}</b>`:''}<br>${civ(pick,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}${pick===n0?', today':''}</div>
+      <div class="duo"><button class="btn alt" data-turn="-1" aria-label="The month before">Before</button><button class="btn" data-return>Step back</button><button class="btn alt" data-turn="1" aria-label="The next month">Next</button></div></div>`,0);
+    sheet.querySelectorAll('[data-d]').forEach(e=>{e.onclick=()=>{pick=+e.dataset.d;A.tick();draw()};e.onkeydown=k=>k.key==='Enter'&&e.onclick()});
+    sheet.querySelectorAll('[data-turn]').forEach(e=>e.onclick=()=>{A.page();if(+e.dataset.turn>0)first+=len;else{const q=first-1;first=q-hebrew(q).d+1}pick=first<=n0&&n0-first<hebrew(n0).d&&hebrew(first).m===hebrew(n0).m?n0:first;draw()});
+    sheet.querySelector('[data-return]').onclick=()=>{shut();$('#hot [data-h="luach"]')?.focus({preventScroll:true})}};
+  draw()}

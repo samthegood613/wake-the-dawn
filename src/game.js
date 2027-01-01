@@ -83,10 +83,10 @@ function build(){const k=room(),[x,w]=ROOMS[k],v=VIEW[k];shown=k;
  $('#backd').style.backgroundImage=`url('${IMG[k]}')`;objects();people();hots();glow();lastL=-1}
 /* things you can pick up sit on top of the painting */
 function objects(){const f=F(),k=room();let s='';
- if(k==='bed')s=(S.pose==='up'&&!f.made?(b=>im('unm',b[0],b[1],b[2]-b[0],b[3]-b[1])+im('unm_n',b[0],b[1],b[2]-b[0],b[3]-b[1],'nite'))(META.unm_box):'')+(S.cup?(f.washed?'':im('o_natla',107,436,50,44))+im('o_basin',86,462,88,62):'')+(M()&&!f.kippah?im('o_kippah',236,488,34,22,'','filter:drop-shadow(0 0 5px #fff0c0)'):'')+(f.ph?'':im('phone',266,440,34,24,'','filter:drop-shadow(0 0 5px #b9d0ff)'));
- if(k==='bath')s=im('o_natla',800+302,404,60,53);
- if(k==='kit')s=im('o_natla',2533+425,424,56,49)+(f.kel?im('k_bowl',2533+676,434,60,43):'')+(have('rusk')?im('rjar',2533+960,433,30,41):'')+aside()+unpacked()+brew()+sidesHome()+(jud().cup===2?im('jcup',2533+628,428,28,48):'')+fridgeHome();
- if(k==='living')s=(f.siddur?reading?'':im('o_siddur',1333+150,484,50,48):im('o_siddur',1333+376,392,42,40))+(f.bag?'':im('o_bag',1333+852,452,64,48))+`<div class="wcal" style="left:${px(2010)};top:${px(254)};width:${px(82)};height:${px(98)}"><span>${wallPage()}</span></div>`+pinWall();/* the calendar hangs on the wall, behind whoever walks past */
+ if(k==='bed')s=(S.pose==='up'&&!f.made?(b=>im('unm',b[0],b[1],b[2]-b[0],b[3]-b[1])+im('unm_n',b[0],b[1],b[2]-b[0],b[3]-b[1],'nite'))(META.unm_box):'')+(S.cup?(f.washed?'':im('o_natla',107,436,50,44))+im('o_basin',86,462,88,62):'')+(M()&&!f.kippah?im('o_kippah',238,491,29,19,'','filter:drop-shadow(0 0 5px #fff0c0)'):'')+(f.ph?'':im('phone',269,444,28,20,'','filter:drop-shadow(0 0 5px #b9d0ff)'));
+ if(k==='bath')s=im('o_natla',800+308,415,48,42);
+ if(k==='kit')s=im('o_natla',2533+431,435,43,38)+(f.kel?im('k_bowl',2533+676,434,60,43):'')+(have('rusk')?im('rjar',2533+960,433,30,41):'')+aside()+unpacked()+brew()+sidesHome()+(jud().cup===2?im('jcup',2533+628,428,28,48):'')+fridgeHome();
+ if(k==='living')s=(f.siddur?reading?'':im('o_siddur',1333+150,484,50,48):im('o_siddur',1333+371,383,52,49))+(f.bag?'':im('o_bag',1333+852,452,64,48))+`<div class="wcal" style="left:${px(2010)};top:${px(254)};width:${px(82)};height:${px(98)}"><span>${wallPage()}</span></div>`+pinWall();/* the calendar hangs on the wall, behind whoever walks past */
  if(objects.s!==s||$('#fd')){objects.s=s;$('#objs').innerHTML=s}}
 let frames=[],reading=false,act=null,quick=false;
 const read=on=>{if(reading!==on){reading=on;objects();people();hots()}};
@@ -397,8 +397,8 @@ async function journey(){const my=++run,gone=()=>my!==run;let g,c='I’ll drive 
  for(;;){g=await scene('map',330,mapSigns(['shul','home'])+TP('shul',70,960,260,310,'The shul')+TP('home',560,1230,280,250,'Home')+`<path id="rd" d="${PATH}" fill="none" stroke="#ffc75e" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 20" opacity="0"/>`+CAR(),c,s,'Straight to shul');if(gone())return;if(g!=='home')break;c='I’ve only just left home.';s='Tap the shul.'}
  if(g==='skip')return shul(home);cap('On my way to shul.');$$('#shul .tp').forEach(e=>e.remove());
  await follow(gone);if(gone())return;A.tick();
- const arch='M538 581V432A62.5 62.5 0 0 1 663 432V581Z',leaf=(n,x)=>`<g class="sl ${n}"><g clip-path="url(#ar)"><g clip-path="url(#${n})"><image href="${IMG.out}" width="1200" height="800"/></g></g></g>`,st=a=>`<path d="M${[0,1,2].map(i=>{const r=(a+i*120)*Math.PI/180;return(599.5+20*Math.sin(r)).toFixed(1)+' '+(258-20*Math.cos(r)).toFixed(1)}).join('L')}Z" fill="none" stroke="#7a5836" stroke-width="3" stroke-linejoin="round"/>`;
- g=await scene('out',600,`<defs><clipPath id="ar"><path d="${arch}"/></clipPath><clipPath id="lf"><path d="M530 360H600.5V590H530Z"/></clipPath><clipPath id="rt"><path d="M600.5 360H670V590H600.5Z"/></clipPath><radialGradient id="wl"><stop offset="0" stop-color="#fff3cf"/><stop offset="1" stop-color="#e2a95a"/></radialGradient></defs>${st(0)}${st(180)}<path d="${arch}" fill="url(#wl)"/>${leaf('lf')}${leaf('rt')}`+TP('door',520,360,162,226,'The doors'),'I’ve arrived. I can hear people davening inside.','Tap the doors.','Go in');if(gone())return;
+ const arch='M524.5 579V379.5H670V579Z',leaf=(n,x)=>`<g class="sl ${n}"><g clip-path="url(#${n})"><image href="${IMG.out}" width="1200" height="800"/></g></g>`;
+ g=await scene('out',600,`<defs><clipPath id="lf"><path d="M524.5 379.5H597.7V579H524.5Z"/></clipPath><clipPath id="rt"><path d="M597.7 379.5H670V579H597.7Z"/></clipPath><radialGradient id="wl"><stop offset="0" stop-color="#fff3cf"/><stop offset="1" stop-color="#e2a95a"/></radialGradient></defs><path d="${arch}" fill="url(#wl)"/>${leaf('lf')}${leaf('rt')}`+TP('door',516,366,162,222,'The doors'),'I’ve arrived. I can hear people davening inside.','Tap the doors.','Go in');if(gone())return;
  $$('#shul .tp').forEach(e=>e.remove());$$('#shul .sl').forEach(e=>e.classList.add('open'));A.door();await wait(1200);if(gone())return;shul(home)}
 /* ===== MISSIONS ===== */
 const put=(id,s)=>{const e=$('#shul #'+id);if(e)e.innerHTML=s},pic=(n,x,y,w,h,x2='')=>`<image href="${IMG[n]}" x="${x}" y="${y}" width="${w}" height="${h}" ${x2}/>`;

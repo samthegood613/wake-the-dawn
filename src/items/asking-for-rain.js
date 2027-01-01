@@ -1,6 +1,6 @@
 /* ===== ASKING FOR RAIN: tal umatar, in Birkat Hashanim =====
    askForRain(gone, date, night) is one page of the Amidah on a weekday. date: the day being played, and night: 1 if it's Ma'ariv. It shows both lines, and I take the one that belongs to that date.
-   Nothing in the story calls it yet: the evening after Tuesday has no date. A chapter with a date calls it in one line:  await askForRain(gone,new Date(2026,11,4),1);if(gone())return;
+   The evening after Tuesday calls it (evening.js), on the nearest Tuesday of the real calendar. Another chapter with a date calls it in one line:  await askForRain(gone,new Date(2026,11,4),1);if(gone())return;
    From Rabbi Melamed, Peninei Halacha, Tefillah, read on ph.yhb.org.il on 1 January 2027:
    18:4: Ashkenazim change only these words in Birkat Hashanim: veten tal umatar in the winter, and veten beracha in the summer. We ask for the last time at Mincha on the day before Pesach.
    18:5: someone who didn't ask in the winter asks in Shema Koleinu. If he has passed that too, he goes back to Birkat Hashanim and carries on from there. If he has finished, he davens again.

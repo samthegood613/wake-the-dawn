@@ -5,8 +5,10 @@ from playwright.sync_api import sync_playwright
 D=[('2027-04-08','Pesach is in about two weeks, and Ezra has sent you a message','seder'),('2027-04-07','Pesach is in two weeks','seder'),
  ('2027-04-19','Pesach is in two days, and there’s chametz','cham'),('2027-04-21','Pesach begins this evening','seder'),('2027-04-22','',0),
  ('2026-12-04','Chanukah begins this evening','chan'),('2026-12-05','This evening is the second night of Chanukah','chan'),
- ('2026-12-11','This evening is the eighth night','chan'),('2026-12-12','',0),('2027-03-22','Purim begins this evening','purim'),('2027-02-20','',0),
- ('2027-06-10','Shavuot begins this evening','shav'),('2027-10-01','Rosh Hashanah begins this evening','rosh'),('2027-10-02','',0),
+ ('2026-12-11','This evening is the eighth night','chan'),('2026-12-12','The Tenth of Tevet is in eight days, and the fast','tevet'),('2026-12-18','is in two days','tevet'),('2026-12-19','The Tenth of Tevet begins tomorrow at daybreak','tevet'),('2026-12-20','Today is the Tenth of Tevet','tevet'),('2026-12-21','',0),('2027-03-22','Purim begins this evening','purim'),('2027-02-20','',0),
+ ('2027-06-10','Shavuot begins this evening','shav'),('2027-10-01','Rosh Hashanah begins this evening','rosh'),('2027-10-02','',0),('2027-10-03','',0),('2027-10-04','Today is the Fast of Gedaliah','ten'),
+ # 3 Tishrei is Shabbat in 2028, so the fast is on Sunday the 24th
+ ('2028-09-23','The Fast of Gedaliah begins tomorrow at daybreak','ten'),('2028-09-24','Today is the Fast of Gedaliah','ten'),('2028-09-25','Yom Kippur is in','kip'),
  ('2027-10-05','Yom Kippur is in five days','kip'),('2027-10-18','It’s Chol Hamoed, and Simchat Torah is in five days','chm'),('2027-10-21','It’s Chol Hamoed, and Simchat Torah is in two days','chm'),('2027-10-22','Simchat Torah begins tomorrow evening','simt'),('2027-01-20','Tu Bishvat is in two days','tub'),('2027-05-24','Lag BaOmer begins this evening','omer'),
  ('2027-07-21','The time of the Three Weeks begins this evening','weeks'),('2027-07-17','The time of the Three Weeks is in four days','weeks'),
  ('2027-08-11','Tisha B’Av begins this evening','av'),
@@ -18,7 +20,7 @@ OFF="()=>[...document.querySelectorAll('#title.on #who>*,#title h1')].filter(e=>
 def missing():
     h=os.path.dirname(os.path.abspath(__file__));d=next(x for x in(h+'/src/items/',h+'/../src/items/') if os.path.isdir(x))
     wall=re.search(r'const luachDays = \[([\s\S]*?)\n\];',open(d+'wall-luach.js').read())[1];c=open(d+'coming-up.js').read()
-    return [n for m,k,n in re.findall(r"\[(\d+),(\d+),'([^']+)'\]",wall) if n!='Shemini Atzeret' and f"m:{m},d:{k},n:'{n}'" not in c]
+    return [n for m,k,n in re.findall(r"\[(\d+),(\d+),'([^']+)'(?:,\d+)?\]",wall) if n!='Shemini Atzeret' and f"m:{m},d:{k},n:'{n}'" not in c]
 def run(b,w,W,H):
     E=[];t=f'{w}{W}';c=b.new_context(viewport={'width':W,'height':H});pg=c.new_page();pg.set_default_timeout(15000)
     pg.on('pageerror',lambda e:E.append(str(e)[:200]));pg.route('**/fonts.*/**',lambda r:r.abort());url='file://'+os.path.abspath('index.html')
