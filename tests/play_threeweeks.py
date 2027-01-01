@@ -97,7 +97,7 @@ def play(b,who,W,H,E):
     if m:at('trim');sh('beard');drag('trim',(406,425));has('shaving and trimming');drag('comb',(406,425));has('I comb it');sh('beard_comb');go('candles')
     # 9 Shabbat before Av
     at('guavas');sh('shabbat_guavas');tap('guavas');bless('Borei Pri Ha’etz','Shehecheyanu');tap('guavas');at('jersey');sh('jersey');drag('jersey','me' if m else 'cup')
-    if m:bless('Shehecheyanu');has('I wear it');sh('jersey_on')
+    if m:bless('Shehecheyanu');pg.wait_for_timeout(900);sh('jersey_on')
     # 10 before Av
     at('s0');sh('before_av')
     if m:

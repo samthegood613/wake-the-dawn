@@ -46,3 +46,10 @@ The chapter is now played by hand, so most of these became something I do. They 
 - I use the bathroom and wash my hands, and say the bracha. Then I listen to the brachot on Torah from someone who slept at home.
 - We’ll daven together as the sun comes up.
 - Then I went home to bed. 
+
+
+## Taken out in the read-through, 1 January 2027
+- The Rabbi’s shiur, under his question: “I can ask about what’s on his table.”
+- The steps at night, in “I can go back in, or walk home to bed.”: “to the light”
+- The steps at dawn, after “We stand on the steps.”: “The sky is getting light behind the mountain.”
+- At the table, when I’m tired, under “I’ve read the same line three times.”: “… is yawning too.”

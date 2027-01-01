@@ -62,7 +62,7 @@ const CM={'w_*':165,'w_pstretch':173,'m_*':177,'m_pstretch':185,m_bike:195,'fm_*
  'tea_cup*':14,'tea_saucer*':8.5,tea_tin:14,tea_jar:15,tea_sugar:12,tea_jug:11,tea_bag:6,o_natla:12,o_basin:24,o_siddur:21,o_bag:27,o_tefillin:20,o_tallit:27,o_lulav:80,o_shofar:21,o_clock:14,o_keys:9,o_kippah:12,phone:10,mez:15,tw_rail:160,drei:6,jug:20
  ,ez2:176,noa1:164,leah_sh:163,rb_show:175,sh_urn_lid:5,hv_cup0:13,hv_cup1:13,sh_cup:8,sh_tbag:5,yt_cake:11
  ,o_toast:21.8,ml_bur:21.7,m_tal:189,'tr_*':165,pa_rf:174,pa_df:174,pa_rm:164,pa_dm:164,pc_rf:174,pc_df:174,pc_rm:164,pc_dm:164,'bk_rf*':174,'bk_df*':174,'bk_rm*':164,'bk_dm*':164,'bk_m*':177,'bk_w*':165,'pl_*':176,'sb_*':174,wt_e:176,wt_c:172,fm2:176,wgran:130,kn_m:135,kn_w:165,'hfm*':176,'hbm*':176,'hfw*':163,'hbw*':163,'lf_*':258
- ,k_bowl:13
+ ,k_bowl:13,m_cv:17.5,w_cv:16.5,'km1l_x*':177
  ,fu_banana:4,fu_fig:3.6,'fu_*':5,yo0:8.5,o_gragger:16
  ,tb_plate:24,tb_egg:6.5,tb_lentils:7,tb_bread:7,tb_apple:8,tb_cushion:22,tb_book:15,tb_torch:10,tb_leather:20,tb_canvas:20,tb_rubber:18
  ,yt_hob:58.5,yt_pot0:22,yt_soup0:22,yt_soup1:22,yt_stew:22,yt_sauce:27,yt_kettle:18,yt_candle:24,yt_eggs:12,yt_fish:12,yt_rice:12,yt_noodles:12,yt_bread:11,se_m:128,se_w:128,se_cup0:15,se_cup1:15,se_salt:10,se_matzot:14.7,se_matza:11.5,se_cover:12,se_big:12.2,se_small:9,se_spud:6,se_potato:10.4,se_dish:10.4,se_korech:11.5,se_afik:10.5,se_leaf:7,se_plate:37,se_cush:19,se_sauc:5.8,se_book:8.6,se_chick:18,se_salad:13.5,se_beans:13.5

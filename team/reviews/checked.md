@@ -92,3 +92,11 @@ Rachel's Tuesday and her errands. Most of the year's chapters as Daniel. The res
 | The read-through of the week before Pesach and the night of the search, 1 January | Daniel, Rachel | I carry the form to my Rabbi in front of the shul. A real coat and jeans in the bedroom, and nothing hangs in the air. The night of the search needed no change |
 | The read-through of Sukkot, 1 January | Daniel, Rachel | Five lines cut. When I look up through the roof, the sky is there |
 | The read-through of Hoshanot and Simchat Torah, 1 January | Daniel, Rachel | Five lines cut. The little boy dances beside me, supper waits on a garden table, and the Torah is back in the ark |
+
+| The Omer | Daniel and Rachel | Read line by line, and every picture looked at. Thirteen sentimental or guiding lines out. Josh’s father now stands by the fire, and I tap him |
+| The night of Shavuot | Daniel and Rachel | Read and looked at. Four lines out. At dawn the two of us are seen on the steps |
+| The Three Weeks | Daniel and Rachel | Read and looked at. The new jersey and the Shabbat clothes hung in the air: one is on the cupboard now, the other on the bed |
+| Tisha B’Av | Daniel and Rachel | Read and looked at. I stood in leather shoes in five places, and now they are canvas. My friend is seen greeting me. I am seen in shul with my tefillin |
+| Elul, my mezuzot checked and the Ten Days | Daniel and Rachel | Read and looked at. One of the three friends at the door was called Josh and looked like another man. Now he’s Josh. Five lines out |
+| Rosh Hashanah | Daniel and Rachel | Read and looked at. One line out. Small: the long words over the pumpkin cover the guests’ faces for a moment |
+| Yom Kippur | Daniel and Rachel | Read and looked at. In the break, I and the older person with no seat wore leather. At Yizkor the others are seen to go and to come back. It’s Musaf and Mincha now, as in every other chapter |

@@ -87,7 +87,7 @@ function elulMonth(ten){const my=++run,gone=()=>my!==run;(async()=>{const o={ask
  await mezuzahCheck(gone);if(gone())return;
 
  /* ======== 3. Who have I hurt this year? (5:4 and 5:5) ======== */
- const PEOPLE=W?[['gran','Gran','fw0'],['sis','My sister','fw3'],['dad','Dad','fm0'],['cous','My cousin','fw2']]:[['chaz','The chazan','fm1'],['dad','Dad','fm0'],['josh','Josh','fm3'],['norm','Uncle Norman','fm2']],
+ const PEOPLE=W?[['gran','Gran','fw0'],['sis','My sister','fw3'],['dad','Dad','fm0'],['cous','My cousin','fw2']]:[['chaz','The chazan','fm1'],['dad','Dad','fm0'],['josh','Josh','josh_st'],['norm','Uncle Norman','fm2']],
   HEARD=W?['sis','cous']:['dad','josh'],nm=k=>PEOPLE.find(p=>p[0]===k)[1].replace('My','my'),
   WHO={mum:['My mom','I was short with her on the phone.'],pal:[pal,'I borrowed R200, and never paid it back.'],talk:[other,`I spoke badly of ${him} to ${nm(HEARD[0])} and ${nm(HEARD[1]).replace('my ','')}.`]},KEYS=['mum','pal','talk'],
   stands=k=>k==='pal'&&o.asked.pal&&o.peace!=='yes'?o.visits*10||1e-9:o.asked[k]?1:0,
@@ -121,7 +121,7 @@ function elulMonth(ten){const my=++run,gone=()=>my!==run;(async()=>{const o={ask
     bar:()=>put.size?['Close the envelope',ui=>{const s=sum();if(s!==200)return no(ui,s<200?`That’s R${s}, and I owe R200.`:`That’s R${s}. I only owe R200.`);A.cloth();A.good(2);ui.done(1)}]:null});if(gone())return}
   let a=AT(night?2:1,[],night),env=1;const[mx,px,f,pf,h,ph]=a.at,ey=f-h*.47,es=h/400,E=(x,y)=>`<g transform="translate(${x} ${y}) scale(${es})"><path d="M-38 -24h76v48h-76z" fill="#f4ead2" ${L}/><path d="M-38 -24l38 26l38 -26" fill="none" ${L}/></g>`;
   if(!night)A.latch();
-  await scene(night?null:1020,{...a,say:night?`${pal} is outside shul too.`:`${pal} opens the door. “Oh! Hello.”`,
+  await scene(night?null:1020,{...a,say:night?`${pal} is outside shul too.`:`${pal}: “Oh! Hello.”`,
    things:()=>env?[palAt(a,ui=>no(ui,'Money I owe is paid back first. Then I ask to be forgiven.'),`${pal}. I say sorry`),{...thing('env',mx+h*.17,ey+h*.09,h*.3,h*.18,E(mx+h*.17,ey),'The envelope with R200'),tap:0}]:[],
    places:k=>k==='env'?{hand:[px-ph*.2,pf-ph,ph*.4,ph,`Into ${pal}’s hand`]}:{},front:()=>env?'':E(px-ph*.14,pf-ph*.5),
    drop:(k,p,ui)=>{env=0;o.paid=1;A.cloth();ui.say('');ui.wait(900).then(()=>ui.done(1));return true}});if(gone())return;
@@ -137,7 +137,7 @@ function elulMonth(ten){const my=++run,gone=()=>my!==run;(async()=>{const o={ask
    things:()=>PEOPLE.map(([k,n,f],i)=>{const g=[...set].indexOf(k),x=g<0?620+i*100:300+g*96,y=g<0?770:755;return thing(k,x,y,g<0?100:96,290,man('out',f,x,y,g<0),n+(g<0?'':', with me'),ui=>{g<0?set.add(k):set.delete(k);A.step();ui.say('');ui.draw()})}),
    bar:()=>set.size?['We go together',ui=>{if(set.size!==3)return no(ui,set.size<3?'I ask three people to come with me.':'Three people come with me. One can stay.');A.step();ui.done(1)}]:null});if(gone())return;
   o.with=[...set];o.visits++;const yes=o.visits>1,a=AT(2,o.with),b=AT(yes?3:2,o.with);let said=0;A.latch();
-  await scene(1070,{...a,back:()=>(said?b:a).back(),say:second?'The four of us are at the door again.':`The four of us are at ${pal}’s door.`,
+  await scene(1070,{...a,back:()=>(said?b:a).back(),say:'',
    things:()=>said?[]:[palAt(a,ui=>{said=1;if(yes){o.peace='yes';A.good(5);ui.say(`I ask once more. ${pal}: “You came back. All right. I forgive you.”`)}else ui.say(`“I’m sorry I kept you waiting, and said nothing. Please forgive me.” ${pal}: “I’m still not there.”`,'I come like this up to three times. After that I’ve done my part, and I don’t have to do anything more.');ui.draw()},`${pal}. I ask again`)],
    bar:()=>said?[yes?'“Thank you.”':'“I’ll come again.”',ui=>ui.done(1)]:null});if(gone())return;
   if(!yes)o.peace='open'};
@@ -202,7 +202,7 @@ function elulMonth(ten){const my=++run,gone=()=>my!==run;(async()=>{const o={ask
 
  /* in shul. Ashrei, verses, the Thirteen Attributes with a minyan, and the confession (2:4, 2:7) */
  const sd=.3;
- {let bk=0;await scene(S.t+5,{W:1024,H:1536,box:W?[0,560,760,860]:[264,560,760,860],bg:'#b9813f',say:morning?'In shul it’s still dark outside. People have come in their coats.':'In shul, late at night. People have come in their coats.',sub:'',back:()=>pic('shul_dawn',0,0,1024,1536)+shulFloor('shul_dawn'),
+ {let bk=0;await scene(S.t+5,{W:1024,H:1536,box:W?[0,560,760,860]:[264,560,760,860],bg:'#b9813f',say:'',back:()=>pic('shul_dawn',0,0,1024,1536)+shulFloor('shul_dawn'),
    things:()=>bk?[W?thing('seat',84,1185,150,130,'','An empty place',ui=>{A.step();ui.done(1)}):thing('seat',676,1291,150,130,'','An empty place',ui=>{A.step();ui.done(1)})]:[W?thing('book',330,1010,120,110,tw_shade(330,1000,40)+pic('o_siddur',300,930,60,72),'A book of Selichot',ui=>{bk=1;A.page();ui.say('The book of Selichot for this week.');ui.draw()}):thing('book',952,1000,130,390,'','The bookcase',ui=>{bk=1;A.page();ui.say('I take a book of Selichot.');ui.draw()})]})}if(gone())return;
  await verse(S.t+10,{say:'We begin with Ashrei.',sub:'Ashkenazim stand for all of Selichot. Someone who finds it hard may sit.',dim:sd},[['אַשְׁרֵי יוֹשְׁבֵי','ashrei yoshvei','Happy are those who sit'],['בֵיתֶךָ','veitecha','in Your house.']],'Tehillim 84:5');if(gone())return;
  await verse(null,{say:'Then come verses like this one.',dim:sd},[['שֹׁמֵעַ תְּפִלָּה','shome’a tefillah','You who hear prayer,'],['עָדֶיךָ כָּל־בָּשָׂר','adecha kol basar','to You all people'],['יָבֹאוּ','yavo’u','come.']],'Tehillim 65:3');if(gone())return;
@@ -255,9 +255,9 @@ function elulMonth(ten){const my=++run,gone=()=>my!==run;(async()=>{const o={ask
    cash=(x,y)=>[100,50].map((n,i)=>el_note(n,x-52+i*8,y-66-i*14,104)).join('');
   await scene(450,{W:800,H:800,box:[20,190,780,610],bg:'#e9dcc2',say:'Early on the morning before Yom Kippur. Kapparot is done with a chicken, or today by many with money.',sub:'Its words are “Let this be my exchange, let this be my substitute, let this be my atonement.”',
    back:()=>`<g transform="translate(-250 0)">${tw_deep('living',1200,800,60)}</g>`+TAB+me('living',190,785),
-   things:()=>st.v?st.v==='money'&&!st.given?[thing('money',190,262,130,120,cash(190,262),'The money, for tzedakah')]:[]:[thing('chick',450,532,210,190,el_hen(450,532,.7),'A chicken'),thing('money',610,532,120,130,cash(610,530),'Money, the price of a chicken')],
+   things:()=>st.v?st.v==='money'&&!st.given?[thing('money',190,262,130,120,cash(190,262),'The money, for tzedakah')]:[]:[thing('chick',450,532,210,190,el_hen(450,532,.7),'A chicken'),thing('money',590,532,120,130,cash(590,530),'Money, the price of a chicken')],
    places:k=>st.v?{box:BX}:{head:[90,200,200,420,'Over my head'],...(k==='money'?{box:BX}:{})},
-   front:()=>el_box(720,532)+(st.v==='chick'?el_hen(190,W?300:262,.62,0):''),
+   front:()=>el_box(720,532)+(st.v==='chick'?el_hen(190,W?276:238,.62,0):''),
    drop:(k,p,ui)=>{if(p==='box'){o.kap=st.v='money';st.given=1;A.tone(1175,.16,.07);A.good(3);ui.say('I give it to people who need a proper meal before the fast and after it.');return true}
     st.v=o.kap=k;A.cloth();k==='chick'?ui.say('“Let this be my exchange, let this be my substitute, let this be my atonement.”','Then it is slaughtered, and its meat goes to people who need a proper meal before the fast and after it.'):ui.say('“Let this be my exchange, let this be my substitute, let this be my atonement.”','I give it to tzedakah.');return true},
    bar:()=>st.v==='chick'||st.given?['Towards Yom Kippur',ui=>ui.done(1)]:null});if(gone())return}

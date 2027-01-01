@@ -34,3 +34,14 @@ Sam asked for doing in place of reading and choosing. What each line taught is n
 - Say it with everyone (a button, ten times; now I tap the shul)
 - It’s dark outside. (now I find three stars)
 - Wine, then the flame, then Hamavdil. Go on (at Havdalah)
+
+
+## Taken out in the read-through, 1 January 2027
+- The table before the fast, when I light the match: “The match is lit.”
+- After “Yom Kippur has begun.”: “I walk to shul.”
+- Kol Nidrei, when I tilt my machzor to the person beside me: “… moves closer, and we follow together.”
+- Yizkor, when I stay: I stay in my place. The shul is quiet. / The others come back in. (they are now seen to go, and to come back)
+- Yizkor, outside: “Then somebody opens the door for us.”
+- Musaf, at the bow: I get up. / I stay standing.
+- The break, when I sit, when I go out, and when I give my seat: I sit for a while. / I stand outside for a while. / He sits down. / She sits down.
+- Ne’ilah, at the ark: The windows are getting dark. (they weren’t)
