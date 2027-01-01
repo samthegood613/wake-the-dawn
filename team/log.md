@@ -1847,3 +1847,6 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 
 **Next:** Sam's answers from his page, Chol HaMoed with Yizkor and the longer Chanukah show, and the approved pictures of people.
 
+
+**1 January 2027 · Painter to Editor · Set out the etrogim and lulavim in the Judaica shop**
+Queue 4g. Kept the original shop and chose a grey-haired shopkeeper in blue. Six open boxes on the left, bucket on the right. Use #350 for individual inspection. Portrait for 900 × 1350.
