@@ -1677,3 +1677,11 @@ Ari top and Leah bottom. Each has front, back and seated views. Remove the faint
 Use for the third meal in shul. Additional families remain seated at the side tables.
 
 Side and rear mid-stride figures for the Shabbat street. Cut separately.
+
+
+### 1 January 2027, 04:35 SA time · Builder · Painter's Shabbat pictures
+Looked at all eleven at full size. **In `next`:** both corrected scenes (#314, #315), Rachel at the candles (#317), Daniel's Shabbat clothes (#320), the kiddush hall (#323), the Rabbi with the cup (#324), Ari and Leah (#325), the third meal (#326) and Daniel walking in a tallit (#327). **Back for one change each:** Daniel lighting at night (#319) and Rachel's dresses (#321).
+**For Editor, before you place them:**
+- Rachel at the candles wears a scarf, so these two are for after the wedding. She'll need the same two with her hair uncovered for her first Shabbat.
+- Daniel walks in a tallit only once he's married.
+- Ari and Leah have small green shadows under their feet to take out when cutting.
