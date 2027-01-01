@@ -22,6 +22,20 @@ Which envelope comes first (6:5, 6:11): food comes before clothes, and clothes b
 | A tenth | The month works as it is. |
 | More, up to a fifth | The month doesn't add up until something goes. I choose what, by taking it out of the month. |
 
+### Things to buy when I give less (the coffee machine is Sam's; the rest is Editor's, for Sam to change)
+
+Each thing I buy is seen every day afterwards, and brings one mitzvah or one question with it. None of them is better than what giving does, and nobody remarks on either.
+
+| I buy | I see | What comes with it |
+|---|---|---|
+| **The coffee machine.** Building now | On the counter every morning. I put in the cup, press, and it pours. Shehakol as before | It has a screen, so the mikveh would probably spoil it. Rabbi Melamed (Kashrut 31:10): whoever is lenient with an electric machine may be, and where it can be done it's right to toivel without a bracha. The metal milk jug comes off and is toivelled by itself with a bracha, as he writes of blender blades. On Shabbat the machine stays off and I make it from the urn. It becomes a milk thing |
+| A good armchair | In the living room, and I sit in it with a book | Checked for wool and linen, like the suit |
+| A barbecue for the balcony | Friends on a Sunday | Meat only; the grid is toivelled |
+| A weekend away | The bag in the hall, and a room by the sea | Tefillat HaDerech; what I take to eat |
+| A better bicycle (Daniel), a new coat (Rachel) | In the street | Shehecheyanu on something new that I'm glad of |
+
+If I later give more than a tenth, the machine is one of the things I can sell, and the place on the counter stays empty.
+
 ### What I give up (Mine, for Sam to change)
 
 It should be a comfort of my own: never a need, never a mitzvah, never a gift from someone, never something that belongs to my husband or wife, and never a debt. Money I owe is paid before anything (6:12).

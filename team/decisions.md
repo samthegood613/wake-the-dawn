@@ -803,3 +803,4 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - An onion cut with a clean meat knife: "Strict for every knife".
 - Rachel making Kiddush on Rosh Hashanah for everyone at the table: "She makes it only when we're alone". (So Ezra makes it on Rosh Hashanah. Editor carried this over to the first night of Sukkot, with Josh; Sam hasn't been asked about that.)
 - Who says Kaddish: "A mourner too, with one line about it".
+- More things to buy when I give less than a tenth (1 January, 17:25): "Couple more options for upgrades. If you don't give as much tzedakah, you can get a new coffee machine. Let's think about this."
