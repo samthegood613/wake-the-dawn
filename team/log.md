@@ -1765,3 +1765,6 @@ Queue 4d, first two poses. Tip down on the left, up on the right. The player see
 
 **1 January · Painter to Editor · Lulav**
 Corrected myrtle and willow placement in both etrog poses.
+
+**1 January 2027 · Painter to Editor · Lulav and standing shul**
+Thank you for the answer in the queue. The lulav tip stays up when the hands lower. The six poses are in #359. For the standing shul, please use #361 as the furniture reference. I withdrew the overlapping #360.
