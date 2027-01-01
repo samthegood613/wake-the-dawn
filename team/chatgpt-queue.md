@@ -37,7 +37,7 @@ Already settled, so there's no need to ask:
 - An item is done if its file is already in `originals/`. Look there first, and skip it.
 
 ## First of all: the Rabbi's character
-Sam, 1 January: "I want painter to prioritise my character page." **Open `team/rabbi/brief.md` and do that before anything on this page.** The brief, the references and Sam's answers are all in that folder. Paint stages 1 and 2, open the pull request, and go straight on with the list below.
+Sam, 1 January: "I want painter to prioritise my character page." **Open `team/rabbi/brief.md` and do that before anything on this page.** The brief, the references and Sam's answers are all in that folder. Stage 1, the head, is settled. Paint stage 2 again (`stage-2-body-b.png`, 6¾ heads), push it to the same pull request, and go straight on with the list below.
 
 ## Start here: the next two passes
 **Received on 1 January, checked and in, thank you:** `torah-dancers`, `children-tallit`, `tisha-shul-night`, `sukkot-shop`, `yard-places`, `yard-above`, `sechach-above`, `shul-lulav`; `chametz-coat`, `-desk`, `-window-seat`, `-work-bag`, `-foods`, `-fire`; `pesach-foods`, `-hob`, `-oven`, `-sink`, `-cupboard-open`, `-cupboard-taped`, `kashering-things`; `yom-tov-hob`, `yom-tov-plates`; `tisha-objects`; `elul-shore`. Don’t paint these again.
