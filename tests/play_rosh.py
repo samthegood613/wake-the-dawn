@@ -1,7 +1,9 @@
 import sys,os
 from playwright.sync_api import sync_playwright
 from meal_steps import Table
-# plays Rosh Hashanah, the night meal and then the shofar, wrong answers first: python3 tests/play_rosh.py m,390,780 w,320,568
+from taps import make
+# plays Rosh Hashanah: the three sounds, the two days, the night meal and its simanim, the shofar, Musaf and Tashlich, mistakes first. m eats every siman and
+# goes to the water, w eats two and stays at home: python3 tests/play_rosh.py m,390,780 w,320,568
 # Prints ERRORS [] if all is well
 def run(b,who,W,H):
     pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(15000);E=[];pg.on('pageerror',lambda e:E.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0]
@@ -16,15 +18,28 @@ def run(b,who,W,H):
     T=Table(pg,E,sh,snap)
     def v(k):pg.wait_for_selector(f'[data-v={k}]',timeout=40000);pg.wait_for_timeout(200);pg.click(f'[data-v={k}]');pg.wait_for_timeout(200)
     def nx():pg.wait_for_selector('#panel [data-n]');pg.wait_for_timeout(200);pg.click('#panel [data-n]')
+    H9=make(pg,E,sh);red=lambda m:ok('no' in pg.get_attribute('#cap','class').split(),'no red outline: '+m)
+    def till(t,ms=40000):pg.wait_for_function('t=>(document.querySelector("#cap").innerText+document.querySelector("#panel").innerText).includes(t)',arg=t,timeout=ms);pg.wait_for_timeout(450)
+    def drag(g,to):
+        q=f'#shul .hnd[data-g="{g}"]';pg.wait_for_selector(q,state='attached');pg.wait_for_function("document.querySelector('#fade').style.opacity!=='1'");pg.wait_for_timeout(200);mid="q=>{const e=document.querySelector(q);if(!e)return null;const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2,r.width,r.height]}"
+        x,y,w,h=pg.evaluate(mid,q)
+        if min(w,h)<30 or not(0<x<W and 62<y<H-80):E.append(f'{g} small or out of sight {x} {y} {w} {h}')
+        pg.mouse.click(x,y);pg.wait_for_timeout(150);p_=pg.evaluate(mid,f'#shul .tp:not(.hnd)[data-g="{to}"]')
+        if p_ is None:return
+        pg.mouse.move(x,y);pg.mouse.down();pg.mouse.move((x+p_[0])/2,(y+p_[1])/2,steps=4);pg.mouse.move(p_[0],p_[1],steps=4);pg.mouse.up();pg.wait_for_timeout(300)
     pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');pg.click('[data-y=rosh]')
     for i in range(9):
         pg.wait_for_selector('.page');sh(f'learn{i}');last='ready' in pg.inner_text('#panel [data-n]');nx();pg.wait_for_timeout(200)
         if last:break
     for k in('tek','shev','ter'):
-        pg.click(f'[data-s={k}]')
-        if k=='shev':pg.wait_for_timeout(900);sh('three')
-        pg.wait_for_selector(f'[data-s={k}].hd')
-    sh('known');nx()
+        H9.tap(k)
+        if k=='shev':pg.wait_for_timeout(600);sh('three')
+        pg.wait_for_timeout(2600)
+    till('Which one was that');sh('which_sound');H9.tap('shev');ok('sobbing' in cap(),'teruah: '+cap());red('teruah');H9.tap('ter');pg.wait_for_timeout(2000);till('Which one was that');H9.tap('tek');ok('doesn’t break' in cap(),'shevarim: '+cap());H9.tap('shev')
+    # the two days, in two different years
+    till('hang a shofar');sh('two_days');drag('shofar','b1');ok('isn’t blown on Shabbat' in cap(),'Shabbat: '+cap());red('Shabbat');sh('not_shabbat')
+    for k in('a1','a2','b2'):drag('shofar',k)
+    till('blow on both');sh('hung')
     # the night before: candles, Kiddush, the challah and the apple in honey, the meal and bentshing
     T.tap('wine','laid');ok('candles come first' in cap(),'wine before candles: '+cap());T.tap('cand');t=T.say('candles');ok('ner shel Yom Tov' in t,'candles: '+t)
     pg.wait_for_function("document.querySelector('#cap').innerText.includes('Kiddush comes before')",timeout=40000)
@@ -32,19 +47,32 @@ def run(b,who,W,H):
     T.tap('honey','after');ok('wash' in cap(),'honey before washing: '+cap());T.tap('cup');T.wash('wash')
     T.tap('bread','cover');T.say();ok('Hamotzi' in T.said[-1],T.said[-1]);T.tap('bread');ok('honey' in cap(),'bread without honey: '+cap());T.tap('honey','dip')
     T.tap('bread','dipped')
-    T.tap('bread','apple');ok('apple' in cap(),'before the apple: '+cap());T.tap('apple');T.tap('apple','slices');ok('honey' in cap(),'a dry slice: '+cap());T.tap('honey')
-    T.say();ok('etz' in T.said[-1],'the apple: '+T.said[-1]);T.tap('honey','bite');ok('bite' in cap(),'Yehi Ratzon before a bite: '+cap());T.tap('apple');t=T.say('yehi');ok('shanah tovah umetukah' in t,'Yehi Ratzon: '+t)
-    ok(not pg.query_selector('#shul .tp[data-g=salt]'),'the salt can be tapped');T.tap('soup','food');T.tap('apple');T.tap('chick');pg.wait_for_selector('[data-v=ok]');ok('Ya’aleh veYavo' in cap(),'not named: '+cap());sh('add');v('ok')
+    till('simanim');sh('simanim');H9.tap('apple');ok('date comes first' in cap(),'apple first: '+cap());red('apple');H9.tap('date');nx();ok('sheyitamu' in cap(),'date: '+cap());sh('date');H9.tap('apple');H9.tap('apple' if who=='w' else 'leek');
+    if who=='m':ok('in my hand' in cap(),'a dry slice: '+cap())
+    else:H9.tap('apple')
+    H9.tap('honey');t=T.say('yehi');ok('shanah tovah umetukah' in t,'Yehi Ratzon: '+t)
+    for k,w_ in(('leek','sheyikartu'),('beet','sheyistalku'),('gourd','sheyikara'),('bean','sheyirbu'),('pom','kerimon'),('head','lerosh')) if who=='m' else ():
+        H9.tap(k);ok(w_ in cap(),k+': '+cap())
+        if k in('gourd','head'):sh(k)
+    sh('eaten');v('ok');T.tap('soup','food');T.tap('chick');pg.wait_for_selector('[data-v=ok]');ok('Ya’aleh veYavo' in cap(),'not named: '+cap());sh('add');v('ok')
     t=T.say('bentsh');ok('Ya’aleh veYavo' in t and 'haZikaron' in t,'bentshing: '+t[-400:])
-    pg.wait_for_function("document.querySelector('#cap').innerText.includes('morning of Rosh Hashanah')",timeout=40000);pg.wait_for_selector('[data-v=ok]');ok(pg.query_selector('#shul image[data-lv=hh]'),'not the painting of a full shul');sh('shul');v('ok');v('say');ok('for all of us' in cap(),'say: '+cap());v('wait');ok('for me too' in cap(),'wait: '+cap());sh('stand');v('hear')
+    pg.wait_for_function("document.querySelector('#cap').innerText.includes('morning of Rosh Hashanah')",timeout=40000);pg.wait_for_selector('[data-v=ok]');ok(pg.query_selector('#shul image[data-lv=hh]'),'not the painting of a full shul');sh('shul');v('ok')
+    till('One person blows');sh('stand');H9.tap('sid');ok('for all of us' in cap(),'with him: '+cap());red('with him')
     # everybody sits in the painting, and when we stand for the shofar the drawn crowd takes its place, with every seat taken
     ok(pg.evaluate("()=>!!document.querySelector('#shul [data-stand=hh]')"),'the shul is not the full one')
     ok(pg.evaluate("()=>document.querySelector('#you')&&!document.querySelector('#shul .po-sit')"),'we are not standing')
-    pg.wait_for_selector('.page');sh('bracha');nx();pg.wait_for_selector('.page');sh('bracha2');nx();v('talk');ok('Mussaf' in cap(),'talk: '+cap());sh('talk');v('smile')
+    H9.tap('him');pg.wait_for_selector('.page');sh('bracha');nx();pg.wait_for_selector('.page');sh('bracha2');nx();till('leans over');sh('neighbour');H9.tap('nb');ok('after Musaf' in cap(),'talk: '+cap());red('talk');H9.tap('sid')
+    till('top row');sh('machzor');H9.tap('ter');ok('last row' in cap(),'last row: '+cap());H9.tap('both')
     pg.wait_for_selector('.blast');pg.wait_for_timeout(1500);sh('tekiah');ok('Tekiah' in pg.inner_text('#panel'),'not named');pg.wait_for_timeout(5200);sh('both')
-    pg.wait_for_selector('[data-v=ter]',timeout=60000);v('ter');ok('sighing' in cap(),'first middle: '+cap());sh('which');v('shev')
-    pg.wait_for_timeout(1500);v('shev');ok('sobbing' in cap(),'second middle: '+cap());v('ter');v('ok');pg.wait_for_selector('.blast');pg.wait_for_timeout(4000);sh('gedolah')
-    pg.wait_for_selector('[data-v=wake]',timeout=30000);sh('felt');v({'m':'wake','w':'cry'}[who]);sh('said');v('ok');pg.wait_for_selector('#panel [data-b]');sh('end');ok('dipped challah and an apple in honey' in pg.inner_text('#panel'),'the end: '+pg.inner_text('#panel'));pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
+    till('Which row was that',60000);H9.tap('ter');ok('sighing' in cap(),'first middle: '+cap());red('first middle');sh('which');H9.tap('shev')
+    pg.wait_for_timeout(1800);till('Which row was that',60000);H9.tap('shev');ok('sobbing' in cap(),'second middle: '+cap());H9.tap('ter');till('thirty sounds');sh('thirty');v('ok')
+    till('three parts');sh('musaf');drag('shof','p0');ok('Shofarot is last' in cap(),'musaf: '+cap());red('musaf');drag('zich','p1');drag('mal','p0');drag('shof','p2');till('after each of them');sh('musaf_done')
+    till('longest of all');v('ok');pg.wait_for_selector('.blast');pg.wait_for_timeout(4000);sh('gedolah')
+    till('in the sound of the shofar');sh('heard_in_it');H9.tap('wake');ok('Rambam' in cap(),'wake: '+cap());sh('said');H9.tap('cry');H9.tap('king');v('ok')
+    till('Tashlich');sh('map');ok(('Most women' in cap())==(who=='w'),'who goes: '+cap());H9.tap('pond' if who=='m' else 'home')
+    if who=='m':
+        till('verses from Michah');sh('pond');H9.tap('hem');ok('First the verses' in cap(),'hem: '+cap());H9.tap('water');t=T.say('Tashlich');ok('bimtzulot yam' in t,'Tashlich: '+t);till('shake the hems');H9.tap('hem');sh('hem');v('ok')
+    pg.wait_for_selector('#panel [data-b]');sh('end');ok(('Tashlich by the pond' in pg.inner_text('#panel'))==(who=='m'),'Tashlich in the review');ok('challah and an apple in honey' in pg.inner_text('#panel'),'the end: '+pg.inner_text('#panel'));pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome');E=[]
     for a in sys.argv[1:] or['m,390,780','w,320,568']:
