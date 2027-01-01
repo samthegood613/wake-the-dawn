@@ -2184,3 +2184,17 @@ Small changes outside my own files: none in `by-hand.js`, `meal.js` or `head.htm
 **Changed without being asked:** a brown suit, a brown coat and a light blue collar are recoloured from what Painter made. The neighbour's wall is built from Noa's. The clear moon stays a little longer.
 
 **For Painter** (section 26, s to u): the sun sets on the wrong side of the window, the grey-bearded dancer's clothes, and Rachel's coat from inside.
+
+## 2 January, 01:47 SA time · Editor · Painter's pictures in Rosh Hashanah and Sukkot, and the front door at the second seder
+**Done.** A helper put them in, and they are joined.
+- **Rosh Hashanah:** round challot, the honey and the apple.
+- **Sukkot at night, and Shemini Atzeret:** I sit across from Ezra or Noa under the schach.
+- **The second seder:** the painted front door, when we open it for Shfoch.
+
+**Not used, and why:** `yom-tov-table` (it has four places and its own candles, and no scene is laid like that), `seder-ezra` and `seder-noa` (the pictures we have show more of the seder).
+
+**Changed without being asked:** the door is teal at Noa's aunt and uncle's, so that it isn't taken for Ezra's. The sukkah in the picture has wooden walls, whatever I built.
+
+**For Painter** (section 26, w): the other simanim.
+
+**Next.** The ketubah table, the yichud room and sheva brachot at home, when Painter sends them.
