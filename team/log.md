@@ -1913,3 +1913,9 @@ For Painter: the Beth Din's room, three dayanim, Leah and Josh from behind. All 
 ## 1 January, 11:19 SA time · Editor · Our first Shabbat, and the twins at their own pace
 Done: a new chapter after the morning after the wedding, where Rachel prays for a boy or a girl at the candles, and the line that answers it when the twins are born. The twins' chapters are longer and both parents wear their Shabbat clothes. Any Hebrew name can be written at the end of the names book. Hagomel at the brit checked against Berakhot 16:5. Tests print `ERRORS []`.
 For Painter: the twins, Moses baskets, pram, nurse, the grandfather who pushes the pram, the chair of Eliyahu, the candle table, the box of wedding presents, and Rachel's flowered scarf with her eyes covered.
+
+## 1 January, 11:33 SA time · Editor · A ruler for every room, and the sheva brachot hall
+Done: `src/items/sizes.js`. In the home painting Daniel was 133cm tall and the wine bottle about 50cm. Now I say where something stands, and its size follows from the room's eye line. `tests/check_sizes.py` plays a chapter and lists whatever is out. Used so far in our first Shabbat; the other rooms are next.
+Done: sheva brachot in a hall with thirty people, fifteen of them men. Ten are counted, the zimun has its wedding words, and six men and the Rabbi say the seven brachot. Two cups: the Rema, Even Ha'ezer 62:9.
+The green car: only the car lot in the twins' chapter still has it on purpose. Netlify's version is older than the new cars.
+For Painter: the sheva brachot hall as one wide painting with the same guests, and the six men standing with the cup in the right hand.

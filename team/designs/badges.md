@@ -18,6 +18,12 @@ If the second chance comes at once, I only have to tap the other button. So it c
 **Putting it right earns the same badge.** Not a lesser one. Rambam, Hilchot Teshuvah 2:1: complete teshuvah is when the same thing comes to my hand again and I do otherwise. Elul then has real things in it: what is still open from the year comes up, and I go to the people.
 Nothing closes for ever. A badge I haven't earned can always come round again.
 
+## The pins
+Sam, the same day: enamel pins in three colours. One colour for what both of them can earn, **blue** for Daniel's own and **pink** for Rachel's own.
+- **Blue, tefillin:** he is shown how in a picture, and then puts them on by hand, by the Ashkenazi custom. The pin is for knowing how.
+- **Pink, her own prayer:** at the candles she chooses what to ask for, or writes her own words. Writing her own earns the pin, and the game remembers what she asked for. Her words stay on her phone: never in the testers' feedback.
+- Each of them needs both kinds, something learnt and something given, so that his aren't all skill and hers all feeling: separating challah for her, for one.
+
 ## What earns one
 A badge is named for the mitzvah, or for the kind of person who does it.
 
