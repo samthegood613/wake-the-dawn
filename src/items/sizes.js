@@ -15,7 +15,7 @@ const RULER={home2:{eye:392,up:130,tops:[[338,470,842,506,560,650]]},
  /* out of doors, the hall and the table at the shiur, for Shabbat day and Rosh Hashanah. Measured from the front door, a door, the bench, a front door and the tables */
  street:{eye:504,up:240},out:{eye:477,up:185},park:{eye:328,up:140},pond:{eye:273,up:140},noadoor:{eye:793,up:111},kiddush:{w:1300,eye:640,up:215},
  /* the hall of the sheva brachot and the brit. Measured from the men who come forward there, and the sill of 75 under its windows */
- sv_room:{w:2740,eye:560,up:252,tops:[[0,1060,2740,1135,1272,1379],[680,1180,1570,1290,1449,1559]]},
+ sv_room:{w:2740,eye:560,up:252,tops:[[0,1060,2740,1135,1272,1379],[680,1180,2000,1290,1449,1559]]},
  /* the kelim mikveh. Measured from the bench, 45 high */
  mikveh:{w:800,eye:250,up:240,tops:[[490,545,800,640,613,730]]},
  shav:{w:900,eye:720,up:154}};/* the basin's cabinet is 85, the top of the toilet 80 */

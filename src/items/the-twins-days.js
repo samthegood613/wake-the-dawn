@@ -134,7 +134,7 @@ async function twinsGuests8(gone,next,say8,{hallBg,nm,low,cm,DM,SD,RM,ART}){cons
    +p('piet','Pieter',1440,`<g transform="translate(2880 0) scale(-1 1)">${PIET8(1440,Y,cm(172)/261)}</g>`+(plate===2?plat(1400,Y-cm(72)):''),met.piet&&plate!==1)
    +p('moh','The mohel',740,whoAt(RM,'gm3',740,Y),met.moh)
    +`<ellipse cx="1760" cy="${Y-4}" rx="200" ry="20" fill="#2a1408" opacity=".3"/><path d="M1580 ${T}H1940L1952 ${Y-14}H1568Z" fill="#fffdf6" ${INK7}/><path d="M1640 ${T+20}L1632 ${Y-20}M1760 ${T+20}V${Y-20}M1880 ${T+20}L1888 ${Y-20}" stroke="#c9b98f" stroke-width="5" opacity=".7"/><ellipse cx="1760" cy="${T}" rx="182" ry="24" fill="#fffdf6" ${INK7}/>`
-   +prop7('br0',1690,T+8,cm(34))+prop7('ml_salad',1845,T+10,cm(30))+(talk||plate?'':thing7('food','The food',1580,T-cm(32),360,cm(56),dot7B(1760,T+50))),[630,815,1330,740],1);still8()};
+   +prop7('br0',1690,T+8,cm(34))+prop7('ml_salad',1845,T+10,cm(26))+(talk||plate?'':thing7('food','The food',1580,T-cm(32),360,cm(56),dot7B(1760,T+50))),[630,815,1330,740],1);still8()};
  S.t=575;await next(room);if(gone())return;
  for(;;){room();q=await pickOne(c,s,[['ok','Say a few words',1]]);if(gone())return;if(q==='ok')break;c=s='';
   if(q==='food'){plate=1;A.cloth();c='I take a plate for Pieter.';continue}
