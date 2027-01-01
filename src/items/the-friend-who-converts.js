@@ -31,6 +31,7 @@ const IT9={pot:['The pot for the plata','k_pot',1],candles:['The Shabbat candles
   plates:['soup','glass'],mayim:['natla'],retzei:['siddur'],zimun:['siddur','bread'],hungry:['cup'],withcake:['cup','rusk'],meals:['challot','soup','salad'],third:['bread'],upper:['challot'],burnt:['candles'],hamavdil:['siddur'],nails:['plait'],besamim:['spices'],over:['cup'],malka:['bread','candles'],daykid:['cup'],dayb:['cup'],
   egg:['glass'],spoon:['pan'],coldspoon:['pan'],sign:['cheese'],wait:['chick'],milkfirst:['yog','bread'],gift:['wine'],dough:['bread'],kasher:['pot'],afterc:['rusk'],afterb:['bread'],onebite:['bread','soup','chick'],corn:['yog'],asher:['towel'],shema:['siddur'],feet:['siddur'],mincha:['siddur'],tongue:['siddur'],bed:['siddur'],modeh:['siddur'],newest:['hanuk'],kitni:['soup'],search:['bread'],lean:['cup']},
  GR9={fri:'Friday',nig:'At the table',day:'Shabbat day',out:'Havdalah',kit:'Kitchen',bra:'Brachot',tef:'Shul',yea:'The year',hom:'People'},
+ GT9={fri:'Friday',nig:'Friday night',day:'Shabbat day',out:'Havdalah',kit:'the kitchen',bra:'brachot',tef:'shul',yea:'the year',hom:'people'},
  SB9=[['sha','Shabbat at the table',['fri','nig','day','out']],['kit','The kitchen, and brachot',['kit','bra']],['yea','Shul, the year and people',['tef','yea','hom']]],
  Q9=id=>FQ.find(q=>q[0]===id),fu9=c=>c[7]&&c[7].f?(Array.isArray(c[7].f[0])?c[7].f:[c[7].f]):[],for9=q=>!q[7]||!q[7].only||q[7].only===S.who,
  /* somebody who has lived that chapter has been taught it. Otherwise we read it first, from the book on the table */
@@ -78,7 +79,7 @@ function friend9(only){const my=++run,gone=()=>my!==run,W=S.who==='w',N=NM9(),n=
   talkBox=[200,440,680,620],
   X={K,see:[],q:t=>t,no:t=>t,draw:(l,live,done=[])=>{const m=l.length>4?l.length:Math.max(l.length,3),W1=Math.min(212,860/m-6);KB(row9(l,mix9(m,22,878).slice(0,l.length).map(x=>l.length<m?x+(m-l.length)*860/m/2:x),1200,W1,live,done)+bk9(live),l.length?undefined:talkBox)}};
  /* the cards lie on the table, each with its subject on it. I pick one up */
- const lay=l=>KB(l.map((id,i)=>{const x=122+i%4*218,y=1072+(i/4|0)*152;return thing7('c'+i,'A card about '+GR9[Q9(id)[1]].toLowerCase(),x-104,y-136,208,142,word9(GR9[Q9(id)[1]],x,y,196,126,38,{fri:'#f6dfb2',nig:'#f6dfb2',day:'#f6dfb2',out:'#d9cdea',kit:'#cfe3d0',bra:'#cfe3d0',tef:'#cddff0',yea:'#cddff0',hom:'#f1cfd3'}[Q9(id)[1]]))}).join(''),[10,430,880,812]);
+ const lay=l=>KB(l.map((id,i)=>{const x=122+i%4*218,y=1072+(i/4|0)*152;return thing7('c'+i,'A card about '+GT9[Q9(id)[1]],x-104,y-136,208,142,word9(GR9[Q9(id)[1]],x,y,196,126,38,{fri:'#f6dfb2',nig:'#f6dfb2',day:'#f6dfb2',out:'#d9cdea',kit:'#cfe3d0',bra:'#cfe3d0',tef:'#cddff0',yea:'#cddff0',hom:'#f1cfd3'}[Q9(id)[1]]))}).join(''),[10,430,880,812]);
 
  async function card(id){const c=Q9(id),[,g,Q,f,a,src,ch,m]=c;X.see=SEE9[id]||[];A.page();
   if(f[0]!=='book'&&await kept(async()=>!known9(ch)&&!mem9().includes(id)?1:0)){if(gone())return;KB(bk9(1),talkBox);await okay(`“${Q}”`,`${n}: “Let’s read that one first.”`,'Open the book');if(gone())return;A.page();await pages7('#8a4f6d',[{b:PH9(src),h:Q,t:`<p>${a}</p>${fu9(c).map(x=>`<p>${x[2]}</p>`).join('')}`}],'Close the book');if(gone())return}
@@ -194,7 +195,7 @@ function friend9(only){const my=++run,gone=()=>my!==run,W=S.who==='w',N=NM9(),n=
    await okay(`${n}: “Sit, sit. I’ve written more cards.”`,'The questions are our own.','Pull up a chair');if(gone())return;
    KB(bk9(0),talkBox);q=await pickOne('What shall we talk about?','',SB9.map(x=>[x[0],x[1]]));if(gone())return;
    await practise(SB9.some(x=>x[0]===q)?q:'sha','That’s enough for tonight');if(gone())return;
-   return yearEnd('Cards at '+n+'’s table',[o.cards.length?`We talked about ${[...new Set(o.cards.map(id=>GR9[Q9(id)[1]].toLowerCase()))].join(', ').replace(/, ([^,]*)$/,' and $1')}.`:'We drank tea.',`There are more cards in the box.`],'More cards',again)}
+   return yearEnd('Cards at '+n+'’s table',[o.cards.length?`We talked about ${[...new Set(Object.keys(GT9).filter(g=>o.cards.some(id=>Q9(id)[1]===g)).map(g=>GT9[g]))].join(', ').replace(/, ([^,]*)$/,' and $1')}.`:'We drank tea.',`There are more cards in the box.`],'More cards',again)}
   await pickUp(K,`I stopped in the middle, with ${n}.`,0);if(gone())return;
   /* ---- 1. on the way home from the shop ---- */
   S.t=600;const bagels=(x,y)=>`<g pointer-events="none"><path d="M${x-34} ${y}L${x-38} ${y-78}H${x+38}L${x+34} ${y}Z" fill="#d9b57c" ${INK7s}/><path d="M${x-38} ${y-78}l9 -9l10 9l10 -9l10 9l10 -9l10 9l9 -9l8 9" fill="#d9b57c" ${INK7s}/>${pic('bagel',x-24,y-62,48,38)}</g>`,
