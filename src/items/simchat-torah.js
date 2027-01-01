@@ -230,7 +230,7 @@ function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kis
  const NH=['','One hakafah','Two hakafot','Three hakafot','Four hakafot','Five hakafot','Six hakafot','Seven hakafot'],NT=[0,262,294,330,349,392,440,523],col=o.col||'r',rest=['r','b','g'].filter(c=>c!==col);
  /* Painter's shul, full: women on the left of the mechitza and men on the right. I find my circle, and step in */
  A.hora();await next(1188);if(gone())return;
- await byHand({W:1536,H:1024,box:W?[0,290,770,734]:[766,290,770,734],say:'The singing starts, and the circles open.',sub:'',back:()=>pic('shul_simt',0,0,1536,1024),things:()=>[
+ await byHand({W:1536,H:1024,full:1,box:W?[110,0,770,1024]:[740,0,770,1024],say:'The singing starts, and the circles open.',sub:'',back:()=>pic('shul_simt',0,0,1536,1024),things:()=>[
    {k:'in',x:W?335:955,y:W?710:700,w:330,h:260,name:'The circle',tap:ui=>{A.step();A.good(1);ui.done(1)}}]});if(gone())return;
  if(!W){let ari=0,kid=0,flags=0;
   const figs=(i,ph)=>i===0?(o.gave?figW(ph==='b'?'m_shab_back':'m_shab',0,0,176,ph==='l'):holder(0,col,ph)):i===4?holder(2,rest[0],ph):i===8?holder(1,rest[1],ph):i===1&&o.gave?(ph==='b'?figW('bm0',0,0,170,0)+seferS(20,-62,116,col,6):figW('ari_sh',0,0,170,ph==='l')+seferS(ph==='l'?16:-16,-58,112,col,ph==='l'?6:-6)):dancer5(i,ph);

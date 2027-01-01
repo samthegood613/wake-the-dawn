@@ -16,4 +16,10 @@ for x0,x1 in((463,505),(519,558)):
     g=cv2.cvtColor(c[704:762,x0:x1],cv2.COLOR_BGR2GRAY).astype(int);m[704:762,x0:x1]=cv2.dilate(((cv2.medianBlur(g.astype(np.uint8),31).astype(int)-g)>12).astype(np.uint8)*255,np.ones((5,5),np.uint8))
 i=Image.fromarray(cv2.cvtColor(cv2.inpaint(c,m,4,cv2.INPAINT_TELEA),cv2.COLOR_BGR2RGB))
 i.save('art/shul_dawn.webp',quality=80,method=6);M['shul_dawn']=list(i.size)
+# the floorboards carried on below it, as in prep_shul_levels.py
+a=np.array(i).astype(float);row=cv2.GaussianBlur(a[1529:1535].mean(0)[None],(3,1),0)[0];x=np.arange(1024);o=np.zeros((170,1024,3));g=cv2.GaussianBlur(np.random.default_rng(1).normal(0,1,(170,1024)).astype('float32'),(0,0),sigmaX=5,sigmaY=3)
+for y in range(170):
+    sx=512+(x-512)*(1533-640)/(1533+y-640)
+    for k in range(3):o[y,:,k]=np.interp(sx,x,row[:,k])
+save('fl_shul_dawn',Image.fromarray((o+g[...,None]*25).clip(0,255).astype('uint8')))
 json.dump(M,open('art/meta.json','w'))
