@@ -11,7 +11,9 @@ JS=r'''(()=>{let last='';const done=new Set(),marks=MARKS;
  let NM=null;const name=e=>{const cr=e.dataset.cr;if(cr){const q=cr.split('|');return'k'+q[0]+'0'+q[2]}if(!NM||!NM.has(e.getAttribute('href')||e.getAttribute('src'))){NM=new Map();for(const k in window.IMG_)if(!NM.has(IMG_[k]))NM.set(IMG_[k],k)}return NM.get(e.getAttribute('href')||e.getAttribute('src'))};
  setInterval(()=>{if(!window.IMG_||!document.querySelector('#shul'))return;const f=document.querySelector('#fade');if(f&&+getComputedStyle(f).opacity>.05)return;
   const sh=document.querySelector('#shul'),inS=getComputedStyle(sh).display!=='none'&&sh.querySelector('svg'),root=inS?sh.querySelector('svg'):document.querySelector('#stage');if(!root||!inS&&getComputedStyle(root).visibility==='hidden'||document.querySelector('#title.on'))return;
-  const vw=innerWidth,vh=innerHeight,im=[...root.querySelectorAll(inS?'image':'img')].map(e=>{const r=e.getBoundingClientRect(),n=r.width>2&&name(e);if(!n||!vis(e))return null;let t=0;if(inS){const m=e.getScreenCTM();t=Math.abs(m.b)+Math.abs(m.c)}return{e,n,t,l:r.left,r:r.right,b:r.bottom,h:r.height,w:r.width}}).filter(Boolean);
+  const vw=innerWidth,vh=innerHeight,im=[...root.querySelectorAll(inS?'image':'img')].map(e=>{const r=e.getBoundingClientRect(),n=r.width>2&&name(e);if(!n||!vis(e))return null;let t=0;if(inS){const m=e.getScreenCTM();t=Math.abs(m.b)+Math.abs(m.c)}const g=inS&&e.closest('[data-cm]');return{e,n,t,g,l:r.left,r:r.right,b:r.bottom,h:r.height,w:r.width}}).filter(Boolean);
+  /* a group that says data-cm is a table or shelf close to me: that many pixels to a centimetre. Measured as if it were ten */
+  {const near=im.filter(o=>o.g&&o.t<.02).map(o=>{const m=o.g.getScreenCTM(),k=10/Math.abs(m.d)/o.g.dataset.cm;return[o.n,Math.round((o.l+o.r)/2),Math.round(o.b),Math.round(o.h*k),Math.round(o.h)]}),s2=JSON.stringify(near);if(near.length&&!done.has(s2)){done.add(s2);sizeIt('near',near,(document.querySelector('#cap').innerText||'').slice(0,60),0,vh)}for(let i=im.length;i--;)if(im[i].g)im.splice(i,1)}
   const cap=(document.querySelector('#cap').innerText||'').slice(0,60),scn=root.innerHTML;
   const mk=Object.entries(marks).find(([k,t])=>scn.includes(t)),unit=inS?root.viewBox.baseVal.width/root.getBoundingClientRect().width:1;
   const seen=o=>{const m=inS?o.e.getScreenCTM():0;return m&&(m.d<0||m.a<0)?-1:Math.max(0,Math.min(vw,o.r)-Math.max(0,o.l))*Math.max(0,Math.min(vh,o.b)-Math.max(0,o.b-o.h))};
@@ -19,12 +21,12 @@ JS=r'''(()=>{let last='';const done=new Set(),marks=MARKS;
   if(mk&&inS){const m=root.getScreenCTM();room=mk[0];K=1/m.a;X=m.e;Y=m.f}else if(bg){room=bg.n;K=(META_[bg.n]||[{bath:533,bed:800,bath_n:533,bed_n:800}[bg.n]||1200])[0]/bg.w;X=bg.l;Y=bg.b-bg.h}else if(inS){const v=root.viewBox.baseVal,m=root.getScreenCTM();room='drawn';K=1/m.a;X=m.e;Y=m.f}else return;
   const q=im.filter(o=>o!==bg&&o.t<.02&&o.r>0&&o.l<vw&&o.b-o.h<vh).map(o=>[o.n,Math.round(((o.l+o.r)/2-X)*K),Math.round((o.b-Y)*K),Math.round(o.h*K),Math.round(o.h)]);
   /* the plain strip: how far up from the bottom of the phone the lowest thing that isn't a plain band of colour is */
-  let low=0;if(inS&&vw<vh&&!document.querySelector('#panel').innerHTML){for(const e of root.querySelectorAll('image,path,rect,ellipse,circle,text')){const r=e.getBoundingClientRect();if(r.width<2||r.top>vh||r.right<0||r.left>vw)continue;if(e.tagName!=='image'){if(r.width>=vw*.98&&!(e.tagName==='path'&&r.height>4&&r.width<vw*1.3))continue;const a=e.getAttribute('fill');if(a==='#0000'||a==='none'&&!e.getAttribute('stroke'))continue}if(!vis(e))continue;low=Math.max(low,Math.min(vh,r.bottom))}}
+  let low=0;if(inS&&vw<vh&&!document.querySelector('#panel').innerHTML){for(const e of root.querySelectorAll('image,use,path,rect,ellipse,circle,text')){const r=e.getBoundingClientRect();if(r.width<2||r.top>vh||r.right<0||r.left>vw)continue;if(!/^(image|use)$/.test(e.tagName)){if(r.width>=vw*.98&&!(e.tagName==='path'&&r.height>4&&r.width<vw*1.3))continue;const a=e.getAttribute('fill');if(a==='#0000'||a==='none'&&!e.getAttribute('stroke'))continue}if(!vis(e))continue;low=Math.max(low,Math.min(vh,r.bottom))}}
   const sig=JSON.stringify([room,q,low|0]);if(sig!==last){last=sig;return}if(done.has(sig))return;done.add(sig);
   sizeIt(room,q,cap,low?Math.round((vh-low)/vh*100):0,vh)},130)})()'''
 def got(room,q,cap,strip,vh):
     for n,x,b,h,px in q:SEEN.setdefault(json.dumps([room,n,x,b,h]),[cap,px,[[a,i,j,k] for a,i,j,k,_ in q if a!=n or i!=x]])
-    if strip>15 and strip*vh>10500:STRIP[room+' | '+cap]=max(strip,STRIP.get(room+' | '+cap,0))
+    if strip>15 and strip*vh>9300:STRIP[room+' | '+cap]=max(strip,STRIP.get(room+' | '+cap,0))
     if not q:SEEN.setdefault(json.dumps([room,'',0,0,0]),[cap,0,[]])
 # the measuring itself is done by sizes.js
 NODE=r'''const fs=require('fs');const META=JSON.parse(fs.readFileSync(process.argv[2]+'/art/meta.json'));const stand7=0,prop7=0;

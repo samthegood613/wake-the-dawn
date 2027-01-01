@@ -86,7 +86,8 @@ const sdUrn=(x,y,k,on)=>`<ellipse cx="${x}" cy="${y-2*k}" rx="${84*k}" ry="${9*k
  sdHv=(k,x,y,o={})=>{let[n,w,h]=sdHvP[k];const s=o.s||1;if(k==='cup'&&o.full)n='hv_cup1';if(k==='candle'&&o.lit){n='hv_candle1';h=161}w*=s;h*=s;
   return(o.rot?'':`<ellipse cx="${x}" cy="${y-2}" rx="${w*.5}" ry="${4.5*s}" fill="#3a2a1a" opacity=".22"/>`)+pic(n,x-w/2,y-h,w,h,o.rot?`transform="rotate(${o.rot} ${x} ${y-h/2})"`:'')};
 
-function shabbatD(only){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who==='w',pal=W?'Noa':'Ezra',hs=W?'her':'him',newN=W?'Leah':'Ari';let q,c,s;
+/* only: nothing but the Havdalah. true is the address that ends in #havdalah; {done} is another chapter (three-weeks.js), which calls with the lights down and goes on after Hamavdil */
+function shabbatD(only){const my=only&&only.done?run:++run,gone=()=>my!==run;(async()=>{const o={},W=S.who==='w',pal=W?'Noa':'Ezra',hs=W?'her':'him',newN=W?'Leah':'Ari';let q,c,s;
  const next=async fn=>{$('#fade').style.opacity=1;await wait(rewinding()?0:600);if(gone())return;fn();$('#panel').innerHTML='';cap('');$('#fade').style.opacity=0;await wait(rewinding()?0:250)},
   /* who stands where: the room, and its ruler says how tall */
   me=(x,y,at,k=shabMe())=>them(k,x,y,at),
@@ -153,7 +154,7 @@ function shabbatD(only){const my=++run,gone=()=>my!==run;(async()=>{const o={},W
   draw();bar();cap('')}));if(gone()){hv&&hv.pause();clearInterval(hvT);return}
   return q};
  /* Havdalah by itself (the address ends in #havdalah), to send to somebody who would like to hear the song in its place */
- if(only){S.t=1160;easel(600,640,300,'<g id="hush"></g>');q=await havd();if(gone())return;A.good(4);await okay('“Shavua tov.” A good week.','','Shavua tov');hush();return onlyHav(1)}
+ if(only){if(!only.done)S.t=1160;easel(600,640,300,'<g id="hush"></g>');q=await havd();if(gone())return;if(only.done){hush();return only.done(q)}A.good(4);await okay('“Shavua tov.” A good week.','','Shavua tov');hush();return onlyHav(1)}
  /* ---- the morning: the urn, if I want it ---- */
  const door=LS.get('shab_door_'+S.who,null)||{left:[],found:[],belt:0},urnOn=!('urn' in door)||!!door.urn,tal=!W&&isMarried('m');
  /* the urn is the kli rishon, the cup filled from it the kli sheni, and the cup filled from that the kli shlishi (10:7). A tea bag goes into the kli shlishi, after the

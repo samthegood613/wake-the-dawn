@@ -15,7 +15,7 @@ const SHULR={eye:941,up:233,pews:1,tops:[[430,985,640,1012,1039,1039]]},
 RULER={
  /* our home. In the living room the door says 2.2 at 648 and the chairs 2.6 at 716; in the kitchen the worktop says 1.8 at 648 */
  living:{eye:362,up:136,tops:[[340,200,480,440,620,620],[462,455,735,505,75],[770,490,996,512,55]]},kit:{eye:400,up:136,tops:[[270,460,1100,532,90],[-400,801,1600,1400,971,971]]},
- bed:{eye:355,up:131,tops:[[206,445,306,470,58]]},bath:{eye:370,up:121,tops:[[168,440,366,466,80]]},
+ bed:{eye:355,up:131,tops:[[206,445,306,470,58],[286,471,560,520,58]]},bath:{eye:370,up:121,tops:[[168,440,366,466,80]]},
  home2:{eye:392,up:130,tops:[[338,470,842,506,560,650]]},meal3:{eye:431,up:116,tops:[[200,560,1110,880,82]]},melaveh:{eye:431,up:116,tops:[[200,560,1110,880,82]]},
  /* close to a table */
  ml_home:{eye:152,up:206,tops:[[0,895,900,1260,75]]},ml_many:{eye:287,up:159,tops:[[140,430,770,765,75]]},ml_shab:{eye:287,up:159,tops:[[140,430,770,765,75]]},ml_suk:{eye:-40,up:220,tops:[[0,660,900,1230,75]]},
@@ -37,7 +37,8 @@ RULER={
  candle_window:{mark:'M262 90H538V300H262Z',eye:500,up:160,tops:[[206,585,594,605,862,862]]},
  kip_side:{mark:'M-2000 470H3000V650H-2000Z',eye:250,up:257},car_seat:{mark:'M70 90Q400 50 730 90L800 540H0Z',cm:8.3}
  ,ketu:{w:900,eye:575,up:165}
- ,se_mine:{w:1024,eye:560,up:150,tops:[[30,850,860,1540,1229,2379]]},se_table:{w:1024,eye:560,up:150},se_lean:{w:1024,eye:560,up:150},se_story:{w:1024,eye:560,up:150,tops:[[30,850,860,1540,1229,2379]]},se_meal:{w:1024,eye:560,up:150},se_door:{w:1024,eye:560,up:150}};
+ ,se_mine:{w:1024,eye:560,up:150,tops:[[30,850,860,1540,1229,2379]]},se_table:{w:1024,eye:560,up:150},se_lean:{w:1024,eye:560,up:150},se_story:{w:1024,eye:560,up:150,tops:[[30,850,860,1540,1229,2379]]},se_meal:{w:1024,eye:560,up:150},se_door:{w:1024,eye:560,up:150}
+ ,tw_wall:{skip:1},tw_wall1:{skip:1},near:{cm:10},tw_book:{mark:"id=\"tw_book\"",cm:17},tw_bedside:{mark:"id=\"tw_bedside\"",cm:9}};
 for(const r of['living','kit','bed','bath'])RULER[r+'_n']=RULER[r];/* the same rooms at night */
 /* how tall each picture is, from its lowest ink to its highest, in centimetres. Where a picture has air round it (an apple, a glass), the air is counted. A name that ends in * is for all the pictures that begin that way */
 const CM={'w_*':165,'w_pstretch':173,'m_*':177,'m_pstretch':185,m_bike:195,'fm_*':172,'fd_*':174,'mom_*':165,pieter:172,norm:172,
@@ -58,7 +59,8 @@ const CM={'w_*':165,'w_pstretch':173,'m_*':177,'m_pstretch':185,m_bike:195,'fm_*
  ,fu_banana:4,fu_fig:3.6,'fu_*':5,yo0:8.5,o_gragger:16
  ,tb_plate:24,tb_egg:6.5,tb_lentils:7,tb_bread:7,tb_apple:8,tb_cushion:22,tb_book:15,tb_torch:10,tb_leather:20,tb_canvas:20,tb_rubber:18
  ,yt_hob:58.5,yt_pot0:22,yt_soup0:22,yt_soup1:22,yt_stew:22,yt_sauce:27,yt_kettle:18,yt_candle:24,yt_eggs:12,yt_fish:12,yt_rice:12,yt_noodles:12,yt_bread:11,se_m:128,se_w:128,se_cup0:15,se_cup1:15,se_salt:10,se_matzot:14.7,se_matza:11.5,se_cover:12,se_big:12.2,se_small:9,se_spud:6,se_potato:10.4,se_dish:10.4,se_korech:11.5,se_afik:10.5,se_leaf:7,se_plate:37,se_cush:19,se_sauc:5.8,se_book:8.6,se_chick:18,se_salad:13.5,se_beans:13.5
- ,bf_bread:12,bf_slice:8,bf_bisc:7,bf_rusk:6,bf_crumbs:3,bf_pasta:24,bf_beer:24,bf_bottle:24,bf_flakes:10,bf_flour:18,bf_rice:10,bf_lentils:10,bf_tin:13,bf_matza:18,bf_eggs:9,bf_potato:10,bf_sack:28,bk_foil:12,bk_kettle:24,bk_pot:22,bk_cloth:9,bk_spray:26,bp_trays:42};
+ ,bf_bread:12,bf_slice:8,bf_bisc:7,bf_rusk:6,bf_crumbs:3,bf_pasta:24,bf_beer:24,bf_bottle:24,bf_flakes:10,bf_flour:18,bf_rice:10,bf_lentils:10,bf_tin:13,bf_matza:18,bf_eggs:9,bf_potato:10,bf_sack:28,bk_foil:12,bk_kettle:24,bk_pot:22,bk_cloth:9,bk_spray:26,bp_trays:42
+ ,sid_open:24,tw_jersey:85,tw_socks:42,tw_rail0:160};
 const cmOf=n=>{if(n in CM)return CM[n];const k=Object.keys(CM).find(k=>/[*?]/.test(k)&&new RegExp('^'+k.replace('?','.').replace('*','.*')+'$').test(n));return k?CM[k]:0},
  /* pixels to a centimetre, for something that stands at x,y in that room: on a table if that's where x,y is, and if not on the floor */
  cmAt=(room,x,y,floor)=>{const R=RULER[room];if(R.cm)return R.cm;const t=floor?0:(R.tops||[]).find(t=>x>=t[0]&&x<=t[2]&&y>=t[1]-4&&y<=t[3]+4);return!t?(y-R.eye)/R.up:t.length<6?(y-R.eye)/(R.up-t[4]):(t[4]+(t[5]-t[4])*Math.max(0,Math.min(1,(y-t[1])/(t[3]-t[1])))-R.eye)/R.up},

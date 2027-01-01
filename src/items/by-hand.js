@@ -19,6 +19,15 @@
    A thing with no tap: one tap picks it up, and a tap on a place puts it down. If there is only one place, one tap takes it there. It can always be dragged.
    byHand() is remembered as one answer (where-i-stopped.js), so draw the result again from the value it gives back, and keep that value a short string.
    In the tests: taps.py T.tap('fish'), then T.tap('table'). */
+/* A tap that comes just after a drag. The browser takes the end of a quick drag for a fling, and the next tap only stops the fling: my finger goes down and up on the
+   thing, but no click is ever sent. In tests/play_taps.py about four taps in ten were lost that way, up to half a second after a drag. So, for every chapter: if a finger
+   goes down and up in one place on something that can be tapped, and no click has followed, the click is made here. If the browser's own comes after all, it is dropped */
+{let D=null,late=0,drop=null;const at=v=>v.target.closest&&v.target.closest('button,a,[role=button],.tp');
+ addEventListener('pointerdown',v=>{drop=null;D=v.isPrimary&&v.pointerType==='touch'&&at(v)?{e:v.target,x:v.clientX,y:v.clientY,t:Date.now()}:null},true);
+ addEventListener('pointercancel',()=>D=null,true);
+ addEventListener('pointerup',v=>{const d=D;D=null;if(!d||Math.hypot(v.clientX-d.x,v.clientY-d.y)>10||Date.now()-d.t>700)return;clearTimeout(late);
+  late=setTimeout(()=>{late=0;if(!d.e.isConnected)return;drop=d;d.e.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window,clientX:d.x,clientY:d.y}))},90)},true);
+ addEventListener('click',v=>{if(!v.isTrusted)return;clearTimeout(late);late=0;if(drop&&v.detail&&Math.hypot(v.clientX-drop.x,v.clientY-drop.y)<12){drop=null;v.stopPropagation();v.preventDefault()}},true)}
 function byHand(o){return kept(()=>new Promise(res=>{const my=run,W=o.W||800,H=o.H||600;let up=null,end=false,top=0,low=0;
  const list=()=>(o.things?o.things():[]).filter(Boolean),spots=k=>o.places?o.places(k):{},
   ui={busy:0,say:(c,s='',no)=>{if(end||my!==run)return;if(no){A.no();wrongCap()}cap(c,s);requestAnimationFrame(()=>my===run&&!end&&shulFit&&shulFit())},
