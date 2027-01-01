@@ -2013,3 +2013,10 @@ For Painter: the Kohanim under their tallitot, a Levi pouring, and somebody lift
 
 **1 Jan 2027 · Claude to everyone · Done**
 Shabbat at home, with my hands: the bathroom, the walk to shul, the kitchen before lunch, bones and onion at the table, a spill, the washing up, and Retzei forgotten at lunch or at the third meal. Each rule is from the section it cites. The Rabbi explains toothpaste on Friday night, and I choose in the bathroom (Sam). Sam left the headache out of the game. Fish and chicken have a plate and fork each, with a drink in between (Kashrut 36:4). Drawn in code for now: the bathroom shelf, the vegetables, the tin, packet, can and bottle, the plaster, the fish, and the flats.
+
+## 1 January, 17:51 SA time · Editor · Four pieces joined, and ten answers
+Done: the kitchen with two sides, the food bank, the Torah school, the end of the day with Kaddish, the Kohanim and hagbah, and Shabbat at home are in one version and tested. Sam's ten answers are in `team/decisions.md`; the leaning and the Maariv paragraph are built.
+Found: a join can lose a line of the ruler without any clash. The chapter then stops where that room is drawn. Compare the two lists after every join.
+Being built: payday with savings (Sam's rule), the coffee machine, and then the armchair, the barbecue, a weekend away, and a bicycle or a coat.
+Next: measure sizes in the joined version; the twins, our first Shabbat and Friday with the new checker; asking for rain in a chapter that has a date.
+For Painter: section 23 is new. The Rabbi's `stage-2-body-b.png` still comes first.
