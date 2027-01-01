@@ -627,3 +627,6 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - On Painter's new pictures of the Rabbi: "painter is drawing me like an alien again and we already stopped iterating on that." So nobody paints him again: he is cut from the approved sheets.
 - "Take over the project and make sure that everyone has their briefings", said to Editor.
 - Whether Editor may publish the children's link (the `gh-pages` branch) from `next` whenever a tested batch is merged: "Yes". Netlify still waits for him to ask.
+
+## One page for what waits on him · 1 January 2027
+- Sam: "When you have questions waiting on me put them into some kind of approval file that you can link to so they don't get lost".
