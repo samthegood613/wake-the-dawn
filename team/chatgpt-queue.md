@@ -169,3 +169,8 @@ Each on green, unless it says otherwise.
 - Daniel in a suit and tie, and Rachel in a long dress with her hair covered, standing, for the morning of the brit.
 - A long table laid for the meal in the morning: bagels, salads, fish and fruit, no people.
 
+**For the week before Pesach and Tu Bishvat** (props on green):
+- A wide white basin under a kitchen tap, seen from the front and a little above: empty; with three glasses in it, dry; with the glasses under clear water.
+- A whole fresh fig; a fig opened, clean; a fig opened with one small insect among the seeds. The insect must be findable on a phone.
+- A bowl of fresh figs, and two plain plates.
+

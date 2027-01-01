@@ -32,7 +32,7 @@ def run(b,who,W,H):
     ok('veYavo' not in t and 'Retzei' not in t,'a weekday bentshing has nothing added')
     v('tea');ok('a little early' in cap(),cap());v('stop');v('lea');ok('leather' in cap(),cap());sh('shoes');v('slip');v('ok');pg.wait_for_selector('.page');sh('candles');nx();pg.wait_for_timeout(200);sh('shehecheyanu');nx()
     pg.wait_for_selector('[data-v=ok]');sh('kolnidrei');v('ok');sh('answer');nx();v('show' if who=='m' else 'share');sh('beside');v('ok')
-    pg.wait_for_timeout(900);pg.wait_for_selector('[data-v=ok]');sh('morning');v('ok');yizkor(pg,sh,E,'Yizkor',who=='w');pg.wait_for_selector('[data-v=run]');sh('yonah');v('run' if who=='m' else 'go');v('ok');sh('nineveh');nx()
+    pg.wait_for_timeout(900);pg.wait_for_selector('[data-v=ok]');sh('morning');yizkor(pg,sh,E,'',who=='w');pg.wait_for_selector('[data-v=run]');sh('yonah');v('run' if who=='m' else 'go');v('ok');sh('nineveh');nx()
     pg.wait_for_timeout(900);pg.wait_for_selector('[data-v=ok]');sh('neilah');v('ok');pg.wait_for_selector('.page');sh('shema');nx()
     for c in(3,7):
         pg.wait_for_function(f"document.querySelectorAll('.dots7 i').length=={c}")

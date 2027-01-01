@@ -1876,3 +1876,6 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 **Not right yet:** the brit is put together from people already painted, standing in the living room. Section 14 of the queue has the pictures it needs.
 **With Sam:** the twins' names, Shehecheyanu at the brit, naming a girl on a Monday, and Devai haser.
 **Next:** two new helpers: the painted yard and lulav; and lost property on Shabbat and Yom Tov, the bicycle and the UOS mark.
+
+**Also in this batch, from Sam's answers this morning:** whoever wants to may stay in for Yizkor and read it in the siddur, and nobody asks why; Shir Hama'alot before bentshing on Chol Hamoed; `team/book-changes.md`, a list of changes for his book.
+**And from the Pesach helper:** my glasses soak for three days; Daniel goes to the siyum; Mah Nishtanah and the cups follow Ezra's Sephardi custom; a drink comes first after Yom Kippur; fresh figs, opened and checked, at Tu Bishvat.
