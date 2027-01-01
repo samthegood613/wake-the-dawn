@@ -16,8 +16,8 @@ A robot played every chapter and counted what the player's hand did (`tests/coun
 | Friday | 10 | 53 | 31 | 10% | 79% |
 | The work meeting | 7 | 25 | 9 | 17% | 70% |
 | Tu Bishvat | 14 | 23 | 30 | 20% | 86% |
-| Hoshanot and Simchat Torah | 23 | 39 | 40 | 22% |  |
-| Sukkot | 37 | 70 | 37 | 25% |  |
+| Hoshanot and Simchat Torah | 23 | 39 | 40 | 22% | 82% |
+| Sukkot | 37 | 70 | 37 | 25% | 74% |
 | The work lunch | 16 | 28 | 20 | 25% | 50% |
 | Yom Kippur | 24 | 20 | 50 | 25% | 62% |
 | The wedding | 27 | 17 | 58 | 26% | 63% |
@@ -29,6 +29,9 @@ A robot played every chapter and counted what the player's hand did (`tests/coun
 | The chagim, seder and all | 181 | 116 | 140 | 41% |  |
 | The supermarket | 21 | 20 | 8 | 42% |  |
 | My own shopping | 25 | 26 | 1 | 48% |  |
+| Purim | not counted then |  |  |  | 63% |
+| Chanukah, the lighting | not counted then |  |  |  | 72% |
+| Chanukah, the puppet show | not counted then |  |  |  | 55% |
 
 He's right. In most chapters fewer than three taps in ten touch anything in the picture.
 

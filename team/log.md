@@ -2100,3 +2100,12 @@ The shiur on lashon hara has its turn among the evening offers in the story. My 
 - Retzei is spelt one way everywhere.
 **Not asked for:** all of the above is Editor's, from the read-through that Sam asked for.
 **Next.** The three helpers' halves: Purim to Simchat Torah, the Omer to Yom Kippur, and the everyday chapters.
+
+## 1 January, 21:55 SA time · Helper · The read-through: Purim, Chanukah, the week before Pesach, Sukkot and Simchat Torah
+Done: every line and every screenshot of these chapters, and the night of the search. About twenty lines are cut, and kept in `team/archive/`. No halachah changed.
+- Purim: the man without a book sits down beside me, with the Megillah between us. The basket stands on Noa's step. The shelf hangs on a wall. At the meal the caption no longer covers a face.
+- Chanukah: five sons on the puppet stage, and the dreidel lies on the table.
+- The week before Pesach: I give the sale form to my Rabbi in front of the shul. A coat on a hook, jeans that look like jeans, the car in its right size, and what I find lies beside the bag.
+- Sukkot: I look up through the roof and see the sky. The washing cup no longer stands on the etrog box.
+- Simchat Torah: the little boy dances beside me, supper waits on a garden table, and Rachel sees the Torah back in the ark.
+For Painter, when there's time: Yehudah's four brothers as puppets (they're Yehudah in other colours now), the desk in the bedroom, and the seat of the car.

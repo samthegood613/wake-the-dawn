@@ -118,3 +118,9 @@ The chapter was rebuilt so that I do it and don’t read it. These lines stood i
 - I give her set back. “Thank you,” I say.
 - In shul I borrowed a set, and gave it back.
 - In shul I waved my lulav.
+
+## The read-through (1 January 2027)
+- When I look up through the roof on the first night: “The night sky.” Now the picture goes up to the sky.
+- At the Judaica shop, about the etrog that grew without a tip: “People are often surprised.” And in what is read aloud about it: “as if it simply grew that way”.
+- When Josh eats in Rachel’s sukkah: “Josh eats in my sukkah, and I eat at my table.”
+- When Rachel joins him: “I take my plate out and sit down with Josh.” Before “The sukkah is open to the garden, and the neighbours come past.”

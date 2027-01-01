@@ -58,7 +58,7 @@ def run(b,who,W,H,N,E):
         if 'Shin' in w:pg.click('[data-p=mine]')
         elif 'Nun' not in w:pg.click('[data-p=mine]');pg.click('[data-p=pot]')
         if 'next spin' not in pg.inner_text('#wt'):E.append('gelt: '+pg.inner_text('#wt'))
-    pg.click('[data-x]');says('great miracle');walk('m');T.say('Ma');walk('out');says('from the street');sh('street');tap('win');says('Anyone who' if N>1 else 'One light');tap('in');says('inside again')
+    pg.click('[data-x]');says('great miracle');walk('m');T.say('Ma');walk('out');says('from the street');sh('street');tap('win');says('Anyone who' if N>1 else 'One light');tap('in')
     if N!=8:
         walk('k');says('oil is hot');tap('b0');drag('b1',[370,300]);tap('b0');says('All of them');tap('b2');tap('b3');says('turn them');sh('pan')
         for i in range(4):tap(f'b{i}')

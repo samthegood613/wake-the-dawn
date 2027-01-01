@@ -73,7 +73,7 @@ def run(b,who,W,H):
     till('take to shul');sh('hall');drag('lul',1105,330);has('stays at home','lulav');tap('sid');tap('hat')
     till('Next is Yizkor');sh('yizkor');v('ok');v('ok');till('on their way out');pg.wait_for_timeout(700);tap('door');till('We wait outside');pg.wait_for_timeout(700);tap('door')
     till('asking for rain');sh('rain_page');tap('chai');has('feeds the living','the wrong line');tap('rain');till('until Pesach');sh('rain')
-    till('clear the floor');sh('pews');tap('a');has('slides','a pew');sh('pushed')
+    till('clear the floor');sh('pews');tap('a');sh('pushed')
     if who=='m':drag('b',350,250)
     else:tap('b')
     has('room to dance','the second pew');sh('cleared')

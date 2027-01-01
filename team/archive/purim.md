@@ -13,3 +13,11 @@
 ## A line of the review (1 January 2027)
 Replaced when Zachor was added:
 - I heard the Megillah at night and by day.
+
+## The read-through (1 January 2027)
+- At Zachor: “The whole shul is quiet.” Before “He reads from the Torah, and I follow with my finger.”
+- In shul, when the noise at Haman’s name stops: “And quiet again.”
+- At the meal, before “What do we add in bentshing today?”: “We’ve eaten and sung.”
+- At Noa’s door, under “Happy Purim!”: “I hold out the basket to her.” Now the basket goes onto her step.
+- When I take hamantaschen home: “Noa wraps them in a napkin.”
+- In shul at night, for Rachel: “A woman slips in beside me without a book.” She is sitting there already, so now “The woman beside me hasn’t got a book.”
