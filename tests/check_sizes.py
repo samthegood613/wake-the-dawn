@@ -4,7 +4,7 @@
 # A room or a thing with no number yet is listed too.
 # What was seen is kept in $SIZES/<test>_<who>.json (or the temporary folder), so after a change to sizes.js alone:  python3 tests/check_sizes.py again FILE.json …  measures it all again without playing.
 # A thing may fit the floor it stands on, the table it stands on, or whoever is beside it (held, or on a table drawn in code). It's off when it fits none of them.
-import sys,os,runpy,re,json,tempfile,subprocess
+import sys,os,runpy,re,json,tempfile,subprocess,signal
 H=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.join(H,'..');SEEN={};STRIP={}
 JS=r'''(()=>{let last='';const done=new Set(),marks=MARKS;
  const vis=e=>{for(let q=e;q&&q.id!=='shul'&&q.id!=='stage';q=q.parentElement){const s=getComputedStyle(q);if(s.display==='none'||s.visibility==='hidden'||+s.opacity<.25)return false}return true};
@@ -16,7 +16,7 @@ JS=r'''(()=>{let last='';const done=new Set(),marks=MARKS;
   const mk=Object.entries(marks).find(([k,t])=>scn.includes(t)),unit=inS?root.viewBox.baseVal.width/root.getBoundingClientRect().width:1;
   const seen=o=>{const m=inS?o.e.getScreenCTM():0;return m&&(m.d<0||m.a<0)?-1:Math.max(0,Math.min(vw,o.r)-Math.max(0,o.l))*Math.max(0,Math.min(vh,o.b)-Math.max(0,o.b-o.h))};
   const bg=im.filter(o=>(o.w*unit>=590||RUL.includes(o.n))&&!/^(view|sv_table|fl_|shul_sn_sky)/.test(o.n)).sort((a,b)=>seen(b)-seen(a))[0];let room,K,X,Y;
-  if(bg){room=bg.n;K=(META_[bg.n]||[{bath:533,bed:800}[bg.n]||1200])[0]/bg.w;X=bg.l;Y=bg.b-bg.h}else if(inS){const v=root.viewBox.baseVal,m=root.getScreenCTM();room=mk?mk[0]:'drawn';K=1/m.a;X=m.e;Y=m.f}else return;
+  if(mk&&inS){const m=root.getScreenCTM();room=mk[0];K=1/m.a;X=m.e;Y=m.f}else if(bg){room=bg.n;K=(META_[bg.n]||[{bath:533,bed:800}[bg.n]||1200])[0]/bg.w;X=bg.l;Y=bg.b-bg.h}else if(inS){const v=root.viewBox.baseVal,m=root.getScreenCTM();room='drawn';K=1/m.a;X=m.e;Y=m.f}else return;
   const q=im.filter(o=>o!==bg&&o.t<.02&&o.r>0&&o.l<vw&&o.b-o.h<vh).map(o=>[o.n,Math.round(((o.l+o.r)/2-X)*K),Math.round((o.b-Y)*K),Math.round(o.h*K),Math.round(o.h)]);
   /* the plain strip: how far up from the bottom of the phone the lowest thing that isn't a plain band of colour is */
   let low=0;if(inS&&vw<vh&&!document.querySelector('#panel').innerHTML){for(const e of root.querySelectorAll('image,path,rect,ellipse,circle,text')){const r=e.getBoundingClientRect();if(r.width<2||r.top>vh||r.right<0||r.left>vw)continue;if(e.tagName!=='image'){if(r.width>=vw*.98&&!(e.tagName==='path'&&r.height>4&&r.width<vw*1.3))continue;const a=e.getAttribute('fill');if(a==='#0000'||a==='none'&&!e.getAttribute('stroke'))continue}if(!vis(e))continue;low=Math.max(low,Math.min(vh,r.bottom))}}
@@ -62,6 +62,8 @@ def main():
             except Exception:return pg
         C.new_page=new
     name=sys.argv[1];tag=name+'_'+'_'.join(sys.argv[2:]).replace(',','-');sys.argv=[name+'.py']+sys.argv[2:];sys.path.insert(0,H)
+    def late(*a):raise TimeoutError('the time was up: this is what was seen until then')
+    signal.signal(signal.SIGTERM,late)
     try:runpy.run_path(os.path.join(H,name+'.py'),run_name='__main__')
     except SystemExit:pass
     except BaseException as e:print('THE TEST STOPPED',repr(e)[:300])

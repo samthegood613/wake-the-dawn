@@ -22,18 +22,19 @@ SAY.derech={n:'Tefillat HaDerech',he:'תפילת הדרך',en:'In the parked car
  ['בָּרוּךְ אַתָּה ה׳ שׁוֹמֵעַ תְּפִלָּה','Baruch atah Hashem, shome’a tefillah','Blessed are You, Hashem, who hears prayer.']]};
 PAGES.derech=[2,2,2,3];
 /* ----- what goes in the cool box. What it is, where it stands on our table (middle, foot, width), and what I say when it's in */
-const PACK7={
- wine:{n:'The wine',at:[62,620,54],p:'sh_wine',t:'Our own wine, for Kiddush.',k:'cup'},
- juice:{n:'The grape juice',at:[188,620,80],p:'p_juice',t:'Our own grape juice, for Kiddush.',k:'cup'},
- cand:{n:'The Shabbat candles',at:[330,620,142],p:'sh_candles0',t:'Candles for Shabbat.'},
- pot:{n:'Our big pot',at:[510,620,178],p:'k_pot',t:'Our own meat pot.'},
+/* the table stands close to us: 5.67 to a centimetre, so every width comes from how tall the thing is (sizes.js) */
+const P5=5.67,wide5=n=>cmOf(n)*(cmOf(n)<16?1.3:1)*P5*META[n][0]/META[n][1],PACK7={
+ wine:{n:'The wine',at:[62,620,wide5('sh_wine')],p:'sh_wine',t:'Our own wine, for Kiddush.',k:'cup'},
+ juice:{n:'The grape juice',at:[188,620,wide5('p_juice')],p:'p_juice',t:'Our own grape juice, for Kiddush.',k:'cup'},
+ cand:{n:'The Shabbat candles',at:[330,620,wide5('sh_candles0')],p:'sh_candles0',t:'Candles for Shabbat.'},
+ pot:{n:'Our big pot',at:[510,620,wide5('k_pot')],p:'k_pot',t:'Our own meat pot.'},
  plate:{n:'Our plates',at:[704,620,150],t:'Our own plates.'},
- chal:{n:'Two challot',at:[106,778,186],p:'sh_challot',t:'Two challot, for Shabbat.'},
- loaf:{n:'The loaf',at:[294,778,148],p:'br0',t:'A loaf, for tonight.'},
+ chal:{n:'Two challot',at:[106,778,wide5('sh_challot')],p:'sh_challot',t:'Two challot, for Shabbat.'},
+ loaf:{n:'The loaf',at:[294,778,wide5('br0')],p:'br0',t:'A loaf, for tonight.'},
  meat:{n:'The chicken, sealed',at:[478,778,158],t:'Chicken from our butcher, sealed.'},
  knife:{n:'Our knife and board',at:[684,778,206],t:'Our own knife and board.'},
- apple:{n:'The apples',at:[78,912,128],p:'ap0',no:'Not on Leah’s list. We can buy fruit there.'},
- spoon:{n:'The milk spoon',at:[722,912,112],p:'k_spoon_b',no:'Blue is for milk, and we’re taking meat.'}},
+ apple:{n:'The apples',at:[78,912,wide5('ap0')],p:'ap0',no:'Not on Leah’s list. We can buy fruit there.'},
+ spoon:{n:'The milk spoon',at:[722,912,wide5('k_spoon_b')],p:'k_spoon_b',no:'Blue is for milk, and we’re taking meat.'}},
  DRAW7={plate:()=>[0,-13,-26,-39].map(y=>`<ellipse cy="${y-26}" rx="72" ry="25" fill="#fbf8ef" ${INK7s}/><ellipse cy="${y-27}" rx="52" ry="16" fill="none" stroke="#8a3f4a" stroke-width="4"/>`).join(''),
   meat:()=>`<path d="M-76 -66L76 -66L66 -8H-66Z" fill="#f3f1ea" ${INK7s}/><path d="M-84 -74H84V-60H-84Z" fill="#fff" ${INK7s}/><path d="M-60 -74Q-58 -112 -18 -108Q2 -116 20 -104Q62 -108 62 -74Z" fill="#eab59c" ${INK7s}/><path d="M-36 -98q18 14 40 6M14 -98q16 12 34 8" fill="none" stroke="#b9745c" stroke-width="3"/><path d="M-84 -74Q-60 -126 0 -122Q60 -126 84 -74" fill="#ffffff55" stroke="#8fa0aa" stroke-width="2.500"/><path d="M-40 -58H40V-16H-40Z" fill="#fff" ${INK7s}/><text y="-30" text-anchor="middle" font-size="21" font-weight="700" fill="#2a1c22">Sealed</text>`,
   knife:()=>`<path d="M-98 -18L-62 -74H98L70 -18Z" fill="#d3a268" ${INK7s}/><path d="M-98 -18H70V-4H-98Z" fill="#a5764a" ${INK7s}/><path d="M70 -18L98 -74V-60L70 -4Z" fill="#8f6237" ${INK7s}/><path d="M-50 -40L30 -62Q40 -52 26 -44L-46 -28Z" fill="#dfe3ea" ${INK7s}/><path d="M26 -62L80 -74L84 -60L30 -47Z" fill="#33363f" ${INK7s}/>`},
@@ -51,7 +52,7 @@ function honeymoon(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==
   note=()=>thing7('note','Leah’s list',20,90,150,175,`<g transform="translate(95 176) rotate(-3)"><path d="M-58 -72H58V72H-58Z" fill="#fff6cf" ${INK7s}/>${[-42,-22,-2,18,38].map((y,i)=>`<path d="M-42 ${y}H${[30,38,20,36,12][i]}" stroke="#4b5fb5" stroke-width="4" stroke-linecap="round"/>`).join('')}<circle cy="-66" r="9" fill="#b5473f" ${INK7s}/></g>`),
   kitchen=()=>box7(800,920,`<rect x="-900" y="-900" width="2600" height="1400" fill="#d9c3a0"/><image href="${IMG.view}" x="189" y="-242" width="770" height="513" preserveAspectRatio="none"/><image href="${IMG.kit}" x="-100" y="-480" width="1620" height="1080"/>`+note()+wood7(440)+`<path d="M-2000 440H2800" ${INK7}/>`
    +Object.keys(PACK7).filter(k=>!inBox.includes(k)).map(k=>{const p=PACK7[k],[x,y,w]=p.at,ww=Math.max(w,125);return thing7(k,p.n,x-ww/2,y-Math.max(128,Math.min(160,p.p?w*META[p.p][1]/META[p.p][0]:128)),ww,Math.max(128,Math.min(160,p.p?w*META[p.p][1]/META[p.p][0]:128))+4,item7(k,x,y,w))}).join('')
-   +cool7(400,966,inBox.map((k,i)=>{const w=PACK7[k].at[2]*.5;return`<g transform="translate(${-128+i*36} ${-86-(i%2)*8})">${PACK7[k].p?prop7(PACK7[k].p,0,0,w):`<g transform="scale(.5)">${DRAW7[k]()}</g>`}</g>`}).join('')),[0,70,800,900]),
+   +cool7(400,966,inBox.map((k,i)=>{/* as big as it was on the table, and deep enough that at least its top can be seen over the front of the box */const w=PACK7[k].at[2],H=PACK7[k].p?w*META[PACK7[k].p][1]/META[PACK7[k].p][0]:112;return`<g transform="translate(${-100+i*29} ${-Math.max(12,168-H)+(i%2)*8})">${PACK7[k].p?prop7(PACK7[k].p,0,0,w):DRAW7[k]()}</g>`}).join('')),[0,70,800,900]),
   list=()=>pages7('#7c6bb0',[{b:'Leah’s list',h:'For the cottage',t:'<p>“I stayed there last winter. There’s no kosher shop, and the kitchen isn’t kosher. Take these:”</p><ul class="ls7"><li>Wine or grape juice</li><li>A loaf for tonight</li><li>Two challot for Shabbat</li><li>Chicken, sealed</li><li>Your own pot and plates</li><li>Your own knife and board</li><li>Shabbat candles</li></ul><p>“You can buy whole fruit there.”</p>'}],'Start packing');
  S.t=540;S.L=S.Ls=1;NO=0;
  await next(kitchen);if(gone())return;
@@ -65,7 +66,7 @@ function honeymoon(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==
  kitchen();await okay('That’s everything on Leah’s list.','','Close the box');if(gone())return;
 
  /* ================= 2. the road ================= */
- const street=boxed=>box7(1190,898,street7()+stand7('m_stand',W?256:166,842,262)+stand7('w_stand',W?166:256,842,238)+`<g class="tp" data-g="car" tabindex="0" role="button" aria-label="The car">${pic('car2_s',330,666,380,199)}</g>`
+ const street=boxed=>box7(1190,898,street7()+whoAt('street','m_stand',W?256:166,842)+whoAt('street','w_stand',W?166:256,842)+`<g class="tp" data-g="car" tabindex="0" role="button" aria-label="The car">${pic('car2_s',330,666,380,199)}</g>`
    +(boxed?thing7('box','The cool box',720,690,170,180,`<g transform="translate(805 850) scale(.42)">${cool7(0,0).replace(/<g transform="translate\(0 0\)">/,'<g>')}<path d="M-180 -128L-172 -186H172L180 -128Z" fill="#eef4f5" ${INK7}/></g>`):''),[90,360,820,520],1),
   /* from my seat: what is through the windscreen, the siddur on the dashboard, and the wheel on the right */
   seat=(out,tps)=>box7(800,920,`<rect x="-2000" y="-2000" width="5000" height="5000" fill="#3b3f4c"/><clipPath id="ws7"><path d="M70 90Q400 50 730 90L800 540H0Z"/></clipPath><g clip-path="url(#ws7)">${out}</g><path d="M70 90Q400 50 730 90L800 540H0Z" fill="none" stroke="#23262f" stroke-width="16"/><path d="M340 74H460V112Q400 128 340 112Z" fill="#23262f" ${INK7}/><path d="M-2000 540Q400 480 2800 540V2800H-2000Z" fill="#5a5148" ${INK7}/><path d="M-2000 660H2800" stroke="#3a2417" stroke-width="4" opacity=".5"/><rect x="330" y="690" width="140" height="96" rx="12" fill="#2b2e38" ${INK7}/><path d="M352 722h96M352 752h60" stroke="#8fd0c8" stroke-width="7" stroke-linecap="round"/>`

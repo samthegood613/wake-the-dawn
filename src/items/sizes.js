@@ -32,7 +32,8 @@ RULER={
  hall:{eye:560,up:249},kiddush:{eye:640,up:215,tops:[[60,800,480,930,75],[870,800,1300,930,75]]},aisle:{eye:595,up:145,tops:[[270,830,650,1075,1204,1204]]},nr_bed:{eye:567,up:125},nr_kit:{eye:567,up:125},nr_open:{eye:567,up:125},hshop:{eye:400,up:165},
  town:{skip:1},map:{skip:1},theatre:{skip:1},sky3:{skip:1},hanuk:{skip:1},
  /* drawn in code */
- candle_window:{mark:'M262 90H538V300H262Z',eye:500,up:160,tops:[[206,585,594,605,862,862]]}};
+ candle_window:{mark:'M262 90H538V300H262Z',eye:500,up:160,tops:[[206,585,594,605,862,862]]},
+ kip_side:{mark:'M-2000 470H3000V650H-2000Z',eye:250,up:257},car_seat:{mark:'M70 90Q400 50 730 90L800 540H0Z',cm:8.3}};
 for(const r of['living','kit','bed','bath'])RULER[r+'_n']=RULER[r];/* the same rooms at night */
 /* how tall each picture is, from its lowest ink to its highest, in centimetres. Where a picture has air round it (an apple, a glass), the air is counted. A name that ends in * is for all the pictures that begin that way */
 const CM={'w_*':165,'w_pstretch':173,'m_*':177,'m_pstretch':185,m_bike:195,'fm_*':172,'fd_*':174,'mom_*':165,pieter:172,norm:172,

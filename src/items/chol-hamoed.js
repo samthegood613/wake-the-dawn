@@ -12,7 +12,7 @@ THUMB.chm=()=>`<img src="${IMG.sukday}" alt="" style="object-position:50% 62%">`
 {const m=MONTHS.find(q=>q[0]==='Tishrei')[2];m.splice(m.indexOf('Yom Kippur and Sukkot')+1,0,'chm')}
 
 /* Daniel chooses, at home, whether to take his tefillin on a middle day of Sukkot. */
-async function cmTef(next,gone){let q;S.cmt=0;const table=bag=>{easel(1200,800,600,roomPic('living','')+`<ellipse cx="612" cy="471" rx="54" ry="6" fill="#3a2010" opacity="${bag?.28:0}"/>`+(bag?pic('o_tefillin',557,394,110,79)+TP('tef',530,375,164,118,'My tefillin bag'):''));Z=[600,560,520];shulFit()};
+async function cmTef(next,gone){let q;S.cmt=0;const table=bag=>{easel(1200,800,600,roomPic('living','')+(bag?thing7('tef','My tefillin bag',548,418,128,80,thingAt('living','o_tefillin',612,476)+dot7(612,490)):''));Z=[612,500,bag?300:520];shulFit()};
   await next(480,()=>table(1));if(gone())return;
   await okay('It’s one of the middle days of Sukkot. Some Ashkenazi men put on tefillin today, and some don’t.','It depends on custom. Peninei Halacha, Moadim 10:2','Why?');if(gone())return;
   q=await pickOne('Tefillin are a sign, and so is Shabbat, so we don’t wear them then. Some say sitting in the sukkah is a sign too. Others say these days are partly for work, so tefillin are worn.','Both are right. I keep the custom of my family or my shul.',[['leave','Leave my tefillin at home']]);if(gone())return;
@@ -56,7 +56,7 @@ function cholHamoed(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who=
  await okay(`${W?'After the Amidah people take their lulav and etrog, and we':'We'} say the whole of Hallel. Then four people are called to the Torah, and we daven Musaf.`,'Peninei Halacha, Festivals 10:2','Go home');if(gone())return;
 
  /* ================= 3. lunch in the sukkah ================= */
- await next(750,()=>{easel(800,1200,400,pic('sukday',0,0,800,1200)+man(me,176,1085,330)+TP('tab',190,760,440,220,'The table in the sukkah')+`<text/>`);lookAt(400,790,820)});if(gone())return;
+ await next(750,()=>{easel(800,1200,400,pic('sukday',0,0,800,1200)+man(me,176,1085,tallAt('sukday',me,176,1085,1))+TP('tab',190,760,440,220,'The table in the sukkah')+`<text/>`);lookAt(400,790,820)});if(gone())return;
  await pickOne('Lunch is in the sukkah. I put the white cloth on the table this morning.','Tap the table to sit down.',[]);if(gone())return;A.cloth();
  await next(755,()=>{});if(gone())return;
  const r=await meal({at:'suk',bread:'loaf',food:['soup','chick'],day:['chm'],yt:'sukkot',suk:1,teach:1,ask:1,k:K});if(gone()||r.left)return;
@@ -117,7 +117,7 @@ function cholHamoed(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who=
  laundry(1);A.water();await okay('That’s enough for the rest of the festival. The other clothes wait.','Peninei Halacha, Festivals 11:12','Go outside');if(gone())return;
 
  /* ================= 7. out for the afternoon ================= */
- const road=()=>box7(1190,898,street7()+man(they+'2',300,850,265)+man(me,190,858,258),[20,360,560,520],1);
+ const road=()=>box7(1190,898,street7()+whoAt('street',they+'2',300,850)+whoAt('street',me,190,858),[20,360,560,520],1);
  await next(870,road);if(gone())return;
  await okay(`${pal} is at the gate. “It’s a beautiful day. Shall we go out?”`,'','“Yes, let’s”');if(gone())return;
  await pages7('#5b7a3a',[PH('Festivals 10:6 and 11:15','Going out',['An outing is part of these days: a short one, that doesn’t tire me out. Half the day is for learning.','I may drive there, and wash the windscreen so that I can see. Washing the whole car is a job for every few weeks, and it waits.','<b>Food:</b> bread I eat in the sukkah. Fruit and water I may have anywhere. <small>Sukkot 3:4</small>'])],'Close the book');if(gone())return;
@@ -138,7 +138,7 @@ function cholHamoed(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who=
  /* the windscreen, and not the car */
  let clean=0;const CAR='carbig_'+S.who,[cw,ch]=META[CAR],gw=W?[[.36,.155],[.70,.145],[.775,.315],[.42,.335]]:[[.30,.07],[.60,.055],[.69,.235],[.335,.30]],px=([x,y])=>`${x*700} ${y*700*ch/cw}`,
   car=()=>{const h=700*ch/cw,y0=850-h,d=(n,f,o)=>[...Array(n)].map((_,i)=>`<ellipse cx="${(i*197)%690}" cy="${(i*131)%h|0}" rx="${7+i%4*4}" ry="${5+i%3*3}" fill="${f}" opacity="${o}"/>`).join('');
-   return box7(800,920,`<g transform="translate(-60 -40)">${street7()}</g><path d="M-2000 700H3000V3000H-2000Z" fill="#b5aba6"/><path d="M-2000 700H3000" stroke="#8f8580" stroke-width="5"/>`
+   return box7(800,920,/* close to the car, so the street is as close: 358 tall here is 209 by the ruler */`<g transform="translate(-391 -664) scale(1.72)">${street7()}</g>`
     +thing7('car','The whole car',50,y0+h*.36,700,h*.62,`<g transform="translate(50 ${y0})"><ellipse cx="350" cy="${h-16}" rx="330" ry="22" fill="#2a1408" opacity=".3"/>${pic(CAR,0,0,700,h)}<clipPath id="bd8"><path d="M30 ${h*.42}H670V${h*.8}H30Z"/></clipPath><g clip-path="url(#bd8)">${d(16,'#8a6a44',.4)}</g>${dot7(470,h*.52)}</g>`)
     +thing7('glass','The windscreen',50+gw[0][0]*700-14,y0-16,(gw[2][0]-gw[0][0])*700+28,h*.37+10,`<g transform="translate(50 ${y0})"><clipPath id="ws8"><path d="M${gw.map(px).join('L')}Z"/></clipPath>${clean?`<g stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".75"><path d="M${px([gw[0][0]+.08,gw[0][1]+.05])}l-26 44M${px([gw[0][0]+.12,gw[0][1]+.05])}l-16 28"/></g>`:`<g clip-path="url(#ws8)"><rect width="700" height="${h}" fill="#a58a5e" opacity=".6"/>${d(40,'#6b4f2c',.55)}</g>${dot7((gw[0][0]+gw[2][0])*350,(gw[0][1]+gw[2][1])*350*ch/cw)}`}</g>`)
     +`<g transform="translate(690 882)"><path d="M-56 -84H56L42 0H-42Z" fill="#3f88a8" ${INK7}/><ellipse cy="-84" rx="56" ry="13" fill="#bfe0ee" ${INK7s}/><path d="M-30 -92q20 -30 56 -18t22 34q-36 6 -78 -16z" fill="#e3b23c" ${INK7s}/></g>`,[20,370,760,540],1)};
@@ -147,13 +147,13 @@ function cholHamoed(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who=
  await okay('Now I can see the road.','Peninei Halacha, Festivals 11:15','Drive to the pond');if(gone())return;if(!rewinding())motor(1.5);
  /* at the pond */
  let apple='ap0',reading=0;
- const pond=tp=>{const ap=pic(apple,232,428,96,68);box7(1100,733,`<rect x="-900" y="-1500" width="2900" height="1510" fill="#5f9fe0"/><rect x="-900" y="726" width="2900" height="1500" fill="#c48a56"/>`+pic('pond',0,0,1100,733)+man(they+(reading?'2':'3'),740,706,290,1)+man(reading?S.who+'_read':me,585,712,286)
-   +`<g transform="translate(392 486) scale(.5)">${bott}</g>`+(apple?tp?`<g class="tp" data-g="ap" tabindex="0" role="button" aria-label="The apple">${ap}<rect x="200" y="390" width="160" height="130" fill="#0000"/>${dot7(280,500)}</g>`:ap:'')
-   +(tp?`<g class="tp" data-g="wat" tabindex="0" role="button" aria-label="The water"><rect x="364" y="380" width="120" height="130" fill="#0000"/></g>`:''),[190,300,640,420],1)};
+ const pond=tp=>{const ap=apple?thingAt('pond',apple,300,496):'';box7(1100,733,`<rect x="-900" y="-1500" width="2900" height="1510" fill="#5f9fe0"/><rect x="-900" y="726" width="2900" height="1500" fill="#c48a56"/>`+pic('pond',0,0,1100,733)+man(they+(reading?'2':'3'),800,706,tallAt('pond',they+'3',800,706,1),1)+man(reading?S.who+'_read':me,575,712,tallAt('pond',me,575,712,1))
+   +`<g transform="translate(376 494) scale(.36)">${bott}</g>`+(apple?tp?`<g class="tp" data-g="ap" tabindex="0" role="button" aria-label="The apple">${ap}<rect x="245" y="410" width="96" height="130" fill="#0000"/>${dot7(300,520)}</g>`:ap:'')
+   +(tp?`<g class="tp" data-g="wat" tabindex="0" role="button" aria-label="The water"><rect x="345" y="400" width="96" height="140" fill="#0000"/></g>`:''),tp?[235,140,460,580]:[250,140,670,580],1)};
  await next(900,()=>pond(1));if(gone())return;
  await tap7(K,'We’re at the pond. I’ve put the food on the bench.','I start with the apple.',['ap'],{wat:'The bracha for fruit comes before the bracha for water. I start with the apple.'});if(gone())return;
  cap('');await sayIt('haetz');if(gone())return;apple='ap1';pond();A.noise(1500,.12,.14,0,.8);await okay('I eat the apple, and say the bracha afterwards.','','Say Borei Nefashot');if(gone())return;apple='';pond();cap('');await sayIt('nefashot');if(gone())return;
  reading=1;pond();A.page();await okay(`${pal} has brought a book for the two of us. We learn a page before we drive home.`,'Half the day is for learning. Peninei Halacha, Festivals 10:6','Go home');if(gone())return;
- await next(1000,()=>{easel(800,1200,400,pic('sukday',0,0,800,1200)+man(me,176,1085,330));lookAt(400,790,820)});if(gone())return;
+ await next(1000,()=>{easel(800,1200,400,pic('sukday',0,0,800,1200)+man(me,176,1085,tallAt('sukday',me,176,1085,1)));lookAt(400,790,820)});if(gone())return;
  yearEnd('Chol Hamoed',['I added Ya’aleh veYavo, and ate lunch in the sukkah.','I saw to the burst pipe, a button and the mint. The windows and the report can wait.',`I washed socks and hand towels, and went to the pond with ${pal}.`],'Play it again',()=>openYear(S.who,'chm'))})()}
 document.head.insertAdjacentHTML('beforeend','<style>.spin8{transform-origin:400px 320px;animation:spin8 2.4s infinite linear}@keyframes spin8{to{transform:rotate(360deg)}}</style>');
