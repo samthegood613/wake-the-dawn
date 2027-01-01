@@ -36,7 +36,7 @@ function theTwins(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
   /* one of us says it, and the other answers Amen. Both ways are right */
   says=async(id,who,draw)=>{draw(1);q=await pickOne('One of us says it, and the other answers Amen.','Who says it?',[]);if(gone())return;const mine=q==='me';A.tick();draw(0);SAY[id].part=mine?'I say it for us both.':`${pal} says it for us both.`;cap('');await sayIt(id);if(gone())return;
    draw(0);A.good(2);await okay(mine?`${pal}: “Amen.”`:`${pal} has said the bracha.`,mine?'':'I answer.',mine?'Go on':'Amen')},
-  who8=(x1,x2,y,h,on)=>on?thing7('me','Me',x1-62,y-h-6,124,h+10,stand7(W?'w_stand':'m_stand',x1,y,h*(W?.93:1))+dot7(x1,y-h*.5))+thing7('pal',pal,x2-62,y-h-6,124,h+10,stand7(W?'m_stand':'w_stand',x2,y,h*(W?1:.93))+dot7(x2,y-h*.5)):us(x1,x2,y,h);
+  who8=(x1,x2,y,h,on)=>on?thing7('me','Me',x1-56,y-h-6,112,h+10,stand7(W?'w_stand':'m_stand',x1,y,h*(W?.93:1))+dot7(x1,y-h*.5))+thing7('pal',pal,x2-56,y-h-6,112,h+10,stand7(W?'m_stand':'w_stand',x2,y,h*(W?1:.93))+dot7(x2,y-h*.5)):us(x1,x2,y,h);
 
  /* ================= 1. the hospital: my siddur, and then the telephone ================= */
  let rings=0;
@@ -46,7 +46,8 @@ function theTwins(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
    +us(210,350,800,400)+`<ellipse cx="610" cy="862" rx="170" ry="14" fill="#2a1408" opacity=".3"/><path d="M470 712V860M750 712V860" stroke="#7a4a22" stroke-width="18"/><path d="M440 690H780V718H440Z" fill="#b98957" ${INK7}/>`
    +thing7('siddur','My siddur',448,582,150,126,prop7('o_siddur',522,702,118))+thing7('phone','My phone',622,582,150,126,prop7('phone',696,702,126)+(rings?'<g class="st7" fill="none" stroke="#3a2417" stroke-width="6" stroke-linecap="round"><path d="M640 612q-14 -20 0 -38M622 622q-24 -34 0 -62M752 612q14 -20 0 -38M770 622q24 -34 0 -62"/></g>':'')),[20,40,770,850]),
   learn=async()=>{A.page();await pages7('#7c6bb0',[{b:'Peninei Halacha, Berakhot 17:3',h:'Good news, and its bracha',t:'<p><b>Good news that is mine alone:</b> Shehecheyanu.</p><p><b>Good news that we share:</b> Hatov Vehametiv, “who is good and does good”. It’s good to me, and to somebody else as well.</p><p>One of us says it, and the other answers Amen.</p>'},
-   {b:'Peninei Halacha, Berakhot 17:13',h:'A new baby',t:'<p><b>A boy:</b> his parents say Hatov Vehametiv.</p><p><b>A girl:</b> they say Shehecheyanu when they first see her.</p><p><b>One of each:</b> we say Hatov Vehametiv, once, for the pair.</p>'}],'Close my siddur')};
+   {b:'Peninei Halacha, Berakhot 17:13',h:'A new baby',t:'<p><b>A boy:</b> his parents say Hatov Vehametiv.</p><p><b>A girl:</b> they say Shehecheyanu when they first see her.</p>'},
+   {b:'A note in my siddur',h:'What our Rabbi told us',t:'<p>We asked our Rabbi about twins, a boy and a girl.</p><p>“One of each, so Hatov for the pair.”</p>'}],'Close my siddur')};
  S.t=840;S.L=S.Ls=1;NO=0;
  await next(ward);if(gone())return;
  await tap7(K,'Our twins were born this morning, a boy and a girl.','While the nurses weigh them, I open my siddur.',['siddur'],{door:'The nurses will phone us when they’re ready.',phone:'The nurses will phone us when they’re ready.'});if(gone())return;await learn();if(gone())return;
@@ -57,11 +58,11 @@ function theTwins(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
  /* ================= 2. the nursery ================= */
  const met={};let ask=0;
  const nursery=(on=0)=>box7(800,920,wall('#efe3d3','#e0c9a8')+`<path d="M560 60H760V250H560Z" fill="#dff0f6" ${INK7}/><path d="M660 60V250" stroke="#b98957" stroke-width="10"/><path d="M560 60H760V250H560Z" fill="none" stroke="#b98957" stroke-width="14"/>`
-   +who8(300,500,620,430,on)+[['boy',200,'Boy','#7fa9c9','#f2e7c9'],['girl',600,'Girl','#d9a441','#cfe0c6']].map(([k,x,t,a,b])=>on||ask?COT8(x,760,t,a,b):thing7(k,t,x-150,505,300,330,COT8(x,760,t,a,b)+(met[k]?'':dot7(x+96,560)))).join(''),[30,150,740,760]);
+   +who8(345,457,862,400,on)+[['boy',160,'Boy','#7fa9c9','#f2e7c9'],['girl',640,'Girl','#d9a441','#cfe0c6']].map(([k,x,t,a,b])=>{const cot=`<g transform="translate(${x} 750) scale(.78)">${COT8(0,0,t,a,b)}</g>`;return on||ask?cot:thing7(k,t,x-120,545,240,315,cot+(met[k]?'':dot7(x+76,590)))}).join(''),[30,420,740,460]);
  S.t=850;await next(()=>nursery());if(gone())return;c='Our twins.';s='';
  while(!met.boy||!met.girl){nursery();q=await pickOne(c,s,[]);if(gone())return;met[q]=1;A.cloth();c=q==='boy'?'Our son.':'Our daughter.';s=q==='boy'?'2.6 kilograms.':'2.4 kilograms.'}
  ask=1;nursery();
- await until(K,c,s+' Now the bracha. Which one do we say?',[['sheh','Shehecheyanu'],['hatov','Hatov Vehametiv']],'hatov',{sheh:'For a girl born by herself, yes. With a boy and a girl we say Hatov Vehametiv, once, for the pair.'});if(gone())return;
+ await until(K,c,s+' Now the bracha. Which one do we say?',[['sheh','Shehecheyanu'],['hatov','Hatov Vehametiv']],'hatov',{sheh:'For a girl born by herself, yes. Our Rabbi told us: “One of each, so Hatov for the pair.”'});if(gone())return;
  await says('hatov8','',nursery);if(gone())return;
 
  /* ================= 3. a bigger car ================= */
@@ -70,9 +71,9 @@ function theTwins(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
  S.t=660;await next(()=>street(us(140,222,842,250)+pic('car2_s',274,664,340,178)+SEAT8(650,844,.56,'#8a5a86')+SEAT8(722,844,.56,'#5f8a4a')+`<g transform="translate(826 844) scale(.6)">${PRAM8}</g>`));if(gone())return;
  await okay('The twins come home tomorrow, with two seats and a pram.','They don’t all fit in our car.','Look for a bigger one');if(gone())return;
  const sky=`<rect x="-2000" y="-2000" width="4800" height="2200" fill="#cfe3ea"/><path d="M-2000 196Q-200 130 200 150T800 120T2800 190V260H-2000Z" fill="#8fa884" ${INK7}/><rect x="-2000" y="230" width="4800" height="3000" fill="#b9b3ae"/>`,
-  SPOT={small:[24,470],bak:[416,470],est:[24,700],van:[416,700]};
+  SPOT={small:[50,420],bak:[444,420],est:[50,610],van:[444,610]};
  const yard=()=>box7(800,920,sky+[...Array(9)].map((_,i)=>`<path d="M${i*100} 168L${i*100+50} 214L${i*100+100} 168Z" fill="${['#c95f43','#f0c04f','#4f8f96'][i%3]}" ${INK7s}/>`).join('')+'<path d="M-20 166H920" stroke="#3a2417" stroke-width="5"/>'
-   +Object.keys(SPOT).map(k=>{const[x,y]=SPOT[k];return thing7(k,CARS8[k].n,x,y-206,360,212,car8(k,x+4,y,352))}).join('')+us(330,470,905,190),[10,150,780,765]);
+   +Object.keys(SPOT).map(k=>{const[x,y]=SPOT[k];return thing7(k,CARS8[k].n,x,y-166,306,172,car8(k,x+3,y,300))}).join('')+us(335,465,900,256),[10,150,780,760]);
  await next(yard);if(gone())return;
  const car=await tap7(K,'Which car will fit us all?','Two baby seats, a pram, and the two of us.',['est','van'],{small:'The boot is too small for the pram.',bak:'It has one row of seats. The twins’ seats go in the row behind us.'});if(gone())return;A.good(1);
  /* ours: the key, the bracha, the seats and the pram */

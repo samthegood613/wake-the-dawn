@@ -36,7 +36,7 @@ def run(b,who,W,H):
     me='me' if who=='m' else 'pal';pal='Rachel' if who=='m' else 'Daniel'
     pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=day]');pg.click('[data-c1=twins]')
     till('born this morning');sh('ward');no('phone','will phone us');no('door','will phone us');sh('ward_no');tap('siddur');pages('siddur');till('ringing');sh('rings');no('siddur','First I answer');tap('phone');pg.wait_for_selector('#panel [data-v]');sh('nurse');go('Come and see them')
-    till('Our twins');sh('nursery');yes('boy','Our son');sh('boy');tap('girl');pg.wait_for_selector('#panel [data-v=hatov]');ok('Our daughter' in cap(),cap());sh('which');but('sheh','once, for the pair');sh('which_no');pg.click('#panel [data-v=hatov]')
+    till('Our twins');sh('nursery');yes('boy','Our son');sh('boy');tap('girl');pg.wait_for_selector('#panel [data-v=hatov]');ok('Our daughter' in cap(),cap());sh('which');but('sheh','Hatov for the pair');sh('which_no');pg.click('#panel [data-v=hatov]')
     till('Who says it');sh('who');tap(me);say('hatov','hatov vehameitiv');pg.wait_for_selector('#panel [data-v]');sh('amen');go(f'{pal}: “Amen.”' if who=='m' else f'{pal} has said')
     till('come home tomorrow');sh('street');go('two seats and a pram');till('fit us all');sh('yard');no('small','too small for the pram');sh('yard_no');no('bak','one row of seats');tap('est' if who=='m' else 'van')
     till('paid for it');sh('key');tap('key');pg.wait_for_selector('#panel [data-v=hatov8]');sh('car_which');but('sheh8','belongs to both of us');sh('car_no');pg.click('#panel [data-v=hatov8]')

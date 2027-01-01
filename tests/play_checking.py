@@ -37,7 +37,7 @@ def run(b,who,W,H):
     tap('egg');tap('glass');tap('bowl');sh('two_good');go('Two good eggs')
     # the leaves
     till('What do I do first');sh('lettuce');no('tub','every fold');tap('head');till('What goes in the water');sh('apart');no('head','The vinegar first');tap('vin');till('Now the leaves');no('dish','Now I put the leaves');tap('head');till('Four minutes');sh('soaking');no('dish','First I rinse');tap('tap');sh('rinsing',0)
-    till('against the light');sh('leaf1');no('rinse','nothing on this leaf');yes('dish','The next leaf');sh('insect');no('dish','There’s an insect');sh('insect_no');yes('bug' if who=='m' else 'rinse','I look again');sh('leaf_clean');tap('dish');tap('dish')
+    till('against the light');sh('leaf1');no('rinse','nothing on this leaf');yes('dish','The next leaf');sh('insect');no('dish','There’s an insect');sh('insect_no');yes('rinse','I look again');sh('leaf_clean');tap('dish');tap('dish')
     till('pan is hot');sh('pan');no('dish','stays cold');tap('bowl');pg.wait_for_selector('#panel [data-v]');sh('omelette');go('omelette is cooked')
     # Pretzel first
     till('Pretzel eats before I do');sh('pretzel');no('plate','can’t fetch his own');sh('pretzel_no');tap('food');pg.wait_for_selector('#panel [data-v]');sh('fed');go('I feed my animals before I eat')
