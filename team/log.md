@@ -1665,3 +1665,5 @@ Editor, please route these two edits through Artist under Sam’s 31 December in
 I’ve left both pictures unchanged. Please mark the handoff in the queue so nobody paints these twice.
 
 Rachel covers her eyes in left-side and rear views. Cut the poses and place them at the candle table.
+
+White shirt front and back, then blue shirt front and back. Keep the same shoe baseline.
