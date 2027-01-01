@@ -25,7 +25,7 @@
    Not in the source, and so not in the game: sugar and milk in a hot cup, instant coffee with the urn poured straight on to it.
    Friday saves whether the urn was filled in dawn_shab_door_<who>.urn. With no Friday behind it, the urn is on.
    The Havdalah recording is one track of 206 seconds. Its loudness shows a tune of about 37 seconds sung five times after 9.5 seconds of
-   introduction (9.5, 46.7, 83.9, 121.1, 158.2). HAVCUE takes those as where each bracha begins. Nobody has listened to it: Sam should check them */
+   introduction. Sam listened to it, 1 January 2027: "Wine 0:28 to 0:45, spices 1:05 to 1:22, fire 1:42 - 1:59, hamavdil 2:19 -2:55". So it waits at the end of each bracha, and the next one begins on its first word */
 YEAR.shday={n:'Shabbat day, and Havdalah',s:'Shul, Kiddush, lunch, the afternoon and Havdalah',b:'Shulchan Aruch',src:'Orach Chaim 281 to 300',c:'#3d5a80',own:1,p:[],go:shabbatD};
 {const H=[[SHW.hav[0],'LaYehudim hayetah orah vesimchah vesason vikar','The Jews had light and gladness, joy and honour.'],
   [SHW.hav[1],'Ken tihyeh lanu','May it be so for us.'],
@@ -47,7 +47,7 @@ YEAR.shday={n:'Shabbat day, and Havdalah',s:'Shul, Kiddush, lunch, the afternoon
   hav3:{n:'Hamavdil',he:'המבדיל',en:'Over the cup',part:'Hamavdil.',ph:H.slice(9)}});
  Object.assign(PAGES,{havdalah:[3,2,2,2,5],hav0:[3,2],hav3:[2,2,2]})}
 /* where each bracha begins in Cantor Joffe's recording, in seconds: wine, spices, flame, Hamavdil. Measured from the loudness, not yet by ear */
-const HAVCUE=[0,46.7,83.9,121.1];
+const HAVCUE=[0,65,102,139],HAVEND=[45,82,119];
 /* I hold the button and the cup fills. full: how full it must be, and over: it should run over */
 const fillCup=(t,sub,why,over)=>kept(()=>new Promise(f=>{const m=run;let lv=0,dn=0,tm=0;const draw=x=>{const e=$('#panel .cupf');if(e)e.style.height=Math.min(100,lv*100)+'%';const c=$('#panel .cupw');if(c)c.classList.toggle('ov',lv>=1.08);const s=$('#panel .und');if(x&&s)s.innerHTML=x},
   stop=()=>{clearInterval(tm);tm=0;if(!dn)return;dn=0;if(lv>=(over?1.08:.93)){A.good(2);f('full')}else{A.no();helped('shab');draw(why)}};
@@ -312,7 +312,7 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
    bar=()=>{panel('<button class="btn alt" data-hp>What comes next?</button>',0);document.body.className='pan sh';shulFit();on('[data-hp]',()=>{helped('shab');say(next1())})},
    /* the recording keeps to me: it waits at the next bracha until I tap its thing, and skips ahead if I'm early */
    sing=n=>{st.cur=n;if(n===0&&!hv&&FILES.v_joffe_havdalah&&!A.mute&&!rewinding()){hv=new Audio(FILES.v_joffe_havdalah);hv.volume=.8;if(A.tr)A.tr.pause();
-      hvT=setInterval(()=>{if(gone()||!hv)return clearInterval(hvT);if(!hv.paused&&st.cur<3&&hv.currentTime>=HAVCUE[st.cur+1]-.2)hv.pause()},150)}
+      hvT=setInterval(()=>{if(gone()||!hv)return clearInterval(hvT);if(!hv.paused&&st.cur<3&&hv.currentTime>=HAVEND[st.cur]+.4)hv.pause()},150)}
      if(!hv)return;try{if(hv.currentTime<HAVCUE[n]-.4)hv.currentTime=HAVCUE[n]}catch(e){}hv.play().catch(()=>{})},
    hit=k=>{if(busy)return;st.hands=0;
     if(k==='drawer'){st.open=1;A.tick();draw();return say('')}

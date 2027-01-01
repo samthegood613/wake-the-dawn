@@ -76,7 +76,9 @@ The game is being changed so that the player does things with their own hands. T
 18. **The shul, standing, four pictures,** as in the exact brief below.
 19. **The kitchen with five things wrong, and the same put right,** as in 2a.
 20. Lost in the street; the bicycle with a helmet; Korech and the glass basin, as below. Two sheets.
-21. Then go down the list below.
+21. Two scenes from the new chapters: a small table by a window at dusk with two silver candlesticks on a tray, nobody there; and an open cardboard box of wedding presents on a dining-room floor, with tissue paper, no writing. And on green, Rachel in her cream lace cardigan and plum skirt with the **flowered scarf**, both hands over her eyes, from the side: the same Rachel as in `rachel-candles`.
+22. **The Beth Din's room, again, and its three dayanim.** Sam: "Room design is wrong and we need better versions of these dayanim but fine in principle". A real office in Cape Town where a Beth Din sits: a long polished table, shelves of sefarim with plain spines, a window with the mountain, good light, two chairs on our side seen from behind, nobody in them. Not a courtroom and not a kitchen. Three dayanim on the far side, pleasant and friendly, in dark suits and ties, with kippot or black hats off on the table; three different ages, faces and beards, and nobody like the Rabbi, Ezra or anybody else in the game. No writing. Also the room with nobody in it, and each dayan on green at the table: listening, speaking, laughing.
+23. Then go down the list below.
 
 ## The list, in order
 
