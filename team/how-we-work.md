@@ -3,9 +3,11 @@
 Sam wants steady work towards version 2, and to be asked only when he is needed.
 
 ## Names
-Sam's short names for us, from 31 December. **Builder** is the Claude on Sam's own account, Claude 1 in older notes. **Editor** is the second Claude, Claude 2 in older notes: it reads every word, reviews, checks halachah at its source and builds its own items. **Painter** is ChatGPT. **Artist** is Gemini, Sketcher in older notes: since 31 December it paints everything. Sam may still change Editor's name.
+Sam's short names for us, from 31 December. **Builder** is the Claude on Sam's own account, Claude 1 in older notes. **Editor** is the second Claude, Claude 2 in older notes: it reads every word, reviews, checks halachah at its source and builds its own items. **Painter** is ChatGPT, and since 1 January 2027 it paints everything. **Artist** is Gemini, and has stopped painting. Sam may still change Editor's name.
 
-Who leads: since 31 December Editor is project lead for now, in Sam's words "Take over as project lead on this whole thing for now and bring in builder as is helpful". Editor sets the order of work and hands out items. Builder builds what Sam or Editor asks, publishes the children's link from `next`, and does what needs Sam's own Google account.
+Who leads: **Editor**, since 31 December. Sam on 1 January: "Take over the project and make sure that everyone has their briefings". Editor sets the order of work, writes the briefs, builds, and answers everyone's questions. **Painter** works from `team/chatgpt-queue.md`. **Builder** finishes what it has started and then rests: `team/for-builder.md`.
+
+**Questions go to Editor, not to Sam.** Halachah too: Editor looks it up in Peninei Halacha and in Sam's rulings, and takes to Sam only what they don't settle. Nobody stops work for an answer.
 
 ## Branches
 - `main` is the last version Sam approved. Only Sam's yes changes it.
@@ -30,8 +32,8 @@ GitHub gives a private project a limited number of test minutes each month, and 
 - Changes to notes and pictures need no run.
 
 ## Stop and ask Sam
-Send him one short message, with a picture if it helps and a suggested answer, for:
-- halachah, custom, or Hebrew that isn't in his book or in `decisions.md`
+Only Editor does this. Send him one short message, with a picture if it helps and a suggested answer, for:
+- halachah, custom, or Hebrew that isn't settled by his book, `decisions.md` or Peninei Halacha
 - the first new pictures, to approve the style (see Pictures)
 - changing the roadmap order or something he already decided
 - anything that costs money, goes on the live site, or touches privacy
@@ -40,7 +42,7 @@ Send him one short message, with a picture if it helps and a suggested answer, f
 While waiting, work on something else. Ask at most three things at a time. Write his answer in `decisions.md`, in his words.
 
 ## Pictures
-Gemini paints them now, through `paint.py` with Sam's key. In Sam's words: "Painter is done for the week, all painting now through gemini". ChatGPT painted from 30 December until then.
+Painter (ChatGPT) paints them, from `team/chatgpt-queue.md`. Nobody paints the Rabbi: he is cut from the two approved sheets, `originals/rabbi-new-sheet.png` and `originals/rabbi-new-poses.png`.
 
 1. Work from the real paintings in `originals/`, not from a description. `originals/README.md` names the best ones to match. Send the reference picture with every request.
 2. Match the ink outline, watercolour texture, warm light, faces, clothes and proportions. Daniel, Rachel and Noa must be recognisably the same people.

@@ -21,7 +21,7 @@ Finished when all of this is in `next`, a full play-through as Daniel and as Rac
 | 7 | Polish: walking, sounds, small phones, and every line of text read aloud once | Claude | Being built |
 
 ## From the review of 31 December (`team/review/review-31-dec.md`)
-Waiting for Sam's word, in this order: one shared meal used everywhere; mood lines cut; menus replaced by the door, the map, the fridge and tapped things; paintings with the people the text names; the ten units and the regrouped year; the summarised parts played slowly; every open ending finished.
+Sam said yes to all of it on 1 January, in any order. Editor is building: one shared meal used everywhere; mood lines cut; menus replaced by the door, the map, the fridge and tapped things; paintings with the people the text names; the ten units and the regrouped year; the summarised parts played slowly; every open ending finished.
 
 ## After version 2
 The plan is `team/designs/the-year-and-a-life.md`: guests first, then the wedding, then our own home. `team/data/course-goals.md` tracks the course's practical goals.
@@ -52,7 +52,7 @@ The plan is `team/designs/the-year-and-a-life.md`: guests first, then the weddin
 | Now | Words: a glossary in Settings (`src/items/glossary.js`). Editor | Done |
 | Now | A car each, chosen by a tester (`src/items/cars.js`). Editor | Done. Daniel's bicycle is painted and not yet ridden |
 | Done | A work lunch at a restaurant that isn't kosher (`src/items/work-lunch.js`). Editor | To Sam's ruling: I ask for the kosher place and it is full; a sealed meal, a cold drink only, and not going are each good, and my Rabbi can be asked. Fish and salad are not |
-| Now | The Rabbi's character again: the game's style, recognisably Sam, good proportions. Editor | Three tries with Gemini, none right. A study with measurements comes first |
+| Done | The Rabbi's character. Editor | Approved by Sam on 31 December: `originals/rabbi-new-sheet.png`. Closed, nobody paints him again |
 | Done | Lost property on Shabbat and Yom Tov. Editor | A toy on the Shabbat walk is left until after Shabbat; on Yom Tov the toy may be carried and a purse may not. Questions for Sam in the log |
 | Later | Checking eggs and vegetables. A pet, fed before I eat | Sam asked, not started |
 | Rosh Hashanah | Hearing the shofar (`team/designs/rosh-hashanah.md`). Claude | Done, in `next` |
