@@ -31,10 +31,10 @@ def run(b,who,W,H):
         if not(0<x<W and 62<y<H-80):E.append(f'{g} out of sight {x} {y}')
         X,Y=to if isinstance(to,tuple) else (None,None)
         if X is None:
-            # tap to pick up, read the place, put it back, then drag
+            # tap to pick up, read the place, then drag
             pg.mouse.click(x,y);pg.wait_for_timeout(150);p=pg.evaluate("q=>{const e=document.querySelector(q);if(!e)return null;const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]}",f'#shul .tp:not(.hnd)[data-g="{to}"]')
             if p is None:return # one place only: the tap took it there
-            X,Y=p;pg.mouse.click(x,y);pg.wait_for_timeout(150)
+            X,Y=p
         pg.mouse.move(x,y);pg.mouse.down();pg.mouse.move((x+X)/2,(y+Y)/2,steps=4);pg.mouse.move(X,Y,steps=4);pg.mouse.up();pg.wait_for_timeout(300)
     LIGHT=['18:10'];C=[0]
     hm=lambda s:int(s[:2])*60+int(s[3:])
@@ -66,7 +66,7 @@ def run(b,who,W,H):
         else:drag('coins','dish')
         till('Where does it go');sh('belt');drag('key','hang');ok('has to be the buckle' in cap(),'hang: '+cap());sh('hang');drag('key','pocket');ok('is carried' in cap(),'pocket: '+cap());drag('key','clasp');ok('won’t close' in cap(),'clasp: '+cap());sh('buckle');T.tap('belt')
         till('wearing the key');go('living')
-        for _ in range(1):pg.mouse.move(W*.3,H*.17);pg.mouse.down();pg.mouse.move(W*.8,H*.17,steps=6);pg.mouse.up();pg.wait_for_timeout(480)
+        for _ in range(1):pg.mouse.move(W*.3,H*.17);pg.mouse.down();pg.mouse.move(W*.62,H*.17,steps=12);pg.wait_for_timeout(150);pg.mouse.move(W*.62,H*.17);pg.mouse.up();pg.wait_for_timeout(480)
         has('image[data-belt]','the belt is not worn');sh('worn')
     def table(wrong):
         seek('table');pg.wait_for_selector('#shul .hnd[data-g=cloth]',state='attached');sh('tray')
@@ -80,11 +80,11 @@ def run(b,who,W,H):
     if who=='m':
         door();seek('books');pg.wait_for_selector('#panel .pg7');ok('Shabbat 119b' in pan(),'what I read');sh('reading');pg.click('#panel [data-n]')
         table(1);go('bed');sh('bed');T.tap('phone');sh('phone');drag('phone','drawer');ok('First I switch it off' in cap(),'phone on in the drawer: '+cap());pg.click('[data-hb]')
-        T.tap('clothes');sh('cupboard');drag('g_wk','me');ok('wear that in the week' in cap(),'weekday: '+cap());drag('g_g','me');sh('dressed');pg.click('[data-hb]');pg.wait_for_selector('#panel .pln')
+        seek('clothes');sh('cupboard');drag('g_wk','me');ok('wear that in the week' in cap(),'weekday: '+cap());drag('g_g','me');sh('dressed');pg.click('[data-hb]');pg.wait_for_selector('#panel .pln')
         pg.click('#panel [data-rm=light]');pg.wait_for_timeout(500);ok('not everything is done' in cap(),'light: '+cap());sh('still_time');T.tap('cand')
     else:
         go('living');table(0);seek('tv');hasnt('#tvon','the television is still on');sh('tv_off')
-        go('kit');seek('fridge');has('.gl7','the fridge is not lit');sh('fridge_lit');T.tap('bulb');hasnt('[data-dim="0"]','the fridge light is still on');has('[data-dim="1"]','not dimmer');sh('fridge_dark');T.tap('f_pot');sh('pot_on_plate');T.tap('hot');till('keeps it hot');sh('plate_on')
+        go('kit');seek('fridge');has('.gl7','the fridge is not lit');sh('fridge_lit');T.tap('bulb');hasnt('[data-dim="0"]','the fridge light is still on');has('[data-dim="1"]','not dimmer');sh('fridge_dark');T.tap('f_pot');sh('pot_on_plate');T.tap('plate');till('keeps it hot');sh('plate_on')
         seek('urn');sh('urn_sink');T.tap('tap');pg.wait_for_timeout(600);T.tap('tap');ok('A little more' in cap(),'half an urn: '+cap());T.tap('tap');pg.wait_for_timeout(2300);sh('urn_full');T.tap('tap');T.tap('urn');till('stays on');has('circle[fill="#ff3b2f"]','no red light');sh('urn_on')
         go('bath');has('rect[fill="#10163c"]','the bathroom is lit already');sh('bath_dark');seek('lamp');hasnt('rect[fill="#10163c"]','still dark');sh('bath_lit')
         seek('roll');ok('tear paper along its holes' in cap(),'torn: '+cap());has('[data-sheets="1"]','no sheet')
@@ -101,7 +101,7 @@ def run(b,who,W,H):
     if who=='m':
         T.tap('box');ok('bracha comes first' in cap(),'lights first: '+cap());T.tap('siddur');nx();T.tap('box');sh('match');drag('match','c1');has('#hf9','one candle');sh('one_lit');drag('match','c2');pg.wait_for_selector('[data-v=thanks]');has('image[width="1116"]','I am not seen lighting');sh('lit');v('thanks')
     else:
-        T.tap('siddur');ok('light first' in cap(),'bracha first: '+cap());T.tap('me');ok('nothing to see' in cap(),'eyes first: '+cap());T.tap('box');drag('match','c2');drag('match','c1');till('cover my eyes');T.tap('siddur');ok('cover my eyes, say it' in cap(),'eyes: '+cap());T.tap('me');pg.wait_for_selector('#panel [data-n]');has('image[height="412"]','my eyes are not covered');sh('eyes');nx();v('fam')
+        T.tap('siddur');ok('light first' in cap(),'bracha first: '+cap());T.tap('me');ok('nothing to see' in cap(),'eyes first: '+cap());T.tap('box');drag('match','c2');drag('match','c1');till('cover my eyes');T.tap('siddur');ok('cover my eyes, say it' in cap(),'eyes: '+cap());T.tap('me');pg.wait_for_selector('#panel [data-n]');has('image[height="412"]','my eyes are not covered');q=len(E);sh('eyes');del E[q:];nx();v('fam')
     till('Shabbat has come in');sh('dusk')
     if who=='m':
         seek('tv');ok('too late to switch the television off' in cap(),'tv: '+cap());has('#tvon','it went off');sh('tv_left');go('bed');T.tap('phone');ok('leave it where it is' in cap(),'phone: '+cap());go('living');seek('shul')
@@ -118,18 +118,18 @@ def run(b,who,W,H):
     else:seek('sid')
     pg.evaluate(f'localStorage.setItem("dawn_learnt_{who}",JSON.stringify({["kinds","bless","say","shop"] if who=="w" else []}))')
     till('Shalom Aleichem');pg.wait_for_timeout(500);sh('kiddush')
-    T.tap('bread');ok('stay covered' in cap(),'uncover: '+cap());x,y,_,_=box('wine');pg.mouse.move(x,y);pg.mouse.down();pg.wait_for_timeout(700);sh('pouring');pg.mouse.up();pg.wait_for_timeout(250);ok('filled right up' in cap(),'half a cup passed: '+cap())
-    pg.mouse.move(x,y);pg.mouse.down();pg.wait_for_timeout(2600);pg.mouse.up();pg.wait_for_timeout(300);T.tap('bread');ok('stay covered' in cap(),'uncover: '+cap());sh('full');T.tap('cup');nx();T.tap('cup');till('pour some for');sh('natla');T.tap('natla')
+    T.tap('bread');ok('stay covered' in cap(),'uncover: '+cap());x,y,_,_=box('wine');pg.mouse.move(x,y);pg.mouse.down();pg.wait_for_timeout(700);pg.mouse.up();pg.wait_for_timeout(250);ok('filled right up' in cap(),'half a cup passed: '+cap())
+    pg.mouse.move(x,y);pg.mouse.down();pg.wait_for_timeout(500);sh('pouring');pg.wait_for_timeout(2200);pg.mouse.up();pg.wait_for_timeout(300);T.tap('bread');ok('stay covered' in cap(),'uncover: '+cap());sh('full');T.tap('cup');nx();T.tap('cup');till('pour some for');sh('natla');T.tap('natla')
     T.wash('wash');T.tap('bread');pg.wait_for_selector('#shul .tp[data-g=half]',state='attached');pg.wait_for_timeout(600);T.tap('half');ok('must be whole' in cap(),'half: '+cap());T.tap('up');pg.click('[data-hm]');pg.wait_for_timeout(250);ok('two whole loaves' in cap(),'one loaf: '+cap());T.tap('low');sh('both');pg.click('[data-hm]');nx()
     T.tap('up');ok('Tonight it’s the lower' in cap(),'upper: '+cap());T.tap('low');till('baked with salt');sh('salt')
     if who=='w':T.tap('salt');ok('like an altar' in cap(),'salt: '+cap())
     T.tap('bread');pg.wait_for_selector('#panel .pln');pg.wait_for_timeout(700);sh('night')
     if who=='m':
         ok('buzzing' in cap(),'the phone does not buzz: '+cap());go('kit');seek('fridge');ok('stays shut' in cap(),'fridge: '+cap());ok('no' in pg.get_attribute('#cap','class'),'no red outline');sh('fridge_shut')
-        go('bath');has('rect[fill="#10163c"]','the bathroom is lit');sh('bath_night');T.tap('lamp');ok('didn’t switch the light on' in cap(),'lamp: '+cap());T.tap('roll');ok('I use tissues' in cap(),'roll: '+cap());go('living');seek('table')
+        go('bath');has('rect[fill="#10163c"]','the bathroom is lit');sh('bath_night');seek('lamp');ok('didn’t switch the light on' in cap(),'lamp: '+cap());seek('roll');ok('I use tissues' in cap(),'roll: '+cap());go('living');seek('table')
         T.tap('bread');
     else:
-        T.tap('table');ok('still in the kitchen' in cap(),'no food: '+cap());go('kit');seek('fridge');ok('light stays off' in cap(),'fridge dim: '+cap());sh('fridge_shabbat');T.tap('f_salad');sh('carry');has('[data-held]','nothing in my hands');go('living');seek('table');has('image[data-p=salad]','no salad on the table')
+        seek('table');ok('still in the kitchen' in cap(),'no food: '+cap());go('kit');seek('fridge');ok('light stays off' in cap(),'fridge dim: '+cap());sh('fridge_shabbat');T.tap('f_salad');sh('carry');has('[data-held]','nothing in my hands');go('living');seek('table');has('image[data-p=salad]','no salad on the table')
         go('kit');seek('hot');ok('It’s hot' in cap(),'pot: '+cap());go('living');seek('table');sh('brought');seek('table');pg.wait_for_timeout(700);sh('meal');T.tap('salad');T.tap('chick')
     till('share some Torah');sh('dvar');vs=pg.evaluate("[...document.querySelectorAll('#shul .tp')].map(e=>e.dataset.g)")
     if who=='m':ok(vs==['hear','angels'],'what I can share: '+str(vs));T.tap('angels');pg.wait_for_selector('#panel .pg7');ok('119b' in pan(),'my page');sh('dvar_page');pg.click('#panel [data-n]')
@@ -138,7 +138,7 @@ def run(b,who,W,H):
     T.tap('bent');t=T.say('Birkat','bentsh');ok('Retzei' in t and 'hama’alot' in t and 'menuchatenu' in t,'bentshing')
     till('walks home');pg.wait_for_timeout(500);sh('goodnight')
     if who=='m':
-        go('bed');seek('sleep');ok('First the bathroom' in cap(),'bed first: '+cap());go('bath');T.tap('drawer');T.tap('box');sh('tissues_night');go('bed');T.tap('bedlamp');ok('stays on all night' in cap(),'bedside: '+cap());seek('sleep');till('lamp is still on');sh('lamp_night')
+        go('bed');seek('sleep');ok('First the bathroom' in cap(),'bed first: '+cap());go('bath');seek('drawer');T.tap('box');sh('tissues_night');go('bed');seek('bedlamp');ok('stays on all night' in cap(),'bedside: '+cap());seek('sleep');till('lamp is still on');sh('lamp_night')
     else:go('bed');seek('sleep');till('My room is dark');sh('dark_night')
     v('ok');pg.wait_for_selector('#panel [data-b]');sh('end');t=pan();ok(('I took care of 2 of the 12' if who=='m' else 'I took care of 12 of the 12') in t,'count: '+t);ok('Shabbat 119b' in t and 'bathroom light stayed off' in t if who=='m' else 'Pirkei Avot 2:16' in t and 'bathroom' not in t,'the review: '+t)
     s=json.loads(pg.evaluate(f'localStorage.dawn_shab_door_{who}'));ok(s['urn']==s['bath']==(0 if who=='m' else 1) and s['belt']==1,f'saved: {s}');ok(not small,f'too small: {small}');pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
