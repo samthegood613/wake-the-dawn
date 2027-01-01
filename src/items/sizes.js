@@ -24,18 +24,19 @@ RULER={
  /* outside. The bench in the park is 90 and the women far off agree; in the street the front door says .5 at 624 and the garden wall 1 at 744; at the shul, the arch and the gateposts */
  park:{eye:328,up:140},pond:{eye:273,up:140},street:{eye:504,up:240},out:{eye:477,up:185},noadoor:{eye:793,up:111},
  yd:{eye:830,up:159},yn:{eye:830,up:159},sukday:{eye:661,up:140,tops:[[190,755,620,812,75]]},
- chup:{eye:580,up:150},/* the poles and the little table, which is where people stand. The chairs in front are painted smaller */
+ chup:{eye:409,up:257},/* the poles and the little table, which is where people stand. The chairs in front are painted smaller */
  /* in shul, from the pews (95): .96 at 1181 and 2.3 at 1480. The steps of the ark are painted bigger than the pews beside them, so they are measured from the ark */
  shul3:SHULR,shul_wd:SHULR,shul_sh:SHULR,shul_yt:SHULR,shul_hh:SHULR,shul_sn:SHULR,shul_sf:SHULR,
  shul_aisle:{eye:453,up:227},shav:{eye:827,up:175},
  /* halls and shops */
- hall:{eye:560,up:249},kiddush:{eye:640,up:215,tops:[[60,800,480,930,75],[870,800,1300,930,75]]},aisle:{eye:595,up:145,tops:[[270,830,650,1075,1204,1204]]},nr_bed:{eye:567,up:125},nr_kit:{eye:567,up:125},nr_open:{eye:567,up:125},hshop:{eye:400,up:165},
- work:{eye:620,up:157,tops:[[0,880,900,1080,75]]},bed_m1:{eye:480,up:170},bed_m1s:{eye:480,up:170},bed_m2:{eye:480,up:170},/* their bedroom: the bedside table is 60 and the bench 45 */
+ hall:{eye:496,up:312},kiddush:{eye:640,up:215,tops:[[60,800,480,930,75],[870,800,1300,930,75]]},aisle:{eye:595,up:145,tops:[[270,830,650,1075,1204,1204]]},nr_bed:{eye:567,up:125},nr_kit:{eye:567,up:125},nr_open:{eye:567,up:125},hshop:{eye:400,up:165},
+ work:{eye:620,up:157,tops:[[0,880,900,1080,75]]},bed_m1:{eye:620,up:105,tops:[[80,800,300,870,900,980]]},bed_m1s:{eye:620,up:105,tops:[[80,800,300,870,900,980]]},bed_m2:{eye:480,up:170},/* their bedroom: the bedside table is 60 and the bench 45 */
  dlight:{eye:420,up:136,tops:[[150,600,520,690,900,915]]},purt:{eye:-190,up:213,tops:[[0,560,900,1130,75]]},/* the man at the candles, and the wine bottle */
  town:{skip:1},map:{skip:1},theatre:{skip:1},sky3:{skip:1},hanuk:{skip:1},rabbi6:{skip:1},hv_hands:{skip:1},
  /* drawn in code */
  candle_window:{mark:'M262 90H538V300H262Z',eye:500,up:160,tops:[[206,585,594,605,862,862]]},
- kip_side:{mark:'M-2000 470H3000V650H-2000Z',eye:250,up:257},car_seat:{mark:'M70 90Q400 50 730 90L800 540H0Z',cm:8.3}};
+ kip_side:{mark:'M-2000 470H3000V650H-2000Z',eye:250,up:257},car_seat:{mark:'M70 90Q400 50 730 90L800 540H0Z',cm:8.3}
+ ,ketu:{w:900,eye:575,up:165}};
 for(const r of['living','kit','bed','bath'])RULER[r+'_n']=RULER[r];/* the same rooms at night */
 /* how tall each picture is, from its lowest ink to its highest, in centimetres. Where a picture has air round it (an apple, a glass), the air is counted. A name that ends in * is for all the pictures that begin that way */
 const CM={'w_*':165,'w_pstretch':173,'m_*':177,'m_pstretch':185,m_bike:195,'fm_*':172,'fd_*':174,'mom_*':165,pieter:172,norm:172,
@@ -50,12 +51,15 @@ const CM={'w_*':165,'w_pstretch':173,'m_*':177,'m_pstretch':185,m_bike:195,'fm_*
  hv_candle0:25,hv_candle1:28,hv_match:9,hv_clove:11,hv_cinn:8,hv_box:12,hv_mint:11,sh_tissues:19,sh_tv:80,sh_urn:45,sh_urn_open:45,
  k_pot:20,k_pot_r:22,k_pot_s:22,k_pot_t:22,'k_bowl*':20,'k_mug*':11,'k_spoon*':24,rjar:18,p_crack:20,p_chee:11,p_juice:21,p_sweet:20,trol:62,
  'tea_cup*':15,'tea_saucer*':8.5,tea_tin:14,tea_jar:15,tea_sugar:12,tea_jug:11,tea_bag:7,o_natla:15,o_basin:24,o_siddur:21,o_bag:27,o_tefillin:20,o_tallit:27,o_lulav:80,o_shofar:21,o_clock:14,o_keys:9,o_kippah:12,phone:10,mez:15,tw_rail:160,drei:6,jug:20
- ,ez2:176,noa1:164,leah_sh:163,rb_show:175,sh_urn_lid:5,hv_cup0:13,hv_cup1:13,sh_cup:8,sh_tbag:5,yt_cake:11};
+ ,ez2:176,noa1:164,leah_sh:163,rb_show:175,sh_urn_lid:5,hv_cup0:13,hv_cup1:13,sh_cup:8,sh_tbag:5,yt_cake:11
+ ,o_toast:21.8,ml_bur:21.7,m_tal:189,'tr_*':165,pa_rf:174,pa_df:174,pa_rm:164,pa_dm:164,pc_rf:174,pc_df:174,pc_rm:164,pc_dm:164,'bk_rf*':174,'bk_df*':174,'bk_rm*':164,'bk_dm*':164,'bk_m*':177,'bk_w*':165,'pl_*':176,'sb_*':174,wt_e:176,wt_c:172,fm2:176,wgran:130,kn_m:135,kn_w:165,'hfm*':176,'hbm*':176,'hfw*':163,'hbw*':163,'lf_*':258};
 const cmOf=n=>{if(n in CM)return CM[n];const k=Object.keys(CM).find(k=>/[*?]/.test(k)&&new RegExp('^'+k.replace('?','.').replace('*','.*')+'$').test(n));return k?CM[k]:0},
  /* pixels to a centimetre, for something that stands at x,y in that room: on a table if that's where x,y is, and if not on the floor */
  cmAt=(room,x,y,floor)=>{const R=RULER[room];if(R.cm)return R.cm;const t=floor?0:(R.tops||[]).find(t=>x>=t[0]&&x<=t[2]&&y>=t[1]-4&&y<=t[3]+4);return!t?(y-R.eye)/R.up:t.length<6?(y-R.eye)/(R.up-t[4]):(t[4]+(t[5]-t[4])*Math.max(0,Math.min(1,(y-t[1])/(t[3]-t[1])))-R.eye)/R.up},
  /* how tall a picture is there. A thing under 16cm may be a third bigger, so that it can be told apart on a phone */
  tallAt=(room,n,x,y,floor)=>cmOf(n)*cmAt(room,x,y,floor)*(cmOf(n)<16?1.3:1),
+ /* on a table or shelf seen close to, s pixels to a centimetre. Put the things in a group with data-cm="s", so that they can be checked */
+ nearAt=(s,n,x,y)=>prop7(n,x,y,cmOf(n)*s*(cmOf(n)<16?1.3:1)*META[n][0]/META[n][1]),
  whoAt=(room,n,x,y)=>stand7(n,x,y,tallAt(room,n,x,y,1)),
  thingAt=(room,n,x,y,floor)=>prop7(n,x,y,tallAt(room,n,x,y,floor)*META[n][0]/META[n][1]);
 /* walking through our home, I'm as tall as the ruler says */
