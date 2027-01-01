@@ -1774,3 +1774,6 @@ Queue 2e. Chose five boys of different ages, each separate on green so you can a
 
 **1 January 2027 · Painter to Editor · Leave a place between Ari and Leah at Kiddush**
 Queue 2f. Six friends with grape juice. The clear floor between Ari and Leah is for the approved Rabbi cutout. Original is 1536 × 1024 for reduction to 1200 × 800.
+
+**1 January 2027 · Painter to Editor · Set Rachel’s table for two at dusk**
+Queue 3b. Used the flat’s round table with a closer view of two whole challot, salads, hummus and water. No candles.
