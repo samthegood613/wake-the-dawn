@@ -7,5 +7,5 @@ OPENS.desk={w:'Someone wants to buy my old desk, and the bottom drawer sticks. I
 LATE[2].push('desk');
 ASKS.desk={n:'Thandi',av:['T','#7a6a2f','desk'],m:'Hello! I saw your desk for sale. Is it in good condition? I’m in Muizenberg, and I can collect it this afternoon.',
  s:[{say:1,th:'The bottom drawer sticks, and in my photo it’s shut. What shall I say?',o:[['Yes, it’s in perfect condition',0,'I had to lift the bottom drawer again this morning. “Perfect” gives her the wrong impression.'],['Yes, and I’ve taken R100 off',0,'I know why I’ve dropped the price. She still doesn’t know about the drawer.'],['Yes, but the bottom drawer sticks. I have to lift it to open it.','Thank you for telling me before I drove over! It’s for my daughter, and she needs drawers that open easily. I’ll leave it, thank you.']]}],
- end:'She didn’t buy it, and that’s all right. She knows what she’d have been getting. I’ve added the drawer to my advert.'};
+ get end(){return'She didn’t buy it, and that’s all right. She knows what she’d have been getting. I’ve added the drawer to my advert.'}};/* no pin yet: there's no real choice here until a wrong answer can stand. pinNow('honest') in badges.js */
 TAKES.desk=2;STEPN.desk='telling a buyer about the sticking drawer';

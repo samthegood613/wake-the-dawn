@@ -1,7 +1,7 @@
 """The seder, played with the hands. hands(): what both nights need. seder(): the first night, as a guest at Ezra's, used by play_seder.py and play_chagim.py. play_second_seder.py has the second night"""
 from types import SimpleNamespace
 from taps import make
-def hands(pg,E,sh,who):
+def hands(pg,E,sh,who,at=None):# at(m): play_resume.py leaves and comes back at the step called m
     K=make(pg,E,sh);cap=lambda:pg.inner_text('#cap');pan=lambda:pg.inner_text('#panel')
     def ok(x,m):
         if not x:E.append(m);print('  WRONG',m)
@@ -14,6 +14,7 @@ def hands(pg,E,sh,who):
     def has(t,m):
         try:pg.wait_for_function("t=>document.querySelector('#cap').innerText.includes(t)",arg=t,timeout=12000)
         except Exception:ok(0,f'{m}: {cap()} {pan()}')
+        if at:at(m)
     def put(*k):
         for x in k:K.tap(x)
     def no(t,*k):# a mistake: a reason with a red outline, and another try
@@ -44,14 +45,14 @@ def hands(pg,E,sh,who):
             if i==9:sh('plagues')
             put('w')
     return SimpleNamespace(K=K,cap=cap,pan=pan,ok=ok,v=v,bar=bar,am=am,has=has,put=put,no=no,drag=drag,wash=wash,drink=drink,say1=say1,drops=drops)
-def seder(pg,E,sh,who):
-    h=hands(pg,E,sh,who);K,cap,pan,ok,v,bar,am,has,put,no,drag,drink,say1=h.K,h.cap,h.pan,h.ok,h.v,h.bar,h.am,h.has,h.put,h.no,h.drag,h.drink,h.say1
+def seder(pg,E,sh,who,at=None):
+    h=hands(pg,E,sh,who,at);K,cap,pan,ok,v,bar,am,has,put,no,drag,drink,say1=h.K,h.cap,h.pan,h.ok,h.v,h.bar,h.am,h.has,h.put,h.no,h.drag,h.drink,h.say1
     # Ezra's message, and mine to Noa, who asks me back for the second night
     has('three weeks','start');sh('invited');put('phone');say1(0);say1(1,0);say1(1,0);pg.wait_for_timeout(1700);pg.click('#panel [data-r=x]');say1(1,0);pg.wait_for_timeout(1700);ok('on the second' in pan(),'the second night: '+pan());sh('invite');say1(0);pg.wait_for_timeout(1700);pg.click('#panel [data-r=x]')
     has('at Ezra’s home','arrived');sh('door_welcome');put('mum');has('flowers','mother');put('ezra');bar()
     has('this is','introduced');sh('introduced');v('ok')
     has('my place','my place')
-    for k,t in(('egg','festival'),('karpas','celery'),('zeroa','Pesach offering'),('maror','horseradish'),('charoset','mortar'),('chaz','Lettuce')):put(k);has(t,k)
+    for k,t in(('egg','festival'),('karpas','celery'),('zeroa','Pesach offering'),('maror','horseradish'),('charoset','mortar'),('chaz','Lettuce')):put(k);has(t,'plate '+k)
     put('matz');has('under their cover','matzot');sh('plate_names');put('book')
     # 1. Kadesh
     has('says Kiddush','kadesh');put('cup');has('Savri maranan','savri');sh('savri');v('ok');ok('hagefen' in K.say('Kiddush'),'kiddush says hagafen');has('cushion on my left','cushion');drink('cup1',1)

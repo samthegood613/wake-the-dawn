@@ -93,7 +93,7 @@ const lostWords=k=>/s$/.test(L_THINGS[k].my)?[['You can collect them from me','c
 const lostShown=()=>lostOn()&&['called','done'].includes(lostU().st),lostNew=()=>lostOn()&&lostU().st==='called';
 const lostLast=()=>{const u=lostU();return u.st==='done'?L_THINGS[u.k][u.how]:lostChat()[1]};
 function lostThread({show,wire,av,bub,typing}){const u=lostU(),q=L_THINGS[u.k],W=lostWords(u.k),done=u.st==='done';
- show(`<div class="app th"><div class="phd"><button data-bk aria-label="Back to messages">‹</button>${av('lost')}<b>${q.who}</b></div><div class="ms1"><small class="dy">Today</small>${bub(lostChat()[1])}${done?bub(W.find(w=>w[1]===u.how)[0],1)+`<div id="rp">${bub(q[u.how])}</div>`:''}</div>${done?'':`<div class="rs"><small>How shall I get ${/s$/.test(q.my)?'them':'it'} back to ${q.who}?</small>${W.map(w=>`<button data-l="${w[1]}">${w[0]}</button>`).join('')}</div>`}</div>`,1);wire();const m=$('#panel .ms1');m.scrollTop=9999;
+ show(`<div class="app th"><div class="phd"><button data-bk aria-label="Back to messages">‹</button>${av('lost')}<b>${q.who}</b></div><div class="ms1"><small class="dy">Today</small>${bub(lostChat()[1])}${done?bub(W.find(w=>w[1]===u.how)[0],1)+`<div id="rp">${bub(q[u.how])}</div>${pinNow('aveidah')}`:''}</div>${done?'':`<div class="rs"><small>How shall I get ${/s$/.test(q.my)?'them':'it'} back to ${q.who}?</small>${W.map(w=>`<button data-l="${w[1]}">${w[0]}</button>`).join('')}</div>`}</div>`,1);wire();const m=$('#panel .ms1');m.scrollTop=9999;
  on('[data-l]',b=>{const how=b.dataset.l;lostPut({...u,st:'done',how});S.t+=1;save();A.tone(880,.12,.08);lostThread({show,wire,av,bub,typing});typing($('#rp'),q[how])})}
 
 /* ----- the gentle notes: take it to shul, or read what's arrived ----- */

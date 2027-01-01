@@ -114,7 +114,7 @@ def run(b,who,W,H,how):
     if how[0]=='gate':till(f'{pal}’s sukkah');sh('friend');tap('up')
     else:till('Chag sameach');sh('night');tap('go');till('Leah and Josh');sh('friends');tap('up')
     def order():till('two more brachot');tap('shehe');has('Leishev comes first','order');tap('leish')
-    t=T.kiddush('kiddush',order);ok('Chag haSukkot' in t,'Kiddush of the day: '+t);ok(0<t.find('leishev basukkah')<t.find('shehecheyanu'),'Leishev comes before Shehecheyanu: '+t[-500:])
+    t=T.kiddush('kiddush',order,by='Josh' if who=='w' else None);ok('Chag haSukkot' in t,'Kiddush of the day: '+t);ok(0<t.find('leishev basukkah')<t.find('shehecheyanu'),'Leishev comes before Shehecheyanu: '+t[-500:])
     till('How much');tap('crumb');has('size of an olive','crumb');tap('olive')
     t=T.meal(dict(bread='challot',food=['soup','chick'],day=['yt'],men=1 if who=='w' else 2),who,'meal');ok('Chag haSukkot' in t,'Ya’aleh veYavo for Sukkot: '+t[-400:])
     till('still hungry');sh('apple');tap('apple');has('stays on its string','apple')
