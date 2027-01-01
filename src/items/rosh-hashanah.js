@@ -60,7 +60,7 @@ function rosh(){const my=++run,gone=()=>my!==run;let tash=0;(async()=>{
  const NB=W?[150,1190,110,190]:[800,1190,110,190],stand=(tp='')=>{shulStand('hh');const sv=$('#shul svg');sv.insertAdjacentHTML('afterbegin','<path d="M0 1534H1024V2300H0Z" fill="#b9793f"/>');sv.insertAdjacentHTML('beforeend','<g id="hush"/><g id="tp7"></g>');
   const fit=shulFit;
   shulFit=()=>{fit();const st=sv.style,k=parseFloat(st.width)/1024,l=-parseFloat(st.left)/k,t=-parseFloat(st.top)/k,low=t+(vh-96)/k,hw=vw/k,u=Math.min(1,vw/k/560),mx=W?l+112*u:l+hw-112*u;st.overflow='visible';
-   put('tp7',(tp.includes('b')?`<g class="tp" data-g="sid" tabindex="0" role="button" aria-label="My machzor"><g transform="translate(${mx} ${low}) scale(${u})"><ellipse cy="-6" rx="100" ry="16" fill="#2a1408" opacity=".3"/>${pic('o_siddur',-96,-190,192,185)}<circle cy="-96" r="13" fill="#fff" stroke="#3a2417" stroke-width="3"/></g></g>`:'')
+   put('tp7',(tp.includes('b')?`<g class="tp" data-g="sid" tabindex="0" role="button" aria-label="My machzor"><g transform="translate(${mx} ${low}) scale(${u})"><ellipse cy="-6" rx="100" ry="16" fill="#2a1408" opacity=".3"/><g data-near="1">${pic('o_siddur',-96,-190,192,185)}</g><circle cy="-96" r="13" fill="#fff" stroke="#3a2417" stroke-width="3"/></g></g>`:'')
     +(tp.includes('h')?TP('him',452,810,120,230,'The front, where one person will blow for all of us'):'')+(tp.includes('n')?TP('nb',...NB,(W?'The woman':'The man')+' beside me'):''))};shulFit()};
  stand('bh');A.cloth();
  await until('rosh','One person blows for all of us, and says the brachot first. I listen to him.','',[],'him',{sid:'He says them for all of us. I don’t read them with him. I listen to every word, and answer Amen.'});if(gone())return;
