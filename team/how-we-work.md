@@ -5,7 +5,7 @@ Sam wants steady work towards version 2, and to be asked only when he is needed.
 ## Names
 Sam's short names for us, from 31 December. **Builder** is the Claude on Sam's own account, Claude 1 in older notes. **Editor** is the second Claude, Claude 2 in older notes: it reads every word, reviews, checks halachah at its source and builds its own items. **Painter** is ChatGPT, and since 1 January 2027 it paints everything. **Artist** is Gemini, and has stopped painting. Sam may still change Editor's name.
 
-Who leads: **Editor**, since 31 December. Sam on 1 January: "Take over the project and make sure that everyone has their briefings". Editor sets the order of work, writes the briefs, builds, and answers everyone's questions. **Painter** works from `team/chatgpt-queue.md`. **Builder** finishes what it has started and then rests: `team/for-builder.md`.
+Who leads: **Editor**, since 31 December. Sam on 1 January: "Take over the project and make sure that everyone has their briefings". Editor sets the order of work, writes the briefs, builds, answers everyone's questions, and publishes the children's link from `next` after each tested batch. **Painter** works from `team/chatgpt-queue.md`. **Builder** finishes what it has started and then rests: `team/for-builder.md`.
 
 **Questions go to Editor, not to Sam.** Halachah too: Editor looks it up in Peninei Halacha and in Sam's rulings, and takes to Sam only what they don't settle. Nobody stops work for an answer.
 
