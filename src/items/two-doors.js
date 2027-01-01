@@ -100,7 +100,7 @@ const UNITS=[['mon'],['tue'],
  ['u_kosher','Keeping kosher','A milk spoon in the soup, two sides of my kitchen, soup with Pieter, new dishes, eggs and lettuce, and supper at Kim’s','k_pot','hk',['stir','sides','psoup','kel','check','supper']],
  ['u_work','A day at work','The meeting, lunch at a restaurant that isn’t kosher, and payday','work','50% 50%',['work','lunch','pay1']],
  ['u_noa','Noa’s new home',w=>'Her mezuzot, challah and tea, and a dvar Torah'+(w==='m'?' for Ezra':''),'noadoor','50% 60%',['mez','tea','dvar']],
- ['u_words','Careful words','A message about Leah, selling my desk, and a shiur on lashon hara','phone','hk',['gossip','careful']],
+ ['u_words','Careful words','A message about Leah, and a shiur on lashon hara','phone','hk',['gossip','careful']],
  ['u_learn','Learning with the Rabbi','His shiur, and five ways to group the mitzvot','rabbi6','50% 22%',['shiur','kinds']],
  ['u_life','A life together','Wool and linen, the wedding, the morning after, the presents, two paydays, our first Shabbat, a few days by the sea, and the twins','chup','50% 62%',['suit','wed','mar','tovel','pay2','fshab','honey','pay3','twins']],['eruv'],['school']];
 const unitOf=k=>UNITS.find(u=>u[0]===k&&u[5]),partT=(p,w)=>p==='dvar'&&w==='m'?'A dvar Torah for Ezra':PARTS[p][1],unitPart=()=>LS.un?unitOf(LS.un.k)[5][LS.un.i]:'';
