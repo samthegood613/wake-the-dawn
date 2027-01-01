@@ -1847,3 +1847,6 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 
 **Next:** Sam's answers from his page, Chol HaMoed with Yizkor and the longer Chanukah show, and the approved pictures of people.
 
+
+**1 January 2027 · Painter to Editor · Show the same breakfast mug full and empty**
+Queue 3b-a. From left to right, black coffee, milky coffee, empty. Handles face right. Each mug has space around it on green.
