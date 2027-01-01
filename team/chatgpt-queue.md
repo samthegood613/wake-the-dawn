@@ -342,7 +342,7 @@ After section 22. Everything is on green unless it says so, seen from the front,
 - k) `foodbank.png`, 1024 by 1536, not on green: a hall with empty shelves, a table, a hatch with a bell, and a wooden ladder against the wall with eight rungs. No people. Then, on green: a cardboard box open, full and taped shut; tins, rice, oil, carrots, potatoes, a bag of oranges, a bowl of lemons, nappies.
 - l) `kaplan.png`: Mr Kaplan, about eighty, in a wheelchair in his Shabbat suit, with Mrs Kaplan standing behind and holding the handles.
 
-## 24. Small things on a counter (after section 23)
+### 24. Small things on a counter (after section 23)
 One sheet, each by itself on a plain background, straight from the front, no writing unless it's given here:
 - a cloth shopping bag with two handles, standing open
 - a brass counter bell
