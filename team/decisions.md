@@ -630,3 +630,15 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 
 ## One page for what waits on him · 1 January 2027
 - Sam: "When you have questions waiting on me put them into some kind of approval file that you can link to so they don't get lost".
+
+## Answers on the page · 1 January 2027, morning
+- Pictures of people. "Yes, use it": the weekday shul, the full shul of Rosh Hashanah, the kiddush hall, Rachel at the candles.
+- Friday night in shul: "More light, from lights not windows."
+- Shabbat morning in shul: "If its Amida we should be standing".
+- The third meal in shul: "Layout is a little like the last supper. Have the Rabbi in it and change the picture balance".
+- The shiur with friends round the table: "Books are sideways, Rabbi is wrong here, looks plonked in and not part of the picture".
+- Shabbat Mincha, whether the chazan wears a tallit: "Yes, the chazan".
+- Tefillin on Chol HaMoed Sukkot in shul: "Half with half without and we explain it's dependent on custom and give Daniel the option".
+- The tea bag in the third cup: "After the water".
+- Lifting the bag out with a spoon on to a saucer: "It's right".
+- Instant coffee straight from the urn: "Keep the second cup". "Some do it".
