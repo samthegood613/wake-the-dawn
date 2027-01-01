@@ -40,7 +40,7 @@ def run(b,who,w,h):
     pg.locator('.hs[data-h=fridge]').dispatch_event('click');pg.wait_for_selector('#shul .tp[data-g=f_juice]',state='attached',timeout=20000);pg.wait_for_timeout(500);ok(not pg.query_selector('#shul .tp[data-g=f_yog]'),'yoghurt twice');sh('more');g('shut');pg.wait_for_timeout(500);ok(home(),'the door does not close the fridge')
     # Noa: the car, the doorway, the photo
     begin(1,2300,chat={'friend':0});pg.wait_for_timeout(400);pg.click('#nxt [data-go1]');g('to');pg.wait_for_timeout(1500);sh('drive')
-    v('ok');sh('noa');v('a');v('ok');sh('side');g('r');sh('high');g('b');clear('lean','#shul #mz image');sh('lean');v('-22');v('ok');v('ok')
+    v('ok');sh('noa');g('scroll');pg.wait_for_selector('#shul [data-g=l]',state='attached',timeout=12000);pg.wait_for_timeout(600);sh('side');g('r');sh('high');g('b');g('turn');g('turn');clear('lean','#shul #mz image');sh('lean');g('fix');v('ok')
     pg.wait_for_selector('#panel .btn');[(pg.locator('#panel .btn:not(.alt)').first.dispatch_event('click'),pg.wait_for_timeout(350)) for _ in range(6) if 'Tap with' not in pan()]
     pg.wait_for_selector('#panel [data-v=ok]');clear('hammer','#shul #mz image');sh('hammer')
     for i in range(4):v('ok');pg.wait_for_timeout(700)
