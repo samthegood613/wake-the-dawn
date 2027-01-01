@@ -197,6 +197,8 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 `src/items/eruv-days.js`: the walk to five places, the matzot, the Friday message, the pram, and a Friday with a wire down. `honour('eruv')` asks me to lift the matzot. `pullEr8()` is something I guide with a finger all the way, with a tap that does the same.
 
 ## Payday (1 January)
-- `src/items/payday.js`: `pay1` after the work lunch and after the two days, `pay2` after the morning after the wedding, `pay3` after the days by the sea. The last has a loan to pay back first.
-- For other chapters: `gave(k)`, `honour(k)`, `sold(k)`, `treat(k)`, `noCoffee()`. `PAYAT` says how many paydays come before a chapter; a chapter after the wedding needs its entry there.
+- `src/items/payday.js`: six paydays. `pay1` after the two days, `pay1b` after Purim, `pay1c` after Shavuot, `pay1d` before Rosh Hashanah, `pay2` after the morning after the wedding, `pay3` after the days by the sea. From the second on I can give "The same as last month" in one tap. The last has a loan to pay back first.
+- Savings, counted in shares of half a pile: nothing given saves 3, half a tenth 2, a tenth 1, 15% none, and a fifth is one short, so something has to go. They go into the envelope "For later". `savedTo(n)` works them out from the record each time; nothing keeps a running total. `PRICE` has what things cost: phone 1, coffee machine 2, guitar 2, car 6.
+- For other chapters: `gave(k)`, `honour(k)`, `sold(k)`, `treat(k)`, `noCoffee()`. `PAYAT` says how many paydays come before a chapter; every chapter needs its entry there.
 - The living room and the flat draw what is new or gone (`flatPd`, `homePd`). With no television the puppet shows are on my phone, and Friday has one job less. Without coffee there's cold water before shul.
+- The coffee machine (`treat('coffee')`, `machineComes`, `kitPd`): in the catalogue, on the counter in every kitchen, and it makes the morning's coffee. It stays dry and its jug is toivelled. It can be sold for two months of giving more.

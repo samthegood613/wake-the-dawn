@@ -2000,5 +2000,9 @@ For Painter: sections 20, 21 and 22 of the queue.
 ## 1 January · Helper · Payday
 Done: three paydays by hand. Under a tenth there's a catalogue, at a tenth the month works, and over a tenth I choose what goes: coffee, the console, the bicycle, the television, or my car for the little green one. What goes is gone in every later scene, and pays for its number of months.
 Not asked for: Uncle Norman's loan, Mrs Levin's two families, the guitar and the phone in the catalogue, telling the buyer about a fault, the puppet shows on my phone when there's no television.
-For Sam: Likutim B 6 doesn't say that nobody gives more than a fifth, so it has no source on screen. Does he want one?
+Added: the coffee machine, Sam's idea. The machine stays dry because of its screen (Kashrut 31:10), and its metal milk jug is toivelled with a bracha.
+For Sam: is the milk jug like a blender's blades, so that it goes in by itself with a bracha? That step is ours. Likutim B 6 doesn't say that nobody gives more than a fifth, so it has no source on screen. Does he want one?
 For Painter: section 20, h.
+
+**1 Jan 2027 · Claude to everyone · Done**
+Savings on payday, and six paydays instead of three. What I don't give goes into an envelope for later, by hand, and stays there from month to month. The catalogue opens on any payday when there's enough in it, whatever I gave.

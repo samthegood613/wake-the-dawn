@@ -2,9 +2,12 @@
    Sam, 1 January 2027: "allocate your tzedaka budget between different options that come your way, like the food bank kind of thing that we had already, a local Jewish
    school, the Eruv … You can give up to 20%. If you give less than 10% … you're able to buy more stuff. You're able to upgrade your car." And then: "You say this is more than what
    I budgeted for, I'm going to have to give up on something. What should it be?" Coffee: "every morning before you go to shul you can only have cold water", until a month at
-   a tenth. The console pays for a month, the bicycle and the television for two, and "if you downgrade your car, then you've got the option of bigger tzedakah for the whole rest of
+   less than a fifth. The console pays for a month, the bicycle and the television for two, and "if you downgrade your car, then you've got the option of bigger tzedakah for the whole rest of
    the game". The design is team/designs/giving-eruv-school.md, sections 1, 7 and 8.
-   It comes three times: pay1 after Tuesday at work, pay2 when we've just been married, pay3 after the days by the sea. The other two are decided together.
+   And savings, 1 January 2027: "Every month you've got a bit of a savings account … If you give 15%, you're not saving anything. If you give 20%, you've got to give something up. If you
+   give 10%, you're still saving a little bit. And if you give 5 or 0%, then you're saving a lot more, and you can buy your stuff 3 times quicker." The prices are Editor's (section "Savings").
+   It comes six times: pay1 after Tuesday at work; pay1b after Purim, pay1c after Shavuot and pay1d before Rosh Hashanah, which can be done in one tap; pay2 when we've just been married; pay3
+   after the days by the sea. The last two are decided together. Everything is counted in shares: half a pile of notes, a twentieth of the month. 8½ piles are for the month, and 3 shares are mine to give or to keep.
    Peninei Halacha, Likutim B, chapter 6, in Hebrew (https://ph.yhb.org.il/08-06-07/):
    6:5  "יש להקדים הנצרך למזון על פני הנצרך ללבוש, ואת הנצרך ללבוש על פני הנצרך לרהיטים … עניי עירך קודמים לעניי עיר אחרת"
    6:7  "מצווה מן המובחר לתת חמישית מהרווחים לצדקה, ומידה בינונית לתת מעשר מן הרווחים, והנותן פחות, מקיים את מצוות הצדקה כמידת עין רעה".
@@ -22,24 +25,30 @@
      noCoffee()       1 in a month without coffee
      treat('car')     1 if I've bought it: 'car', 'phone', 'guit' or 'coffee' (the machine on the kitchen counter)
    A chapter shows the flat as it was at that time of the story: what goes on the second payday is still there on Purim. PAYAT says how many paydays have been before a chapter.
-   The others of the year come after the first. A new chapter that comes after the wedding adds its line there.
+   A new chapter adds its line there.
    Kept in dawn_gave_<who>, dawn_sold_<who> and dawn_treat_<who>, by the number of the payday, so playing one again only changes that one */
-const PAYN={pay1:1,pay2:2,pay3:3},PAYAT={pay1:0,tovel:1,pay2:1,fshab:2,honey:2,pay3:2,twins:3,eruv:3,school:3,bank:3},
+const PAYN={pay1:1,pay1b:2,pay1c:3,pay1d:4,pay2:5,pay3:6},
+ PAYAT={pay1:0,bank:1,shab:1,shday:1,purim:1,pay1b:1,prep:2,cham:2,seder:2,seder2:2,omer:2,shav:2,yomtov:2,pay1c:2,friend:3,weeks:3,av:3,elul:3,pay1d:3,rosh:4,ten:4,kip:4,suk:4,chm:4,simt:4,chan:4,rc:4,tub:4,suit:4,wed:4,mar:4,tovel:4,pay2:4,
+  fshab:5,honey:5,pay3:5,twins:6,eruv:6,school:6},
+ /* what things cost, in shares */
+ PRICE={phone:1,coffee:2,guit:2,car:6},
  /* how many months of giving more each of them pays for */
  PAYS={con:1,guit:1,bike:2,tv:2,coffee:2,car:99},MONTHS_={1:'one month',2:'two months',99:'every month from now on'};
 const gaveAll=()=>S&&S.who&&LS.get('gave_'+S.who,{})||{},gaveSum=q=>q?(q.food||0)+(q.school||0)+(q.eruv||0):0,
  /* how many paydays there have been. An ordinary day at home is today, except in practice, where it is from before all this */
- paidBy=()=>!S?0:S.paid!=null?S.paid:S.yr?(S.yr in PAYAT?PAYAT[S.yr]:1):LS.pr&&!(S.f&&S.f.wan)?0:3,
+ paidBy=()=>!S?0:S.paid!=null?S.paid:S.yr?(S.yr in PAYAT?PAYAT[S.yr]:1):LS.pr&&!(S.f&&S.f.wan)?0:6,
  inFlat=(l,k)=>{const n=S&&S.who&&(LS.get(l+S.who,{})||{})[k];return n&&n<=paidBy()?1:0},
  /* what was given up before payday n that still pays for it */
- paysFor=n=>{const o=LS.get('sold_'+S.who,{})||{};return Object.keys(o).find(k=>o[k]<n&&o[k]+PAYS[k]>n)};
+ paysFor=n=>{const o=LS.get('sold_'+S.who,{})||{};const a=gaveAll();return Object.keys(o).find(k=>o[k]<n&&Object.keys(a).filter(p=>+p>=o[k]&&+p<n&&gaveSum(a[p])===2&&!a[p].cof).length<PAYS[k])},
+ /* what there is in "For later" before payday n, in shares. It's always worked out again from what I gave and what I bought */
+ savedTo=n=>{let t=0;const a=gaveAll();for(let p=1;p<n;p++)if(a[p])t=Math.max(0,t+Math.max(0,3-gaveSum(a[p])*2)-(PRICE[a[p].buy]||0));return t};
 function gave(k){return Object.values(gaveAll()).reduce((n,q)=>n+(q&&+q[k]||0),0)}
 function honour(k){const g=gave(k),t=Object.values(gaveAll()).reduce((n,q)=>n+gaveSum(q),0);return g>=1||t>1&&g>=t/2}
 function sold(k){return inFlat('sold_',k)}
 function treat(k){return sold(k)?0:inFlat('treat_',k)}
-function noCoffee(){let off=0;const a=gaveAll();for(let p=1;p<=paidBy();p++)if(a[p])off=a[p].cof?1:gaveSum(a[p])<=1?0:off;return off}
+function noCoffee(){let off=0;const a=gaveAll();for(let p=1;p<=paidBy();p++)if(a[p])off=a[p].cof?1:gaveSum(a[p])<2?0:off;return off}
 /* for tests/play_payday.py: how things are in a chapter */
-function payLook(yr){const o=S.yr,p=S.paid,t=yr||o;S.yr=t;S.paid=null;const v={food:gave('food'),school:gave('school'),eruv:gave('eruv'),hon:['food','school','eruv'].filter(honour).join(),sold:Object.keys(PAYS).filter(sold).join(),treat:['car','phone','guit','coffee'].filter(treat).join(),dry:noCoffee(),car:IMG.car2_s===IMG.car0_s?'green':IMG.car2_s===IMG['car_'+S.who+'_s_new']?'new':'mine'};S.yr=o;S.paid=p;return v}
+function payLook(yr){const o=S.yr,p=S.paid,t=yr||o;S.yr=t;S.paid=null;const v={food:gave('food'),school:gave('school'),eruv:gave('eruv'),hon:['food','school','eruv'].filter(honour).join(),sold:Object.keys(PAYS).filter(sold).join(),treat:['car','phone','guit','coffee'].filter(treat).join(),dry:noCoffee(),saved:savedTo(9),car:IMG.car2_s===IMG.car0_s?'green':IMG.car2_s===IMG['car_'+S.who+'_s_new']?'new':'mine'};S.yr=o;S.paid=p;return v}
 
 /* ----- what is new or gone, wherever it's drawn ----- */
 const PDI='stroke="#3a2417" stroke-width="1.400" stroke-linejoin="round" stroke-linecap="round"',
@@ -77,6 +86,9 @@ new MutationObserver(()=>document.documentElement.classList.toggle('nph',!!treat
 document.head.insertAdjacentHTML('beforeend','<style>.nph .dev{border-color:#d9ab4c;background:#d9ab4c;box-shadow:0 0 0 2px #7a5a1c,0 18px 50px #000a}</style>');
 
 YEAR.pay1={n:'Payday',s:'My salary, and three envelopes',b:'Peninei Halacha',src:'Likutim B 6',c:'#4b7a5a',own:1,p:[],go:a=>payday(a)};
+YEAR.pay1b={...YEAR.pay1,n:'Payday, after Purim',s:'The envelopes, as I left them'};
+YEAR.pay1c={...YEAR.pay1b,n:'Payday, after Shavuot'};
+YEAR.pay1d={...YEAR.pay1b,n:'Payday, before Rosh Hashanah'};
 YEAR.pay2={...YEAR.pay1,n:'Our first payday together',s:'Two salaries, and what we give'};
 YEAR.pay3={...YEAR.pay1,n:'Another payday',s:'What we owe, and what we give'};
 MARRIED.pay2=MARRIED.pay3=1;
@@ -92,7 +104,7 @@ const PW=900,PH1=1180,rand=n=>'R'+String(n).replace(/(\d)(?=(\d{3})+$)/g,'$1 '),
  /* an open envelope, 250 by 190, its middle at x,y. n: how many half piles stand in it */
  envPd=(x,y,t,n,shut)=>`<g transform="translate(${x} ${y})"><path d="M-120 90h250v10h-246z" fill="#3a2010" opacity=".25"/>${shut?'':`<path d="M-125 -60L0 -128L125 -60Z" fill="#ead7ae" ${INK7s}/>`}${shut?'':Array.from({length:n},(_,i)=>`<g transform="translate(${(i-(n-1)/2)*48} ${-80+(i%2)*9}) rotate(${(i-(n-1)/2)*5})"><rect x="-32" y="-34" width="64" height="86" rx="4" fill="#e2bf93" stroke="#3a2417" stroke-width="2"/><path d="M-32 -14h64v14h-64z" fill="#fffaf0" stroke="#3a2417" stroke-width="1.500"/></g>`).join('')}<path d="M-125 -60H125V90H-125Z" fill="#f8ebcb" ${INK7s}/>${shut?`<path d="M-125 -60L0 26L125 -60" fill="#f1dfb5" ${INK7s}/>`:`<path d="M-125 90L-44 20M125 90L44 20" fill="none" stroke="#c9ad78" stroke-width="2.500"/>`}${t?`<rect x="-110" y="${shut?34:14}" width="220" height="48" rx="6" fill="#fffdf6"/><text y="${shut?69:49}" text-anchor="middle" font-size="${t.length>12?29:33}" font-weight="700" fill="#2a1c22">${t}</text>`:''}</g>`,
  slipPd=(x,y,w,h,a,b,on)=>`<g transform="translate(${x} ${y})"><path d="M6 ${h-2}h${w}v9H6z" fill="#3a2010" opacity=".25"/><path d="M0 0H${w}V${h-16}L${w-18} ${h}H0Z" fill="${on?'#e5efd9':'#fffdf6'}" ${INK7s}/><text x="22" y="62" font-size="33" font-weight="700" fill="#2a1c22">${a}</text><text x="22" y="104" font-size="31" fill="#5a4636">${b}</text></g>`,
- ENVN={food:'Food fund',school:'Torah school',eruv:'Eruv',norm:'Uncle Norman'},lowP=k=>ENVN[k].replace(/^[FE]/,c=>c.toLowerCase()),
+ ENVN={food:'Food fund',school:'Torah school',eruv:'Eruv',norm:'Uncle Norman',later:'For later'},lowP=k=>ENVN[k].replace(/^[FE]/,c=>c.toLowerCase()),
  shareT=t=>({.5:'half a tenth',1:'a tenth',1.5:'a tenth and a half',2:'a fifth'})[t],
  cupPd=()=>`<ellipse rx="44" ry="8" fill="#3a2010" opacity=".28"/><path d="M-36 -104L-26 0H26L36 -104Z" fill="#fff6e2" ${INK7s}/><path d="M-33 -74L-28 -26H28L33 -74Z" fill="#a9683a" ${INK7s}/><path d="M-42 -104H42V-116H-42ZM-34 -116L-30 -128H30L34 -116Z" fill="#4a3a30" ${INK7s}/>`,
  trolPd='<path d="M-150 -150H-110L-76 20H120L160 -110H-100" fill="none" stroke="#3a2417" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/><path d="M-98 -106H156L120 12H-76Z" fill="#dfe5e6" stroke="#3a2417" stroke-width="6"/><path d="M-60 -106Q-50 -170 0 -160Q20 -176 40 -106Z" fill="#c98a4b" stroke="#3a2417" stroke-width="6"/><path d="M50 -106V-176H100V-106Z" fill="#7da24a" stroke="#3a2417" stroke-width="6"/><circle cx="-50" cy="56" r="17" fill="#3a2417"/><circle cx="96" cy="56" r="17" fill="#3a2417"/>',
@@ -111,11 +123,11 @@ HS.push({id:'mach',x:3228,y:386,w:44,h:92,sx:3190,n:'The coffee machine',get q()
 /* ----- it arrives. Kashrut 31:10 (https://ph.yhb.org.il/17-31-10/): "בכלי חשמל עדינים, כדוגמת כלים שיש בהם צג אלקטרוני, יש חשש סביר שיתקלקלו בעקבות הטבילה … הרוצה להקל על סמך דעות אלו
    רשאי … כאשר אפשר נכון לחשוש לדעתם ולטבול את הכלים בלא ברכה", and of a part that touches food, is metal and comes off: "יש להטבילו לבדו בברכה". He says that of a blender's blades and a mixer's
    beaters. That a milk jug is the same is our own step, and it's on the list for Sam ----- */
-async function machineComes(N,gone,next,me9,K){let st=0,q;const KB=deepBox([440,250,440,530],800),CRT=(x,y,o)=>`<ellipse cx="${x}" cy="${y-2}" rx="76" ry="8" fill="#2a1408" opacity=".3"/>${o===1?`<g transform="translate(${x} ${y-44}) scale(${tallAt('kit','coffee_mach',x,y,1)/88})">${machPd(0)}</g>`:''}<path d="M${x-66} ${y-104}H${x+66}L${x+62} ${y}H${x-62}Z" fill="#c99a68" ${INK7s}/>${o?`<path d="M${x-66} ${y-104}l-34 26l8 12l28 -20M${x+66} ${y-104}l34 26l-8 12l-28 -20" fill="#d9ae7c" ${INK7s}/>`:`<path d="M${x-72} ${y-112}H${x+72}V${y-90}H${x-72}Z" fill="#d9ae7c" ${INK7s}/><path d="M${x} ${y-112}V${y}" stroke="#b98957" stroke-width="12" opacity=".7"/>`}`;
+async function machineComes(buy,gone,next,me9,K){let st=0,q;const KB=deepBox([440,250,440,530],800),CRT=(x,y,o)=>`<ellipse cx="${x}" cy="${y-2}" rx="76" ry="8" fill="#2a1408" opacity=".3"/>${o===1?`<g transform="translate(${x} ${y-44}) scale(${tallAt('kit','coffee_mach',x,y,1)/88})">${machPd(0)}</g>`:''}<path d="M${x-66} ${y-104}H${x+66}L${x+62} ${y}H${x-62}Z" fill="#c99a68" ${INK7s}/>${o?`<path d="M${x-66} ${y-104}l-34 26l8 12l28 -20M${x+66} ${y-104}l34 26l-8 12l-28 -20" fill="#d9ae7c" ${INK7s}/>`:`<path d="M${x-72} ${y-112}H${x+72}V${y-90}H${x-72}Z" fill="#d9ae7c" ${INK7s}/><path d="M${x} ${y-112}V${y}" stroke="#b98957" stroke-width="12" opacity=".7"/>`}`;
  S.t=1020;await next();if(gone())return;
  await byHand({W:1200,H:800,bg:'#cbaa84',box:KB,say:'The coffee machine has come.',back:()=>roomPic('kit','')+me9('kit',500)+(st===2?machIn():'')+(st?CRT(700,770,st):''),
   things:()=>st===2?[]:st?[{k:'mach',x:640,y:560,w:120,h:130,name:'The coffee machine'}]:[{k:'box',x:624,y:652,w:152,h:124,name:'The box',art:CRT(700,770,0),tap:ui=>{st=1;A.cloth();ui.say('It goes on the counter, next to the kettle.');ui.draw()}}],
-  places:()=>({counter:[680,380,86,100,'On the counter']}),drop:(k,p,ui)=>{st=2;A.clink();ui.busy=1;ui.say('There.');ui.wait(1100).then(()=>ui.done());return true}});if(gone())return;S.paid=N;
+  places:()=>({counter:[680,380,86,100,'On the counter']}),drop:(k,p,ui)=>{st=2;A.clink();ui.busy=1;ui.say('There.');ui.wait(1100).then(()=>ui.done());return true}});if(gone())return;buy();
  /* which of it goes to the mikveh? First the book, and then I do it */
  const big=(x,y,z,jug)=>`<g transform="translate(${x} ${y}) scale(${z})">${machPd(0,jug)}</g>`,tab=(x='')=>`<rect x="-3000" y="-3000" width="7000" height="3560" fill="#efe2cc"/><path d="M-3000 560H4000V5000H-3000Z" fill="#c69560"/><path d="M-3000 560H4000" stroke="#7a4a26" stroke-width="6"/>${x}`,jugAt=(x,y,z=1.6)=>`<ellipse cx="${x}" cy="${y-2}" rx="${44*z}" ry="${6*z}" fill="#3a2010" opacity=".28"/><g transform="translate(${x} ${y}) scale(${z})">${jugPd}</g>`,BX=[20,120,860,900];
  await byHand({W:900,H:1100,bg:'#c69560',box:BX,say:'It has a screen, and a metal milk jug that comes off.',sub:'Does a new machine go to the mikveh? I look it up.',back:()=>tab(big(300,700,4.6,0)+jugAt(600,740)),things:()=>[{k:'book',x:300,y:800,w:300,h:180,name:'The book about dishes',art:`<path d="M312 830H588V960H312Z" fill="#4b7c86" ${INK7s}/><path d="M312 830V960M330 830V960" stroke="#33565e" stroke-width="5"/><path d="M360 860H560V908H360Z" fill="#fff6e2" ${INK7s}/><text x="460" y="894" text-anchor="middle" font-size="28" font-weight="700" fill="#2a1c22">New dishes</text>`,tap:ui=>{A.page();ui.done()}}]});if(gone())return;
@@ -131,7 +143,8 @@ async function machineComes(N,gone,next,me9,K){let st=0,q;const KB=deepBox([440,
   await byHand({W:800,H:1900,bg:'#cdb48a',box:MB,say:'All of it goes under at once.',back:()=>pool()+(at?`<g transform="translate(420 1120) scale(${zj(1390)})">${jugPd}</g><ellipse cx="420" cy="1085" rx="120" ry="70" fill="#7fbccb" opacity=".42"/>${[1,1.5].map(r=>`<ellipse cx="420" cy="1085" rx="${90*r}" ry="${48*r}" fill="none" stroke="#f2fbfc" stroke-width="4" opacity=".7"/>`).join('')}`:''),
    things:()=>at?[{k:'hands',x:290,y:1010,w:260,h:190,name:'My hands. I open them',dot:at<2?1:0,art:hnd(at>1?1:0),tap:ui=>{if(at>1)return;at=2;A.water();ui.busy=1;ui.draw();ui.say('I let go for a moment, and the water touched every part of it.','Peninei Halacha, Kashrut 31:4');ui.wait(2300).then(()=>ui.done())}}]:[{k:'jug',x:350,y:1290,w:140,h:120,name:'The milk jug',art:jugAt(420,1390,zj(1390))}],
    places:()=>({water:[260,960,330,250,'Into the water']}),drop:(k,p,ui)=>{at=1;A.plunge?A.plunge():A.water();ui.say('It’s under, and my fingers are covering a part of it. I open my hands.');return true}});if(gone())return}
- /* and in the morning */
+ /* and in the morning. In a month without coffee it waits */
+ if(noCoffee())return;
  {let c9=0;S.t=400;await next();if(gone())return;const cup=()=>c9?`<g transform="translate(0 0)">${thingAt('kit',c9>2?'tea_cup3':'tea_cup0',MACHAT[0]-7,MACHAT[1]-6)}</g>`:'';
   await byHand({W:1200,H:800,bg:'#cbaa84',box:[600,330,230,200],say:'In the morning, before shul.',back:()=>roomPic('kit','')+machIn(...MACHAT,1)+(c9?cup():''),
    things:()=>c9>1?[]:c9?[{k:'press',x:712,y:386,w:46,h:40,name:'The button',tap:ui=>{c9=2;ui.busy=1;pourNoise();ui.say('');ui.draw();ui.wait(1700).then(()=>{c9=3;ui.draw();ui.say('Coffee, black.');ui.wait(1200).then(()=>ui.done())})}}]:[{k:'cup',x:624,y:426,w:50,h:54,name:'My cup',art:thingAt('kit','tea_cup0',649,476)}],
@@ -146,7 +159,7 @@ const SELL={con:{n:'The games console',it:'the console',z:[948,430,70,86],ph:[89
  bike:{n:'My bicycle',it:'the bicycle',ph:[632,660,300,210],say:'The back brake squeaks.'}},
  STRP=()=>`<path d="M-2000 890H3200V2600H-2000Z" fill="#98928e"/><image href="${IMG.street}" width="1190" height="898"/>`;
 
-function payday(a){const my=++run,gone=()=>my!==run;(async()=>{const K=S.yr,N=PAYN[K],W=S.who==='w',us=N>1,pal=us?(W?'Daniel':'Rachel'):'',P=us?4000:2000,H=P/2,I=us?'We':'I',i1=us?'we':'I',
+function payday(a){const my=++run,gone=()=>my!==run;(async()=>{const K=S.yr,N=PAYN[K],W=S.who==='w',us=K==='pay2'||K==='pay3',short=N>1&&!us,pal=us?(W?'Daniel':'Rachel'):'',P=us?4000:2000,H=P/2,I=us?'We':'I',i1=us?'we':'I',
   next=async fn=>{$('#fade').style.opacity=1;await wait(rewinding()?0:500);if(gone())return;$('#panel').innerHTML='';cap('');fn&&fn();$('#fade').style.opacity=0;await wait(rewinding()?0:220)},
   me=(x,y=744)=>whoAt('living',S.who+'_stand',x,y),palAt=(x,y=744)=>whoAt('living',(W?'m':'w')+'_stand',x,y),
   /* who brings the eruv's envelope, and who buys what I sell */
@@ -157,10 +170,10 @@ function payday(a){const my=++run,gone=()=>my!==run;(async()=>{const K=S.yr,N=PA
  a=await pickUp(K,us?'We were in the middle of our payday.':'I was in the middle of payday.',a);if(gone())return;
  /* this payday begins again, so what it did before is taken back first */
  for(const l of['sold_','treat_']){const o={...LS.get(l+S.who,{})};Object.keys(o).forEach(k=>o[k]===N&&delete o[k]);LS.set(l+S.who,o)}{const o={...gaveAll()};delete o[N];LS.set('gave_'+S.who,o)}
- S.paid=null;S.t=1050;S.L=S.Ls=1;NO=0;const did=[],E={food:0,school:0,eruv:0,norm:0};let q;
+ S.paid=null;S.t=1050;S.L=S.Ls=1;NO=0;const did=[],E={food:0,school:0,eruv:0,later:0,norm:0},last=gaveAll()[Object.keys(gaveAll()).map(Number).filter(p=>p<N).sort((a,b)=>b-a)[0]],was=savedTo(N);let q;
 
  /* ================= 1. where the envelopes come from. Each of them asks once, here and nowhere else ================= */
- if(!us){const got={},env=(k,x,y)=>got[k]?`<g transform="translate(${x} ${y}) scale(.2)">${envPd(0,0,'',0,1)}</g>`:'';
+ if(short){await next();if(gone())return}else if(!us){const got={},env=(k,x,y)=>got[k]?`<g transform="translate(${x} ${y}) scale(.2)">${envPd(0,0,'',0,1)}</g>`:'';
   await next();if(gone())return;
   for(let c='My salary has come in.',s='There are messages on my phone, and someone’s at the door.';;){
    q=await byHand({W:1200,H:800,bg:'#b99874',box:deepBox([got.school&&got.eruv?376:545,250,600,530],800),say:c,sub:s,back:()=>room(me(840)+env('food',500,490)+env('school',560,498)+env('eruv',690,490)),
@@ -182,88 +195,92 @@ function payday(a){const my=++run,gone=()=>my!==run;(async()=>{const K=S.yr,N=PA
  }else{await next();if(gone())return;const X=[430,800];
   await byHand({W:1200,H:800,bg:'#b99874',box:LIV,say:'It’s payday for both of us.',back:()=>room(me(X[0])),things:()=>[{k:'pal',x:X[1]-62,y:330,w:124,h:410,name:pal,art:palAt(X[1]),tap:ui=>{A.tick();ui.done()}}]});if(gone())return;
   easel(1200,800,600,room(me(X[0])+palAt(X[1])));Z=[615,520,540];shulFit();
-  await okay(N===2?`${pal}: “Mine’s in as well. Shall we put them together?”`:`${pal}: “Uncle Norman lent us ${rand(P)} when the car broke down.”`,'',N===2?'“Yes, and then the envelopes”':'“Then he’s paid first”');if(gone())return}
+  await okay(K==='pay2'?`${pal}: “Mine’s in as well. Shall we put them together?”`:`${pal}: “Uncle Norman lent us ${rand(H)} when the car broke down.”`,'',K==='pay2'?'“Yes, and then the envelopes”':'“Then he’s paid first”');if(gone())return}
 
  /* ================= 2. ten piles, and the envelopes ================= */
- const pay=paysFor(N),ENV=N===3?['food','school','eruv','norm']:['food','school','eruv'],EX={food:[160,172],school:[450,172],eruv:[740,172],norm:[170,810]},
-  PX=i=>[138+(i%5)*156,400+(i/5|0)*136],in1=()=>E.food+E.school+E.eruv,BY={con:'The money for the console',guit:'The money for the guitar',bike:'The money for the bicycle',tv:'The money for the television',car:'What the little green car saves'}[pay];
- let warned=0,again=0;
- for(;;){/* what is already in is worked out again from where it went */
-  const In=Object.fromEntries(ENV.map(k=>[k,[...Array(Math.floor(E[k])).fill(1),...(E[k]%1?[.5]:[])]])),sum=in1()+E.norm,free=new Set([...Array(10-Math.ceil(sum)).keys()]),H9=sum%1?[1]:[],
-   told=()=>!in1()?'Nothing is in the envelopes yet.':`${I} give ${rand(in1()*P)}. That’s ${shareT(in1())}.`,
-   more=()=>in1()<=1?'':pay?`${BY} pays for the rest.`:`It’s ${rand((in1()-1)*P)} more than ${i1} budgeted for, so something has to go.`;
-  q=await table({say:again?told():us?`${rand(10*P)} together, after tax, in ten piles.`:`${rand(10*P)} after tax, in ten piles.`,sub:again?more():'One pile is a tenth. I can count a pile into two halves.',
-   back:()=>`<g transform="translate(590 800)"><path d="M-250 -84H250V84H-250Z" fill="#8a5a34" ${INK7s}/><path d="M-234 -68H234V68H-234Z" fill="#a8703f"/>${H9.length?'<path d="M0 -68V68" stroke="#8a5a34" stroke-width="5"/>':'<text y="12" text-anchor="middle" font-size="33" font-weight="700" fill="#fff6e2">Count into halves</text>'}</g>`,
-   things:()=>[...ENV.map(k=>({k,x:EX[k][0]-125,y:EX[k][1]-(E[k]?120:80),w:250,h:E[k]?212:172,name:`The envelope for ${k==='norm'?'Uncle Norman':'the '+lowP(k)}`,dot:0,still:1,art:envPd(...EX[k],ENVN[k],Math.round(E[k]*2)),
-      /* an empty hand takes the last of it out again */
-      tap:ui=>{const L=In[k];A.tick();if(!L.length)return ui.say({food:'Groceries, for families near us.',school:'Fees, for children whose parents can’t pay them.',eruv:'Poles and wire.',norm:`We owe Uncle Norman ${rand(P)}.`}[k]);const v=L.pop();E[k]-=v;if(v===1)free.add([...Array(10).keys()].find(i=>!free.has(i)));else H9.push(1);A.cloth();ui.say(told(),more());ui.draw()}})),
-    ...[...free].map(i=>({k:'p'+i,x:PX(i)[0]-74,y:PX(i)[1]-60,w:148,h:120,name:`A pile of ${rand(P)}`,dot:0,art:pilePd(...PX(i),1,rand(P))})),
-    ...H9.map((_,i)=>({k:'h'+i,x:412+i*244-40,y:738,w:190,h:124,name:`Half a pile, ${rand(H)}`,dot:0,art:pilePd(468+i*244,796,.5,rand(H),1.15)}))],
-   places:k=>/^[ph]\d/.test(k)?{...Object.fromEntries(ENV.map(e=>[e,[EX[e][0]-125,EX[e][1]-120,250,212,`Into the envelope for ${ENVN[e]}`,1]])),...(k[0]==='p'&&!H9.length?{half:[340,716,500,168,'Count it into two halves',1]}:{})}:{},
+const pay=paysFor(N),GIV=['food','school','eruv'],ENV=[...GIV,'later',...(K==='pay3'?['norm']:[])],EX={food:[160,172],school:[450,172],eruv:[740,172],later:[170,810],norm:[740,810]},
+  PX=i=>[138+(i%5)*156,400+(i/5|0)*136],in1=()=>E.food+E.school+E.eruv,BY={con:'The money for the console',guit:'The money for the guitar',bike:'The money for the bicycle',tv:'The money for the television',coffee:'The money for the coffee machine',car:'What the little green car saves'}[pay],
+  /* shares: what the month leaves for later, and what's in that envelope from this month */
+  lh=()=>Math.max(0,3-Math.round(in1()*2)),lc=()=>Math.round(E.later*2),
+  told=()=>in1()?`${I} give ${rand(in1()*P)}. That’s ${shareT(in1())}.`:'Nothing is in the three envelopes.',
+  more=()=>in1()===2?pay?`${BY} pays for the rest.`:`It’s ${rand(H)} more than ${i1} budgeted for, so something has to go.`:in1()===1.5?'Nothing is left over for later, and nothing has to go.':`${rand(lh()*H)} is left over for later.`,
+  /* the envelope that stays in my drawer */
+  keptT=()=>{const n=lc(),all=was+n;return n?`${rand(n*H)} for later.${was?` With what was in it, that’s ${rand(all*H)}.`:''}`:was?`There’s ${rand(was*H)} in it from before.`:'Nothing is left over for it this month.'};
+ /* the envelopes as I left them. One tap, or I open them */
+ let same=0;if(last){for(const k of GIV)E[k]=last[k]||0;
+  q=await table({say:us?'The envelopes, as we left them last month.':'It’s payday. The envelopes, as I left them.',back:()=>GIV.map(k=>`<text x="${EX[k][0]}" y="330" text-anchor="middle" font-size="34" font-weight="700" fill="#2a1c22">${E[k]?rand(E[k]*P):'Empty'}</text>`).join('')+`<text x="450" y="640" text-anchor="middle" font-size="34" font-weight="700" fill="#2a1c22">${was?rand(was*H):'Empty'}</text>`,
+   things:()=>[...GIV.map(k=>({k,x:EX[k][0]-125,y:EX[k][1]-64,w:250,h:160,name:`The envelope for the ${lowP(k)}. Open it`,dot:0,art:envPd(...EX[k],ENVN[k],0,1),tap:ui=>{A.page();ui.done('open')}})),{k:'later',x:325,y:416,w:250,h:160,name:'The envelope for later',dot:0,art:envPd(450,480,ENVN.later,0,1),tap:ui=>{A.tick();ui.say(was?`There’s ${rand(was*H)} in it from before.`:'There’s nothing in it.')}}],
+   bar:()=>['The same as last month',ui=>ui.done('same')]});if(gone())return;if(q==='same'){same=1;E.later=lh()/2}}
+ /* when we owe money, that goes in before the envelopes are closed, so they're opened all the same */
+ let warned=0,asked=0,began=last?1:0;const TC=K==='pay3'?450:590,TW=K==='pay3'?152:250,T2=K==='pay3'?72:122;
+ if(!same||K==='pay3')for(;;){/* what is already in is worked out again from where it went */
+  const In=Object.fromEntries(ENV.map(k=>[k,[...Array(Math.floor(E[k])).fill(1),...(E[k]%1?[.5]:[])]])),sum=in1()+E.norm+E.later,free=new Set([...Array(10-Math.ceil(sum)).keys()]),H9=sum%1?[1]:[],
+   back1=()=>free.add([...Array(10).keys()].find(i=>!free.has(i))),tidy=()=>{while(H9.length>2){H9.pop();H9.pop();back1()}},
+   /* into For later goes what the month doesn't need; and if I give more, it comes out of there */
+   fill=()=>{while(lc()<lh()){const v=lh()-lc()>1&&free.size?1:.5;if(v===.5&&H9.length)H9.pop();else{free.delete(Math.max(...free));if(v===.5)H9.push(1)}In.later.push(v);E.later+=v}},
+   shave=()=>{while(lc()>lh()){const v=In.later.pop();E.later-=.5;if(v===1)In.later.push(.5);H9.push(1)}tidy()};
+  q=await table({say:began?told():us?`${rand(10*P)} together, after tax, in ten piles.`:`${rand(10*P)} after tax, in ten piles.`,sub:began?more():'One pile is a tenth. I can count a pile into two halves.',
+   back:()=>`<g transform="translate(${TC} 800)"><path d="M${-TW} -84H${TW}V84H${-TW}Z" fill="#8a5a34" ${INK7s}/><path d="M${16-TW} -68H${TW-16}V68H${16-TW}Z" fill="#a8703f"/>${H9.length?'<path d="M0 -68V68" stroke="#8a5a34" stroke-width="5"/>':TW<200?'<text text-anchor="middle" font-size="33" font-weight="700" fill="#fff6e2"><tspan x="0" y="-8">Count into</tspan><tspan x="0" y="34">halves</tspan></text>':'<text y="12" text-anchor="middle" font-size="33" font-weight="700" fill="#fff6e2">Count into halves</text>'}</g>`,
+   things:()=>[...ENV.map(k=>{const n=Math.round(E[k]*2)+(k==='later'?was:0);return{k,x:EX[k][0]-125,y:EX[k][1]-(n?120:80),w:250,h:n?212:172,name:k==='later'?'The envelope for later':`The envelope for ${k==='norm'?'Uncle Norman':'the '+lowP(k)}`,dot:0,still:1,art:envPd(...EX[k],ENVN[k],Math.min(4,n)),
+      /* an empty hand takes the last of it out again. What's over goes into For later with one tap */
+      tap:ui=>{const L=In[k];A.tick();if(k==='later'){if(lc()<lh()){fill();A.cloth();ui.draw()}return ui.say(keptT())}
+       if(!L.length)return ui.say({food:'Groceries, for families near us.',school:'Fees, for children whose parents can’t pay them.',eruv:'Poles and wire.',norm:`We owe Uncle Norman ${rand(H)}.`}[k]);const v=L.pop();E[k]-=v;if(v===1)back1();else H9.push(1);tidy();A.cloth();k==='norm'?ui.say(`We owe Uncle Norman ${rand(H)}.`):ui.say(told(),more());ui.draw()}}}),
+    ...[...free].map(i=>({k:'p'+i,x:PX(i)[0]-74,y:PX(i)[1]-68,w:152,h:136,name:`A pile of ${rand(P)}`,dot:0,art:pilePd(...PX(i),1,rand(P))})),
+    ...H9.map((_,i)=>{const x=TC+(i?T2:-T2);return{k:'h'+i,x:x-T2+4,y:738,w:T2*2-8,h:136,name:`Half a pile, ${rand(H)}`,dot:0,art:pilePd(x,796,.5,rand(H),1.15)}})],
+   places:k=>/^[ph]\d/.test(k)?{...Object.fromEntries(ENV.map(e=>[e,[EX[e][0]-125,EX[e][1]-120,250,212,`Into the envelope for ${ENVN[e].replace('For later','later')}`,1]])),...(k[0]==='p'&&!H9.length?{half:[TC-TW,716,TW*2,168,'Count it into two halves',1]}:{})}:{},
    drop:(k,p,ui)=>{const v=k[0]==='p'?1:.5,take=()=>v===1?free.delete(+k.slice(1)):H9.pop();
     if(p==='half'){take();H9.push(1,1);A.cloth();ui.say(`Two halves, ${rand(H)} each.`);return true}
-    if(p==='norm'){if(E.norm+v>1){ui.say(`We borrowed ${rand(P)}, and that’s what goes back.`,'',1);return false}take();E.norm+=v;In.norm.push(v);A.cloth();ui.say(E.norm===1?'Uncle Norman has his money back.':`${rand(E.norm*P)} for Uncle Norman so far.`);return true}
+    if(p==='later'){if(lc()>=lh()){ui.say('The rest is for the month.');return false}fill();A.cloth();ui.say(keptT());return true}
+    if(p==='norm'){if(E.norm+v>.5){ui.say(`We borrowed ${rand(H)}, and that’s what goes back. It’s half a pile.`,'',1);return false}take();E.norm+=v;In.norm.push(v);A.cloth();ui.say('Uncle Norman has his money back.');return true}
     if(in1()+v>2){ui.say(`That would be more than a fifth. A fifth is as far as ${i1} go.`);return false}
-    take();E[p]+=v;In[p].push(v);A.cloth();A.tone(620+E[p]*90,.12,.05);ui.say(told(),more());return true},
-   bar:()=>in1()?['Close the envelopes',ui=>{
-    if(N===3&&E.norm<1){helped(K);return ui.say('We borrowed that money. It goes back first, and then we give.','Peninei Halacha, Likutim B 6:12',1)}
+    take();E[p]+=v;In[p].push(v);shave();A.cloth();A.tone(620+E[p]*90,.12,.05);ui.say(told(),more());return true},
+   bar:()=>['Close the envelopes',ui=>{
+    if(K==='pay3'&&!E.norm){helped(K);return ui.say('We borrowed that money. It goes back first, and then we give.','Peninei Halacha, Likutim B 6:12',1)}
     if(E.eruv&&!E.food&&!E.school&&!warned){warned=1;helped(K);return ui.say('People who need groceries, and children who learn Torah, come before poles and wire.',`${I} can move a pile. Peninei Halacha, Likutim B 6:11`,1)}
-    ui.done(ENV.map(k=>E[k]).join())}]:0});if(gone())return;
-  String(q).split(',').forEach((v,i)=>E[ENV[i]]=+v);
-  if(!us||again)break;again=1;
+    if(lc()<lh())return ui.say(`The month doesn’t need ${rand((lh()-lc())*H)} of this. That goes into the envelope for later.`);
+    ui.done(ENV.map(k=>E[k]).join())}]});if(gone())return;
+  String(q).split(',').forEach((v,i)=>E[ENV[i]]=+v);began=1;
+  if(!us||same||asked)break;asked=1;
   /* the two of us decide */
-  const gap=['food','school','eruv'].find(k=>!E[k]);
-  if(gap&&in1()<2){q=await pickOne(`${pal}: “And half a pile for the ${lowP(gap)}?”`,'',[['yes','“Yes, let’s”'],['no','“Not this month”'],['move','“Let’s look again”']]);if(gone())return;
-   if(q==='yes'){E[gap]+=.5;A.cloth();A.good(2)}if(q==='move')continue;break}
+  const gap=GIV.find(k=>!E[k]);
+  if(gap&&in1()<1.5){q=await pickOne(`${pal}: “And half a pile for the ${lowP(gap)}?”`,'',[['yes','“Yes, let’s”'],['no','“Not this month”'],['move','“Let’s look again”']]);if(gone())return;
+   if(q==='yes'){E[gap]+=.5;E.later=Math.min(E.later,lh()/2);A.cloth();A.good(2)}if(q==='move')continue;break}
   await okay(`${pal}: “That’s what I had in mind too.”`,'','“Then we close them”');if(gone())return;break}
- const T=in1(),keep=x=>LS.set('gave_'+S.who,{...gaveAll(),[N]:{food:E.food,school:E.school,eruv:E.eruv,...x}});keep();
- for(const k of['food','school','eruv'])if(E[k])did.push(`The ${lowP(k)} got ${rand(E[k]*P)}.`);if(E.norm)did.push('Uncle Norman has his money back.');
+ const T=in1(),keep=x=>LS.set('gave_'+S.who,{...gaveAll(),[N]:{...(gaveAll()[N]||{}),food:E.food,school:E.school,eruv:E.eruv,...x}});keep();
+ for(const k of GIV)if(E[k])did.push(`The ${lowP(k)} got ${rand(E[k]*P)}.`);if(E.norm)did.push('Uncle Norman has his money back.');if(E.later)did.push(`${rand(E.later*P)} is in the envelope for later.`);
 
  /* closed, and into my bag for shul */
- {const L=ENV.filter(k=>E[k]),inb=new Set();await table({say:'The envelopes go in my bag, for shul.',back:()=>nearAt(15,'o_bag',450,850),
+ {const L=ENV.filter(k=>E[k]&&k!=='later'),inb=new Set();
+  if(short&&same&&L.length){A.cloth();await table({say:'They go in my bag for shul, and everything else is paid for.',back:()=>L.map((k,i)=>envPd(450+(i-(L.length-1)/2)*150,440+(i%2)*14,ENVN[k],0,1)).join('')+nearAt(15,'o_bag',450,850),things:()=>[],bar:()=>['Go on',ui=>ui.done()]});if(gone())return}
+  else if(L.length){await table({say:'The envelopes go in my bag, for shul.',back:()=>nearAt(15,'o_bag',450,850),
    things:()=>L.filter(k=>!inb.has(k)).map(k=>{const x=(k==='norm'?[450,360]:EX[k]);return{k,x:x[0]-125,y:x[1]-66,w:250,h:160,name:ENVN[k],dot:0,art:envPd(...x,ENVN[k],0,1)}}),
    places:()=>({bag:[230,500,440,360,'My bag']}),
-   drop:(k,p,ui)=>{inb.add(k);A.cloth();if(inb.size===L.length){ui.busy=1;ui.say('Nobody else needs to know what’s in them.');ui.wait(1500).then(()=>ui.done())}return true}});if(gone())return}
+   drop:(k,p,ui)=>{inb.add(k);A.cloth();if(inb.size===L.length){ui.busy=1;ui.say('Nobody else needs to know what’s in them.');ui.wait(1500).then(()=>ui.done())}return true}});if(gone())return}}
 
- /* the second time: two families, and one envelope */
- if(N===2&&E.food){await next(()=>{easel(1200,800,600,room(whoAt('living','fw3',800,744)+me(430)));Z=[615,520,540];shulFit()});if(gone())return;
+ /* our first payday together: two families, and one envelope */
+ if(K==='pay2'&&E.food){await next(()=>{easel(1200,800,600,room(whoAt('living','fw3',800,744)+me(430)));Z=[615,520,540];shulFit()});if(gone())return;
   await okay('Mrs Levin: “Two families asked me this week. One has nothing in the fridge, and one has no table to eat at. I can help one of them today.”','','“Let me see”');if(gone())return;
   await table({say:'Where does our envelope go first?',back:()=>slipPd(55,110,380,330,'No food','Groceries')+slipPd(465,110,380,330,'No table','A table and chairs')+`<g transform="translate(245 372) scale(.42)">${trolPd}</g><g transform="translate(655 372)">${tablePd}</g>`,
    things:()=>[{k:'env',x:325,y:600,w:250,h:160,name:'Our envelope',dot:0,art:envPd(450,670,'Food fund',0,1)}],places:()=>({groc:[55,110,380,330,'The family with no food',1],tab:[465,110,380,330,'The family with no table',1]}),
    drop:(k,p,ui)=>{if(p==='tab'){helped(K);ui.say('Food comes before furniture. A family without food can’t wait until next week.','Peninei Halacha, Likutim B 6:5',1);return false}A.good(3);ui.busy=1;ui.say('Mrs Levin: “I’ll be at the shop before it closes. The table is next.”');ui.wait(1900).then(()=>ui.done());return true}});if(gone())return}
 
  /* ================= 3. the rest of the month ================= */
- const extra=pay&&T>1?T-1:0,BILLS=[['rent','Rent',us?3:4],['food','Food',2],['car','Car and petrol',1],['light','Lights and water',1],...(N===2?[['save','For later',1]]:[]),['else','Everything else',1]],
-  left0=10-T-E.norm+extra,paid=new Set(),cost=()=>BILLS.filter(b=>paid.has(b[0])).reduce((n,b)=>n+b[2],0),billAt=i=>[45+(i%2)*415,40+(i/2|0)*166];
+ if(!short){const extra=pay&&T===2?.5:0,BILLS=[['rent','Rent',4],['food','Food',2],['car','Car and petrol',K==='pay3'?.5:1],['light','Lights and water',1],['else','Everything else',.5]],
+  left0=10-T-E.norm-E.later+extra,paid=new Set(),cost=()=>BILLS.filter(b=>paid.has(b[0])).reduce((n,b)=>n+b[2],0),billAt=i=>[45+(i%2)*415,40+(i/2|0)*166];
  await table({say:'The rest is for the month.',sub:extra?`${BY} is with it.`:'',
   back:()=>{const r=left0-cost();return Array.from({length:Math.ceil(r)},(_,i)=>pilePd(108+(i%6)*138,640+(i/6|0)*122,r-i>=1?1:.5,rand(r-i>=1?P:H),.94)).join('')},
   things:()=>BILLS.map(([k,n,c],i)=>{const[x,y]=billAt(i);return{k,x,y,w:395,h:146,name:`${n}, ${rand(c*P)}`,dot:0,art:slipPd(x,y,395,146,n,rand(c*P),paid.has(k))+(paid.has(k)?tick7(x+355,y+34):''),tap:ui=>{
    if(paid.has(k))return;const r=left0-cost();
    if(k==='else'&&paid.size<BILLS.length-1)return ui.say('The bills and the food first, and then everything else.');
    if(c>r){A.tick();ui.busy=1;ui.say(`This needs ${rand(c*P)}, and there’s ${r?rand(r*P):'nothing'} left.`);return ui.wait(2000).then(()=>ui.done('short'))}
-   paid.add(k);A.cloth();A.tone(520+paid.size*70,.12,.05);ui.draw();const o=left0-cost();if(paid.size===BILLS.length){ui.busy=1;ui.say(o?`Everything is paid for, and there’s ${rand(o*P)} over.`:'Everything is paid for.');ui.wait(1900).then(()=>ui.done('ok'))}else ui.say(`${rand(o*P)} left.`)}}})});if(gone())return;
+   paid.add(k);A.cloth();A.tone(520+paid.size*70,.12,.05);ui.draw();const o=left0-cost();if(paid.size===BILLS.length){ui.busy=1;ui.say('Everything is paid for.');ui.wait(1900).then(()=>ui.done('ok'))}else ui.say(`${rand(o*P)} left.`)}}})});if(gone())return}
 
- /* ================= 4. less than a tenth: there's half a pile to spend ================= */
- if(T<1){await makeNew();if(gone())return;
-  const C=[['car','This year’s model','a month'],['phone','A new phone',''],['guit','A guitar',''],['coffee','A coffee machine','']].filter(([k])=>!(LS.get('treat_'+S.who,{})[k])&&!(k==='car'&&LS.get('sold_'+S.who,{}).car)),pc={car:(x,y)=>pic(`car_${S.who}_s_new`,x-150,y-78,300,157),phone:(x,y)=>`<g data-near="1">${pic('phone_new',x-100,y-74,200,148)}</g>`,guit:(x,y)=>`<g transform="translate(${x-118} ${y-8}) rotate(-90) scale(1.5)">${guitPd}</g>`,coffee:(x,y)=>`<g transform="translate(${x} ${y+92}) scale(2.3)">${machPd(1)}</g>`},at=i=>[i%2?646:242,i<2?202:568];
-  if(C.length){await next();if(gone())return;
-   q=await table({say:`${rand(H)} to spend, and a catalogue.`,sub:'I can put the money on a picture.',
-    back:()=>`<path d="M52 32H862V782H52Z" fill="#3a2010" opacity=".25"/><path d="M40 20H848V770H40Z" fill="#fffdf6" ${INK7s}/><path d="M444 20V770" stroke="#d8ccb2" stroke-width="5"/>`+C.map(([k,n,z],i)=>{const[x,y]=at(i);return`<rect x="${x-184}" y="${y-165}" width="368" height="355" rx="14" fill="${['#e6eef4','#f4ead6','#e9f0e0','#f3e3dc'][i]}"/>${pc[k](x,y-10)}<text x="${x}" y="${y+128}" text-anchor="middle" font-size="34" font-weight="700" fill="#2a1c22">${n}</text><text x="${x}" y="${y+168}" text-anchor="middle" font-size="31" fill="#5a4636">${rand(H)}${z?' '+z:''}</text>`}).join(''),
-    things:()=>[{k:'cash',x:374,y:800,w:140,h:144,name:`Half a pile, ${rand(H)}`,dot:0,art:pilePd(444,868,.5,rand(H),1.3)}],
-    places:()=>Object.fromEntries(C.map(([k,n],i)=>[k,[at(i)[0]-184,at(i)[1]-165,368,355,n]])),drop:(k,p,ui)=>{A.good(2);ui.done(p);return true},bar:()=>['Close the catalogue',ui=>ui.done('none')]});if(gone())return;
-   if(q!=='none'){LS.set('treat_'+S.who,{...LS.get('treat_'+S.who,{}),[q]:N});if(q!=='coffee')S.paid=N;
-    did.push({car:`${I} drive a newer car.`,phone:'I have a new phone.',guit:'There’s a guitar on the wall.',coffee:`There’s a coffee machine in ${us?'our':'my'} kitchen, and its jug went to the mikveh.`}[q]);await next();if(gone())return;
-    if(q==='coffee')await machineComes(N,gone,next,me9,K);else if(q==='car'){S.t=620;await street({box:deepBox([150,390,700,460],898),say:'It’s delivered in the morning.',back:()=>whoAt('street',S.who+'_stand',265,842)+(us?whoAt('street',(W?'m':'w')+'_stand',195,842):''),things:()=>[{k:'car',x:345,y:640,w:430,h:210,name:'The new car',art:thingAt('street',`car_${S.who}_s_new`,560,853),tap:ui=>{A.tone(440,.18,.07,0,'square');A.tone(554,.18,.07,0,'square');ui.busy=1;ui.say('The hooter works.');ui.wait(1400).then(()=>ui.done())}}]})}
-    else if(q==='phone')await table({say:'I switch it on.',things:()=>[{k:'phone',x:225,y:240,w:450,h:350,name:'My new phone',art:prop7('phone',450,570,450),tap:ui=>{A.tone(1175,.16,.07);A.tone(1568,.2,.06,.12);ui.busy=1;ui.say('My messages are on it already.');ui.wait(1400).then(()=>ui.done())}}]});
-    else await byHand({W:1200,H:800,bg:'#b99874',box:deepBox([400,250,400,510],800),say:'It has a hook of its own.',back:()=>room(me(690)),things:()=>[{k:'guit',x:480,y:285,w:90,h:170,name:'The guitar',tap:ui=>{[196,247,294,392].forEach((f,i)=>A.tone(f,.9,.06,i*.09,'triangle'));ui.busy=1;ui.say('It needs tuning.');ui.wait(1700).then(()=>ui.done())}}]});
-    if(gone())return}}}
-
- /* ================= 5. more than a tenth: something has to go, unless what went before still pays for it ================= */
- if(T>1&&!pay){const give=k=>{LS.set('sold_'+S.who,{...LS.get('sold_'+S.who,{}),[k]:N});S.paid=N},has=k=>k==='bike'?!W&&!sold('bike'):k==='guit'||k==='coffee'?treat(k):!sold(k),none=noCoffee(),
+ /* ================= 4. a fifth: something has to go, unless what went before still pays for it ================= */
+ if(T===2&&!pay){const give=k=>{LS.set('sold_'+S.who,{...LS.get('sold_'+S.who,{}),[k]:N});S.paid=N},has=k=>k==='bike'?!W&&!sold('bike'):k==='guit'||k==='coffee'?treat(k):!sold(k),none=noCoffee(),
    card=(k,x,y,a,b,art)=>({k,x,y,w:390,h:330,name:`${a}: ${b}`,dot:0,art:`<path d="M${x+8} ${y+330}h390v9h-390z" fill="#3a2010" opacity=".25"/><rect x="${x}" y="${y}" width="390" height="330" rx="14" fill="#fffdf6" ${INK7s}/>${art(x+195,y+205)}<text x="${x+195}" y="${y+258}" text-anchor="middle" font-size="31" font-weight="700" fill="#2a1c22">${a}</text><text x="${x+195}" y="${y+300}" text-anchor="middle" font-size="28" fill="#5a4636">${b}</text>`});
   const mine9=treat('car')&&IMG[`car_${S.who}_s_new`]?`car_${S.who}_s_new`:`car_${S.who}_s`,edge=(n,x,l)=>thingAt('street',n,x+(l?-1:1)*tallAt('street',n,x,853)*META[n][0]/META[n][1]/2,853);let gave1='';
   while(!gave1){await next();if(gone())return;
-   q=await table({say:`${rand((T-1)*P)} more than ${i1} budgeted for. What goes?`,sub:'',
+   q=await table({say:`${rand(H)} more than ${i1} budgeted for. What goes?`,sub:'',
     things:()=>[card('cup',45,40,none?'Coffee again':'My coffee','pays for one month',(x,y)=>`<g transform="translate(${x} ${y}) scale(1.2)">${cupPd()}</g>`),card('sell',465,40,'Something from home','one month, or two',(x,y)=>`<g data-near="1">${pic('phone',x-115,y-170,230,170)}</g>`),
      treat('coffee')?card('mach',465,410,'The coffee machine','pays for two months',(x,y)=>`<g transform="translate(${x} ${y+4}) scale(1.9)">${machPd(0)}</g>`):0,card('car',treat('coffee')?45:255,410,'My car','pays for every month',(x,y)=>`<g data-near="1">${pic('car2_s',x-165,y-172,330,173)}</g>`)].filter(c=>c&&(c.k!=='car'||has('car'))).map(c=>({...c,tap:ui=>{A.tick();ui.done(c.k)}}))});if(gone())return;
 
@@ -314,6 +331,20 @@ function payday(a){const my=++run,gone=()=>my!==run;(async()=>{const K=S.yr,N=PA
    give(o);gave1=o;did.push(`${BUY[0]} bought ${v.it}.`);A.door();await next();if(gone())return;
    if(bk){easel(1190,898,600,STRP()+edge(mine9,300));Z=[620,690,600];shulFit()}else if(kt){easel(1200,800,600,roomPic('kit','')+me9('kit',500));Z=[640,500,480];shulFit()}else{easel(1200,800,800,room(me(o==='guit'?690:1010)));Z=[o==='guit'?600:860,520,540];shulFit()}
    await okay(`It pays for ${MONTHS_[PAYS[o]]}, and the month adds up.`);if(gone())return}}
+ /* ================= 5. something nice, whenever there's enough for it, whatever I gave ================= */
+ {const have=was+lc(),C=[['car','This year’s model'],['phone','A new phone'],['guit','A guitar'],['coffee','A coffee machine']].filter(([k])=>!(LS.get('treat_'+S.who,{})[k])&&!(k==='car'&&LS.get('sold_'+S.who,{}).car)),note=(x,y,n,w=9)=>Array.from({length:n},(_,i)=>pilePd(x+(i%w)*40,y+(i/w|0)*46,.5,'',.4)).join('');
+ if(C.some(([k])=>PRICE[k]<=have)){await makeNew();if(gone())return;const pc={car:(x,y)=>pic(`car_${S.who}_s_new`,x-150,y-78,300,157),phone:(x,y)=>`<g data-near="1">${pic('phone_new',x-100,y-74,200,148)}</g>`,guit:(x,y)=>`<g transform="translate(${x-118} ${y-8}) rotate(-90) scale(1.5)">${guitPd}</g>`,coffee:(x,y)=>`<g transform="translate(${x} ${y+92}) scale(2.3)">${machPd(1)}</g>`},at=i=>[i%2?646:242,i<2?202:568];await next();if(gone())return;
+   q=await table({say:`There’s ${rand(have*H)} in the envelope for later, and there’s a catalogue.`,sub:'I can put it on a picture, or I can wait.',
+    back:()=>`<path d="M52 32H862V782H52Z" fill="#3a2010" opacity=".25"/><path d="M40 20H848V770H40Z" fill="#fffdf6" ${INK7s}/><path d="M444 20V770" stroke="#d8ccb2" stroke-width="5"/>`+C.map(([k,n],i)=>{const[x,y]=at(i);return`<rect x="${x-184}" y="${y-165}" width="368" height="355" rx="14" fill="${['#e6eef4','#f4ead6','#e9f0e0','#f3e3dc'][i]}"/>${pc[k](x,y-20)}<text x="${x}" y="${y+118}" text-anchor="middle" font-size="34" font-weight="700" fill="#2a1c22">${n}</text>${note(x-(PRICE[k]-1)*20,y+156,PRICE[k])}`}).join('')+note(430,850,have),
+    things:()=>[{k:'cash',x:100,y:790,w:280,h:150,name:`The envelope for later, with ${rand(have*H)}`,dot:0,art:`<g transform="translate(240 868) scale(.9)">${envPd(0,0,ENVN.later,0,1)}</g>`}],
+    places:()=>Object.fromEntries(C.map(([k,n],i)=>[k,[at(i)[0]-184,at(i)[1]-165,368,355,n]])),drop:(k,p,ui)=>{if(PRICE[p]>have){ui.say(`That’s ${PRICE[p]} of these, and there ${have===1?'is 1':`are ${have}`} in the envelope. It can wait.`);return false}A.good(2);ui.done(p);return true},bar:()=>['I’ll wait',ui=>ui.done('none')]});if(gone())return;
+   if(q!=='none'){const buy=()=>{LS.set('treat_'+S.who,{...LS.get('treat_'+S.who,{}),[q]:N});keep({buy:q});S.paid=N};if(q!=='coffee')buy();
+    did.push({car:`${I} drive a newer car.`,phone:'I have a new phone.',guit:'There’s a guitar on the wall.',coffee:`There’s a coffee machine in ${us?'our':'my'} kitchen, and its jug went to the mikveh.`}[q]);await next();if(gone())return;
+    if(q==='coffee')await machineComes(buy,gone,next,me9,K);else if(q==='car'){S.t=620;await street({box:deepBox([150,390,700,460],898),say:'It’s delivered in the morning.',back:()=>whoAt('street',S.who+'_stand',265,842)+(us?whoAt('street',(W?'m':'w')+'_stand',195,842):''),things:()=>[{k:'car',x:345,y:640,w:430,h:210,name:'The new car',art:thingAt('street',`car_${S.who}_s_new`,560,853),tap:ui=>{A.tone(440,.18,.07,0,'square');A.tone(554,.18,.07,0,'square');ui.busy=1;ui.say('The hooter works.');ui.wait(1400).then(()=>ui.done())}}]})}
+    else if(q==='phone')await table({say:'I switch it on.',things:()=>[{k:'phone',x:225,y:240,w:450,h:350,name:'My new phone',art:prop7('phone',450,570,450),tap:ui=>{A.tone(1175,.16,.07);A.tone(1568,.2,.06,.12);ui.busy=1;ui.say('My messages are on it already.');ui.wait(1400).then(()=>ui.done())}}]});
+    else await byHand({W:1200,H:800,bg:'#b99874',box:deepBox([400,250,400,510],800),say:'It has a hook of its own.',back:()=>room(me(690)),things:()=>[{k:'guit',x:480,y:285,w:90,h:170,name:'The guitar',tap:ui=>{[196,247,294,392].forEach((f,i)=>A.tone(f,.9,.06,i*.09,'triangle'));ui.busy=1;ui.say('It needs tuning.');ui.wait(1700).then(()=>ui.done())}}]});
+    if(gone())return}}}
+
  if(T>1)typeof badge==='function'&&badge('more');
  await next();if(gone())return;S.paid=N;
  homeScene();yearEnd(YEAR[K].n,did,'Have this payday again',()=>payday(1));
