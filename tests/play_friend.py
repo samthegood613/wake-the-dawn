@@ -1,4 +1,4 @@
-import sys,os
+import sys,os,traceback
 from playwright.sync_api import sync_playwright
 # plays the friend who converts: python3 tests/play_friend.py m,390,780 w,320,568
 # m: Josh. Three evenings of cards, the Beth Din beside him and then again as him. w: Leah. One evening, answers as her, leaves in the middle and comes back. Wrong answers come first everywhere.
@@ -94,7 +94,7 @@ def run(b,who,W,H,mode):
                 h+=1;fits('more cards')
                 if tea and 'tea' in v:
                     if shots:sh('more')
-                    but('tea');tea=0;s=wait();
+                    but('tea');tea=0;h-=1;s=wait();
                     if shots:sh('tea')
                     continue
                 if h>=hands:but('stop');return
@@ -196,5 +196,5 @@ with sync_playwright() as p:
     for a in sys.argv[1:] or['m,390,780','w,320,568']:
         q=a.split(',')
         try:E+=run(b,q[0],int(q[1]),int(q[2]),q[3] if len(q)>3 else '')
-        except Exception as x:E.append(f'{a} stopped: {str(x)[:500]}');[c.pages[-1].screenshot(path=f'friend_stop_{q[0]}{q[1]}.png') for c in b.contexts if c.pages]
+        except Exception as x:traceback.print_exc();E.append(f'{a} stopped: {str(x)[:500]}');[c.pages[-1].screenshot(path=f'friend_stop_{q[0]}{q[1]}.png') for c in b.contexts if c.pages]
     b.close();print('ERRORS',E)

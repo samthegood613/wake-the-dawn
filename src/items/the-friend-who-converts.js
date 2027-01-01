@@ -32,15 +32,15 @@ const IT9={pot:['The pot for the plata','k_pot',1],candles:['The Shabbat candles
   egg:['glass'],spoon:['pan'],coldspoon:['pan'],sign:['cheese'],wait:['chick'],milkfirst:['yog','bread'],gift:['wine'],dough:['bread'],kasher:['pot'],afterc:['rusk'],afterb:['bread'],onebite:['bread','soup','chick'],corn:['yog'],asher:['towel'],shema:['siddur'],feet:['siddur'],mincha:['siddur'],tongue:['siddur'],bed:['siddur'],modeh:['siddur'],newest:['hanuk'],kitni:['soup'],search:['bread'],lean:['cup']},
  GR9={fri:'Friday',nig:'At the table',day:'Shabbat day',out:'Havdalah',kit:'Kitchen',bra:'Brachot',tef:'Shul',yea:'The year',hom:'People'},
  SB9=[['sha','Shabbat at the table',['fri','nig','day','out']],['kit','The kitchen, and brachot',['kit','bra']],['yea','Shul, the year and people',['tef','yea','hom']]],
- Q9=id=>FQ.find(q=>q[0]===id),for9=q=>!q[7]||!q[7].only||q[7].only===S.who,
+ Q9=id=>FQ.find(q=>q[0]===id),fu9=c=>c[7]&&c[7].f?(Array.isArray(c[7].f[0])?c[7].f:[c[7].f]):[],for9=q=>!q[7]||!q[7].only||q[7].only===S.who,
  /* somebody who has lived that chapter has been taught it. Otherwise we read it first, from the book on the table */
  known9=c=>c!=='book'&&(c==='d1'||c==='d2'||openAll()||['m','w'].some(w=>lived(w,c)||LS.get('played_'+w,[]).includes(c)||LS.get('played_'+w,[]).some(u=>{const U=unitOf(u);return U&&U[5].includes(c)}))),
  mem9=()=>LS.get('friend_'+S.who,[]),keep9=id=>{const l=mem9().filter(q=>q!==id);l.push(id);LS.set('friend_'+S.who,l)},
  PH9=s=>'Peninei Halacha, '+s,
  two9=t=>{const w=t.split(' ');if(w.length<2||t.length<11)return[t];let b=1,m=99;for(let i=1;i<w.length;i++){const d=Math.max(w.slice(0,i).join(' ').length,w.slice(i).join(' ').length);if(d<m){m=d;b=i}}return[w.slice(0,b).join(' '),w.slice(b).join(' ')]},
- word9=(t,x,y,w,h,z=32,c='#fff6e2')=>{const l=two9(t),k=Math.min(z,(w-16)/(Math.max(...l.map(q=>q.length))*.54));return`<rect x="${x-w/2}" y="${y-h}" width="${w}" height="${h}" rx="9" fill="${c}" ${INK7s}/>${l.map((q,i)=>`<text x="${x}" y="${y-h/2+k*.34+(i-(l.length-1)/2)*k*1.12}" text-anchor="middle" font-size="${k}" font-weight="700" fill="#2a1c22">${q}</text>`).join('')}`},
+ word9=(t,x,y,w,h,z=32,c='#fff6e2')=>{const l=two9(t),k=Math.min(z,(w-16)/(Math.max(...l.map(q=>q.length))*.62));return`<rect x="${x-w/2}" y="${y-h}" width="${w}" height="${h}" rx="9" fill="${c}" ${INK7s}/>${l.map((q,i)=>`<text x="${x}" y="${y-h/2+k*.34+(i-(l.length-1)/2)*k*1.12}" text-anchor="middle" font-size="${k}" font-weight="700" fill="#2a1c22">${q}</text>`).join('')}`},
  /* a cup for tea, and a second one: the same cup, twice. A piece of cake is drawn */
- item9=(k,x,y,W)=>{if(k==='one cup'||k==='another cup')return prop7('tea_cup0',x,y,W*.56)+tag7(x,y+2,k==='one cup'?'One cup':'Another',W*.15);if(k==='cake')return`<ellipse cx="${x}" cy="${y-W*.1}" rx="${W*.42}" ry="${W*.13}" fill="#fff" ${INK7s}/><path d="M${x-W*.26} ${y-W*.14}V${y-W*.42}L${x+W*.24} ${y-W*.5}V${y-W*.2}Z" fill="#e9c98a" ${INK7s}/><path d="M${x-W*.26} ${y-W*.42}L${x+W*.24} ${y-W*.5}L${x+W*.1} ${y-W*.58}L${x-W*.22} ${y-W*.5}Z" fill="#fffaf0" ${INK7s}/>`;
+ item9=(k,x,y,W)=>{if(k==='one cup'||k==='another cup')return prop7('tea_cup0',x,y,W*.56)+tag7(x,y+2,k==='one cup'?'One cup':'Another',W*.15);if(k==='towel')return`<ellipse cx="${x}" cy="${y}" rx="${W*.4}" ry="${W*.05}" fill="#0002"/>${[0,1,2].map(i=>`<rect x="${x-W*.36}" y="${y-W*(.17+i*.15)}" width="${W*.72}" height="${W*.16}" rx="${W*.07}" fill="${['#e9eef4','#f6f8fb','#fff'][i]}" ${INK7s}/>`).join('')}<path d="M${x+W*.16} ${y-W*.46}V${y-W*.02}M${x+W*.23} ${y-W*.46}V${y-W*.02}" stroke="#4d7fb5" stroke-width="${W*.03}"/>`;if(k==='cake')return`<ellipse cx="${x}" cy="${y-W*.1}" rx="${W*.42}" ry="${W*.13}" fill="#fff" ${INK7s}/><path d="M${x-W*.26} ${y-W*.14}V${y-W*.42}L${x+W*.24} ${y-W*.5}V${y-W*.2}Z" fill="#e9c98a" ${INK7s}/><path d="M${x-W*.26} ${y-W*.42}L${x+W*.24} ${y-W*.5}L${x+W*.1} ${y-W*.58}L${x-W*.22} ${y-W*.5}Z" fill="#fffaf0" ${INK7s}/>`;
   const q=IT9[k];if(!q)return word9(k,x,y,W*.98,W*.62,W*.19);const[iw,ih]=META[q[1]],w=Math.min(W*q[2],W*.86*iw/ih);return prop7(q[1],x,y,w)},
  name9=k=>IT9[k]?IT9[k][0]:k==='one cup'?'A cup':k==='another cup'?'Another cup':k,
  /* things in a row on a table. live: they can be tapped. done: already taken, in their order */
@@ -72,7 +72,7 @@ function friend9(only){const my=++run,gone=()=>my!==run,W=S.who==='w',N=NM9(),n=
   me=(x,y,h)=>stand7((W?'w_stand':'m_stand')+hairOn(),x,y,h),
   again=()=>openYear(S.who,K,S.tale);
  /* my friend's kitchen table: the painted counter, with my friend behind it. Its wall is another colour, because it isn't my kitchen */
- let tea9=0;const KB=(inner,box=[20,452,860,800])=>box7(900,1342,`<image href="${IMG.ml_home}" x="-900" width="900" height="1342" transform="scale(-1 1) translate(900 0)"/><image href="${IMG.ml_home}" x="900" width="900" height="1342" transform="translate(1800 0) scale(-1 1) translate(-900 0)"/><image href="${IMG.ml_home}" width="900" height="1342"/><rect x="-900" y="-900" width="2700" height="900" fill="#f6ecd6"/><rect x="-900" y="-900" width="2700" height="1798" fill="#a9c9bf" opacity=".3"/><rect x="-900" y="1340" width="2700" height="1200" fill="#7d5632"/>
+ let tea9=0;const KB=(inner,box=[20,452,860,800])=>box7(900,1342,`<image href="${IMG.ml_home}" x="-900" width="900" height="1342" transform="translate(1 0) scale(-1 1) translate(900 0)"/><image href="${IMG.ml_home}" x="900" width="900" height="1342" transform="translate(1799 0) scale(-1 1) translate(-900 0)"/><image href="${IMG.ml_home}" width="900" height="1342"/><rect x="-900" y="-900" width="2700" height="900" fill="#f6ecd6"/><rect x="-900" y="-900" width="2700" height="1798" fill="#a9c9bf" opacity=".3"/><rect x="-3000" y="1340" width="6900" height="4000" fill="#7d5632"/>
    <clipPath id="tb9"><rect x="0" y="0" width="900" height="902"/></clipPath><g clip-path="url(#tb9)">${pic(N.f,450-1300*META[N.f][0]/META[N.f][1]/2,452,1300*META[N.f][0]/META[N.f][1],1300)}</g>${tea9?`<g pointer-events="none">${prop7('tea_cup1',250,1010,104)}${prop7('tea_cup1',610,1010,104)}</g>`:''}`+inner,box),
   bk9=(live=1)=>live?thing7('book','The book on the table',690,890,170,150,prop7('bk6_2',775,1030,128)):`<g pointer-events="none">${prop7('bk6_2',775,1030,128)}</g>`,
   talkBox=[200,440,680,620],
@@ -81,16 +81,16 @@ function friend9(only){const my=++run,gone=()=>my!==run,W=S.who==='w',N=NM9(),n=
  const lay=l=>KB(l.map((id,i)=>{const x=122+i%4*218,y=1072+(i/4|0)*152;return thing7('c'+i,'A card about '+GR9[Q9(id)[1]].toLowerCase(),x-104,y-136,208,142,word9(GR9[Q9(id)[1]],x,y,196,126,38,{fri:'#f6dfb2',nig:'#f6dfb2',day:'#f6dfb2',out:'#d9cdea',kit:'#cfe3d0',bra:'#cfe3d0',tef:'#cddff0',yea:'#cddff0',hom:'#f1cfd3'}[Q9(id)[1]]))}).join(''),[10,430,880,812]);
 
  async function card(id){const c=Q9(id),[,g,Q,f,a,src,ch,m]=c;X.see=SEE9[id]||[];A.page();
-  if(f[0]!=='book'&&await kept(async()=>!known9(ch)&&!mem9().includes(id)?1:0)){if(gone())return;KB(bk9(1),talkBox);await okay(`“${Q}”`,`${n}: “Let’s read that one first.”`,'Open the book');if(gone())return;A.page();await pages7('#8a4f6d',[{b:PH9(src),h:Q,t:`<p>${a}</p>${m&&m.f?`<p>${m.f[2]}</p>`:''}`}],'Close the book');if(gone())return}
+  if(f[0]!=='book'&&await kept(async()=>!known9(ch)&&!mem9().includes(id)?1:0)){if(gone())return;KB(bk9(1),talkBox);await okay(`“${Q}”`,`${n}: “Let’s read that one first.”`,'Open the book');if(gone())return;A.page();await pages7('#8a4f6d',[{b:PH9(src),h:Q,t:`<p>${a}</p>${fu9(c).map(x=>`<p>${x[2]}</p>`).join('')}`}],'Close the book');if(gone())return}
   /* now and then my friend answers first, and I say whether that's it */
   const first=f[0]==='say'&&await kept(async()=>Math.random()<.34?1+(Math.random()<.5):0);if(gone())return;
   if(first){const t=first===1?f[1]:f[2][0];X.draw(X.see,0);let cc=Q,ss=`${n}: “${t}?”`,q;
    for(;;){q=await pickOne(cc,ss,[['y','That’s it'],['x','I don’t think so']]);if(gone())return;if(q==='book')continue;if((q==='y')===(first===1))break;A.no();helped(K);wrongCap();cc=first===1?`${n} has it right.`:f[2][1];ss=`${n}: “${t}?”`}
    A.good(2);if(first===2){await okay(f[2][1],'','Go on');if(gone())return}}
   else{await ask9(Q,f,a,src,X,gone);if(gone())return}
-  if(['tap','ord'].includes(f[0])===false)KB(row9(X.see,mix9(3,22,878).slice(0,X.see.length),1200,210)+bk9(0),X.see.length?undefined:talkBox);
-  await okay(`${n}: “${a}”`,PH9(src),m&&m.f?'And then?':'Next card');if(gone())return;
-  if(m&&m.f){await ask9(m.f[0],m.f[1],m.f[2],m.f[3],X,gone);if(gone())return;await okay(`${n}: “${m.f[2]}”`,PH9(m.f[3]),'Next card');if(gone())return}
+  if(['tap','ord'].includes(f[0])===false)KB(row9(X.see,mix9(3,22,878).slice(0,X.see.length).map(x=>x+(3-X.see.length)*143),1200,210)+bk9(0),X.see.length?undefined:talkBox);
+  await okay(`${n}: “${a}”`,PH9(src),fu9(c)[0]?'And then?':'Next card');if(gone())return;
+  for(const[i,x]of fu9(c).entries()){await ask9(x[0],x[1],x[2],x[3],X,gone);if(gone())return;await okay(`${n}: “${x[2]}”`,PH9(x[3]),fu9(c)[i+1]?'And then?':'Next card');if(gone())return}
   keep9(id);if(!o.cards.includes(id))o.cards.push(id)}
 
  const KETTLE=[['“The first time I went to shul, I sat in somebody’s seat. She gave me her siddur.”','“The first time I went to shul, I sat in somebody’s seat. He gave me his siddur.”'],['“I make the same kugel each week. It’s the only thing I can cook.”'],['“My neighbour heard me singing Shalom Aleichem through the wall. Now he knows the tune.”'],['“I keep my candlesticks where my keys used to be. I had to find a new place for my keys.”'],
@@ -126,13 +126,13 @@ function friend9(only){const my=++run,gone=()=>my!==run,W=S.who==='w',N=NM9(),n=
     <rect x="-4000" y="496" width="8800" height="4000" fill="#7a5230"/>${wood9(482,178)}<path d="M-4000 482H4800M-4000 660H4800M-4000 690H4800" stroke="#3a2417" stroke-width="4" opacity=".75"/>
     <g pointer-events="none">${[250,520].map(x=>prop7(BD.cups===2?'tea_cup1':'gl1',x,BD.cups===2?546:556,BD.cups===2?58:104)).slice(0,BD.cups?2:0).join('')}${items.length?'':prop7('bk6_2',720,600,92)}</g>
     ${row9(items,xs,650,live?176:150,live,done)}<rect x="-4000" y="960" width="8800" height="3000" fill="#9a6e48"/>
-    ${extra||back9(N.b,262,676,900)+back9(myBack,540,686,900)+(BD.who===3?say9(262+(W?110:96),716):'')+`<rect x="-4000" y="1010" width="8800" height="3000" fill="#9a6e48"/>`+chair9(262)+chair9(540)+(BD.seat===1?tag7(262,872,n,34):'')}${BD.q&&vh<620?`<g pointer-events="none">${tag7(104,682,n,34)}</g>`:''}`,BD.q&&vh<620?[14,178,772,510]:[14,150,772,850])},
+    ${extra||back9(N.b,262,676,900)+back9(myBack,540,686,900)+(BD.who===3?say9(262+(W?110:96),716):'')+`<rect x="-4000" y="1010" width="8800" height="3000" fill="#9a6e48"/>`+chair9(262)+chair9(540)+(BD.seat===1?tag7(262,872,n,34):'')}${BD.q&&vh<620?`<g pointer-events="none">${tag7(104,BD.q>1?506:682,n,34)}</g>`:''}`,BD.q&&vh<620?[14,178,772,BD.q>1?345:510]:[14,150,772,850])},
   speak=i=>{BD.q=0;BD.who=i;DIN()};
  async function beth(way){BD.seat=way;BD.who=-1;BD.cups=0;BD.t=0;BD.away=0;S.t=600;const play=way===1,K1='friend';
   const say=async(i,t,b)=>{speak(i);await okay(t,DY[i][1],b||'Go on')},ans=async(t,l=[],s='')=>{BD.q=0;BD.who=3;DIN(l);await okay(`${n}: “${t}”`,s,'Go on')},
-   XB=i=>({K:K1,btn:1,sub:DY[i][1],lk:'I’d look it up',q:t=>t,no:t=>t,draw:(l,live,done)=>{BD.q=1;BD.who=i;DIN(l,live,done)}}),
+   XB=i=>({K:K1,btn:1,sub:DY[i][1],lk:'I’d look it up',q:t=>t,no:t=>t,draw:(l,live,done)=>{BD.q=live?1:2;BD.who=i;DIN(l,live,done)}}),
    /* as my friend I choose between two true answers. Neither of them is wrong */
-   chat=async(i,t,A1,l=[])=>{let r=A1[0];if(play){speak(i);BD.q=1;DIN();const q=await pickOne(t,DY[i][1],A1.map((x,j)=>['a'+j,x]));if(gone())return;r=A1[+String(q)[1]]||r}else{await say(i,t);if(gone())return}await ans(r,l)},
+   chat=async(i,t,A1,l=[])=>{let r=A1[0];if(play){speak(i);BD.q=2;DIN();const q=await pickOne(t,DY[i][1],A1.map((x,j)=>['a'+j,x]));if(gone())return;r=A1[+String(q)[1]]||r}else{await say(i,t);if(gone())return}await ans(r,l)},
    /* a card. how: 'back' goes back on an answer, 'who' is asked who says so */
    cardB=async(i,id,how)=>{const[,g,Q,f,a,src,,m]=Q9(id),l=f[0]==='tap'?[f[1]]:f[0]==='ord'?f[1]:SEE9[id]||[];
     if(play){const x={...XB(i),see:l};BD.who=i;const r=await ask9(Q,f,a,src,x,gone);if(gone())return;if(r==='look'&&f[0]!=='book'){await say(i,'“That’s what the book is for.”');if(gone())return}await ans(a,l);if(gone())return}
@@ -141,7 +141,7 @@ function friend9(only){const my=++run,gone=()=>my!==run,W=S.who==='w',N=NM9(),n=
      else if(how==='back'){await ans(f[0]==='yn'?(f[1]?'No. No, wait.':'Yes. No, wait.'):'I think… No, wait. Let me start again.',l);if(gone())return}
      await ans(a,l);if(gone())return}
     if(how==='who'){await say(2,'“And who says so?”');if(gone())return;await ans(`It’s in Peninei Halacha, in the book on ${src.replace(/ [\d:]+$/,'')}. I’d have to look up the page.`);if(gone())return;await say(2,`“${src.split(' ').at(-1)}. I looked it up this morning.”`);if(gone())return}
-    if(m&&m.f){if(play){await ask9(m.f[0],m.f[1],m.f[2],m.f[3],{...XB(i),see:l},gone);if(gone())return}else{await say(i,`“${m.f[0].replace(/[“”]/g,'')}”`);if(gone())return}await ans(m.f[2],l);if(gone())return}},
+    for(const x of fu9(Q9(id))){if(play){await ask9(x[0],x[1],x[2],x[3],{...XB(i),see:l},gone);if(gone())return}else{await say(i,`“${x[0].replace(/[“”]/g,'')}”`);if(gone())return}await ans(x[2],l);if(gone())return}},
    step=async(t,mins)=>{BD.t=t;S.t+=mins};
   /* which cards come up: those we practised first, and otherwise only what this player has been taught, or a page in the book */
   const pick=await kept(async()=>{const seen=mem9(),P=(g,k,not=[])=>{const a=FQ.filter(c=>g.includes(c[1])&&for9(c)&&!not.includes(c[0])&&!['plan','lower','tammuz'].includes(c[0])&&(seen.includes(c[0])||known9(c[6])||c[3][0]==='book')),r=c=>(seen.includes(c[0])?0:1)+Math.random()*.9;return a.map(c=>[r(c),c[0]]).sort((x,y)=>x[0]-y[0]).slice(0,k).map(x=>x[1])};
@@ -155,6 +155,7 @@ function friend9(only){const my=++run,gone=()=>my!==run,W=S.who==='w',N=NM9(),n=
   await chat(0,'“What do you like best in shul?”',['Lecha Dodi, when everybody turns round to the door.','The end, when the children sing Adon Olam.'],['siddur']);if(gone())return;
   await step(.15,8);
   await say(1,'“You have six people coming on Friday night. Talk us through it, from the afternoon.”');if(gone())return;
+  await say(2,'“We’ll ask the way you’d ask yourself: what do I do?”');if(gone())return;
   await cardB(1,'plan');if(gone())return;
   await cardB(0,pick.fr[0],'who');if(gone())return;if(pick.fr[1]){await cardB(2,pick.fr[1]);if(gone())return}
   BD.cups=2;A.pour();await step(.3,8);await say(1,'He pours the tea. “Milk is in the small jug. Now, they’re all at your table.”');if(gone())return;
@@ -208,7 +209,7 @@ function friend9(only){const my=++run,gone=()=>my!==run,W=S.who==='w',N=NM9(),n=
   await okay(`${n}: “I’ve written some questions on cards. Would you practise with me? And would you come along?”`,'','“I’d like to. Both.”');if(gone())return;
   await okay(`${n}: “Then these are yours.”`,'Two of the bagels.','Walk home');if(gone())return;
   /* ---- 2. at home, what I look up first ---- */
-  S.t=690;const mine=()=>box7(900,1342,`<image href="${IMG.ml_home}" x="900" width="900" height="1342" transform="translate(1800 0) scale(-1 1) translate(-900 0)"/><image href="${IMG.ml_home}" width="900" height="1342" transform="scale(-1 1)"/><image href="${IMG.ml_home}" width="900" height="1342"/><rect x="-900" y="-900" width="2700" height="902" fill="#fbf3df"/><rect x="-900" y="1340" width="2700" height="1200" fill="#7d5632"/>`+thing7('phone','My phone',90,930,220,200,prop7('phone',200,1110,170))+thing7('book','My book',350,900,220,230,prop7('bk6_0',460,1110,150))+thing7('bagel','The bagels',610,930,220,200,prop7('bagel',720,1110,160)),[40,620,820,600]);
+  S.t=690;const mine=()=>box7(900,1342,`<image href="${IMG.ml_home}" x="900" width="900" height="1342" transform="translate(1799 0) scale(-1 1) translate(-900 0)"/><image href="${IMG.ml_home}" width="900" height="1342" transform="scale(-1 1)"/><image href="${IMG.ml_home}" width="900" height="1342"/><rect x="-900" y="-900" width="2700" height="902" fill="#fbf3df"/><rect x="-3000" y="1340" width="6900" height="4000" fill="#7d5632"/>`+thing7('phone','My phone',90,930,220,200,prop7('phone',200,1110,170))+thing7('book','My book',350,900,220,230,prop7('bk6_0',460,1110,150))+thing7('bagel','The bagels',610,930,220,200,prop7('bagel',720,1110,160)),[40,620,820,600]);
   await next(mine);if(gone())return;
   await tap7(K,'At home I look up how we treat somebody who has converted.','',['book'],{phone:'I don’t write to anybody about it. I look in my book.',bagel:'The bagel can wait a few minutes.'});if(gone())return;A.page();
   await pages7('#8a4f6d',[{b:'Peninei Halacha, on converts 1:1',h:'To love',t:'<p>“<b>You shall love the ger</b>, for you were gerim in the land of Egypt.” <small>Devarim 10:19</small></p><p>A ger is somebody who has converted. I love every Jew, and for a ger the Torah says it again.</p><p>I do it with words, and with what I do.</p>'},
@@ -238,7 +239,7 @@ function friend9(only){const my=++run,gone=()=>my!==run,W=S.who==='w',N=NM9(),n=
 
  async function kid9(){const kd={cake:0,her:0,juice:0,talk:0,man:0,card:0,seen:{}},T=(g,x,y,w,h,l)=>TP(g,x,y,w,h,l);S.t=695;let q,c='',s='';
   const them=(k,x,y,H)=>{const[w,h]=META[k];return`<ellipse cx="${x}" cy="${y}" rx="${H*.17}" ry="${H*.024}" fill="#0a0f2a55"/>`+pic(k,x-H*w/h/2,y-H,H*w/h,H)},
-   hall=(x,rab='rb_cup')=>{easel(1300,1264,496,`<g transform="scale(1 -1)">${pic('kiddush',0,-2,1300,1264)}</g><g transform="translate(0 2526) scale(1 -1)">${pic('kiddush',0,0,1300,1264)}</g>`+pic('kiddush',0,0,1300,1264)+them('fm2',488,948,286)+them(rab,612,940,292)+them('fw1',742,944,278)+them(N.sh,548,1046,346)+them(shabMe(),690,1052,W?348:358)+them(W?'noa1':'ez2',812,1034,340)
+   hall=(x,rab='rb_cup')=>{easel(1300,1264,496,`<g transform="scale(1 -1)">${pic('kiddush',0,-2,1300,1264)}</g><svg x="0" y="1262" width="1300" height="600" viewBox="480 1100 400 160" preserveAspectRatio="none"><image href="${IMG.kiddush}" width="1300" height="1264"/></svg>`+pic('kiddush',0,0,1300,1264)+them('fm2',488,948,286)+them(rab,612,940,292)+them('fw1',742,944,278)+them(N.sh,548,1046,346)+them(shabMe(),690,1052,W?348:358)+them(W?'noa1':'ez2',812,1034,340)
      +`<g transform="translate(408 872)"><path d="M-66 0L-58 -74H58L66 0Z" fill="#fff" ${INK7s}/><text y="-44" text-anchor="middle" font-size="20" font-weight="700" fill="#8a4f6d">Thank you</text><text y="-18" text-anchor="middle" font-size="20" fill="#2a1c22">from ${n}</text></g>`+x);
     shulFit=()=>{sides();const sv=$('#shul svg'),p=$('#panel').innerHTML?$('#panel').getBoundingClientRect():null,b=p&&p.height?p.top-6:vh-90,cc=$('#cap').getBoundingClientRect(),t=cc.height&&$('#cap').innerText?cc.bottom:62,z=vw>vh?b/1264:Math.max(vw/712,(b-60)/1264);sv.style.cssText=`width:${1300*z}px;height:${1264*z}px;left:${1300*z<vw?(vw-1300*z)/2:Math.min(0,Math.max(vw-1300*z,vw/2-496*z))}px;top:${Math.max(b-1264*z,t+8-640*z)}px`};Z=[1];shulFit()},
    room=(r,all)=>hall(T('man',440,660,102,112,'A man in a grey suit')+T('rab',562,660,102,112,'The Rabbi')+T('wom',692,660,102,112,'A woman from shul')+T('fri',498,784,102,250,n)+T('pal',750,784,102,250,pal)+T('her',206,892,104,102,'The herring')+T('cake',250,786,102,102,'The almond cake')+T('juice',140,786,102,104,'My grape juice')+T('card',358,784,104,104,'The card on the table'),r);
@@ -265,4 +266,4 @@ function friend9(only){const my=++run,gone=()=>my!==run,W=S.who==='w',N=NM9(),n=
    await okay('“Almonds! I have an almond tree.” He tells us all about it.','“Do not hurt him.” Vayikra 19:33','Go on');if(gone())return}}
 }
 /* the bank as the test reads it: nothing in the game uses this */
-function bank9(w){return{q:FQ.flatMap(c=>[[c[2],c[3],c[0]],...(c[7]&&c[7].f?[[c[7].f[0],c[7].f[1],c[0]+'+']]:[])]),names:Object.fromEntries(FQ.flatMap(c=>c[3][0]==='tap'?[c[3][1],...Object.keys(c[3][2])]:c[3][0]==='ord'?c[3][1]:[]).map(k=>[name9(k),k])),ids:FQ.filter(c=>!c[7]||!c[7].only||c[7].only===w).map(c=>[c[0],c[1]])}}
+function bank9(w){return{q:FQ.flatMap(c=>[[c[2],c[3],c[0]],...fu9(c).map(x=>[x[0],x[1],c[0]+'+'])]),names:Object.fromEntries(FQ.flatMap(c=>[c[3],...fu9(c).map(x=>x[1])]).flatMap(h=>h[0]==='tap'?[h[1],...Object.keys(h[2])]:h[0]==='ord'?h[1]:[]).map(k=>[name9(k),k])),ids:FQ.filter(c=>!c[7]||!c[7].only||c[7].only===w).map(c=>[c[0],c[1]])}}
