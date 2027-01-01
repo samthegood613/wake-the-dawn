@@ -40,6 +40,10 @@ Already settled, so there's no need to ask:
 Sam, 1 January: "I want painter to prioritise my character page." **Open `team/rabbi/brief.md` and do that before anything on this page.** The brief, the references and Sam's answers are all in that folder. Paint stages 1 and 2, open the pull request, and go straight on with the list below.
 
 ## Start here: the next two passes
+**Received on 1 January, checked and in, thank you:** `torah-dancers`, `children-tallit`, `tisha-shul-night`, `sukkot-shop`, `yard-places`, `yard-above`, `sechach-above`. Don't paint these again.
+
+**Next, after the Rabbi: `simchat-torah-shul.png`, 1536 by 1024.** Our own shul on Simchat Torah, from the back, with the pews pushed against the side walls and the floor clear. **Men and women are side by side:** the mechitza runs from the back of the room towards the ark, as in `tisha-shul-night.png`, women on the left and men on the right. It never runs across the room. The ark is open in the middle at the front with the bimah before it. On the right, circles of men and boys, three of them holding a Sefer Torah, and only three. On the left, circles of women and girls holding hands. Evening, every light on, about ninety people. Then the same room again with nobody in it, `simchat-torah-shul-empty.png`. These replace `women-simchat-torah.png`, whose mechitza runs the wrong way; that was Editor's mistake in the brief, not yours.
+
 Two passes on 1 January gave about 25 pictures each before the usage ran out. So **plan on 25 pictures a pass**, in this order. Sheets on green hold **eight to twelve things each**, well apart, about the same size: one picture, many props. If a pass ends early, the next one goes on from the same place.
 
 The game is being changed so that the player does things with their own hands. That's why these come first.
@@ -48,7 +52,7 @@ The game is being changed so that the player does things with their own hands. T
 
 *First, four of yours that Sam wants changed (1 January). Keep each picture's place, size and light, and change only this. Save over the same file name:*
 - `torah-dancers.png`: **three Sifrei Torah only.** Some men hold one, and the rest dance without. As many men as there are in our shul on Yom Tov, so the floor is full: about forty, all ages, with boys among them.
-- `women-simchat-torah.png`: the women are **dancing too, and joyful,** in circles, hands joined. No Sifrei Torah with them.
+- (Replaced by `simchat-torah-shul` above: leave this one.) `women-simchat-torah.png`: the women are **dancing too, and joyful,** in circles, hands joined. No Sifrei Torah with them.
 - `children-tallit.png`: **boys and girls.** Many of the children more funky and casual in what they wear: bright socks, sneakers, a stripy jersey, curly hair loose, a cape from Purim. Nothing with writing or a character on it. **The big tallit has its tzitzit, one bunch at each corner we can see.**
 - `tisha-shul-night.png`: not everyone has their own light. **The lights of the shul are dim,** and a few people share a torch or a candle. Some sit on **children's chairs or on cushions,** some on the floor.
 
@@ -162,7 +166,7 @@ No writing on anything, no brands.
 - b. The shul before dawn: every light on, dark windows, people in coats. And a man at the bimah with a shofar to his lips, on green.
 - c. Mom, front and three-quarter and on a phone screen, with the face she has in `originals/phone-contact-portraits.png`. Ezra's front door from the street.
 
-### 9. Tu Bishvat
+### 9. Tu Bishvat (and section 17, the fruit, which Sam asked for)
 - a. A fig tree in leaf with three figs, one small and green, two ripe. On green.
 - b. The shul garden: a lawn and a bed of turned earth, late afternoon. 900 by 1200. Five children in school clothes round a hole, one with a watering can, on green.
 - c. On green: a fig sapling with its roots in a ball of earth; planted and leaning; tied to a stick; a spade.
