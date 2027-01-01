@@ -2,6 +2,8 @@
    Sam: "at shul, they announced that we're skipping Tachanun today, and you can have some of the customs involved. See what Rabbi Melamed says
    about planting a tree." His rule: do, then show, then tell, and what I choose is seen again later.
    Sam, 1 January 2027: do, don't show. The stall, the tray, the fig tree, the spade and the can are handled (by-hand.js).
+   Sam, 1 January 2027: "Tu Bishvat - the game of the year is a good idea but too simple. The tachunan is also good but very text based I wonder if there's a better way."
+   "Make it that 50% of the time I find a worm in the date." "Remember that Our Dad Got Free Parking. Show a little picture of a dad so happy because he got free parking."
    The fruit that is painted is cut by tools/prep_tu_fruit.py. The peach, plum, mango and watermelon, the stall and the garden tools are drawings until they're painted.
    Halachah, all from team/sources/tisha-bav-tu-bishvat.md: it is the new year for trees, which decides the year a fruit belongs to for tithes and
    orlah (Yamim Nora'im 3:3 note; Kashrut 2:4); no Tachanun on the day or at Mincha the day before (Prayer 21:7); planting fruit trees is part of
@@ -17,7 +19,7 @@
    mangoes (picked from December to the end of March, freshplaza.com) and bananas. Berakhot 8:2: Ha'etz is for fruit of a plant whose trunk lasts from year to year; a banana's stem
    doesn't, and what is sown every year isn't a tree, so both are Ha'adamah. 9:8 and 9:10: Ha'etz first, if I like them equally. 10:3: Al Ha'etz covers all the tree fruit, and
    the fruit of the ground has its own Borei Nefashot. There is no Shehecheyanu on the peach, plum or mango: they've been in the shops for weeks by now (17:15) */
-/* FOR SAM: the source file doesn't say what fixes a fruit's year. The sorting goes by when the fruit began to grow. Please check it */
+/* What fixes a fruit's year, and all of Sam's notes of 1 January 2027 about the year, Tachanun, the worm and Our Dad Got Free Parking, are in tu-bishvat-trees.js */
 YEAR.tub={n:'Tu Bishvat',s:'No Tachanun, fruit and planting a tree',b:'Peninei Halacha',src:'Prayer 21:7',c:'#3f6b3a',own:1,p:[],go:tuBishvat};
 /* what there is to bring: what it's called, its picture (in a box 60 wide), whether it grows on a tree, whether it's one of the seven kinds, and if it isn't from a tree, why */
 /* under a close picture of a table: the near end of it has a woven cloth, and a pavement has its stones, so that a tall phone isn't filled with plain colour */
@@ -50,45 +52,28 @@ const fruitArt=k=>{const d=k===NEW6.k?NEW6.art:FRUIT6[k][1];return typeof d==='f
  plate6=(cx,cy,rx,on1)=>{const w=rx*.42;return`<ellipse cx="${cx}" cy="${cy+rx*.07}" rx="${rx*1.02}" ry="${rx*.44}" fill="#3a2417" opacity=".3"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${rx*.42}" fill="#f4efe4" stroke="#4a5a7a" stroke-width="${rx*.025}"/><ellipse cx="${cx}" cy="${cy}" rx="${rx*.8}" ry="${rx*.31}" fill="none" stroke="#7d93b8" stroke-width="${rx*.012}"/>${on1.map((k,i)=>{const c=on1.length>8?5:4,n=Math.min(c,on1.length-(i<c?0:c)),j=i%c;return fruitAt(k,cx+(j-(n-1)/2)*rx*(c>4?.36:.43),cy+(on1.length>4?(i<c?-rx*.16:rx*.1):-rx*.05),c>4?w*.86:w)}).join('')}`},
  sapling=(x,y,lean=0,H=260,roots=1)=>`<g transform="translate(${x} ${y}) rotate(${lean}) scale(${H/260})">${roots?'<path d="M-34 -6Q0 -18 34 -6L24 40Q0 52 -24 40z" fill="#5c3b22" stroke="#2a180a" stroke-width="4"/>':''}<path d="M0 0Q-5 -90 2 -190" fill="none" stroke="#6b4a26" stroke-width="12" stroke-linecap="round"/><path d="M0 -90l-30 -34M1 -125l34 -36M2 -160l-24 -38" fill="none" stroke="#6b4a26" stroke-width="7" stroke-linecap="round"/><g fill="#6f9a3f" stroke="#2f4a1c" stroke-width="3">${[[-36,-132,-40],[40,-168,35],[-28,-206,-25],[6,-214,20],[-12,-140,-70],[18,-118,60]].map(([a,b,r])=>`<ellipse cx="${a}" cy="${b}" rx="17" ry="28" transform="rotate(${r} ${a} ${b})"/>`).join('')}</g></g>`;
 
-function tuBishvat(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who==='w',nb=W?'Leah':'Ezra';let q;
+function tuBishvat(){const ink=ink8,blob=blob8,leaf=leaf8,my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who==='w',nb=W?'Leah':'Ezra';let q;
  const next=async fn=>{$('#fade').style.opacity=1;await wait(rewinding()?0:600);if(gone())return;$('#panel').innerHTML='';cap('');fn();$('#fade').style.opacity=0;await wait(rewinding()?0:250)},
   me=(sel)=>$$('#you .bk').forEach(e=>e.setAttribute('class','bk '+sel));
 
- /* ---- 1. the morning in shul. By habit, my head goes on to my arm ---- */
+ /* ---- 1. the morning in shul. My head is down when the call comes: I lift it, look round, and turn past Tachanun ---- */
  S.t=445;S.L=S.Ls=1;NO=0;
  /* close enough to see my own head go down on to my arm */
- const pew=(on1,l=[])=>{shulView(0,'wd');me(on1);const e=$('#you'),m=e.ownerSVGElement.getScreenCTM().inverse().multiply(e.getScreenCTM()),b=e.getBBox(),P=(x,y)=>new DOMPoint(x,y).matrixTransform(m),p=P(b.x,b.y),q2=P(b.x+b.width,b.y+b.height),x=Math.min(p.x,q2.x),w=Math.abs(q2.x-p.x),y=Math.min(p.y,q2.y),h=Math.abs(q2.y-p.y),cx=x+w/2,sid=[cx+(cx>512?-1:1)*80,y+68]/* on the rail in front of me */;
-   $('#shul svg').insertAdjacentHTML('beforeend',(l.includes('sid')?`<ellipse cx="${sid[0]}" cy="${sid[1]+27}" rx="30" ry="6" fill="#3a2417" opacity=".35"/>${pic('o_siddur',sid[0]-20,sid[1]-18,40,40*META.o_siddur[1]/META.o_siddur[0])}`:'')+(l.includes('me')?TP('me',cx-34,y,68,Math.min(h,110),on1.includes('cover')?'My head, on my arm':'My arm, in front of me'):'')+(l.includes('sid')?TP('sid',sid[0]-38,sid[1]-44,76,88,'My siddur, at Tachanun'):'')+(l.includes('nb')?TP('nb',cx+(cx>512?-1:1)*52-34,y-112,72,76,nb+', in front of me'):''));
-   Z=[cx,y+h*.2,430];shulFit=()=>closer(1024,1536,$('#shul svg'));shulFit()};
+ const pew=(on1,l=[],near=430)=>{shulView(0,'wd');me(on1);const e=$('#you'),m=e.ownerSVGElement.getScreenCTM().inverse().multiply(e.getScreenCTM()),b=e.getBBox(),P=(x,y)=>new DOMPoint(x,y).matrixTransform(m),p=P(b.x,b.y),q2=P(b.x+b.width,b.y+b.height),x=Math.min(p.x,q2.x),w=Math.abs(q2.x-p.x),y=Math.min(p.y,q2.y),h=Math.abs(q2.y-p.y),cx=x+w/2;
+   $('#shul svg').insertAdjacentHTML('beforeend',(l.includes('me')?TP('me',cx-34,y,68,Math.min(h,110),on1.includes('cover')?'My head, on my arm':'My arm, in front of me'):'')+(l.includes('nb')?TP('nb',cx+(cx>512?-1:1)*52-34,y-112,72,76,nb+', in front of me'):''));
+   Z=[cx,y+h*.2-(near>430?40:0),near];shulFit=()=>closer(1024,1536,$('#shul svg'));shulFit()};
  await next(()=>pew('po-sit',['me']));if(gone())return;
- await pickOne('We’ve just finished the Amidah, and I sit down.','On most weekdays, Tachanun comes next. I put my head down on my arm.',[]);if(gone())return;
- A.cloth();let why=0,c='From the front, the gabbai calls out: “No Tachanun today!”',s='My head is still down.';
- for(;;){pew('po-sit po-cover',['me','sid',...(why?[]:['nb'])]);q=await pickOne(c,s,[]);if(gone())return;s='';
-  if(q==='me')break;
-  if(q==='nb'){why=1;A.tick();c=`${nb} whispers: “It’s Tu Bishvat, the new year for trees. On Tu Bishvat we don’t say Tachanun.”`}
-  else{A.no();helped('tub');wrongCap();c='Tachanun isn’t said today. I leave it out, along with everyone else.'}}
- pew('po-sit');A.good(2);
- await okay(why?`${nb}: “We didn’t say it at Mincha yesterday afternoon either.”`:`${nb} whispers: “It’s Tu Bishvat, the new year for trees. On Tu Bishvat we don’t say Tachanun.”`,why?'No Tachanun on Tu Bishvat, or at Mincha the day before.':'“We didn’t say it at Mincha yesterday afternoon either.”','Carry on davening');if(gone())return;
+ await pickOne('The Amidah is over, and I sit down for Tachanun.','',[]);if(gone())return;
+ A.cloth();pew('po-sit po-cover',['me']);await wait(rewinding()?0:900);if(gone())return;
+ await pickOne('From the front: “No Tachanun today!”','',[]);if(gone())return;
+ A.cloth();pew('po-sit',['nb'],760);await pickOne('I look round. Nobody else has their head down.','',[]);if(gone())return;
+ A.tick();pew('po-sit',['me']);$('#shul .tp[data-g=me]').setAttribute('aria-label','My siddur');await pickOne(`${nb}: “It’s Tu Bishvat, the new year for trees.”`,'I open my siddur.',[]);if(gone())return;
+ cap('');await turnPast();if(gone())return;
 
- /* ---- 2. a new year for trees: three figs from one tree, and which year each belongs to ---- */
- const FIG={a:['a month','before',190,290,'old','It began before Tu Bishvat, so it belongs to the year that’s ending.'],b:['two weeks','after',710,290,'new','It began after Tu Bishvat, so it belongs to the new year.'],c:['a week before,','picked in summer',450,165,'old','The day it’s picked doesn’t move it. It began before Tu Bishvat.']},got={};
- const ink='stroke="#3a2417" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"',
-  basket=(x,t)=>`<ellipse cx="${x}" cy="905" rx="190" ry="20" fill="#3a2417" opacity=".25"/><path d="M${x-170} 770H${x+170}L${x+138} 890Q${x} 912 ${x-138} 890Z" fill="#c99358" ${ink}/><path d="M${x-160} 808H${x+160}M${x-150} 848H${x+150}M${x-100} 774l14 124M${x-35} 774l6 130M${x+35} 774l-6 130M${x+100} 774l-14 124" stroke="#8a5a30" stroke-width="4" fill="none"/><rect x="${x-112}" y="816" width="224" height="56" rx="12" fill="#fdf7e8" ${ink}/><text x="${x}" y="856" text-anchor="middle" font-size="38" font-weight="700" fill="#33261a">${t}</text>`,
-  blob=(l,f)=>`<g fill="${f}">${l.map(([a,b,k])=>`<ellipse cx="${a}" cy="${b}" rx="${k*1.1}" ry="${k}"/>`).join('')}</g>`,
-  leaf=(x,y,a,z=1,f='#7fa94b')=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${z})"><path d="M0 34Q-4 20 -16 22Q-34 20 -26 4Q-44 -8 -26 -18Q-26 -40 -8 -28Q0 -52 8 -28Q26 -40 26 -18Q44 -8 26 4Q34 20 16 22Q4 20 0 34z" fill="${f}" stroke="#2f4a1c" stroke-width="3" stroke-linejoin="round"/><path d="M0 34V-30M0 10L-22 0M0 10L22 0" stroke="#2f4a1c" stroke-width="2" fill="none"/></g>`,
-  CAN=[[200,230,130],[700,230,130],[450,150,160],[330,330,120],[570,330,120],[450,300,140]],
-  treeBack=()=>`<rect x="-2000" y="-2000" width="5000" height="2640" fill="#cfe4ee"/><path d="M-2000 560Q-200 470 450 545T3000 520V3000H-2000z" fill="#b9a26a" ${ink}/><path d="M-2000 520Q-900 420 -300 520T450 490T1400 500T3000 470V560H-2000z" fill="#9db27a" opacity=".8"/>
-   <path d="M395 700Q430 560 405 450L270 330L420 420L450 260L480 420L640 330L495 455Q470 570 510 700Q455 715 395 700z" fill="#9a7350" ${ink}/><path d="M430 690q20 -110 8 -210M470 690q-14 -100 4 -200" stroke="#6b4a2c" stroke-width="4" fill="none"/>
-   <g stroke="#2f4a1c" stroke-width="10">${blob(CAN,'#6f9a3f')}</g>${blob(CAN,'#6f9a3f')}${blob([[190,190,80],[690,190,80],[440,100,100]],'#86b04f')}${[[90,200,-30],[150,130,10],[300,90,-15],[390,40,5],[520,45,20],[610,95,-10],[760,130,25],[810,230,40],[130,330,-50],[340,250,15],[560,240,-20],[770,330,45],[330,420,-30],[560,420,25],[450,300,0],[250,170,30],[650,170,-25]].map(([x,y,a],i)=>leaf(x,y,a,1,i%3?'#7fa94b':'#93bd5c')).join('')}
-   ${[[60,960],[250,1010],[470,975],[700,1020],[860,965],[120,1090],[380,1110],[600,1130],[820,1100],[220,1180],[500,1210],[740,1190]].map(([x,y])=>`<path d="M${x} ${y}q-4 -18 -14 -24M${x} ${y}q0 -20 2 -30M${x} ${y}q6 -16 16 -20" fill="none" stroke="#7c6a34" stroke-width="5" stroke-linecap="round"/>`).join('')}${basket(225,'Old year')}${basket(675,'New year')}<path d="M450 740V905" stroke="#b4303c" stroke-width="12" stroke-linecap="round"/><rect x="345" y="700" width="210" height="58" rx="12" fill="#b4303c" ${ink}/><text x="450" y="741" text-anchor="middle" font-size="35" font-weight="700" fill="#fff">Tu Bishvat</text>`,
-  tag=(x,y,a,b)=>`<path d="M${x} ${y-14}v12" stroke="#3a2417" stroke-width="3"/><rect x="${x-148}" y="${y}" width="296" height="82" rx="12" fill="#fdf7e8" stroke="#3a2417" stroke-width="3"/><text text-anchor="middle" font-size="32" font-weight="700" fill="#33261a"><tspan x="${x}" y="${y+34}">${a}</tspan><tspan x="${x}" y="${y+69}">${b}</tspan></text>`,
-  figAt=(x,y,h)=>pic('fu_fig',x-h*.318,y,h*.635,h);
+ /* ---- 2. the new year for trees: a fig tree through the year, and then a young one (tu-bishvat-trees.js) ---- */
  $('#fade').style.opacity=1;await wait(rewinding()?0:600);if(gone())return;S.t=480;setTimeout(()=>$('#fade').style.opacity=0,120);
- await byHand({W:900,H:940,box:[12,8,876,920],bg:'#cfe4ee',back:treeBack,say:'What does a new year for trees mean? I think of a fig tree in the Land of Israel.',sub:'Each label says when that fig began to grow. Which year is it from?',
-  things:()=>Object.entries(FIG).map(([k,[a,b,x,y]],i)=>got[k]?{k,x:0,y:0,w:0,h:0,still:1,dot:0,name:'A fig in the basket',tap:()=>{},art:figAt(({old:225,new:675})[got[k]]+(k==='c'?55:k==='a'?-55:0),676,112)}:{k,x:x-148,y:y,w:296,h:205,dot:0,name:`A fig that began to grow ${a} ${b} Tu Bishvat`.replace('before, picked in summer Tu Bishvat','before Tu Bishvat, and is picked in summer'),art:figAt(x,y,120)+tag(x,y+122,a,b)}).sort((a,b)=>a.w-b.w),
-  places:()=>({old:[50,700,350,210,'The old year'],new:[500,700,350,210,'The new year']}),
-  drop:(k,to,ui)=>{if(to!==FIG[k][4]){helped('tub');ui.say(FIG[k][5],'',1);return false}got[k]=to;A.good(1+Object.keys(got).length);ui.say(Object.keys(got).length<3?FIG[k][5]:'One tree, one spring, and two different years.',Object.keys(got).length<3?'':'The year matters for tithes, and for orlah, the rules for a young tree’s fruit.');return true},
-  bar:()=>Object.keys(got).length===3?['Fold up my siddur',ui=>ui.done('ok')]:null});if(gone())return;
+ await figYear(gone);if(gone())return;
+ await youngTree(gone);if(gone())return;
 
  /* ---- 3. Noa, and fruit. What people do, not a rule ---- */
  await next(()=>{S.t=690;easel(1200,800,330,roomPic('living',''))});if(gone())return;A.buzz();
@@ -119,10 +104,7 @@ function tuBishvat(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.
  const NK=NEW6.k,PL=k=>k===NK?NEW6.n:k==='pom'?'Pomegranates':FRUIT6[k][0],there=[...shown,NK],first=SEVEN5.find(k=>there.includes(k)),
   eat=k=>{for(let i=0;i<2;i++)A.noise(1500,.1,.12,i*.18,.8);if(k===NK)lit[0]=0;else shown.splice(shown.indexOf(k),1);o.ate.push(k);tabl(1)},
   /* dates are opened too, before the bracha (Kashrut 23:13) */
-  DATE=(x,a,pip)=>`<g transform="translate(${x} 205) rotate(${a})"><ellipse rx="52" ry="118" fill="#8a4f22" stroke="#3d200c" stroke-width="7"/><ellipse rx="36" ry="98" fill="#d99a55"/>${pip?'<ellipse rx="15" ry="60" fill="#a8825a" stroke="#4d3014" stroke-width="5"/><path d="M0 -46V46" stroke="#4d3014" stroke-width="4"/>':'<ellipse rx="15" ry="58" fill="#b87436"/>'}</g>`,
-  dates=async()=>{const at=cut=>{easel(800,640,400,`<rect x="-2000" y="-2000" width="5000" height="5000" fill="#b98552"/><rect x="200" y="30" width="400" height="350" rx="26" fill="#e2c091" stroke="#3a2417" stroke-width="5"/>${cut?DATE(330,-6,1)+DATE(470,6,0):'<g transform="translate(400 205)"><ellipse rx="56" ry="122" fill="#8a4f22" stroke="#3d200c" stroke-width="7"/><path d="M-18 -70q-14 60 0 130M16 -84q14 70 2 150" fill="none" stroke="#c08447" stroke-width="7" stroke-linecap="round"/></g>'+TP('date',280,70,240,270,'A date')}`);$$('#shul .tp circle').forEach(e=>e.remove());
-     shulFit=()=>{const c=$('#cap').getBoundingClientRect(),p=$('#panel').innerHTML?$('#panel').getBoundingClientRect():null,t=$('#cap').innerText&&c.height?c.bottom+6:62,b=p&&p.height?p.top-8:vh-90,z=Math.min((vw-8)/520,(b-t)/400,1.6);$('#shul svg').style.cssText=`width:${800*z}px;height:${640*z}px;left:${(vw-800*z)/2}px;top:${(t+b)/2-205*z}px;overflow:visible`};Z=[0];shulFit()};
-   at(0);await pickOne('I open the dates before I eat them, and look inside.','Peninei Halacha, Kashrut 23:13',[]);if(gone())return;A.noise(1800,.1,.12,0,.8);at(1);$('#shul svg').insertAdjacentHTML('beforeend',TP('eat',230,60,340,290,'The open date'));$$('#shul .tp circle').forEach(e=>e.remove());await pickOne('Only the stone. This one is fine to eat.','',[]);if(gone())return;tabl()},
+  dates=async()=>{const v=await checkDates();if(gone())return;o.worm=+v.slice(1);tabl()},
   /* watermelon and banana. Noa shows me how to know, and I put the fruit with the plant it's like. The second of them is covered by the first */
   ground=async k=>{const n=FRUIT6[k][0].toLowerCase();
    if(!o.ad){const card=(x,t,a)=>`<rect x="${x+7}" y="278" width="350" height="390" rx="22" fill="#3a2417" opacity=".25"/><rect x="${x}" y="268" width="350" height="390" rx="22" fill="#fdf7e8" ${ink}/><path d="M${x+20} 545H${x+330}V576H${x+20}z" fill="#8a5f38"/><path d="M${x+20} 545H${x+330}" ${ink}/>${a}<text x="${x+175}" y="630" text-anchor="middle" font-size="42" font-weight="700" fill="#33261a">${t}</text>`,
@@ -149,7 +131,8 @@ function tuBishvat(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.
    if(begin||NEW6.b!=='haetz'){cap('');await sayIt(NEW6.b);if(gone())return}
    if(nw){await okay('Shehecheyanu is for a fruit the first time I eat it in its season.',begin?'I’ve said Ha’etz, and now I say this.':NEW6.b==='haetz'?'Ha’etz is said already, and covers the figs.':'','Say it');if(gone())return;cap('');await sayIt('tubSheh');if(gone())return;o.sheh=1}
    eat(NK);if(!nw)await okay('There’s no Shehecheyanu on the figs. It’s only for the first time in the season.','','Go on')};o.ate=[];
- tabl(1);await tapFor('tub','Noa: “The Torah praises the Land for seven kinds, so they come first.”','“Of the fruit: olives, then dates, grapes, figs and pomegranates.” Peninei Halacha, Berakhot 9:10',[first],Object.fromEntries([...new Set([...SEVEN5,...Object.keys(FRUIT6),NK])].map(k=>[k,SEVEN5.includes(k)?`${PL(first)} come before ${PL(k).toLowerCase()}.`:FRUIT6[k][2]?'A fruit of the seven kinds comes first.':'I like them all the same, so Ha’etz comes before Ha’adamah.'])));if(gone())return;
+ await dadOrder(gone);if(gone())return;
+ tabl(1);await tapFor('tub','Which fruit do I start with?','Our Dad Got Free Parking.',[first],Object.fromEntries([...new Set([...SEVEN5,...Object.keys(FRUIT6),NK])].map(k=>[k,SEVEN5.includes(k)?`${PL(first)} come before ${PL(k).toLowerCase()}.`:FRUIT6[k][2]?'A fruit of the seven kinds comes first.':'I like them all the same, so Ha’etz comes before Ha’adamah.'])));if(gone())return;
  if(first===NK){await fresh(1);if(gone())return}else{if(first==='dates'){await dates();if(gone())return}cap('');await sayIt('haetz');if(gone())return;eat(first)}
  /* then whatever I like, in any order */
  for(let c='Ha’etz covers the other fruit from trees too.',nx='';shown.length||lit[0];c=nx,nx=''){q=await pickOne(c,'',[['x','“That’s enough for me”',1]]);if(gone())return;if(q==='x')break;
@@ -217,4 +200,4 @@ function tuBishvat(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.
   await pickOne('It still leans a little, the way I left it.','One of the girls has found a stick to tie it to.',[]);if(gone())return;lean=0;tied=1;A.cloth()}
  garden6();
  await okay(crooked?'Now it has a stick to hold it up.':'It stands quite straight, the way I set it.',left.length?`The children have found my plate. ${named([left[0]]).replace(/^./,x=>x.toUpperCase())} ${/s$/.test(FRUIT6[left[0]][0])?'go':'goes'} first.`:'','Go home');if(gone())return;
- yearEnd('Tu Bishvat',['No Tachanun: it’s the new year for trees.',`I took Noa ${o.brought.length>2?'a full plate of fruit':named(o.brought)}, and said the bracha.`,`I planted a fig tree. ${crooked?'It needed a stick to stand straight.':'It stands straight.'}`,],'Live Tu Bishvat again',()=>openYear(S.who,'tub'))})()}
+ yearEnd('Tu Bishvat',['No Tachanun today, or at Mincha yesterday.',`I took Noa ${o.brought.length>2?'a full plate of fruit':named(o.brought)}, and said the bracha.${o.worm?` ${o.worm>1?'Two dates':'One date'} had a worm.`:''}`,`I planted a fig tree. ${crooked?'It needed a stick to stand straight.':'It stands straight.'}`,],'Live Tu Bishvat again',()=>openYear(S.who,'tub'))})()}

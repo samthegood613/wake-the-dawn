@@ -7,3 +7,9 @@
 - "I put the rest of the plate down on the grass, for afterwards." and "The Rabbi holds out a spade to me." The garden.
 - "A boy holds the little tree in the hole." I hold it now. "I push it in with the children." "Nearly there." The soil.
 - "A girl finds a stick and ties the tree to it." Now I tie it.
+
+## 1 January 2027, after Sam's notes
+- "We've just finished the Amidah, and I sit down. On most weekdays, Tachanun comes next. I put my head down on my arm." Shorter now. "We didn't say it at Mincha yesterday afternoon either" is on the last page. "Tachanun isn't said today. I leave it out, along with everyone else" is now the reason when I tap its words in the siddur.
+- The first fig game: three figs with labels ("a month before Tu Bishvat", "two weeks after", "a week before, picked in summer") and "One tree, one spring, and two different years. The year matters for tithes, and for orlah, the rules for a young tree's fruit." I slide the months and watch now.
+- "Noa: The Torah praises the Land for seven kinds, so they come first. Of the fruit: olives, then dates, grapes, figs and pomegranates." Now it's Our Dad Got Free Parking.
+- "I open the dates before I eat them, and look inside. Only the stone. This one is fine to eat." Each date goes up to the light now.

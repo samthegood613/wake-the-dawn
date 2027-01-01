@@ -1,11 +1,11 @@
-"""The fruit of Tu Bishvat, cut from originals/tu-bishvat-fruit.png: dates, grapes, apples, a banana and olives, one whole fig, and a fig cut open.
+"""The fruit of Tu Bishvat, cut from originals/tu-bishvat-fruit.png: dates, grapes, apples, a banana, olives and pomegranates, one whole fig, and a fig cut open.
 Run from the project folder."""
 import json,sys
 sys.path.insert(0,'tools')
 from PIL import Image,ImageDraw,ImageOps
 from prep_meal import parts,at,save,M
 P=parts('tu-bishvat-fruit.png',1)
-for n,x,y in(('dates',220,250),('grapes',640,250),('apple',1540,260),('banana',300,660),('olives',840,680)):save('fu_'+n,at(P,x,y),170)
+for n,x,y in(('dates',220,250),('grapes',640,250),('apple',1540,260),('banana',300,660),('olives',840,680),('pom',1450,680)):save('fu_'+n,at(P,x,y),170)
 full=Image.new('RGBA',(1774,887))
 for p,i in P:full.alpha_composite(i,p)
 k=443.5/900
