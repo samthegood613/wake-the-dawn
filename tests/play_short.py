@@ -9,8 +9,8 @@ rows = ['Birchot HaTorah', 'Birchot HaShachar',
         'Brachot before Shema', 'Shema, all three paragraphs',
         'Shema, first verse', 'Emet Veyatziv', 'Amidah']
 columns = ['0123467', '013467', '01567', '1567', '567', '57']
-mins = [3, 3, 5, 4, 4, 1, 3, 6]
-lift = [29, 24, 16, 13, 10, 7]
+mins = [2, 2, 8, 5, 3, 1, 4, 6]
+lift = [30, 24, 16, 13, 11, 7]
 errors = []
 def args():
     out = []
@@ -47,7 +47,7 @@ with sync_playwright() as p:
         def plan(i):
             out = [f'{rows[int(j)]} · {mins[int(j)]} min' for j in columns[i]]
             if tef:
-                out.insert(sum(int(j) < 2 for j in columns[i]), 'Tefillin, on and off · 5 min')
+                out.insert(0, 'Tefillin, on and off · 5 min')
             return out
         reasons = set()
         for i in (4,5,0,1,2,3):
@@ -74,11 +74,11 @@ with sync_playwright() as p:
             for j in (0,1,2,3,5,4,6,7):
                 pg.click(f'[data-row="{j}"]')
             assert pg.get_attribute('[data-row="5"]','aria-pressed') == 'false'
-            long = 28 + (5 if tef else 0)
+            long = 30 + (5 if tef else 0)
             assert total() == f'My plan: {long} minutes'
             pg.click('[data-row="5"]')
             assert pg.get_attribute('[data-row="4"]','aria-pressed') == 'false'
-            assert total() == f'My plan: {long-3} minutes'
+            assert total() == f'My plan: {long-2} minutes'
             pg.click('[data-row="4"]')
             if i == 0:
                 # The longest band fits everything; leave one row out instead

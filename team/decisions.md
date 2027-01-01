@@ -645,3 +645,43 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - Sugar and milk in the tea before davening: "Give the player the option of if they can drink it without them or not".
 - Al Hamichyah on screen after the cake at the kiddush: "Yes, show it".
 - A bracha on my own grape juice after hearing Kiddush: "No". "It depends on whether you talk to people in between, give the player that choice".
+- Besamim, one bracha for every kind, mint and cinnamon as well: "It's right".
+- A light or television left on: "Yes but I want the bathroom light on".
+- The urn: "Because I can't boil water on Shabbat, that falls under cooking".
+- Zemirot: "It's right. We can add more later when we get the music sync issues right, it's a nice way to learn new".
+- A dvar Torah at the Friday night table: "Yes".
+- The Havdalah recording: "I'll check later".
+- Carrying the lost toy home on Yom Tov: "It's right". Putting up the notice on Shabbat: "No".
+- An egg with blood in it: "Pick out the blood spot".
+- Lettuce: "Soaking and rinsing is enough". "Option to check if you'd like and explain each option. So you can't do nothing but you can stop without looking".
+- Feeding a dog first: "Use PH wording and don't make it compulsory".
+- A cold drink at the work lunch: "Yes, it's fine". Borei Nefashot after a glass of cola or water: "Yes". Falafel balls are Shehakol, and the brachot of the work lunch: "It's right".
+- Suits to check for shaatnez: "An expensive one". The lab: "Leave it unnamed".
+- Covering the counter in the holiday cottage: "It's right".
+- Cereal at breakfast: "Yes". "Give options".
+- The brachot in the Three Weeks: "It's right". "Alcohol limited game baby".
+- Kashering glass for Pesach: "In SA we do the 3 day soak".
+- Drops of wine at the seder: "13 I think let's discuss". Not settled.
+- At Ezra's seder: Mah Nishtanah in the Sephardi order, "Yes". Hagafen on the cups, "Sephardi way".
+- After Yom Kippur: "A drink first".
+- The Fast of the Firstborn, whether it has the alarm: "No". "Explain I'll be going to a siyum even though I'm a firstborn. Only for Daniel, Rachel is not a firstborn so she doesn't have to fast".
+- Purim opening on the night before the fast: "It's right". Wine at the Purim meal: "Yes".
+- Litchis on Tu Bishvat: "Don't think the season is right for that?" He asked for options.
+- Short on time, in minutes: "Brachot 2 each, pesukei 8, Brachot before shama 5, shma 3, emet veyatziv". He left Emet Veyatziv open.
+- Tefillin on that list: "Tefillin first".
+- "The earliest time for the morning Shema": "It's right".
+- The page of words, for Sephardi, tallit, seder and hechsher: "Use my lexicon".
+- A bimah and a bookcase painted in the shul: "Both".
+- Listening to lashon hara, and telling it as a joke: "It's right".
+- Saying that women are exempt from some timed mitzvot: "Yes".
+- Kiddush Levanah on Rachel's Rosh Chodesh card: "Take it off hers".
+- Tefillat HaDerech in the version of Siddur Ashkenaz; Rachel's uncovered hair at home the morning after; "Now that I'm married, I wear a tallit as well as tefillin": "It's right", all three.
+- A bracha after the food in the yichud room: "Yes". The wedding words in the zimun at sheva brachot: "Yes, the wedding words".
+- The twins' names: "You choose".
+- Drops of wine at the seder, settled: "Keep sixteen".
+- Tu Bishvat: "Fresh figs" in place of litchis, and "Leave the sweets out".
+- When I count the Omer: "Between the courses".
+- The meal before the seudah mafseket, bread, soup and salad: "It's right".
+- Kiddush on Yom Tov by day: "Do veshamru instead". Asked again, because Veshamru is the passage for Shabbat. Not built.
+- Shabbat lunch: "I always get or give an invitation but I can eat alone if I want."
+- Matzah is eidut in the mitzvah table: "It's right". Where Shmitta goes: "I'll take a look".

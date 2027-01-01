@@ -54,7 +54,7 @@ The plan is `team/designs/the-year-and-a-life.md`: guests first, then the weddin
 | Done | A work lunch at a restaurant that isn't kosher (`src/items/work-lunch.js`). Editor | To Sam's ruling: I ask for the kosher place and it is full; a sealed meal, a cold drink only, and not going are each good, and my Rabbi can be asked. Fish and salad are not |
 | Done | The Rabbi's character. Editor | Approved by Sam on 31 December: `originals/rabbi-new-sheet.png`. Closed, nobody paints him again |
 | Done | Lost property on Shabbat and Yom Tov. Editor | A toy on the Shabbat walk is left until after Shabbat; on Yom Tov the toy may be carried and a purse may not. Questions for Sam in the log |
-| Later | Checking eggs and vegetables. A pet, fed before I eat | Sam asked, not started |
+| Done | Checking eggs and vegetables. A pet, fed before I eat | In `next`; changes after Sam's answers are on the way |
 | Rosh Hashanah | Hearing the shofar (`team/designs/rosh-hashanah.md`). Claude | Done, in `next` |
 | Yom Kippur | A seat beside me (`team/designs/yom-kippur.md`). ChatGPT designed it, Claude | In review |
 | Now | The search for chametz, richer; the Jewish year in order on the opening page; sounds of the place (`team/designs/search-for-chametz.md`). Claude | Done, in `next` |
@@ -94,6 +94,8 @@ Parked: matching the light to real times. Later places: Beit Midrash, butcher, J
 | Done | The Rabbi redrawn in the game's style, cut into every scene (`tools/prep60.py`) | Editor. The two whole paintings of him (`rabbi`, `rabbi6`) still show the old Rabbi |
 | Done | The night-before alarm for Esther and Tammuz; the kashrut checklist with my Rabbi; the music player in the Three Weeks; the morning after the wedding; the time calculator | Editor and helpers |
 | Now | The mikveh; supper at Kim's; the work meeting; finished-chapter ticks; the mitzvah categories on one table; a home chapter for each message; looking round the shul; Erev Shabbat shown being done | Helpers |
-| Next | The chapter page in ten units; the UOS mark in the supermarket; shopping into Friday; lashon hara as a learning slot; the sweep against `team/voice.md` | Sam's yes is in `team/decisions.md` |
+| Done | The chapter page in ten units | In `next` |
+| Next | The UOS mark in the supermarket; shopping into Friday; lashon hara as a learning slot; the sweep against `team/voice.md` | Sam's yes is in `team/decisions.md` |
 | 1 January | Shaatnez when Daniel buys his suit, and the honeymoon with Tefillat HaDerech and the cottage kitchen | Done, in `next`. The pictures are drawn until Painter reaches them |
-| Next | Zimun on Shabbat; Chol HaMoed; Yizkor; the Chanukah show; the twins and the family car | Sam's yes is in `team/decisions.md` |
+| Done | Zimun at Shabbat lunch; the twins and the family car | In `next` |
+| Next | Chol HaMoed; Yizkor; the Chanukah show; the twins' brit and naming | Sam's yes is in `team/decisions.md` |
