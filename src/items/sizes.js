@@ -38,7 +38,7 @@ RULER={
  /* drawn in code */
  balcony:{mark:'M-3000 596H4000V610H-3000Z',eye:390,up:120},
  candle_window:{mark:'M262 90H538V300H262Z',eye:500,up:160,tops:[[240,686,560,706,862,862]]},
- yz_side:{eye:740,up:149},kip_side:{mark:'M-2000 470H3000V650H-2000Z',eye:250,up:257},cst_map:{skip:1},car_seat:{mark:'id="ws7"',cm:8.3}
+ yz_side:{eye:740,up:149},kip_side:{mark:'M-2000 470H3000V650H-2000Z',eye:250,up:257},cst_map:{skip:1},/* the cottage: the worktop is 90 high, so 3.5 to a centimetre beside the wall. Small things on its shelves are shown larger, to be tapped */cot_kit:{cm:3.6},car_seat:{mark:'id="ws7"',cm:8.3}
  ,ketu:{w:900,eye:575,up:165}
  ,se_mine:{w:1024,eye:560,up:150,tops:[[30,850,860,1540,1229,2379]]},se_table:{w:1024,eye:560,up:150},se_lean:{w:1024,eye:560,up:150},se_story:{w:1024,eye:560,up:150,tops:[[30,850,860,1540,1229,2379]]},se_meal:{w:1024,eye:560,up:150},se_door:{w:1024,eye:560,up:150}
  ,tw_wall:{skip:1},tw_wall1:{skip:1},near:{cm:10},mz_door:{mark:'id="mz_door"',cm:5.2},tw_book:{mark:"id=\"tw_book\"",cm:17},ah_flats:{mark:'id="ah_flats"',cm:1.36},ah_lane:{mark:'id="ah_lane"',eye:137,up:274},tw_bedside:{mark:"id=\"tw_bedside\"",cm:9}
