@@ -37,21 +37,7 @@ async function estherShow(gone){let q;theatre();
  $('#shul #card').innerHTML=card();cast([['queen',250],['haman',450],['king',655,1]]);await tapPuppet('haman',450,'At her second dinner, the king asks, “Who has done this?”','Whom does Esther point to?',gone);if(gone())return;
  wobble('haman','cross');await wait(500);if(gone())return;move('haman',450,420);A.noise(300,.3,.2);await okay('“This wicked Haman!”');if(gone())return;
  curtain(false);await wait(900);if(gone())return;await okay('The Megillah tells the rest tonight.','','Switch it off');if(gone())return;A.tick();S.tv=1}
-/* second show: a little jug of oil. The script is ChatGPT's (team/designs/chanukah-show.md). 1 Maccabees 1 to 4, and Shabbat 21b as Rabbi Melamed
-   quotes it (Peninei Halacha, Zemanim 11:1): one jug sealed by the Kohen Gadol, enough for a day, and it burned for eight */
-async function jugShow(gone){let q;theatre();const cord=async t=>{$('#cord').innerHTML=`<g class="crd1"><path d="M756 470V716" stroke="#d9a441" stroke-width="7"/><path d="M742 716h28l8 60h-44z" fill="#d9a441" stroke="#5a3a24" stroke-width="3"/></g>`+TP('cord',690,600,140,200,'The curtain cord');await pickOne(t,'Pull the cord.',[]);if(gone())return;$('#cord').innerHTML='';curtain(true);await wait(1100)};
- cast([['greek',300],['sol',590,1]]);await cord('“A Little Jug of Oil.”');if(gone())return;
- await tapPuppet('greek',300,'A Greek king rules over the Land of Israel.','Tap the king.',gone);if(gone())return;await okay('He orders the Jews to stop keeping the Torah.');if(gone())return;
- cast([['mat',300],['yeh',590,1]]);await tapPuppet('mat',300,'In a small town there lives a Kohen called Matityahu.','Tap Matityahu.',gone);if(gone())return;await okay('He won’t obey the king. His five sons stand with him.');if(gone())return;
- cast([['yeh',300],['sol',590,1]]);await tapPuppet('yeh',300,'His son Yehudah leads a small army against a very big one.','Tap Yehudah.',gone);if(gone())return;wobble('sol','cross');await wait(600);if(gone())return;move('sol',1080);A.good(4);await okay('And they win.');if(gone())return;
- $('#shul #card').innerHTML=card(2);/* the end of the month, so no moon */cast([['yeh',270],['jug',590]]);await tapPuppet('jug',590,'They come back to the Temple. All the oil has been spoiled, except for one little jug.','Tap the jug.',gone);if(gone())return;
- q=await pickOne('It’s still sealed. But there’s only enough for one day.','What should they do?',shuffle([['now','Light it today'],['wait','Wait until there’s more']]));if(gone())return;
- cast([['yeh',230],['men',560]]);A.good(5);await okay(q==='now'?'Yes. They light what they have.':'It would be safer to wait. But they light what they have, today.');if(gone())return;
- /* eight days go by. I tap the Menorah, and each day leaves its light above the arches */
- $('#shul #card').insertAdjacentHTML('beforeend','<g id="days"></g>');await tapPuppet('men',560,'Will it still be burning tomorrow?','Tap the Menorah.',gone);if(gone())return;
- for(let i=0;i<8;i++){$('#shul #days').insertAdjacentHTML('beforeend',`<g class="day8"><circle cx="${240+i*60}" cy="556" r="30" fill="#ffd977" opacity=".35"/><circle cx="${240+i*60}" cy="556" r="13" fill="#fff0b8" stroke="#5a3a24" stroke-width="3"/></g>`);A.tone([262,294,330,349,392,440,494,523][i],.5,.07,0,'triangle');await wait(430);if(gone())return}
- await okay('It burns for eight days.');if(gone())return;await okay('The next year, they made these days a time to praise and thank Hashem.');if(gone())return;
- curtain(false);await wait(900);if(gone())return;await okay('It will be dark soon.','','Switch it off');if(gone())return;A.tick();S.tv=1}
+/* the second show, a little jug of oil, is in chanukah-show.js */
 /* third show: a basket in the reeds. The script is ChatGPT's (team/designs/pesach-show.md): Shemot 1:11, 2:1 to 10, 5:1 and 2, 7:28, 12:31 to 39.
    Pharaoh's daughter is heard about and never seen. What Miriam thinks is imagined, and either choice leads to what she did */
 async function basketShow(gone){let q;theatre();const cord=async t=>{$('#cord').innerHTML=`<g class="crd1"><path d="M756 470V716" stroke="#d9a441" stroke-width="7"/><path d="M742 716h28l8 60h-44z" fill="#d9a441" stroke="#5a3a24" stroke-width="3"/></g>`+TP('cord',690,600,140,200,'The curtain cord');await pickOne(t,'Pull the cord.',[]);if(gone())return;$('#cord').innerHTML='';curtain(true);await wait(1100)};
