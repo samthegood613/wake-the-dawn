@@ -130,7 +130,7 @@ def lamplit(im):
     # Friday night: the room is lit by its own three hanging lamps and not by the windows. Each lamp glows, throws a warm round on the ceiling above it, and a pool on
     # the pews and the front below it. Between the pools the room stays bright enough to read a siddur (Sam, 1 January: "More light, from lights not windows")
     a=np.array(im).astype(float)/255;y,x=np.mgrid[0:1536,0:1024].astype(float);g=lambda cx,cy,rx,ry:np.exp(-(((x-cx)/rx)**2+((y-cy)/ry)**2)/2)
-    far=.60+.10*np.clip((y-900)/500,0,1);light=far[...,None]*np.array([.98,.96,1.0])
+    far=.73+.05*np.clip((y-900)/500,0,1);light=far[...,None]*np.array([.98,.96,1.0])
     for cx,cy,rx,ry,k in((512,250,300,190,.30),(512,560,230,150,.26),(512,1010,250,110,.34),(512,1230,520,190,.34),(512,860,150,130,.26)):light=light+k*g(cx,cy,rx,ry)[...,None]*np.array([1.06,.95,.74])
     o=1-(1-np.clip(a*light,0,1))**1.06
     for cx,cy,r in((512,318,46),(512,641,32),(512,752,20)):    # the glass bowls, and their shine in the air

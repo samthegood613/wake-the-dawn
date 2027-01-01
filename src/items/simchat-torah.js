@@ -64,7 +64,8 @@ function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kis
   await okay('It’s one of the middle days of Sukkot. Some Ashkenazi men put on tefillin today, and some don’t.','It depends on custom. Peninei Halacha, Moadim 10:2','Why?');if(gone())return;
   q=await pickOne('Tefillin are a sign, and so is Shabbat, so we don’t wear them then. Some say sitting in the sukkah is a sign too. Others say these days are partly for work, so tefillin are worn.','Both are right. I keep the custom of my family or my shul.',[['leave','Leave my tefillin at home']]);if(gone())return;
   if(q==='tef'){S.cmt=1;A.cloth();table(0);await wait(rewinding()?0:700);if(gone())return}}
- await next(540,()=>shulStand('hm'));if(gone())return;
+ /* from Rachel's side the men are past the mechitza, so the picture is wide enough to take them in */
+ await next(540,()=>{shulStand('hm');if(W&&vw<vh){shulFit=()=>closer(1024,1536,$('#shul svg'));Z=[590,1150,780];shulFit()}});if(gone())return;
  await okay(W?'It’s one of the middle days of Sukkot. Some of the men have tefillin on and some don’t, each by his custom.':`Half the men have tefillin on, and half don’t. ${S.cmt?'I have mine on.':'Mine are at home.'}`,'We’ve said the whole of Hallel, waving the lulav.','Stay for Hoshanot');if(gone())return;
  await next(550,()=>show(circle(4,lulav,0,1)+(W?railS(CY+165)+me(230,CY+385,300)+pic('o_lulav',270,CY+160,90,114,'id="mine"')+pic('bw1',540,CY+100,110,290)+pic('bw3',690,CY+105,110,290):''),[450,CY-30,W?900:1000]));if(gone())return;
  let R=turning(.05,0);

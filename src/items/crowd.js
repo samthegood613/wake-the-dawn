@@ -60,12 +60,12 @@ const LVC={wd:{f:1,t:1,tef:1,rows:1},sh:{f:.6,t:.5},yt:{f:.9,t:.75},hh:{f:1,t:.9
  seatTaken=(c,q,r,i)=>c.rows?q==='m'||r%2&&!i:scat(r*7+i*3+(q==='w'?5:1))<c.f;
 /* me, seen from behind: in my Shabbat clothes on Shabbat, with tefillin on a weekday morning, and in my tallit once I'm married */
 function meBack(w,lv,out){const m=w==='m',tal=m&&lv!=='sn'&&lv!=='sf'&&isMarried('m');
- if((S.yr==='shab'||S.yr==='shday')&&!tal){const q=shabMe()+'_back',[bw,bh]=META[q],H=m?1110:890;return`<g class="bk">${pic(q,-H*bw/bh/2,(m?360:272)-H,H*bw/bh,H)}</g>`}
+ if((S.yr==='shab'||S.yr==='shday')&&!tal){const q=shabMe()+'_back',[bw,bh]=META[q],H=m?1110:890;return`<g class="bk shb">${pic(q,-H*bw/bh/2,(m?360:272)-H,H*bw/bh,H)}</g>`}
  return asYr(!(lv==='wd'||lv==='hm'&&S.cmt),()=>back(w,m?tal?1:0:3,out))}
 const shulUp=(w,out,lv)=>`<g id="stnd" data-stand="${lv}">${shulInner(w,out,lv,1)}</g>`,
  shulStand=lv=>{easel(1024,1536,512,shulUp(S.who,F().out||'',lv));shulFit=shulNear;shulFit()};
 function shulFull(w,out,lv,none){const[mx,my,wx,wy]=LVME[lv],m=w==='m',x=m?mx:wx,top=m?my:wy,[tall,feet,k]=m?[1110,360,1.75]:[890,272,1.63],fl=1480,s=(fl-top)/.95*k/tall,yr=S.yr;
  let b=meBack(w,lv,out);
  /* on Shabbat, in the clothes I have on at home */
- let at=`translate(${x} ${(fl-feet*s).toFixed(1)}) scale(${s.toFixed(3)})`;if((yr==='shab'||yr==='shday')&&b.includes('_back')){const q=shabMe()+'_back',[bw,bh]=META[q],H=m?385:q.includes('_shabs')?370:410;at=`translate(${x} ${top-(m?82:84)})`;b=pic(q,-H*bw/bh/2,0,H*bw/bh,H)}
+ let at=`translate(${x} ${(fl-feet*s).toFixed(1)}) scale(${s.toFixed(3)})`;if((yr==='shab'||yr==='shday')&&b.includes('shb')){const q=shabMe()+'_back',[bw,bh]=META[q],H=m?385:q.includes('_shabs')?370:410;at=`translate(${x} ${top-(m?82:84)})`;b=pic(q,-H*bw/bh/2,0,H*bw/bh,H)}
  return`<g id="lvl" data-was="${lv}"><defs><clipPath id="row0"><path d="M-200 0H1224V${top}H-200Z"/></clipPath></defs><image href="${IMG['shul_'+lv]}" width="1024" height="1536" data-lv="${lv}"/>${lv==='sf'?`<image href="${IMG.shul_sn_sky}" width="1024" height="1536"/>`:''}${shulFloor('shul_'+lv)}<g id="cong">${none?'':`<g id="you" clip-path="url(#row0)">${G(at,b)}</g>`}</g></g>`}
