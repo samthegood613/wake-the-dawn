@@ -214,16 +214,16 @@ function shabbatF(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
   /* Daniel puts the match to the second candle. What's laid on the table is laid in this painting too */
   lights=()=>{const T=o.tab||[],h=k=>T.includes(k),at=(k,[x,y,w])=>{const[a,b]=META[k],X=335+(x-597)*1.377,Y=642+(y-478)*1.377,w1=w*1.377;return pic(k,X-w1/2,Y-w1*b/a,w1,w1*b/a)};
    easel(1116,1024,430,pic('dlight',0,0,1116,1024)+(SHABC==='bl'?pic('dlight_bl',420,350,240,250):'')+(h('two')?at(h('cover')?'sh_challot_cover':'sh_challot',[530,497,84]):'')+(h('cup')?at('sh_kcup',[592,499,29]):'')+(h('salt')?at('sh_salt',[612,501,13]):''));Z=[430,585,650];shulFit()};
- o.cand=0;o.clr=1;await next(()=>near('living','',CZ));if(gone())return;
+ o.cand=0;o.clr=1;await next(()=>near('living','',CZ,TP('light',602,352,140,146,'The two candles. Light them')));if(gone())return;
  /* a woman lights, covers her eyes and then says the bracha, because the bracha is how she takes Shabbat on. A single man says the bracha first, as with every mitzvah (Shabbat 4:4) */
- if(W){await until('shab','Two candles, on the table where we’ll eat. What do I do first?','',[['bracha','Say the bracha'],['light','Light the candles'],['eyes','Cover my eyes']],'light',{bracha:'Saying the bracha is how I take Shabbat on. After it I couldn’t strike a match. So I light first.',eyes:'There’s nothing to see yet. I light first.'});if(gone())return;
+ if(W){await until('shab','Two candles, on the table where we’ll eat. What do I do first?','',[['bracha','Say the bracha'],['eyes','Cover my eyes']],'light',{bracha:'Saying the bracha is how I take Shabbat on. After it I couldn’t strike a match. So I light first.',eyes:'There’s nothing to see yet. I light first.'});if(gone())return;
   lit();
   await until('shab','And now?','',[['bracha','Say the bracha'],['eyes','Cover my eyes']],'eyes',{bracha:'A bracha comes before I enjoy the thing it’s for. So I cover my eyes, say it, and only then look at the lights.'});if(gone())return;
   eyes();await wait(rewinding()?0:700);if(gone())return;cap('','');await sayIt('nerot');if(gone())return;
   q=await pickOne('Many people ask for something of their own now.','',[['fam','For the people I love'],['peace','For peace at home'],['thanks','I only say thank you']]);if(gone())return;o.asked=q;
   near('living','',CZ);A.good(4);await okay('Shabbat has come in.','','Shabbat shalom');if(gone())return}
- else{await until('shab','I live alone, so the candles are mine to light. Two of them, on the table where we’ll eat. What do I do first?','',[['bracha','Say the bracha'],['light','Light the candles'],['eyes','Cover my eyes']],'bracha',{light:'For me it’s like every other mitzvah. The bracha comes first, and then I light.',eyes:'For me it’s like every other mitzvah. I say the bracha, and then I light.'});if(gone())return;
-  await sayIt('nerot');if(gone())return;lit();lights();
+ else{await until('shab','I live alone, so the candles are mine to light. Two of them, on the table where we’ll eat. What do I do first?','',[['bracha','Say the bracha'],['eyes','Cover my eyes']],'bracha',{light:'For me it’s like every other mitzvah. The bracha comes first, and then I light.',eyes:'For me it’s like every other mitzvah. I say the bracha, and then I light.'});if(gone())return;
+  $$('#shul .tp').forEach(e=>e.remove());await sayIt('nerot');if(gone())return;lit();lights();
   q=await pickOne('Many people ask for something of their own now.','',[['fam','For the people I love'],['peace','For peace at home'],['thanks','I only say thank you']]);if(gone())return;o.asked=q;near('living','',CZ);
   A.good(4);await okay('Shabbat has come in.','','Shabbat shalom');if(gone())return}
  if(!o.door)o.pock=['tissue','coins'];
@@ -273,7 +273,7 @@ function shabbatF(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
  q=await kept(()=>new Promise(f=>{panel(`<p class="und" role="status">From washing until I’ve tasted the bread, I don’t talk.</p><button class="tow" data-t aria-label="Dry my hands on the towel"><img src="${IMG.towel}" alt="" style="max-height:26vh;width:auto"></button>`,0);document.body.className='pan sh';shulFit&&shulFit();
   on('[data-t]',async()=>{A.cloth();$('#panel .tow').outerHTML=`<img class="pic" src="${IMG.dry}" alt="Drying my hands" style="max-height:26vh">`;await wait(rewinding()?0:1300);f('ok')})}));if(gone())return;
  o.tab=o.tab.filter(k=>k!=='cover');await next(()=>bread());if(gone())return;
- await until('shab','For Hamotzi tonight, I hold:','',[['one','The nicer of the two'],['two','Both challot together'],['half','Half of one']],'two',{one:'On Shabbat it’s two whole loaves, held together, for the double portion of manna.',half:'They must be whole. On Shabbat it’s two whole loaves, held together.'});if(gone())return;
+ await holdWhich('For Hamotzi tonight, I hold:',{one:'On Shabbat it’s two whole loaves, held together, for the double portion of manna.',half:'They must be whole. On Shabbat it’s two whole loaves, held together.'});if(gone())return;
  await sayIt('hamotzi');if(gone())return;
  o.cut=1;bread();await okay('I cut the lower one tonight. Tomorrow at lunch it will be the upper one.','','Go on');if(gone())return;
  /* salt on it, or dipped in it: both are right (Berakhot 3:5) */

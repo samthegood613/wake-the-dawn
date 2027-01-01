@@ -92,7 +92,7 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
   them=(k,x,y,H)=>{const[w,h]=META[k];return`<ellipse cx="${x}" cy="${y}" rx="${H*.17}" ry="${H*.024}" fill="#0a0f2a55"/>`+pic(k,x-H*w/h/2,y-H,H*w/h,H)},
   room=(k,n='',x='',z)=>{const Wd=ROOMS[k][1];easel(Wd,800,Wd/2,roomPic(k,n)+x);if(z){Z=z;shulFit()}$('#clk').textContent=clock()},
   dusk=(a,w=1200,h=800)=>`<rect width="${w}" height="${h}" fill="#141a45" opacity="${a}" pointer-events="none"/>`,
-  lost=()=>{easel(1190,898,595,`<image href="${IMG.street}" width="1190" height="898"/>`+(tal?me(482,880,395,'m_shab_tal'):me(470,880,430))+lostLying('toy',700,810,1.1));Z=[585,710,480];shulFit()},
+  lost=q0=>{easel(1190,898,595,`<image href="${IMG.street}" width="1190" height="898"/>`+(tal?me(482,880,395,'m_shab_tal'):me(470,880,430))+lostLying('toy',700,810,1.1)+(q0?TP('carry',610,706,180,190,'A child’s soft toy. Pick it up and take it to shul'):''));Z=[585,710,480];shulFit()},
   /* a wrong tap: the reason, with its red outline */
   no=()=>{A.no();helped('shab')},
   /* my own drawings fill the width, between the caption and the buttons */
@@ -163,8 +163,8 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
  await until('shab','What comes with me?','',[['book','My siddur, in my hand'],['tissue','A tissue, in my pocket'],['worn','Only what I’m wearing']],'worn',{book:'There’s a siddur for me at shul. A book in my hand would be carried.',tissue:'Even a tissue in my pocket is carried, and there’s no eruv.'});if(gone())return;
  await okay('Wearing isn’t carrying.',tal?'My belt with its key, and my tallit round my shoulders.':'My belt, with its key for a buckle.','Walk to shul');if(gone())return;
  /* on the way: something lost. There's no eruv, so it waits until after Shabbat (lost-property.js; 21:4) */
- await next(()=>{S.t=545;lost()});if(gone())return;
- await until('shab','A child’s soft toy. Returning it is a mitzvah.','',[['carry','Pick it up and take it to shul'],['leave','Leave it, and come back after Shabbat']],'leave',{carry:'There’s no eruv here, so on Shabbat I don’t carry it in the street. It can wait where it is.'});if(gone())return;
+ await next(()=>{S.t=545;lost(1)});if(gone())return;
+ await until('shab','A child’s soft toy. Returning it is a mitzvah.','',[['leave','Leave it, and come back after Shabbat']],'leave',{carry:'There’s no eruv here, so on Shabbat I don’t carry it in the street. It can wait where it is.'});if(gone())return;
  await next(()=>{S.t=560;shulStand('sh')});if(gone())return;
  await until('shab','In the Amidah, I reach the place where on a weekday I’d ask for things. A friend of mine is ill.','',[['ask','Add my request here'],['seven','Say today’s Amidah as it is']],'seven',{ask:'Today’s Amidah has seven brachot and no requests. On Shabbat I don’t ask. I keep my friend in mind, and ask tomorrow.'});if(gone())return;
  /* seven are called up (5:6): I set the number, and check it. We sit for the reading */
@@ -227,18 +227,18 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
  if(o.guest){await next(()=>{S.t=770;lunch()});if(gone())return;
   await okay(`${o.guest}: “I came late, and I haven’t heard Kiddush.”`,'So I make it again, for both of us.','Fill the cup');if(gone())return;
   await fillCup('The cup for Kiddush.','I hold the button, and let go when it’s full.','The cup for Kiddush is filled right up.<small>I hold a little longer.</small>');if(gone())return;await sayIt('kidday');if(gone())return;
-  await until('shab','Two challot again. Last night I cut the lower one.','',[['low','The lower one again'],['up','The upper one'],['both','Both at once']],'up',{low:'By day it’s the upper one.',both:'I hold both, and cut one. By day it’s the upper one.'});if(gone())return;
-  await sayIt('hamotzi');if(gone())return;
+  await cutWhich('Two challot again. Last night I cut the lower one.');if(gone())return;
+  await sayIt('hamotzi');if(gone())return;lunch();
   await okay('The second of Shabbat’s three meals.','Peninei Halacha, Shabbat 7:2','Go on');if(gone())return;
   await okay('There are two of us, so there’s no zimun.','A zimun is for three men who ate bread together. Peninei Halacha, Berakhot 5:1','Bentsh');if(gone())return}
  else if(o.at==='home'){await next(()=>{S.t=770;lunch()});if(gone())return;
   await okay('I heard Kiddush in shul, and ate there.','','Sit down');if(gone())return;
-  await until('shab','Two challot again. Last night I cut the lower one.','',[['low','The lower one again'],['up','The upper one'],['both','Both at once']],'up',{low:'By day it’s the upper one.',both:'I hold both, and cut one. By day it’s the upper one.'});if(gone())return;
+  await cutWhich('Two challot again. Last night I cut the lower one.');if(gone())return;
   const r=await meal({at:'home',bread:'challot',food:['chick','salad'],day:['shab'],teach:1,k:'shab',talk:[['The second of Shabbat’s three meals.','Peninei Halacha, Shabbat 7:2','Go on']]});if(gone()||(r&&r.left))return}
  else{MTAB.lunch8=['ml_shab',...MTAB.many.slice(1)];
   await next(()=>{S.t=770;const[w,h]=META.ml_shab;easel(w,h,450,pic('ml_shab',0,0,w,h));Z=[455,560,800];shulFit()});if(gone())return;
   await okay('We sit down at Ezra’s table.','I heard Kiddush in shul, and ate there.','Go on');if(gone())return;
-  await until('shab','Ezra: “Two challot again. Last night I cut the lower one.”','',[['low','The lower one again'],['up','The upper one'],['both','Both at once']],'up',{low:'By day it’s the upper one.',both:'He holds both, and cuts one. By day it’s the upper one.'});if(gone())return;
+  await cutWhich('Ezra: “Two challot again. Last night I cut the lower one.”','He holds both, and cuts one. By day it’s the upper one.');if(gone())return;
   const r=await meal({at:'lunch8',bread:'challot',food:['chick','salad'],day:['shab'],men:3,lead:'Ezra',motzi:'Ezra',mayim:'Ezra',teach:1,k:'shab',talk:[['The second of Shabbat’s three meals.','Peninei Halacha, Shabbat 7:2','Go on']]});if(gone()||(r&&r.left))return}
 
  /* ---- the afternoon: the bed, or out on foot ---- */
@@ -282,10 +282,10 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
   const add=()=>{if(gone())return;const i=n,[x,y,d]=P[i],at=k=>`x="${x-d*k/2}" y="${y-d*k/2}" width="${d*k}" height="${d*k}"`;$('#shul #stars').insertAdjacentHTML('beforeend',`<g data-s="${i}" tabindex="0" role="button" aria-label="A star" style="cursor:pointer;outline:none;opacity:0;transition:opacity 1.8s"><circle cx="${x}" cy="${y}" r="62" fill="#0000"/><image href="${IMG['star'+i]}" ${at(.7)}/></g>`);
    const e=$(`#shul [data-s="${i}"]`),hit=()=>{if(e.dataset.got)return;e.dataset.got=1;e.style.transition='opacity .3s';e.style.opacity=1;const m=e.querySelector('image'),k=d/2;m.setAttribute('x',x-k);m.setAttribute('y',y-k);m.setAttribute('width',d);m.setAttribute('height',d);A.tone(880+n*110,.6,.05);n++;$('#panel .und').textContent=['','One.','Two.','Three.'][n];if(n===3){A.good(3);setTimeout(()=>f('ok'),rewinding()?0:900)}else setTimeout(add,rewinding()?0:1100)};
    e.onclick=hit;e.onkeydown=k=>k.key==='Enter'&&hit();setTimeout(()=>{e.style.opacity=.6},rewinding()?0:60)};setTimeout(add,rewinding()?0:900)}));if(gone())return;
- const noaH=W&&o.saw;
- await next(()=>{S.t=1158;room('living','_n',me(430,744,410)+(noaH?them('noa1',790,744,420):''),[612,470,640])});if(gone())return;
- await until('shab','The light switch is by the door.','',[['on','Switch the light on'],['say','Say “Baruch hamavdil bein kodesh lechol” first']],'say',{on:'Until I’ve parted from Shabbat in words, I don’t do any work. I say “Blessed is He who separates the holy from the ordinary,” and then I may.'});if(gone())return;
- A.tick();room('living','',me(430,744,410)+(noaH?them('noa1',790,744,420):''),[612,470,640]);
+ const noaH=W&&o.saw,SWITCH=`<g ${INK7s}><rect x="984" y="372" width="32" height="44" rx="4" fill="#f3ead6"/><rect x="993" y="382" width="14" height="22" rx="2" fill="#d8ccb0"/></g>`;
+ await next(()=>{S.t=1158;room('living','_n',SWITCH+TP('on',944,330,112,124,'The light switch')+me(856,744,410)+(noaH?them('noa1',680,744,420):''),[860,470,640])});if(gone())return;
+ await until('shab','The light switch is by the door.','',[['say','Say “Baruch hamavdil bein kodesh lechol” first']],'say',{on:'Until I’ve parted from Shabbat in words, I don’t do any work. I say “Blessed is He who separates the holy from the ordinary,” and then I may.'});if(gone())return;
+ A.tick();room('living','',SWITCH+me(856,744,410)+(noaH?them('noa1',680,744,420):''),[860,470,640]);
  if(noaH){await okay('A woman makes Havdalah for herself when there’s no man to hear it from.','','Open the drawer');if(gone())return}
 
  /* ---- Havdalah: the drawer, the table, and each bracha by tapping its thing, in the order the Rabbi taught.
