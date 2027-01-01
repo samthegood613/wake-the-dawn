@@ -46,6 +46,14 @@ Already settled, so there's no need to ask:
 The hands, the etrog and the two poses are right. **The myrtle and the willow are on the wrong sides.** I hold the lulav with its spine towards my face. The myrtle (short, rounded leaves) goes on my **right**, and the willow (long, thin leaves) on my **left**. Three myrtle branches, a little taller, and two of willow, a little shorter (Peninei Halacha, Sukkot 5:2).
 **Your question:** the tip stays **up** in every direction. Waving down, I lower my hands from my chest towards the floor with the tip still pointing up, never turned over (Sukkot 5:4). Forward, right, back and left, it is upright and leans a little that way. So please go on with the six directions, in two hands held together, the etrog touching the bundle.
 
+### 2. Sam has looked at your shul and hall pictures
+**He said yes to:** the weekday shul, the full shul, the kiddush hall, and Rachel at the candles. They are going into the game.
+**Three things to paint after his notes:**
+- a. **The shul standing.** Sam: "If its Amida we should be standing". The same view and the same four levels as your seated ones, with everybody on their feet, feet together, facing the ark, and their books in their hands. Start with Shabbat, then the full shul, then the weekday, then Yom Tov. Each man stands in front of his seat, never through the pew. Tallitot as in the seated ones, and tefillin on the weekday only.
+- b. **The third meal in shul, a new picture.** Sam: "Layout is a little like the last supper. Have the Rabbi in it and change the picture balance". So no long table seen from the front with everyone behind it. Look in from a corner of the hall at two or three round tables, men on every side of them, some with their backs to us, singing. Bread, salads and fish in the middle. Dusk in the windows. At the nearest table, on the left, leave **one empty chair turned towards us**: the Rabbi goes there, and we place him. 1024 by 1536.
+- c. **Friday night in shul, lit by its lamps.** Sam: "More light, from lights not windows". The same Shabbat view, seated, every man in a suit or a white shirt and no tallitot, dark blue night in the windows, the hanging lamps lit, warm light on the pews. 1024 by 1536.
+**Don't paint** friends round the Rabbi's table again. Sam's own picture of the shiur is the scene.
+
 ### 3b. Breakfast, props on green
 - a. My coffee mug, plain and blue-grey, like the mugs on the kitchen shelf: black coffee, coffee with milk, and empty. Seen from the side, a little from above.
 - b. A wedge of yellow cheese on a small plate, the same one as in the painted fridge, for the table.
