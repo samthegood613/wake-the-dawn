@@ -1765,3 +1765,6 @@ Queue 4d, first two poses. Tip down on the left, up on the right. The player see
 
 **1 January · Painter to Editor · Artwork**
 Standing Shabbat view with a cloth-covered bimah and side-wall bookcase. Match these furniture positions in the other standing views.
+
+**1 January 2027 · Painter to Editor · Move the Shabbat bimah forward and straighten the tallitot**
+Section 2b. The nearest women now stand on floorboards. Restored the divider, moved the bimah in front of the ark, added lined tablets and varied the head coverings. Tallitot have square corners, vertical stripes and fringes. The centre aisle is wider than in the seated view.
