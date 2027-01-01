@@ -32,7 +32,7 @@ def run(p,who,W,H,way):
         for i in range(8):
             if pg.query_selector('#panel [lang=he],#panel .he'):break
             pg.wait_for_timeout(300)
-        sh('bracha')
+        pg.wait_for_timeout(500);sh('bracha')
         for i in range(6):
             if not pg.query_selector('#panel [lang=he],#panel .he'):break
             js("()=>{const b=[...document.querySelectorAll('#panel button')].filter(b=>b.offsetHeight);b.length&&b[b.length-1].click()}");pg.wait_for_timeout(600)
