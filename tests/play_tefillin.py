@@ -4,6 +4,7 @@ knewTefillin() is only true after that last one. Pictures go in $OUT, or here.""
 import sys,os
 from playwright.sync_api import sync_playwright
 from tef import put_on,take_off
+from kaddish_steps import kaddish
 def run(b,who,w,h,how=''):
     er=[];n=[0];tag=f'tef_{who}{w}{how}';out=os.environ.get('OUT','.')
     c=b.new_context(viewport={'width':w,'height':h},has_touch=True,is_mobile=True);pg=c.new_page();pg.set_default_timeout(12000);pg.on('pageerror',lambda e:er.append(str(e)[:300]));pg.route('**/fonts.*/**',lambda r:r.abort());pg.goto('file://'+os.path.abspath('index.html'))
@@ -24,6 +25,7 @@ def run(b,who,w,h,how=''):
         for _ in range(200):
             pg.wait_for_timeout(200)
             if pg.query_selector('#shul .tp[data-g=hand]'):return
+            if pg.query_selector('#panel .kdh'):kaddish(pg,er);continue
             q=pg.query_selector('#panel [data-v=ok]') or pg.query_selector('#panel [data-x]')
             if q:q.click();continue
             for k in'stand sit bow cover steps toes'.split():
