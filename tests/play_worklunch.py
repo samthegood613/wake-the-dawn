@@ -1,9 +1,10 @@
 import sys,os,shutil
+from taps import make
 from playwright.sync_api import sync_playwright
 def run(p,who,W,H):
     b=p.chromium.launch(executable_path=shutil.which("google-chrome") or shutil.which("chromium"));pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=1);pg.set_default_timeout(12000);E=[];pg.on('pageerror',lambda e:E.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort())
     pg.on('pageerror',lambda e:print(e))
-    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_timeout(600);t=f'lunch_{who}{W}';n=[0]
+    pg.goto('file://'+os.path.abspath('index.html')+'#parts');pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_timeout(600);t=f'lunch_{who}{W}';n=[0]
     def sh(k):
         pg.wait_for_timeout(600);n[0]+=1;pg.screenshot(path=f'{t}_{n[0]:02d}_{k}.png')
         o=pg.evaluate("()=>[document.querySelector('#panel').getBoundingClientRect().bottom,innerHeight,(document.querySelector('#panel .ms1')||{clientHeight:999}).clientHeight]")
@@ -61,8 +62,10 @@ def run(p,who,W,H):
     V('fish');cap('fish','pans and grill');sh('why_fish');V('salad');cap('salad','checked the leaves');sh('why_salad')
     V('meal');cap('seal','seal');sh('outer');V('ok');pg.wait_for_timeout(500);cap('inner','second seal');sh('inner')
     pg.wait_for_timeout(200);pg.locator('#shul .tp').dispatch_event('click');pg.wait_for_timeout(900);cap('marit','marit ayin');sh('marit');V('ok')
-    sh('drink_q');V('cola');cap('cola','clean glass');sh('cola');V('ok');pg.wait_for_timeout(600);sh('lift')
-    said('What’s the seal for');cap('leila','What’s the seal for');sh('leila');V('ok');sh('answer');V('ok');sh('good');V('ok')
+    sh('drink_q');V('cola');cap('cola','clean glass');sh('cola');V('ok');pg.wait_for_timeout(600);sh('glass')
+    said('What’s the seal for');cap('leila','What’s the seal for');sh('leila');V('ok');sh('answer');V('ok')
+    # the brachot, each by tapping the food: Ha'adamah on the potatoes covers the vegetables, Shehakol on the chicken covers the cola, and Borei Nefashot after
+    K=make(pg,E,sh);K.snack([('spud','adamah'),('veg',''),('chick','Shehakol'),('cola','')],['Nefashot'],'brachot');sh('good');V('ok')
     pg.wait_for_timeout(1500);cap('home','home from lunch with the team');sh('home');saved('meal','hint');rev('meal','having a sealed kosher meal')
     begin(2,{'work':1,'lunch':1,'chat':{'lunch':0}});messages();pg.click('.ln[data-c=lunch]')
     if pg.query_selector('#panel [data-ms2=lunch]'):E.append('offered twice')
@@ -72,7 +75,7 @@ def run(p,who,W,H):
     row();pick('drink');yes('why_drink','33:11');road();sh('drink_table');V('ok')
     if pg.query_selector('#panel [data-v=meal]'):E.append('meal offered with drink only')
     V('salad');cap('salad2','checked the leaves');V('fish');cap('fish2','pans and grill');sh('drink_why_fish');V('cola');cap('cola2','clean glass');sh('drink_cola');V('ok')
-    said('Only a drink');cap('leila2','Only a drink');sh('drink_leila');V('ok');sh('drink_answer');V('ok');pg.wait_for_function("document.querySelector('#cap').innerText.trim()==''");V('ok')
+    said('Only a drink');cap('leila2','Only a drink');sh('drink_leila');V('ok');sh('drink_answer');V('ok');K.snack([('cola','Shehakol')],['Nefashot'],'drink_bracha');pg.wait_for_function("document.querySelector('#cap').innerText.trim()==''");V('ok')
     said('I’m home');cap('home2','home from lunch with the team');saved('drink','hint');rev('drink','having a cold drink')
     # 3: not going
     row();pick('stay');yes('why_stay','opinions that allow going');x=chat('megan')

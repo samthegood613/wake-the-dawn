@@ -49,7 +49,7 @@ async function atTable(ks){const my=++run,gone=()=>my!==run,T=MTAB.home,P=ks.len
  if(!cof){const right=ks.length>1?'nefashot':onTable(ks[0]).a||'nefashot',what=ks.length>1?'my apple and yoghurt':onTable(ks[0]).m;
   if(S.day===2){await until('eat',`I’ve finished ${what}. What do I say now?`,'',shuffle([['nefashot','Borei Nefashot'],['bentch','Birkat Hamazon'],right==='nefashot'||right==='x'?['x','Nothing, for this food']:[right,SAY[right].n]]),right,{bentch:'Birkat Hamazon is for a meal with bread.',nefashot:right==='x'?'After a few sweets there’s no bracha.':right==='algefen'?'Grape juice comes from the vine, so it has its own bracha afterwards.':'This is made from grain, so it has its own bracha afterwards.',x:'There’s a short bracha to say afterwards.'});if(gone())return}
   if(right!=='x'){cap('');await sayIt(right);if(gone())return}
-  F().ate=1;did('eat');if(ks.length>1)played('food')}
+  F().ate=1;did('eat');if(ks.length>1){played('food');F().two=1}}
  else{F().cof=3;S.t+=5}
  kitchenAgain();if(cof&&!F().davened)cap('I may drink coffee before davening.','Peninei Halacha, Tefillah 12:7')}
 function eat(k){const q=FOOD[k];if(had(k))return cap('I’ve had enough '+q.f+' for now.');if(!clean())return needWash('eat');atTable([k])}

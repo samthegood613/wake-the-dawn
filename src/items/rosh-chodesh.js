@@ -2,10 +2,13 @@
    Sam's rule: "when you can do, do. When you can't, show. When you can't, tell", with choices that have consequences.
    Built in wireframe: the rooms, the shul and the people we have stand in, and the calendar, the table, the night and the moon are drawn here.
    Halachah: Peninei Halakha, Zemanim (book 5), chapter 1, each section read on ph.yhb.org.il/en and noted beside its rule as 1:N.
+   Supper is the shared meal (meal.js) at my own table, as I laid it: washing, Hamotzi, and bentshing with Ya'aleh veYavo in the third bracha
+   (Berakhot 2:11, 2:13, 3:2, 3:6, 4:7). Without bread, each food has its bracha, Ha'adamah before Shehakol, and Borei Nefashot afterwards (9:8, 10:4).
+   Chicken, fish and chocolate are Shehakol (8:3, 8:11).
    The order the tefillin come off is the game's own (tefOff in tefillin.js). The Hebrew is from Sefaria (Siddur Ashkenaz; Psalms 118:1-4).
    The translations are ours. Sam has ruled: Rachel says Hallel, as Rosh Chodesh is a women's festival. She does not say Musaf,
    and she is not there for Kiddush Levanah, so her chapter ends after supper */
-YEAR.rc={n:'Rosh Chodesh',s:'The new month, and the blessing on the moon',b:'Peninei Halacha',src:'Zemanim 1',c:'#2b3a6b',own:1,p:[],go:roshChodesh};
+YEAR.rc={n:'Rosh Chodesh',s:w=>w==='m'?'The new month, and the blessing on the moon':'The new month',b:'Peninei Halacha',src:'Zemanim 1',c:'#2b3a6b',own:1,p:[],go:roshChodesh};
 MONTHS.splice(1,0,['Every month','',['rc']]);
 
 /* ---- the drawings ---- */
@@ -148,17 +151,21 @@ function roshChodesh(){const my=++run,gone=()=>my!==run;(async()=>{const o={brea
  /* ======== 6. No fasting (1:6). A special dish is the main way; bread is a mitzvah, not a duty; a respectful table (1:6). Bentching (1:11) ======== */
  await next(1000,()=>drawing(rc_tableS({}),660,900,420));if(gone())return;
  await ask('It’s afternoon, and still Rosh Chodesh. What about food?','',shuffle([['make','Make an early supper while it’s still day'],['fast','Make it a fast until tonight']]),'make',{fast:'It’s a day for being glad. We don’t fast on Rosh Chodesh, even for a few hours on purpose.'});if(gone())return;
- {let c='What’s for supper?',sub='I usually have eggs and vegetables.';
+ {let c='What’s for supper?',sub='I usually have a salad.';
   for(;;){q=await pickOne(c,sub,[['usual','Just my usual'],['chick','My usual, and roast chicken'],['fish','My usual, and a piece of fish'],['pud','My usual, and chocolate pudding']]);if(gone())return;if(q!=='usual')break;wrong();c='The main way to honour the day is to add a special dish to what I usually eat. What’s for supper?';sub=''}}
  o.treat=q;const T={treat:q,plate:1};drawing(rc_tableS(T),660,900,420);
- q=await pickOne('Bread too?','On Rosh Chodesh bread is a mitzvah, but I don’t have to.',[['yes','A roll, with bread’s washing and bentching'],['no','No bread tonight']]);if(gone())return;o.bread=T.bread=q==='yes'?1:0;drawing(rc_tableS(T),660,900,420);
+ q=await pickOne('Bread too?','On Rosh Chodesh bread is a mitzvah, but I don’t have to.',[['yes','A loaf, with bread’s washing and bentshing'],['no','No bread tonight']]);if(gone())return;o.bread=T.bread=q==='yes'?1:0;drawing(rc_tableS(T),660,900,420);
  {const set=new Set();await kept(()=>new Promise(f=>{sheet(`<div class="list duo sm6"><button class="btn alt" data-it="cloth" aria-pressed="false">Spread a cloth</button><button class="btn alt" data-it="flowers" aria-pressed="false">Add flowers</button></div><button class="btn" data-go style="margin-top:8px">Sit down to eat</button>`,'I set the table nicely, for the day.');
   on('[data-it]',b=>{const k=b.dataset.it;set.has(k)?set.delete(k):set.add(k);b.setAttribute('aria-pressed',set.has(k));T[k]=set.has(k);A.tick();drawing(rc_tableS(T),660,900,420)});on('[data-go]',()=>{A.tick();$('#panel').innerHTML='';f(1)})}))}if(gone())return;
- if(o.bread){await okay('I wash, say hamotzi and eat.','','Bentch');if(gone())return;
-  await ask('In bentching, where does today’s Ya’aleh veYavo go?','',[['first','In the first bracha, about food'],['rachem','In Rachem, asking for mercy'],['good','In the last one, HaTov vehameitiv']],'rachem',{first:'That one thanks for the food. Ya’aleh veYavo is a request, so it joins Rachem, which is one too.',good:'That one is about Hashem’s goodness. Ya’aleh veYavo is a request, so it joins Rachem, which is one too.'});if(gone())return;
-  await ask('Another time I finish bentching, and see I left it out. Do I say it all again?','',shuffle([['no','No'],['yes','Yes']]),'no',{yes:'On Rosh Chodesh I don’t have to eat bread, so I don’t repeat bentching for it. Shabbat and Yom Tov are different.'});if(gone())return}
- else{await okay('With no bread there’s no bentching, and the day is honoured all the same.','','Clear the table');if(gone())return}
-
+ /* the table as I laid it, drawn, with the paintings of the meal standing on it. The fish and the pudding are drawings until they are painted */
+ {const dish=s=>`<ellipse cx="100" cy="112" rx="96" ry="34" fill="#fffaf0" stroke="#3a5a86" stroke-width="6"/><g stroke="#3a2417" stroke-width="4">${s}</g>`,
+   F3={chick:['ml_chick',195],fish:[standIn('rc_fish',200,150,dish('<g fill="#9fb8c4"><path d="M30 100q60 -50 120 0q-60 50 -120 0z"/><path d="M150 100l34 -24v48z"/><circle cx="56" cy="93" r="4" fill="#222"/></g>')),170],pud:[standIn('rc_pud',200,150,dish('<path d="M58 106q0 -70 42 -70t42 70z" fill="#7a4526"/><circle cx="100" cy="34" r="10" fill="#b8343c"/>')),150]}[o.treat],
+   tab=standIn('rc_tab'+(T.cloth?1:0)+(T.flowers?1:0),1200,1350,rc_tableS({cloth:T.cloth,flowers:T.flowers}));
+  MFOOD.rc_treat=[F3[0],F3[1],{chick:'The chicken',fish:'The fish',pud:'The chocolate pudding'}[o.treat],'shehakol'];
+  MTAB.rc=[tab,[[600,822],[468,706],[732,706],[436,836],[768,832]],[600,650,760],.82];
+  const r=await meal(o.bread?{at:'rc',bread:'loaf',food:['rc_treat','salad'],day:['rc'],teach:1,k:'rc'}:{at:'rc',food:['rc_treat','salad'],teach:1,k:'rc'});if(gone()||r.left)return;
+  drawing(rc_tableS({cloth:T.cloth,flowers:T.flowers}),660,900,420);
+  if(o.bread){await ask('Another time I finish bentshing, and see I left Ya’aleh veYavo out. Do I say it all again?','',shuffle([['no','No'],['yes','Yes']]),'no',{yes:'On Rosh Chodesh I don’t have to eat bread, so I don’t repeat bentshing for it. Shabbat and Yom Tov are different.'});if(gone())return}}
  /* ======== what happened. Rachel's chapter ends here; moon is Daniel's line ======== */
  const done=moon=>yearEnd('Rosh Chodesh',[
   o.home?'I davened at home on Rosh Chodesh.':'I was in shul for Rosh Chodesh.',

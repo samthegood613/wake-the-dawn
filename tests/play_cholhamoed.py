@@ -28,7 +28,9 @@ def run(b,who,W,H):
             if k:sh(f'{k}{i+1}')
             pg.click('#panel [data-nx]');pg.wait_for_timeout(200)
     pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('[data-yr]');pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');pg.locator('[data-y=chm]').scroll_into_view_if_needed();sh('row');ok(pg.eval_on_selector_all('[data-y]','b=>b.map(q=>q.dataset.y).join()').find('suk,chm,simt')>=0,'not between Sukkot and Simchat Torah');pg.click('[data-y=chm]')
-    till('first day of Chol');no('shelf','one on the table');sh('book');T('book');pages(2,'page');till('standing for the Amidah');sh('amidah');v('ok');till('three days');no('rc','Rosh Chodesh');no('pes','Pesach');sh('siddur');T('suk');say();till('whole of Hallel');sh('hallel');v('ok')
+    till('first day of Chol');no('shelf','one on the table');sh('book');T('book');pages(2,'page');till('standing for the Amidah');sh('amidah');v('ok');till('three days');no('rc','Rosh Chodesh');no('pes','Pesach');sh('siddur');T('suk');say()
+    if who=='m':till('lulav and etrog again');sh('lulav');T('lulav');say()
+    till('whole of Hallel');sh('hallel');v('ok')
     till('Lunch is');sh('sukkah');T('tab')
     # washing, Hamotzi, Leishev, the food and bentshing
     no('bread','before Hamotzi');sh('table');T('cup')

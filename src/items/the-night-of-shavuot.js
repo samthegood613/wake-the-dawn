@@ -63,7 +63,12 @@ function shavuot(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='
   q=await pickOne('It’s three o’clock. I’ve read the same line three times.',`${C} is yawning too.`,[['tea','Tea from the urn',1],['air','The steps outside',1],['nap','Shut my eyes for a minute'],['bed','Go home to bed']]);if(gone())return;
   if(q!=='nap')sv.style.filter='';
   if(q==='bed'){bed=true;break}
-  if(q==='tea'){await okay('The urn has been on since before Yom Tov, and on Yom Tov I may make tea.','I say Shehakol.','Drink it');if(gone())return;
+  if(q==='tea'){/* the urn's own table (the paintings are shabbat-day.js's): a bag in a dry cup, then water from the tap, then Shehakol with the cup in my hand.
+     Peninei Halacha, Berakhot 8:3: tea is Shehakol. 10:10: sipped slowly, it has no bracha after it (Sam, 31 December) */
+   const urn=(i,an,tp)=>{easel(600,560,300,pic('sh_counter',0,0,600,559.7)+sdUrn(100,345,1,1)+(an?'<rect x="92" y="300" width="7" height="54" rx="3.5" fill="#cfe7ef"><animate attributeName="opacity" values="1;1;0" keyTimes="0;.85;1" dur="1.3s" fill="freeze"/></rect>':'')+'<ellipse cx="98" cy="413" rx="36" ry="5" fill="#3a2a1a" opacity=".2"/>'+sdCup(57,i,an?[5,.3]:0)+(tp?TP('urn',20,70,160,220,'The urn')+TP('cup',50,318,114,116,'My cup'):''));Z=[212,285,440];shulFit();$('#clk').textContent=clock()};
+   urn(5,0,1);await tapFor('shav','The urn has been on since before Yom Tov, and on Yom Tov I may make tea.','',['urn','cup']);if(gone())return;
+   A.pour();urn(2,1);cap('');await wait(1500);if(gone())return;urn(2,0,1);
+   await tapFor('shav','','',['cup'],{urn:'My cup is full.'});if(gone())return;cap('');await sayIt('shehakol');if(gone())return;sipIt();urn(4);await wait(700);if(gone())return;home();at(180);
    await okay(`${O} is at the tea table. “I keep thinking about Ruth,” ${ohe} says. “Naomi told her to go home, and she stayed.”`,'','Talk about it');if(gone())return;
    const r=await pickOne(`${O}: “Why do you think she stayed?”`,'',[['k','She couldn’t leave Naomi alone'],['h','She had found her home'],['d','I don’t know yet']]);if(gone())return;
    await okay({k:'“That’s what I thought. The kindness came first.”',h:'“I like that. I hadn’t seen it that way.”',d:'“Nor do I. Let’s ask the Rabbi tomorrow.”'}[r],`${C} is waving from the door.`,'Go back in');if(gone())return;

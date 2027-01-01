@@ -85,7 +85,7 @@ def run(b,who,W,H):
             sh('when');q('night','before sunset','at night');v('aft');q('sit','said standing','sitting');sh('stand');v('stand');recite('Mincha','mincha');v('ok')
         pg.wait_for_selector('#panel [data-on]');sh('end');t=pg.inner_text('#panel')
         ok(('Mincha' in t)==(who=='m'),'the end, Mincha: '+t);ok(('without a bracha' in t)!=br,'the end, challah: '+t);ok(('cheesecake' in t)==may,'the end, milk: '+t);return s
-    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('#who [data-yr]')
+    pg.goto('file://'+os.path.abspath('index.html')+'#parts');pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('#who [data-yr]')
     s=visit({'mez':1,'dv':'say','tea':'roo'},1,'roo','few',True,drag=True);ok(('one box every day' in s)==(who=='w'),'what I shared: '+s)
     g=json.loads(pg.evaluate(f"localStorage.getItem('dawn_mem_{who}')"));ok(g=={'mez':1,'dv':'say','tea':'roo','fri':'few'},f'kept {g}')
     pg.click('#panel [data-on]');pg.wait_for_selector('[data-nx1]');ok(not pg.query_selector('[data-tea]'),'she asks twice')

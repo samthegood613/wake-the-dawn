@@ -1822,3 +1822,28 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 **Not right yet:** the sukkah and the seder table are still drawn. Noa holds out a hand all through the meal. The shiur opens from the chapter page only.
 
 **Next:** the meals of the rest of the year, the chapter page in ten units, the new paintings in their places, and the Chanukah show with Chol HaMoed.
+
+## 1 January, 07:26 SA time · Editor · Meals through the rest of the year
+
+**Done:** eating and drinking are played, with the bracha before and after, in Purim, Tu Bishvat, Yom Tov in my kitchen, Rosh Chodesh, Tisha B'Av, the Omer, the work lunch, the dvar Torah, the first shiur and the night of Shavuot.
+- Tu Bishvat: Noa teaches the order of the seven kinds (Peninei Halacha, Berakhot 9:10), and then I choose. Ha'etz, and then Shehecheyanu on a new fruit.
+- The seudah mafseket is one plate on the floor: bread, and an egg.
+- Yom Tov Kiddush is at the painted table, by night with my candles and by day with its verse.
+- Some quizzes, and lines that told what someone felt, are gone.
+
+**Not right yet:** some food is drawn (the falafel, the litchis, the work lunch, the plate on the floor). Ezra's supper shows my own kitchen table. At Noa's in the evening the window is still light.
+
+**Next:** the chapter page in ten units, the Chanukah show with Chol HaMoed, the new paintings, and the kitchen with eggs and greens.
+
+## 1 January, 07:53 SA time · Editor · The everyday page in ten units, eggs and lettuce, a zimun, and the twins
+
+**Done**
+- **Ten units**, as Sam approved (`UNITS` in `src/items/two-doors.js`). The parts of a unit follow one another and there is one review at the end. Half a unit can be carried on later. `index.html#parts` shows each part on its own, for us and the tests.
+- **An omelette and a salad** (`src/items/washing-leaves.js`), in Keeping kosher: each egg into a glass, the lettuce soaked, rinsed and held to the light (Kashrut 23:8, 24:2, 24:3). Pretzel, a neighbour's dog who is staying the night, eats first (Berakhot 40a; Kashrut 15:4).
+- **A zimun** at Shabbat lunch at Ezra's, where three men eat, and none at the meals with two (Berakhot 5:1). If I invite nobody, Ezra invites me.
+- **The twins and the family car** (`src/items/the-twins.js`), in A life together: Hatov Vehametiv, once, for a boy and a girl, and again for the car (Berakhot 17:3, 17:13, and Sam's rulings).
+
+**Not right yet:** the nursery, the babies and two of the cars are drawn. At Ezra's lunch people wear the clothes of the sheva brachot painting. My own shopping and the food fund still have rows of their own, until they are part of Friday.
+
+**Next:** Sam's answers from his page, Chol HaMoed with Yizkor and the longer Chanukah show, and the approved pictures of people.
+

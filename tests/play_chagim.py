@@ -1,5 +1,6 @@
 import sys,os
 from yizkor_steps import yizkor
+from taps import make
 from playwright.sync_api import sync_playwright
 # plays the chagim: Chanukah on the first, third and eighth nights, Purim, the night before Pesach and the seder.
 # python3 tests/play_chagim.py m,390,780 w,360,640
@@ -91,10 +92,11 @@ def run(b,who,w,h):# the puppet show has its own test, play_television.py
                 if j==0 and k==1:pg.wait_for_timeout(200);pg.screenshot(path=f'{t}_shake.png')
             pg.click('#panel [data-n]',timeout=15000)
     read([0,2,1,1,0],True);v('y');pg.wait_for_timeout(200);ok('again by day' in cap(),'once: '+cap());v('n')
-    if full:pg.wait_for_selector('[data-v=ok]');ok('fast is over' in cap(),'the fast: '+cap());v('ok')
+    K=make(pg,E,sh)
+    if full:pg.wait_for_function("()=>document.querySelector('#cap').innerText.includes('fast is over')");K.snack([('rusk','Mezonot'),('apple','etz')],['Michyah','Nefashot'],'steps')
     read([1,0]);sh('what_next');v('meal');pg.wait_for_timeout(200);ok('this afternoon' in cap(),'meal first: '+cap())
     v('food');pg.wait_for_selector('.prc');z=lambda k:pg.click(f'.prc [data-k={k}]');go=lambda:(pg.click('#panel [data-go]'),pg.wait_for_timeout(200));z('ham');go();ok('two kinds' in cap(),'one food: '+cap());z('spud');go();ok('cook' in cap(),'raw: '+cap());z('spud');z('scarf');go();ok('food' in cap(),'scarf: '+cap());z('scarf');z('apple');sh('parcel');go()
-    sh('noa');v('ok');sh('noa_glad');v('ok');v('poor');v('one');pg.wait_for_timeout(200);ok('two people' in cap(),'one gift: '+cap());v('wk');v('two');sh('gifts');v('ok');pg.wait_for_timeout(1500);v('ok');sh('table');v('eat');v('wash');say();T=lambda k:(pg.wait_for_selector(f'#shul .tp[data-g="{k}"]',state='attached'),pg.wait_for_timeout(200),pg.locator(f'#shul .tp[data-g="{k}"]').dispatch_event('click'));pg.wait_for_selector('.plt');sh('empty_plate');T('chick');T('ham');T('beet');pg.wait_for_timeout(300);ok('beetroot' in pg.get_attribute('.plt','aria-label'),'my plate');T('carrot');pg.wait_for_timeout(300);sh('plate');v('x');v('h');pg.wait_for_timeout(200);ok('our Hallel' in cap(),'hallel: '+cap());v('a');say('hanissim');pg.wait_for_selector('#panel [data-b]');ok('hamantaschen and an apple' in pan() and 'chicken, beetroot and carrots' in pan(),'end: '+pan());sh('purim_end');pg.click('#panel [data-b]');pg.wait_for_timeout(400)
+    sh('noa');v('ok');sh('noa_glad');v('ok');v('poor');v('one');pg.wait_for_timeout(200);ok('two people' in cap(),'one gift: '+cap());v('wk');v('two');sh('gifts');v('ok');pg.wait_for_timeout(1500);v('ok');K.tap('chal');pg.wait_for_timeout(300);ok('wash my hands' in cap(),'bread before washing: '+cap());K.tap('cup','table');K.wash('purim_wash');K.tap('chal','purim_challah');K.say('Hamotzi');T=lambda k:(pg.wait_for_selector(f'#shul .tp[data-g="{k}"]',state='attached'),pg.wait_for_timeout(200),pg.locator(f'#shul .tp[data-g="{k}"]').dispatch_event('click'));pg.wait_for_selector('.plt');sh('empty_plate');T('chick');T('ham');T('beet');pg.wait_for_timeout(300);ok('beetroot' in pg.get_attribute('.plt','aria-label'),'my plate');T('carrot');pg.wait_for_timeout(300);sh('plate');v('x');v('h');pg.wait_for_timeout(200);ok('our Hallel' in cap(),'hallel: '+cap());v('a');x=K.say('Birkat','purim_bentsh');ok('Al Hanissim' in x and 'Mordechai' in x and 'Yerushalayim' in x,'bentshing: '+x);pg.wait_for_selector('#panel [data-b]');ok('hamantaschen and an apple' in pan() and 'chicken, beetroot and carrots' in pan(),'end: '+pan());sh('purim_end');pg.click('#panel [data-b]');pg.wait_for_timeout(400)
     # ---- the night before Pesach
     again('cham');learn();v('no');sh('sell');v('h');pg.wait_for_timeout(200);ok('own' in cap(),'hide: '+cap());v('p' if who=='w' else 's');pg.wait_for_selector('[data-v=ok]');sh('whisky');v('ok');pg.wait_for_selector('[data-v=candle]');sh('with');v('candle' if who=='w' else 'torch');v('l');v('b');say('biur')
     IT={'kit':[(672,462),(352,662),(946,284),(1075,478)],'living':[(150,500),(566,684),(885,470)],'bed':[(252,524),(738,372)]}
