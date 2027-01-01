@@ -45,7 +45,7 @@ const CM={'w_*':165,'w_pstretch':173,'m_*':177,'m_pstretch':185,m_bike:195,'fm_*
  /* for what is drawn in code: tallAt(room,'baby',x,y) */
  baby:50,child:120,basket:45,cot:95,carseat:60,chair:85,table:75,worktop:90,door:205,pew:95,
  pretzel:62,'dog*':62,car2_s:150,car2_f:150,car2_b:150,'car_m_*':195,'car_w_*':165,carbig_m:130,carbig_w:165,bike:107,
- sh_wine:31,hv_wine:31,sh_kcup:13,'hv_cup*':13,jcup:14,sh_candles0:38,sh_candles1:40,cand:22,hanuk:26,sh_challot_cover:26,sh_challot_cut:26,sh_challot:25,ml_cov:25,ml_two:25,ml_cut:25,
+ sh_wine:31,hv_wine:31,sh_kcup:13,'hv_cup*':13,jcup:14,sh_candles0:38,sh_candles1:40,cand:22,hanuk:26,sh_challot_cover:26,sh_challot_cut:26,sh_challot:25,ml_cov:25,ml_two:25,ml_cut:22,
  ml_chick:20,ml_soup:19,ml_salad:18,sh_salad:18,ml_salt:9.5,sh_salt:9.5,'br*':21,'ap*':9.5,'ba*':14,bath:0,bath_n:0,'yo*':12,'oj*':13,'gl*':14,'ru*':17,rusk:5,rusk2:5,bagel:9.5,dnut:8,sv_past:20,tw_guavas:16,
  hv_candle0:25,hv_candle1:28,hv_match:9,hv_clove:11,hv_cinn:8,hv_box:12,hv_mint:11,sh_tissues:19,sh_tv:80,sh_urn:45,sh_urn_open:45,
  k_pot:20,k_pot_r:22,k_pot_s:22,k_pot_t:22,'k_bowl*':20,'k_mug*':11,'k_spoon*':24,rjar:18,p_crack:20,p_chee:11,p_juice:21,p_sweet:20,trol:62,
