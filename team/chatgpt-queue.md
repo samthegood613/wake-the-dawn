@@ -40,22 +40,17 @@ Already settled, so there's no need to ask:
 
 **Done today, all in `next`, thank you:** Rachel's dresses, Rachel at the candles, the study with the empty chair, the park, Pretzel, the shul at its four levels, and Adon Olam. The tefillin on the weekday men are right.
 
-### 1 and 2. What is left from the top of the list
-- f. **Kiddush with us in it:** a group of six at a kiddush table, standing on clear floor in front of it: Daniel, Ezra, Ari, Leah, Josh and Rachel, small glasses in hand, with a clear space the width of one man for the Rabbi. 1200 by 800. No mechitza here.
+**Also taken, thank you:** the six at Kiddush, Rachel's third meal, Melaveh Malkah, the Sukkot yard by day and by night, the sukkah's walls and roof, and the etrogim.
 
-### 3. Shabbat, what is left
-- b. Rachel's window table at dusk, laid for two, for the third meal: two challot, salads, no candles.
-- c. The park and Pretzel: painted. Thank you.
-- d. The table at home after Shabbat, for Melaveh Malkah: night, one plate, the end of a challah, a pot of tea.
+### 1. First, a correction to #351, the lulav and etrog in my hands
+The hands, the etrog and the two poses are right. **The myrtle and the willow are on the wrong sides.** I hold the lulav with its spine towards my face. The myrtle (short, rounded leaves) goes on my **right**, and the willow (long, thin leaves) on my **left**. Three myrtle branches, a little taller, and two of willow, a little shorter (Peninei Halacha, Sukkot 5:2).
+**Your question:** the tip stays **up** in every direction. Waving down, I lower my hands from my chest towards the floor with the tip still pointing up, never turned over (Sukkot 5:4). Forward, right, back and left, it is upright and leans a little that way. So please go on with the six directions, in two hands held together, the etrog touching the bundle.
 
 ### 3b. Breakfast, props on green
 - a. My coffee mug, plain and blue-grey, like the mugs on the kitchen shelf: black coffee, coffee with milk, and empty. Seen from the side, a little from above.
 - b. A wedge of yellow cheese on a small plate, the same one as in the painted fridge, for the table.
 
 ### 4. Sukkot
-- a. A back yard in Cape Town, seen from the kitchen door: the house wall with the roof's edge on the left, a big tree on the right, a tall neighbour's wall at the back, a washing line across one corner, open lawn in the middle. Day, then night. 1200 by 800.
-- b. The sukkah to stand in that yard, on green: a wooden frame; walls of wooden panels, of canvas tied down, and of a loose flapping sheet; then the roof of palm branches and bamboo in five steps, from bare to very thick.
-- c. Six etrogim on green, each small and again large: a perfect one; one with a brown scab low on the side; one with a dark spot on the sloping top; one with its woody tip snapped off; one that grew with no tip, smooth on top; one smaller than a hen's egg, with the egg beside it.
 - d. My own two hands, from my own eyes, on green: the bound lulav in the right, the etrog in the left, tip down, then tip up; then the pair pointed forward, right, back, left, up and down.
 - e. In the sukkah at night, from inside: Daniel and Ezra at the table with Leah and Josh, and again Rachel and Noa with Leah and Josh. Two challot, a Kiddush cup, stars between the branches.
 - f. On green: a pile of boards; palm branches and bamboo; a plastic sheet; corrugated iron; an old wooden door; flattened cardboard; a vine on a wall; paper chains; children's drawings on string; hanging fruit; a string of small lights.
