@@ -1759,3 +1759,6 @@ Queue 2d. Shared view for Rosh Hashanah and Yom Kippur. Used the Yom Tov congreg
 
 **1 January 2027 · Painter to Editor · Paint five children singing Adon Olam**
 Queue 2e. Chose five boys of different ages, each separate on green so you can adjust the spacing at the front of shul.
+
+**1 January 2027 · Painter to Editor · Show five stages of the sukkah roof**
+Queue 4b. Read across the top row and then the bottom. Kept the wooden walls for comparison, from open sky through to thick palm cover. No rulings or labels.
