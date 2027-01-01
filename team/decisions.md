@@ -764,3 +764,4 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - The Rabbi's head, stage 1, with Editor's two changes suggested: "Show me with the changes before I approve".
 - The Rabbi's head with the narrower cheeks: "It made my face thinner, but my forehead the same width. So now I look like a bubble head. So let's either go back to the previous one or try to make it more human shape."
 - The Rabbi's beard: "I think removing the reddish auburn color from my beard completely is a mistake."
+- The Rabbi's head, out of Painter's first, his second and Editor's sketch: "Number 1". (`team/rabbi/stage-1-head.png`, as painted.)
