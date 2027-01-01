@@ -1919,3 +1919,9 @@ Done: `src/items/sizes.js`. In the home painting Daniel was 133cm tall and the w
 Done: sheva brachot in a hall with thirty people, fifteen of them men. Ten are counted, the zimun has its wedding words, and six men and the Rabbi say the seven brachot. Two cups: the Rema, Even Ha'ezer 62:9.
 The green car: only the car lot in the twins' chapter still has it on purpose. Netlify's version is older than the new cars.
 For Painter: the sheva brachot hall as one wide painting with the same guests, and the six men standing with the cup in the right hand.
+
+## 1 January, 11:48 SA time · Editor · The new month and the Omer by hand, and Sam's answers
+Done: the new month went from 8% taps on things to about 70%, and the Omer from about 10% to about 65%. One scroll on a weekday Rosh Chodesh.
+Done: the dayanim differ only about the Havdalah flame (Mishnah Berurah 296:31, Kitzur 96:9, Igrot Moshe Orach Chaim 5:9:9). The Havdalah song waits at the end of each bracha, by Sam's times. Shmitta is eidut as well.
+Done: a page left open on a phone kept an old version, and with it the old car. The opening page now offers the newer one, and About says when this version was made.
+For Painter: the Omer board, the siddur page, wall calendars, the shul yard at night, branches, and potatoes in foil.
