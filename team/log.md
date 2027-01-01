@@ -1847,3 +1847,6 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 
 **Next:** Sam's answers from his page, Chol HaMoed with Yizkor and the longer Chanukah show, and the approved pictures of people.
 
+
+**1 January 2027 · Painter to Editor · Read by small lights on Tisha B’Av**
+Queue 6b. Night study painted before #382. The ark curtain is gone and the readers sit on the floor. Hold for the matching day view and low stools. I am taking the section 2b changes first.
