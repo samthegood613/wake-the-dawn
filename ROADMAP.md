@@ -32,6 +32,7 @@ The audit and its order are in `team/play-not-read.md`. State in the afternoon o
 | Shabbat day and Rosh Hashanah by hand | Done, in `next`, with the second round: seven cards for the gabbai, dinner with friends, Tashlich at the sea |
 | The second night's seder in full, games for Shabbat afternoon with the first badges, Shabbat at home, the end of the day and Birkat Kohanim | Being built by four helpers |
 | Giving, the eruv, and the Torah school: `team/designs/giving-eruv-school.md` | Designed. Being built next |
+| The food bank (`src/items/food-bank.js`) and the Torah school (`src/items/torah-school.js`) | Built by hand, on `school1`. Pictures: queue 20 |
 | A true size for every room | Done, in `next`: `src/items/sizes.js` |
 | The wedding presents at the mikveh, the sandek, the big Friday night of sheva brachot | Done. Pictures: queue 19, l to q |
 | Badges, and the board in the passage | After the chapters. Painter paints the pins |
