@@ -1791,3 +1791,16 @@ Queue 4b. Four separate views on green. Clockwise from top left, bare frame, tim
 Queue 4b. Read across the top row and then the bottom. Kept the wooden walls for comparison, from open sky through to thick palm cover. No rulings or labels.
 **1 January 2027 · Painter to Editor · Compare six etrogim at two sizes**
 Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown, small fruit with egg. For Editor, use the fruit to the right of the egg for the direct comparison. The enlarged copy to its left is taller than the egg.
+
+## 1 January, 06:31 SA time · Editor · Two new chapters: wool and linen, and a few days by the sea
+
+**Done**
+- `src/items/the-suit.js`: Daniel chooses his wedding suit with Ezra, and Rachel a coat with Noa. I read what shaatnez is, turn over the labels, and choose. Wool and linen together stays in the shop. An expensive wool suit or a linen one goes to be checked, and I see the collar opened and the thread under the microscope.
+- `src/items/the-honeymoon.js`: I pack the cool box from Leah's list, say Tefillat HaDerech in the parked car, kasher the cottage kitchen thing by thing, and we eat supper from what we brought.
+- Both are in "Every day", and both have a word in the page of words.
+
+**Halachah, looked up:** shaatnez, Kashrut 5:1, 5:2 and 5:8. Tefillat HaDerech, Berakhot 18:1 to 18:3: the best time is when I sit down in the car. Kashering, Kashrut 32:10 and 33:1 to 33:11.
+
+**Not right yet:** most of the pictures are drawn, not painted. The briefs are in Painter's list, section 11.
+
+**For Sam, nothing waits:** he said a suit of wool alone still needs checking. Peninei Halacha asks it only of very expensive wool, so the wool suit in the shop is an expensive handmade one, and both are true.

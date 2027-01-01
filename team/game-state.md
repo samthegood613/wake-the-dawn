@@ -145,3 +145,7 @@ Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`
 
 ## 1 January (Editor)
 The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or a phone left in a pocket on Shabbat are shaken out at the front door, not lifted out.
+
+## 1 January, two new chapters (Editor)
+- **Wool and linen** (Every day, before the wedding): the verse and the rule, a rail of four suits (three coats for Rachel), labels to turn, the shaatnez laboratory, a microscope, the linen taken out.
+- **A few days by the sea** (Every day, after the morning after): packing by Leah's list, Tefillat HaDerech in full, the cottage kitchen kashered by tapping each thing and then what it needs, supper.

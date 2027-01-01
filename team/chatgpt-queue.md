@@ -93,3 +93,16 @@ The hands, the etrog and the two poses are right. **The myrtle and the willow ar
 - f. Three men in Shabbat clothes, arms on each other's shoulders, dancing, from the front. On green.
 
 When the list is finished, end the pass. Editor adds to the bottom as chapters are built.
+
+### 11. The suit, and the few days by the sea
+These two chapters are in the game with drawn pictures. No brands, no crosses and no writing anywhere; labels are blank. On green unless a size in portrait is given for a whole scene.
+- a. Four suits, each on a wooden hanger, seen from the front, jacket over trousers: grey check, navy, light blue linen, black. Three coats the same way, below the knee with a belt: grey check, red, green.
+- b. The clothes shop, 900 by 1350: an empty rail across the top half, a wooden floor, a till on a counter at the right, clear floor at the front left.
+- c. The inside of a jacket, hanging open, with a blank label at the neck: grey, navy, blue, black, red, green.
+- d. The checking table from above, 800 by 920: cutting mat, microscope, scissors. Separately, a navy and a red jacket lying flat, each with its collar closed, and with the collar open showing a beige stiff cloth and one loose thread.
+- e. A blue cool box with a white rim, open and closed; a stack of four plates with a red rim; raw chicken in a sealed tray with a blank label; a knife on a wooden board.
+- f. From inside a car, 900 by 1000, the steering wheel on the right, the windscreen plain green. Nobody in view. Then three views to go through it, 900 by 600: a coast road by the sea; the same road with a small cottage; a petrol station.
+- g. A picture map from above, 900 by 1000: our house, shops close by, and a long road out of the town to a cottage by the sea, with one place to pull over.
+- h. The cottage kitchen, 900 by 1000, straight on: a gas hob with an oven under it, a sink, a counter, two empty shelves, a closed cupboard, a window to the sea, the edge of a table along the bottom. Again with the hob lit and the oven glowing.
+- i. A plain metal saucepan; a china plate with a blue rim; a glass; a kettle standing and steaming, and tipped to pour; soap and a cloth; a box of matches with one lit; a roll of table covering; a big pot of boiling water, seen from the side.
+
