@@ -272,6 +272,8 @@ function shabbatF(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
    yomzeh:['Yom Zeh LeYisrael','יוֹם זֶה לְיִשְׂרָאֵל אוֹרָה וְשִׂמְחָה, שַׁבַּת מְנוּחָה','Yom zeh leYisrael orah vesimchah, Shabbat menuchah','It says that this day is light and joy for Israel, a Shabbat of rest.']};
   q=await pickOne('At the Shabbat table we sing zemirot. Which shall we sing?','',Object.keys(ZM).map(k=>[k,ZM[k][0]]));if(gone())return;o.zemer=q;A.good(1);
   await okay(`<span class="he" style="display:block;font-size:21px">${ZM[q][1]}</span>${ZM[q][2]}`,ZM[q][3],'Sing it');if(gone())return}
+ /* there is no zimun tonight, because of who is at the table: me and one friend. The zimun itself is at the third meal (shabbat-day.js). Berakhot 5:1 */
+ await okay('Three men who eat bread together say a zimun first.','Tonight there are two of us, so there isn’t one. Peninei Halacha, Berakhot 5:1','Bentsh');if(gone())return;
  await okay('On Shabbat we add Retzei to Birkat Hamazon.','','Say Retzei');if(gone())return;
  cap('','');await sayIt('retzei');if(gone())return;
  await next(()=>{S.t=LIGHTF+230;near('living','_n',[612,470,640],me(398,750,410))});if(gone())return;

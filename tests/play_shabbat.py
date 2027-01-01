@@ -1,5 +1,7 @@
 import sys,os
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from playwright.sync_api import sync_playwright
+from meal_steps import Table
 # plays Shabbat day. m makes tea from the urn, in the wrong order first, brings a guest home and sleeps. w walks past the urn, walks to the park and
 # makes Havdalah with Noa. A fourth word plays a short piece: coffee (coffee, and a visit to Ezra) or cold (Friday left the urn empty).
 # python3 tests/play_shabbat.py m,390,780 w,320,568 m,360,640,coffee w,390,780,cold
@@ -93,7 +95,9 @@ def run(b,who,W,H,mode=''):
         v('out');pg.wait_for_selector('#shul .tp[data-g=park]',state='attached');pg.wait_for_timeout(900);sz('map');ok('no eruv' in cap(),'hands: '+cap());sh('map');tap('park');v('fast');ok('easy pace' in cap(),'fast: '+cap());v('slow')
         pg.wait_for_selector('#shul .tp[data-g=pal]',state='attached');pg.wait_for_timeout(900);sz('park');sh('park');tap('pal');ok('Noa' in cap(),'no friend in the park: '+cap());v('ok')
     if who=='m':till('Mincha');v('ok')
-    v('skip');ok('three meals' in cap(),'skip: '+cap());v('fruit');ok('Bread is best' in cap(),'fruit: '+cap());sh('third');v('bread');nx()
+    v('skip');ok('three meals' in cap(),'skip: '+cap());v('fruit');ok('Bread is best' in cap(),'fruit: '+cap());sh('third');v('bread')
+    # three men at the table, so there is a zimun
+    T=Table(pg,E,lambda k:sh(k,0),lambda k:sh(k,0));t=T.meal(dict(bread='challot',food=['salad'],day=['shab'],men=3,motzi='Ezra',mayim='Ezra'),who,'third');ok(T.said.count('I answer')==2,'the zimun: '+str(T.said))
     # ---- three stars: each stays where it came out
     for i in range(3):
         pg.wait_for_selector(f'#shul [data-s="{i}"]',state='attached',timeout=20000);pg.wait_for_timeout(700)

@@ -234,12 +234,14 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
    await pickOne('','',[]);if(gone())return;await okay(`${pal}: “Shabbat shalom. Come in.”`,'',`Talk until ${untilWhat}`);if(gone())return}}
 
  /* ---- Mincha, and the third meal ---- */
- const third=async()=>{await until('shab','The third meal. I’m still full from lunch.','',[['skip','Skip it'],['fruit','Only an apple'],['bread','Wash, and have a little challah']],'bread',{skip:'There are three meals on Shabbat, and this is the third. It can be small.',fruit:'Fruit will do if I really can’t manage more. Bread is best, and I can manage a little.'});if(gone())return};
- if(!W){await next(()=>{S.t=1040;shulView()});if(gone())return;
-  await okay('Mincha.','','Stay for the third meal');if(gone())return;
-  await next(()=>{S.t=1075;hall(me(384,1345,410),.18)});if(gone())return;await third();if(gone())return;await sayIt('hamotzi');if(gone())return}
- else{await next(()=>{S.t=1070;room('living','',dusk(.2)+me(430,744,410)+(o.saw?them('noa1',790,744,420):''),[612,470,640])});if(gone())return;
-  await third();if(gone())return;await sayIt('hamotzi');if(gone())return}
+ const third=async()=>{await until('shab','The third meal is at Ezra’s. I’m still full from lunch.','',[['skip','Skip it'],['fruit','Only an apple'],['bread','Wash, and have a little challah']],'bread',{skip:'There are three meals on Shabbat, and this is the third. It can be small.',fruit:'Fruit will do if I really can’t manage more. Bread is best, and I can manage a little.'});if(gone())return};
+ /* Sam, 31 December: "Yes to Zimun as part of Shabbat. Sometimes we'll have 3 men at the meal and do the zimun and sometimes we don't." On Friday night there are two of us.
+    Here Ezra and two more men are at the table in the picture, so there is a zimun, and Rachel answers it. Peninei Halacha, Berakhot 5:1, 5:5 and 5:7 */
+ if(!W){await next(()=>{S.t=1040;shulView()});if(gone())return;await okay('Mincha.','','Walk to Ezra’s');if(gone())return}
+ MTAB.shab3=['ml_shab',...MTAB.many.slice(1)];
+ await next(()=>{S.t=1075;const[w,h]=META.ml_shab;easel(w,h,450,pic('ml_shab',0,0,w,h));Z=[455,560,800];shulFit()});if(gone())return;
+ await third();if(gone())return;
+ {const r=await meal({at:'shab3',bread:'challot',food:['salad'],day:['shab'],men:3,lead:'Ezra',motzi:'Ezra',mayim:'Ezra',teach:1,k:'shab'});if(gone()||(r&&r.left))return}
 
  /* ---- three small stars: each comes out in its own place in the painted sky, and stays once I've seen it ---- */
  await next(()=>{S.t=1150;const[w,h]=META.sky3;easel(w,h,400,pic('sky3',0,0,w,h)+'<g id="stars"></g>')});if(gone())return;
@@ -313,4 +315,4 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
  await next(()=>{S.t=660;view('town',450,'');lookAt(255,770,420)});if(gone())return;
  await okay('The Judaica shop is open.','','Go in');if(gone())return;
  await judaica(gone,'hav');if(gone())return;
- yearEnd('Shabbat',[...(o.drink==='tea'?['I made tea in a second cup, from the urn.']:o.drink==='coffee'?['I made coffee in the first cup, from the urn.']:[]),`I heard Kiddush, and ${o.guest?`brought ${o.guest} home for lunch`:'ate lunch at home'}.`,`In the afternoon I ${{nap:'slept',park:o.saw?`met ${pal} in the park`:'walked to the park',visit:`visited ${pal}`}[o.aft]}.`,'I made Havdalah, and bought a new candle.'],'Live this Shabbat again',()=>openYear(S.who,'shday'))})()}
+ yearEnd('Shabbat',[...(o.drink==='tea'?['I made tea in a second cup, from the urn.']:o.drink==='coffee'?['I made coffee in the first cup, from the urn.']:[]),`I heard Kiddush, and ${o.guest?`brought ${o.guest} home for lunch`:'ate lunch at home'}.`,`In the afternoon I ${{nap:'slept',park:o.saw?`met ${pal} in the park`:'walked to the park',visit:`visited ${pal}`}[o.aft]}.`,'Ezra led the zimun.','I made Havdalah, and bought a new candle.'],'Live this Shabbat again',()=>openYear(S.who,'shday'))})()}
