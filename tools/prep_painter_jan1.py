@@ -30,4 +30,10 @@ P=parts('dayanim.png',1)
 for r,t in enumerate(('','s','j')):
     for c,n in enumerate(('dy0','dy1','dy2')):save(n+t,at(P,210+c*415,230+r*412),330)
 i=Image.open('originals/sheva-brachot-hall.png').convert('RGB');i.save('art/sv_wide.webp',quality=80,method=6);M['sv_wide']=list(i.size)
+# the Beth Din's room. The table is made a little deeper, so that what we talk about has room on it. And the two of them, from behind, in their chairs
+i=Image.open('originals/beth-din-room.png').convert('RGB');o=Image.new('RGB',(1024,1616));o.paste(i.crop((0,0,1024,1015)),(0,0));o.paste(i.crop((0,1015,1024,1065)).resize((1024,130),Image.LANCZOS),(0,1015));o.paste(i.crop((0,1065,1024,1536)),(0,1145))
+o.save('art/bd_room.webp',quality=82,method=6);M['bd_room']=list(o.size)
+P=parts('leah-josh-seated.png',1)
+for n,x,y in(('leah_sb',570,300),('leah_sbs',1250,300),('josh_sb',560,800),('josh_sbs',1250,800)):save(n,at(P,x,y),468)
+i=Image.open('originals/kiddush-sponsored.png').convert('RGB');i.save('art/kid_sp.webp',quality=80,method=6);M['kid_sp']=list(i.size)
 json.dump(M,open('art/meta.json','w'))
