@@ -8,8 +8,8 @@ OUT=os.environ.get('SHOTS','.')
 WAY={'rabbi':(0,'',[5,6,7,8,13,18,19,24,23,22,21,16,15,10,5],'Nineteen'),'lift':(2,1,[1,2,3,4,9,14,19,24,23,22,21,16,11,6,1],'Twenty-five'),'quiet':(0,1,[1,2,3,8,13,18,19,24,23,22,21,16,11,6,1],'Eighteen')}
 def run(b,who,W,H,way,stop=''):
     give,hon,loop,homes=WAY[way];pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(15000);E=[];n=[0]
-    pg.on('pageerror',lambda e:(E.append(str(e)),print('PAGE',e)));pg.route('**/fonts.*/**',lambda r:r.abort());pg.add_init_script(f"window.gave=k=>k==='eruv'?{give}:0;window.honour=k=>k==='eruv'&&!!{hon or 0}")
-    pg.goto('file://'+os.path.abspath('index.html')+'#parts');pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_timeout(700);cap=lambda:pg.inner_text('#cap');pan=lambda:pg.inner_text('#panel')
+    pg.on('pageerror',lambda e:(E.append(str(e)),print('PAGE',e)));pg.route('**/fonts.*/**',lambda r:r.abort());gv=lambda:pg.evaluate(f"window.gave=k=>k==='eruv'?{give}:0;window.honour=k=>k==='eruv'&&!!{hon or 0}")
+    pg.goto('file://'+os.path.abspath('index.html')+'#parts');pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_timeout(700);gv();cap=lambda:pg.inner_text('#cap');pan=lambda:pg.inner_text('#panel')
     red=lambda:pg.evaluate("document.querySelector('#cap').classList.contains('no')")
     def ok(x,m):
         if not x:E.append(m);print('  WRONG',m)

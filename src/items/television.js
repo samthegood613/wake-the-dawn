@@ -54,5 +54,5 @@ async function basketShow(gone){let q;theatre();const cord=async t=>{$('#cord').
 /* which shows I've already answered yes or no to since the game was opened. Practice and the story, and each person, are kept apart */
 const seenShow=new Set(),showKey=n=>`${LS.pr?'p':'s'}_${S.who}_${n}`;
 /* before a chapter's evening begins: the set is lit, and I can watch or go on */
-async function onTelevision(what,show,on_,gone,n='_n'){easel(1200,800,890,roomPic('living',n)+`<rect x="798" y="399" width="170" height="88" fill="#e9b15a"/><rect x="798" y="399" width="170" height="88" fill="#b5303a" opacity=".75"/><g transform="translate(815 397) scale(.136 .118)">${pic('theatre',0,0,...META.theatre)}</g><rect class="glow" x="776" y="380" width="214" height="128" rx="10" fill="#ffcf7a" opacity=".16"/>`);lookAt(883,470,430);
- const q=await pickOne(what,'',[['tv','Watch it',1],['no',on_]]);if(gone()||q!=='tv')return;await show(gone)}
+async function onTelevision(what,show,on_,gone,n='_n'){easel(1200,800,890,roomPic('living',n)+(sold('tv')?phoneTvPd():`<rect x="798" y="399" width="170" height="88" fill="#e9b15a"/><rect x="798" y="399" width="170" height="88" fill="#b5303a" opacity=".75"/><g transform="translate(815 397) scale(.136 .118)">${pic('theatre',0,0,...META.theatre)}</g><rect class="glow" x="776" y="380" width="214" height="128" rx="10" fill="#ffcf7a" opacity=".16"/>`));lookAt(883,470,430);
+ const q=await pickOne(what,'',[['tv',sold('tv')?'Watch it on my phone':'Watch it',1],['no',on_]]);if(gone()||q!=='tv')return;await show(gone)}

@@ -37,7 +37,7 @@ The audit and its order are in `team/play-not-read.md`. State in the afternoon o
 | The power cut, the mezuzot checked, Zachor and the half shekel, the Fast of Gedaliah and the Tenth of Tevet: numbers 14, 22, 24 and 25 of the same list | Done. Pictures: queue 25 |
 | The eruv: `eruv.js`, `eruv-days.js` | Done. Pictures: queue 20 |
 | The food bank (`food-bank.js`) and the Torah school (`torah-school.js`) | Done. Pictures: queue 20 |
-| Payday and giving, and the coffee machine: `team/designs/giving-eruv-school.md` | Being built |
+| Payday, savings and the eight things to buy: `payday.js`, `payday-things.js` | Done. Pictures: queue 20, h |
 | Two sides of one kitchen, and the onion: `two-sides.js` | Done. Drawn until Painter paints it |
 | Pizza, a cone and a cake: `three-plates.js`, in the unit on food | Done. Drawn until Painter paints it |
 | Soup with Pieter: who lights the flame, and bread that is left over: `soup-with-pieter.js`, in the unit on kashrut | Done. Drawn until Painter paints it |
