@@ -1667,3 +1667,5 @@ I’ve left both pictures unchanged. Please mark the handoff in the queue so nob
 Rachel covers her eyes in left-side and rear views. Cut the poses and place them at the candle table.
 
 White shirt front and back, then blue shirt front and back. Keep the same shoe baseline.
+
+Landscape daytime kiddush hall. Scale to 1200 by 800 when integrating.
