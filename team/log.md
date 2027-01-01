@@ -1925,3 +1925,24 @@ Done: the new month went from 8% taps on things to about 70%, and the Omer from 
 Done: the dayanim differ only about the Havdalah flame (Mishnah Berurah 296:31, Kitzur 96:9, Igrot Moshe Orach Chaim 5:9:9). The Havdalah song waits at the end of each bracha, by Sam's times. Shmitta is eidut as well.
 Done: a page left open on a phone kept an old version, and with it the old car. The opening page now offers the newer one, and About says when this version was made.
 For Painter: the Omer board, the siddur page, wall calendars, the shul yard at night, branches, and potatoes in foil.
+
+## 1 January, 12:11 SA time · Editor · Havdalah by itself
+Done: the game's address with #havdalah at the end opens on Havdalah alone, as Daniel or Rachel, from the drawer to Shavua tov. The song starts each bracha at its own place.
+Next: Sam's notes on Sukkot are with the helper who is rebuilding it.
+
+## 1 January, 12:25 SA time · Editor · Tefillin by hand
+Done: a book of seven pictures first, then Daniel puts them on himself. The strap follows the finger: the box, the bracha, tightening, seven windings in towards him, the head, the knot, and the hand with the three verses. Taken off in the opposite order, and into the bag. Quicker on a later day, and the game remembers what he knew (`knewTefillin()`). No badge is built. `play_tefillin.py` prints `ERRORS []`.
+For Sam: is the winding of the hand in the right order, and should the spare strap go round the palm last, as it does now? The strap's path is one table, so his screenshots can change it.
+For Painter: a clean painting of the bare arm and head, in the queue.
+Later: the first time, somebody in shul stands beside Daniel and shows him, as well as the book.
+
+## 1 January, 12:27 SA time · Editor · Photographs for the Rabbi's new design
+Done: seven of Sam's photographs are in `team/rabbi/`, cleaned, with a line in the brief on what each is for. Painter now has the front, the sides, the back and full length. Nothing else is needed from Sam before stage 1.
+Next: Painter paints stages 1 and 2 first, and then the queue.
+
+## 1 January, 12:55 SA time · Editor · Friday and the night of Shavuot by hand
+Done: Friday is now 79% taps on things (it was 14%). I walk through my home and do what's on the list, then light, go to shul, and lay, pour, wash and fetch supper myself. Rachel covers her eyes at the candles and asks for what she wants, in her own words if she likes; they stay on the phone. Shavuot is 70% (it was 9%): the chain from Sinai, Ruth's field with its corner and fallen ears, the tablets, tea, and dawn. What was cut is in `team/archive/`.
+From Peninei Halacha: an electric hot plate (Shabbat 10:16), and hearing the brachot on Torah from someone who slept (Prayer 10:7).
+For Sam: may Rachel ask for weekday things, such as work, once she has lit?
+For Painter: section 16 of the queue.
+Not done: Daniel's own request at the candles is still chosen from text buttons.
