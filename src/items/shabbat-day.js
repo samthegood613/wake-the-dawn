@@ -214,16 +214,32 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
   await okay(d,'Peninei Halacha, Shabbat '+src,'Go on');if(gone())return;if(asked.length===3)break}
  await okay('The Rabbi: “And for tonight. Havdalah goes in this order: the wine, the spices, the flame, and then Hamavdil.”','From the sense nearest the body upwards: taste, smell, sight, and then understanding. Peninei Halacha, Shabbat 8:2','Thank you, Rabbi');if(gone())return;
 
- /* ---- lunch at home ---- */
- const loaves=`<g transform="translate(600 560)">${[0,1].map(i=>`<ellipse cx="${-46+i*92}" cy="0" rx="50" ry="20" fill="#c98a45" stroke="#6b4320" stroke-width="3"/><path d="M${-80+i*92} -4q16 -14 34 0q16 -14 34 0" fill="none" stroke="#6b4320" stroke-width="3"/>`).join('')}</g>`,
-  lunch=()=>room('living','',loaves+me(430,744,410)+(o.guest?them(NEW,790,744,395):''),[612,470,640]);
- await next(()=>{S.t=770;lunch()});if(gone())return;
- if(o.guest){await okay(`${o.guest}: “I came late, and I haven’t heard Kiddush.”`,'So I make it again, for both of us.','Fill the cup');if(gone())return;
-  await fillCup('The cup for Kiddush.','I hold the button, and let go when it’s full.','The cup for Kiddush is filled right up.<small>I hold a little longer.</small>');if(gone())return;await sayIt('kidday');if(gone())return}
- else{await okay('I heard Kiddush in shul, and ate there.','','Wash for bread');if(gone())return}
- await until('shab','Two challot again. Last night I cut the lower one.','',[['low','The lower one again'],['up','The upper one'],['both','Both at once']],'up',{low:'By day it’s the upper one.',both:'I hold both, and cut one. By day it’s the upper one.'});if(gone())return;
- await sayIt('hamotzi');if(gone())return;
- await okay('The second of Shabbat’s three meals.','Peninei Halacha, Shabbat 7:2','Bentch');if(gone())return;
+ /* ---- lunch: at home with the guest I asked, or at Ezra's long table. Sam, 31 December: "Yes to Zimun as part of Shabbat. Sometimes we'll have 3 men at the meal
+    and do the zimun and sometimes we don't." At home there are two of us, so there is none. In the picture of Ezra's table there are three men, so there is one,
+    and Rachel answers it. Peninei Halacha, Berakhot 5:1, 5:5 and 5:7 ---- */
+ const loaves=`<g transform="translate(604 482) scale(.72)">${[0,1].map(i=>`<ellipse cx="${-46+i*92}" cy="0" rx="50" ry="20" fill="#c98a45" stroke="#6b4320" stroke-width="3"/><path d="M${-80+i*92} -4q16 -14 34 0q16 -14 34 0" fill="none" stroke="#6b4320" stroke-width="3"/>`).join('')}</g>`,
+  lunch=()=>room('living','',loaves+me(430,744,410)+(o.guest?guestW(S.who,3,790,744,395):''),[612,470,640]);
+ /* nobody is coming to me, so Ezra asks me, outside shul. Sam, 1 January: "I always get or give an invitation but I can eat alone if I want". I choose by the house */
+ if(!o.guest){await next(()=>{S.t=755;view('out',600,me(530,740,300)+them('ez1',670,740,306))});if(gone())return;
+  await okay('Ezra: “Shabbat shalom! Come and eat with us. There’s a place at the table.”','','Thank him');if(gone())return;
+  await next(()=>{view('map',450,sign(775,560,'Ezra',1)+sign(715,1238,'Home',1)+TP('ezra',650,540,250,200,'Ezra’s home')+TP('home',560,1180,340,240,'My own door'));lookAt(600,890,960)});if(gone())return;
+  o.at=await pickOne('Lunch at Ezra’s, or at home?','',[]);if(gone())return}
+ if(o.guest){await next(()=>{S.t=770;lunch()});if(gone())return;
+  await okay(`${o.guest}: “I came late, and I haven’t heard Kiddush.”`,'So I make it again, for both of us.','Fill the cup');if(gone())return;
+  await fillCup('The cup for Kiddush.','I hold the button, and let go when it’s full.','The cup for Kiddush is filled right up.<small>I hold a little longer.</small>');if(gone())return;await sayIt('kidday');if(gone())return;
+  await until('shab','Two challot again. Last night I cut the lower one.','',[['low','The lower one again'],['up','The upper one'],['both','Both at once']],'up',{low:'By day it’s the upper one.',both:'I hold both, and cut one. By day it’s the upper one.'});if(gone())return;
+  await sayIt('hamotzi');if(gone())return;
+  await okay('The second of Shabbat’s three meals.','Peninei Halacha, Shabbat 7:2','Go on');if(gone())return;
+  await okay('There are two of us, so there’s no zimun.','A zimun is for three men who ate bread together. Peninei Halacha, Berakhot 5:1','Bentsh');if(gone())return}
+ else if(o.at==='home'){await next(()=>{S.t=770;lunch()});if(gone())return;
+  await okay('I heard Kiddush in shul, and ate there.','','Sit down');if(gone())return;
+  await until('shab','Two challot again. Last night I cut the lower one.','',[['low','The lower one again'],['up','The upper one'],['both','Both at once']],'up',{low:'By day it’s the upper one.',both:'I hold both, and cut one. By day it’s the upper one.'});if(gone())return;
+  const r=await meal({at:'home',bread:'challot',food:['chick','salad'],day:['shab'],teach:1,k:'shab',talk:[['The second of Shabbat’s three meals.','Peninei Halacha, Shabbat 7:2','Go on']]});if(gone()||(r&&r.left))return}
+ else{MTAB.lunch8=['ml_shab',...MTAB.many.slice(1)];
+  await next(()=>{S.t=770;const[w,h]=META.ml_shab;easel(w,h,450,pic('ml_shab',0,0,w,h));Z=[455,560,800];shulFit()});if(gone())return;
+  await okay('We sit down at Ezra’s table.','I heard Kiddush in shul, and ate there.','Go on');if(gone())return;
+  await until('shab','Ezra: “Two challot again. Last night I cut the lower one.”','',[['low','The lower one again'],['up','The upper one'],['both','Both at once']],'up',{low:'By day it’s the upper one.',both:'He holds both, and cuts one. By day it’s the upper one.'});if(gone())return;
+  const r=await meal({at:'lunch8',bread:'challot',food:['chick','salad'],day:['shab'],men:3,lead:'Ezra',motzi:'Ezra',mayim:'Ezra',teach:1,k:'shab',talk:[['The second of Shabbat’s three meals.','Peninei Halacha, Shabbat 7:2','Go on']]});if(gone()||(r&&r.left))return}
 
  /* ---- the afternoon: the bed, or out on foot ---- */
  const bedroom=()=>room('bed','',me(128,772,360)+TP('nap',255,372,395,268,'My bed')),
@@ -334,4 +350,4 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
  await next(()=>{S.t=660;view('town',450,'');lookAt(255,770,420)});if(gone())return;
  await okay('The Judaica shop is open.','','Go in');if(gone())return;
  await judaica(gone,'hav');if(gone())return;
- yearEnd('Shabbat',[...(o.drink==='tea'?['I made tea in a second cup, from the urn.']:o.drink==='coffee'?['I made coffee in the first cup, from the urn.']:[]),`I heard Kiddush, and ${o.guest?`brought ${o.guest} home for lunch`:'ate lunch at home'}.`,`In the afternoon I ${{nap:'slept',park:o.saw?`met ${pal} in the park`:'walked to the park',visit:`visited ${pal}`}[o.aft]}.`,'I made Havdalah, and bought a new candle.'],'Live this Shabbat again',()=>openYear(S.who,'shday'))})()}
+ yearEnd('Shabbat',[...(o.drink==='tea'?['I made tea in the kli shlishi, with water from the urn.']:o.drink==='coffee'?['I made coffee, with water from the urn.']:[]),`I heard Kiddush, and ${o.guest?`brought ${o.guest} home for lunch`:(o.at==='home'?'ate lunch at home':'ate lunch at Ezra’s, with a zimun')}.`,`In the afternoon I ${{nap:'slept',park:o.saw?`met ${pal} in the park`:'walked to the park',visit:`visited ${pal}`}[o.aft]}.`,'I made Havdalah, and bought a new candle.'],'Live this Shabbat again',()=>openYear(S.who,'shday'))})()}

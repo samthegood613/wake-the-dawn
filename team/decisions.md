@@ -639,6 +639,31 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - The shiur with friends round the table: "Books are sideways, Rabbi is wrong here, looks plonked in and not part of the picture".
 - Shabbat Mincha, whether the chazan wears a tallit: "Yes, the chazan".
 - Tefillin on Chol HaMoed Sukkot in shul: "Half with half without and we explain it's dependent on custom and give Daniel the option".
-- The tea bag in the third cup: "After the water".
+- The tea bag in the third cup: "After the water. Use the terminology of kli shlishi".
 - Lifting the bag out with a spoon on to a saucer: "It's right".
-- Instant coffee straight from the urn: "Keep the second cup". "Some do it".
+- Instant coffee straight from the urn: "Keep the second cup". "Say that some do it straight but my Rabbi said use the kli sheini".
+- Sugar and milk in the tea before davening: "Give the player the option of if they can drink it without them or not".
+- Al Hamichyah on screen after the cake at the kiddush: "Yes, show it".
+- A bracha on my own grape juice after hearing Kiddush: "No". "It depends on whether you talk to people in between, give the player that choice".
+- Besamim, one bracha for every kind, mint and cinnamon as well: "It's right".
+- A light or television left on: "Yes but I want the bathroom light on".
+- The urn: "Because I can't boil water on Shabbat, that falls under cooking".
+- Zemirot: "It's right. We can add more later when we get the music sync issues right, it's a nice way to learn new".
+- A dvar Torah at the Friday night table: "Yes".
+- The Havdalah recording: "I'll check later".
+- Carrying the lost toy home on Yom Tov: "It's right". Putting up the notice on Shabbat: "No".
+- An egg with blood in it: "Pick out the blood spot".
+- Lettuce: "Soaking and rinsing is enough". "Option to check if you'd like and explain each option. So you can't do nothing but you can stop without looking".
+- Feeding a dog first: "Use PH wording and don't make it compulsory".
+- A cold drink at the work lunch: "Yes, it's fine". Borei Nefashot after a glass of cola or water: "Yes". Falafel balls are Shehakol, and the brachot of the work lunch: "It's right".
+- Suits to check for shaatnez: "An expensive one". The lab: "Leave it unnamed".
+- Covering the counter in the holiday cottage: "It's right".
+- Cereal at breakfast: "Yes". "Give options".
+- The brachot in the Three Weeks: "It's right". "Alcohol limited game baby".
+- Kashering glass for Pesach: "In SA we do the 3 day soak".
+- Drops of wine at the seder: "13 I think let's discuss". Not settled.
+- At Ezra's seder: Mah Nishtanah in the Sephardi order, "Yes". Hagafen on the cups, "Sephardi way".
+- After Yom Kippur: "A drink first".
+- The Fast of the Firstborn, whether it has the alarm: "No". "Explain I'll be going to a siyum even though I'm a firstborn. Only for Daniel, Rachel is not a firstborn so she doesn't have to fast".
+- Purim opening on the night before the fast: "It's right". Wine at the Purim meal: "Yes".
+- Litchis on Tu Bishvat: "Don't think the season is right for that?" He asked for options.

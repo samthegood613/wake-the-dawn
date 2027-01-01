@@ -59,14 +59,16 @@ function shortMorning(who, target=4, review=false) {
 
   function show(content) {
     box.innerHTML = '<div class="lateCard">'+content+
-      '<button class="lateExit">Back to mornings</button></div>';
+      `<button class="lateExit">${LS.un?LS.un.late?'Go on':'Another chapter':'Back to mornings'}</button></div>`;
     box.scrollTop=0;
     box.querySelector('.lateExit').onclick=()=>{
       box.classList.remove('on');
       box.replaceChildren();
+      // in the unit, the plan is kept for the one review at the end
+      if(LS.un) return LS.un.late?unitNext(['My plan for this morning: '+lateBand(who,LS.un.late-1)+'.'],'late'):toChapters();
       $('#title').classList.add('on');
       markRows(who);
-      $('#who [data-late]').focus();
+      ($('#who [data-late]')||$('#who [data-u=u_dav]')).focus();
     };
     box.querySelector('h2').focus({preventScroll:true});
   }
@@ -126,6 +128,7 @@ function shortMorning(who, target=4, review=false) {
       }
       LS.set(key,target);
       played('late',who);
+      if(LS.un) LS.un.late=target+1;
       result();
     };
   }

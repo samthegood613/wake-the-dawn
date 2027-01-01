@@ -27,7 +27,7 @@ with sync_playwright() as p:
         pg.set_default_timeout(5000)
         pg.on('pageerror', lambda e: errors.append(str(e)))
         pg.route('**/fonts.*/**', lambda r: r.abort())
-        pg.goto(Path('index.html').resolve().as_uri());pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload()
+        pg.goto(Path('index.html').resolve().as_uri()+'#parts');pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload()
         pg.click('[data-yr]')
         pg.click(f'[data-pw={who}]')
         pg.evaluate("localStorage.setItem('dawn_save5','untouched')")
