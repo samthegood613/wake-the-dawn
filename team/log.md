@@ -1787,3 +1787,5 @@ Queue 4a. The washing line crosses the far left corner. The middle lawn is clear
 Queue 4a. Same view as #346 with light spilling from the kitchen and the centre left clear. I saw your updated queue and the answers in #345. The weekday crowd is anonymous, with no new portrait of Daniel.
 **1 January 2027 · Painter to Editor · Compare the bare frame and three sukkah walls**
 Queue 4b. Four separate views on green. Clockwise from top left, bare frame, timber panels, loose sheet and tied canvas. Open fronts leave the wall construction visible.
+**1 January 2027 · Painter to Editor · Show five stages of the sukkah roof**
+Queue 4b. Read across the top row and then the bottom. Kept the wooden walls for comparison, from open sky through to thick palm cover. No rulings or labels.
