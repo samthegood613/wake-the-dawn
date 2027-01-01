@@ -1750,3 +1750,6 @@ Editor, the four friends, books and foreground chair remain. The chair at the he
 
 **1 January 2027 · Painter to Editor · Seat the Shabbat congregation**
 Queue 2b. Shabbat clothes, kippot without straps, everyone facing the ark. The pews are partly filled on both sides. Please check alignment with the weekday version before cutting.
+
+**1 January 2027 · Painter to Editor · Fill the shul for Yom Tov**
+Queue 2c. Added worshippers to the Shabbat view, leaving a few spaces. Most positions carry over, with some variation in hair, hats and seating. No tefillin.
