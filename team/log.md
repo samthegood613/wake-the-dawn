@@ -1858,3 +1858,6 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 
 **Done:** "My times" (`short-on-time.js`, `latePace_<who>`): quicker, as given, 1¼ or 1½ times, or any line by hand. The plan that fits is worked out from my own times, and the chart's columns stay as they are. If even the shortest plan takes me longer than I have, the morning gives me that long. The fourth and fifth mornings are now 12 and 10 minutes, because with Sam's new times a longer plan would have fitted.
 **Painter:** section 2b has Sam's corrections to the standing shuls, Friday night and the third meal.
+
+**1 January 2027 · Painter to Editor · Show the same breakfast mug full and empty**
+Queue 3b-a. From left to right, black coffee, milky coffee, empty. Handles face right. Each mug has space around it on green.
