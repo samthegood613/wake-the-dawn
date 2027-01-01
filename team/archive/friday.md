@@ -1,0 +1,82 @@
+# Friday: lines taken out, 1 January 2027
+
+The chapter is now played by hand, so most of these became something I do. They stood in `src/items/shabbat-friday.js`, and are in the order they came: my jobs on Friday afternoon, the candles, the front door, Lecha Dodi, Kiddush and washing, the salt, the fridge, the bathroom, the zemirot, the next morning. The morning-after screen is gone, because Shabbat day has its own chapter. So is the question about honey.
+
+- What shall I share?
+- I ask ${pal} to share
+- ${pal}: “I read something this week.”
+- The key is the buckle now, because the belt can’t close without it.
+- It’s Friday afternoon. Shabbat begins when I light the candles, and after that I don’t switch anything on or off until tomorrow night.
+- ${pal} is coming to eat with me. Candle lighting is at ${HM(LIGHTF)}.
+- Look round my home
+- I fill the urn and switch it on now, because I can’t boil water on Shabbat. That falls under cooking.
+- On Shabbat I don’t tear paper along its holes. What shall I put here?
+- Tear a pile of sheets now
+- Put out a box of tissues
+- Pockets first, and now my Shabbat belt.
+- My phone. Once Shabbat is in, I won’t touch it until tomorrow night.
+- Send my mum, Imma, “Shabbat shalom” first
+- Switch it off and put it in the drawer
+- Leave it out, in case
+- Imma: “Shabbat shalom.”
+- Put it in the drawer
+- Two whole challot are still missing, for the double portion of manna that fell on Fridays.
+- The challot still need their cover, because they are covered while I say Kiddush over the wine.
+- The cup and the wine are still missing, because Kiddush is said over a cup of wine or grape juice.
+- The salt is still missing. It is for the first piece of challah.
+- The television goes off now, because on Shabbat I don’t switch anything on or off.
+- Go to the candles
+- Two candles, on the table where we’ll eat. What do I do first?
+- I live alone, so the candles are mine to light. Two of them, on the table where we’ll eat. What do I do first?
+- For me it’s like every other mitzvah. I say the bracha, and then I light.
+- My phone is still ${onMe?'in my pocket':'lying out'}. It’s too late to put it away now.
+- I don’t play with it, and it isn’t coming out of the house.
+- I leave it where it is, and I don’t touch it.
+- The television is still on. It’s too late to switch it off now.
+- It stays on until tomorrow night, and I don’t touch it.
+- Shul begins soon. Where shall I welcome Shabbat?
+- In shul, with everyone
+- At home, beside my candles
+- At the front door my hand finds ${inPocket(o.pock)} in my pocket.
+- There’s no eruv. What now?
+- Take it, it’s small
+- Hold it in my hand
+- In my hand it’s carried just the same. It stays at home.
+- My key isn’t on my Shabbat belt yet.
+- We sing six psalms, and then Lecha Dodi, to welcome Shabbat like a bride.
+- I sing six psalms, and then Lecha Dodi, to welcome Shabbat like a bride.
+- The last verse begins: “Bo’i veshalom.” Come in peace.
+- Turn round to face the door
+- We’re welcoming somebody in. I stand, and turn to the door.
+- She’s coming in behind us. I turn to the door to welcome her.
+- I turn to the door, and bow as she comes in.
+- Then I turn back. In the Amidah tonight I ask for nothing, because it is Shabbat.
+- The table isn’t laid.
+- ${pal}: “Give me the cloth.”
+- The cup for Kiddush is filled right up.<small>I hold a little longer.</small>
+- Before Kiddush, the challot:
+- Uncover them, so we can see them
+- Leave them covered
+- Kiddush comes first. Until I’ve said it, I don’t eat or drink.
+- I finish the right hand, and then do the left.
+- I start with the right hand.
+- Before we eat the first piece:
+- Sprinkle salt on it
+- Honey is for Rosh Hashanah. The rest of the year it’s salt.
+- Our challah has salt in it, so I could. Many take care to add a little, to have this first piece at its best.
+- I sprinkle a little salt on each piece.
+- I dip each piece in the salt.
+- Salt stays on the table, as salt went on every offering in the Temple. My table is like an altar, and my food gives me strength to serve Hashem.
+- My hand is on the fridge door. I never switched off the little light inside, and opening the door would switch it on.
+- Open it only a crack
+- Quickly or slowly, the light comes on because I opened the door. It stays shut.
+- The light comes on as soon as the door moves. It stays shut.
+- The fridge stays shut, so the salad stays in it until tomorrow night.
+- Go back to the table
+- My phone buzzes. I don’t touch it until tomorrow night.
+- The bathroom light is off. I didn’t switch it on before Shabbat.
+- I don’t touch the switch. I leave the door open, and light comes in from the passage.
+- At the Shabbat table we sing zemirot. Which shall we sing?
+- Tonight there are two of us, so there isn’t one. Peninei Halacha, Berakhot 5:1
+- Shabbat morning. The bathroom light is still off, and I don’t touch it.
+- It stays off until tonight.

@@ -10,9 +10,12 @@ JS='''(()=>{'''+RULE+'''const N={};let ks=null;const mk=URL.createObjectURL.bind
  const done=new Set();setInterval(()=>{const sv=document.querySelector('#shul svg');if(!sv||getComputedStyle(document.querySelector('#shul')).display==='none')return;
   const im=[...sv.querySelectorAll('image')].map(e=>({e,n:N[e.getAttribute('href')]})).filter(o=>o.n),root=sv.getScreenCTM();if(!im.length||!root)return;const inv=root.inverse();
   const bx=e=>{const m=inv.multiply(e.getScreenCTM()),x=+e.getAttribute('x')||0,y=+e.getAttribute('y')||0,w=+e.getAttribute('width'),h=+e.getAttribute('height');return{x:m.a*(x+w/2)+m.e,b:m.d*(y+h)+m.f,h:Math.abs(m.d)*h,w:Math.abs(m.a)*w,t:Math.abs(m.b)+Math.abs(m.c)}};
-  const bg=im.find(o=>RULER[o.n])||im[0],B=bx(bg.e);if(!RULER[bg.n]){if(B.w>=600&&!done.has(bg.n)){done.add(bg.n);sizeIt('room',bg.n,0,0,'')}return}
-  for(const o of im){if(o===bg)continue;const q=bx(o.e),c=cmOf(o.n);if(q.t>.02)continue;if(!c){const k=bg.n+o.n;if(!done.has(k)){done.add(k);sizeIt('thing',o.n,0,0,bg.n)}continue}
-   const want=[tallAt(bg.n,o.n,q.x,q.b),tallAt(bg.n,o.n,q.x,q.b,1)].sort((a,b)=>Math.abs(Math.log(q.h/a))-Math.abs(Math.log(q.h/b)))[0],r=q.h/want;if(!(r>.87&&r<1.15)){const k=[bg.n,o.n,Math.round(q.b),Math.round(q.h)].join();if(!done.has(k)){done.add(k);sizeIt('off',o.n,Math.round(q.h),Math.round(want),bg.n+' at '+Math.round(q.x)+','+Math.round(q.b))}}}
+  /* a room by night is the same room. A strip of rooms side by side: each thing is measured in the room it stands in. A group with data-cm is a table or shelf close to me: that many pixels to a centimetre */
+  const rn=n=>n.replace(/_n$/,''),bgs=im.filter(o=>RULER[rn(o.n)]).map(o=>({...o,n:rn(o.n),B:bx(o.e)}));
+  if(!bgs.length){const B=bx(im[0].e);if(B.w>=600&&!done.has(im[0].n)){done.add(im[0].n);sizeIt('room',im[0].n,0,0,'')}}
+  for(const o of im){if(RULER[rn(o.n)]||o.e.closest('g[class=""][style*="pointer-events: none"]'))continue;/* (or it's in my hand, on its way from one place to another) */const near=o.e.closest('[data-cm]'),q=bx(o.e),bg=near?{n:'near'}:bgs.find(r=>Math.abs(q.x-r.B.x)<=r.B.w/2);if(!bg)continue;const c=cmOf(o.n);if(q.t>.02)continue;if(!c){const k=bg.n+o.n;if(!done.has(k)){done.add(k);sizeIt('thing',o.n,0,0,bg.n)}continue}
+   let want,r;if(near){const m=inv.multiply(near.getScreenCTM());q.h/=Math.abs(m.d);want=c*near.dataset.cm*(c<16?1.3:1)}else{const k=bg.B.w/(RULER[bg.n].w||1200);q.x=(q.x-bg.B.x+bg.B.w/2)/k;q.b=(q.b-bg.B.b+bg.B.h)/k;q.h/=k;want=[tallAt(bg.n,o.n,q.x,q.b),tallAt(bg.n,o.n,q.x,q.b,1)].sort((a,b)=>Math.abs(Math.log(q.h/a))-Math.abs(Math.log(q.h/b)))[0]}
+   r=q.h/want;if(!(r>.87&&r<1.15)){const k=[bg.n,o.n,Math.round(q.b),Math.round(q.h)].join();if(!done.has(k)){done.add(k);sizeIt('off',o.n,Math.round(q.h),Math.round(want),bg.n+' at '+Math.round(q.x)+','+Math.round(q.b))}}}
  },250)})()'''
 def got(k,n,h,w,where):
     if k=='off':OFF[(n,where)]=(h,w)

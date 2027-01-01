@@ -94,6 +94,7 @@ def run(b,how,W,H):
         has('never set an eruv','no eruv');no('I ask first','cook');no('don’t use my phone','msg');sh('no_eruv');put('go');pg.wait_for_selector('#shul .tp[data-g=rav]',state='attached');sh('rabbi_street');put('rav');has('rely on it','rabbi');sh('rabbi_says');v('ok')
     has('Shabbat stew','stew');no('last minute','late');sh('stew');put('meat','spud','beans','water','pot')
     taper();K.tap('src');K.tap('a')
+    has('metal sheet','blech');no('puts the fire out','off_a');no('lift the pot off','sheet');put('pot');sh('blech_open');no('still open','pot');put('sheet');sh('blech_on');put('pot');has('are covered','covered');sh('blech')
     has('Shabbat candles','shabbat candles');sh('shabbat_q')
     if who=='w':no('I light first','bracha');put('light')
     else:no('I say the bracha','light');put('bracha');K.say('Lighting')

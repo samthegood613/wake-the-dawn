@@ -74,7 +74,10 @@ function sedSee(inner,box,W=1024,H=1536){easel(W,H,W/2,inner);const sv=$('#shul 
  shulFit=()=>{const c=$('#cap').getBoundingClientRect(),d=$('#panel'),ph=d.innerHTML?d.offsetHeight:0,t=$('#cap').innerText&&c.height?c.bottom+6:62,b=ph?vh-(parseFloat(getComputedStyle(d).bottom)||88)-ph-6:vh-90,[x,y,w,h]=box,s=Math.max(vw/W,Math.min(vw/w,Math.max(60,b-t)/h,2));
   sv.style.cssText=`width:${W*s}px;height:${H*s}px;left:${vw/2-(x+w/2)*s}px;top:${(t+b)/2-(y+h/2)*s}px;overflow:visible`};shulFit();$('#clk').textContent=clock()}
 /* the whole room, as it was painted: the family round the table, leaning, telling the story, and at the meal. The seat beside Noa has Daniel or Rachel in it */
-const sedRoom=n=>`${sedFloor}<defs><clipPath id="sgc"><path d="M560 500H1200V1536H905L850 1290L818 1170L808 1118L770 1118Z"/></clipPath></defs>${pic(n,0,0,1024,1536)}${n==='se_door'?'':`<g clip-path="url(#sgc)">${sedSeat(n)}</g>`}`;
+const sedRoom=n=>`${sedFloor}<defs><clipPath id="sgc"><path d="M560 500H1200V1536H905L850 1290L818 1170L808 1118L770 1118Z"/></clipPath></defs>${pic(n,0,0,1024,1536)}${n==='se_story'?sedBare():''}${n==='se_door'?'':`<g clip-path="url(#sgc)">${sedSeat(n)}</g>`}`;
+/* while the story is told the matzot are uncovered (Pesach 16:19), but in the painting they're covered. So the same cloth, from the painting of my place, is laid over the cover, and the matzot from my place stand there */
+const sedBare=()=>{const M=`<path d="M320 1040Q318 890 472 890Q622 890 624 1012L598 1014L588 1036Q472 1060 320 1040Z"`;return`<defs><filter id="sbl"><feGaussianBlur stdDeviation="3"/></filter><mask id="sbm" maskUnits="userSpaceOnUse" x="280" y="860" width="400" height="220">${M} fill="#fff" filter="url(#sbl)"/></mask></defs><g mask="url(#sbm)"><svg x="290" y="865" width="370" height="205" viewBox="290 1115 370 205">${pic('se_mine',0,0,1024,1536)}</svg></g>`
+ +SED.at('se_matza',474,1034)+SED.at('se_small',500,1024)+SED.at('se_matza',466,1010)};
 const ROOMBOX=[120,660,820,560];
 /* three weeks before: Ezra invites me, I ask before I bring someone, and I invite Noa */
 async function invited(gone){S.t=1125;S.L=S.Ls=.35;A.buzz();
