@@ -37,7 +37,7 @@ def run(b,who,W,H):
         for _ in range(9):
             pg.wait_for_selector(f'#shul .tp[data-g="{g}"]',state='attached');pg.wait_for_function("document.querySelector('#fade').style.opacity!=='1'");pg.wait_for_timeout(250);x=pg.evaluate("g=>{const r=document.querySelector(`#shul .tp[data-g=\"${g}\"]`).getBoundingClientRect();return r.left+r.width/2}",g)
             if 24<x<W-24:break
-            d=max(-W*.6,min(W*.6,W/2-x));a=W/2-d/2;pg.mouse.move(a,H*.17);pg.mouse.down();pg.mouse.move(a+d/2,H*.17,steps=3);pg.mouse.move(a+d,H*.17,steps=3);pg.wait_for_timeout(120);pg.mouse.up();pg.wait_for_timeout(450)
+            d=max(-W*.6,min(W*.6,W/2-x));a=W/2-d/2;pg.mouse.move(a,H*.17);pg.mouse.down();pg.mouse.move(a+d/2,H*.17,steps=3);pg.mouse.move(a+d,H*.17,steps=3);pg.wait_for_timeout(120);pg.mouse.move(a+d,H*.17);pg.mouse.up();pg.wait_for_timeout(450)
         tap(g)
     pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');pg.click('[data-y=shday]')
     # ---- the bathroom
@@ -50,13 +50,15 @@ def run(b,who,W,H):
     # ---- the flats, and the lamp
     till('these flats');sh('flats');tap('glass');red('slides open');sh('glass');tap('cam');plain('films everybody');tap('side');till('lamp that comes on');sh('lane');tap('wall' if M else 'far');plain('lamp came on' if M else 'stays off');sh('lamp');T.go()
     # ---- shul and the kiddush, quickly: the long way is in play_shabbat.py
-    till('We stand for the Amidah');v('ok');till('seven brachot')
+    till('Seven people are called');v('ok');till('off the board')
+    for k in('koh','lev','y0','y1','y2','y3','y4'):tap(k)
+    bar('all of them');till('We stand for the Amidah');v('ok');till('seven brachot')
     for k,p in(('first','p0'),('shab','p1'),('last','')):tap(k);p and tap(p) # the last has one place left, and goes there by itself
-    till('sit for the Torah');v('ok');till('Which row');tap('seven');till('back in the ark');tap('sid');till('Adon Olam');tap('kids')
+    till('sit for the Torah');v('ok');till('back in the ark');tap('sid');till('Adon Olam');tap('kids')
     ev=lambda k:(pg.wait_for_selector(f'#shul .tp[data-g={k}]',state='attached'),pg.wait_for_timeout(500),pg.evaluate(f"document.querySelector('#shul .tp[data-g={k}]').dispatchEvent(new MouseEvent('click',{{bubbles:true}}))"),pg.wait_for_timeout(300))
     pg.wait_for_timeout(900);ev('rab');v('ok');ev('cake');T.say()
     if M:ev('new');v('ok');v('ask')
-    ev('rab');T.say();till('What would you like to ask');tap('two');v('ok');v('done');till('Tonight, Havdalah')
+    ev('rab');T.say();till('empty chair');tap('sit');till('What would you like to ask');tap('two');v('ok');v('done');till('Tonight, Havdalah')
     for a,p in(('wine','taste'),('spice','smell'),('candle','sight'),('ham','')):tap(a);p and tap(p)
     if not M:ev('ez');till('Come and eat with us');v('ok');till('or at home');tap('home')
     # ---- the kitchen
@@ -101,9 +103,9 @@ def run(b,who,W,H):
     if M:
         tap('sid');v('ok')
     till('third of Shabbat');tap('natla');T.wash();tap('bread');T.say()
-    if M:till('at every meal of Shabbat');v('ok')
-    else:till('turned past Retzei');v('ok');till('say it now');tap('start');red('don’t go back');sh('third');tap('hara')
-    T.say('Retzei');till('three small stars');pg.close();return E
+    if M:till('even after dark');v('ok');T.say('Birkat')
+    else:till('turned past Retzei');v('ok');till('say it now');tap('start');red('don’t go back');sh('third');tap('hara');T.say('Retzei')
+    till('three small stars');pg.close();return E
 if __name__=='__main__':
     with sync_playwright() as p:
         b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);E=[]

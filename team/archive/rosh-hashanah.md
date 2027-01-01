@@ -8,3 +8,8 @@ Rebuilt on 1 January 2027, so that the player does things instead of answering. 
 - **The neighbour.** “Tell him about it” · “Smile, and stay quiet”. I tap him, or my machzor.
 - **The blowing.** “He begins. I listen to each sound from beginning to end.” “What did I hear in the middle?” “Shevarim, three sighs” · “Teruah, a run of short sobs”. I point to the row in the machzor.
 - **After the last sound.** “What did it sound like?” “It woke me up” · “It sounded like crying” · “It sounded like a king arriving”. Now there are a clock, tears and a crown.
+
+A second round, on the same day:
+
+- **The night meal.** I ate alone at my kitchen table, with a whole apple on it. Honey, before Kiddush: “The honey is for the challah and the apple, after Kiddush.” After the simanim: “Hamotzi covers the soup and the chicken, because they are the meal.” “Today I add Ya’aleh veYavo, for Rosh Hashanah.” Now my friends are round the table, and the shared meal (`meal.js`) says its own lines.
+- **Tashlich.** At the pond in the park, with the verses in a panel. “First the verses, by the water.” “I said Tashlich by the pond.” Now it’s at the sea, and the verses are in my machzor, a page at a time.

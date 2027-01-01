@@ -299,3 +299,14 @@ These chapters are played by hand now, and the things below are still drawn in l
 - o) `maternity-room.png`, 1024 by 1536: a small hospital room by day, a window with the mountain, a chair, and clear floor for two cots. No cross anywhere, no writing, no people.
 - p) `babies-room.png`, 1024 by 1536: a small bedroom with a shelf at head height, a window, a rug, and clear floor for two baskets. No people.
 - q) `car-lot.png`, 1024 by 1536: a yard where cars are sold, strings of small flags, the mountain behind, and empty tarmac. No writing, no people, no cars.
+
+### 20. Giving, the eruv and the Torah school
+The plan is `team/designs/giving-eruv-school.md`. After section 19, and after the Rabbi’s design.
+- a) `suburb-map.png`, 1536 by 2048: an invented seaside suburb seen straight from above, painted like a picture map: the sea with a stone sea wall on one side, the lower slope of the mountain on the other, a railway line with its fence, about thirty houses with gardens along six or seven streets, a shul with a flat roof, an old-age home with a lawn, a park. Streets are wide and clear. No writing, no cars, no people.
+- b) `eruv-street.png`, 1024 by 1536: one of those streets from the pavement, a wide road crossing it, garden walls on both sides, plenty of open sky. No poles, no wires, no people, no writing.
+- c) `eruv-places.png`, four pictures of the same suburb in one sheet: the sea wall from the promenade; a row of low garden walls with gaps between them; a telephone pole with its wire fixed to its side; a steep grassy bank above a road.
+- d) `props-eruv.png`, on green: two plain wooden poles, a post one metre high, a coil of wire, a ladder, a measuring stick marked with plain lines, a flat box of matzot with its lid off.
+- e) `school-class.png`, 1024 by 1536: a bright classroom from behind the teacher’s table, small desks, a shelf of books, a blackboard with nothing on it, a window with the mountain. No people.
+- f) `school-children.png`, on green: eight children aged five to eight, boys with kippot and girls, each twice, sitting and standing. Mixed hair and skin. Plain school clothes with no badge.
+- g) `teacher.png`, on green: a teacher of about thirty, long skirt and cardigan, standing with a book, and standing to one side with a hand held out to invite me in.
+- h) `props-payday.png`, on green: a small pile of plain notes, a fuller pile, three envelopes, a notebook with a pencil, a coffee cup to take away, a flask, a guitar, a coffee machine.

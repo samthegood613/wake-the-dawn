@@ -181,3 +181,8 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 - **Every room has a line in the ruler.** `tests/check_sizes.py` also lists plain strips at the bottom of a phone, and `check_sizes.py again FILE` measures again without playing. `team/reviews/sizes.md` has the list for each chapter.
 - **Yom Kippur:** Rachel says Shehecheyanu at the candles, Daniel in shul after Kol Nidrei (Yamim Nora’im 7:9, 7:10).
 - **Elul** ends before Rosh Hashanah. Tashlich has left it.
+
+## Shabbat day and Rosh Hashanah, second round (Editor, 1 January)
+- Shabbat day: I hang seven cards for the gabbai, Kohen and Levi first; I take the empty chair at the Rabbi's shiur; the third meal ends with bentshing and Retzei.
+- Rosh Hashanah: dinner at the shared table (`meal.js`, `MTAB.rosh`) with six friends and the simanim on it; Tashlich is at the sea, in its own painting.
+- `tests/check_sizes.py` now knows when a room is drawn wider than its picture (`w` in `RULER`), and skips what is marked `data-near`.

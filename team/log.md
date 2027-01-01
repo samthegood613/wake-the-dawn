@@ -1981,3 +1981,10 @@ Mended: my siddur, the matches and the tissues on Friday follow the ruler.
 For Sam, on his page: the zimun after a brit, and whether the electric kettle has a bracha.
 For Painter: section 19, l to q.
 Next: the Ashkenazi seder on the second night, which a helper is building; games for Shabbat afternoon, once Peninei Halacha has been read for them.
+
+## 1 January, 16:06 SA time · Editor · Seven cards, a dinner and the sea; and a plan for giving, an eruv and a school
+Done: the second round of Shabbat day and Rosh Hashanah. Twelve chapters that share its code were played in the joined game, and all pass.
+Mended: the size checker measured the big hall wrongly. "Mom" everywhere, and no "ordinary".
+Planned, from Sam: what I give and what it changes, an eruv that I draw and help put up, and teaching at the Torah school. `team/designs/giving-eruv-school.md`; pictures in section 20 of the queue.
+Found: for most authorities our streets are forbidden by the Sages only, so posts and wire are enough (Shabbat 29:2); the custom is that a tenth may go to an eruv, though people in need come first (Likutim B 6:11).
+Next: join the second seder, the games, Shabbat at home and the evening as they arrive. Build giving and the eruv.

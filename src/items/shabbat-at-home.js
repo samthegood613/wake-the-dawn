@@ -221,7 +221,7 @@ const shSmall='“Once the fourth bracha is begun: at the first two meals I star
 async function shRetzei(retzei,gone){if(!await shForget('lunch')){if(gone())return;await retzei();LS.set('shab_bent',1);return}
  await mealBentsh([],{day:['shab']});if(gone())return;shPage('','lunch');await okay('I’ve begun the fourth bracha, and I turned past Retzei.',PHS('4:8','Berakhot'),'Read the small print');if(gone())return;
  await shPage(shSmall+' This is lunch. Where do I go?','lunch',gone);if(gone())return;cap('From the beginning.');await wait(rewinding()?0:900);if(gone())return;await retzei()}
-/* after the third meal: I bentsh, with Retzei */
-async function shThird(gone){if(!await shForget('third')){if(gone())return;await okay('I bentsh. Retzei is in the third bracha, as at every meal of Shabbat.','','Retzei');if(gone())return;cap('');await sayIt('retzei');return}
- shPage('','third');await okay('I’m bentshing. I’ve begun the fourth bracha, and I turned past Retzei.',PHS('4:8','Berakhot'),'Read the small print');if(gone())return;
- await shPage(shSmall+' Where do I say it now?','third',gone);if(gone())return;cap('');await sayIt('retzei')}
+/* the third meal, when I forgot it. Gives back false when I didn't, and then shabbat-day.js bentshes as usual */
+async function shThird(gone){if(!await shForget('third')||gone())return false;
+ shPage('','third');await okay('I’m bentshing. I’ve begun the fourth bracha, and I turned past Retzei.',PHS('4:8','Berakhot'),'Read the small print');if(gone())return true;
+ await shPage(shSmall+' Where do I say it now?','third',gone);if(gone())return true;cap('');await sayIt('retzei');return true}

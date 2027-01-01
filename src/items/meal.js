@@ -16,6 +16,7 @@
      over    something drawn over the painting, behind the food
      k       the step that a mistake is counted under
      mid     a pause between the courses: {then:['chick'],go:async set=>{...}}. What is in then comes to the table only afterwards. set() puts the table back
+     dip     async set=>{...} instead of the salt: what the chapter does with the first piece of bread before I eat it, such as honey (rosh-hashanah.js). Afterwards I have tasted it
      end     async()=>{...} after the food and before bentshing, such as counting ten men
      up      at 'sheva', who stands up with the cup to lead the zimun
      ten     1 when ten men have eaten bread: the zimun adds Eloheinu (5:5)
@@ -96,8 +97,8 @@ function meal(o){const my=run,gone=()=>my!==run,k=o.k||'eat',D=o.day||[],shab=D.
    if(o.motzi){await okay(`${o.motzi} says Hamotzi for all of us.`,o.teach?'I listen, and answer Amen.':'','Amen');if(gone())return{left:1};if(st.br==='ml_cov')st.br='ml_two'}
    else{await tap(o.bread==='challot'?'I take the cover off, and hold both challot.':'I hold the bread in both hands.',['bread'],{x:'First the bread.'});if(gone())return{left:1};if(st.br==='ml_cov')st.br='ml_two';A.cloth();set();await wait(500);if(gone())return{left:1};cap('');await sayIt('hamotzi');if(gone())return{left:1};if(o.suk){await okay('I’m in the sukkah, so Leishev basukkah comes next, before I taste the bread.','','Say Leishev');if(gone())return{left:1};cap('');await sayIt('leishev');if(gone())return{left:1}}}
    st.br=o.bread==='challot'?'ml_cut':'br1';set();
-   q=await tap('The bread is cut. I can add salt, or eat it as it is.',['salt','bread'],{x:'First I taste the bread.'});if(gone())return{left:1};
-   if(q==='salt'){st.grains=1;for(let i=0;i<4;i++)A.noise(5200,.05,.05,i*.11,.5);set();await tap('Our bread is baked with salt. Many add a little more, so that the first bite is at its best.',['bread'],{x:'First I taste the bread.'});if(gone())return{left:1}}
+   if(o.dip){await o.dip(set);if(gone())return{left:1}}else{q=await tap('The bread is cut. I can add salt, or eat it as it is.',['salt','bread'],{x:'First I taste the bread.'});if(gone())return{left:1};
+   if(q==='salt'){st.grains=1;for(let i=0;i<4;i++)A.noise(5200,.05,.05,i*.11,.5);set();await tap('Our bread is baked with salt. Many add a little more, so that the first bite is at its best.',['bread'],{x:'First I taste the bread.'});if(gone())return{left:1}}}
    bite();st.grains=0;st.salt=0;if(o.bread==='loaf'){st.br='br2';set();await tap(food.length?'Hamotzi covers everything I eat with the bread.':'',['bread',...st.food]).then(z=>q=z);if(gone())return{left:1};if(q==='bread'){bite();st.br=''}else{dish();st.food=st.food.filter(z=>z!==q)}}
    set();
    const talk=[...o.talk||[]];let first=o.bread==='challot',mid=o.mid;

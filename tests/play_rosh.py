@@ -3,9 +3,9 @@ from playwright.sync_api import sync_playwright
 from meal_steps import Table
 from taps import make
 # plays Rosh Hashanah: the three sounds, the two days, the night meal and its simanim, the shofar, Musaf and Tashlich, mistakes first. m eats every siman and
-# goes to the water, w eats two and stays at home: python3 tests/play_rosh.py m,390,780 w,320,568
+# both go to the sea for Tashlich, and with ,home I stay at home. w eats two: python3 tests/play_rosh.py m,390,780 w,320,568
 # Prints ERRORS [] if all is well
-def run(b,who,W,H):
+def run(b,who,W,H,far=0):
     pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(15000);E=[];pg.on('pageerror',lambda e:E.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0]
     pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_timeout(700);cap=lambda:pg.inner_text('#cap')
     def sh(k):
@@ -41,10 +41,11 @@ def run(b,who,W,H):
     for k in('a1','a2','b2'):drag('shofar',k)
     till('blow on both');sh('hung')
     # the night before: candles, Kiddush, the challah and the apple in honey, the meal and bentshing
+    till('eating with me');sh('friends');v('ok')
     T.tap('wine','laid');ok('candles come first' in cap(),'wine before candles: '+cap());T.tap('cand');t=T.say('candles');ok('ner shel Yom Tov' in t,'candles: '+t)
     pg.wait_for_function("document.querySelector('#cap').innerText.includes('Kiddush comes before')",timeout=40000)
     t=T.kiddush('kiddush');ok('Yom haZikaron' in t and 'melech al kol ha’aretz' in t,'Kiddush of the day: '+t);ok('shehecheyanu' in t and t.find('Zikaron')<t.find('shehecheyanu'),'Shehecheyanu in Kiddush')
-    T.tap('honey','after');ok('wash' in cap(),'honey before washing: '+cap());T.tap('cup');T.wash('wash')
+    T.tap('honey','after');ok('wash' in cap().lower(),'honey before washing: '+cap());T.tap('cup');T.wash('wash')
     T.tap('bread','cover');T.say();ok('Hamotzi' in T.said[-1],T.said[-1]);T.tap('bread');ok('honey' in cap(),'bread without honey: '+cap());T.tap('honey','dip')
     T.tap('bread','dipped')
     till('simanim');sh('simanim');H9.tap('apple');ok('date comes first' in cap(),'apple first: '+cap());red('apple');H9.tap('date');nx();ok('sheyitamu' in cap(),'date: '+cap());sh('date');H9.tap('apple');H9.tap('apple' if who=='w' else 'leek');
@@ -54,7 +55,8 @@ def run(b,who,W,H):
     for k,w_ in(('leek','sheyikartu'),('beet','sheyistalku'),('gourd','sheyikara'),('bean','sheyirbu'),('pom','kerimon'),('head','lerosh')) if who=='m' else ():
         H9.tap(k);ok(w_ in cap(),k+': '+cap())
         if k in('gourd','head'):sh(k)
-    sh('eaten');v('ok');T.tap('soup','food');T.tap('chick');pg.wait_for_selector('[data-v=ok]');ok('Ya’aleh veYavo' in cap(),'not named: '+cap());sh('add');v('ok')
+    sh('eaten');v('ok');T.tap('soup','food');T.tap('chick');till('mayim acharonim');sh('mayim');v('ok');till('nevarech');sh('zimun');v('ok');T.say();v('ok');T.say();ok(T.said.count('I answer')==2,'the zimun: '+str(T.said))
+    till('Ya’aleh veYavo');sh('add');v('ok')
     t=T.say('bentsh');ok('Ya’aleh veYavo' in t and 'haZikaron' in t,'bentshing: '+t[-400:])
     pg.wait_for_function("document.querySelector('#cap').innerText.includes('morning of Rosh Hashanah')",timeout=40000);pg.wait_for_selector('[data-v=ok]');ok(pg.query_selector('#shul image[data-lv=hh]'),'not the painting of a full shul');sh('shul');v('ok')
     till('One person blows');sh('stand');H9.tap('sid');ok('for all of us' in cap(),'with him: '+cap());red('with him')
@@ -69,15 +71,17 @@ def run(b,who,W,H):
     till('three parts');sh('musaf');drag('shof','p0');ok('Shofarot is last' in cap(),'musaf: '+cap());red('musaf');drag('zich','p1');drag('mal','p0');drag('shof','p2');till('after each of them');sh('musaf_done')
     till('longest of all');v('ok');pg.wait_for_selector('.blast');pg.wait_for_timeout(4000);sh('gedolah')
     till('in the sound of the shofar');sh('heard_in_it');H9.tap('wake');ok('Rambam' in cap(),'wake: '+cap());sh('said');H9.tap('cry');H9.tap('king');v('ok')
-    till('Tashlich');sh('map');ok(('Most women' in cap())==(who=='w'),'who goes: '+cap());H9.tap('pond' if who=='m' else 'home')
-    if who=='m':
-        till('verses from Michah');sh('pond');H9.tap('hem');ok('First the verses' in cap(),'hem: '+cap());H9.tap('water');t=T.say('Tashlich');ok('bimtzulot yam' in t,'Tashlich: '+t);till('shake the hems');H9.tap('hem');sh('hem');v('ok')
-    pg.wait_for_selector('#panel [data-b]');sh('end');ok(('Tashlich by the pond' in pg.inner_text('#panel'))==(who=='m'),'Tashlich in the review');ok('challah and an apple in honey' in pg.inner_text('#panel'),'the end: '+pg.inner_text('#panel'));pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
+    till('Tashlich');sh('map');ok(('Most women' in cap())==(who=='w'),'who goes: '+cap());H9.tap('home' if far else 'sea')
+    if not far:
+        till('verses from Michah');sh('sea');H9.tap('near');ok('Shanah tovah' in cap(),'the one beside me: '+cap());H9.tap('book')
+        for i in range(3):till('slowly') if not i else pg.wait_for_timeout(300);sh(f'verse{i}');t=pg.text_content('#shul svg');ok(['pesha','yerachamenu','Vetashlich'][i] in t,f'verse {i}: '+t[:200]);H9.tap('turn')
+        till('shake the hems');sh('read');H9.tap('hem');till('on the outside');sh('hem');pg.wait_for_timeout(1700);pg.click('#panel [data-hb]')
+    pg.wait_for_selector('#panel [data-b]');sh('end');ok(('Tashlich by the sea' in pg.inner_text('#panel'))==(not far),'Tashlich in the review');ok('ate the simanim' in pg.inner_text('#panel'),'the end: '+pg.inner_text('#panel'));pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome');E=[]
     for a in sys.argv[1:] or['m,390,780','w,320,568']:
-        k,w,h=a.split(',')
-        try:E+=run(b,k,int(w),int(h))
+        k,w,h,*z=a.split(',')
+        try:E+=run(b,k,int(w),int(h),'home' in z)
         except Exception as x:
             E.append(f'{a} stopped: {str(x)[:500]}')
             for c in b.contexts:
