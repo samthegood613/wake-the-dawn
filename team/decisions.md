@@ -702,3 +702,5 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - The Amidah on Yom Tov: "In addition to the above, we have like 1 million women in hats and none in scarves, change a few".
 - Friday night: "Beautiful but you need to replace the bookshelf and show stars outside".
 - The third meal: "Good design but every table is the same. Make more diversity in people's clothes and even mixture of people, one is a family table with mom and dad and kids and friends so it's not men only".
+- Letters on the tablets over the ark: "I don't think text will be readable at that distance". Plain lines.
+- Short on time: "give people the option to say that they daven quicker or slower and change the times, either by a multiple or by hand."
