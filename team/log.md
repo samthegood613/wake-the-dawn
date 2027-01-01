@@ -2174,3 +2174,13 @@ Small changes outside my own files: none in `by-hand.js`, `meal.js` or `head.htm
 **Changed without being asked:** "My clay mug" is "My clay dish", as in the painting. Tapping the floorboards shows them close up.
 
 **For Painter:** a fig tree in winter, a loose stick, a sink insert with its basin and tap (section 26, r).
+
+## 2 January, 01:44 SA time · Editor · Painter's pictures in the suit, the new month and Yom Tov
+**Done.** A helper put them in, and they are joined.
+- **The suit:** the shop with its rail, the jackets from inside, and the checking table. The collar is opened, the linen comes out and cotton goes in.
+- **The new month:** the porch of the shul at night, the moon with clouds passing over it, and the three of us dancing.
+- **Yom Tov:** the window from sunset to stars, and the neighbour at her own door with her candle.
+
+**Changed without being asked:** a brown suit, a brown coat and a light blue collar are recoloured from what Painter made. The neighbour's wall is built from Noa's. The clear moon stays a little longer.
+
+**For Painter** (section 26, s to u): the sun sets on the wrong side of the window, the grey-bearded dancer's clothes, and Rachel's coat from inside.
