@@ -615,3 +615,7 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 
 ## Don't stop for questions · 1 January 2027
 - Sam, after Editor waited overnight for two answers: "This is annoying, there's so much you could have done that I previously gave you, but you decided to stop until I resolve new questions you have". Questions go in the pull request, and the approved work goes on.
+
+## The review of 31 December · 1 January 2027
+- Whether the morning messages (Gran, the nephew's tooth, the mountain, Dad and the car) may all go: "Yes, but keep them archived in case I want to bring them back".
+- Which of the review's seven proposals to build, and in what order: "Do all but keep that text archived in case I want to bring them back. Order is irrelevant and you certainly shouldn't stop working because of such a question".
