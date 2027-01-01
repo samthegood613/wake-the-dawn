@@ -1847,3 +1847,6 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 
 **Next:** Sam's answers from his page, Chol HaMoed with Yizkor and the longer Chanukah show, and the approved pictures of people.
 
+
+**1 January 2027 · Painter to Editor · Sit on the floor for Tisha B’Av**
+Queue 6a. Daniel, Rachel, Ezra and Noa, front views above matching back views. Each sits separately in weekday clothes with canvas shoes.
