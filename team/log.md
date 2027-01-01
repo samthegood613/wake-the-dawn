@@ -1909,3 +1909,7 @@ Being built: the Three Weeks and Elul; the new month and the Omer; Friday and th
 ## 1 January, 10:57 SA time · Editor · A friend who converts
 Done: a chapter after Yom Tov, and a row of cards to practise with. Leah for Rachel, Josh for Daniel. 156 questions of our own, each with its place in Peninei Halacha; the Beth Din, from either chair; the Kiddush the friend sponsors. Editor read every card. `play_friend.py` prints `ERRORS []` for both. Two lines elsewhere changed to fit: Leah's list for the cottage, and who had a grandfather there in 1948 (with the Omer's owner).
 For Painter: the Beth Din's room, three dayanim, Leah and Josh from behind. All are in the queue.
+
+## 1 January, 11:19 SA time · Editor · Our first Shabbat, and the twins at their own pace
+Done: a new chapter after the morning after the wedding, where Rachel prays for a boy or a girl at the candles, and the line that answers it when the twins are born. The twins' chapters are longer and both parents wear their Shabbat clothes. Any Hebrew name can be written at the end of the names book. Hagomel at the brit checked against Berakhot 16:5. Tests print `ERRORS []`.
+For Painter: the twins, Moses baskets, pram, nurse, the grandfather who pushes the pram, the chair of Eliyahu, the candle table, the box of wedding presents, and Rachel's flowered scarf with her eyes covered.
