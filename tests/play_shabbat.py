@@ -177,7 +177,7 @@ def run(b,who,W,H,mode=''):
         # the swings and the pond are in play_games.py: here I walk past them
         for g in('rope','foot'):pg.wait_for_selector(f'#shul .tp[data-g={g}]',state='attached');pg.wait_for_timeout(900);pg.click('[data-hb]')
         pg.wait_for_selector('#shul .tp[data-g=pal]',state='attached');pg.wait_for_timeout(900);sh('park');T.tap('dog');ok('isn’t muktzeh' in cap(),'dog: '+cap());sh('stroked');T.tap('pal');ok('Noa' in cap(),'no friend in the park: '+cap());v('ok')
-    if who=='m':pg.wait_for_selector('#shul .tp[data-g=sid]',state='attached');pg.wait_for_timeout(900);sh('mincha');T.tap('sid');v('ok')
+    if who=='m':pg.wait_for_selector('#shul .tp[data-g=sid]',state='attached');pg.wait_for_timeout(900);sh('mincha');T.tap('sid');v('ok');pg.wait_for_selector('#shul .tp[data-g=seat]',state='attached');pg.wait_for_timeout(900);sh('third_hall');T.tap('seat')
     till('third of Shabbat');sh('third');T.tap('apple');ok('Bread is best' in cap(),'fruit: '+cap());red('fruit');T.tap('bread');ok('wash my hands' in cap(),'bread: '+cap());T.tap('natla');T.wash();T.tap('bread');nx();till('even after dark');sh('third_bentsh');v('ok');nx()
     # ---- three stars: each stays where it came out
     for i in range(3):
