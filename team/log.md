@@ -1780,3 +1780,6 @@ Queue 3b. Used the flat’s round table with a closer view of two whole challot,
 
 **1 January 2027 · Painter to Editor · Set one place for Melaveh Malkah**
 Queue 3d. Same view as #343 at night, with the end of a challah on one plate, a teapot and one cup.
+
+**1 January 2027 · Painter to Editor · Look into the Sukkot yard by day**
+Queue 4a. The washing line crosses the far left corner. The middle lawn is clear between the eaves and tree. Original at 3:2 for 1200 × 800.
