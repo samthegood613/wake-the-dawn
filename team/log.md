@@ -1804,3 +1804,21 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 **Not right yet:** most of the pictures are drawn, not painted. The briefs are in Painter's list, section 11.
 
 **For Sam, nothing waits:** he said a suit of wool alone still needs checking. Peninei Halacha asks it only of very expensive wool, so the wool suit in the shop is an expensive handmade one, and both are true.
+
+## 1 January, 06:52 SA time · Editor · The Tishrei meals, the seder, the wedding, and a shiur on lashon hara
+
+**Done**
+- **Tishrei meals are played.** Rosh Hashanah has its night meal: candles, Kiddush, challah and then the apple in honey. The meal before Yom Kippur and the break-fast are played. In the sukkah I make Kiddush and eat at my own table, on the first night and on Shemini Atzeret.
+- **Havdalah after Yom Kippur**, in the painted shul with the curtain closed: wine, a flame that burned all day, Hamavdil, no spices (Yamim Nora'im 7:20).
+- **The seder** is played from Kiddush to the songs. I wash, spill sixteen drops, cover the matzot, open the door, and choose the song.
+- **The wedding:** the fast is explained before it matters. I tap the witnesses, the food in the yichud room, the new face at sheva brachot, and who says each one.
+- **The week before Pesach:** selling chametz is a form I fill in. The Rabbi asks what the glass held, and explains the three opinions. The siyum has its cake and its brachot.
+- **Noa's opening:** the Rabbi comes now, and we look at doorposts, lintel, size and door together (Mezuzah 7:9, 7:11).
+- **A shiur on lashon hara** (`src/items/shiur-careful-words.js`), in the evening and not before work, as Sam asked: ten cases on one table, and four coloured places.
+- **Real quotations**, Hebrew and English, in the books on the shelf, the shiur, the bookcase at shul and the page before each chag.
+
+**Corrected on the way:** the Mishnah lists the one who bakes, and the game said it lists cooking. The Rema gives the joy of Matan Torah as the reason for greenery on Shavuot, and the game gave another.
+
+**Not right yet:** the sukkah and the seder table are still drawn. Noa holds out a hand all through the meal. The shiur opens from the chapter page only.
+
+**Next:** the meals of the rest of the year, the chapter page in ten units, the new paintings in their places, and the Chanukah show with Chol HaMoed.

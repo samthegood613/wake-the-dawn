@@ -2,9 +2,9 @@
    From Sam’s book 5.13 and Peninei Halacha, Moadim 3:2 and 13:8 to 13:12, and Prayer 10:7. Staying up is a custom, so going to bed is never a mistake.
    The Hebrew is from Sefaria: Ruth 1:16, Shemot 20:8 and Pirkei Avot 1:1. The painting is ChatGPT's */
 YEAR.shav={n:'The night of Shavuot',s:'Learning in shul',b:'Shulchan Aruch',src:'Orach Chaim 494',c:'#2c4a7c',p:[
- {h:'The day we received the Torah',t:['Shavuot comes at the end of the forty-nine days of the Omer.','It’s the day Hashem gave us the Torah at Sinai.']},
+ {h:'The day we received the Torah',qt:[['ביום חמשים לספירת העומר הוא חג שבועות','“The fiftieth day of the counting of the Omer is the festival of Shavuot.”','Orach Chaim 494:1']],t:['Shavuot comes at the end of the forty-nine days of the Omer.','It’s the day Hashem gave us the Torah at Sinai.']},
  {h:'A night of learning',t:['Many people stay up on the first night and learn Torah. It’s a custom, and nobody has to stay all night.','I can learn whatever I like. The Sages say we learn best what our heart wants to learn.']},
- {h:'Flowers and cheesecake',t:['We decorate the shul with flowers and branches, because the Torah gives life.','Many people eat dairy foods on the first day. One reason is that the Torah is compared to milk and honey.']}],go:shavuot};
+ {h:'Flowers and cheesecake',qt:[['ונוהגין לשטוח עשבים בשבועות בבית הכנסת והבתים זכר לשמחת מתן תורה','“The custom is to spread greenery in shul and at home on Shavuot, in memory of the joy of the giving of the Torah.”','The Rema, Orach Chaim 494:3'],['ונוהגין בכל מקום לאכול מאכלי חלב ביום ראשון של שבועות','“And the custom everywhere is to eat dairy foods on the first day of Shavuot.”','The Rema, Orach Chaim 494:3']],t:['We decorate the shul with flowers and branches, and many people eat dairy foods on the first day.']}],go:shavuot};
 const leaf=(src,h,he,en,b)=>new Promise(f=>{cap('');panel(`<div class="page" style="--c:#2c4a7c"><small>${src}</small><h3>${h}</h3><p class="he">${he}</p><p class="tr">${en}</p></div><div class="list" style="margin-top:10px"><button class="btn" data-n>${b}</button></div>`,0);document.body.className='pan sh';on('[data-n]',()=>{A.page();$('#panel').innerHTML='';f()})});
 /* the Ten Commandments in a few words each. My chavruta covers two of them */
 const COMM=['I am Hashem your God','Have no other gods','Don’t misuse Hashem’s name','Remember Shabbat','Honour your father and mother','Don’t murder','Be faithful in marriage','Don’t steal','Don’t lie as a witness','Don’t envy what others have'];
@@ -54,7 +54,7 @@ function shavuot(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='
  for(;;){at(45);
   let q=await pickOne('It’s a quarter to one. Two things are starting.','I can’t be at both.',[['shiur','The Rabbi’s shiur on Ruth, in the hall',1],['sit',`The next word, with ${C}`,1],['bed','Go home to bed']]);if(gone())return;
   if(q==='bed'){bed=true;break}
-  if(q==='sit'){await sitting(C,done,gone);if(gone())return;did.push('I stayed at the table, and missed the shiur.')}
+  if(q==='sit'){await sitting(C,done,gone);if(gone())return;did.push('I missed the Rabbi’s shiur.')}
   else{await okay('In the hall, men and women sit together for the shiur. The Rabbi: “Ruth has no laws in it. So why was it written?”','','Listen');if(gone())return;
    await okay('“To teach how great the reward is for acts of kindness.”','Ruth Rabbah 2:14');if(gone())return;
    await okay(`The Rabbi: “Where is the kindness?” ${O} answers from the next row. “She went out to glean, so that Naomi could eat.”`,`I met ${O} at Ezra’s seder.`,`Go back to ${C}`);if(gone())return;
@@ -79,4 +79,5 @@ function shavuot(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='
  if(!bed){$('#fade').style.opacity=1;await wait(650);if(gone())return;at(375);S.L=S.Ls=.7;easel(1500,1000,760,`<image href="${IMG.view}" width="1500" height="1000"/>`);$('#panel').innerHTML='';cap('');$('#fade').style.opacity=0;await wait(300);
   await okay('We go out onto the steps. The sky is getting light behind the mountain.','','Go in to daven');if(gone())return;
   await okay('I use the bathroom and wash my hands, and say the bracha. Then I listen to the brachot on Torah from someone who slept at home.','We’ll daven together as the sun comes up.','Finish');if(gone())return}
- yearEnd('The night of Shavuot',[`With ${C} I asked ${list}.`,...did,bed?'Then I went home to bed, so that I’d be awake for davening.':nap?'I saw the dawn from the steps.':'I stayed until the morning, and saw the dawn from the steps.',...(did.length>1?[]:['In shul we’ll hear the Ten Commandments read from the Torah.'])],'Learn again',shavuot)})()}
+ await yizkorDay('shav','It’s the second day of Shavuot, and I’m back in shul.','This morning we read Megillat Ruth.',gone);if(gone())return;
+ yearEnd('The night of Shavuot',[`With ${C} I asked ${list}.`,...did,(bed?'Then I went home to bed. ':nap?'':'I stayed until the morning. ')+'On the second day I heard Megillat Ruth.'],'Learn again',shavuot)})()}

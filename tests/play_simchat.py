@@ -1,5 +1,6 @@
 import sys,os
 from playwright.sync_api import sync_playwright
+from meal_steps import Table
 # plays the end of Sukkot as each of them: Hoshanot, Hoshana Rabbah, Shemini Atzeret and Simchat Torah, wrong answers first.
 # python3 tests/play_simchat.py m,390,780 w,320,568    Prints ERRORS [] if all is well
 def run(b,who,W,H):
@@ -9,8 +10,10 @@ def run(b,who,W,H):
         pg.wait_for_timeout(700);n[0]+=1;pg.screenshot(path=f'st_{who}{W}_{n[0]:02d}_{k}.png')
         r=pg.evaluate("()=>{const c=document.querySelector('#cap').getBoundingClientRect(),d=document.querySelector('#panel'),e=d.getBoundingClientRect();return[!e.height?9:c.height&&document.querySelector('#cap').innerText?e.top-c.bottom:9,!e.height?0:innerHeight-e.bottom-60,d.scrollHeight-d.clientHeight]}")
         if r[0]<-1 or r[1]<-1 or r[2]>2:E.append(f'{k} does not fit {r}')
+    def snap(k):pg.wait_for_timeout(350);n[0]+=1;pg.screenshot(path=f'st_{who}{W}_{n[0]:02d}_{k}.png')
     def ok(x,m):
         if not x:E.append(m)
+    T=Table(pg,E,sh,snap)
     def v(k):pg.wait_for_selector(f'#panel [data-v={k}]',timeout=40000);pg.wait_for_timeout(200);pg.click(f'#panel [data-v={k}]');pg.wait_for_timeout(200)
     def till(t):pg.wait_for_function('t=>(document.querySelector("#cap").innerText+document.querySelector("#panel").innerText).includes(t)',arg=t,timeout=40000);pg.wait_for_timeout(600)
     def tap(k):pg.wait_for_selector(f'#shul .tp[data-g={k}]',state='attached');pg.wait_for_timeout(200);pg.evaluate(f"document.querySelector('#shul .tp[data-g={k}]').dispatchEvent(new MouseEvent('click',{{bubbles:true}}))");pg.wait_for_timeout(250)
@@ -54,7 +57,10 @@ def run(b,who,W,H):
         v('ok')
     else:
         till('men are in shul');sh('hr_home');ok(not pg.query_selector('[data-up],[data-bt]'),'Rachel is in shul on Hoshana Rabbah');v('ok')
-    till('Shemini Atzeret');sh('sukkah');v('ok');v('say');ok('don’t say Leishev' in cap(),'leishev: '+cap());sh('leishev');v('eat');v('ok');v('take');ok('no lulav today' in cap(),'lulav: '+cap());v('leave')
+    till('Shemini Atzeret');t=T.kiddush('sukkah');ok('haShemini Chag ha’Atzeret' in t and 'shehecheyanu' in t,'Kiddush of the day: '+t);ok('leishev' not in t.lower(),'Leishev in Kiddush on Shemini Atzeret')
+    v('say');ok('don’t say Leishev' in cap(),'leishev: '+cap());sh('leishev');v('eat')
+    t=T.meal(dict(bread='challot',food=['soup','chick'],day=['yt'],men=0 if who=='w' else 1),who,'meal');ok('Shemini Atzeret' in t,'Ya’aleh veYavo for Shemini Atzeret: '+t[-400:])
+    v('take');ok('no lulav today' in cap(),'lulav: '+cap());v('leave')
     till('Next is Yizkor');sh('yizkor');v('ok');v('ok');till('on their way out');tap('seat');till('I go out now');sh('yizkor_why');tap('door');till('We wait outside');sh('outside');tap('door')
     till('asking for rain');v('ok');pg.wait_for_selector('[data-ln=chai]');pg.click('[data-ln=chai]');ok('wind and the rain' in pan(),'line: '+pan());sh('rain');pg.click('[data-ln=rain]');till('hageshem');v('ok')
     till('every scroll');sh('ark');tap('s0');tap('s1');sh('two_out');tap('s2');till('ark is empty');sh('empty');v('ok')

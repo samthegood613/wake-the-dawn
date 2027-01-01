@@ -67,9 +67,9 @@ def run(b,who,W,H):
         if k=='matza':sh('cupboard_half')
     pg.wait_for_selector('#panel [data-v=ok]');sh('sorted');v('ok')
     # 3. selling
-    v('ok');pg.wait_for_selector('#panel [data-v=read]');sh('form');v('read');sh('form_name');v('ok')
-    v('no');has('has to be able to reach me','no number');v('yes');v('any');has('exactly where','somewhere');sh('form_where');v('cup');v('yes');has('Nobody buys','pots');sh('form_pots');v('no')
-    pg.wait_for_selector('#panel [data-v=send]');v('send');pg.wait_for_selector('#panel [data-pd]');sh('sent');pg.click('#panel [data-pd]')
+    v('ok');pg.wait_for_selector('#shul .tp[data-g=sign]',state='attached');sh('form');has('the buyer may come','the contract')
+    tap('sign');has('My name and address go in first','sign with no name');tap('name');tap('sign');has('has to be able to reach me','no number');sh('form_no_number');tap('num');tap('sign');has('where the chametz is','no place')
+    tap('any');has('exactly where','somewhere');tap('pots');has('Nobody buys','pots');sh('form_pots');tap('cup');sh('form_filled');tap('sign');has('Signed','signed');sh('form_signed');v('ok');has('My Rabbi takes the form','the Rabbi');sh('form_rabbi');v('ok')
     pg.wait_for_selector('#panel [data-it=rice]');sh('closed_cupboard')
     pick('pasta','beer','rice');go();has('may stay in the house','rice in');pick('matza');go();has('stays out','matza in');go();has('medicine','no medicine');pick('med');sh('packed');go()
     hold('tape',True);v('food');has('open it by mistake','label');v('sold');sh('labelled');v('ok')
@@ -91,17 +91,19 @@ def run(b,who,W,H):
     tap('t_pan');v('boil');has('can’t be kashered','pan');v('away');v('ok')
     tap('t_mug');v('boil');has('won’t draw it all out','mug');v('away');v('ok')
     tap('t_cut');v('oven');has('boiling water is the way','forks in oven');v('boil');hold('dip')
-    tap('t_dish');v('ask');pg.wait_for_selector('#panel [data-v=ok]');sh('glass');v('ok')
+    tap('t_dish');ok(pg.locator('#panel [data-v=away]').count()==0,'the dish can be put away unasked');v('ask');pg.wait_for_selector('#panel [data-v=hot]');sh('glass_q1')
+    if who=='m':v('hot');has('three opinions','three');has('What does your family do','family');sh('glass_q2');v('none');has('main opinion','ruling');sh('glass_ruling');v('ok');hold('glass_boil')
+    else:v('cold');has('kashered by rinsing','cold');sh('glass_cold');v('ok');hold('glass_wash')
     pg.wait_for_selector('#panel [data-v=ok]');sh('things_done');v('ok')
     pg.wait_for_selector('#panel [data-v=ok]');sh('kitchen_done')
     ok(pg.evaluate("document.querySelector('#shul svg').innerHTML.split('#4e8a4a').length-1")==5,'the kitchen has not got five ticks');v('ok')
     # 5. the firstborn
     pg.wait_for_selector('#panel [data-v=ok]');v('ok');pg.wait_for_selector('#panel [data-v=yes]');sh('born');v('yes')
     if who=='m':
-        pg.wait_for_selector('#panel [data-v=fast]');sh('fast_q');v('fast');sh('fast_sure');v('weak');has('siyum is better','weak');v('ok');pg.wait_for_selector('#panel [data-v=ok]');sh('siyum');v('ok');v('ok')
+        pg.wait_for_selector('#panel [data-v=fast]');sh('fast_q');v('fast');sh('fast_sure');v('weak');has('siyum is better','weak');v('ok');pg.wait_for_selector('#panel [data-v=ok]');sh('siyum');v('ok');tap('drink');has('Mezonot comes before Shehakol','drink first');sh('siyum_table');tap('cake');nx();tap('drink');nx();has('so I don’t fast today','siyum');sh('siyum_done');v('ok')
     else:has('needn’t fast','woman');v('ok')
     # 6. the last chametz
-    pg.wait_for_selector('#panel [data-v=eat]');sh('dial');v('burn');has('Breakfast first','burn before eating')
+    pg.wait_for_selector('#panel [data-v=eat]');sh('dial');ok('until 10:41' in pg.inner_text('#shul') and 'burnt by 11:40' in pg.inner_text('#shul') and '08:43 to 09:42' in pg.inner_text('#shul'),'the times: '+pg.inner_text('#shul')[-200:]);v('burn');has('Breakfast first','burn before eating')
     v('eat');v('matza');has('waits for the seder','matza')
     if who=='m':
         v('wait');v('wait');has('fifth hour','fifth');v('eat');has('From the fifth hour','late eating');sh('late');v('wait');sh('sixth');has('sixth hour has begun','sixth');v('ok');has('fifth hour again','again')

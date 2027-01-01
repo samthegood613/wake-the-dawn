@@ -7,7 +7,7 @@ D=[('2027-04-08','Pesach is in about two weeks, and Ezra has sent you a message'
  ('2026-12-04','Chanukah begins this evening','chan'),('2026-12-05','This evening is the second night of Chanukah','chan'),
  ('2026-12-11','This evening is the eighth night','chan'),('2026-12-12','',0),('2027-03-22','Purim begins this evening','purim'),('2027-02-20','',0),
  ('2027-06-10','Shavuot begins this evening','shav'),('2027-10-01','Rosh Hashanah begins this evening','rosh'),('2027-10-02','',0),
- ('2027-10-05','Yom Kippur is in five days','kip'),('2027-10-18','It’s Chol HaMo’ed, and Simchat Torah is in four days','chm'),('2027-10-21','It’s Chol HaMo’ed, and Simchat Torah begins tomorrow evening','chm'),('2027-10-22','Simchat Torah begins this evening','simt'),('2027-01-20','Tu Bishvat is in two days','tub'),('2027-05-24','Lag BaOmer begins this evening','omer'),
+ ('2027-10-05','Yom Kippur is in five days','kip'),('2027-10-18','It’s Chol HaMo’ed, and Simchat Torah is in five days','chm'),('2027-10-21','It’s Chol HaMo’ed, and Simchat Torah is in two days','chm'),('2027-10-22','Simchat Torah begins tomorrow evening','simt'),('2027-01-20','Tu Bishvat is in two days','tub'),('2027-05-24','Lag BaOmer begins this evening','omer'),
  ('2027-07-21','The time of the Three Weeks begins this evening','weeks'),('2027-07-17','The time of the Three Weeks is in four days','weeks'),
  ('2027-08-11','Tisha B’Av begins this evening','av'),
  # 9 Av is Shabbat in 2029, so the fast is on Sunday the 22nd
