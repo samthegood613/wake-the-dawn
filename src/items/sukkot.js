@@ -57,17 +57,16 @@ function sukArt(o,x={}){const n0=o.walls,k0=!n0||o.mat==='canvas'&&!o.tied?'':{w
 
 /* ----- the back yard, 1370 by 2064: Painter's yard, with the sky carried on up and the lawn carried on towards me. The washing line stands on two posts ----- */
 /* [x and y of the middle of its open front, how it's said, its name, its size]. One ruler: everything as high as 780 is at the painter's eye, so the size is (y-780)*.0022 and the nearer it stands the bigger it is */
-const szY=y=>+((y-780)*.0022).toFixed(3),SPOTS=Object.fromEntries(Object.entries({tree:[1068,1112,'under the tree','Under the tree'],roof:[388,1190,'under the roof’s edge','Under the roof’s edge'],wall:[872,1030,'beside the tall wall','Beside the tall wall'],line:[502,1075,'under the washing line','Under the washing line'],bins:[470,1330,'beside the rubbish bins','Beside the rubbish bins'],lawn:[758,1262,'on the open lawn','On the open lawn']}).map(([k,v])=>[k,[...v,szY(v[1])]]));
-/* two rubbish bins and a bag, by the house */
-const binsS=n=>{const b=(x,y,h,f)=>`<g transform="translate(${x} ${y}) scale(${h/100})" stroke="#2a1a10" stroke-width="2.4" stroke-linejoin="round"><ellipse cy="-1" rx="34" ry="6" fill="#14260f" opacity=".45" stroke="none"/><path d="M-27 -84H27L22 -4H-22z" fill="${f}"/><path d="M-16 -74L-13 -12M0 -74V-12M16 -74L13 -12" fill="none" opacity=".5"/><path d="M-32 -94Q0 -104 32 -94L30 -82H-30z" fill="${f}"/><circle cx="-18" cy="-4" r="5.5" fill="#26262c"/><circle cx="18" cy="-4" r="5.5" fill="#26262c"/></g>`;
- return`<g${n?' opacity=".8"':''}>${b(112,1318,205,n?'#22384a':'#4b6f57')+b(62,1400,236,n?'#1e2c3e':'#4d525c')}<g transform="translate(160 1412)" stroke="#2a1a10" stroke-width="4.5" stroke-linejoin="round"><ellipse cy="-3" rx="56" ry="10" fill="#14260f" opacity=".45" stroke="none"/><path d="M-50 -6Q-62 -60 -14 -84L-22 -104L0 -96L20 -106L14 -84Q62 -58 50 -6Q0 6 -50 -6z" fill="${n?'#171a2a':'#3d3d47'}"/><path d="M-26 -58Q-34 -40 -30 -22M4 -66Q2 -44 8 -24" fill="none" stroke="#7d7d8a" stroke-width="4"/></g></g>`};
+const SPOTS=Object.fromEntries(Object.entries({tree:[1000,1085,'under the tree','Under the tree',1090,345],roof:[262,1165,'under the roof’s edge','Under the roof’s edge',262,520],wall:[822,1015,'beside the tall wall','Beside the tall wall',880,285],line:[575,1022,'beside the washing line','Beside the washing line',640,285],bins:[1012,1258,'beside the rubbish bins','Beside the rubbish bins',1188,640],lawn:[660,1300,'on the open lawn','On the open lawn',690,660]}).map(([k,[x,y,a,b,u,v]])=>[k,[x,y,a,b,+(.455+(y-964)*.00079).toFixed(3),u,v]])),
+ /* where the same places are in the painting of the yard at night, which Painter made earlier */
+ SPOTN={wall:[872,1030,.55],line:[502,1075,.65],lawn:[758,1262,1.06]};
+/* the washing line, which the night painting has hung nearer */
 function washLine(n){const k=n?'yln':'yld',p=(x,f)=>`<svg x="${x}" y="640" width="30" height="434" viewBox="266 0 26 224" preserveAspectRatio="none">${pic(k,0,0,292,224)}</svg>`;
  return p(316)+p(712)+`<path d="M332 664Q450 738 590 724Q662 714 726 676" fill="none" stroke="#4a2c14" stroke-width="7" opacity=".55"/><svg x="328" y="640" width="396" height="112" viewBox="38 26 234 82" preserveAspectRatio="none">${pic(k,0,0,292,224)}</svg>`}
-function yardArt(o,x={}){const at=SPOTS[o.spot],on=at&&(o.walls||o.pile||o.frame),n=!!x.night,bad=o.spot==='tree'||o.spot==='roof',
-  suk=on?`<g transform="translate(${at[0]} ${at[1]}) scale(${at[4]})">${sukArt(o,x)}</g>`:'';
- return`<g transform="translate(2738 0) scale(-1 1)">${pic(n?'yn':'yd',0,0,1370,2064)}</g><rect x="0" y="-1500" width="2740" height="1502" fill="${n?'#020a3a':'#6f9ddf'}"/>${pic(n?'yn':'yd',0,0,1370,2064)}<g transform="translate(0 4126) scale(1 -1)">${pic(n?'yn':'yd',0,0,1370,2064)}</g>`
-  +(o.spot==='wall'?suk:'')+binsS(n)+(bad||o.spot==='lawn'||o.spot==='bins'?washLine(n)+suk:o.spot==='line'?suk+washLine(n):washLine(n))
-  +(on&&bad?o.spot==='tree'?pic('ytr',870,420,...META.ytr):pic('yrf',-3,420,...META.yrf):'')}
+function yardArt(o,x={}){const n=!!x.night,Q=SPOTS[o.spot],at=Q&&(n?SPOTN[o.spot]||SPOTN.lawn:[Q[0],Q[1],Q[4]]),on=at&&(o.walls||o.pile||o.frame),k=n?'yn':'yd',
+  suk=on?`<g transform="translate(${at[0]} ${at[1]}) scale(${at[2]})">${sukArt(o,x)}</g>`:'';
+ return`<g transform="translate(2738 0) scale(-1 1)">${pic(k,0,0,1370,2064)}</g><g transform="translate(2 0) scale(-1 1)">${pic(k,0,0,1370,2064)}</g><rect x="-1370" y="-1500" width="4110" height="1502" fill="${n?'#020a3a':'#5b93d8'}"/>${pic(k,0,0,1370,2064)}<g transform="translate(0 4126) scale(1 -1)">${pic(k,0,0,1370,2064)}</g>`
+  +(n?washLine(n):'')+suk+(on&&!n&&o.spot==='tree'?pic('ytr',850,500,...META.ytr):'')}
 
 /* ----- an etrog, about its own middle, 150 high ----- */
 const ETR={broken:1,never:1,scab:1,spot:1,small:.52,fine:1};
@@ -123,7 +122,7 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
   next=async(t,fn)=>{$('#fade').style.opacity=1;await pause(600);if(gone())return;if(t)S.t=t;$('#panel').innerHTML='';cap('');fn&&fn();$('#clk').textContent=clock();$('#fade').style.opacity=0;await pause(250)},
   say=(c,s)=>{cap(c,s||'');shulFit()},oops=(ui,c,s)=>{helped('suk');ui.say(c,s||'',1)},
   who=(k,x,y,H)=>{const[w,h]=META[k];return pic(k,x-H*w/h/2,y-H,H*w/h,H)},
-  at=()=>SPOTS[o.spot],
+  at=()=>{const n=S.t>1100&&(SPOTN[o.spot]||SPOTN.lawn);return n?[n[0],n[1],,,n[2]]:SPOTS[o.spot]},
   /* the yard close up, round the sukkah. Everything in it is measured in the sukkah's own size: 0,0 is the middle of its open front */
   near=(x,y,w,h)=>{const[a,b,,,z]=at();return[a+x*z,b+y*z,w*z,h*z]},
   inYard=s=>{const[a,b,,,z]=at();return`<g transform="translate(${a} ${b}) scale(${z})">${s}</g>`},
@@ -136,7 +135,7 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
  /* ---- where: under the open sky. Nothing is put right until the Rabbi has seen my photo (Sam, 1 January 2027) ---- */
  S.t=600;S.L=S.Ls=1;NO=0;o.w={};o.roof=[];o.heap=[];
  const mark=()=>$$('#shul .tp>circle').forEach(c=>{c.setAttribute('r',32);c.setAttribute('stroke','#6b3f1ecc');c.setAttribute('stroke-width',10)}),
-  spots=TP('roof',200,1095,200,180,'Under the roof’s edge')+TP('line',440,960,200,160,'Under the washing line')+TP('wall',780,910,190,170,'Beside the tall wall')+TP('lawn',660,1180,240,190,'On the open lawn')+TP('tree',1010,1010,230,180,'Under the tree')+TP('bins',350,1290,220,180,'Beside the rubbish bins'),
+  spots=TP('roof',170,1050,190,140,'Under the roof’s edge')+TP('line',485,900,175,135,'Beside the washing line')+TP('wall',735,895,175,135,'Beside the tall wall')+TP('lawn',560,1190,200,140,'On the open lawn')+TP('tree',920,975,175,140,'Under the tree')+TP('bins',925,1150,185,140,'Beside the rubbish bins'),
   red=(c,s)=>{A.no();helped('suk');wrongCap();return[c,s]},
   eyeS=(x,y,z,up)=>`<g transform="translate(${x} ${y}) scale(${z})"><circle r="62" fill="#fffaf0" stroke="#3a2417" stroke-width="6"/><path d="M-42 0Q0 -42 42 0Q0 42 -42 0z" fill="#fff" stroke="#3a2417" stroke-width="6" stroke-linejoin="round"/><circle r="15" fill="#3f6f9a" stroke="#3a2417" stroke-width="5"/><path d="${up?'M-14 -46L0 -58L14 -46':'M-14 46L0 58L14 46'}" fill="none" stroke="#3a2417" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>`,
   EYE=['I look down from straight above','I look from the front again'],
@@ -144,10 +143,10 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
      (Sam, 1 January 2027: "try out the spots and you can go back to make your final choice"). The eye shows what hangs over it */
   place=async no=>{let up=0,s='It stands under the open sky. Where?',c='Sukkot is five days after Yom Kippur. I’m going to build a sukkah in my back yard, and eat in it.';if(no)[c,s]=red(...no);else delete o.spot;
    for(;;){if(up)boxed(900,1080,fromAbove(1)+over()+thingS('eye',EYE[1],660,850,170,170,eyeS(745,935,1.15,1),0),[20,-20,860,1060]);
-     else{boxed(1370,2064,yardArt(o)+spots+(o.spot?thingS('eye',EYE[0],1150,1290,190,190,eyeS(1245,1385,1.25),0)+thingS('go','The boards. I start to build here',880,1290,230,190,`<ellipse cx="995" cy="1452" rx="100" ry="16" fill="#14260f" opacity=".4"/>${pic('sm_planks',895,1325,200,121)}`,[995,1385]):''),[0,560,1370,960]);mark()}
+     else{boxed(1370,2064,yardArt(o)+spots+(o.spot?thingS('eye',EYE[0],1150,1370,190,190,eyeS(1245,1465,1.25),0)+thingS('go','The boards. I start to build here',880,1370,230,190,`<ellipse cx="995" cy="1532" rx="100" ry="16" fill="#14260f" opacity=".4"/>${pic('sm_planks',895,1405,200,121)}`,[995,1465]):''),[0,560,1370,1010]);mark()}
     q=await pickOne(c,s,[]);if(gone())return;if(q==='go')break;if(q==='eye'){up^=1;A.tick();continue}
     o.spot=q;o.frame=1;A.step();c='I can move it, or look at it from above.';s='When it’s where I want it, I start on the boards.'}A.tick();cap('')};
- await next(600,()=>{boxed(1370,2064,yardArt(o)+spots,[0,560,1370,960]);mark()});if(gone())return;
+ await next(600,()=>{boxed(1370,2064,yardArt(o)+spots,[0,560,1370,1010]);mark()});if(gone())return;
 
  /* ---- the walls: I carry each one to its side of the frame, and it stands there. A tap takes one down again.
     Two walls and a third that's at least about 56 cm wide, wherever they stand: Peninei Halacha, Sukkot 2:6 (Rema 630:3). Cloth is fastened top and bottom, 2:8.
@@ -189,16 +188,18 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
     Wooden beams: under a tefach wide, about 7.5 cm, is good for everybody; planks of 4 tefachim, about 30 cm, look like a ceiling and aren't used, and today we're strict
     with narrower planks as well. Peninei Halacha, Sukkot 2:4 (SA 629:18, MB 49). Branches rest on wooden beams, 2:5. More shade than sun, 2:3.
     Stars needn't show (2:3, SA 631:3). Rain has to be able to come through: some say that without that it isn't valid, and we follow them (2:3, MB 631:6); Sam, 1 January 2027 ---- */
- const TW=620,TH=480,GOOD={palm:.85,bamboo:.72,beam:.58},SLOT=[[0,60],[0,180],[0,300],[0,420],[0,120],[0,240],[0,360],[1,110],[1,310],[1,510],[1,210],[1,410]],
-  BADAT={plank:[310,240],plastic:[420,150],iron:[190,330],card:[200,130],vine:[470,350]},BSZ={plank:[700,70],plastic:[300,220],iron:[250,180],card:[210,160],vine:[330,150]},
+ const TW=620,TH=480,GOOD={palm:.85,leaf:.8,bamboo:.72,beam:.58},SLOT=[[0,60],[0,180],[0,300],[0,420],[0,120],[0,240],[0,360],[1,110],[1,310],[1,510],[1,210],[1,410]],
+  BADAT={plank:[310,240],plastic:[420,150],iron:[190,330],card:[200,130],vine:[470,350]},BSZ={plank:[700,70],plastic:[390,150],iron:[370,146],card:[210,160],vine:[330,150]},
   /* one piece, lying across, about its own middle. d: dark, for its shadow on the grass */
   piece=(k,d)=>{const c=(a)=>d?'#0d1a08':a,ink=d?'none':'#2c3d16';
-   if(k==='palm'){let a='',b='';for(let i=0;i<24;i++){const x=-318+i*27,L=i>20?30:50;a+=`M${x} 0C${x+6} -16 ${x+L*.5} ${-L*.9} ${x+L*.9} ${-L}C${x+L*.95} -26 ${x+38} -12 ${x+30} 0z`;b+=`M${x+8} 0C${x+14} 16 ${x+8+L*.5} ${L*.9} ${x+8+L*.9} ${L}C${x+8+L*.95} 26 ${x+46} 12 ${x+38} 0z`}return`<g stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"><path d="${a}" fill="${c('#8aa83f')}"/><path d="${b}" fill="${c('#6f9032')}"/></g><path d="M-335 3L345 0" stroke="${c('#5b4a1e')}" stroke-width="9" stroke-linecap="round"/><path d="M-335 2L345 -1" stroke="${c('#c9c26a')}" stroke-width="4"/>`}
-   if(k==='bamboo')return[-36,-12,12,36].map((y,i)=>d?`<path d="M-335 ${y-8}H340V${y+8}H-335z" fill="#0d1a08"/>`:pic('s_pole',-338+i*7,y-10,674,20,'preserveAspectRatio="none"')).join('');
-   if(k==='beam')return[-36,-12,12,36].map((y,i)=>`<path d="M${-340+i*6} ${y-7}H${330+i*5}V${y+7}H${-340+i*6}z" fill="${c('#c48a4c')}" stroke="${d?'none':'#3a2417'}" stroke-width="3"/>`+(d?'':`<path d="M-320 ${y-1}H180M-60 ${y+3}H320" stroke="#8f5c2c" stroke-width="1.6"/>`)).join('');
-   if(k==='plank')return`<path d="M-345 -34H345V34H-345z" fill="${c('#b87a3e')}" stroke="${d?'none':'#3a2417'}" stroke-width="4"/>`+(d?'':'<path d="M-340 -18Q-80 -26 335 -16M-340 2Q-200 14 -90 2T335 4M-340 20Q60 10 335 22" stroke="#7d4d22" stroke-width="2.5" fill="none"/><ellipse cx="120" cy="2" rx="20" ry="9" fill="#9a622c" stroke="#7d4d22" stroke-width="2.5"/>');
-   if(k==='plastic')return`<path d="M-150 -104L148 -110L152 106L-146 110z" fill="${c('#4fb3e6')}" opacity="${d?1:.86}" stroke="${d?'none':'#1f5e86'}" stroke-width="4"/>`+(d?'':'<path d="M-50 -106V108M52 -108V106M-148 -2H150" stroke="#2b86b8" stroke-width="3"/><path d="M-120 -80l60 -10M70 50l50 -8" stroke="#dff4ff" stroke-width="7" stroke-linecap="round"/>');
-   if(k==='iron')return`<path d="M-125 -90H125V90H-125z" fill="${c('#a9b0b3')}" stroke="${d?'none':'#3a3a40'}" stroke-width="4"/>`+(d?'':[...Array(8)].map((_,i)=>`<path d="M${-110+i*31} -88V88" stroke="#6d7579" stroke-width="7"/><path d="M${-101+i*31} -88V88" stroke="#dfe5e6" stroke-width="5"/>`).join(''));
+   const im=(n,y,h,w=690)=>pic('ab_'+n,-w/2,y-h/2,w,h,'preserveAspectRatio="none"'+(d?' style="filter:brightness(0)"':''));
+   if(k==='palm')return im('palm',0,140);
+   if(k==='leaf')return im('leaf',0,136);
+   if(k==='bamboo')return[-32,0,32].map(y=>im('pole',y,27)).join('');
+   if(k==='beam')return[-36,-12,12,36].map(y=>im('beam',y,18,680)).join('');
+   if(k==='plank')return im('plank',0,76);
+   if(k==='plastic')return im('tarp',0,150,390);
+   if(k==='iron')return im('iron',0,146,370);
    if(k==='card')return`<path d="M-105 -76L102 -80L106 78L-100 80z" fill="${c('#cf9f68')}" stroke="${d?'none':'#5a3a1c'}" stroke-width="4"/>`+(d?'':'<path d="M-2 -78V79M-103 -30H104" stroke="#a87743" stroke-width="3"/><path d="M-22 -79H20V-52H-22z" fill="#e2c08c"/>');
    /* still growing: its stem runs down off the roof to the ground */
    return`<path d="M168 190Q150 120 60 60T-150 -50M60 60Q20 -10 90 -60M-40 10Q-90 50 -140 50" fill="none" stroke="${c('#5b3d1e')}" stroke-width="9" stroke-linecap="round"/>`+[[-150,-50],[-110,-36],[-70,-14],[-30,14],[10,30],[44,54],[84,76],[120,112],[150,150],[40,10],[60,-36],[92,-62],[-84,34],[-140,52],[-10,-8],[-118,-62]].map(([x,y],i)=>`<path transform="translate(${x} ${y}) rotate(${i*47})" d="M0 0Q-26 -8 -20 -32L-6 -26L0 -44L8 -26L22 -32Q26 -8 0 0z" fill="${c(i%2?'#4f8a38':'#6ba54a')}" stroke="${d?'none':'#24451a'}" stroke-width="2.5"/>`).join('')},
@@ -207,39 +208,36 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
   /* how much shade: a grid over the roof. m: how deep the branches lie; gap: the widest open strip from side to side, 48 being 3 tefachim (2:11) */
   roofOf=()=>{const G=o.roof.filter(p=>GOOD[p.k]);let sh=0,m=0,n=0;const row=[];for(let y=6;y<TH;y+=12)for(let x=10;x<TW;x+=20){let t=1;for(const p of G)if(Math.abs(p.d?x-p.x:y-p.y)<48){t*=1-GOOD[p.k];m++}n++;sh+=1-t;if(t<1)row[(y-6)/12]=1}let g=0,gap=0;for(let i=0;i<40;i++){g=row[i]?0:g+12;gap=Math.max(gap,g)}return{sh:sh/n,m:m/n,gap}};
  /* the same roof from the side, in the yard: Painter's eight thicknesses, and what shouldn't be there lying on top */
- function laid(){const G=o.roof.filter(p=>GOOD[p.k]),{sh,m}=roofOf(),n=G.length;o.sech=new Set(G.map(p=>p.k==='beam'?'bamboo':p.k));o.thick=!n?0:m>1.5?8:sh<.53?Math.min(3,n):Math.min(6,Math.max(4,n));
+ function laid(){const G=o.roof.filter(p=>GOOD[p.k]),{sh,m}=roofOf(),n=G.length;o.sech=new Set(G.map(p=>p.k==='beam'?'bamboo':p.k==='leaf'?'palm':p.k));o.thick=!n?0:m>1.5?8:sh<.53?Math.min(3,n):Math.min(6,Math.max(4,n));
   o.odd=o.roof.filter(p=>!GOOD[p.k]).map(p=>lay(p)).join('')}
  const rain=()=>roofOf().m<=1.5,
   T0=[140,96],
+  /* the painting of the yard from above, laid so that the place I chose is under the frame: 360 of its dots are the frame's 620 */
+  inYa=x=>{const[,,,,,u,v]=SPOTS[o.spot],k=620/360;return`<g transform="translate(${(T0[0]+310-u*k).toFixed(1)} ${(T0[1]+240-v*k).toFixed(1)}) scale(${k.toFixed(4)})">${x}</g>`},
   /* the yard from straight above, used both for trying the spots and for laying the roof. bare: only the frame */
   fromAbove=bare=>{const thick=!rain(),W0=o.w,ed=(s,m)=>{const H={b:[-20,-50,660,38],f:[-20,492,660,38],l:[-50,-20,38,520],r:[632,-20,38,520]}[s],v=s==='l'||s==='r';let[x,y,w,h]=H;if(m==='b')v?(h=130,y=s==='l'?370:-20):w=130;
      const col={w:'#a5692f',b:'#a5692f',c:'#efe2c2',l:'#efe2c2',s:'#f2f5f8'}[m],wob=m==='s'||m==='l',bar=(x,y,w,h)=>wob?v?`<path d="M${x} ${y}q30 ${h/8} 4 ${h/4}t-6 ${h/4}t10 ${h/4}t-4 ${h/4}h${w}q-14 ${-h/8} 2 ${-h/4}t4 ${-h/4}t-8 ${-h/4}t0 ${-h/4}z" fill="${col}" stroke="#3a2417" stroke-width="3.5"/>`:`<path d="M${x} ${y}q${w/8} 30 ${w/4} 4t${w/4} -6t${w/4} 10t${w/4} -4v${h}q${-w/8} -14 ${-w/4} 2t${-w/4} 4t${-w/4} -8t${-w/4} 0z" fill="${col}" stroke="#3a2417" stroke-width="3.5"/>`
        :`<path d="M${x} ${y}h${w}v${h}h${-w}z" fill="${col}" stroke="#3a2417" stroke-width="3.5"/>`+[...Array(Math.floor((v?h:w)/44))].map((_,i)=>v?`<path d="M${x} ${y+30+i*44}h${w}" stroke="#3a2417" stroke-width="2" opacity=".6"/>`:`<path d="M${x+30+i*44} ${y}v${h}" stroke="#3a2417" stroke-width="2" opacity=".6"/>`).join('');
      return s==='f'&&m!=='b'?bar(x,y,205,h)+bar(455,y,185,h):bar(x,y,w,h)};
-   return`<svg x="-1400" y="-1300" width="3700" height="4000" viewBox="330 1420 700 640" preserveAspectRatio="none">${pic('yd',0,0,1370,2064)}</svg><g transform="translate(${T0[0]} ${T0[1]})"><path d="M-34 -34H654V524H-34z" fill="#14260f" opacity=".16"/>${Object.entries(W0).map(([s,m])=>ed(s,m)).join('')}
+   return`${inYa([-1,0,1].map(i=>[-1,0,1].map(j=>`<g transform="translate(${i>0?3072:0} ${j>0?2048:0}) scale(${i?-1:1} ${j?-1:1})">${pic('ya',0,0,1537,1025)}</g>`).join('')).join(''))}<g transform="translate(${T0[0]} ${T0[1]})"><path d="M-34 -34H654V524H-34z" fill="#14260f" opacity=".16"/>${Object.entries(W0).map(([s,m])=>ed(s,m)).join('')}
     ${bare?'':`<ellipse cx="316" cy="252" rx="152" ry="96" fill="#14260f" opacity=".3"/>${[[200,150],[420,150],[200,338],[420,338]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="25" fill="#a5713f" stroke="#3a2417" stroke-width="3.5"/>`).join('')}<path d="M172 172H448V316H172z" fill="#fbf3e0" stroke="#3a2417" stroke-width="4" stroke-linejoin="round"/><path d="M184 184H436V304H184z" fill="none" stroke="#d9c69c" stroke-width="3"/>${[[286,232,-14],[318,262,-14]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})" stroke="#3a2417" stroke-width="2.6"><ellipse rx="42" ry="17" fill="#b9752e"/><path d="M-30 -8q12 8 8 20M-10 -14q14 10 8 28M12 -14q12 12 6 27M30 -9q6 10 0 17" fill="none" stroke="#6b3f16"/></g>`).join('')}<circle cx="404" cy="220" r="17" fill="#d5dade" stroke="#3a2417" stroke-width="3"/><circle cx="404" cy="220" r="10" fill="#6d1f33"/>`}
     <clipPath id="tin"><path d="M0 0H620V480H0z"/></clipPath><g clip-path="url(#tin)"><g transform="translate(20 26)" opacity=".36">${o.roof.map(p=>lay(p,1)).join('')}</g>${thick?'<path d="M0 0H620V480H0z" fill="#0a1406" opacity=".86"/>':''}</g>
-    <path d="M-10 -10H630V490H-10z" fill="none" stroke="#3a2417" stroke-width="24"/><path d="M-10 -10H630V490H-10z" fill="none" stroke="#cf9450" stroke-width="17"/>${[[-10,-10],[630,-10],[-10,490],[630,490]].map(([x,y])=>`<path d="M${x-20} ${y-20}h40v40h-40z" fill="#dba35c" stroke="#3a2417" stroke-width="4"/>`).join('')}</g>`},
-  /* what is over the sukkah, seen from above: the tree, the house's roof, or the line */
-  over=()=>{const tr=[[560,-20,110],[640,90,120],[500,40,80],[690,-70,130],[600,170,70],[430,-40,70]],blob=(x,y,r,i)=>`transform="translate(${x} ${y}) rotate(${i*33}) scale(${r/100})" d="M-100 0Q-110 -60 -56 -66Q-40 -112 10 -98Q66 -104 76 -56Q118 -20 90 24Q92 78 36 80Q0 112 -42 84Q-100 72 -100 0z"`,
-    shade=s=>`<clipPath id="tin2"><path d="M-20 -20H640V500H-20z"/></clipPath><g clip-path="url(#tin2)"><g transform="translate(-34 44)" fill="#0a1406" opacity=".42">${s}</g></g>`;
-   return`<g transform="translate(${T0[0]} ${T0[1]})" pointer-events="none">${o.spot==='tree'?shade(tr.map((t,i)=>`<path ${blob(...t,i)}/>`).join(''))+tr.map(([x,y,r],i)=>`<path ${blob(x,y,r,i)} fill="${i%2?'#5f8f37':'#749f3f'}" stroke="#2c4418" stroke-width="5"/><path transform="translate(${x} ${y}) rotate(${i*33}) scale(${r/100})" d="M-50 -20q20 -24 40 0M10 -50q20 -20 40 4M0 30q22 -22 44 2M-54 40q20 -20 36 2" fill="none" stroke="#3d5d22" stroke-width="5"/>`).join('')
-    :o.spot==='roof'?`<g transform="scale(-1 1)">${shade('<path d="M-260 -40H-150V560H-260z"/>')}</g><path d="M-1200 -900H190V1900H-1200z" fill="#c4643c" stroke="#3a2417" stroke-width="5"/>${[...Array(40)].map((_,i)=>`<path d="M-1200 ${-380+i*52}H190" stroke="#8a3f22" stroke-width="5"/>`).join('')}${[...Array(6)].map((_,i)=>`<path d="M${170-i*62} -900V1900" stroke="#8a3f22" stroke-width="2.5" opacity=".6"/>`).join('')}<path d="M190 -900V1900" stroke="#f0ead8" stroke-width="18"/>`
-    :o.spot==='line'?`${shade('<path d="M-1200 116L1900 56L1900 64L-1200 126z"/>')}<path d="M-1200 120L1900 60" stroke="#3a2417" stroke-width="8"/><path d="M-1200 120L1900 60" stroke="#e9dcc0" stroke-width="4"/>`
-    :o.spot==='wall'?'<path d="M-1200 -900H1900V-56H-1200z" fill="#8a9a5a" opacity=".9"/><path d="M-1200 -84H1900V-50H-1200z" fill="#e6c79a" stroke="#3a2417" stroke-width="5"/>'
-    :o.spot==='bins'?`<g stroke="#3a2417" stroke-width="5" stroke-linejoin="round">${[[-136,60,'#3f6a4a'],[-136,190,'#4a4e57'],[-136,320,'#3f6a4a']].map(([x,y,f])=>`<path d="M${x} ${y}h92v112h-92z" fill="${f}"/><path d="M${x+10} ${y+14}h72v84h-72z" fill="none" stroke="#1d2620" stroke-width="3.5"/><path d="M${x-10} ${y+12}v88" stroke-width="9"/>`).join('')}<path d="M-96 452q-34 30 -8 62t66 4q26 -34 -2 -62q-26 -18 -56 -4z" fill="#3b3b44"/></g>`:''}</g>`},
-  pileS=(k,x,y,w)=>{if(k==='palm'||k==='bamboo'||k==='plastic'||k==='iron'||k==='card'||k==='vine')return lie(k,x,y,w);
+    ${[[-24,-23],[-24,477]].map(([x,y])=>pic('ab_beam',x,y,668,26,'preserveAspectRatio="none"')).join('')}${[3,643].map(x=>`<g transform="translate(${x} -22) rotate(90)">${pic('ab_beam',0,0,524,26,'preserveAspectRatio="none"')}</g>`).join('')}</g>`},
+  /* what is over the sukkah, seen from above: the tree, or the roof of the house, from the same painting */
+  over=()=>o.spot==='tree'?`<clipPath id="tin2"><path d="M${T0[0]-20} ${T0[1]-20}h660v520h-660z"/></clipPath><g clip-path="url(#tin2)" opacity=".34" pointer-events="none"><g transform="translate(-52 46)">${inYa(pic('yat',1072,0,...META.yat,'style="filter:brightness(0)"'))}</g></g><g pointer-events="none">${inYa(pic('yat',1072,0,...META.yat))}</g>`
+   :o.spot==='roof'?`<g pointer-events="none">${inYa(pic('yar',0,0,...META.yar))}</g>`:'',
+  pileS=(k,x,y,w)=>{if(k==='leaf')return`<ellipse cx="${x}" cy="${y-8}" rx="${w*.48}" ry="13" fill="#14260f" opacity=".4"/>`+[[-4,-62,-7],[4,-50,4],[0,-34,0]].map(([a,b,r])=>`<g transform="translate(${x+a} ${y+b}) rotate(${r})">${pic('ab_leaf',-w/2,-w*.177,w,w*.355)}</g>`).join('');if(k==='palm'||k==='bamboo'||k==='plastic'||k==='iron'||k==='card'||k==='vine')return lie(k,x,y,w);
    return k==='beam'?`<ellipse cx="${x}" cy="${y-6}" rx="92" ry="14" fill="#14260f" opacity=".4"/>`+[0,1,2,3,4].map(i=>`<path d="M${x-88+i%2*6} ${y-20-i*14}l150 -16l16 5v9l-150 17l-16 -5z" fill="${i%2?'#d29a58':'#c48a4c'}" stroke="#3a2417" stroke-width="3" stroke-linejoin="round"/>`).join('')
     :`<ellipse cx="${x}" cy="${y-6}" rx="84" ry="13" fill="#14260f" opacity=".4"/>`+[0,1].map(i=>`<path d="M${x-78+i*5} ${y-38-i*24}L${x+40+i*5} ${y-76-i*24}L${x+80+i*5} ${y-58-i*24}V${y-42-i*24}L${x-36+i*5} ${y-4-i*24}L${x-78+i*5} ${y-22-i*24}z" fill="#b87a3e" stroke="#3a2417" stroke-width="3.5" stroke-linejoin="round"/><path d="M${x-78+i*5} ${y-38-i*24}L${x-36+i*5} ${y-20-i*24}L${x+80+i*5} ${y-58-i*24}M${x-36+i*5} ${y-20-i*24}V${y-4-i*24}" fill="none" stroke="#3a2417" stroke-width="2.5"/>`).join('')},
-  RN={palm:'A palm branch',bamboo:'Bamboo poles',beam:'Narrow wooden beams',plank:'A wide plank',plastic:'A plastic sheet',iron:'An iron sheet',card:'Cardboard',vine:'The vine, still growing'};
+  RN={palm:'A palm branch',leaf:'A leafy branch',bamboo:'Bamboo poles',beam:'Narrow wooden beams',plank:'A wide plank',plastic:'A plastic sheet',iron:'An iron sheet',card:'Cardboard',vine:'The vine, still growing'};
  let pt0=null;const where=e=>{pt0=[e.clientX,e.clientY,Date.now()]};addEventListener('pointerup',where,true);
- const top=async no=>{laid();const PL={palm:[112,820],bamboo:[310,820],beam:[515,815],plank:[110,985],plastic:[285,985],iron:[450,985],card:[615,985],vine:[790,985]},
+ const top=async no=>{laid();const PL={palm:[106,820],leaf:[280,820],bamboo:[454,820],beam:[628,815],plank:[92,985],plastic:[238,985],iron:[382,985],card:[526,985],vine:[668,985]},
    free=()=>{for(const[d,v]of SLOT)if(!o.roof.some(p=>GOOD[p.k]&&p.d===d&&Math.abs((d?p.x:p.y)-v)<30))return d?[v,240,1]:[310,v,0];return[310,60+o.roof.length*37%380,0]};
   const v=await byHand({W:900,H:1080,box:[20,36,860,970],back:fromAbove,say:no||o.was2?'':'I look down on it from above, and lay the sechach across.',sub:no||o.was2++?'':'More shade than sun, and rain can come through. A tap turns a branch, and another tap takes it off.',start:ui=>{if(no){helped('suk');ui.say(...no,1)}},
    things:()=>[...o.roof.map((p,i)=>{const[w,h]=GOOD[p.k]?p.d?[108,TH]:[TW,108]:p.k==='plank'&&p.d?[70,TH]:p.d?[BSZ[p.k][1],BSZ[p.k][0]]:BSZ[p.k];return{k:'p'+i,x:T0[0]+Math.max(0,p.x-w/2),y:T0[1]+Math.max(0,p.y-h/2),w:Math.min(w,TW),h:Math.min(h,TH),art:`<g transform="translate(${T0[0]} ${T0[1]})">${lay(p)}</g>`,dot:0,name:RN[p.k]+' on the roof. '+(p.d||!(GOOD[p.k]||p.k==='plank')?'I take it off':'I turn it'),tap:ui=>{A.cloth();if(p.d||!(GOOD[p.k]||p.k==='plank'))o.roof.splice(i,1);else{p.d=1;p.f=stands()?1:0;did('roof');p.x=Math.max(48,Math.min(TW-48,p.x));o.roof.splice(i,1);o.roof.push(p)}ui.draw();ui.say('')}}}),
-    ...Object.entries(PL).filter(([k])=>GOOD[k]||!o.roof.some(p=>p.k===k)).map(([k,[x,y]])=>({k,x:x-(GOOD[k]?92:78),y:y-(GOOD[k]?125:125),w:GOOD[k]?184:156,h:135,art:pileS(k,x,y,GOOD[k]?180:k==='vine'?118:150),name:RN[k]})),
+    ...Object.entries(PL).filter(([k])=>GOOD[k]||!o.roof.some(p=>p.k===k)).map(([k,[x,y]])=>({k,x:x-(GOOD[k]?86:71),y:y-125,w:GOOD[k]?172:142,h:135,art:pileS(k,x,y,GOOD[k]?162:k==='vine'?104:130),name:RN[k]})),
     {k:'eye',x:735,y:690,w:140,h:140,art:eyeS(805,758,1,1),name:EYE[1],still:1,dot:0,tap:ui=>{A.tick();ui.done(pack('front'))}},
-    {k:'phone',x:640,y:690,w:110,h:140,art:phoneS(692,820),name:'My phone. I take a photo for my Rabbi',still:1,tap:ui=>{A.tone(1400,.05,.1);A.tick();ui.done(pack('photo'))}}],
+    {k:'phone',x:745,y:860,w:120,h:130,art:phoneS(805,980),name:'My phone. I take a photo for my Rabbi',still:1,tap:ui=>{A.tone(1400,.05,.1);A.tick();ui.done(pack('photo'))}}],
    places:k=>k[0]==='p'&&+k[1]>=0?{top:[T0[0]-20,T0[1]-20,TW+40,TH+40,'The roof'],off:[20,660,860,340,'The grass']}:{top:[T0[0]-40,T0[1]-40,TW+80,TH+80,'The roof']},
    front:over,
    drop:(k,p,ui)=>{const sv=$('#shul svg');let at=null;if(pt0&&Date.now()-pt0[2]<400&&sv){const z=new DOMPoint(pt0[0],pt0[1]).matrixTransform(sv.getScreenCTM().inverse()),x=z.x-T0[0],y=z.y-T0[1];if(x>-40&&x<TW+40&&y>-40&&y<TH+40)at=[Math.round(Math.max(0,Math.min(TW,x))),Math.round(Math.max(0,Math.min(TH,y)))]}
@@ -415,8 +413,9 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
   let c='We sing all of Hallel, every day of Sukkot. The lulavim move at two of these lines.',s='Which two?';
   while(got.length<2){q=await pickOne(c,s,[]);if(gone())return;s='';if(q==='hatz'){A.no();helped('suk');wrongCap();c='Not at that one. We sing it standing still.';continue}got.push(q);for(let i=0;i<3;i++)A.noise(2600,.16,.06,i*.22,.7);A.tone(q==='hodu'?392:523,.8,.06,0,'triangle');hal(got);wave();c=got.length<2?(have?'I wave, and so does everyone round me.':'All round me the lulavim move.'):''}
   A.good(3);say(have?'I wave there too.':'And there.');await pause(1700);if(gone())return}
- if(o.lent){await next(0,()=>boxed(1000,1500,floor5(0,0)+SCREEN()+manS('fw1',420,1330,400)+`<g transform="translate(742 1216) rotate(14)">${pic('lv_b',-26,-170,52,160)}</g>`+manS('w_shab_pl_back',680,1400,410)+thingS('give','The woman beside me',330,930,180,400),[150,800,700,680]));if(gone())return;
-  await pickOne('Hallel is over, and I give her set back.','',[]);if(gone())return;A.cloth();boxed(1000,1500,floor5(0,0)+SCREEN()+manS('fw1',420,1330,400)+`<g transform="translate(452 1196) rotate(10)">${pic('lv_b',-26,-170,52,160)}</g>`+manS('w_shab_pl_back',680,1400,410),[150,800,700,680]);say('“Thank you,” I say.');await pause(1800);if(gone())return}
+ if(o.lent){const two=mine=>floor5(0,0)+SIDE5()+MECH5()+WOM5().slice(0,7).map(([n,x,y,h])=>manS(n,x,y,h)).join('')+manS('fw1',-400,830,202)+`<g transform="translate(${mine?-212:-372} ${mine?760:752}) rotate(${mine?14:10})">${pic('lv_b',-13,-84,26,84)}</g>`+manS('w_shab_pl_back',-245,850,206);
+  await next(0,()=>boxed(1000,1000,two(1)+thingS('give','The woman beside me',-460,620,110,215),[-560,470,500,420]));if(gone())return;
+  await pickOne('Hallel is over, and I give her set back.','',[]);if(gone())return;A.cloth();boxed(1000,1000,two(0),[-560,470,500,420]);say('“Thank you,” I say.');await pause(1800);if(gone())return}
 
 /* ---- lunch on one of the middle days. There's no Kiddush, so Leishev comes after Hamotzi and before I eat (3:5).
     Women aren't obliged to eat in the sukkah. When they do it's a mitzvah, and Ashkenazi women say Leishev (3:1, ph.yhb.org.il/en/13-03-01).

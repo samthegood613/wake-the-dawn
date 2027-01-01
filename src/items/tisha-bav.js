@@ -105,23 +105,22 @@ function tishaBav(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
   lampS=(x,on)=>`<path d="M${x} -400V52" stroke="#5a4220" stroke-width="4"/>${on?`<circle cx="${x}" cy="84" r="86" fill="#ffd98a" opacity=".38"/>`:''}<path d="M${x-26} 74Q${x} 34 ${x+26} 74z" fill="#b08a3e" stroke="#3a2417" stroke-width="3"/><path d="M${x-22} 74H${x+22}Q${x+16} 104 ${x} 106Q${x-16} 104 ${x-22} 74z" fill="${on?'#fff3c4':'#5f5a5c'}" stroke="#3a2417" stroke-width="3"/>`,
   doorsS='<path d="M440 56H560V207H440z" fill="#8a5a33" stroke="#3a2417" stroke-width="3"/><path d="M500 56V207M452 70h36v56h-36zM512 70h36v56h-36zM452 138h36v56h-36zM512 138h36v56h-36z" fill="none" stroke="#3a2417" stroke-width="3"/><path d="M493 128v12M507 128v12" stroke="#d9b25f" stroke-width="5" stroke-linecap="round"/>',
   kidChair=(x,y)=>`<ellipse cx="${x}" cy="${y+2}" rx="38" ry="7" fill="#0a0f2a" opacity=".4"/><path d="M${x-26} ${y}V${y-36}M${x+26} ${y}V${y-36}M${x-26} ${y-36}V${y-84}M${x+26} ${y-36}V${y-84}" stroke="#3a2417" stroke-width="9" stroke-linecap="round"/><path d="M${x-26} ${y}V${y-36}M${x+26} ${y}V${y-36}M${x-26} ${y-36}V${y-84}M${x+26} ${y-36}V${y-84}" stroke="#c98a42" stroke-width="5" stroke-linecap="round"/><path d="M${x-32} ${y-44}H${x+32}V${y-32}H${x-32}zM${x-28} ${y-82}H${x+28}V${y-68}H${x-28}z" fill="#c98a42" stroke="#3a2417" stroke-width="3"/>`,
-  /* the men sit on the floor round the bimah, on cushions or on nothing, with a light here and there */
-  men5=()=>[[250,420,1,'e'],[360,372,0,'m'],[640,380,1,'e'],[752,430,0,'m'],[182,560,0,'m'],[318,566,1,'e'],[690,572,0,'e'],[826,566,1,'m'],[240,720,1,'e'],[660,722,1,'m'],[800,726,0,'e'],[392,690,0,'e']].map(([x,y,c,n],i)=>sit(n,x,y,112+(y-370)*.11,1,c,`style="filter:${['none','grayscale(.5) brightness(.8)','saturate(.45) brightness(1.06)','grayscale(.8)','sepia(.5) brightness(.85)'][i%5]}"`)).join('')+candle(500,436)+candle(300,690),
-  night=(bare,x='',lamps=[])=>(IMG.tbn?pic('tbn',0,0,1000,1000):floor5(1,0))+(bare?doorsS:'')+LAMP.map(([a,k])=>lampS(a,lamps.includes(k))).join('')+x,
-  MX=W?400:520,MY=W?1240:880;
+  night=(bare,x='',lamps=[])=>floor5(1,0)+SIDE5(1)+MECH5(1)+(bare?doorsS:'')+LAMP.map(([a,k])=>lampS(a,lamps.includes(k))).join('')+x;
  {const on=new Set(['l1','l2','l4']);await next(1130);if(gone())return;
-  const sky=()=>night(0,W?SCREEN():'',[...on,'l3'])+dim(.42-on.size*.13);
+  const sky=()=>night(0,'',[...on,'l3'])+dim(.42-on.size*.13);
   await byHand({W:1000,H:1000,box:[150,20,700,560],say:'I’m early, and the gabbai asks me to turn down the lights.',sub:'He leaves one on, so that people can find their way.',back:sky,things:()=>[...on].map(k=>({k,x:LAMP.find(a=>a[1]===k)[0]-50,y:30,w:100,h:110,name:'A lamp',dot:[LAMP.find(a=>a[1]===k)[0],88],tap:ui=>{on.delete(k);low1(200+on.size*30,1.4);ui.draw();if(!on.size){ui.say('');ui.wait(900).then(()=>ui.done('dim'))}}}))});if(gone())return;
   if(!W){boxed(1000,1000,night(0,thingS('cur','The curtain of the ark',436,50,128,160),['l3'])+dim(.3),[250,20,500,460]);await pickOne('The curtain comes off the ark for tonight.','I take it down.',[]);if(gone())return;A.cloth();
    boxed(1000,1000,night(1,manS('m_stand',600,420,190),['l3'])+dim(.36),[250,20,500,460]);say('The doors are bare.');await pause(2200);if(gone())return}}
  /* a low seat (10:13) */
- const shul5=(me,x='',bx)=>boxed(1000,W?1500:1000,night(1,men5()+(W?SCREEN()+sit('n',700,1230,215,1,1)+sit('w',860,1330,215,1,0,'style="filter:saturate(.4) brightness(.85)"')+sit('n',170,1330,215,1,0,'style="filter:grayscale(.7)"'):'')+me,['l3'])+dim(.46)+x,bx||(W?[90,690,820,830]:[130,330,740,610])),
-  seatMe=()=>o.seat==='chair'?kidChair(MX,MY)+sit(ME,MX,MY-16,W?205:160,1):sit(ME,MX,MY,W?215:165,1,o.seat==='cushion');
+ /* Painter's shul on this night (tbn, 1024 wide): women on the left and men on the right of the mechitza, low and facing the bare ark. I sit in front, on my own side */
+ const MX=W?225:755,MY=1800,big=(x,y,z,a)=>`<g transform="translate(${x} ${y}) scale(${z}) translate(${-x} ${-y})">${a}</g>`,
+  shul5=(me,x='',bx)=>boxed(1024,1866,pic('tbn',0,0,1024,1866)+me+x,bx||[W?0:500,1180,W?470:524,686],1),
+  seatMe=()=>o.seat==='chair'?big(MX,MY,2.5,kidChair(MX,MY))+sit(ME,MX,MY-50,330,1):sit(ME,MX,MY,340,1,o.seat==='cushion');
  await next(1140);if(gone())return;
- {const Y=MY,spots=[['chair','A child’s chair',MX-95],has('cushion')?['cushion','My cushion',MX+35]:['floor','The bare floor',MX+35]];
-  shul5('',(W?'<path d="M-400 1440H1400V1480H-400z" fill="#5a3a2a" stroke="#2a1a14" stroke-width="4"/><path d="M-400 1480H1400V1700H-400z" fill="#6b4632"/>':'')+thingS('pew','The pews',W?420:400,W?1400:888,200,100)+spots.map(([k,n,x])=>thingS(k,n,x-60,Y-105,120,120,k==='chair'?kidChair(x,Y):k==='cushion'?cush(x,Y,110):'',[x,Y-40])).join(''));
+ {const Y=MY-20,spots=[['chair','A child’s chair',MX-130],has('cushion')?['cushion','My cushion',MX+10]:['floor','The bare floor',MX+10]];
+  shul5('',thingS('pew','A pew by the wall',MX+90,Y-170,150,190,`<svg x="${MX+100}" y="${Y-150}" width="140" height="150" viewBox="0 0 74 69" preserveAspectRatio="none">${pic('pewb',0,0,318,69,'style="filter:brightness(.55)"')}</svg>`)+spots.map(([k,n,x])=>thingS(k,n,x-68,Y-150,136,170,k==='chair'?big(x,Y,1.9,kidChair(x,Y)):k==='cushion'?cush(x,Y,140):'',[x,Y-60])).join(''));
   q=await tapFor('av',W?'The curtain is off the ark, and the doors are bare. Everyone is sitting low.':'Everyone is sitting low: on cushions, on children’s chairs, on the floor.','Where do I sit?',['chair','cushion','floor'],{pew:'Not up on the bench tonight. We sit low.'});if(gone())return;o.seat=q}
- A.cloth();shul5(seatMe(),'',W?[90,1000,820,360]:[200,560,640,350]);
+ A.cloth();shul5(seatMe(),'',[W?0:500,1330,W?470:524,520]);
  /* no greetings (10:11). These are words, so they're buttons */
  {const PK=[['bright','“Hi! Good, thanks, and you?”'],['soft','“Hello,” quietly, with a nod'],['none','I look away and say nothing']];
   await until('av',`${pal} comes in late and leans over. “Hi! How are you?”`,'',PK,'soft',{bright:'Today we don’t greet each other. If someone greets me, I answer softly.',none:`${pal} meant it kindly. If someone greets me, I answer softly.`});if(gone())return;
