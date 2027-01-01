@@ -4,6 +4,8 @@
    The words are from the Metsudah Machzor, Ashkenaz, the Mishnah (Yoma 8:9) and Yonah, all on Sefaria.
    The meal before the fast and the food after it are the shared meal (meal.js), played. Yamim Nora'im 7:20: after the fast I don't eat or drink
    until I've heard Havdalah over wine. The game says only "I don't eat" (Shabbat 8:8 lets water be drunk before Havdalah).
+   Sam, 1 January 2027: "A drink first", and then the rusk and the apple. Berakhot 9:8: the order of brachot is for food that I want now, so the drink I want first has
+   Shehakol first; then Mezonot on the rusk and Ha'etz on the apple. 10:2 Al Hamichyah for the rusk; 10:4 one Borei Nefashot for the apple and the water; 10:10 a glass is enough for it.
    Havdalah is played in shul, 7:20: the wine, the flame and Hamavdil, with no verses before it and no spices, over a flame that burned all through Yom Kippur.
    The words and my hands are those of shabbat-day.js; the floor and the bimah are those of simchat-torah.js.
    Slippers fit both Sam's book (no leather) and Peninei Halacha 9:5 (nothing I'd wear outdoors all year). There's no hunger, no counting and no music here */
@@ -92,9 +94,9 @@ function kippur(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='w
   await heard('The Rabbi, over the flame.',SAY.hav2.ph);if(gone())return;hv();
   await mTap(gone,'kip','',['cup'],{x:'Hamavdil comes last, over the cup.'});if(gone())return;cap('','');
   await heard('The Rabbi says Hamavdil.',SAY.hav3.ph,2);if(gone())return;A.good(3)}
- /* and then food, with its brachot before and after */
- {let r;await fade(1200,()=>{r=meal({at:'home',food:['rusk','apple'],teach:1,k:'kip'})});if(gone())return;r=await r;if(gone()||!r||r.left)return}
- yearEnd('After Yom Kippur',[`I told ${pal} what I was sorry for, and I listened to ${them}.`,'I heard Kol Nidrei, Yonah and Ne’ilah, and the last shofar.','I answered Amen to Havdalah, and then I ate.'],'Go back to the day before',kippur)})()}
+ /* a drink, and then food, with their brachot before and after */
+ {let r;await fade(1200,()=>{r=meal({at:'home',drink:'water',thirst:'I’m home. Before I eat, I have a drink.',food:['rusk','apple'],teach:1,k:'kip'})});if(gone())return;r=await r;if(gone()||!r||r.left)return}
+ yearEnd('After Yom Kippur',[`I told ${pal} what I was sorry for, and I listened to ${them}.`,'I heard Kol Nidrei, Yonah and Ne’ilah, and the last shofar.','I answered Amen to Havdalah. Then I had a drink, and ate.'],'Go back to the day before',kippur)})()}
 /* Yizkor. Sam: it's said on Yom Kippur, the second day of Shavuot, Shemini Atzeret and the last day of Pesach. In his community those whose parents
    are both living step outside. None of the prayer's words are here. to(t,fn) fades to a new picture; back puts me inside again */
 async function yizkor(k,to,gone,back){

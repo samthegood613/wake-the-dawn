@@ -46,7 +46,7 @@ def run(b,who,W,H):
     T.tap('candle');pg.wait_for_function("document.querySelector('#cap').innerText.includes('fingers')");snap('hav_hands');t=T.say('hav_flame');ok('ha’esh' in t and 'vesamim' not in t,'the flame: '+t)
     T.tap('candle');ok('Hamavdil comes last' in cap(),'candle again: '+cap())
     T.tap('cup');t=T.say('hav_mavdil');ok('bein kodesh lechol' in t,'Hamavdil: '+t)
-    t=T.meal(dict(food=['rusk','apple']),who,'after');ok('Hamichyah' in T.said[-2] and 'Nefashot' in T.said[-1],'after the food: '+str(T.said[-2:]))
+    T.tap('water','drink_first');T.say();ok('hehakol' in T.said[-1],'a drink first: '+T.said[-1]);t=T.meal(dict(food=['rusk','apple']),who,'after');ok('Hamichyah' in T.said[-2] and 'Nefashot' in T.said[-1],'after the food: '+str(T.said[-2:]))
     pg.wait_for_selector('#panel [data-b]');sh('end');pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome');E=[]
