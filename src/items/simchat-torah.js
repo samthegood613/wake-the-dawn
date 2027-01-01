@@ -24,9 +24,10 @@ const childS=(x,y,h,c,hair,kp,up)=>`<g transform="translate(${x} ${y}) scale(${h
 const willowS=n=>`<g stroke-linecap="round">${[-26,0,24].map(d=>`<path d="M0 0Q${d*.5} -110 ${d*1.9} -230" stroke="#9b4a3a" stroke-width="7" fill="none"/>`).join('')}${[...Array(n)].map((_,i)=>{const s=i%3-1,t=.3+((i*7)%18)/26,x=[-26,0,24][i%3]*t*t*1.6,y=-230*t,r=(i%2?1:-1)*(35+i%4*9)+s*8;return`<path transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${r})" d="M0 0Q11 -30 0 -68Q-11 -30 0 0z" fill="${i%2?'#6f9a46':'#86ae55'}" stroke="#3d5a26" stroke-width="2"/>`}).join('')}<path d="M-12 -8H12" stroke="#c9a66b" stroke-width="12"/></g>`;
 
 /* ---- shared by these three chapters: this one, sukkot.js and tisha-bav.js ---- */
-/* a picture with one part of it (box) kept between the words and the buttons. It doesn't jump when the words change */
-const boxed=(W0,H0,inner,box)=>{easel(W0,H0,W0/2,inner);const sv=$('#shul svg');Z=[0,0,0];let top=0;
- shulFit=()=>{if(!sv.isConnected)return;const c=$('#cap').getBoundingClientRect(),d=$('#panel'),ph=d.innerHTML?d.offsetHeight:0,t=$('#cap').innerText&&c.height?c.bottom+6:62;top=Math.max(top,Math.min(t,vh*.26));const a=Math.max(top,t),b=ph?vh-(parseFloat(getComputedStyle(d).bottom)||88)-ph-6:vh-88,[x,y,w,h]=box,s=Math.max(.1,Math.min(vw/w,(b-a)/h,2.4));
+/* a picture with one part of it (box) kept between the words and the buttons. It doesn't jump when the words change.
+   least: how much of the width it always fills, even if the words and the buttons cover some of it */
+const boxed=(W0,H0,inner,box,least=0)=>{easel(W0,H0,W0/2,inner);const sv=$('#shul svg');Z=[0,0,0];let top=0;
+ shulFit=()=>{if(!sv.isConnected)return;const c=$('#cap').getBoundingClientRect(),d=$('#panel'),ph=d.innerHTML?d.offsetHeight:0,t=$('#cap').innerText&&c.height?c.bottom+6:62;top=Math.max(top,Math.min(t,vh*.26));const a=Math.max(top,t),b=ph?vh-(parseFloat(getComputedStyle(d).bottom)||88)-ph-6:vh-88,[x,y,w,h]=box,s=Math.max(.1,vw/w*least,Math.min(vw/w,(b-a)/h,2.4));
   sv.style.cssText=`width:${W0*s}px;height:${H0*s}px;left:${vw/2-(x+w/2)*s}px;top:${(a+b)/2-(y+h/2)*s}px;overflow:visible`};shulFit();$('#clk').textContent=clock()};
 /* a thing in the picture, drawn, with a place to tap over it. dot: where the white spot is, or 0 */
 const thingS=(g,name,x,y,w,h,art='',dot=[x+w/2,y+h/2])=>`<g class="tp" data-g="${g}" tabindex="0" role="button" aria-label="${name}">${art}<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#0000"/>${dot?`<circle cx="${dot[0]}" cy="${dot[1]}" r="9" fill="#fff" stroke="#ffffff66" stroke-width="8" pointer-events="none"/>`:''}</g>`;
