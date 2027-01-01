@@ -1,5 +1,6 @@
 import sys,os,shutil
 from taps import make
+from door_map import door_map,go,AT,END
 from playwright.sync_api import sync_playwright
 def run(p,who,W,H):
     b=p.chromium.launch(executable_path=shutil.which("google-chrome") or shutil.which("chromium"));pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=1);pg.set_default_timeout(12000);E=[];pg.on('pageerror',lambda e:E.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort())
@@ -14,9 +15,9 @@ def run(p,who,W,H):
         pg.evaluate("""([w,d,x,l])=>localStorage.setItem('dawn_save5',JSON.stringify({who:w,day:d,cup:false,f:{modeh:1,washed:1,netilat:1,wc:1,rinsed:1,asher:1,kippah:1,corners:1,tz:1,dressed:1,shoes:1,boker:1,torah:1,davened:1,made:1,chat:{},...x},x:1700,pose:'up',log:l,help:[],got:[],L:1,t:480}))""",[who,day,f,log]);pg.reload();pg.wait_for_timeout(900);pg.click('#who [data-go]');pg.wait_for_timeout(700)
     def messages():
         if not pg.query_selector('.hs[data-h=door]'):pg.locator('.hs[data-h=x_living2],.hs[data-h=x_living]').first.dispatch_event('click');pg.wait_for_selector('.hs[data-h=door]',state='attached');pg.wait_for_timeout(1200)
-        pg.locator('.hs[data-h=door]').dispatch_event('click');pg.wait_for_selector('#panel [data-a]');pg.wait_for_timeout(300)
-        if pg.query_selector('[data-ph]'):pg.click('[data-ph]')
-        else:pg.click('#panel [data-b]');pg.wait_for_timeout(300);pg.locator('#phb').dispatch_event('click')   # a Tuesday lived before brings no new messages, so I take my phone out myself
+        door_map(pg)
+        ph='message' in pg.text_content('#shul');go(pg,'home')
+        if not ph:pg.wait_for_timeout(600);pg.locator('#phb').dispatch_event('click')   # a Tuesday lived before brings no new messages, so I take my phone out myself
         pg.click('[data-ms]')
     # not before the meeting
     begin(2);messages()
@@ -50,7 +51,7 @@ def run(p,who,W,H):
     def rev(k,t):
         d=pg.evaluate("JSON.parse(localStorage.dawn_p_save5||localStorage.dawn_save5)")
         begin(2,{**d['f'],'ate':1,'siddur':0,'mz':1,'ask':{'gossip':[2],'leah':[2],'supper':[1]}},d['log']);pg.locator('.hs[data-h=door]').count() or (pg.locator('.hs[data-h=x_living2],.hs[data-h=x_living]').first.dispatch_event('click'),pg.wait_for_selector('.hs[data-h=door]',state='attached'),pg.wait_for_timeout(1200))
-        pg.wait_for_selector('.hs[data-h=door]',state='attached');pg.wait_for_timeout(1200);pg.locator('.hs[data-h=door]').dispatch_event('click');pg.wait_for_selector('#panel [data-a]');pg.wait_for_timeout(300);pg.click('#panel [data-a]');pg.wait_for_selector('#panel [data-g=note]');x=pg.inner_text('#panel')
+        pg.wait_for_selector('.hs[data-h=door]',state='attached');pg.wait_for_timeout(1200);door_map(pg);pg.click(END);pg.wait_for_selector('#panel [data-g=note]');x=pg.inner_text('#panel')
         if t not in x:E.append(f'{k} review: {x}')
         pg.locator('#panel p',has_text=t).scroll_into_view_if_needed();sh(k+'_review')
     # 1: put it off, then look at each of the three and change my mind, ask the Rabbi, then the sealed meal, with a wrong fish and salad first

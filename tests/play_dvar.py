@@ -1,5 +1,6 @@
 import sys,os
 from taps import make
+from door_map import door_map,go,AT,END
 from playwright.sync_api import sync_playwright
 # I pour the tea and say Shehakol, pick up the books I've learnt from, show what each one says with my hands, and finish my tea: python3 tests/play_dvar.py m,390,780 w,320,568
 T=['mez','kel','order','rav','say','bless','thanks']
@@ -13,7 +14,7 @@ def run(p,who,W,H):
         if pg.inner_text('#panel').strip() and (o[1]>o[2]-76 or o[0]<o[4] or o[3]>2):E.append(k+' does not fit '+str(o))
     def begin(ls):
         pg.evaluate("([w,l])=>{localStorage.setItem('dawn_learnt_'+w,JSON.stringify(l));localStorage.setItem('dawn_mz_'+w,'1');localStorage.setItem('dawn_save5',JSON.stringify({who:w,day:2,cup:false,f:{modeh:1,washed:1,netilat:1,wc:1,rinsed:1,asher:1,kippah:1,corners:1,tz:1,dressed:1,shoes:1,boker:1,torah:1,davened:1,made:1,mz0:1,chat:{friend:0}},x:2200,pose:'up',log:{},help:[],got:[],L:1,t:480}))}",[who,ls]);pg.reload();pg.wait_for_timeout(800);pg.click('#who [data-go]');pg.wait_for_timeout(500)
-    def door():pg.locator('.hs[data-h=door]').dispatch_event('click');pg.wait_for_selector('#panel [data-ms2=dvar]')
+    def door():door_map(pg);sh('doormap')
     v=lambda k:(pg.wait_for_selector(f'#panel [data-v="{k}"]'),pg.click(f'#panel [data-v="{k}"]'),pg.wait_for_timeout(200))
     cap=lambda:pg.inner_text('#cap')
     K=make(pg,E,sh)
@@ -25,9 +26,8 @@ def run(p,who,W,H):
         t=pg.evaluate("g=>{const s=document.querySelector('#shul svg').getScreenCTM(),b=window.__sp&&window.__sp[g];return b?[s.a*b[0]+s.e,s.d*b[1]+s.f]:null}",g)
         pg.mouse.move(*t,steps=6);pg.mouse.up();pg.wait_for_timeout(260)
     SP={'m':lambda x,y:[310+x*.97,668+y*.97],'w':lambda x,y:[138+x*1.03,800+y*1.03]}[who]
-    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();begin([]);door();pg.click('#panel [data-ms2=dvar]');pg.wait_for_selector('#panel [data-a]');sh('nothing');pg.click('#panel [data-a]');pg.wait_for_selector('#panel .case',timeout=15000)
-    begin(T);pg.evaluate("s=>{window.__sp=s}",{'in':SP(300,255),'me':SP(300,255),'good':SP(400,190),'sink':SP(450,210)});door();pg.click('#panel [data-ms2=dvar]')
-    if who=='w':pg.wait_for_selector('#shul [data-g=to]',timeout=20000);pg.wait_for_timeout(300);pg.eval_on_selector('#shul [data-g=to]','e=>e.dispatchEvent(new MouseEvent("click"))')
+    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();begin([]);door();go(pg,'home' if who=='m' else 'noa');pg.wait_for_selector('#panel [data-a]');sh('nothing');pg.click('#panel [data-a]');pg.wait_for_selector('#panel .case',timeout=15000)
+    begin(T);pg.evaluate("s=>{window.__sp=s}",{'in':SP(300,255),'me':SP(300,255),'good':SP(400,190),'sink':SP(450,210)});door();go(pg,'home' if who=='m' else 'noa')
     if who=='m':K.tap('kettle','ezra');K.tap('in0');K.tap('mug1');pg.wait_for_timeout(1300)
     else:pg.wait_for_selector('#panel [data-v=ok]');sh('noa');v('ok');pg.wait_for_timeout(700);sh('pour')
     K.tap('cup','tea');K.say('Shehakol','shehakol');pal='Ezra:' if who=='m' else 'Noa:'
@@ -44,9 +44,9 @@ def run(p,who,W,H):
             if why and (why not in cap() or not pg.query_selector('#cap.no, .no#cap, #cap .no')):E.append(f'{k}: no reason for {a}: {cap()}')
         sh('did_'+k);v(str(i%2))
     K.go();pg.wait_for_selector('#panel [data-v=ok]');sh('bye');v('ok');pg.wait_for_function("document.querySelector('#cap').innerText.includes('home')");sh('home')
-    pg.locator('.hs[data-h=door]').dispatch_event('click');pg.wait_for_selector('#panel [data-a]');pg.wait_for_timeout(200)
-    if pg.query_selector('#panel [data-ms2=dvar]'):E.append('asked twice')
-    pg.click('#panel [data-a]');pg.wait_for_selector('#panel [data-g]')
+    door_map(pg)
+    if any(q in pg.text_content('#shul') for q in('tea with Ezra','a dvar Torah')):E.append('asked twice')
+    pg.click(END);pg.wait_for_selector('#panel [data-g]')
     if 'sharing a dvar Torah' not in pg.inner_text('#panel'):E.append('not in the review')
     print(f'd_{who}{W}','ERRORS',E);b.close()
 with sync_playwright() as p:

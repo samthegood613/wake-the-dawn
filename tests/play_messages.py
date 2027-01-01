@@ -1,4 +1,5 @@
 import sys,os,json
+from door_map import door_map,go,AT,END
 from playwright.sync_api import sync_playwright
 # each conversation on the phone has one home: python3 tests/play_messages.py m,390,780 w,320,568
 # From the chapter page: ten chapters, one after another. A conversation may wait only in its home chapter, and nowhere else is there
@@ -65,7 +66,7 @@ def run(b,who,W,H):
     def end():
         pg.click("#panel [data-x]")
         if not pg.query_selector('.hs[data-h=door]'):pg.locator('.hs[data-h=x_living2],.hs[data-h=x_living]').first.dispatch_event('click');pg.wait_for_selector('.hs[data-h=door]',state='attached');pg.wait_for_timeout(1200)
-        pg.locator('.hs[data-h=door]').dispatch_event('click');pg.wait_for_selector('#panel [data-a]');pg.wait_for_timeout(300);pg.click('#panel [data-a]');pg.wait_for_selector('#panel [data-g]');pg.wait_for_timeout(300)
+        door_map(pg);pg.click(END);pg.wait_for_selector('#panel [data-g]');pg.wait_for_timeout(300)
     def quiet(m,keys):
         o=look();print('  ',m,json.dumps(o,ensure_ascii=False)[:300]);ok(o['wait']==[],f'{m}: waiting again {o["wait"]}');ok(o['unread']==0 and not o['em'] and not o['nt'],f'{m}: announced again {o["unread"]} {o["em"]} {o["nt"]}')
         ok(not any(r[1] for r in o['rows'] if r[0] in ASK),f'{m}: new again {o["rows"]}');ok(all(k in [r[0] for r in o['rows']] for k in keys),f'{m}: not there to read {o["rows"]}');return o

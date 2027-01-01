@@ -1,5 +1,6 @@
 import sys,os
 from kaddish_steps import kaddish
+from door_map import door_map,go,AT,END
 from playwright.sync_api import sync_playwright
 from tef import put_on,take_off
 # plays what Sam's testers asked for: the phone, all the breakfast foods, Noa's door, the car, the yad, and looking round the shul.
@@ -56,7 +57,7 @@ def run(b,who,w,h):
     def big(k):  # each thing is big enough for a finger, and clear of the badge
         for r in pg.evaluate("()=>[...document.querySelectorAll('#shul .tp rect')].map(e=>{const r=e.getBoundingClientRect();return[e.parentNode.dataset.g,Math.round(Math.min(r.right,innerWidth)-Math.max(r.left,0)),Math.round(r.height)]})"):ok(min(r[1:])>=40,f'{k}: too small to tap {r}')
         ok(pg.evaluate("()=>innerHeight-document.querySelector('#panel').getBoundingClientRect().bottom")>=80,k+': the buttons reach the badge')
-    pg.locator('.hs[data-h=door]').dispatch_event('click');pg.wait_for_selector('#panel [data-vs]');sh('door');pg.click('#panel [data-vs]');g('to');pg.wait_for_selector('#shul [data-g=ark]',timeout=20000);sh('visit');big('visit');ok(dots()==['ark','lamp','loose','mec','seat'],'dots: '+str(dots()));ok('Leave' in pan(),'no way to leave: '+pan())
+    door_map(pg);sh('door');go(pg,'shul');pg.wait_for_selector('#shul [data-g=ark]',timeout=20000);sh('visit');big('visit');ok(dots()==['ark','lamp','loose','mec','seat'],'dots: '+str(dots()));ok('Leave' in pan(),'no way to leave: '+pan())
     for q in('seat','mec','lamp'):g(q);pg.wait_for_selector('#panel [data-v=b]');sh('v_'+q);v('b');pg.wait_for_timeout(250)
     ok(dots()==['ark','loose'],'tapped things still glow: '+str(dots()));ok(pg.locator('#shul .tp').count()==5,'a tapped thing has gone');ok(not cap().strip(),'words about looking: '+cap());ok(not any(q in cap()+pan() for q in'0123456789'),'something is counted: '+cap())
     v('case')

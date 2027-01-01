@@ -7,6 +7,7 @@ Then I try to pin up the painter's card without a word, hear why not, and tell A
 Prints ERRORS [] if all is well"""
 import sys,os,shutil
 from taps import make
+from door_map import door_map,go,AT,END
 from playwright.sync_api import sync_playwright
 def run(p,who,W,H):
     b=p.chromium.launch(executable_path=shutil.which("google-chrome") or shutil.which("chromium"));pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=1);pg.set_default_timeout(12000);E=[];pg.on('pageerror',lambda e:E.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort())
@@ -26,9 +27,12 @@ def run(p,who,W,H):
         pg.mouse.move(x,y);pg.mouse.down();pg.mouse.move((x+r[0])/2,(y+r[1])/2,steps=5);pg.mouse.move(r[0],r[1],steps=5);pg.mouse.up();pg.wait_for_timeout(350)
     def begin(f):
         pg.evaluate("""([w,x])=>localStorage.setItem('dawn_save5',JSON.stringify({who:w,day:2,cup:false,f:{modeh:1,washed:1,netilat:1,wc:1,rinsed:1,asher:1,kippah:1,corners:1,tz:1,dressed:1,shoes:1,boker:1,torah:1,made:1,ph:1,chat:{shul:0,mom:0,friend:0,pal:0},...x},x:1700,pose:'up',log:{},help:[],got:[],L:.5,t:388}))""",[who,f]);pg.reload();pg.wait_for_timeout(900);click('#who [data-go]');pg.wait_for_timeout(700)
-    def door():
+    def early():  # before davening the door still asks
         if not pg.query_selector('.hs[data-h=door]'):pg.locator('.hs[data-h=x_living2],.hs[data-h=x_living]').first.dispatch_event('click');pg.wait_for_selector('.hs[data-h=door]',state='attached');pg.wait_for_timeout(1200)
         pg.locator('.hs[data-h=door]').dispatch_event('click');pg.wait_for_selector('#panel [data-a]');pg.wait_for_timeout(300)
+    def door():
+        if not pg.query_selector('.hs[data-h=door]'):pg.locator('.hs[data-h=x_living2],.hs[data-h=x_living]').first.dispatch_event('click');pg.wait_for_selector('.hs[data-h=door]',state='attached');pg.wait_for_timeout(1200)
+        door_map(pg)
     def seen(k):
         r=pg.evaluate("()=>{const r=document.querySelector('#shul .tp[data-g=to]').getBoundingClientRect(),c=document.querySelector('#cap').getBoundingClientRect(),p=document.querySelector('#panel').getBoundingClientRect();return [r.top+r.height/2,c.bottom,p.top]}")
         if not r[1]<r[0]<r[2]:E.append(k+' out of sight '+str(r))
@@ -72,17 +76,17 @@ def run(p,who,W,H):
     ok(not pg.is_visible('#nxt.on'),'the note is still there')
     if m:
         # out of the door, and to shul
-        door();click('#panel [data-c]');pg.wait_for_selector('#panel [data-g2]',timeout=30000);pg.wait_for_timeout(500);sh('street');click('#panel [data-g2]');pg.wait_for_selector('#you',state='attached',timeout=20000);pg.wait_for_timeout(600);sh('shul')
+        early();click('#panel [data-c]');pg.wait_for_selector('#panel [data-g2]',timeout=30000);pg.wait_for_timeout(500);sh('street');click('#panel [data-g2]');pg.wait_for_selector('#you',state='attached',timeout=20000);pg.wait_for_timeout(600);sh('shul')
         pg.evaluate("()=>{const s=JSON.parse(localStorage.dawn_save5);s.f.davened=1;s.t=475;s.x=1700;localStorage.dawn_save5=JSON.stringify(s)}");pg.reload();pg.wait_for_timeout(900);click('#who [data-go]');pg.wait_for_timeout(700)
     else:
         # at home, or in shul: the door asks as it always does
-        door();click('#panel [data-c]');pg.wait_for_selector('#panel [data-b]');ok('Megan' not in pg.inner_text('#panel'),'door: '+pg.inner_text('#panel'));sh('door');click('#panel [data-a]');pg.wait_for_selector('#panel .lines',timeout=20000);sh('daven')
+        early();click('#panel [data-c]');pg.wait_for_selector('#panel [data-b]');ok('Megan' not in pg.inner_text('#panel'),'door: '+pg.inner_text('#panel'));sh('door');click('#panel [data-a]');pg.wait_for_selector('#panel .lines',timeout=20000);sh('daven')
         while pg.query_selector('#panel .lines'):pg.locator('#panel [data-all]' if pg.query_selector('#panel [data-all]') else '#panel [data-n]').first.click();pg.wait_for_timeout(80)
         pg.wait_for_function("document.querySelector('#cap').innerText.includes('davened at home')",timeout=40000);sh('davened')
         pg.locator('.hs[data-h=books]').dispatch_event('click');pg.wait_for_timeout(3500)
     # after davening: the meeting is on my list, and Megan's chat takes me there
     pg.wait_for_timeout(500)
-    door();ok(pg.query_selector('#panel [data-ms2=work]'),'not at the door');click('#panel [data-b]');pg.wait_for_timeout(300)
+    door();ok('the meeting' in pg.text_content('#shul') and pg.query_selector(AT('work')),'not at the door');go(pg,'home');pg.wait_for_timeout(300)
     pg.evaluate("document.querySelector('#phb').click()");pg.wait_for_selector('#panel [data-td]');click('#panel [data-td]');x=pg.inner_text('#panel .app');ok('At work, 8:30' in x,'to do: '+x);sh('todo2')
     click('#panel [data-hm]');click('#panel [data-ms]');sh('list');click('.ln[data-c=work]');pg.wait_for_selector('#panel [data-ms2=work]');sh('go');click('#panel [data-ms2=work]')
     ok(not pg.query_selector('.page'),'sent to the bookshelf first')
@@ -92,7 +96,7 @@ def run(p,who,W,H):
     ok(pg.evaluate(f"localStorage.dawn_worked_{who}")=='1','worked_ not kept')
     pg.evaluate("document.querySelector('#phb').click()");click('#panel [data-ms]');click('.ln[data-c=work]');ok(not pg.query_selector('#panel [data-ms2=work]'),'offered twice');click('#panel [data-x]')
     # the review says what I chose and did
-    door();click('#panel [data-a]');pg.wait_for_selector('#panel [data-g]',timeout=30000);x=pg.inner_text('#panel');ok(('moving the meeting to daven at shul' in x)==m and 'painter' in x,'review: '+x);sh('review')
+    door();click(END);pg.wait_for_selector('#panel [data-g]',timeout=30000);x=pg.inner_text('#panel');ok(('moving the meeting to daven at shul' in x)==m and 'painter' in x,'review: '+x);sh('review')
     # answered only after davening: one reply, which says what I did
     begin({'davened':1} if m else {'davened':1,'home':1});pg.evaluate("document.querySelector('#phb').click()");click('#panel [data-ms]');click('.ln[data-c=work]');pg.wait_for_selector('#panel [data-r]');ok(pg.locator('#panel [data-r]').count()==1,'more than one reply');sh('late')
     reply(0,'8:30 is fine' if m else 'See you then');ok(pg.query_selector('#panel [data-ms2=work]'),'no way to work');sh('late2');click('#panel [data-x]')

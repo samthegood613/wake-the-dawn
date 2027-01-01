@@ -1,4 +1,5 @@
 import sys,os,json
+from door_map import door_map,go,AT,END
 from playwright.sync_api import sync_playwright
 # lost property: find something on the road, put it on the board at shul, hear from its owner and get it back to them.
 # Once on a drive from home (a soft toy) and once on a free afternoon in town (a bunch of keys); then drive past one.
@@ -20,7 +21,7 @@ def run(b,who,W,H):
         k=f'#panel [data-v="{q}"]';pg.wait_for_selector(k);pg.wait_for_timeout(200);pg.click(k);pg.wait_for_timeout(250)
     def tap(k):pg.wait_for_selector(f'#shul .tp[data-g={k}]',state='attached');pg.wait_for_timeout(300);pg.evaluate(f"document.querySelector('#shul .tp[data-g={k}]').dispatchEvent(new MouseEvent('click',{{bubbles:true}}))");pg.wait_for_timeout(250)
     def visit():
-        pg.wait_for_timeout(500);pg.locator('#hot [aria-label="Front door"]').first.dispatch_event('click');pg.click('#panel [data-vs]')
+        pg.wait_for_timeout(500);pg.locator('#hot [aria-label="Front door"]').first.dispatch_event('click');pg.wait_for_selector(END);pg.wait_for_timeout(300);go(pg,'shul')
     def find(k):
         pg.wait_for_selector('#lostroad',state='attached')
         pg.wait_for_function("()=>{const r=document.querySelector('#lostroad circle:last-child');if(!r)return false;const b=r.getBoundingClientRect(),y=(b.top+b.bottom)/2,x=(b.left+b.right)/2;return y>90&&y<innerHeight-90&&x>0&&x<innerWidth}")
@@ -33,10 +34,12 @@ def run(b,who,W,H):
     def message(k,how):
         pg.wait_for_selector('#nxt.on [data-go1]');ok('notice' in pg.inner_text('#nxt'),'note: '+pg.inner_text('#nxt'));sh(k+'_note');ok(state().get('st')=='called','not called');ok(pg.inner_text('#phb').strip()!='','no badge');pg.click('#nxt [data-go1]');pg.wait_for_selector('#panel [data-l]');sh(k+'_message');pg.click(f'#panel [data-l={how}]');pg.wait_for_selector('#rp .bub:not(.typ)');sh(k+'_thanks');ok('hank' in pg.inner_text('#rp'),'no thanks');ok(state().get('st')=='done','not done')
         pg.click('#panel [data-bk]');pg.wait_for_selector('#panel [data-c=lost]');sh(k+'_messages');pg.click('#panel .off1')
+        pg.wait_for_selector('#shul .tp[data-g=it]',state='attached');ok('back' in cap(),'the return: '+cap());sh(k+'_return');tap('it')
+        pg.wait_for_function("document.querySelector('#cap').innerText.includes('Thank you')");sh(k+'_given');pg.wait_for_function("document.querySelector('#cap').innerText.includes('hashavat aveidah')");ok(state().get('ret')==1,'not given back')
     # never by itself in a test
-    begin();pg.evaluate("()=>{LOSTS.chance=1}");visit();pg.wait_for_selector('#shul .tp[data-g=to]');tap('to');pg.wait_for_timeout(1500);ok(not pg.query_selector('#lostroad'),'turned up by itself')
+    begin();pg.evaluate("()=>{LOSTS.chance=1}");visit();pg.wait_for_timeout(1500);ok(not pg.query_selector('#lostroad'),'turned up by itself')
     # a drive from home to shul: the toy
-    begin();ok(pg.evaluate("lostThing('toy')"),'lostThing');visit();pg.wait_for_selector('#shul .tp[data-g=to]');tap('to');find('toy');notice('toy','purse');v('home');message('toy','c')
+    begin();ok(pg.evaluate("lostThing('toy')"),'lostThing');visit();find('toy');notice('toy','purse');v('home');message('toy','c')
     ok(pg.evaluate("lostPick()") is None,'a second one by itself')
     # a free afternoon: the keys, picked up on the way to the shops, waiting in my bag until I go to shul
     begin();rec[0]='dawn_p_lost';pg.evaluate("w=>wander(w)",who);pg.wait_for_function("document.querySelector('#cap').innerText.includes('free afternoon')");pg.evaluate("lostThing('keys')")
@@ -45,7 +48,7 @@ def run(b,who,W,H):
     tap('shul');notice('keys','toy');v('home');pg.wait_for_selector('#panel [data-v=home]');v('home');message('keys','d')
     ok(pg.evaluate("localStorage.getItem('dawn_lost')") is None,'the free afternoon changed the story');rec[0]='dawn_lost'
     # drive past one: nothing is said, and nothing is kept
-    begin();pg.evaluate("lostThing('passport')");visit();pg.wait_for_selector('#shul .tp[data-g=to]');tap('to');pg.wait_for_selector('#lostroad',state='attached');pg.wait_for_selector('#panel [data-v=home]');ok(not pg.query_selector('#lostroad'),'still on the road');ok(state()=={},'kept: '+str(state()));ok('lying' not in cap() and 'bag' not in cap(),'said something: '+cap());ok(not pg.query_selector('#panel [data-v=passport]'),'asked for a notice');sh('passed')
+    begin();pg.evaluate("lostThing('passport')");visit();pg.wait_for_selector('#lostroad',state='attached');pg.wait_for_selector('#panel [data-v=home]');ok(not pg.query_selector('#lostroad'),'still on the road');ok(state()=={},'kept: '+str(state()));ok('lying' not in cap() and 'bag' not in cap(),'said something: '+cap());ok(not pg.query_selector('#panel [data-v=passport]'),'asked for a notice');sh('passed')
     # something still in my bag from another day: a gentle note at home, which takes me to shul
     begin();pg.evaluate("w=>localStorage.setItem('dawn_lost',JSON.stringify({[w]:{k:'glasses',st:'bag',on:'work'}}))",who);pg.wait_for_selector('#nxt.on [data-go1]');ok('notice at shul' in pg.inner_text('#nxt'),'note: '+pg.inner_text('#nxt'));sh('bag_note');pg.click('#nxt [data-go1]');pg.wait_for_selector('#shul .tp[data-g=to]');tap('to');notice('glasses','passport');v('home');message('glasses','c')
     # the walks
