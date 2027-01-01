@@ -40,15 +40,15 @@ const SINCE={
 const tnTab=()=>S.who==='m'&&IMG.ntab_g?'ntab_g':'ntab';
 function noaTable(full,drink,pour){const mug=(x,y,w,i)=>`<g transform="translate(${x} ${y}) scale(${w/150})"><ellipse cx="75" cy="128" rx="92" ry="17" fill="#3a2417" opacity=".28"/>${pic('k_mug',0,0,150,135)}<ellipse cx="55" cy="20" rx="44" ry="8" fill="${drink==='mint'?'#c9b458':'#a8431f'}" opacity=".85"/><g class="stm" style="animation-delay:${-i*.9}s"><path d="M55 -8q-16 -24 0 -46t0 -44M92 -8q-16 -24 0 -46t0 -44" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/></g></g>`;
  view(pour?'npour':'ntab',450,full&&!pour?mug(500,690,92,0)+mug(370,885,128,1):'');lookAt(450,pour?720:640,pour?980:1010)}
-async function teaTime(){let drink='',q1;const my=++run,gone=()=>my!==run,m=mem(),D=S.who==='m';S.t=940;S.day=2;S.L=S.Ls=1;lit(1);
+async function teaTime(){let drink='',sit=0,q1;const my=++run,gone=()=>my!==run,m=mem(),D=S.who==='m';S.t=940;S.day=2;S.L=S.Ls=1;lit(1);
  const N=(n,x,y,h)=>{const[w,H]=META['noa'+n];return `<ellipse cx="${x+h*w/H/2}" cy="${y+h-6}" rx="${h*.17}" ry="${h*.02}" fill="#3a2417" opacity=".28"/>`+pic('noa'+n,x,y,h*w/H,h)},
   mz=(x,y)=>`<g transform="translate(${x} ${y}) rotate(-22)">${pic('mez',-9.5,-52,19,104)}</g>`,
   hall=n=>{view('noadoor',450,`<g id="noa">${N(n,385,640,600)}</g>`+(m.mez?mz(666,630):''));lookAt(450,860,1000)},
   L='stroke="#3a2417" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"',
   clk=()=>$('#clk').textContent=clock(),
   /* her kitchen, keeping one part of the painting (box) between the words and the buttons */
-  scene=(k,inner,box)=>{easel(900,1350,450,`<rect x="-2000" y="-2000" width="5000" height="5000" fill="#b9824c"/>${[1400,1480,1560,1640,1720].map(y=>`<path d="M-900 ${y}h2700" stroke="#8a5a34" stroke-width="5"/>`).join('')}${pic(k,0,0,900,1350)}${inner}`);const sv=$('#shul svg');Z=[0,0,0];
-   shulFit=()=>{sides();const c=$('#cap').getBoundingClientRect(),d=$('#panel'),ph=d.innerHTML?d.offsetHeight:0,t=$('#cap').innerText&&c.height?c.bottom+6:62,b=ph?vh-(parseFloat(getComputedStyle(d).bottom)||88)-ph-6:vh-90,[x,y,w,h]=box,z=Math.max(.1,Math.min((vw-8)/w,(b-t)/h,1.4));
+  /* tall: the same part with the faces in it, used when there is room for it */scene=(k,inner,box,tall)=>{easel(900,1350,450,`<rect x="-2000" y="-2000" width="5000" height="5000" fill="#b9824c"/>${[1400,1480,1560,1640,1720].map(y=>`<path d="M-900 ${y}h2700" stroke="#8a5a34" stroke-width="5"/>`).join('')}${pic(k,0,0,900,1350)}${inner}`);const sv=$('#shul svg');Z=[0,0,0];
+   shulFit=()=>{sides();const c=$('#cap').getBoundingClientRect(),d=$('#panel'),ph=d.innerHTML?d.offsetHeight:0,t=$('#cap').innerText&&c.height?c.bottom+6:62,b=ph?vh-(parseFloat(getComputedStyle(d).bottom)||88)-ph-6:vh-90,[x,y,w,h]=tall&&(b-t)/tall[3]>=(vw-8)/tall[2]*.8?tall:box,z=Math.max(.1,Math.min((vw-8)/w,(b-t)/h,1.4));
     sv.style.cssText=`width:${900*z}px;height:${1350*z}px;left:${vw/2-(x+w/2)*z}px;top:${Math.max((t+b)/2-(y+h/2)*z,ph?-9999:vh-88-1350*z)}px;overflow:visible`};shulFit();clk()},
   words=(x,y,t,sz=34,c='#2a1c22')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${sz}" font-weight="700" fill="${c}" pointer-events="none">${t}</text>`,
 
@@ -81,8 +81,8 @@ async function teaTime(){let drink='',q1;const my=++run,gone=()=>my!==run,m=mem(
   milk=`<g transform="translate(450 1235)" ${L}><ellipse cy="2" rx="50" ry="10" fill="#3a2417" opacity=".25" stroke="none"/><path d="M-32 0q-18 -44 0 -76l-6 -16h60l20 -10l-10 30q18 32 0 72z" fill="#fff"/><path d="M-36 -68q-34 6 -26 32t28 20" fill="none"/></g>`,
   mugs=`<g transform="translate(500 690) scale(.61)">${pic('k_mug',0,0,150,135)}</g><g transform="translate(360 1010) scale(.9)">${pic('k_mug',0,0,150,135)}</g>`,
   /* the two paintings have their tables at different heights, so each thing has its place on each */
-  table=(cheese,clock,poured,extra='')=>{const p=poured&&drink==='roo',[cx,cy]=p?[200,1190]:[250,1075],[kx,ky]=p?[725,1215]:[690,1105];
-   scene(p?'npour':tnTab(),(p?'':covered(215,935,.5))+(poured&&drink==='mint'?mugs:'')+(cheese?cake(cx,cy):'')+(clock?face(kx,ky):'')+extra,p?[90,930,720,330]:[90,830,720,300])},
+  table=(cheese,clock,poured,extra='')=>{const p=poured&&drink==='roo'&&!sit,[cx,cy]=p?[200,1190]:[250,1075],[kx,ky]=p?[725,1215]:[690,1105];
+   scene(p?'npour':tnTab(),(p?'':covered(215,935,.5))+(poured&&!p?mugs:'')+(cheese?cake(cx,cy):'')+(clock?face(kx,ky):'')+extra,p?[90,930,720,330]:[90,830,720,300],p?[60,260,780,1010]:[60,350,780,790])},
   ask=(c,sub,b,right,why)=>until('tea',c,sub,b,right,why);
  easel(1200,800,330,roomPic('living',''));cap('');clk();A.buzz();
  await chatWith('Noa',AV.friend,D?'I’ve found the kettle and my cups! I’m making dough for Shabbat, and Leah and Josh are coming. Will you come too, this afternoon?':'I’ve found the kettle and my cups! I’m making dough for Shabbat. Will you come this afternoon?',[{th:'',o:[['I’d love to','I’ll put the kettle on.'],['Yes please. Shall I bring something?','Only yourself. I’ll put the kettle on.']]}],'Go to Noa');if(gone())return;
@@ -95,7 +95,7 @@ async function teaTime(){let drink='',q1;const my=++run,gone=()=>my!==run,m=mem(
 
  /* ================= 1. Challah ================= */
  /* someone else may take it for her, with a bracha, when she asks me to (Kashrut 11:5) */
- scene(tnTab(),bag+bowl()+jug,[90,760,740,380]);await okay('Noa: “The flour’s out. Will you take challah from my dough for me?”','It’s her dough, so I do it only because she asks.','Yes, let’s make it');if(gone())return;
+ scene(tnTab(),bag+bowl()+jug,[90,760,740,380],[60,350,780,790]);await okay('Noa: “The flour’s out. Will you take challah from my dough for me?”','It’s her dough, so I do it only because she asks.','Yes, let’s make it');if(gone())return;
  /* one stretch of work, with the talk going on over it: the flour, the water and the kneading. How much flour there is decides (Kashrut 11:6).
     Dough only once flour and water are together; best taken when it is kneaded (11:5) */
  const d=D?null:SINCE[m.dv],talk=d?['Noa, wiping her hands: '+d[0],d[1]]:m.shop?['Noa: “Those crackers you found were just right. Everyone asked where I got them.”','']:['Noa: “I’ve met three of my neighbours this week, and I can only remember one name.”',''];
@@ -156,11 +156,13 @@ async function teaTime(){let drink='',q1;const my=++run,gone=()=>my!==run,m=mem(
  if(!may){table(0,1);await okay('“Black for me, please. I had chicken at lunch.”',`Noa: “Then your slice is wrapped, for after ${tn_hm(free)}.”`,'“Thank you”');if(gone())return}
 
  /* tea, and the bracha before it */
- const t=await byHand({W:900,H:1350,bg:'#b9824c',box:deep(90,800,720,400),say:'Noa: “Which tea?”',sub:'',back:()=>back(may?dish(450,1160)+slice(450,1155):''),things:()=>[hand('roo',170,900,210,220,'Rooibos',`<ellipse cx="270" cy="1110" rx="92" ry="12" fill="#3a2417" opacity=".3"/><g style="filter:hue-rotate(-75deg) saturate(1.3)">${pic('tea_tin',180,930,178,178*META.tea_tin[1]/META.tea_tin[0])}</g>`+tagW(270,1124,'Rooibos',28),ui=>{A.leaf();ui.done('roo')}),hand('mint',540,890,210,230,'Mint from the garden',`<ellipse cx="640" cy="1110" rx="74" ry="11" fill="#3a2417" opacity=".3"/>${(()=>{const[w,h]=META.hv_mint,H=190;return pic('hv_mint',640-H*w/h/2,1112-H,H*w/h,H)})()}`+tagW(640,1124,'Mint',28),ui=>{A.leaf();ui.done('mint')})]});if(gone())return;drink=t;const same=m.tea===t;remember('tea',t);
- const P0=t==='roo',SL=P0?[250,1190]:[250,1075],MY=P0?[585,1000,170,160]:[350,1000,150,140],served=(n=0,x='')=>{table(0,0,1,(may?dish(...SL)+slice(SL[0],SL[1]-5,n):'')+(may&&P0?milk:'')+x+'<g id="tnt"></g>')},cupT=()=>spots(['cup',...MY,'My tea']);
+ const t=await byHand({W:900,H:1350,bg:'#b9824c',box:deep(90,800,720,400),say:'Noa: “Which tea?”',sub:'',back:()=>back(may?dish(450,1160)+slice(450,1155):''),things:()=>[hand('roo',170,900,210,220,'Rooibos',`<ellipse cx="270" cy="1110" rx="92" ry="12" fill="#3a2417" opacity=".3"/><g style="filter:hue-rotate(-75deg) saturate(1.3)">${pic('tea_tin',180,930,178,178*META.tea_tin[1]/META.tea_tin[0])}</g>`+tagW(270,1124,'Rooibos',28),ui=>{A.leaf();ui.done('roo')}),hand('mint',540,890,210,230,'Mint from the garden',`<ellipse cx="640" cy="1110" rx="74" ry="11" fill="#3a2417" opacity=".3"/>${(()=>{const[w,h]=META.hv_mint,H=150;return pic('hv_mint',640-H*w/h/2,1112-H,H*w/h,H)})()}`+tagW(640,1124,'Mint',28),ui=>{A.leaf();ui.done('mint')})]});if(gone())return;drink=t;const same=m.tea===t;remember('tea',t);
+ let P0=t==='roo',SL=P0?[250,1190]:[250,1075],MY=P0?[585,1000,170,160]:[350,1000,150,140];const served=(n=0,x='')=>{table(0,0,1,(may?dish(...SL)+slice(SL[0],SL[1]-5,n):'')+(may&&P0?milk:'')+x+'<g id="tnt"></g>')},cupT=()=>spots(['cup',...MY,'My tea']);
  served();cupT();A.pour();await tap((same?'Noa: “The same as last time.” ':'')+(t==='roo'?(may?'Noa pours the rooibos, with a splash of milk.':'Noa pours the rooibos, black.'):'Noa picks a few mint leaves and pours the water over them.'),may?'The cheesecake has a thin base. Its bracha is Shehakol too, so one covers both. I tap my tea.':'I tap my tea, and say Shehakol.');if(gone())return;
  /* cheese is Shehakol (Berakhot 8:3); one bracha covers what else of its kind I have in mind (9:5). The cake is the food, so I hold it */
  spots();cap('');await sayIt('shehakol');if(gone())return;
+ /* she has poured, and sits down with us again */
+ sit=1;P0=false;SL=[250,1075];MY=[350,1000,150,140];
  /* what I say here is hers to use, when she has guests (team/designs/friday-evening.md) */
  const ask5=async n=>{served(n);const f=await under('Noa: “I’d love to have people here on a Friday evening, but I’ve never done it. What would you do first?”','',[['ask','Ask the people first'],['few','Start small, with three or four friends'],['food','Choose one thing you cook well']]);if(gone())return;remember('fri',f);
   served(n);cupT();await tap({ask:'“You’re right. I’ll ask them this week, before I change my mind.”',few:'“Three or four. I can do that. I have four chairs.”',food:'“My chicken soup. That’s settled, then.”'}[f],D?(f==='few'?'“And you three are the first.”':'“And you’re all coming.”'):f==='few'?'“And you’re one of them.”':'“And you’re coming.”');A.glug()};

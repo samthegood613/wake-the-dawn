@@ -51,7 +51,7 @@ function soupWithPieter(){const my=++run,gone=()=>my!==run,K='psoup',W=S.who==='
    stirs=p=>{const h=cmOf('k_pot')*9,k=h/227,x=RX+8+(121-165.5)*k,y=RY-22-h+46*k,a=(p?62:118)*Math.PI/180;return`<clipPath id="st9"><path d="M-3000 -3000H4000V${y}H${x+84*k}A${84*k} ${13*k} 0 0 1 ${x-84*k} ${y}H-3000Z"/></clipPath><g clip-path="url(#st9)">${spoon(x-84*Math.cos(a),y-84*Math.sin(a),p?110:166,.7)}</g>`},
    on=()=>st.hob&&st.lit&&!st.out,
    cook=async ui=>{if(!(st.hob&&st.lit))return;ui.busy=1;ui.draw();A.noise(500,1.4,.07,0,.5);await ui.wait(2300);if(gone())return;clockTo(1045);st.phase='stir';ui.busy=0;ui.say('It’s beginning to cook. Somebody stirs.');ui.draw()},
-   stirred=async(ui,who)=>{ui.busy=1;st.stir=who;A.noise(420,.5,.12,0,.6);ui.say(who==='p'?'Pieter stirs, and tastes the salt.':'I stir, and that’s a part in the cooking too.');ui.draw();await ui.wait(2600);if(gone())return;
+   stirred=async(ui,who)=>{ui.busy=1;st.stir=who;A.noise(420,.5,.12,0,.6);ui.say(who==='p'?'Pieter stirs.':'I stir, and that’s a part in the cooking too.');ui.draw();await ui.wait(2600);if(gone())return;
     st.phase='wind';st.out=1;st.stir='';A.noise(260,1.3,.2,0,.4);ui.busy=0;ui.say('Wind from the window, and the flame is out.','The chicken is still raw.');ui.draw()},
    light=async ui=>{if(st.phase==='wind'){st.out=0;st.phase='end';A.click();A.noise(1800,.3,.12,.1,.6);ui.busy=1;ui.say('The flame is mine again.');ui.draw();await ui.wait(2600);if(gone())return;clockTo(1115);ui.say('It’s ready.');ui.draw();await ui.wait(1500);if(gone())return;ui.done(st.by||'m');return}
     if(st.lit)return;st.lit=1;A.click();A.noise(1800,.3,.12,.1,.6);ui.say('I light the flame. Now anybody can cook on it.',st.hob?'':'Who puts the pot on?');ui.draw();await cook(ui)},
@@ -76,7 +76,7 @@ function soupWithPieter(){const my=++run,gone=()=>my!==run,K='psoup',W=S.who==='
    things:()=>[T('bowl','My bowl',80,880,240,176,bowl(st.mine),{still:1,dot:st.mine?0:1,tap:ui=>{if(st.mine)return;st.mine=1;A.water();ui.say('');ui.draw()}}),
     st.gave?null:T('tub',st.his?'The tub of soup, for Pieter':'The tub',392,890,216,160,tub(500,st.his,st.his),st.his?{}:{still:1,tap:ui=>{st.his=1;A.water();ui.say('I give it to him.');ui.draw()}})],
    places:k=>k==='tub'&&st.his?{piet:[PX-130,300,260,300,'Pieter']}:{},
-   drop:(k,p,ui)=>{st.gave=1;A.cloth();ui.say('“Thank you, Pieter. It smells just right.”','Pieter: “Ouma would say it needs more pepper. Good night!”');return true},
+   drop:(k,p,ui)=>{st.gave=1;A.cloth();ui.say('“Thank you, Pieter. It smells just right.”','Pieter: “Good night!”');return true},
    bar:()=>st.gave&&st.mine?['Sit down to supper',ui=>ui.done(1)]:null}));if(gone())return}
 
  /* ================= 4. supper, with bread. I stop when I've had enough ================= */
@@ -119,7 +119,7 @@ function soupWithPieter(){const my=++run,gone=()=>my!==run,K='psoup',W=S.who==='
   places:()=>({tin:[70,780,290,180,'The bread tin'],foil:[470,850,180,120,'The foil'],bin:[612,1110,236,210,'The bin',1],floor:[250,1250,320,120,'The floor']}),
   drop:(k,p,ui)=>{
    if(p==='floor')return no(ui,k==='crumbs'?'People would walk on them. I pick crumbs up.':'People would walk on it. Bread doesn’t lie on the floor.','Peninei Halacha, Berakhot 13:4');
-   if(k==='loaf'||k==='slice'){if(p==='tin'){st.tin.push(k);A.tone(620,.14,.06);ui.say(st.tin.length>1?'Toast tomorrow.':'');return true}
+   if(k==='loaf'||k==='slice'){if(p==='tin'){st.tin.push(k);A.tone(620,.14,.06);ui.say('');return true}
     if(p==='foil'){ui.say('It’s for tomorrow, so the tin is enough.');return false}return no(ui,'I can still eat this. It goes in the tin for tomorrow.')}
    if(k==='crumbs'){if(p!=='bin'){ui.say(p==='tin'?'They’re too small to keep.':'They’re very small. They don’t need wrapping.');return false}st.crumbs=1;A.noise(2400,.2,.1,0,.7);ui.say('Crumbs this small may go in the bin.');return true}
    if(p==='tin')return no(ui,'There’s mould on it. Nobody can eat it, and it would spoil the good bread.');

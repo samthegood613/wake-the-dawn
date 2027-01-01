@@ -46,7 +46,7 @@ def run(b,who,W,H,only):
         pg.click('#panel [data-lk]');pg.wait_for_selector('#shul .tp[data-g=loose]',state='attached');pg.wait_for_timeout(500);sh('round');T.tap('loose');till('left these out');sh('books')
         T.tap('box');ok('bury them' in cap(),'the sign: '+cap());T.tap('fl');ok('kiss it' in cap(),'the floor: '+cap());T.tap('fd');ok('face down' in cap(),'face down: '+cap());sh('kissed')
         put('pg','bin','don’t throw it away',1);sh('bin');put('pg','shelf','Nobody can daven',1);put('fl','box','still whole',1);put('pg','box','Into the genizah');put('fl','shelf','back on the shelf');put('fd','shelf','Every book');sh('tidy')
-        pg.click('#panel [data-hb]');pg.wait_for_selector('#shul .tp[data-g=ark]',state='attached');pg.wait_for_timeout(400);ok(not pg.query_selector('#shul image[href*=x]:not([href])'),'');sh('round2');pg.click('#panel [data-v=home]')
+        pg.click('#panel [data-hb]');pg.wait_for_selector('#shul .tp[data-g=ark]',state='attached');pg.wait_for_timeout(400);ok(not pg.query_selector('#shul image[href*=x]:not([href])'),'');sh('round2');T.tap('turn');T.tap('out')
     def yomtov():
         pg.goto('file://'+os.path.abspath('index.html')+'#parts');pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('[data-yr]')
         pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=day]');pg.click('#who [data-c1=koh]')

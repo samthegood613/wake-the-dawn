@@ -91,7 +91,7 @@ YEAR.sides={n:'Two sides of my kitchen',s:'Labels, three boards, an onion and a 
    o.top=await scene(1050,{W:760,H:1480,get box(){return st.top&&st.low?[90,196,580,1090]:[90,196,580,1310]},bg:WD,say:'This week I set up my kitchen as two sides, meat and milk.',sub:'Two ovens. I stick a label on each.',back:()=>ovens(st),
     things:()=>['meat','milk'].filter(k=>k!==st.top&&k!==st.low).map(k=>{const x=k==='meat'?246:514;return T(k,`The ${N[k].toLowerCase()} label`,x-122,1306,244,160,lab(k,x,1386,1.12,k==='meat'?-2:2))}),
     places:()=>({top:[...OV.top,'The top oven'],low:[...OV.low,'The lower oven']}),
-    drop:(k,p,ui)=>{if(st[p])return no(ui,'This oven has its label already.');st[p]=k;A.noise(2400,.1,.14,0,.8);if(!(st.top&&st.low))ui.say(`The ${p==='top'?'top':'lower'} oven is for ${k}.`);else ui.say('Two ovens, and I can tell them apart.','Many homes have one oven for both, with half an hour at its highest heat in between. Kashrut 25:14 allows it.');return true},
+    drop:(k,p,ui)=>{if(st[p])return no(ui,'This oven has its label already.');st[p]=k;A.noise(2400,.1,.14,0,.8);if(!(st.top&&st.low))ui.say(`The ${p==='top'?'top':'lower'} oven is for ${k}.`);else ui.say('Many homes have one oven for both, with half an hour at its highest heat in between.','Kashrut 25:14 allows it.');return true},
     front:()=>'',bar:()=>st.top&&st.low?['Now the dishwasher',ui=>ui.done(st.top)]:null,
     ...{}});if(gone())return}
   o.ov={top:o.top,low:other(o.top)};
@@ -124,7 +124,7 @@ YEAR.sides={n:'Two sides of my kitchen',s:'Labels, three boards, an onion and a 
     things:()=>['meat','parev','milk'].filter(k=>k==='parev'?!st.parev:!(st.left===k||st.left&&other(st.left)===k&&st.both)).map(k=>{const x={meat:190,parev:450,milk:710}[k];return T(k,`The ${N[k].toLowerCase()} label`,x-124,1306,248,160,lab(k,x,1386,1.1))}),
     places:()=>({left:[10,800,430,440,'The left side'],right:[460,800,430,440,'The right side'],shelf:[330,350,560,270,'The shelf']}),
     drop:(k,p,ui)=>{if((k==='parev')!==(p==='shelf'))return no(ui,k==='parev'?'Parev goes on the shelf, away from both sides.':'The shelf stays parev, so that I can use what’s on it with meat or with milk.');
-     A.noise(2400,.1,.14,0,.8);if(k==='parev')st.parev=1;else{/* the other half gets the other label: with two halves there is nothing left to choose */st.left=p==='left'?k:other(k);st.both=1}ui.say(st.parev&&st.both?'Everything has its place.':'');return true},
+     A.noise(2400,.1,.14,0,.8);if(k==='parev')st.parev=1;else{/* the other half gets the other label: with two halves there is nothing left to choose */st.left=p==='left'?k:other(k);st.both=1}ui.say('');return true},
     bar:()=>st.parev&&st.both?['Unpack my things',ui=>ui.done(st.left)]:null});if(gone())return}
   LS.set('mem_sides_'+S.who,[o.top,o.dw,o.left].join());
   const st3={left:o.left,parev:1},ALL=[['board_milk','board_parev','board_meat'],['pot_milk','bowl_parev','pot_meat'],['spoon_meat','salad_parev','spoon_milk']],put3=l=>l.map(id=>good(id,...at3(id))).join('');

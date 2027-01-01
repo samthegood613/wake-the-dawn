@@ -99,7 +99,7 @@ function checkSupper(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who
 
  /* ================= 4. the omelette ================= */
  let hot=0;S.t+=12;
- const hob=()=>back(`<path d="M200 560H620V640H200Z" fill="#3c404a" ${INK7}/><path d="M180 540H640V566H180Z" fill="#565b67" ${INK7}/>${[-50,-18,18,50].map((x,j)=>`<path class="st7" style="animation-delay:-${j*.4}s" d="M${410+x} 540q-13 -16 0 -32q13 16 0 32z" fill="#4d8fd6"/>`).join('')}`+PAN8(410,500,hot)+(hot?steam7(410,420):'')
+ const hob=()=>back(`<path d="M200 560H620V640H200Z" fill="#3c404a" ${INK7}/><path d="M180 540H640V566H180Z" fill="#565b67" ${INK7}/>${[-50,-18,18,50].map((x,j)=>`<path class="st7" style="animation-delay:-${j*.4}s" d="M${410+x} 540q-13 -16 0 -32q13 16 0 32z" fill="#4d8fd6"/>`).join('')}`+'<path d="M330 540V506M490 540V506M308 506H512" fill="none" stroke="#23252c" stroke-width="11" stroke-linecap="round"/>'+PAN8(410,500,hot)+(hot?steam7(410,420):'')
    +(hot?'':thing7('bowl','The eggs',40,680,260,200,prop7('k_bowl',170,872,230)+'<path d="M104 806Q170 780 236 806Q228 850 170 854Q112 850 104 806Z" fill="#f4cf62" opacity=".95"/>'))
    +thing7('dish','The salad',500,690,260,190,prop7('ml_salad',630,872,250)));
  await next(hob);if(gone())return;

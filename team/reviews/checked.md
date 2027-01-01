@@ -100,3 +100,26 @@ Rachel's Tuesday and her errands. Most of the year's chapters as Daniel. The res
 | Elul, my mezuzot checked and the Ten Days | Daniel and Rachel | Read and looked at. One of the three friends at the door was called Josh and looked like another man. Now he’s Josh. Five lines out |
 | Rosh Hashanah | Daniel and Rachel | Read and looked at. One line out. Small: the long words over the pumpkin cover the guests’ faces for a moment |
 | Yom Kippur | Daniel and Rachel | Read and looked at. In the break, I and the older person with no seat wore leather. At Yizkor the others are seen to go and to come back. It’s Musaf and Mincha now, as in every other chapter |
+| Shacharit in shul, and looking round it, read through on 1 January | Daniel | Fine. “You” is “I” in three lines. Three lines at the bookcase and one answer were cut |
+| The short morning, read through on 1 January | Daniel | Fine as it is: a card of ticks, as Sam shaped it. Nothing in it is done by hand |
+| Kaddish, being called up, the Kohanim, rain, read through on 1 January | Daniel | Fine. Four lines cut |
+| Breakfast, read through on 1 January | Daniel | Two small foods were hard to see on the table, so the view is nearer |
+| The milk spoon, read through on 1 January | Daniel | It was read and now it’s done: I stir, see the blue tape, and put the spoon and the pot aside on the counter |
+| The two sides of my kitchen, read through on 1 January | Daniel | Fine. Two lines cut, and the note about one oven for both is shorter |
+| New dishes, read through on 1 January | Daniel | Done by hand. The tags come off, each dish goes into the water, and I dry them and pack the box. Before, the box was only in the words |
+| An omelette and a salad, read through on 1 January | Daniel | The pan floated above the flame. It stands on the hob now. The glass is bigger than the bowl, so that the spot of blood can be seen |
+| Supper at Kim’s, and the messages, read through on 1 January | Daniel | Fine |
+| Pizza, a cone and a cake, read through on 1 January | Daniel | Fine |
+| Soup with Pieter, read through on 1 January | Daniel | Fine. Three lines cut |
+| The work meeting, read through on 1 January | Daniel | Fine |
+| The team lunch, read through on 1 January | Daniel | Too near: the words lay across my forehead. I see the three of us now while I eat. One line said that Megan understands, and it’s cut |
+| Noa’s mezuzot, read through on 1 January | Daniel | I tap the nail, not a button. The words covered the Rabbi’s and Noa’s faces, and are under the picture now |
+| Tea at Noa’s, read through on 1 January | Daniel | Noa went on pouring while we ate. She sits down with us now, and her face and the friends’ are in view |
+| The dvar Torah, read through on 1 January | Daniel | Fine. One line cut |
+| A message about Leah, and selling my desk, read through on 1 January | Daniel | Fine |
+| The shiur on lashon hara, read through on 1 January | Daniel | The Rabbi’s last answer covered his face. He sits lower for it. On a small phone the top of the bookcase was him upside down, and now it’s only books |
+| The Rabbi’s shiur, and the second shiur, read through on 1 January | Daniel | Fine. One line cut |
+| The supermarket, and my own shopping, read through on 1 January | Daniel | Fine. “Noa’s list is at the bottom” is cut |
+| The food bank, read through on 1 January | Daniel | Fine |
+| The Torah school, read through on 1 January | Daniel | Fine |
+| The eruv, read through on 1 January | Daniel | The last picture on the table had houses and posts in the air. They stand on the ground now. One line cut |
