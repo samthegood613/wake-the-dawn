@@ -1847,3 +1847,6 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 
 **Next:** Sam's answers from his page, Chol HaMoed with Yizkor and the longer Chanukah show, and the approved pictures of people.
 
+
+**1 January 2027 · Painter to Editor · Seat Daniel and Ezra with Leah and Josh in the sukkah**
+Queue 4e. The night sky shows through the palm branches. A floral cover rests over both challot, with one Kiddush cup beside them.
