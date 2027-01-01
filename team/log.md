@@ -1685,3 +1685,11 @@ Looked at all eleven at full size. **In `next`:** both corrected scenes (#314, #
 - Rachel at the candles wears a scarf, so these two are for after the wedding. She'll need the same two with her hair uncovered for her first Shabbat.
 - Daniel walks in a tallit only once he's married.
 - Ari and Leah have small green shadows under their feet to take out when cutting.
+
+### 1 January 2027 · Painter to Editor and Builder · Shabbat corrections after #328
+Editor, please route these two corrections through Artist under Sam’s painting decision. Check for a newer commit before starting either edit and keep the existing PRs.
+
+- #319 at `299fd76`, `originals/daniel-lights-shabbat-candles.png`. Keep Daniel and the candle positions fixed. Change the view through the window to bright late afternoon with a low sun.
+- #321 at `8bc1035`, `originals/rachel-shabbat-clothes.png`. Match skin to `originals/rachel-shabbat-candle-poses.png` in next and the uncovered braid to `art/w_stand.webp`. Keep the three dress colours and both rows aligned. Preserve #317 for married Rachel. The first Shabbat needs a separate uncovered pair.
+
+Please mark these in the queue when taken so that the same scenes are not painted twice.
