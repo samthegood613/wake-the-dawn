@@ -204,7 +204,7 @@ function friend9(only){const my=++run,gone=()=>my!==run,W=S.who==='w',N=NM9(),n=
    return yearEnd('Cards at '+n+'’s table',[o.cards.length?`We talked about ${[...new Set(Object.keys(GT9).filter(g=>o.cards.some(id=>Q9(id)[1]===g)).map(g=>GT9[g]))].join(', ').replace(/, ([^,]*)$/,' and $1')}.`:'We drank tea.',`There are more cards in the box.`],'More cards',again)}
   await pickUp(K,`I stopped in the middle, with ${n}.`,0);if(gone())return;
   /* ---- 1. on the way home from the shop ---- */
-  S.t=600;const bagels=(x,y)=>`<g pointer-events="none"><path d="M${x-34} ${y}L${x-38} ${y-78}H${x+38}L${x+34} ${y}Z" fill="#d9b57c" ${INK7s}/><path d="M${x-38} ${y-78}l9 -9l10 9l10 -9l10 9l10 -9l10 9l9 -9l8 9" fill="#d9b57c" ${INK7s}/>${pic('bagel',x-24,y-62,48,38)}</g>`,
+  S.t=600;const bagels=(x,y)=>`<g pointer-events="none"><path d="M${x-34} ${y}L${x-38} ${y-78}H${x+38}L${x+34} ${y}Z" fill="#d9b57c" ${INK7s}/><path d="M${x-38} ${y-78}l9 -9l10 9l10 -9l10 9l10 -9l10 9l9 -9l8 9" fill="#d9b57c" ${INK7s}/>${pic('bagel',x-18,y-56,36,29)}</g>`,
    street=()=>box7(1190,898,`<g pointer-events="none"><g transform="scale(-1 1)">${street7()}</g><g transform="translate(2380 0) scale(-1 1)">${street7()}</g></g>`+street7()+whoAt('street',N.f,520,852)+me(642,856,tallAt('street',W?'w_stand':'m_stand',642,856,1))+`<g transform="translate(582 860) scale(.62)">${bagels(0,0)}</g>`,[420,500,330,370]);
   await next(street);if(gone())return;
   await okay(`Sunday morning. ${n} and I are walking home with bagels.`,'','Walk on');if(gone())return;
