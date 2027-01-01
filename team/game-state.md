@@ -149,3 +149,8 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 ## 1 January, two new chapters (Editor)
 - **Wool and linen** (Every day, before the wedding): the verse and the rule, a rail of four suits (three coats for Rachel), labels to turn, the shaatnez laboratory, a microscope, the linen taken out.
 - **A few days by the sea** (Every day, after the morning after): packing by Leah's list, Tefillat HaDerech in full, the cottage kitchen kashered by tapping each thing and then what it needs, supper.
+
+## 1 January, joined the same night (Editor)
+- **Rosh Hashanah, Yom Kippur, Sukkot, Shemini Atzeret:** the meals are played with `src/items/meal.js`, with each day's Kiddush and its addition to bentshing. Havdalah after Yom Kippur is in `yom-kippur.js`.
+- **Seder, wedding, the week before Pesach, Noa's opening:** played step by step. A half-played seder or wedding from before this starts again.
+- **A shiur on lashon hara:** Every day, after "A message about Leah". Its page is in the Chafetz Chaim on the shelf.

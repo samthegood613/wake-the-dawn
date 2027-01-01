@@ -21,8 +21,8 @@ function workThread({show,wire,av,bub,typing}){const f=F(),said=f.chat,d=said.wo
 BOOKS.splice(BOOKS.findIndex(b=>b.id==='mb')+1,0,{id:'cc',n:'Chafetz Chaim',he:'חפץ חיים',c:'#8a5a2b',l:[
  {id:'work',t:'Speaking about other people',src:'Vayikra 19:16',p:[
   {he:'לֹא תֵלֵךְ רָכִיל בְּעַמֶּיךָ, לֹא תַעֲמֹד עַל דַּם רֵעֶךָ',en:'Do not go about carrying tales among your people. Do not stand by your neighbour’s blood.'},
-  {h:'Lashon hara',t:['Lashon hara is saying something true that makes people think less of someone, without a good reason.','I don’t listen to it either, and believing it is worse.']},
-  {h:'When I may speak',t:['I may speak to protect someone from harm. I say only what’s true and what I saw myself. I don’t exaggerate, and I don’t say more than they need.','Before I speak about someone who isn’t there, I ask what the words are for.']}]}]});
+  {h:'Lashon hara',qt:[['אָסוּר לְסַפֵּר בִּגְנוּת חֲבֵרוֹ אֲפִלּוּ עַל אֱמֶת גָּמוּר','“It is forbidden to speak in shame of another person, even when it is completely true.”','Chafetz Chaim, Lashon Hara 1:1']],t:['Lashon hara is saying something true that makes people think less of someone, without a good reason.','I don’t listen to it either, and believing it is worse.']},
+  {h:'When I may speak',qt:[['שֶׁלֹּא יַגְדִּיל הָעַוְלָה יוֹתֵר מִמַּה שֶּׁהִיא','“He must not make the wrong greater than it is.”','Chafetz Chaim, Lashon Hara 10:2']],t:['I may speak to protect someone from harm. I say only what’s true and what I saw myself. I don’t exaggerate, and I don’t say more than they need.','Before I speak about someone who isn’t there, I ask what the words are for.']}]},CW_PAGE]});
 async function atWork(gone){const f=F(),d=f.chat.work;S.t=Math.max(S.t,d?450:510);
  view('work',450,'');lookAt(450,800,1000);
  await okay('Megan, Sipho, Adam and Leila are here. We’re planning the week.',!M()?'':(f.home?'I davened at home':'I davened at shul')+(d?'.':', and Megan moved the meeting to 8:30.'),'Sit down');if(gone())return;

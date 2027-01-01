@@ -42,7 +42,7 @@ async function atTable(ks){const my=++run,gone=()=>my!==run,T=MTAB.home,P=ks.len
    cap('');await sayIt(q.b);if(gone())return;
    while(st[k]<ps.length-1){draw([k]);await pickOne('','',[]);if(gone())return;if(q.drink)for(let i=0;i<3;i++)A.noise(420,.12,.12,i*.22,.7,'lowpass',700);else for(let i=0;i<3;i++)A.noise(q.hz,.13,.16,i*.2,.8);st[k]++}
    if(one1(k))st[k]=null;draw();await wait(700);if(gone())return;if(!cof)F().eaten={...F().eaten,[k]:1}};
- if(ks.length>1){let c='';for(;;){draw(ks);const g=await pickOne(c,'',[]);if(gone())return;if(g==='apple')break;A.no();helped('eat');c='The usual order is Ha’etz first, and then Shehakol.'}
+ if(ks.length>1){let c='',c2='';for(;;){draw(ks);const g=await pickOne(c,c2,[]);if(gone())return;if(g==='apple')break;A.no();helped('eat');c='The usual order is Ha’etz first, and then Shehakol.';c2='Mishnah Berurah 211:15'}
   await eatOne('apple');if(gone())return;draw(['yoghurt']);await pickOne('','',[]);if(gone())return;await eatOne('yoghurt');if(gone())return}
  else{draw(ks);await pickOne(S.day===1&&!cof?onTable(ks[0]).why:'','',[]);if(gone())return;await eatOne(ks[0]);if(gone())return}
  /* what I say afterwards. On Monday I say it; on Tuesday I remember it. Nothing after coffee that is sipped, as Sam ruled for tea (31 December) */
