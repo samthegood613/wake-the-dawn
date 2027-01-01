@@ -105,8 +105,9 @@ function roshChodesh(a){const my=++run,gone=()=>my!==run;(async()=>{const o={bre
  S.L=S.Ls=1;NO=0;
  await next(630,()=>atShul(0,'sh'));if(gone())return;
  await rise('Shabbat morning. The chazan takes the Torah scroll in his arms to announce the new month.','We stand for this, as people once stood before the court that declared it.');if(gone())return;
+ /* first when it is, and then the blessing (Zemanim 1:8) */
+ await okay('He gives the molad, the moment the new moon appears. “Rosh Chodesh Shevat will be on Tuesday.”','It’s said on Shabbat, when everyone is here to hear it.');if(gone())return;
  await read('He asks for a good month, and we all join in.',page('יְחַדְּשֵׁהוּ הַקָּדוֹשׁ בָּרוּךְ הוּא עָלֵינוּ וְעַל כָּל עַמּוֹ בֵּית יִשְׂרָאֵל… לְטוֹבָה וְלִבְרָכָה','May the Holy One, blessed be He, renew it for us and for all His people Israel, for good and for blessing.'),'Amen');if(gone())return;
- await okay('He gives the molad, the moment the new moon appears. “Rosh Chodesh Shevat will be on Tuesday.”','It’s said on Shabbat, when everyone is here to hear it.','Go home');if(gone())return;
  /* the calendar on my wall: I ring the day myself, once Shabbat is out */
  {const C=[['s21',21],['s22',22],['s23',23],['s24',24],['s25',25],['s26',26],['s27',27],['s28',28],['s29',29],['tue',1],['we',2],['th',3],['fr',4],['sa',5]],
    no={s27:'That’s the Shabbat that’s just ending. He told us about a day that’s still coming.',s29:'The 29th of Tevet is the last day of the old month. He said Tuesday.'};let ring='';

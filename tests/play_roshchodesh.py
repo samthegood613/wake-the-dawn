@@ -42,7 +42,7 @@ def run(b,who,W,H):
         if k:sh(k)
         pg.click('#panel [data-hb]');pg.wait_for_timeout(200)
     # the announcement, and the ring on the calendar
-    tap('me','stand');page('mevarchim');nxt('molad')
+    tap('me','stand');nxt('molad');page('mevarchim')
     tap('s27','calendar');no('just ending');tap('s29');no('last day of the old month');tap('sa');no('He said Tuesday');sh('calendar_no');tap('tue');pg.wait_for_timeout(500);sh('ring');nxt('starts')
     # no moon yet. Ma'ariv, and the words left out
     tap('win','window');nxt('no_moon')
