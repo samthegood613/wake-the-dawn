@@ -5,12 +5,19 @@
    10:6 and 11:15 half the day for learning, short outings that don't tire, driving for an outing, the windscreen and not the whole car. 11:2 work that is long, hard or
    skilled waits. 11:7 a button. 11:8 watering, and windows. 11:11 and 11:12 washing clothes. 11:13 paperwork for business. 12:2 a real loss, a burst pipe, and
    that earning less isn't a loss. Sukkot (book 13) 3:4 to 3:6: bread in the sukkah, fruit and water anywhere, and Leishev after the food's bracha.
-   Nobody here wears tefillin, and the text says nothing about it: customs differ (10:2), and it's for Sam. Shaving and haircuts are left out for the same reason.
+   Tefillin: customs differ (10:2), and Daniel chooses. Shaving isn't mentioned: Daniel has a beard (Sam).
    The kitchen, the sukkah, the pond and the cars are painted. What I mend, wash and pack is drawn until Painter's pictures come */
 YEAR.chm={n:'Chol Hamoed',s:'The middle days of Sukkot: what waits, and what doesn’t',b:'Peninei Halacha',src:'Festivals 10 to 12',c:'#5b7a3a',own:1,p:[],go:()=>cholHamoed()};
 THUMB.chm=()=>`<img src="${IMG.sukday}" alt="" style="object-position:50% 62%">`;
 {const m=MONTHS.find(q=>q[0]==='Tishrei')[2];m.splice(m.indexOf('Yom Kippur and Sukkot')+1,0,'chm')}
 
+/* Daniel chooses, at home, whether to take his tefillin on a middle day of Sukkot. */
+async function cmTef(next,gone){let q;S.cmt=0;const table=bag=>{easel(1200,800,600,roomPic('living','')+`<ellipse cx="612" cy="471" rx="54" ry="6" fill="#3a2010" opacity="${bag?.28:0}"/>`+(bag?pic('o_tefillin',557,394,110,79)+TP('tef',530,375,164,118,'My tefillin bag'):''));Z=[600,560,520];shulFit()};
+  await next(480,()=>table(1));if(gone())return;
+  await okay('It’s one of the middle days of Sukkot. Some Ashkenazi men put on tefillin today, and some don’t.','It depends on custom. Peninei Halacha, Moadim 10:2','Why?');if(gone())return;
+  q=await pickOne('Tefillin are a sign, and so is Shabbat, so we don’t wear them then. Some say sitting in the sukkah is a sign too. Others say these days are partly for work, so tefillin are worn.','Both are right. I keep the custom of my family or my shul.',[['leave','Leave my tefillin at home']]);if(gone())return;
+  /* Sam, 1 January: no bracha on them on Chol Hamoed */
+  if(q==='tef'){S.cmt=1;A.cloth();table(0);await okay('I take my tefillin to shul. On Chol Hamoed I put them on without a bracha.','','Go to shul');if(gone())return}}
 function cholHamoed(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==='w',pal=W?'Noa':'Ezra',K='chm',me=S.who+'_stand',they=W?'noa':'ez';let q;
  /* the Amidah's words, with today named in them */
  const P=SAY.rcyaaleh.ph.map(p=>p.slice()),Y=YTN.sukkot;P[5]=['בְּיוֹם '+Y[0],'beyom '+Y[1],'on '+Y[2]];
@@ -27,20 +34,25 @@ function cholHamoed(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who=
   PH('Festivals 10:2','In davening',['At Shacharit, Minchah and Ma’ariv I add <b>Ya’aleh veYavo</b> to the Amidah. It goes into Retzei, and in it I name the festival.','If I forget, and notice before the end of the Amidah, I go back to Retzei.','On Sukkot we say the whole of Hallel each day, and there is Musaf.'])],'Close the book');if(gone())return;
 
  /* ================= 2. Ya'aleh veYavo ================= */
- /* half the men with tefillin and half without (Sam, 1 January) is shulStand('hm'), made with the choice for Daniel in simchat-torah.js. Until it's here, nobody has them on */
- const inShul=()=>{if(typeof shulStand==='function')shulStand('hm');else{shulView();standUp()}};
+ /* half the men with tefillin and half without (Sam, 1 January) */
+ const inShul=()=>shulStand('hm');
+ if(!W){await cmTef(next,gone);if(gone())return}
  await next(465,inShul);if(gone())return;
- await okay('In shul we’re standing for the Amidah. I’ve come to Retzei, and here I add Ya’aleh veYavo.','','Look in my siddur');if(gone())return;
+ await okay('In shul we’re standing for the Amidah. I’ve come to Retzei, and here I add Ya’aleh veYavo.','Half the men have tefillin on, and half don’t. Rabbi Moshe Feinstein writes that one shul may have both.','Look in my siddur');if(gone())return;
  const line=(k,y,he,tr)=>thing7(k,tr,70,y-74,660,148,`<rect x="84" y="${y-64}" width="632" height="128" rx="16" fill="#f3e6c8" stroke="#a5764a" stroke-width="3"/><text x="400" y="${y-4}" text-anchor="middle" font-size="50" font-weight="700" fill="#2a1c22" direction="rtl" font-family="'Frank Ruhl Libre',serif">${he}</text><text x="400" y="${y+44}" text-anchor="middle" font-size="31" fill="#4a3524">${tr}</text>`),
   siddur=()=>box7(800,920,`<rect x="-2000" y="-2000" width="5000" height="5000" fill="#8a5c38"/><path d="M10 40H790V900H10Z" fill="#274a86" ${INK7}/><path d="M30 56H770V884H30Z" fill="#fffaf0" ${INK7s}/><text x="400" y="150" text-anchor="middle" font-size="56" font-weight="700" fill="#2a1c22" direction="rtl" font-family="'Frank Ruhl Libre',serif">יַעֲלֶה וְיָבֹא</text><text x="400" y="206" text-anchor="middle" font-size="32" fill="#4a3524">Ya’aleh veYavo … beyom …</text><path d="M200 240H600" stroke="#a5764a" stroke-width="3"/>`
    +line('rc',330,'רֹאשׁ הַחֹדֶשׁ הַזֶּה','Rosh haChodesh hazeh')+line('pes',510,YTN.pesach[0],'Chag haMatzot hazeh')+line('suk',690,Y[0],'Chag haSukkot hazeh'),[10,40,780,860]);
  await next(465,siddur);if(gone())return;
  await tap7(K,'The siddur gives me the names of three days.','Which one do I say today?',['suk'],{rc:'That one is for Rosh Chodesh. Today I name Sukkot.',pes:'The festival of Matzot is Pesach. Today I name Sukkot.'});if(gone())return;A.good(3);
  cap('');await sayIt('chmya');if(gone())return;
+ /* Sam, 1 January: the tefillin come off before Hallel */
+ await next(485,inShul);if(gone())return;
+ await okay('The Amidah is over. Before Hallel, the men who wear tefillin take them off.','',!W&&S.cmt?'Take mine off too':'Go on');if(gone())return;if(!W&&S.cmt)A.cloth();S.cmt=0;
+ await next(487,()=>shulStand('hl'));if(gone())return;await wait(rewinding()?0:900);if(gone())return;
 /* Sam's book 5.15: we take the lulav daily. The bracha and the waving are taught in the Sukkot chapter */
  if(!W){await next(490,()=>box7(800,920,`<rect x="-2000" y="-2000" width="5000" height="5000" fill="#8a5c38"/>${[...Array(12)].map((_,i)=>`<path d="M-2000 ${-300+i*130}H3000" stroke="#6b4522" stroke-width="4" opacity=".5"/>`).join('')}<path d="M-2000 640H3000V700H-2000Z" fill="#b98957" ${INK7}/><path d="M-2000 700H3000V3000H-2000Z" fill="#7a4d2c"/>${thing7('lulav','My lulav and etrog',190,110,420,540,`<ellipse cx="400" cy="636" rx="130" ry="14" fill="#3a2010" opacity=".3"/>${pic('o_lulav',196,122,408,515)}${dot7(400,560)}`)}`,[130,80,540,650]));if(gone())return;
-  await pickOne('The Amidah is over. Before Hallel I take my lulav and etrog again today.','Tap them.',[]);if(gone())return;A.cloth();cap('');await sayIt('lulav');if(gone())return}
- await next(500,inShul);if(gone())return;
+  await pickOne('For Hallel I take my lulav and etrog again today.','Tap them.',[]);if(gone())return;A.cloth();cap('');await sayIt('lulav');if(gone())return}
+ await next(500,()=>shulStand('hl'));if(gone())return;
  await okay(`${W?'After the Amidah people take their lulav and etrog, and we':'We'} say the whole of Hallel. Then four people are called to the Torah, and we daven Musaf.`,'Peninei Halacha, Festivals 10:2','Go home');if(gone())return;
 
  /* ================= 3. lunch in the sukkah ================= */

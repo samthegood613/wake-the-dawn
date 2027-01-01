@@ -18,7 +18,7 @@ const LANE={h:'M350 386L292 386',s:'M350 386C400 384 420 366 462 370C520 378 560
  WAY={home:'h',shul:'s',shops:'tp',mik:'tm'},END={home:[292,386],shul:[694,392],shops:[268,872],mik:[680,876]},
  /* what I tap (the first four numbers), then where the sign stands */
  SPOT={home:[120,140,320,220,'Home',292,318,'Home'],shul:[530,140,330,220,'The shul',694,318,'Shul'],shops:[70,670,360,185,'The shops',245,802,'Shops'],mik:[510,680,340,180,'The mikveh',680,802,'Mikveh']};
-const townCar=(x,y)=>`<g id="tcar" transform="translate(${x} ${y})" pointer-events="none"><ellipse cy="20" rx="40" ry="8" fill="#1b173355"/><g id="tcf">${pic('car2_f',-46,-44,92,69)}</g></g>`;
+const townCar=(x,y)=>`<g id="tcar" transform="translate(${x} ${y})" pointer-events="none"><ellipse cy="20" rx="40" ry="8" fill="#1b173355"/><g id="tcf">${biking()?onBike(0,24,64):pic('car2_f',-46,-44,92,69)}</g></g>`;
 /* back down the roads I don't share with where I'm going, then out along the new ones */
 function townRide(a,b,gone){let i=0;const x=WAY[a],y=WAY[b];while(x[i]&&x[i]===y[i])i++;
  const legs=[...[...x.slice(i)].reverse().map(k=>[k,1]),...[...y.slice(i)].map(k=>[k,0])].map(([k,back])=>{const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('d',LANE[k]);return[e,e.getTotalLength(),back]}),
@@ -32,7 +32,7 @@ async function town(){const my=++run,gone=()=>my!==run;let here='home',c='Where 
  for(;;){const cup=jud().cup,open=k=>k!=='mik'||cup===1,can=k=>open(k)&&(k!==here||k==='home');
   view('town',450,Object.entries(SPOT).map(([k,q])=>sign(q[5],q[6],q[7],open(k))).join('')+townCar(...END[here])
    +Object.entries(SPOT).map(([k,q])=>{const z=TP(k,...q.slice(0,5));return can(k)?z:z.replace(/<circle[^>]*>/,'')}).join(''));$('#clk').textContent=clock();townFit();
-  const q=await pickOne(c,s??(lostU().st==='bag'?'I have something to put up on the board at shul.':cup===1?'My new cup still needs the mikveh.':'I can tap a place to drive there.'),[['home',here==='home'?'Go back inside':'Drive home']]);if(gone())return;
+  byCar=false;const q0=pickOne(c,s??(lostU().st==='bag'?'I have something to put up on the board at shul.':cup===1?'My new cup still needs the mikveh.':canRide()?'I can tap a place to go there.':'I can tap a place to drive there.'),[['home',here==='home'?'Go back inside':biking()?'Ride home':'Drive home']]);rideRow(()=>{$('#tcar').outerHTML=townCar(...END[here]);if(here!=='home')$('#panel [data-v=home]').textContent=biking()?'Ride home':'Drive home'});const q=await q0;if(gone())return;
   if(!can(q)){A.no();s='';c=open(q)?'I’m here already.':cup===2?'My cup has been to the mikveh. Nothing else needs it today.':'I’ve nothing to take to the mikveh just now.';continue}
   $$('#shul .tp').forEach(e=>e.remove());$('#panel').innerHTML='';cap('');if(q!==here)await townRide(here,q,gone);if(gone())return;here=q;S.t+=10;A.door();$('#fade').style.opacity=1;await wait(400);if(gone())return;$('#fade').style.opacity=0;
   if(q==='home')break;
@@ -93,6 +93,6 @@ async function cupMikveh(gone){let off=0,br=0,c='What do I do first?';const[w,h]
   if(!br){A.no();c='I say the bracha just before I dip it.';continue}break}
  $('#it').innerHTML='';$('#panel').innerHTML='';cap('All the way under, inside and out.');put('dp',`<defs><clipPath id="wc1"><path d="M60 700L425 640L760 930L570 985L590 1160L235 1270Z"/></clipPath></defs><g clip-path="url(#wc1)"><g class="sink">${pic('jcup',330,880,W,H)}</g></g><g class="rip">${[60,110,160].map(r=>`<ellipse cx="380" cy="975" rx="${r}" ry="${r*.42}" fill="none" stroke="#eafcff" stroke-width="3"/>`).join('')}</g>`);A.plunge();await wait(2900);if(gone())return;
  judSet({cup:2});A.good(4);view('mikveh',400,pic('jcup',560,1010-H,W,H));await pickOne('My cup is ready for Kiddush.','',[['ok','Dry it and wrap it up',1]])}
-/* whose afternoon? */
-function whoWanders(){$('#whoq').textContent='Whose free afternoon?';$('#who').className='who two6 ww6';$('#who').innerHTML=['m','w'].map(k=>`<button data-w="${k}" data-ww="${k}"><img src="${IMG[k+'_stand']}" alt=""><i class="pl6 nx6"><b>${namedW(k)}</b></i></button>`).join('')+'<button class="btn alt" data-bk>Back</button>';
- $$('#who [data-ww]').forEach(b=>b.onclick=()=>{A.on();A.tick();wander(b.dataset.ww)});$('#who [data-bk]').onclick=()=>{A.tick();title()}}
+/* whose afternoon, and which? On Shabbat and Yom Tov I go for a walk (lost-property.js) */
+function whoWanders(){$('#whoq').textContent='Whose free afternoon?';$('#who').className='who two6 ww6';let day='wk';$('#who').innerHTML=`<div class="dayr" role="group" aria-label="Which afternoon">${[['wk','In the week'],['shab','Shabbat'],['yt','Yom Tov']].map(([k,n])=>`<button data-wd="${k}" aria-pressed="${k==='wk'}">${n}</button>`).join('')}</div>`+['m','w'].map(k=>`<button data-w="${k}" data-ww="${k}"><img src="${IMG[k+'_stand']}" alt=""><i class="pl6 nx6"><b>${namedW(k)}</b></i></button>`).join('')+'<button class="btn alt" data-bk>Back</button>';
+ $$('#who [data-ww]').forEach(b=>b.onclick=()=>{A.on();A.tick();day==='wk'?wander(b.dataset.ww):lostWalk(b.dataset.ww,day)});$$('#who [data-wd]').forEach(b=>b.onclick=()=>{A.on();A.tick();day=b.dataset.wd;$$('#who [data-wd]').forEach(e=>e.setAttribute('aria-pressed',e===b))});$('#who [data-bk]').onclick=()=>{A.tick();title()}}

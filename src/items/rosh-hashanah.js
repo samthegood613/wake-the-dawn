@@ -28,11 +28,12 @@ const threeSounds=()=>new Promise(f=>{const heard=new Set();cap('I’ll learn th
  on('[data-n]',()=>{A.tick();$('#panel').innerHTML='';f()})});
 const SHB=[B1,K1,['לִשְׁמֹעַ קוֹל שׁוֹפָר','lishmo’a kol shofar','to hear the sound of the shofar.']],SHH=[B1,['שֶׁהֶחֱיָנוּ וְקִיְּמָנוּ וְהִגִּיעָנוּ לַזְּמַן הַזֶּה','shehecheyanu vekiyemanu vehigi’anu lazman hazeh','who kept us alive, looked after us, and brought us to this time.']];
 const heardBracha=(h,ph)=>new Promise(f=>{cap(h,'');panel(`<div class="page" style="--c:#2c4a7c"><p class="he">${ph.map(q=>q[0]).join(' ')}</p><p class="tr">${ph.map(q=>q[2]).join(' ')}</p></div><div class="list" style="margin-top:10px"><button class="btn" data-n>Amen</button></div>`,0);document.body.className='pan sh';shulFit();on('[data-n]',()=>{A.good(2);$('#panel').innerHTML='';f()})});
-const standUp=()=>$$('#shul .bk').forEach(e=>e.setAttribute('class','bk'));
+/* everybody stands. In a painted shul they all sit, so the drawn crowd takes its place (crowd.js) */
+const standUp=()=>{const e=$('#shul #lvl');if(e){e.outerHTML=shulUp(S.who,F().out||'',e.dataset.was);shulFit&&shulFit()}$$('#shul .bk').forEach(e=>e.setAttribute('class','bk'))};
 function rosh(){const my=++run,gone=()=>my!==run;(async()=>{
  S.t=1020;S.L=S.Ls=.8;easel(1200,800,330,roomPic('living','')+'<g id="hush"/>');await threeSounds();if(gone())return;
  $('#fade').style.opacity=1;await wait(700);if(gone())return;await roshNight(gone);if(gone())return;
- cap('');$('#panel').innerHTML='';$('#fade').style.opacity=1;await wait(700);if(gone())return;S.t=620;$('#clk').textContent=clock();shulView();$('#shul svg').insertAdjacentHTML('beforeend','<g id="hush"/>');$('#fade').style.opacity=0;
+ cap('');$('#panel').innerHTML='';$('#fade').style.opacity=1;await wait(700);if(gone())return;S.t=620;$('#clk').textContent=clock();shulView(0,'hh');$('#shul svg').insertAdjacentHTML('beforeend','<g id="hush"/>');$('#fade').style.opacity=0;
  await okay('It’s the morning of Rosh Hashanah, and the shul is full. We’ve read from the Torah.','Now it’s time for the shofar.','Stand up');if(gone())return;standUp();A.cloth();
  await until('rosh','One person will blow for all of us, and say the brachot first. What do I do?','',shuffle([['say','Say the brachot with him'],['hear','Listen, and answer Amen'],['wait','Wait until I hear the shofar']]),'hear',{say:'He says them for all of us. I listen to every word, and answer Amen.',wait:'The brachot are for me too. I listen, and answer Amen.'});if(gone())return;
  await heardBracha('The first bracha, on the mitzvah.',SHB);if(gone())return;await heardBracha('The second, for reaching this day.',SHH);if(gone())return;
@@ -45,12 +46,12 @@ function rosh(){const my=++run,gone=()=>my!==run;(async()=>{
  cap('Tekiah gedolah.','');if(!await blow('ged',gone,1))return;
  const q=await pickOne('What did it sound like?','',[['wake','It woke me up'],['cry','It sounded like crying'],['king','It sounded like a king arriving']]);if(gone())return;
  await okay({wake:'The Rambam heard that too. He says it’s as if the shofar is calling, “Wake up you sleepy ones from your sleep.”',cry:'The Sages heard that too. Shevarim is like sighing, and teruah is like sobbing.',king:'On Rosh Hashanah we crown Hashem as our King, and the shofar is part of that.'}[q],q==='wake'?'Laws of Teshuvah 3:4':'','Go on');if(gone())return;
- yearEnd('Shanah tovah',['I made Kiddush, and dipped challah and an apple in honey.','I stood with everyone and heard the shofar.','I listened to the brachot, answered Amen, and stayed quiet until the last sound.'],'Hear it again',rosh)})()}
+ yearEnd('Shanah tovah',['I made Kiddush, and dipped challah and an apple in honey.','I stood and heard the shofar.','I listened to the brachot, answered Amen, and stayed quiet until the last sound.'],'Hear it again',rosh)})()}
 /* ===== What the shared meal doesn't have yet. All of this should move into meal.js =====
    Kiddush before the meal, on the meal's own table: I tap the wine to fill the cup, and the cup to say it. The challot stay covered (Peninei Halacha, Shabbat 6:8).
    The Hebrew of the Yom Tov Kiddush is the Pesach Haggadah's Kadesh, with the name of each day from Siddur Ashkenaz (the Amidah of the three festivals),
    and Rosh Hashanah's is the Metsudah Machzor's, all on Sefaria */
-const mThing=(id,n,label,x,y,w,x2='')=>{const h=w*META[n][1]/META[n][0];return`<g class="tp" data-g="${id}" tabindex="0" role="button" aria-label="${label}"><ellipse cx="${x}" cy="${y-Math.min(h*.13,w*.2)}" rx="${w*.4}" ry="${Math.min(h*.12,w*.16)}" fill="#3a2010" opacity=".28"/>${pic(n,x-w/2,y-h,w,h)}${w<96?`<rect x="${x-48}" y="${y-h}" width="96" height="${h}" fill="transparent"/>`:''}${x2}</g>`},
+const mThing=(id,n,label,x,y,w,x2='')=>{const h=w*META[n][1]/META[n][0];return`<g class="tp" data-g="${id}" tabindex="0" role="button" aria-label="${label}">${mShade(n,x,y,w,h)||`<ellipse cx="${x}" cy="${y-Math.min(h*.13,w*.2)}" rx="${w*.4}" ry="${Math.min(h*.12,w*.16)}" fill="#3a2010" opacity=".28"/>`}${pic(n,x-w/2,y-h,w,h)}${w<96?`<rect x="${x-48}" y="${y-h}" width="96" height="${h}" fill="transparent"/>`:''}${x2}</g>`},
  /* a thing of my own drawing that can be tapped: x is its middle and y its foot */
  mDrawn=(id,label,x,y,w,h,inner)=>`<g class="tp" data-g="${id}" tabindex="0" role="button" aria-label="${label}"><rect x="${x-Math.max(w,96)/2}" y="${y-h}" width="${Math.max(w,96)}" height="${h}" fill="transparent"/>${inner}</g>`,
  /* I choose by tapping the thing. Anything that isn't in ok gets its reason */

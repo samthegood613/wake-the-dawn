@@ -1879,3 +1879,21 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 
 **Also in this batch, from Sam's answers this morning:** whoever wants to may stay in for Yizkor and read it in the siddur, and nobody asks why; Shir Hama'alot before bentshing on Chol Hamoed; `team/book-changes.md`, a list of changes for his book.
 **And from the Pesach helper:** my glasses soak for three days; Daniel goes to the siyum; Mah Nishtanah and the cups follow Ezra's Sephardi custom; a drink comes first after Yom Kippur; fresh figs, opened and checked, at Tu Bishvat.
+
+## 1 January, 09:46 SA time · Editor · Friday night by lamplight, the shul standing, and lunch alone
+
+**Done:** Friday night in shul is lit by its lamps. When the words say we stand, the shul stands (`shulStand` in `crowd.js`). At Shabbat Mincha one chazan wears a tallit. The kiddush hall, the people in their Shabbat clothes and the park are Painter's. Kli rishon, sheni and shlishi are taught as I make tea. I can eat lunch at Ezra's or alone. On Chol Hamoed half the men wear tefillin and Daniel chooses, in Hoshanot and in the Chol Hamoed chapter (`cmTef` in `simchat-torah.js`).
+**Checked in the Hebrew Peninei Halacha:** milk before davening (Shabbat 6:9) and instant coffee in a kli sheni (10:8).
+**Not right yet:** the standing crowd is put together from single figures. The queue has an exact brief for four standing paintings, the third meal and Hoshanot. Adon Olam is still seated.
+**With Sam:** whether the tea bag may be in the cup first (Peninei Halacha says so, his ruling was after), and three points about tefillin on Chol Hamoed.
+**Running:** the twins' names chosen by the player and a naming on Shabbat; the rest of Ezra's Sephardi seder and fruit in season; the painted yard and lulav; lost property on Shabbat and Yom Tov, the bicycle and the UOS mark.
+
+## 1 January, 10:10 SA time · Editor · The painted yard, the bicycle, lost property on a walk, and the UOS mark
+
+**Done:** the yard, the sukkah, its roof materials and walls, the etrogim and the lulav are Painter's pictures now. Lost property on a walk, on Shabbat and on Yom Tov. Daniel can ride his bicycle. The UOS's own mark is on the packets, redrawn from Sam's kashrut guide.
+**Sam's answers, built:** tefillin come off before Hallel on Chol Hamoed, so nobody wears them for Hoshanot, and Rabbi Moshe Feinstein is named for two customs in one shul. Water before the tea bag stays, as Sam's rabbi taught him, and a bag put in first is another custom and not a mistake.
+**Checked in the Hebrew Peninei Halacha:** something lost may be announced on Shabbat even when it's muktzeh (Shabbat 22:11); carrying on Yom Tov for the day's needs (Moadim 6:1 and 6:2); toys that make music are muktzeh (Shabbat 24:8), and a soft toy isn't among them.
+**Building:** a friend who converts, Leah for Rachel and Josh for Daniel, after Shavuot.
+**Painter:** new in the queue, spectacles, a toy rabbit, a purse, an apple on a string, and Daniel on the bicycle with a helmet. Hoshanot has no tefillin.
+**Not right yet:** the lost glasses are hard to recognise at phone size. Being redrawn now, with more text buttons turned into taps.
+**Also in this batch:** Ezra's Sephardi seder is finished (Kiddush, Ha Lachma, korech dipped in charoset, the zimun and its answer); hot glass for Pesach means a separate dish; Tu Bishvat has fruit that is in the shops in January, with Ha'adamah on watermelon and banana. No bracha on tefillin on Chol Hamoed. Eliyahu's cup stays after the third cup, as in Peninei Halacha (Pesach 16:35 and 16:36).

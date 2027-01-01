@@ -52,8 +52,10 @@ function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kis
 
  /* ======== 1. Hoshanot, on one of the middle days ======== */
  S.L=S.Ls=1;NO=0;
- await next(540,()=>shulView());if(gone())return;
- await okay('It’s one of the middle days of Sukkot.','We’ve said the whole of Hallel, waving the lulav.','Stay for Hoshanot');if(gone())return;
+ /* tefillin on the middle days are in chol-hamoed.js. They come off before Hallel, so nobody has them on for Hoshanot (Sam, 1 January) */
+ /* from Rachel's side the men are past the mechitza, so the picture is wide enough to take them in */
+ await next(540,()=>{shulStand('hl');if(W&&vw<vh){shulFit=()=>closer(1024,1536,$('#shul svg'));Z=[590,1150,780];shulFit()}});if(gone())return;
+ await okay('It’s one of the middle days of Sukkot. We’ve said the whole of Hallel, waving the lulav.','The men who wear tefillin today took them off before Hallel.','Stay for Hoshanot');if(gone())return;
  await next(550,()=>show(circle(4,lulav)+(W?railS(CY+165)+me(230,CY+385,300)+pic('o_lulav',270,CY+160,90,114,'id="mine"')+pic('bw1',540,CY+100,110,290)+pic('bw3',690,CY+105,110,290):''),[450,CY-30,W?900:1000]));if(gone())return;
  let R=turning(.05,0);
  if(!W){await until('simt','The Torah is held on the bimah. Ezra has come without a lulav. “Shall I walk round with you?”','',[['join','“Come, walk beside me”'],['stay','“Without one we don’t circle. Stand here and say the words”']],'stay',{join:'Those who are holding the four species walk round. Without a lulav I don’t circle, and nor does he.'});if(gone())return;
@@ -104,8 +106,8 @@ function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kis
  await until('simt','I sit down in the sukkah to eat, as I have all week. Do I say Leishev basukkah tonight?','',[['say','Say Leishev basukkah'],['eat','Eat without saying it']],'eat',{say:'Outside Israel we eat in the sukkah on Shemini Atzeret, and we don’t say Leishev.'});if(gone())return;
  {const r=await meal({at:'shm',bread:'challot',food:['soup','chick'],day:['yt'],yt:'shmini',men:W?0:1,teach:1,k:'simt'});if(gone()||!r||r.left)return}
  await until('simt','My lulav is leaning in the corner. In the morning, do I take it to shul?','',[['take','Put it by the door to take'],['leave','Leave it at home']],'leave',{take:'There’s no lulav today. The days for it are over.'});if(gone())return;
- await next(660,()=>{S.full=1;shulView()});if(gone())return;
- await yizkor('simt',next,gone,()=>shulView());if(gone())return;
+ await next(660,()=>shulView(0,'yt'));if(gone())return;
+ await yizkor('simt',next,gone,()=>shulStand('yt'));if(gone())return;
  await okay('At Musaf we begin asking for rain.','From Musaf on, I add new words to the Amidah.','Open my siddur');if(gone())return;
  {const L=[['met','מְחַיֵּה מֵתִים אַתָּה, רַב לְהוֹשִׁיעַ','Mechayeh metim atah, rav lehoshia'],['rain','מַשִּׁיב הָרוּחַ וּמוֹרִיד הַגֶּשֶׁם','Mashiv haruach umorid hageshem'],['chai','מְכַלְכֵּל חַיִּים בְּחֶסֶד','Mechalkel chayim bechesed']];
   await kept(()=>new Promise(f=>{cap('');panel(`<p class="und" role="status">Which line is the new one?<small>I’m looking for the wind and the rain.</small></p><div class="list sm6">${L.map(([k,h,t])=>`<button class="btn alt" data-ln="${k}"><span lang="he" dir="rtl" class="shl">${h}</span><br><small>${t}</small></button>`).join('')}</div>`,0);sheet();
@@ -158,7 +160,7 @@ function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kis
   await okay('Seven hakafot.','','Watch the scrolls go home');if(gone())return}
 
  /* ======== 5. Simchat Torah morning: the end, and straight back to the beginning ======== */
- await next(600,()=>shulView());if(gone())return;
+ await next(600,()=>shulView(0,'yt'));if(gone())return;
  await okay('The next morning we dance seven times round again. Then the Torah is read.','Today we reach the very end of it.','Listen');if(gone())return;
  const page=(he,en,src)=>`<div class="page mz5" style="--c:#2f6b57"><p class="he">${he}</p><p class="tr">${en}</p><p class="tr" style="opacity:.7;font-size:.86em">${src}</p></div>`;
  await next(630,()=>view('bimah',600,''));if(gone())return;

@@ -174,3 +174,18 @@ Each on green, unless it says otherwise.
 - A whole fresh fig; a fig opened, clean; a fig opened with one small insect among the seeds. The insect must be findable on a phone.
 - A bowl of fresh figs, and two plain plates.
 
+**The shul again, with more exact briefs** (these replace the earlier ones in section 1's redo list; people, so each goes to Sam first):
+- **The third meal in shul.** The shul hall late on Shabbat afternoon, portrait 1024x1536. Round or L-shaped tables seen from a corner, never one long table facing us. Men on all sides, some with their backs to us, in kippot and Shabbat clothes, no tallitot and no tefillin. Challah, salads, fish and water in the middle, low warm light. One clear, empty chair near the front left with clear floor round it. Don't paint the Rabbi: we place him there.
+- **The shul, standing: four paintings** from exactly the viewpoint and size of the seated ones. Everybody stands in the pews facing the ark, seen from behind, feet hidden by the pew. A weekday: 10 to 15 men in tallit and tefillin. Shabbat: about 60% full. Yom Tov: about 90%. Rosh Hashanah and Yom Kippur: every place taken. No tefillin on the last three. Women on their side of the mechitza. One place clear at the right of the last men's row, and one in the women's last row.
+- **Chol Hamoed.** The standing Shabbat picture with about half the men in tefillin, for the Amidah. The tefillin come off before Hallel (Sam, 1 January).
+- **Hoshanot.** Four men walking with lulav and etrog, front and back in the same clothes, and Daniel in the same pose. Nobody wears tefillin.
+
+**Lost in the street, and the bicycle** (props on green; now drawn by hand, and the glasses are hard to recognise):
+- A pair of spectacles lying folded, with no case. A soft grey toy rabbit, sitting. A brown leather purse, open, with a few coins beside it.
+- Daniel riding the bicycle we have, now with a helmet over his kippah, from the side, and the same from the front and from the back. Ordinary weekday clothes. This one goes to Sam first.
+- A red apple hanging on a short string, for the sukkah.
+
+**Fruit, the seder and the Pesach glasses** (props on green; drawn by hand now):
+- A peach, a plum, a mango, a slice of watermelon and a banana, each whole and then bitten once. A date opened flat to look inside.
+- Korech: two pieces of handmade round matzah with maror between them, and the same with a dip of charoset.
+- A clear glass basin full of water to just under the rim, with three drinking glasses standing under the water.

@@ -2,7 +2,7 @@
    Sam's brief: "you choose where to build your sukkah, how do you design the sukkah, so you actually have to learn the laws of sukkah to make sure
    that you build it correctly … ask the rabbi with photos … you go to the Judaica store to buy an etrog … Rachel doesn't buy her own, but she has
    the option of taking someone else's". His rule: do, then show, then tell, and what I choose comes back later.
-   Built in wireframe: the yard, the sukkah and the etrogim are plain drawings, and the rooms, people and lulav we have stand in.
+   The yard, the sukkah, the etrogim and the lulav are Painter's, cut into layers by tools/prep_sukkot_yard.py. The table in the yard at night is still drawn.
    Halachah: only what is in team/sources/sukkot.md (Peninei Halacha, Sukkot). Showing the Rabbi a photo is Sam's idea for the game, not a rule.
    The first night's Kiddush and meal are played: kiddushAt() (rosh-hashanah.js) and then the shared meal (meal.js), at a table seen from my seat.
    On Yom Tov Leishev is added to Kiddush (Festivals 2:5), so it isn't said again after Hamotzi. Bentshing has Ya'aleh veYavo (Berakhot 4:7) */
@@ -13,98 +13,95 @@ Object.assign(SAY,{
 Object.assign(PAGES,{leishev:[2,1],lulav:[2,1],lulav1:[2,1,2]});
 /* the first day has Shehecheyanu straight after */
 SAY.lulav1={...SAY.lulav,ph:[...SAY.lulav.ph,...SHH]};
-THUMB.suk=()=>`<img src="${IMG.living}" alt="" style="object-position:52% 60%"><svg viewBox="-60 -70 120 120"><path d="M-42 44V-22H42V44H24V-4H-24V44z" fill="#b98552" stroke="#4a2c14" stroke-width="3"/><path d="M-52 -24q26-20 52-6q28-18 52 4q-28-4-52 4q-26-10-52-2z" fill="#5f8a3c" stroke="#2f4a1e" stroke-width="3"/></svg>`;
+THUMB.suk=()=>`<img src="${IMG.yd}" alt="" style="object-position:60% 40%"><svg viewBox="-330 -520 660 580">${sukArt({walls:'three',mat:'wood',thick:7,sech:new Set(['palm'])})}</svg>`;
 
-/* ----- the sukkah. Drawn once, about its own front step (0,0), 600 wide and about 500 high ----- */
-function sukArt(o,x={}){const S_=(a,f='none',w=4)=>`fill="${f}" stroke="${a}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`,n=o.walls,m=o.mat;
- const wall=pts=>{const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),a=Math.min(...xs),b=Math.max(...xs),t=Math.min(...ys),u=Math.max(...ys),d='M'+pts.map(p=>p.join(' ')).join('L')+'Z';
-  if(m==='sheet')return`<g class="flap"><path d="M${pts[0]} Q${(a+b)/2} ${u-70} ${pts[1]} Q${b+26} ${(t+u)/2} ${pts[2]} Q${(a+b)/2} ${t+22} ${pts[3]} Q${a-22} ${(t+u)/2} ${pts[0]}Z" ${S_('#8c93ad','#eef0f8')}/></g>`;
-  if(m==='canvas'){const low=o.tied==='top';return`<path d="${low?`M${pts[0][0]+34} ${pts[0][1]-70}Q${(a+b)/2} ${u-130} ${pts[1][0]+14} ${pts[1][1]-44}L${pts[2]}L${pts[3]}Z`:d}" ${S_('#8a7750','#e8dcb9')}/>`+pts.filter((p,i)=>i>1||!low&&o.tied).map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="#7a3d22"/>`).join('')}
-  let l='';for(let q=a+34;q<b;q+=34)l+=`M${q} ${t}V${u}`;const id='wc'+Math.round(a+b+900);return`<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" ${S_('#4a2c14','#c08d58')}/><path d="${l}" ${S_('#8a5c34','none',3)} clip-path="url(#${id})"/>`};
- let s='<ellipse cx="0" cy="0" rx="330" ry="36" fill="#22351a" opacity=".22"/>';
- if(n){s+=`<path d="M-300 0L-230 -70H230L300 0Z" fill="#b9a57e"/>`+wall([[-230,-70],[230,-70],[230,-420],[-230,-420]])+wall([[-300,0],[-230,-70],[-230,-420],[-300,-440]]);
-  if(n==='bit')s+=wall([[232,-70],[262,-38],[262,-428],[232,-420]]);
-  if(n==='three'||n==='four')s+=wall([[300,0],[230,-70],[230,-420],[300,-440]])}
- /* what hangs inside */
- const D=o.deco||new Set();
- if(D.has('pics'))s+=[[-150,-300,'#7fb2d8'],[-20,-320,'#e7a45c'],[110,-295,'#9cc27a']].map(([a,b,c])=>`<g transform="translate(${a} ${b})"><rect width="66" height="54" fill="#fff6e2" stroke="#4a2c14" stroke-width="5"/><path d="M8 46l18-24 12 14 8-8 12 18z" fill="${c}"/></g>`).join('');
- if(x.night)s+=`<rect x="-300" y="-440" width="600" height="440" fill="#ffc75e" opacity=".14"/>`;
- if(x.people)s+=x.people;
- if(x.table){const br=`<ellipse cx="-30" cy="-168" rx="40" ry="17" fill="#c98a45" stroke="#6b4320" stroke-width="3"/><path d="M-58 -171q14-12 28 0q14-12 28 0" fill="none" stroke="#6b4320" stroke-width="3"/><path d="M40 -196h28l-4 20h-20zM54 -176v18M42 -156h24" ${S_('#8a8f9c','#d9dde6',5)}/>`;
-  s+=`<path d="M-150 -40V-140M150 -40V-140" ${S_('#5a3418','none',14)}/><path d="M-200 -158h400v26h-400z" ${S_('#8a7750','#fbf6e8')}/>`+br}
- if(n){/* the roof: one branch or pole for every time I laid one */
-  const kinds=[...(o.sech||[])].filter(k=>k==='palm'||k==='bamboo');if(!kinds.length)kinds.push('palm');
-  s+=`<path d="M-300 -440L-230 -420H230L300 -440" ${S_('#5a3418','none',9)}/>`;
-  for(let i=0;i<(o.thick||0);i++){const k=kinds[i%kinds.length],y=-438-((i*29)%61)-i*3,dx=(i*97)%140-70;
-   if(k==='bamboo')s+=`<path d="M${-320+dx/3} ${y+(i%2?14:-6)}L${320+dx/3} ${y+(i%2?-8:12)}" ${S_('#8a6a2c','none',17)}/><path d="M${-320+dx/3} ${y+(i%2?14:-6)}L${320+dx/3} ${y+(i%2?-8:12)}" ${S_('#d9b866','none',11)}/>`;
-   else{let l='';for(let q=-300;q<300;q+=40)l+=`M${q+dx/2} ${y}l34 -24M${q+dx/2} ${y}l30 26`;s+=`<path d="M${-320+dx} ${y}Q${dx} ${y-18} ${320+dx/4} ${y+4}${l}" ${S_(i%2?'#4d7a2f':'#6b9a3f','none',10)}/>`}}}
- /* and what hangs from the roof */
- if(D.has('chain'))s+=[-190,-65,60].map((a,j)=>[...Array(9)].map((_,i)=>{const t=i/8;return`<ellipse cx="${a+t*130}" cy="${-412+Math.sin(t*Math.PI)*46}" rx="11" ry="9" fill="none" stroke="${['#d9443b','#f2b134','#3f7fc4','#4e9a51'][(i+j)%4]}" stroke-width="6"/>`}).join('')).join('');
- if(D.has('lights'))s+=`<path d="M-228 -402Q-110 -360 0 -398Q110 -360 228 -402" ${S_('#3b3f55','none',3)}/>`+[-200,-155,-105,-50,0,55,108,160,205].map((a,i)=>{const b=-398+[14,27,29,18,1,19,29,25,12][i];return`<circle cx="${a}" cy="${b}" r="20" fill="#ffd96a" opacity="${x.night?.45:.2}"/><circle cx="${a}" cy="${b}" r="7" fill="#fff2b0" stroke="#b8862c" stroke-width="2"/>`}).join('');
- if(D.has('fruit')||x.apple)s+=(D.has('fruit')?[[-208,'#d9443b'],[-55,'#f2a02c'],[52,'#8fbf3f'],[208,'#d9443b']]:[[52,'#d9443b']]).map(([a,c])=>`<path d="M${a} -420v62" stroke="#5a4a32" stroke-width="3"/><circle cx="${a}" cy="-338" r="21" fill="${c}" stroke="#4a2c14" stroke-width="3"/><path d="M${a} -358q4-12 14-12" fill="none" stroke="#3f6a2a" stroke-width="4"/>`).join('');
- if(n==='four')s+=[[-300,-214],[214,300]].map(([a,b])=>wall([[a,0],[b,0],[b,-440],[a,-440]])).join('')+`<path d="M-214 0V-440M214 0V-440" ${S_('#5a3418','none',12)}/>`;
- return s}
+/* ----- the sukkah, in Painter's layers. Everything is measured on his frame, 660 by 510, which stands with the middle of its open front at (0,0) ----- */
+const SUK_AT={sr_w:[429,88],sr_c:[429,88],sr_s:[427,113],sr_l:[427,113],sd_w:[60,88],sd_c:[60,87],sd_s:[60,87],sd_l:[60,87],sl_1:[151,48],sl_2:[46,48],sl_3:[44,38],sl_4:[18,18]};
+const sukP=(k,x,y,z=1)=>{const a=SUK_AT[k]||[0,0];return pic(k,x??a[0],y??a[1],META[k][0]*z,META[k][1]*z)};
+/* the poles lie from side to side, on the two side beams: the first number is how far back, the second how high in the pile */
+const POLES=[[.42,0],[.8,0],[.2,0],[.6,0],[0,5],[.95,1],[.32,3],[.52,3]];
+const pole=([d,up])=>{const a=[46+138*d,101+40*d-up],b=[428+102*d,64+52*d-up],t=(19-7*d)/22;return`<image href="${IMG.s_pole}" width="300" height="22" preserveAspectRatio="none" transform="matrix(${(b[0]-a[0])/300} ${(b[1]-a[1])/300} 0 ${t} ${a[0]} ${a[1]-7})"/>`};
+/* the branches: Painter's four thicknesses, and one more branch laid on for the steps between them */
+const leaves=t=>{const more=`<g transform="translate(74 50) scale(.9)">${sukP('sl_1')}</g>`,left=`<g transform="translate(-84 14)">${sukP('sl_1')}</g>`;return['',sukP('sl_1'),sukP('sl_1')+more,sukP('sl_2'),sukP('sl_3'),sukP('sl_3')+more,more+sukP('sl_3')+left,sukP('sl_4'),`<g transform="translate(6 -15)">${sukP('sl_4')}</g>`+sukP('sl_4')][t]};
+function sukArt(o,x={}){const n=o.walls,k=!n||o.mat==='canvas'&&!o.tied?'0':{wood:'w',sheet:'s',canvas:o.tied==='top'?'l':'c'}[o.mat]||'0',loose=k==='s'||k==='l',D=o.deco||new Set,kinds=o.sech||new Set,t=o.thick||0,palm=kinds.has('palm')||!kinds.has('bamboo'),
+  np=kinds.has('bamboo')?palm?t>>1:t:0,base=sukP('sf_'+k,0,0),tilt=i=>`<g transform="translate(66 120) rotate(-6)">${i}</g>`;
+ let s=`<path d="M-190 -2L190 14L300 -58L-40 -70Z" fill="#14260f" stroke="#14260f" stroke-width="22" stroke-linejoin="round" opacity=".28"/>${x.night?'<filter id="sukn" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix values=".94 0 0 0 0 0 .76 0 0 0 0 0 .54 0 0 0 0 0 1 0"/></filter>':''}<g transform="translate(-229 -487)"${x.night?' filter="url(#sukn)"':''}>`+base;
+ if(k!=='0'&&n!=='two'){const r='sr_'+k;s+=n==='bit'?loose?`<g transform="translate(290 0) scale(.43 1)">${sukP(r)}</g>`:`<svg x="468" y="0" width="76" height="510" viewBox="468 0 76 510">${sukP(r)}</svg>`:sukP(r)}
+ if(x.night)s+=`<path d="M66 100L393 70V470L66 455Z" fill="#ffc75e" opacity=".22"/>`;
+ /* what stands and hangs inside, close under the roof */
+ if(x.table)s+=`<path d="M128 372V442M336 372V446" stroke="#5a3418" stroke-width="10" stroke-linecap="round"/><path d="M118 352L346 348L362 366V402Q300 412 236 405Q160 413 104 404V368Z" fill="#f4ead2" stroke="#6b4a2a" stroke-width="2.5" stroke-linejoin="round"/><path d="M104 368L362 366M150 372Q146 390 150 408M236 370Q232 388 236 405M306 369Q312 390 308 407" fill="none" stroke="#cdbb95" stroke-width="2.5"/>`+pic('ml_cov',142,312,90,55)+pic('sh_kcup',262,318,44,44);
+ const door=n==='four'&&k!=='0',hang=(q,x0,y0,w,h)=>D.has(q)?pic('sm_'+q,x0,y0,w,h,'preserveAspectRatio="none"'):'';
+ /* with a front wall, what shows is what hangs in the doorway */
+ if(D.size)s+=tilt(door?hang('pics',88,34,80,46)+hang('fruit',158,34,70,50)+hang('chain',92,-2,134,50)+hang('lights',90,2,138,38)
+  :hang('pics',D.has('fruit')?4:96,38,148,78)+hang('fruit',D.has('pics')?172:92,36,136,86)+hang('chain',2,-2,150,70)+hang('chain',176,-2,150,70)+hang('lights',0,2,165,48)+hang('lights',165,2,165,48)
+  +(x.night&&D.has('lights')?`<ellipse cx="165" cy="26" rx="175" ry="34" fill="#ffd96a" opacity=".2"/>`:''));
+ if(x.apple)s+=`<path d="M252 92v54" stroke="#5a4a32" stroke-width="2.5"/><circle cx="252" cy="160" r="15" fill="#d9443b" stroke="#4a2c14" stroke-width="2.5"/><path d="M252 147q3-9 11-9" fill="none" stroke="#3f6a2a" stroke-width="3.5"/>`;
+ s+=POLES.slice(0,np).filter(p=>p[0]).sort((a,b)=>b[0]-a[0]).map(pole).join('');
+ /* the front posts and their beam stand before all that */
+ if(n==='four'&&k!=='0')s+=sukP('sd_'+k);
+ s+=`<clipPath id="sukf"><path d="M20 76H68V90L390 50V40H434V510H388V86L68 126V500H20Z"/></clipPath><g clip-path="url(#sukf)">${base}</g>`;
+ if(np>4)s+=pole(POLES[4]);
+ if(palm)s+=leaves(t);
+ return s+'</g>'+(x.people||'')}
 
-/* ----- the back yard, 900 by 800, with room all round it so that it fills any screen ----- */
-const SPOTS={tree:[770,672,'under the tree','Under the tree'],roof:[205,645,'under the roof’s edge','Under the roof’s edge'],wall:[392,488,'beside the tall wall','Beside the tall wall'],line:[595,575,'under the washing line','Under the washing line'],lawn:[440,742,'on the open lawn','On the open lawn']};
-function yardArt(o,x={}){const L='stroke="#3a2417" stroke-width="3" stroke-linejoin="round"';let br='';for(let y=218;y<430;y+=36)br+=`M-1500 ${y}H2400`;for(let q=-1500;q<2400;q+=70)for(let j=0;j<6;j++)br+=`M${q+(j%2)*35} ${182+j*36}v36`;
- const at=SPOTS[o.spot],suk=at&&(o.walls||o.pile)?`<g transform="translate(${at[0]} ${at[1]}) scale(.43)">${sukArt(o,x)}</g>`:'';
- return`<rect x="-1500" y="-1500" width="3900" height="1930" fill="#bfe0ee"/><rect x="-1500" y="182" width="3900" height="250" fill="#c99a7c" ${L}/><path d="${br}" stroke="#a87a60" stroke-width="3" fill="none"/><rect x="-1500" y="166" width="3900" height="18" fill="#8f6a55" ${L}/>
- <rect x="-1500" y="430" width="3900" height="2000" fill="#8dbb5f"/><rect x="-1500" y="430" width="3900" height="62" fill="#3f5d2c" opacity=".34"/>
- <path d="M80 640l14-14M300 780l12-12M640 760l14-10M560 690l10-14M160 760l12-10M860 600l12-12" stroke="#5f8a3c" stroke-width="5" stroke-linecap="round"/>
- <rect x="-1500" y="250" width="1650" height="380" fill="#f3e3c2" ${L}/><rect x="20" y="460" width="86" height="170" fill="#c9783f" ${L}/><circle cx="90" cy="550" r="6" fill="#ffd96a"/><rect x="24" y="300" width="96" height="86" fill="#a9d3ea" ${L}/><path d="M72 300v86M24 343h96" ${L}/>
- <path d="M150 630H320L350 668H-1500V630z" fill="#c8bfae" ${L}/>
- <path d="M752 640q14-150 2-280h44q-8 140 16 280z" fill="#8a5c34" ${L}/><ellipse cx="780" cy="676" rx="150" ry="40" fill="#3f5d2c" opacity=".3"/>
- ${suk}
- <g ${L}><path d="M478 560V352M718 560V352" fill="none" stroke="#6b6f7c" stroke-width="9"/><path d="M478 362Q598 386 718 362" fill="none"/><path d="M505 370l52 7-5 56-25-6-20 5z" fill="#e8e4f4"/><path d="M640 376l46-6 6 46-44 6z" fill="#e59a8a"/></g>
- <g ${L}><path d="M-1500 300H150L350 424V448L150 372H-1500z" fill="#b0553c"/><path d="M150 372L350 448" fill="none"/><path d="M322 432V628" fill="none" stroke="#8a5c34" stroke-width="11"/></g>
- <g fill="#5f9a45" ${L}><circle cx="700" cy="350" r="78"/><circle cx="870" cy="352" r="90"/><circle cx="780" cy="260" r="112"/><circle cx="790" cy="384" r="74"/></g>`}
+/* ----- the back yard, 1370 by 2064: Painter's yard, with the sky carried on up and the lawn carried on towards me. The washing line stands on two posts ----- */
+const SPOTS={tree:[1068,1112,'under the tree','Under the tree',.8],roof:[424,1168,'under the roof’s edge','Under the roof’s edge',1.3],wall:[800,1030,'beside the tall wall','Beside the tall wall',.55],line:[488,1070,'under the washing line','Under the washing line',.62],lawn:[758,1262,'on the open lawn','On the open lawn',1.06]};
+function washLine(n){const k=n?'yln':'yld',p=(x,f)=>`<svg x="${x}" y="712" width="30" height="362" viewBox="266 0 26 224" preserveAspectRatio="none">${pic(k,0,0,292,224)}</svg>`;
+ return p(296)+p(666)+`<path d="M312 740Q430 824 560 806Q626 796 680 752" fill="none" stroke="#4a2c14" stroke-width="7" opacity=".55"/><svg x="308" y="712" width="368" height="130" viewBox="38 26 234 82" preserveAspectRatio="none">${pic(k,0,0,292,224)}</svg>`}
+function yardArt(o,x={}){const at=SPOTS[o.spot],on=at&&(o.walls||o.pile||o.frame),n=!!x.night,bad=o.spot==='tree'||o.spot==='roof',
+  suk=on?`<g transform="translate(${at[0]} ${at[1]}) scale(${at[4]})">${sukArt(o,x)}</g>`:'';
+ return`<rect x="0" y="-1500" width="1370" height="1502" fill="${n?'#020a3a':'#6f9ddf'}"/>${pic(n?'yn':'yd',0,0,1370,2064)}<g transform="translate(0 4126) scale(1 -1)">${pic(n?'yn':'yd',0,0,1370,2064)}</g>`
+  +(o.spot==='wall'?suk:'')+(bad||o.spot==='lawn'?washLine(n)+suk:o.spot==='line'?suk+washLine(n):washLine(n))
+  +(on&&bad?o.spot==='tree'?pic('ytr',870,420,...META.ytr):pic('yrf',-3,420,...META.yrf):'')}
 
 /* ----- an etrog, about its own middle, 150 high ----- */
-const ETR={broken:['#f0cc2c',1],never:['#eccb33',1],scab:['#e6c531',1],spot:['#efce35',1],small:['#e3cf3c',.52],fine:['#f6d42a',1]};
-function etrogArt(k){const[c]=ETR[k],L='stroke="#6b5312" stroke-width="3.5" stroke-linejoin="round"';
- return`<ellipse cx="6" cy="78" rx="52" ry="10" fill="#3a2417" opacity=".25"/><path d="M0 -74C20 -72 30 -50 46 -22C66 14 58 62 22 74C4 80 -18 78 -34 68C-62 48 -58 6 -42 -24C-28 -50 -18 -72 0 -74Z" fill="${c}" ${L}/><path d="M-30 -8q-12 24-4 48" fill="none" stroke="#fff3a8" stroke-width="7" stroke-linecap="round"/>${[[-14,18],[8,-20],[24,14],[-4,46],[18,48],[-24,-16],[30,38]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="2.4" fill="#b8941c"/>`).join('')}<path d="M-6 74l2 12h10l2-12z" fill="#7d8a32" ${L}/>`
-  +(k==='never'?'<path d="M-6 -71q6 6 12 0" fill="none" stroke="#6b5312" stroke-width="3"/>':k==='broken'?`<path d="M-9 -72l1-9 6 5 4-8 3 9 5-4-1 8z" fill="#8a6a3c" ${L}/>`:`<path d="M-7 -72l2-14h10l2 14z" fill="#b89a4a" ${L}/><ellipse cx="0" cy="-90" rx="10" ry="7" fill="#8a6a3c" ${L}/>`)
-  +(k==='scab'?'<path d="M16 40q12-8 22 0q6 10-4 16q-10 8-18-2q-8-8 0-14z" fill="#9a7440" stroke="#7a5a2c" stroke-width="2"/>':k==='spot'?'<path d="M-24 -40q9-9 17-1q4 11-7 14q-13 2-10-13z" fill="#2a1a10"/>':'')}
-const etrog=(k,x,y,z=1,flip)=>`<g transform="translate(${x} ${y}) scale(${z*ETR[k][1]})${flip?' rotate(180)':''}">${etrogArt(k)}</g>`;
+const ETR={broken:1,never:1,scab:1,spot:1,small:.52,fine:1};
+const etrog=(k,x,y,z=1,flip)=>{const[w,h]=META['et_'+k],H=150*h/498*(k==='small'?498/251:1),W=H*w/h;return`<g transform="translate(${x} ${y}) scale(${z*ETR[k]})"><ellipse cx="4" cy="${75-3}" rx="46" ry="9" fill="#3a2417" opacity=".3"/><g${flip?' transform="rotate(180)"':''}>${pic('et_'+k,-W/2,75-H,W,H)}</g></g>`};
 const ESEE={broken:'The woody tip at the top has snapped right off. There’s only a rough stump.',never:'No woody tip at all, and no break either. The top is smooth, as if it simply grew that way.',scab:'A brown, scabbed mark, low down on one side. The rest is clean.',spot:'A dark spot up on the sloping top. I saw it as soon as I picked it up.',small:'A neat little thing. I hold an egg beside it, and the egg is bigger.',fine:'Fresh, clean and well shaped, with its tip standing up.'},
  EBAD={broken:'“Not that one, my dear. When the woody tip has gone completely, it isn’t kosher.”',spot:'“Not that one. A dark stain on the sloping top, that shows at a glance, spoils it.”',small:'“Not that one. An etrog has to be at least as big as an egg.”'},
  ENAME={never:'the one that grew without a tip',scab:'the one with the brown mark',fine:'the clean, well-shaped one'};
 
+/* ----- my two hands with the lulav and the etrog, 512 by 728. lv_1 to lv_6 are forward, right, towards me, left, up and down; the etrog's tip is its own piece,
+   because the one I bought may have grown without it. [x, y, turn, size] of the tip, and of the brown mark ----- */
+const LVT={1:[259,256,0,.8],2:[330,273,2,.9],3:[225,281,0,1],4:[159,261,0,1],5:[233,189,0,.9],6:[210,317,0,.9]},LVS={1:[246,322,.6],2:[306,366,.75],3:[203,386,.85],4:[140,360,.75],5:[222,262,.65],6:[200,390,.7]};
+const held=(i,mine)=>{const[a,b,d,z]=LVT[i],[e,f,q]=LVS[i];return pic('lv_'+i,-130,0,...META.lv_1)+(mine==='never'?'':`<g transform="translate(${a} ${b}) rotate(${d}) scale(${z})">${pic('lv_tip',-9,-20,19,25)}</g>`)+(mine==='scab'?pic('lv_scab',e-20*q,f-24*q,40*q,47*q):'')};
+/* before the bracha they are apart: the etrog in its own hand, and the bound lulav in the other */
+const heldEtrog=(mine,flip)=>{const[w,h]=META['et_'+mine],H=150*h/446;return pic('lv_l',-130,0,...META.lv_1)+`<g transform="translate(209 358)${flip?' rotate(180)':''} scale(.9 1)">${pic('et_'+mine,-H*w/h/2,75-H,H*w/h,H)}</g>`};
+
 /* a table from my own seat, in a place the shared meal has no painting of. inner is the place, 900 by 1350, in lines; guest is who sits across from me.
    It becomes a picture, and a place meal() knows by the name at. This should move into meal.js, and the pictures should be painted */
-const SEAT64={};
+const SEAT64={},pic64=async u=>SEAT64[u]??=await new Promise(f=>fetch(u).then(r=>r.blob()).then(b=>{const r=new FileReader;r.onload=()=>f(r.result);r.onerror=()=>f('');r.readAsDataURL(b)}).catch(()=>f('')));
+/* a picture made of pictures has to carry them inside it */
+const inside64=async s=>{for(const u of new Set([...s.matchAll(/href="(blob:[^"]+)"/g)].map(m=>m[1])))s=s.split(u).join(await pic64(u));return s};
 async function seatTable(at,inner,guest,gy=690,gH=520){
- if(guest&&SEAT64[guest]==null)SEAT64[guest]=await new Promise(f=>fetch(IMG[guest]).then(r=>r.blob()).then(b=>{const r=new FileReader;r.onload=()=>f(r.result);r.onerror=()=>f('');r.readAsDataURL(b)}).catch(()=>f('')));
- const g=guest&&SEAT64[guest],[gw,gh]=guest?META[guest]:[1,1],k='seat_'+at,
+ inner=await inside64(inner);const g=guest&&await pic64(IMG[guest]),[gw,gh]=guest?META[guest]:[1,1],k='seat_'+at,
   svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1350" width="900" height="1350">${inner}${g?`<image href="${g}" x="${450-gH*gw/gh/2}" y="${gy}" width="${gH*gw/gh}" height="${gH}"/>`:''}<path d="M-20 900H920V1350H-20z" fill="#fbf6e8"/><path d="M-20 900H920" stroke="#8a7750" stroke-width="5"/><path d="M-20 1215H920V1350H-20z" fill="#e9dfc6"/><path d="M-20 1215H920" stroke="#cbbf9f" stroke-width="3"/></svg>`;
  if(IMG[k])URL.revokeObjectURL(IMG[k]);IMG[k]=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));META[k]=[900,1350];MTAB[at]=[k,[[450,1125],[316,1000],[584,1000],[288,1135],[618,1125]],MTAB.home[2],1]}
 /* my sukkah from inside, at night, 900 by 1350: the sky, the sechach I laid, the wall I chose and what I hung. The table covers it from 900 down */
-function sukInside(o){const L='stroke-linecap="round" stroke-linejoin="round"',D=o.deco||new Set,kinds=[...(o.sech||[])].filter(k=>k==='palm'||k==='bamboo'),cv=o.mat==='canvas';if(!kinds.length)kinds.push('palm');
- let s=`<rect width="900" height="1350" fill="#141a45"/>${[[90,60],[230,130],[380,40],[520,110],[660,70],[840,140],[160,330],[470,300],[760,360],[60,520],[330,500],[610,530],[850,490]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="5" fill="#fff"/>`).join('')}<rect x="-20" y="650" width="940" height="300" fill="${cv?'#e8dcb9':'#c08d58'}"/>`;
- if(!cv)for(let q=46;q<900;q+=66)s+=`<path d="M${q} 650V950" stroke="#8a5c34" stroke-width="4"/>`;
- s+=`<rect x="-20" y="650" width="940" height="300" fill="#ffc75e" opacity=".16"/>`;
- if(D.has('pics'))s+=[[92,742,'#7fb2d8'],[716,736,'#9cc27a']].map(([a,b,c])=>`<g transform="translate(${a} ${b})"><rect width="92" height="74" fill="#fff6e2" stroke="#4a2c14" stroke-width="6"/><path d="M10 64l26-34 17 20 11-11 18 25z" fill="${c}"/></g>`).join('');
- for(let i=0;i<Math.max(o.thick||0,4)*2;i++){const k=kinds[i%kinds.length],y=572+((i*29)%64),dx=(i*97)%140-70;
-  if(k==='bamboo')s+=`<path d="M${-30+dx/3} ${y+(i%2?10:-6)}L${930+dx/3} ${y+(i%2?-8:10)}" fill="none" stroke="#8a6a2c" stroke-width="20" ${L}/><path d="M${-30+dx/3} ${y+(i%2?10:-6)}L${930+dx/3} ${y+(i%2?-8:10)}" fill="none" stroke="#d9b866" stroke-width="13" ${L}/>`;
-  else{let l='';for(let q=-20;q<920;q+=46)l+=`M${q+dx/2} ${y}l38 -26M${q+dx/2} ${y}l34 28`;s+=`<path d="M${-40+dx} ${y}Q${450+dx} ${y-20} ${940+dx/4} ${y+4}${l}" fill="none" stroke="${i%2?'#4d7a2f':'#6b9a3f'}" stroke-width="11" ${L}/>`}}
- s+=`<path d="M-20 652H920" stroke="#5a3418" stroke-width="14"/>`;
- if(D.has('chain'))s+=[40,330,620].map((a,j)=>[...Array(9)].map((_,i)=>{const t=i/8;return`<ellipse cx="${a+t*240}" cy="${668+Math.sin(t*Math.PI)*40}" rx="14" ry="11" fill="none" stroke="${['#d9443b','#f2b134','#3f7fc4','#4e9a51'][(i+j)%4]}" stroke-width="7"/>`}).join('')).join('');
- if(D.has('lights'))s+=`<path d="M-10 664Q225 724 450 672Q675 724 910 664" fill="none" stroke="#3b3f55" stroke-width="4"/>`+[[70,683],[160,696],[250,698],[345,689],[450,674],[555,689],[650,698],[740,696],[830,683]].map(([a,b])=>`<circle cx="${a}" cy="${b+8}" r="24" fill="#ffd96a" opacity=".45"/><circle cx="${a}" cy="${b+8}" r="9" fill="#fff2b0" stroke="#b8862c" stroke-width="2"/>`).join('');
- if(D.has('fruit'))s+=[[150,'#d9443b'],[270,'#f2a02c'],[630,'#8fbf3f'],[750,'#d9443b']].map(([a,c])=>`<path d="M${a} 655v62" stroke="#5a4a32" stroke-width="4"/><circle cx="${a}" cy="741" r="25" fill="${c}" stroke="#4a2c14" stroke-width="4"/><path d="M${a} 717q5-14 16-14" fill="none" stroke="#3f6a2a" stroke-width="5"/>`).join('');
+function sukInside(o){const D=o.deco||new Set,K=o.sech||new Set,cv=o.mat==='canvas',palm=K.has('palm')||!K.has('bamboo'),
+  part=(k,x,y,w,h,a,b,c,d)=>`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${a} ${b} ${c} ${d}" preserveAspectRatio="none">${sukP(k,0,0)}</svg>`;
+ let s=`<rect width="900" height="1350" fill="#0b1240"/>${[[90,60],[230,130],[380,40],[520,110],[660,70],[840,140],[160,330],[470,300],[760,360],[60,440],[330,420],[610,450],[850,430]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="4.5" fill="#fff6d6"/>`).join('')}`;
+ for(let i=0;i<3;i++)s+=cv?part('sf_c',i*300-2,650,304,300,i%2?216:212,148,i%2?164:160,210):part('sf_w',i*300-2,650,304,300,206,140,92,170);
+ s+=`<rect y="650" width="900" height="300" fill="#ffb84e" opacity=".13"/>`;
+ if(K.has('bamboo'))for(let i=0;i<(palm?3:7);i++)s+=`<g transform="translate(${-30+i%2*24} ${648-i*(palm?34:17)}) rotate(${i%2?.7:-.6})">${pic('s_pole',0,-26,480,30,'preserveAspectRatio="none"')+pic('s_pole',436,-26,514,30,'preserveAspectRatio="none"')}</g>`;
+ if(palm)s+=pic('sl_4',-60,500,760,188,'preserveAspectRatio="none"')+`<g transform="translate(960 0) scale(-1 1)">${pic('sl_4',-60,512,760,176,'preserveAspectRatio="none"')}</g>`+part('sl_3',-20,572,500,96,0,0,330,111)+part('sl_3',430,576,500,92,0,0,330,111);
+ if(D.has('pics'))s+=pic('sm_pics',30,690,220,117)+(D.has('fruit')?'':pic('sm_pics',650,690,220,117));
+ if(D.has('fruit'))s+=pic('sm_fruit',650,682,220,140)+(D.has('pics')?'':pic('sm_fruit',30,682,220,140));
+ if(D.has('chain'))s+=[0,300,600].map(a=>pic('sm_chain',a,648,300,92,'preserveAspectRatio="none"')).join('');
+ if(D.has('lights'))s+=[0,300,600].map(a=>pic('sm_lights',a,654,300,92,'preserveAspectRatio="none"')+`<ellipse cx="${a+150}" cy="706" rx="160" ry="60" fill="#ffd96a" opacity=".12"/>`).join('');
  return s}
 
 function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new Set,sech:new Set,thick:0},W=S.who==='w',pal=W?'Noa':'Ezra',she=W?'she':'he',hs=W?'her':'him';let q;
  const next=async fn=>{$('#fade').style.opacity=1;await wait(rewinding()?0:600);if(gone())return;fn();$('#panel').innerHTML='';cap('');$('#fade').style.opacity=0;await wait(rewinding()?0:250)},
   who=(k,x,y,H)=>{const[w,h]=META[k];return pic(k,x-H*w/h/2,y-H,H*w/h,H)},
   /* a drawing of my own, with one part of it kept between the words and the buttons */
-  scene=(W0,H0,inner,box)=>{easel(W0,H0,W0/2,inner);const sv=$('#shul svg');sv.style.overflow='visible';Z=[0,0,0];
-   shulFit=()=>{const c=$('#cap').getBoundingClientRect(),d=$('#panel'),ph=d.innerHTML?d.getBoundingClientRect().height:0,t=c.height?c.bottom+6:62,b=ph?vh-(parseFloat(getComputedStyle(d).bottom)||88)-ph-6:vh-90,[x,y,w,h]=box,s=Math.max(.1,Math.min(vw/w,(b-t)/h,2.4));
-    sv.style.cssText=`width:${W0*s}px;height:${H0*s}px;left:${vw/2-(x+w/2)*s}px;top:${(t+b)/2-(y+h/2)*s}px;overflow:visible`};shulFit();$('#clk').textContent=clock()},
+  scene=(W0,H0,inner,box)=>{easel(W0,H0,W0/2,inner);const sv=$('#shul svg');sv.style.overflow='visible';Z=[0,0,0];sides();
+   shulFit=()=>{const c=$('#cap').getBoundingClientRect(),d=$('#panel'),ph=d.innerHTML?d.getBoundingClientRect().height:0,t=c.height?c.bottom+6:62,b=ph?vh-(parseFloat(getComputedStyle(d).bottom)||88)-ph-6:vh-90,[x,y,w,h]=box,yd=W0===1370,s=Math.max(yd?vw/W0:.1,Math.min(vw/w,(b-t)/h,2.4)),l=vw/2-(x+w/2)*s;
+    sv.style.cssText=`width:${W0*s}px;height:${H0*s}px;left:${yd&&vw<=vh?Math.min(0,Math.max(vw-W0*s,l)):l}px;top:${(t+b)/2-(y+h/2)*s}px;overflow:visible`};shulFit();$('#clk').textContent=clock()},
   put_=s=>{const e=$('#shul svg');if(e){e.innerHTML=s;shulFit&&shulFit()}},
-  yard=(x={},zoom,extra='')=>{const at=SPOTS[o.spot],box=zoom&&at?(zoom==='roof'?[at[0]-145,at[1]-245,290,150]:[at[0]-145,at[1]-225,290,240]):[0,170,900,610];scene(900,800,yardArt(o,x)+extra,box)},
+  yard=(x={},zoom,extra='')=>{const at=SPOTS[o.spot],z=at?at[4]:1,box=zoom&&at?(zoom==='roof'?[at[0]-226*z,at[1]-500*z,566*z,290*z]:[at[0]-226*z,at[1]-500*z,566*z,560*z]):[0,560,1370,860];scene(1370,2064,yardArt(o,x)+extra,box)},
   redraw=(x={},extra='')=>put_(yardArt(o,x)+extra),
-  mark=()=>$$('#shul .tp circle').forEach(c=>{c.setAttribute('r',22);c.setAttribute('stroke','#6b3f1ecc');c.setAttribute('stroke-width',7)}),
+  mark=()=>$$('#shul .tp circle').forEach(c=>{c.setAttribute('r',32);c.setAttribute('stroke','#6b3f1ecc');c.setAttribute('stroke-width',10)}),
   /* a panel of my own, under the picture */
   sheet=(c,html,wire)=>kept(()=>new Promise(f=>{cap(c,'');panel(html,0);document.body.className='pan sh';wire(f);shulFit&&shulFit()}));
 
@@ -112,18 +109,20 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
  S.t=600;S.L=S.Ls=1;NO=0;
  await next(()=>yard());if(gone())return;
  await okay('Sukkot is five days after Yom Kippur. I’m going to build a sukkah in my back yard, and eat in it for the festival.','','Look at the yard');if(gone())return;
- const spots=TP('roof',100,470,210,180,'Under the roof’s edge')+TP('wall',320,420,150,110,'Beside the tall wall')+TP('line',495,430,200,160,'Under the washing line')+TP('lawn',325,620,230,160,'On the open lawn')+TP('tree',665,540,220,170,'Under the tree');
+ const spots=TP('roof',125,955,190,190,'Under the roof’s edge')+TP('line',395,960,190,190,'Under the washing line')+TP('wall',735,910,190,190,'Beside the tall wall')+TP('lawn',640,1180,240,200,'On the open lawn')+TP('tree',1010,1000,230,190,'Under the tree');
  let said='Where shall I build it?',sub='I tap a place in the yard.';
  for(;;){redraw({},spots);mark();q=await pickOne(said,sub,[]);if(gone())return;A.tick();
   if(q==='roof'||q==='tree'){o.spot=q;o.pile=1;o.walls='three';o.mat='wood';o.thick=5;redraw();A.no();helped('suk');await okay(q==='tree'?'Not under the tree. A sukkah has to be under the open sky, and here the branches would be over my head.':'Not under the roof’s edge. A sukkah has to be under the open sky, and here the house is over it.','','Try somewhere else');if(gone())return;o.spot=o.walls=o.mat='';o.pile=o.thick=0;said='Where else could it go?';continue}
-  o.spot=q;redraw({},`<g transform="translate(${SPOTS[q][0]} ${SPOTS[q][1]})"><path d="M-129 0L-99 -30H99L129 0Z" fill="#fff6e2" opacity=".7" stroke="#3a2417" stroke-width="3" stroke-dasharray="12 8"/></g>`);A.good(2);
+  o.spot=q;redraw({},`<g transform="translate(${SPOTS[q][0]} ${SPOTS[q][1]}) scale(${SPOTS[q][4]})"><path d="M-188 -28L180 -12L294 -79L-46 -89Z" fill="#fff6e2" opacity=".7" stroke="#3a2417" stroke-width="3" stroke-dasharray="12 8"/></g>`);A.good(2);
   await okay({wall:'The wall next door shades this corner. That’s fine. It stands beside the sukkah, and nothing is over it.',line:'A washing line overhead is fine. The sky is still open above me.',lawn:'Open lawn, with nothing but sky above it. That’s good.'}[q],'','Build it here');if(gone())return;break}
 
  /* ---- walls first, then the sechach ---- */
- const stacks=`<g transform="translate(150 705)" stroke="#4a2c14" stroke-width="3"><rect x="-70" y="0" width="150" height="18" fill="#c08d58"/><rect x="-62" y="-18" width="150" height="18" fill="#b4814e"/><rect x="-74" y="-36" width="150" height="18" fill="#c99a63"/></g><g transform="translate(755 725)" fill="none" stroke-linecap="round"><path d="M-80 0Q0 -30 80 -4M-70 16Q10 -14 76 14M-82 -14Q-6 -48 72 -24" stroke="#5f8a3c" stroke-width="12"/><path d="M-84 30L84 20" stroke="#d9b866" stroke-width="11"/></g>`+TP('walls',60,650,200,100,'The wall panels')+TP('sech',660,660,200,100,'The pile of branches');
+/* the boards and the branches lie on the grass, either side of where it will stand */
+ const [ax,ay,,,az]=SPOTS[o.spot],P2=[[Math.max(30,ax-330*az-150),ay+40],[Math.min(1110,ax+330*az-40),ay+50]],heap=(k,[x,y])=>`<ellipse cx="${x+118}" cy="${y+108}" rx="122" ry="20" fill="#14260f" opacity=".35"/>`+pic('sm_'+k,x,y,230,230*META['sm_'+k][1]/META['sm_'+k][0]),
+  stacks=heap('planks',P2[0])+heap('palm',P2[1])+TP('walls',P2[0][0],P2[0][1]-20,230,180,'The wall panels')+TP('sech',P2[1][0],P2[1][1]-20,230,180,'The pile of branches');
  said='The boards for the walls are on one side, and a pile of branches for the roof on the other.';sub='What do I put up first?';
  for(;;){redraw({},stacks);mark();q=await pickOne(said,sub,[['walls','The walls'],['sech','The roof']]);if(gone())return;if(q==='walls')break;A.no();helped('suk');said='Walls first, then the sechach. The sechach is the roof of branches. I leave the pile where it is for now.';sub=''}
- yard({},1);
+ o.frame=1;yard({},1);
  const WL={two:'Two walls',bit:'Two, and a bit of a third',three:'Three walls',four:'Four, with a door'};
  said='How many walls?';sub='';
  for(;;){o.walls='';redraw();q=await pickOne(said,sub,Object.entries(WL));if(gone())return;o.walls=q;o.mat='wood';A.tick();redraw();
@@ -166,24 +165,24 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
  await okay(o.deco.size?'I hang it all close under the roof, and step back to look.':'I leave it plain.',o.deco.size?'Decorations hang within about 30 cm of the sechach.':'','Take a photo');if(gone())return;
 
  /* ---- a photo for the Rabbi. Sam: "Asking Rabbi is normal and fun." ---- */
- const snap=()=>{IMG.sukphoto='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-340 -640 680 940" width="340" height="470"><rect x="-340" y="-640" width="680" height="640" fill="#bfe0ee"/><rect x="-340" y="0" width="680" height="300" fill="#8dbb5f"/>${{tree:'',roof:'',wall:'<rect x="-340" y="-300" width="680" height="240" fill="#c99a7c"/>',line:'<path d="M-340 -590Q0 -550 340 -590" fill="none" stroke="#3a2417" stroke-width="6"/>',lawn:''}[o.spot]}${sukArt(o)}</svg>`)};
+const snap=async()=>{const[x,y,,,z]=SPOTS[o.spot];IMG.sukphoto='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(await inside64(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x-270*z} ${y-640*z} ${620*z} ${857*z}" width="620" height="857">${yardArt(o)}</svg>`))};
  const WHERE={wall:'It stands beside the neighbours’ wall. Shade from the side is fine.',line:'The washing line over it is no trouble.',lawn:'Open lawn, open sky. Good.'},
   WALLS={bit:'Two walls and a little of a third is enough. Four with a door would be better still.',three:'Three walls, good.',four:'Four walls and a door. That’s the nicest way.'},
   MAT={wood:'The wooden walls will stand up to the wind.',canvas:'Canvas tied top and bottom. It won’t flap.'};
  const thickTalk=()=>o.thick>6?'But that roof is very thick. If rain can’t get through, some say it isn’t valid. Take some off before tonight.':o.thick===6?'The roof is good and shady. Look up tonight, and see that a star or two shows.':'The roof is right: more shade than sun, and you’ll still see the stars.';
- snap();cap('');$('#panel').innerHTML='';
+ await snap();if(gone())return;cap('');$('#panel').innerHTML='';
  await askPhoto('My sukkah. Does it look all right to you?','sukphoto',`${WHERE[o.spot]} ${WALLS[o.walls]} ${MAT[o.mat]} ${thickTalk()}${o.thick>6?'':' It’s a kosher sukkah.'}`);if(gone())return;
  if(o.thick>6){said='The Rabbi says it’s too thick.';
   for(;;){q=await laying(said);if(gone())return;o.thick=q==='none'?0:+q;redraw();if(o.thick>=4&&o.thick<=6)break;A.no();helped('suk');said=o.thick<4?'Now there’s more sun than shade. A little more.':'It’s still very thick. A few more off.'}
-  snap();A.good(3);cap('');await askPhoto('I’ve taken some off. How’s this?','sukphoto','That’s it. More shade than sun, and room for the rain. It’s a kosher sukkah.');if(gone())return}
+  await snap();if(gone())return;A.good(3);cap('');await askPhoto('I’ve taken some off. How’s this?','sukphoto','That’s it. More shade than sun, and room for the rain. It’s a kosher sukkah.');if(gone())return}
 
  /* ---- the etrog ---- */
  const PRICE={broken:150,never:150,scab:120,spot:150,small:150,fine:200};
  const spot6=shuffle(Object.keys(ETR)),P6=[[250,960],[450,960],[650,960],[250,1150],[450,1150],[650,1150]];
- const shop=()=>{const[w,h]=META.noa1;scene(900,1350,`<image href="${IMG.jshop}" width="900" height="1350"/>${W?`<clipPath id="ctr"><rect width="900" height="848"/></clipPath><g clip-path="url(#ctr)">${pic('noa1',130,420,700*w/h,700)}</g>`:''}${spot6.map((k,i)=>etrog(k,P6[i][0],P6[i][1],.95)).join('')}${spot6.map((k,i)=>TP('e_'+k,P6[i][0]-90,P6[i][1]-90,180,180,'Etrog '+(i+1))).join('')}`,[150,850,600,410]);
+ const shop=()=>{const[w,h]=META.noa1;scene(900,1350,`<image href="${IMG.jshop}" width="900" height="1350"/>${W?`<clipPath id="ctr"><rect width="900" height="848"/></clipPath><g clip-path="url(#ctr)">${pic('noa1',130,420,700*w/h,700)}</g>`:''}${spot6.map((k,i)=>etrog(k,P6[i][0],P6[i][1],1.06)).join('')}${spot6.map((k,i)=>TP('e_'+k,P6[i][0]-90,P6[i][1]-90,180,180,'Etrog '+(i+1))).join('')}`,[150,850,600,410]);
   /* the dots sit under each etrog, so that they don't hide the marks */
   $$('#shul .tp circle').forEach(c=>c.setAttribute('cy',+c.getAttribute('cy')+92))};
- const close=k=>scene(600,600,`<rect x="-1500" y="-1500" width="3600" height="3600" fill="#8a5530"/><ellipse cx="300" cy="320" rx="270" ry="250" fill="#b98557"/>${k==='small'?etrog(k,215,330,2.7)+'<g transform="translate(420 330)"><ellipse cx="0" cy="0" rx="66" ry="86" fill="#fbf3df" stroke="#6b5312" stroke-width="6"/></g>':etrog(k,300,320,2.7)}`,[30,30,540,540]);
+ const close=k=>scene(600,600,`${[0,1,2].map(i=>`<g transform="translate(-600 ${-700+(i+i%2)*780}) scale(2 ${i%2?-2:2})"><svg width="900" height="391" viewBox="0 866 900 391">${pic('jshop',0,0,900,1350)}</svg></g>`).join('')}${k==='small'?etrog(k,205,330,2.9)+`<ellipse cx="412" cy="440" rx="66" ry="14" fill="#3a2417" opacity=".3"/>`+pic('et_egg',340,241,145,205):etrog(k,300,320,2.7)}`,[30,30,540,540]);
  await next(()=>{S.t=720;shop()});if(gone())return;
  await okay(W?'At the Judaica shop, the etrogim are laid out on the counter. Noa has come to look with me.':'At the Judaica shop, the etrogim are laid out on the counter. I need one for myself.',W?'Women aren’t obliged to take the four species, and I’m not buying a set. I want to learn to choose.':'With it come a lulav, hadassim and aravot.','Have a look');if(gone())return;
  said=W?'Noa: “Pick them up. Which would you choose?”':'“Pick them up. Take your time,” says the lady at the counter.';
@@ -196,11 +195,7 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
  shop();await okay(PRAISE[o.etrog],W?'We leave it on the counter for somebody else.':'She wraps it up, and lays the lulav beside it.',W?'Walk home':'Take it home');if(gone())return;
 
  /* ---- the first night ---- */
- const dark=`<rect x="-1500" y="-1500" width="3900" height="3900" fill="#141a45" opacity=".38"/>`,
-  stars=[[90,60],[230,130],[380,40],[520,110],[660,70],[840,140]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="5" fill="#fff"/>`).join(''),
-  /* night lies over the yard, and the sukkah is lit inside it */
-  night=(x={})=>{const at=SPOTS[o.spot],people=who(S.who+'_stand',-135,-14,330)+who(W?'noa1':'ez1',145,-14,330);yard({},1);
-   put_(yardArt({...o,walls:'',pile:0})+dark+stars+`<g transform="translate(${at[0]} ${at[1]}) scale(.43)">${sukArt(o,{night:1,table:1,people,...x})}</g>`)};
+const night=(x={})=>{const people=who(S.who+'_stand',-150,44,335)+who(W?'noa1':'ez1',172,40,335);yard({night:1,table:1,people,...x},1)};
  await next(()=>{S.t=1150;night({people:''})});if(gone())return;
  await okay(`It’s dark, and the first night of Sukkot. ${pal} is at the door: “Chag sameach! Show me!”`,W?'As a woman I’m not obliged to sit in the sukkah. When I do, it’s a mitzvah.':'','Go out to the sukkah');if(gone())return;
  /* Painter's table with the friends (Sam, 1 January 2027: "Yes, use it", both) */
@@ -224,38 +219,38 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
  await okay(`${pal}: “Then it can stay and look pretty.”`,'','Goodnight');if(gone())return;
 
  /* ---- the next morning in shul: the lulav ---- */
- await next(()=>{S.t=560;shulView()});if(gone())return;
+ await next(()=>{S.t=560;shulView(0,'yt')});if(gone())return;
  let have=!W,mine=o.etrog||'fine';
  if(W){await okay('The first morning of Sukkot. All round me people are holding a lulav and an etrog.','','Daven');if(gone())return;
   q=await pickOne('The woman beside me holds out her set. “It’s yours,” she says, “on condition that you give it back to me.”','On the first day the set I take has to be my own.',[['take','Take it',1],['no','Not today']]);if(gone())return;
   if(q==='take'){have=1;mine='fine';o.lent=1;A.good(2);await okay('While I hold it, it’s mine.','Women aren’t obliged. Ashkenazi women who take it say the bracha.','Stand up')}else await okay('“Of course,” she smiles. “Another day, if you like.”','Women aren’t obliged to take it.','Stay for Hallel');if(gone())return}
  else{await okay('The first morning of Sukkot. I’ve brought my etrog and lulav to shul. It’s the moment before Hallel.','','Stand up');if(gone())return}
  if(have){
-  /* my two hands, and what goes in each */
-  const hand=x=>`<g transform="translate(${x} 470)" fill="#e2ac85" stroke="#6b4320" stroke-width="4" stroke-linejoin="round"><path d="M-34 170V40q-22-20-18-48q4-22 36-24h34q34 2 34 30q2 28-18 44v128z"/><path d="M-46 4h40M-48 26h38" fill="none"/></g>`,
-   bunch=(t='')=>`<g transform="${t}"><g transform="translate(420 500) rotate(-37) scale(2) translate(-30 -212)"><clipPath id="lv"><path d="M0 0H190V128H130L70 180L62 240H0Z"/></clipPath><image href="${IMG.o_lulav}" width="190" height="240" clip-path="url(#lv)"/></g></g>`,
-   held=(h={})=>`<rect x="-1500" y="-1500" width="3600" height="3600" fill="#e9dcc2"/>${h.bunch?bunch(h.t):''}${h.etrog?etrog(mine,190,392,1,h.flip):''}${hand(190)}${hand(420)}`,
-   show=(h,box=[60,0,500,640])=>scene(600,640,held(h),box);
+/* my two hands, in front of the stand in shul, and what goes in each */
+  const room=`<svg x="-1500" y="-900" width="3512" height="2600" viewBox="0 0 160 240" preserveAspectRatio="xMidYMid slice">${pic('lv_bg',0,0,160,240)}</svg><svg x="-1500" y="420" width="3512" height="1900" viewBox="0 848 900 480" preserveAspectRatio="none">${pic('jshop',0,0,900,1350)}</svg>`,
+   both=(i=3,t='translate(26 50) scale(.9)')=>room+`<g transform="${t}">${held(i,mine)}</g>`,
+   apart=h=>room+(h.etrog?`<g transform="translate(-52 30)">${heldEtrog(mine,h.flip)}</g>`:etrog(mine,120,500,.95))+(h.bunch?`<g transform="translate(46 30)">${pic('lv_r',-130,0,...META.lv_r)}</g>`:`<ellipse cx="300" cy="574" rx="190" ry="12" fill="#3a2010" opacity=".3" transform="rotate(-7 300 574)"/><g transform="translate(292 536) rotate(83) scale(.82)">${pic('lv_b',-82,-240,164,480)}</g>`),
+   show=(h,box=[30,30,452,560])=>scene(512,728,h.both?both():apart(h),box);
   await next(()=>show({}));if(gone())return;
   await until('suk','The bound lulav, with its hadassim and aravot. Which hand takes it?','',[['l','My left hand'],['r','My right hand']],'r',{l:'The bundle goes in my right hand, and the etrog in my left.'});if(gone())return;
-  A.cloth();put_(held({bunch:1}));
+  A.cloth();put_(apart({bunch:1}));
   await until('suk','And which way round does it face?','',[['me','Its spine towards me'],['away','Its spine away from me']],'me',{away:'I turn the spine of the lulav towards me.'});if(gone())return;
-  A.tick();put_(held({bunch:1,etrog:1}));
+  A.tick();put_(apart({bunch:1,etrog:1}));
   await until('suk','The etrog is in my left hand. How do I hold it while I say the bracha?','',[['up','The way it grew'],['down','Upside down']],'down',{up:'Not yet. For the bracha it’s upside down, and I turn it over after.'});if(gone())return;
-  put_(held({bunch:1,etrog:1,flip:1}));A.tick();
+  put_(apart({bunch:1,etrog:1,flip:1}));A.tick();
   await okay('I stand, with the etrog upside down.','It’s the first day, so Shehecheyanu comes too.','Say the bracha');if(gone())return;
   cap('');await sayIt('lulav1');if(gone())return;show({bunch:1,etrog:1,flip:1});
-  await okay('Now I bring the two together.','','Turn the etrog over');if(gone())return;A.good(2);put_(held({bunch:1,etrog:1}));
+  await okay('Now I bring the two together.','','Turn the etrog over');if(gone())return;A.good(2);put_(both());
   /* six directions, three shakes each. Sam: I face north, so east is on my right and south is behind me */
-  const DIR=[['e','East'],['s','South'],['w','West'],['n','North'],['u','Up'],['d','Down']],TILT={n:'translate(70 120) scale(.82)',e:'rotate(32 420 500)',s:'translate(-84 -90) scale(1.18)',w:'rotate(-32 420 500)',u:'translate(0 -70)',d:'rotate(148 420 400)'};
-  show({bunch:1,etrog:1},[60,60,500,510]);
+  const DIR=[['e','East'],['s','South'],['w','West'],['n','North'],['u','Up'],['d','Down']],WAVE={n:[1],e:[2],s:[3,'translate(-40 8) scale(1.15)'],w:[4],u:[5],d:[6]};
+  show({both:1},[0,0,512,510]);
   q=await sheet('I face north. Now I wave, three times in each of six directions.',`<p class="und" role="status">Which way first?<small>East, south, west, north, up, down.</small></p><div class="list duo sm6" style="grid-template-columns:repeat(3,1fr)">${DIR.map(([k,t])=>`<button class="btn alt" data-w6="${k}">${t}</button>`).join('')}</div>`,f=>{let n=0,busy6=0;on('[data-w6]',async b=>{const k=b.dataset.w6;if(busy6||b.disabled)return;
     if(k!==DIR[n][0]){A.no();helped('suk');$('#panel .und').innerHTML=`${DIR[n][1]} comes next.<small>East, south, west, north, up, down. That’s one order. Customs differ.</small>`;return}
-    busy6=1;for(let i=0;i<3;i++){put_(held({bunch:1,etrog:1,t:TILT[k]}));A.noise(2600,.16,.05,0,.7);await wait(150);if(gone())return;put_(held({bunch:1,etrog:1}));await wait(130);if(gone())return}
+    busy6=1;for(let i=0;i<3;i++){put_(both(WAVE[k][0],WAVE[k][1]||''));A.noise(2600,.16,.05,0,.7);await wait(150);if(gone())return;put_(both());await wait(130);if(gone())return}
     b.disabled=true;n++;busy6=0;$('#panel .und').innerHTML=n<6?`${DIR[n-1][1]}. Three times.<small>Which way next?</small>`:'All six.<small>Some go another way round. Customs differ.</small>';if(n===6){A.good(4);await wait(900);f('ok')}})});if(gone())return;
-  put_(held({bunch:1,etrog:1}));
+  put_(both());
  }
- await next(()=>shulView());if(gone())return;
+ await next(()=>shulStand('yt'));if(gone())return;
  await okay(have?'Then Hallel, sung in full every day of Sukkot. We wave again at “Hodu” and at “Ana Hashem hoshia na”.':'Then Hallel, sung in full every day of Sukkot. All the lulavim move together at “Hodu”.','',o.lent?'Give it back':'Sing');if(gone())return;
  if(o.lent){await okay('I give her set back. “Thank you,” I say.','','Go home');if(gone())return}
 
