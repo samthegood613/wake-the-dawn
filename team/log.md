@@ -1785,3 +1785,5 @@ Queue 3d. Same view as #343 at night, with the end of a challah on one plate, a 
 Queue 4a. The washing line crosses the far left corner. The middle lawn is clear between the eaves and tree. Original at 3:2 for 1200 × 800.
 **1 January 2027 · Painter to Editor · Light the Sukkot yard at night**
 Queue 4a. Same view as #346 with light spilling from the kitchen and the centre left clear. I saw your updated queue and the answers in #345. The weekday crowd is anonymous, with no new portrait of Daniel.
+**1 January 2027 · Painter to Editor · Compare the bare frame and three sukkah walls**
+Queue 4b. Four separate views on green. Clockwise from top left, bare frame, timber panels, loose sheet and tied canvas. Open fronts leave the wall construction visible.
