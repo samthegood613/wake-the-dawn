@@ -117,7 +117,7 @@ async function yizkor(k,to,gone,back){const w=S.who,st=w==='m'?[['km1l',520],['k
    +/* a chag, so nobody has tefillin on */st.map(([n,x])=>{const h=tallAt('kip_side',n,x,770),W1=h*META[n][0]/META[n][1];return pic(w==='m'?n+'_x':n,x-W1/2,770-h,W1,h)}).join('')
    +`<path d="M420 640H2000V880H420Z" fill="#9a6a38" ${INK7}/><path d="M420 640H2000V664H420Z" fill="#b98957" ${INK7}/>${[...Array(5)].map((_,i)=>`<path d="M${450+i*120} 690h92v160h-92z" fill="none" stroke="#6b4522" stroke-width="5"/>`).join('')}`
    +man(w+'_stand',372,890,tallAt('kip_side',w+'_stand',372,890)),[30,160,760,750]),
-  put2=()=>{inside();$('#shul svg').insertAdjacentHTML('beforeend',thing7('seat','My seat',440,560,340,320,`<g transform="translate(606 622)">${pic('o_siddur',-46,-66,92,88)}</g>${dot7(606,760)}`))};
+  put2=()=>{inside();$('#shul svg').insertAdjacentHTML('beforeend',thing7('seat','My seat',440,560,340,320,`<g transform="translate(606 622)">${pic('o_siddur',-29,-30,58,55)}</g>${dot7(606,760)}`))};
  await okay('Next is Yizkor. People remember relatives who have died, and promise to give tzedakah for them.','It comes after the Torah reading, four times a year. Peninei Halacha, Festivals 2:8');if(gone())return;
  await okay('The custom is that those whose parents are both living go out, and the others stay.','That way nobody stands silent while the others say it.');if(gone())return;
  await to(S.t,put2);if(gone())return;

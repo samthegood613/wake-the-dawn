@@ -30,6 +30,8 @@ RULER={
  shul_aisle:{eye:453,up:227},shav:{eye:827,up:175},
  /* halls and shops */
  hall:{eye:560,up:249},kiddush:{eye:640,up:215,tops:[[60,800,480,930,75],[870,800,1300,930,75]]},aisle:{eye:595,up:145,tops:[[270,830,650,1075,1204,1204]]},nr_bed:{eye:567,up:125},nr_kit:{eye:567,up:125},nr_open:{eye:567,up:125},hshop:{eye:400,up:165},
+ work:{eye:620,up:157,tops:[[0,880,900,1080,75]]},bed_m1:{eye:480,up:170},bed_m1s:{eye:480,up:170},bed_m2:{eye:480,up:170},/* their bedroom: the bedside table is 60 and the bench 45 */
+ dlight:{eye:420,up:136,tops:[[150,600,520,690,900,915]]},purt:{eye:-190,up:213,tops:[[0,560,900,1130,75]]},/* the man at the candles, and the wine bottle */
  town:{skip:1},map:{skip:1},theatre:{skip:1},sky3:{skip:1},hanuk:{skip:1},
  /* drawn in code */
  candle_window:{mark:'M262 90H538V300H262Z',eye:500,up:160,tops:[[206,585,594,605,862,862]]},
@@ -56,8 +58,8 @@ const cmOf=n=>{if(n in CM)return CM[n];const k=Object.keys(CM).find(k=>/[*?]/.te
  whoAt=(room,n,x,y)=>stand7(n,x,y,tallAt(room,n,x,y,1)),
  thingAt=(room,n,x,y,floor)=>prop7(n,x,y,tallAt(room,n,x,y,floor)*META[n][0]/META[n][1]);
 /* walking through our home, I'm as tall as the ruler says */
-for(const r of['bed','bath','living','kit'])Object.defineProperty(TALL,r,{get:()=>Math.round(tallAt(r,(S.who||'m')+'_stand',0,FEET[r],1))});
+if(typeof document!=='undefined'){for(const r of['bed','bath','living','kit'])Object.defineProperty(TALL,r,{get:()=>Math.round(tallAt(r,(S.who||'m')+'_stand',0,FEET[r],1))});
 /* when a panel opens or closes, a picture that fills the screen makes room for it, or takes the room back */
-new MutationObserver(()=>{if(mode==='shul'&&shulFit&&!Z)shulFit()}).observe($('#panel'),{childList:true});
+new MutationObserver(()=>{if(mode==='shul'&&shulFit&&!Z)shulFit()}).observe($('#panel'),{childList:true})}/* the checker reads this file outside the game, where there's no page */
 /* tests/check_sizes.py is watching, and needs to know which picture is which */
 if(window.sizeIt)Object.assign(window,{IMG_:IMG,META_:META});
