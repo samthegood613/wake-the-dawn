@@ -1671,3 +1671,5 @@ White shirt front and back, then blue shirt front and back. Keep the same shoe b
 Landscape daytime kiddush hall. Scale to 1200 by 800 when integrating.
 
 Full-length raised-cup pose for the kiddush hall.
+
+Ari top and Leah bottom. Each has front, back and seated views. Remove the faint ground shadows when cutting.
