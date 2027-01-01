@@ -20,13 +20,18 @@ Gathered by a helper on 31 December from the English edition (ph.yhb.org.il/en),
 ## Sechach (2:2 to 2:5, 2:12, 2:13, 2:15)
 - It grew from the ground, it is cut off from it, and it is not a made thing that can become impure.
 - Not valid: metal, plastic, a growing branch or creeper, furniture or tools even broken, food, mats for sitting on, paper, cardboard, planks like a ceiling's.
-- More shade than sun. Best if the stars show. If rain can't get through, some say it is invalid.
-- Walls first, then the sechach.
+- More shade than sun. The stars don't have to show: it is good if they can be seen through it at night, or at least some sun by day, and even when no ray of sun comes through it is kosher after the fact (2:3, SA 631:3).
+- If even rain can't get through, some say it is invalid, and we follow them unless it can't be thinned, such as on Shabbat and Yom Tov (2:3, MB 631:6). In the game it isn't kosher (Sam, 1 January 2027).
+- Wooden beams: planks of 4 tefachim (about 30 cm) or more aren't used, because they look like a ceiling. Today we are strict with narrower planks too. Under one tefach (about 7.5 cm) is fine for everybody, if they aren't nailed or glued. The sechach may rest on a wider beam (2:4, SA 629:18, MB 49).
+- Walls first, then the sechach. If the sechach went on first, some say it is invalid and others that it is kosher, and we are strict (2:13 and note 18, Rema 635:1, MB 10).
+- A sukkah where the smell can't be borne isn't fit to live in, and is invalid (2:15, MB 629:38). One built where nobody could sleep is invalid according to many (2:14, Rema 640:4).
+- I may sit in somebody else's sukkah with their permission (2:13, SA 637:2).
+- Two walls and a third of 7 tefachim (about 56 cm) are kosher wherever they stand (2:6, Rema 630:3).
 - Best not resting straight on metal or plastic: wooden beams go between.
 
 ## Decorations (2:10, 2:15, 2:16)
 - Decorating is a mitzvah: paper chains, pictures, lights, fruit. Hung within 4 tefachim of the sechach.
-- They aren't used or eaten during the festival.
+- They aren't used or eaten until the end of Simchat Torah, and aren't moved without a reason. Somebody who says before the festival that they may be used whenever they like may use the decorations, but not the sukkah itself (2:16, SA 638:1-2).
 
 ## Living in it (chapter 3)
 - Meals and all sleep belong in the sukkah. Fruit and a drink may be outside.

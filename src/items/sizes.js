@@ -54,7 +54,8 @@ const CM={'w_*':165,'w_pstretch':173,'m_*':177,'m_pstretch':185,m_bike:195,'fm_*
  ,ez2:176,noa1:164,leah_sh:163,rb_show:175,sh_urn_lid:5,hv_cup0:13,hv_cup1:13,sh_cup:8,sh_tbag:5,yt_cake:11
  ,o_toast:21.8,ml_bur:21.7,m_tal:189,'tr_*':165,pa_rf:174,pa_df:174,pa_rm:164,pa_dm:164,pc_rf:174,pc_df:174,pc_rm:164,pc_dm:164,'bk_rf*':174,'bk_df*':174,'bk_rm*':164,'bk_dm*':164,'bk_m*':177,'bk_w*':165,'pl_*':176,'sb_*':174,wt_e:176,wt_c:172,fm2:176,wgran:130,kn_m:135,kn_w:165,'hfm*':176,'hbm*':176,'hfw*':163,'hbw*':163,'lf_*':258
  ,k_bowl:13
- ,fu_banana:4,fu_fig:3.6,'fu_*':5,yo0:8.5,o_gragger:16};
+ ,fu_banana:4,fu_fig:3.6,'fu_*':5,yo0:8.5,o_gragger:16
+ ,tb_plate:24,tb_egg:6.5,tb_lentils:7,tb_bread:7,tb_apple:8,tb_cushion:22,tb_book:15,tb_torch:10,tb_leather:20,tb_canvas:20,tb_rubber:18};
 const cmOf=n=>{if(n in CM)return CM[n];const k=Object.keys(CM).find(k=>/[*?]/.test(k)&&new RegExp('^'+k.replace('?','.').replace('*','.*')+'$').test(n));return k?CM[k]:0},
  /* pixels to a centimetre, for something that stands at x,y in that room: on a table if that's where x,y is, and if not on the floor */
  cmAt=(room,x,y,floor)=>{const R=RULER[room];if(R.cm)return R.cm;const t=floor?0:(R.tops||[]).find(t=>x>=t[0]&&x<=t[2]&&y>=t[1]-4&&y<=t[3]+4);return!t?(y-R.eye)/R.up:t.length<6?(y-R.eye)/(R.up-t[4]):(t[4]+(t[5]-t[4])*Math.max(0,Math.min(1,(y-t[1])/(t[3]-t[1])))-R.eye)/R.up},
