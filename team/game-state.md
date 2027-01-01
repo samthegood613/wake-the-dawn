@@ -203,7 +203,7 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 ## Payday (1 January)
 - `src/items/payday.js`: six paydays. `pay1` after the two days, `pay1b` after Purim, `pay1c` after Shavuot, `pay1d` before Rosh Hashanah, `pay2` after the morning after the wedding, `pay3` after the days by the sea. From the second on I can give "The same as last month" in one tap. The last has a loan to pay back first.
 - Savings, counted in shares of half a pile: nothing given saves 3, half a tenth 2, a tenth 1, 15% none, and a fifth is one short, so something has to go. They go into the envelope "For later". `savedTo(n)` works them out from the record each time; nothing keeps a running total. `PRICE` has what things cost: phone 1; coffee machine, guitar, better bicycle (Daniel) and new coat (Rachel) 2; armchair and barbecue 3; weekend away 4; car 6.
-- `src/items/payday-things.js`: the armchair, the barbecue, the weekend away, the bicycle and the coat. Each arrives and is done once (`ARRIVES`), and is seen afterwards: `nicePd` in the living room, `bbqOut` behind its window, `coatOn` on Rachel in the street, and a blue bicycle wherever Daniel's is drawn. `kelimDip` puts one thing in the mikveh.
+- `src/items/payday-things.js`: the armchair, the braai, the weekend away, the bicycle and the coat. Each arrives and is done once (`ARRIVES`), and is seen afterwards: `nicePd` in the living room, `bbqOut` behind its window, `coatOn` on Rachel in the street, and a blue bicycle wherever Daniel's is drawn. `kelimDip` puts one thing in the mikveh.
 - For other chapters: `gave(k)`, `honour(k)`, `sold(k)`, `treat(k)`, `noCoffee()`. `PAYAT` says how many paydays come before a chapter; every chapter needs its entry there.
 - The living room and the flat draw what is new or gone (`flatPd`, `homePd`). With no television the puppet shows are on my phone, and Friday has one job less. Without coffee there's cold water before shul.
 - The coffee machine (`treat('coffee')`, `machineComes`, `kitPd`): in the catalogue, on the counter in every kitchen, and it makes the morning's coffee. It stays dry and its jug is toivelled. It can be sold for two months of giving more.
@@ -233,3 +233,5 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 - **Yizkor** (`yom-kippur.js`): Daniel's side aisle is painted (`yz_side`). Rachel's is drawn until Painter sends the women's side.
 - **Kiddush Levana** (`rosh-chodesh.js`, `yard9`): in the doorway I'm farther off, so I'm smaller.
 - `art/out.webp` is the new front of the shul, everywhere.
+
+- `src/items/uncle-norman.js`: at sheva brachot and the next morning at the pond. Cloud on Table Mountain lifts, and he says Oseh Ma’aseh Vereshit.
