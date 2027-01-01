@@ -38,6 +38,9 @@ The audit and its order are in `team/play-not-read.md`. State in the afternoon o
 | The food bank (`food-bank.js`) and the Torah school (`torah-school.js`) | Done. Pictures: queue 20 |
 | Payday and giving, and the coffee machine: `team/designs/giving-eruv-school.md` | Being built |
 | Two sides of one kitchen, and the onion: `two-sides.js` | Done. Drawn until Painter paints it |
+| Pizza, a cone and a cake: `three-plates.js`, in the unit on food | Done. Drawn until Painter paints it |
+| Soup with Pieter: who lights the flame, and bread that is left over: `soup-with-pieter.js`, in the unit on kashrut | Done. Drawn until Painter paints it |
+| A good smell outdoors: buchu, narcissus and mint, in `sights.js` | Done. Buchu waits for Sam |
 | A true size for every room | Done, in `next`: `src/items/sizes.js` |
 | The wedding presents at the mikveh, the sandek, the big Friday night of sheva brachot | Done. Pictures: queue 19, l to q |
 | The read-through against `team/voice.md`, the regrouped chapter list, a smaller download | Last, before Sam plays |
