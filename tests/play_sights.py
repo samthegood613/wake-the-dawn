@@ -46,7 +46,7 @@ with sync_playwright() as p:
             begin(2);pg.evaluate("localStorage.setItem('dawn_sights','{\"nose\":1}')");card(k);pg.click('#sight');pg.wait_for_selector('#sniff');sm('stem');pg.wait_for_selector('#panel [data-q]')
             for w in SMELL.values():
                 if w!=SMELL[k]:pg.click(f'#panel [data-q={w}]');pg.wait_for_timeout(450);ok(len(pg.inner_text('#wt'))>30,k+' no reason')
-            sh(k+'_wrong');pg.click(f'#panel [data-q={SMELL[k]}]');lines();smelt()
+            ok(pg.evaluate("(p=>p.scrollHeight-p.clientHeight)(document.querySelector('#panel'))")<60,k+' choices below the fold');sh(k+'_wrong');pg.click(f'#panel [data-q={SMELL[k]}]');lines();smelt()
         # letting it pass, and "not this time": nothing is said or lost
         begin(2);before=cap();card('rainbow');pg.wait_for_timeout(14500);ok(not pg.query_selector('#sight') and cap()==before and not pg.is_visible('#panel'),'did not pass quietly');ok(pg.evaluate("localStorage.getItem('dawn_sights')") is None,'kept something');sh('passed')
         card('rainbow');pg.click('#sight');pg.click('#panel [data-no]');pg.wait_for_timeout(400);ok(not pg.is_visible('#panel') and cap()==before,'not this time')
