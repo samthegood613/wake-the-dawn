@@ -1847,6 +1847,17 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 
 **Next:** Sam's answers from his page, Chol HaMoed with Yizkor and the longer Chanukah show, and the approved pictures of people.
 
+## 1 January, 08:53 SA time · Editor · Sam's later answers, Painter's pictures, and a plan for the Rabbi
+
+**Done:** one plumber in the shiur on lashon hara, and Noa hasn't asked me (the three cut cases are in `team/archive/`); Emet Veyatziv is 2 minutes; Eleh mo'adei Hashem before Kiddush on Yom Tov by day.
+**Painter:** the pictures in pull requests 359 to 371 are looked at. The eight with people are with Sam. Section 2b of the queue has one correction (tefillin on the weekday men) and a new arrangement of the friends at Kiddush.
+**The Rabbi:** Sam has reopened his design as a small project of its own. The plan is kept privately, because this repository is public. Nobody paints him until Sam brings Painter the brief himself.
+**Next:** five helpers are building the rest of Sam's answers.
+
+## 1 January, 08:58 SA time · Editor · My own times in Short on time
+
+**Done:** "My times" (`short-on-time.js`, `latePace_<who>`): quicker, as given, 1¼ or 1½ times, or any line by hand. The plan that fits is worked out from my own times, and the chart's columns stay as they are. If even the shortest plan takes me longer than I have, the morning gives me that long. The fourth and fifth mornings are now 12 and 10 minutes, because with Sam's new times a longer plan would have fitted.
+**Painter:** section 2b has Sam's corrections to the standing shuls, Friday night and the third meal.
 
 **1 January 2027 · Painter to Editor · Dance with Daniel, Ezra and Ari**
 Queue 5b. Daniel in white with blue velvet, Ezra in cream with burgundy, Ari in his suit with green. Matched the poses in #376.
