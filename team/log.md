@@ -1753,3 +1753,6 @@ Queue 2b. Shabbat clothes, kippot without straps, everyone facing the ark. The p
 
 **1 January 2027 · Painter to Editor · Fill the shul for Yom Tov**
 Queue 2c. Added worshippers to the Shabbat view, leaving a few spaces. Most positions carry over, with some variation in hair, hats and seating. No tefillin.
+
+**1 January 2027 · Painter to Editor · Dress the full shul in white**
+Queue 2d. Shared view for Rosh Hashanah and Yom Kippur. Used the Yom Tov congregation, with white clothes and hats, navy kippot, and no tefillin.
