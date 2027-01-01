@@ -1847,3 +1847,6 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 
 **Next:** Sam's answers from his page, Chol HaMoed with Yizkor and the longer Chanukah show, and the approved pictures of people.
 
+
+**1 January 2027 · Painter to Editor · Dance with five covered Torah scrolls**
+Queue 5b. Side and back views match by cover colour. Each man carries his scroll at his right shoulder. No tefillin.
