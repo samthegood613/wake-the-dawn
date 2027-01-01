@@ -4,7 +4,7 @@ import sys,os
 from playwright.sync_api import sync_playwright
 WAYS=[('what',dict(tef='do',pork='not',steal='not',matz='do',shm='do'),['steal','matz','shm']),('whom',dict(tef='hash',pork='hash',steal='ppl',matz='hash'),['steal','matz']),
       ('when',dict(tef='set',pork='all',steal='all',matz='set',shm='set'),['matz','steal','shm']),('where',dict(tef='every',pork='every',steal='every',matz='every',shm='land'),['shm','matz','steal']),
-      ('why',dict(tef='eid',pork='chok',steal='mish',matz='eid'),['steal','matz'])]
+      ('why',dict(tef='eid',pork='chok',steal='mish',matz='eid',shm='eid'),['steal','matz','shm'])]
 LAP="""()=>{const R=e=>e.getBoundingClientRect(),hit=(a,b)=>a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1,bad=[],g=R(document.querySelector('.k5g')),t=R(document.querySelector('.k5t'));
  const over=[['words',document.querySelector('#cap')],['button',document.querySelector('#panel')]].filter(([n,e])=>e.innerHTML&&R(e).height).map(([n,e])=>[n,R(e)]);
  const parts=[['list',R(document.querySelector('.k5l'))],...[...document.querySelectorAll('.k5c')].map(c=>{const r=R(c);return [c.dataset.c,{left:r.left,right:r.right,top:Math.max(r.top,g.top),bottom:Math.min(r.bottom,g.bottom)}]}).filter(([n,r])=>r.bottom>r.top)];
@@ -32,7 +32,7 @@ def run(b,who,W,H):
     ok('so we group them' in cap() and 'question' not in cap(),'the opening: '+cap());sh('open');v('ok')
     pg.wait_for_selector('.k5t .k5c');ok(pg.locator('.k5c').count()==5 and pg.locator('.k5r').count()==5 and pg.locator('.k5l .k5h').count()==11,'not everything is on the table');ok(pg.locator('.k5c .k5m[data-a]').count()==0,'marked too soon');lap('table');sh('table');v('ok')
     for i,(w,r,mine) in enumerate(WAYS):
-        for j in range(2 if w=='why' else 1):
+        for j in range(3 if w=='why' else 1):
             ok(pg.locator(f'.k5r.now .k5h[data-w={w}]').count()>0,f'{w}: its row is not shown');lap(f'{w} tell');
             if j==0:sh(f'{w}_tell')
             v('ok')
@@ -54,7 +54,7 @@ def run(b,who,W,H):
             pg.click('.k5r.done .k5h[data-g=not]');pg.wait_for_timeout(150);ok(pg.locator('.k5c.hit').count()==0 and not pg.query_selector('.k5t.lit'),'the light stays on')
         v('ok')
     pg.wait_for_selector('#panel [data-v=ok]');ok(pg.locator('.k5c .k5m[data-a]').count()==23,'the whole table: '+str(pg.locator('.k5c .k5m[data-a]').count()));lap('whole');sh('whole')
-    for c,t in(('pork','Don’t eat pork: a don’t, between me and Hashem, at any time, everywhere and a chok (a decree).'),('tef','Put on tefillin: a do, between me and Hashem, at set times, everywhere and eidut (to remember).'),('shm','Rest the land in the Shmitta year: a do, at set times and only in the Land of Israel. It isn’t placed yet for “towards whom” or “why was it given”.')):
+    for c,t in(('pork','Don’t eat pork: a don’t, between me and Hashem, at any time, everywhere and a chok (a decree).'),('tef','Put on tefillin: a do, between me and Hashem, at set times, everywhere and eidut (to remember).'),('shm','Rest the land in the Shmitta year: a do, at set times, only in the Land of Israel and eidut (to remember). It isn’t placed yet for “towards whom”.')):
         pg.click(f'.k5c[data-c={c}]');pg.wait_for_timeout(200);ok(cap().strip()==t,'a card read out: '+cap());lap('read '+c)
     sh('read');pg.click('.k5h[data-g=eid]');pg.wait_for_timeout(300);ok(sorted(pg.eval_on_selector_all('.k5c.hit','e=>e.map(q=>q.dataset.c)'))==['matz','tef'],'eidut');lap('eidut');sh('eidut')
     v('ok');v('chok');ok('chok' in cap(),'the answer: '+cap());sh('answer');v('ok');pg.wait_for_selector('[data-on]');ok('five ways to group' in pg.inner_text('#panel'),'the review');sh('end')

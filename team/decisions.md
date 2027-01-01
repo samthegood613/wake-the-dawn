@@ -744,3 +744,11 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - The brit: "You get to choose the sandek, either father, a grandfather, the Rabbi or uncle Norman".
 - The cars: a tester still met "the same old green one with a canvas top" in some places. Every chapter is to have the chosen cars.
 - The wedding presents: "They should Toivel stuff they got for their wedding, more difficult level of the earlier level".
+- His answers on the page, 1 January, 11:02 to 11:23:
+  - Their Hebrew names: "Right for both", "Avinu with capital A".
+  - What the friend does before converting: "Leave it unsaid".
+  - The Beth Din: "Yes, like this… Room design is wrong and we need better versions of these dayanim but fine in principle. They should only argue about things that are a genuine machloket acharonim. My choice is whether you hold your fingers to the candle before the bracha because it's a Birkat nehenin or after because it's shevach".
+  - The Havdalah song: "Wine 0:28 to 0:45, spices 1:05 to 1:22, fire 1:42 - 1:59, hamavdil 2:19 -2:55".
+  - The Shmitta year on the mitzvah table: when, where, and "eidut, it's about Shabbat/creation".
+  - Rachel's prayer at the candles: "Change it. Look it up וזכני לגדל".
+  - Their first Friday night: "Make Friday the big meal".
