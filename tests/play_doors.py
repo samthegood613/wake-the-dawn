@@ -3,7 +3,7 @@ from yizkor_steps import yizkor
 from playwright.sync_api import sync_playwright
 # plays the two doors: python3 tests/play_doors.py m,390,780 w,320,568
 # The story must be exactly where it was after any practice, for both people. Prints ERRORS [] if all is well
-ROWS='c1=mon c1=tue u=u_dav u=u_food u=u_kosher u=u_work u=u_noa u=u_words u=u_learn u=u_life c1=mine c1=fund'.split()
+ROWS='c1=mon c1=tue u=u_dav u=u_food u=u_kosher u=u_work u=u_noa u=u_words u=u_learn u=u_life c1=shop c1=fund'.split()
 DAY='suit wed mar fshab honey twins food hen stir check mez dvar tea gossip careful supper davened shiur kinds kel shop work lunch'.split()
 def run(b,who,W,H):
     pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(15000);E=[];pg.on('pageerror',lambda e:E.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0]
@@ -25,7 +25,7 @@ def run(b,who,W,H):
         pg.locator(sel).scroll_into_view_if_needed();pg.click(sel);pg.wait_for_timeout(1300);ok(not pg.is_visible('#title'),k+' does not open');ok(pg.inner_text('#cap')!='' or not pg.is_visible('#cap'),k+': an empty caption');menu();pg.wait_for_selector('[data-tb=day]')
     for k in ROWS:opens(f'[data-{k}]',k)
     # every part still opens on its own, from the page that is for us: index.html#parts
-    pg.evaluate("location.hash='#parts'");pg.click('[data-tb=day]');ok(pg.locator('[data-c1],[data-late]').count()==len(DAY)+5,'a part is missing')
+    pg.evaluate("location.hash='#parts'");pg.click('[data-tb=day]');ok(pg.locator('[data-c1],[data-late]').count()==len(DAY)+4,'a part is missing')
     for k in DAY:opens(f'[data-c1={k}]',k)
     pg.evaluate("history.replaceState(null,'',location.pathname)");pg.click('[data-tb=day]');ok(pg.locator('#who .yr button').count()==12,'the parts stay on the page')
     ok(story()==s0,'practice wrote to the story: '+story());pg.click('[data-tb=year]');sh('year');ok(pg.locator('[data-y]').count()>=10,'the year');pg.click('[data-bk]');ok(not pg.query_selector('[data-go]'),'practice counts as beginning')

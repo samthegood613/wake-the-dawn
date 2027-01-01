@@ -2,7 +2,7 @@ import sys,os
 from yizkor_steps import yizkor
 from taps import make
 from playwright.sync_api import sync_playwright
-# plays the chagim: Chanukah on the first, third and eighth nights, Purim, the night before Pesach and the seder.
+# plays the chagim: how Chanukah opens (the lighting itself is in play_chanukah.py), Purim, the night before Pesach and the seder.
 # python3 tests/play_chagim.py m,390,780 w,360,640
 def run(b,who,w,h):# the puppet show has its own test, play_television.py
     t=f'c_{who}{w}';er=[];n=[0]
@@ -36,34 +36,13 @@ def run(b,who,w,h):# the puppet show has its own test, play_television.py
     L=pg.eval_on_selector_all('[data-y]','b=>b.map(q=>q.dataset.y)');ok([k for k in L if k in('shab','rosh','kip','chan','purim','cham','seder','omer','shav','av')]==['shab','rosh','kip','chan','purim','cham','seder','omer','shav','av'],'not in the order of the year')
     # ---- Chanukah
     pg.click('[data-y=chan]');learn();sh('which')
-    def night(k,shots=False):
-        s=sh if shots else (lambda _:0)
-        for a,q in(('shelf','miracle'),('tab','street'),('door','window')):g(a);pg.wait_for_timeout(250);ok(q in cap(),f'{a}: {cap()}')
-        s('where');g('win');pg.wait_for_timeout(300)
-        if k<8:g(8);pg.wait_for_timeout(200);ok('far right' in cap(),'first place: '+cap())
-        for i in range(1,k+1):g(i);pg.wait_for_timeout(120)
-        pg.wait_for_timeout(300);r=pg.evaluate("()=>{const s=document.querySelector('#shul svg').getScreenCTM();return[206,774].map(x=>new DOMPoint(x-80,1000).matrixTransform(s).x)}");ok(w>h or(r[0]>0 and r[1]+18<w),f'menorah off the screen {r}');s('placed');g('s');v('ok');v('l');pg.wait_for_timeout(200);ok('brachot first' in cap(),'light first: '+cap());v('b');v('2' if k==1 else '3');pg.wait_for_timeout(200);ok('first night' in cap(),'how many: '+cap());v('3' if k==1 else '2')
-        pg.wait_for_selector('#panel [data-n]');ok(pg.locator('#panel h2').inner_text().endswith('of 3' if k==1 else 'of 2'),'pages');say('brachot' if shots else '')
-        if k>1:g(1);pg.wait_for_timeout(200);ok('new one first' in cap(),'oldest first: '+cap());s('first')
-        g(k);v('ok');say('neirot' if shots else '')
-        for i in range(k-1,0,-1):g(i);pg.wait_for_timeout(120)
-        s('lit')
-        if k>1:v('ok')
-        s('room');g('r');pg.wait_for_timeout(200);ok('only for looking' in cap(),'read: '+cap());g('k');s('doughpot')
-        for _ in range(4):pg.click('#panel [data-pot]')
-        for i in range(4):pg.click(f'#panel [data-b="{i}"]')
-        pg.click('#panel [data-go]')
-        for i in range(4):pg.click(f'#panel [data-b="{i}"]')
-        pg.click('#panel [data-go]');s('doughnuts');ok('Four doughnuts.' in pan(),'doughnuts: '+pan()[:80]);pg.click('#panel [data-go]');pg.wait_for_timeout(200)
-        g('d');ok('Mine' in pan() and 'The middle' in pan(),'gelt: '+pan()[:80]);pg.click('#panel [data-s]');s('spin');pg.wait_for_timeout(3700);ok('stands for' in pan(),'dreidel');ok(pg.evaluate("()=>{const c=document.querySelector('.drd').getBoundingClientRect();return[...document.querySelectorAll('.d3s')].filter(e=>e.innerText.trim()&&!document.querySelector('#wt b').innerText.startsWith('?')).length}")==4,'four sides');s('dreidel');pg.click('#panel [data-x]');g('m');say('maoz' if shots else '');v('x');s('look');v('ok');pg.wait_for_selector('#panel [data-b]');s('end')
-    pg.click('.nights [data-n="1"]');v('ok');v('go');pg.wait_for_timeout(200);ok('came for Chanukah' in cap(),'leaves without candles: '+cap());g('chan');v('y');g('drei');v('y');v('go');v('no');night(1);pg.click('#panel [data-a]');pg.wait_for_timeout(400);ok('second' in cap() or 'nightfall' in cap(),'next night: '+cap());pg.click('#menu');pg.wait_for_timeout(500)
+    pg.click('.nights [data-n="1"]');v('ok');v('go');pg.wait_for_timeout(200);ok('came for Chanukah' in cap(),'leaves without candles: '+cap());g('chan');v('y');g('drei');v('y');v('go');v('no');g('men');pg.wait_for_timeout(300);ok('see it' in cap(),'first night: '+cap());sh('where');pg.evaluate("w=>localStorage.setItem('dawn_p_chan_'+w,'1')",who);pg.click('#menu');pg.wait_for_timeout(500)
     def fits():
         r=pg.evaluate("()=>{const b=document.querySelector('#who [data-bk]').getBoundingClientRect();return[b.top,b.bottom,innerHeight]}");ok(r[1]<=r[2]-20 or w>h,f'the menu runs off the screen {r}')
     def again(k):
         if pg.query_selector('[data-yr]'):pg.click('[data-yr]')
         fits();pg.click(f'[data-y={k}]')
-    again('chan');pg.wait_for_selector('.nights');ok(not pg.query_selector('.page'),'learns twice');ok('alt' not in pg.get_attribute('.nights [data-n="2"]','class'),'next night not offered');pg.click('.nights [data-n="3"]');night(3,True);pg.click('#panel [data-b]');pg.wait_for_timeout(500)
-    again('chan');pg.click('.nights [data-n="8"]');night(8);sh('eighth');pg.click('#panel [data-b]');pg.wait_for_timeout(500)
+    again('chan');pg.wait_for_selector('.nights');ok(not pg.query_selector('.page'),'learns twice');ok('alt' not in pg.get_attribute('.nights [data-n="2"]','class'),'next night not offered');pg.click('#menu');pg.wait_for_timeout(500)
     # ---- Purim
     again('purim');learn()
     # the night before the Fast of Esther: one of us sets the alarm (too late first), the other sleeps until the usual time

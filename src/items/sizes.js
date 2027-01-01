@@ -52,7 +52,8 @@ const CM={'w_*':165,'w_pstretch':173,'m_*':177,'m_pstretch':185,m_bike:195,'fm_*
  k_pot:20,k_pot_r:22,k_pot_s:22,k_pot_t:22,'k_bowl*':20,'k_mug*':11,'k_spoon*':24,rjar:18,p_crack:20,p_chee:11,p_juice:21,p_sweet:20,trol:62,
  'tea_cup*':15,'tea_saucer*':8.5,tea_tin:14,tea_jar:15,tea_sugar:12,tea_jug:11,tea_bag:7,o_natla:15,o_basin:24,o_siddur:21,o_bag:27,o_tefillin:20,o_tallit:27,o_lulav:80,o_shofar:21,o_clock:14,o_keys:9,o_kippah:12,phone:10,mez:15,tw_rail:160,drei:6,jug:20
  ,ez2:176,noa1:164,leah_sh:163,rb_show:175,sh_urn_lid:5,hv_cup0:13,hv_cup1:13,sh_cup:8,sh_tbag:5,yt_cake:11
- ,o_toast:21.8,ml_bur:21.7,m_tal:189,'tr_*':165,pa_rf:174,pa_df:174,pa_rm:164,pa_dm:164,pc_rf:174,pc_df:174,pc_rm:164,pc_dm:164,'bk_rf*':174,'bk_df*':174,'bk_rm*':164,'bk_dm*':164,'bk_m*':177,'bk_w*':165,'pl_*':176,'sb_*':174,wt_e:176,wt_c:172,fm2:176,wgran:130,kn_m:135,kn_w:165,'hfm*':176,'hbm*':176,'hfw*':163,'hbw*':163,'lf_*':258};
+ ,o_toast:21.8,ml_bur:21.7,m_tal:189,'tr_*':165,pa_rf:174,pa_df:174,pa_rm:164,pa_dm:164,pc_rf:174,pc_df:174,pc_rm:164,pc_dm:164,'bk_rf*':174,'bk_df*':174,'bk_rm*':164,'bk_dm*':164,'bk_m*':177,'bk_w*':165,'pl_*':176,'sb_*':174,wt_e:176,wt_c:172,fm2:176,wgran:130,kn_m:135,kn_w:165,'hfm*':176,'hbm*':176,'hfw*':163,'hbw*':163,'lf_*':258
+ ,k_bowl:13};
 const cmOf=n=>{if(n in CM)return CM[n];const k=Object.keys(CM).find(k=>/[*?]/.test(k)&&new RegExp('^'+k.replace('?','.').replace('*','.*')+'$').test(n));return k?CM[k]:0},
  /* pixels to a centimetre, for something that stands at x,y in that room: on a table if that's where x,y is, and if not on the floor */
  cmAt=(room,x,y,floor)=>{const R=RULER[room];if(R.cm)return R.cm;const t=floor?0:(R.tops||[]).find(t=>x>=t[0]&&x<=t[2]&&y>=t[1]-4&&y<=t[3]+4);return!t?(y-R.eye)/R.up:t.length<6?(y-R.eye)/(R.up-t[4]):(t[4]+(t[5]-t[4])*Math.max(0,Math.min(1,(y-t[1])/(t[3]-t[1])))-R.eye)/R.up},

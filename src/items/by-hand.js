@@ -8,7 +8,7 @@
      bg:'#e9d9bd',              the colour around the picture
      back:()=>svg,              what is behind (also what has already been put down)
      things:()=>[{k:'fish',x,y,w,h,art:svg,name:'The fish',tap:ui=>…}],   art is drawn where it stands. tap: what happens if I tap it
-     places:k=>({table:[x,y,w,h,'The table']}),   where thing k can go
+     places:k=>({table:[x,y,w,h,'The table']}),   where thing k can go. A 1 after the name: the place lies over the things, when a thing is a place too
      drop:(k,place,ui)=>…,      I put a thing in a place. Return true if it stays there
      front:()=>svg,             optional: in front of everything
      say:'…',sub:'…',           the first words, if any
@@ -26,9 +26,9 @@ function byHand(o){return kept(()=>new Promise(res=>{const my=run,W=o.W||800,H=o
   hit=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#0000"/>`,
   put=(k,p)=>{up=null;const ok=o.drop&&o.drop(k,p,ui);if(ok)A.tick();if(!end)draw();return ok},
   tap=q=>{if(ui.busy||end)return;if(q.tap){up=null;q.tap(ui);return}const S0=Object.keys(spots(q.k));if(S0.length===1)return put(q.k,S0[0]);up=up===q.k?null:q.k;A.tick();draw()};
- function draw(){const T=list(),P=up?spots(up):{},was=$('#shul svg')&&$('#shul').dataset.hands===String(my)?$('#shul svg').style.cssText:'';
-  easel(W,H,W/2,(o.bg?`<rect x="${-3*W}" y="${-3*H}" width="${7*W}" height="${7*H}" fill="${o.bg}"/>`:'')+(o.back?o.back():'')+Object.entries(P).map(([k,[x,y,w,h,n]])=>up?`<g class="tp" data-g="${k}" tabindex="0" role="button" aria-label="${n}">${hit(x,y,w,h)}${dot(x+w/2,y+h/2)}</g>`:'').join('')
-   +T.map(q=>`<g class="tp hnd${up===q.k?' up':''}" data-g="${q.k}" tabindex="0" role="button" aria-label="${q.name}"${up===q.k?' aria-pressed="true"':''}>${q.art||''}${hit(q.x,q.y,q.w,q.h)}${q.dot===0||up?'':dot(q.x+q.w/2,q.y+q.h/2)}</g>`).join('')+(o.front?o.front():''));
+ function draw(){const T=list(),P=up?spots(up):{},spot=v=>Object.entries(P).filter(([,z])=>!!z[5]==!!v).map(([k,[x,y,w,h,n]])=>`<g class="tp" data-g="${k}" tabindex="0" role="button" aria-label="${n}">${hit(x,y,w,h)}${dot(x+w/2,y+h/2)}</g>`).join(''),was=$('#shul svg')&&$('#shul').dataset.hands===String(my)?$('#shul svg').style.cssText:'';
+  easel(W,H,W/2,(o.bg?`<rect x="${-3*W}" y="${-3*H}" width="${7*W}" height="${7*H}" fill="${o.bg}"/>`:'')+(o.back?o.back():'')+spot(0)
+   +T.map(q=>`<g class="tp hnd${up===q.k?' up':''}" data-g="${q.k}" tabindex="0" role="button" aria-label="${q.name}"${up===q.k?' aria-pressed="true"':''}>${q.art||''}${hit(q.x,q.y,q.w,q.h)}${q.dot===0||up?'':dot(q.x+q.w/2,q.y+q.h/2)}</g>`).join('')+spot(1)+(o.front?o.front():''));
   $('#shul').dataset.hands=my;const sv=$('#shul svg'),[bx,by,bw,bh]=o.box||[0,0,W,H];if(was)sv.style.cssText=was;
   const b=o.bar&&o.bar(),pn=$('#panel');if(b){pn.innerHTML=`<button class="btn" data-hb>${b[0]}</button>`;on('[data-hb]',()=>{if(!ui.busy){A.tick();b[1](ui)}})}else pn.innerHTML='';pn.classList.remove('no','tall');document.body.className='pan sh';
   /* the picture doesn't jump when the words above it change */

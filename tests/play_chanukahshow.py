@@ -27,7 +27,7 @@ def run(b,who,W,H):
         till('The few win');s('few');v('ok')
         till('One jug');s('jugs');right=pg.evaluate("()=>[...document.querySelectorAll('#shul .pp')].find(e=>!e.querySelector('.bob>g+g')).dataset.p");bad=[f'jug{j}' for j in range(1,5) if f'jug{j}'!=right]
         for k in bad:T(k);till('broken, so');ok('no' in pg.evaluate("document.querySelector('#cap').className"),'no red outline')
-        s('broken');T(right);till('only enough for one day');s('choose');v(pick);till('safer' if pick=='wait' else 'Yes.');v('ok');T('men');till('eight days');s('eight');v('ok');till('praise and thank');s('praise');v('ok')
+        s('broken');T(right);till('only enough for one day');s('choose');T(pick);till('safer' if pick=='wait' else 'Yes.');v('ok');T('men');till('eight days');s('eight');v('ok');till('praise and thank');s('praise');v('ok')
         for j in range(4):
             pg.wait_for_selector('#panel [data-n]');pg.wait_for_timeout(200);s(f'hanis{j+1}') if j in(0,1,3) else None;pg.query_selector('#panel [data-n]').dispatch_event('click')
         till('dark soon');s('curtain');v('ok');till('put my menorah')
