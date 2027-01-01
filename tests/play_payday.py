@@ -44,6 +44,9 @@ def run(p,who,W,H,way):
         P.into('eruv');P.say('Close the');P.cap('before poles');sh('eruv_first');P.tap('eruv');P.into('food/','eruv/');pg.wait_for_timeout(200);sh('tenth');P.say('Close the');P.bag('food','eruv');P.bills('rent','food','car','light');P.tap('else');pg.wait_for_timeout(200);sh('paid');x=end('The eruv got R1 000');ok('tenth' not in x,'the review counts');q=look('tisha');ok(q=={'food':.5,'school':0,'eruv':.5,'hon':'','sold':'','treat':'','dry':0,'car':'mine'},f'saved wrongly {q}')
         # left halfway and come back
         back();row('pay1');P.envelopes();P.into('food');P.say('Close the');P.bag('food');P.cap('The rest');back();row('pay1');P.say('Carry on from there');P.bills('rent','food','car','light','else');end('The food fund got R2 000');q=look('tisha');ok(q['food']==1 and q['eruv']==0,f'played again, it counts twice {q}')
+        # the bicycle goes, and pays for the next month too
+        back();row('pay1');P.envelopes();P.into('food','school/');P.say('Close the');P.bag('food','school');P.bills('rent','food','car','light','else');P.cap('What goes?');P.tap('sell');P.tap('door');P.tap('bike');P.cap('two months');pg.wait_for_timeout(500);sh('bike_photo');P.tap('shut');P.say('back brake');P.say('See you');P.cap('is here for');P.tap('bike');pg.wait_for_timeout(600);sh('bike_goes');P.say('Go on');end('Ezra bought the bicycle')
+        ok(look('purim')['sold']=='bike','the bicycle is still there');back();row('pay2');P.tap('pal');P.say('Yes, and then');pg.wait_for_selector('#shul .tp[data-g=p1]',state='attached');P.into('food','school/');pg.wait_for_timeout(200);ok('The money for the bicycle' in pg.inner_text('#cap'),'the bicycle does not pay for the second month')
     b.close();print(who,W,H,way,'ERRORS',E);assert not E
 with sync_playwright() as p:
     for a in sys.argv[1:] or ['m,390,780,more','w,320,568,less','m,390,780,tenth']:

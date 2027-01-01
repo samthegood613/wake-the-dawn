@@ -47,7 +47,7 @@ const PDI='stroke="#3a2417" stroke-width="1.400" stroke-linejoin="round" stroke-
  conPd=`<ellipse cx="2" cy="-1" rx="17" ry="3.500" fill="#3a2010" opacity=".28"/><path d="M-9 -3L-7 -57Q-6 -61 -2 -61H5Q9 -61 9 -57V-3Z" fill="#f2f0ea" ${PDI}/><path d="M-4 -60L-5 -3H3V-60Z" fill="#2b2d36"/><path d="M6 -52v9" stroke="#58a6e8" stroke-width="2" stroke-linecap="round"/><path d="M-20 -1q-3 -10 4 -11h11q7 1 4 11q-4 2 -6 -4h-7q-2 6 -6 4z" fill="#2b2d36" ${PDI}/><path d="M-16 -8h4M-14 -10v4M-7 -8h.1" stroke="#fff" stroke-width="1.300" stroke-linecap="round"/>`,
  /* a guitar on its hook, 100cm long, its middle on 0 and its top at 0 */
  guitPd=`<path d="M-5 0h10v4h-10z" fill="#7a4a26" ${PDI}/><path d="M-6 5L-5 22H5L6 5Q0 1 -6 5Z" fill="#6a3f20" ${PDI}/><path d="M-3.500 22H3.500V86H-3.500Z" fill="#8a5a30" ${PDI}/><path d="M0 76C-20 72 -24 90 -18 102C-16 107 -17 110 -22 115C-34 130 -24 152 0 152S34 130 22 115C17 110 16 107 18 102C24 90 20 72 0 76Z" fill="#d99a4e" ${PDI}/><path d="M0 81C-15 78 -19 91 -14 101" fill="none" stroke="#fff3d6" stroke-width="2" opacity=".6"/><circle cy="106" r="8" fill="#4a2c16" ${PDI}/><path d="M-11 131H11v4H-11Z" fill="#4a2c16"/><path d="M-2 8V132M0 8V132M2 8V132" stroke="#f6ead0" stroke-width=".6"/>`,
- noTvPd=(n,x='')=>`<image ${x} href="${IMG['notv'+n]}" x="783.300" y="392" width="191.300" height="112"/>`,
+ noTvPd=(n,x='')=>`<g data-near="1"><image ${x} href="${IMG['notv'+n]}" x="783.300" y="392" width="191.300" height="112"/></g>`,
  /* what goes over the painting of my living room */
  flatPd=(n='')=>{if(!S||!S.who)return'';const d=n?' style="filter:brightness(.62) saturate(.8)"':'';return(sold('tv')?noTvPd(n?'_n':''):'')+(sold('con')?'':`<g transform="translate(985 506)"${d}>${conPd}</g>`)+(treat('guit')?`<g transform="translate(524 292)"${d}>${guitPd}</g>`:'')},
  /* the same in the flat that I walk about in */
@@ -61,7 +61,7 @@ async function newPaint(k,o,f){const i=new Image();i.src=IMG[k];await i.decode()
 const PHONE0=IMG.phone;let newPd=null;
 function makeNew(){return newPd=newPd||Promise.all([...['m','w'].flatMap(w=>['s','f','b'].map(v=>newPaint(`car_${w}_${v}`,`car_${w}_${v}_new`,(d,p)=>{const r=d[p],g=d[p+1],b=d[p+2];if(r>Math.max(g,b)*1.12&&r-Math.min(g,b)>14){d[p]=Math.min(g,b)*.9;d[p+1]=g*.62+r*.3;d[p+2]=Math.min(255,r*.86+12)}}))),
  newPaint('phone0','phone_new',(d,p)=>{const l=(d[p]+d[p+1]+d[p+2])/3;if(l>40&&l<178){d[p]=Math.min(255,l*.9+88);d[p+1]=Math.min(255,l*.8+52);d[p+2]=l*.62+8}})]).catch(e=>console.warn('payday',e))}
-IMG.phone0=PHONE0;META.phone0=META.phone;/* the ruler is in sizes.js, which is read after this file */queueMicrotask(()=>{CM.phone_new=CM.phone0=CM.phone;CM.car0_s=CM.car0_f=CM.car0_b=150});
+IMG.phone0=PHONE0;META.phone0=META.phone;
 Object.defineProperty(IMG,'phone',{get:()=>treat('phone')&&IMG.phone_new||PHONE0,configurable:true,enumerable:true});
 if(['m','w'].some(w=>['dawn_','dawn_p_'].some(p=>/car|phone/.test(localStorage.getItem(p+'treat_'+w)||''))))makeNew();
 /* the phone that I hold has its case too */
@@ -196,7 +196,7 @@ function payday(a){const my=++run,gone=()=>my!==run;(async()=>{const K=S.yr,N=PA
 
  /* ================= 4. less than a tenth: there's half a pile to spend ================= */
  if(T<1){await makeNew();if(gone())return;
-  const C=[['car','This year’s model','a month'],['phone','A new phone',''],['guit','A guitar','']].filter(([k])=>!(LS.get('treat_'+S.who,{})[k])&&!(k==='car'&&LS.get('sold_'+S.who,{}).car)),pc={car:(x,y)=>pic(`car_${S.who}_s_new`,x-150,y-78,300,157),phone:(x,y)=>pic('phone_new',x-100,y-74,200,148),guit:(x,y)=>`<g transform="translate(${x-118} ${y-8}) rotate(-90) scale(1.5)">${guitPd}</g>`},at=i=>[i%2?646:242,i<2?225:620];
+  const C=[['car','This year’s model','a month'],['phone','A new phone',''],['guit','A guitar','']].filter(([k])=>!(LS.get('treat_'+S.who,{})[k])&&!(k==='car'&&LS.get('sold_'+S.who,{}).car)),pc={car:(x,y)=>pic(`car_${S.who}_s_new`,x-150,y-78,300,157),phone:(x,y)=>`<g data-near="1">${pic('phone_new',x-100,y-74,200,148)}</g>`,guit:(x,y)=>`<g transform="translate(${x-118} ${y-8}) rotate(-90) scale(1.5)">${guitPd}</g>`},at=i=>[i%2?646:242,i<2?225:620];
   if(C.length){await next();if(gone())return;
    q=await table({say:`${rand(H)} to spend, and a catalogue.`,sub:'I can put the money on a picture.',
     back:()=>`<path d="M52 42H862V850H52Z" fill="#3a2010" opacity=".25"/><path d="M40 30H848V838H40Z" fill="#fffdf6" ${INK7s}/><path d="M444 30V838" stroke="#d8ccb2" stroke-width="5"/>`+C.map(([k,n,z],i)=>{const[x,y]=at(i);return`<rect x="${x-184}" y="${y-165}" width="368" height="375" rx="14" fill="${['#e6eef4','#f4ead6','#e9f0e0'][i]}"/>${pc[k](x,y-10)}<text x="${x}" y="${y+134}" text-anchor="middle" font-size="34" font-weight="700" fill="#2a1c22">${n}</text><text x="${x}" y="${y+178}" text-anchor="middle" font-size="31" fill="#5a4636">${rand(H)}${z?' '+z:''}</text>`}).join(''),
@@ -204,7 +204,7 @@ function payday(a){const my=++run,gone=()=>my!==run;(async()=>{const K=S.yr,N=PA
     places:()=>Object.fromEntries(C.map(([k,n],i)=>[k,[at(i)[0]-184,at(i)[1]-165,368,375,n]])),drop:(k,p,ui)=>{A.good(2);ui.done(p);return true},bar:()=>['Close the catalogue',ui=>ui.done('none')]});if(gone())return;
    if(q!=='none'){LS.set('treat_'+S.who,{...LS.get('treat_'+S.who,{}),[q]:N});S.paid=N;
     did.push({car:`${I} drive a newer car.`,phone:'I have a new phone.',guit:'There’s a guitar on the wall.'}[q]);await next();if(gone())return;
-    if(q==='car'){S.t=620;await street({box:deepBox([150,430,620,420],898),say:'It’s delivered in the morning.',back:()=>whoAt('street',S.who+'_stand',300,842)+(us?whoAt('street',(W?'m':'w')+'_stand',215,842):''),things:()=>[{k:'car',x:370,y:665,w:380,h:190,name:'The new car',art:pic('car2_s',370,654,380,199),tap:ui=>{A.tone(440,.18,.07,0,'square');A.tone(554,.18,.07,0,'square');ui.busy=1;ui.say('The hooter works.');ui.wait(1400).then(()=>ui.done())}}]})}
+    if(q==='car'){S.t=620;await street({box:deepBox([150,390,700,460],898),say:'It’s delivered in the morning.',back:()=>whoAt('street',S.who+'_stand',265,842)+(us?whoAt('street',(W?'m':'w')+'_stand',195,842):''),things:()=>[{k:'car',x:345,y:640,w:430,h:210,name:'The new car',art:thingAt('street',`car_${S.who}_s_new`,560,853),tap:ui=>{A.tone(440,.18,.07,0,'square');A.tone(554,.18,.07,0,'square');ui.busy=1;ui.say('The hooter works.');ui.wait(1400).then(()=>ui.done())}}]})}
     else if(q==='phone')await table({say:'I switch it on.',things:()=>[{k:'phone',x:225,y:240,w:450,h:350,name:'My new phone',art:prop7('phone',450,570,450),tap:ui=>{A.tone(1175,.16,.07);A.tone(1568,.2,.06,.12);ui.busy=1;ui.say('My messages are on it already.');ui.wait(1400).then(()=>ui.done())}}]});
     else await byHand({W:1200,H:800,bg:'#b99874',box:deepBox([400,250,400,510],800),say:'It has a hook of its own.',back:()=>room(me(690)),things:()=>[{k:'guit',x:480,y:285,w:90,h:170,name:'The guitar',tap:ui=>{[196,247,294,392].forEach((f,i)=>A.tone(f,.9,.06,i*.09,'triangle'));ui.busy=1;ui.say('It needs tuning.');ui.wait(1700).then(()=>ui.done())}}]});
     if(gone())return}}}
@@ -212,11 +212,11 @@ function payday(a){const my=++run,gone=()=>my!==run;(async()=>{const K=S.yr,N=PA
  /* ================= 5. more than a tenth: something has to go, unless what went before still pays for it ================= */
  if(T>1&&!pay){const give=k=>{LS.set('sold_'+S.who,{...LS.get('sold_'+S.who,{}),[k]:N});S.paid=N},has=k=>k==='bike'?!W&&!sold('bike'):k==='guit'?treat('guit'):!sold(k),none=noCoffee(),
    card=(k,x,y,a,b,art)=>({k,x,y,w:390,h:330,name:`${a}: ${b}`,dot:0,art:`<path d="M${x+8} ${y+330}h390v9h-390z" fill="#3a2010" opacity=".25"/><rect x="${x}" y="${y}" width="390" height="330" rx="14" fill="#fffdf6" ${INK7s}/>${art(x+195,y+205)}<text x="${x+195}" y="${y+258}" text-anchor="middle" font-size="31" font-weight="700" fill="#2a1c22">${a}</text><text x="${x+195}" y="${y+300}" text-anchor="middle" font-size="28" fill="#5a4636">${b}</text>`});
-  let gave1='';
+  const mine9=treat('car')&&IMG[`car_${S.who}_s_new`]?`car_${S.who}_s_new`:`car_${S.who}_s`,edge=(n,x,l)=>thingAt('street',n,x+(l?-1:1)*tallAt('street',n,x,853)*META[n][0]/META[n][1]/2,853);let gave1='';
   while(!gave1){await next();if(gone())return;
    q=await table({say:`${rand((T-1)*P)} more than ${i1} budgeted for. What goes?`,sub:'',
-    things:()=>[card('cup',45,40,none?'Coffee again':'My coffee','pays for one month',(x,y)=>`<g transform="translate(${x} ${y}) scale(1.2)">${cupPd()}</g>`),card('sell',465,40,'Something from home','one month, or two',(x,y)=>pic('phone',x-115,y-170,230,170)),
-     card('car',255,410,'My car','pays for every month',(x,y)=>pic('car2_s',x-165,y-172,330,173))].filter(c=>c.k!=='car'||has('car')).map(c=>({...c,tap:ui=>{A.tick();ui.done(c.k)}}))});if(gone())return;
+    things:()=>[card('cup',45,40,none?'Coffee again':'My coffee','pays for one month',(x,y)=>`<g transform="translate(${x} ${y}) scale(1.2)">${cupPd()}</g>`),card('sell',465,40,'Something from home','one month, or two',(x,y)=>`<g data-near="1">${pic('phone',x-115,y-170,230,170)}</g>`),
+     card('car',255,410,'My car','pays for every month',(x,y)=>`<g data-near="1">${pic('car2_s',x-165,y-172,330,173)}</g>`)].filter(c=>c.k!=='car'||has('car')).map(c=>({...c,tap:ui=>{A.tick();ui.done(c.k)}}))});if(gone())return;
 
    /* ----- coffee. There's only cold water until a month at a tenth ----- */
    if(q==='cup'){gave1='cup';keep({cof:1});S.paid=N;S.t=395;did.push(`${none?'Another':'A'} month without coffee.`);await next();if(gone())return;let st=0;const fill=()=>st?'gl1':'gl0';
@@ -226,11 +226,11 @@ function payday(a){const my=++run,gone=()=>my!==run;(async()=>{const K=S.yr,N=PA
     easel(1200,800,600,roomPic('kit','')+me9('kit',500)+thingAt('kit','gl0',668,476));Z=[650,500,520];shulFit();await okay('I may drink water before davening.','Peninei Halacha, Tefillah 12:7');if(gone())return;break}
 
    /* ----- my car for the little green one. It costs less every month, so it pays for every month ----- */
-   if(q==='car'){A.door();S.t=1080;let st=0;const was=IMG.car2_s;await next();if(gone())return;
-    q=await street({box:deepBox([85,440,960,410],898,1),say:`${BUY[0]}: “My little green one for yours? It costs half as much to run.”`,sub:us?`${pal}: “It starts, and it gets us there.”`:'',
-     back:()=>`<image href="${st?IMG.car0_s:IMG.car2_s}" x="90" y="654" width="380" height="199"/><image href="${st?was:IMG.car0_s}" x="660" y="654" width="380" height="199"/>${me9('street',520,842)}${whoAt('street',BUY[1],612,842)}`,
-     things:()=>st?[{k:'green',x:100,y:660,w:360,h:190,name:'The little green car',tap:ui=>{A.tone(620,.12,.07,0,'square');A.tone(620,.12,.07,.18,'square');ui.busy=1;ui.say('The hooter squeaks.');ui.wait(1500).then(()=>ui.done('yes'))}}]:[{k:'keys',x:440,y:660,w:130,h:150,name:'My car keys',art:`<g data-near="1">${pic('o_keys',536,742,40,42)}</g>`}],
-     places:()=>({pal:[571,600,110,245,BUY[0],1]}),drop:(k,p,ui)=>{st=1;A.clink();A.good(2);ui.say(`${BUY[0]}: “And here are mine.”`);return true},
+   if(q==='car'){A.door();S.t=1080;let st=0;await next();if(gone())return;
+    q=await byHand({W:1190,H:898,bg:'#98928e',box:deepBox([50,440,1080,410],898,1),say:`${BUY[0]}: “My little green one for yours? It costs half as much to run.”`,sub:us?`${pal}: “It starts, and it gets us there.”`:'',
+     back:()=>STRP()+edge(st?'car0_s':mine9,496,1)+edge(st?mine9:'car0_s',684)+me9('street',546,842)+whoAt('street',BUY[1],638,842),
+     things:()=>st?[{k:'green',x:100,y:650,w:390,h:190,name:'The little green car',tap:ui=>{A.tone(620,.12,.07,0,'square');A.tone(620,.12,.07,.18,'square');ui.busy=1;ui.say('The hooter squeaks.');ui.wait(1500).then(()=>ui.done('yes'))}}]:[{k:'keys',x:466,y:660,w:130,h:150,name:'My car keys',art:`<g data-near="1">${pic('o_keys',560,742,40,42)}</g>`}],
+     places:()=>({pal:[597,600,110,245,BUY[0],1]}),drop:(k,p,ui)=>{st=1;A.clink();A.good(2);ui.say(`${BUY[0]}: “And here are mine.”`);return true},
      bar:()=>st?0:['“Let me think about it”',ui=>ui.done('no')]});if(gone())return;if(q!=='yes')continue;
     gave1='car';give('car');did.push(`${I} drive the little green car now.`);break}
 
@@ -263,7 +263,7 @@ function payday(a){const my=++run,gone=()=>my!==run;(async()=>{const K=S.yr,N=PA
     front:()=>`<g pointer-events="none">${whoAt(bk?'street':'living',BUY[1],...bx)}${took?bk?thingAt('street','bike',bx[0]+95,bx[1]+2):held():''}</g>`,
     drop:(k,p,ui)=>{took=1;give(o);A.cloth();A.good(2);ui.busy=1;ui.say(`${BUY[0]}: “Thank you. Here’s the money.”`);ui.wait(2300).then(()=>ui.done());return true}});if(gone())return;
    give(o);gave1=o;did.push(`${BUY[0]} bought ${v.it}.`);A.door();await next();if(gone())return;
-   if(bk){easel(1190,898,600,STRP()+pic('car2_s',300,650,350,183));Z=[620,690,600];shulFit()}else{easel(1200,800,800,room(me(o==='guit'?690:1010)));Z=[o==='guit'?600:860,520,540];shulFit()}
+   if(bk){easel(1190,898,600,STRP()+edge(mine9,300));Z=[620,690,600];shulFit()}else{easel(1200,800,800,room(me(o==='guit'?690:1010)));Z=[o==='guit'?600:860,520,540];shulFit()}
    await okay(`It pays for ${MONTHS_[PAYS[o]]}, and the month adds up.`);if(gone())return}}
  if(T>1)typeof badge==='function'&&badge('more');
  await next();if(gone())return;S.paid=N;
