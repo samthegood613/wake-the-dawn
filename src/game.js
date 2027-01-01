@@ -83,7 +83,7 @@ function build(){const k=room(),[x,w]=ROOMS[k],v=VIEW[k];shown=k;
  $('#backd').style.backgroundImage=`url('${IMG[k]}')`;objects();people();hots();glow();lastL=-1}
 /* things you can pick up sit on top of the painting */
 function objects(){const f=F(),k=room();let s='';
- if(k==='bed')s=(S.pose==='up'&&!f.made?(b=>im('unm',b[0],b[1],b[2]-b[0],b[3]-b[1])+im('unm_n',b[0],b[1],b[2]-b[0],b[3]-b[1],'nite'))(META.unm_box):'')+(S.cup?(f.washed?'':im('o_natla',107,436,50,44))+im('o_basin',86,462,88,62):'')+(M()&&!f.kippah?im('o_kippah',232,484,44,29,'','filter:drop-shadow(0 0 5px #fff0c0)'):'')+(f.ph?'':im('phone',266,440,34,24,'','filter:drop-shadow(0 0 5px #b9d0ff)'));
+ if(k==='bed')s=(S.pose==='up'&&!f.made?(b=>im('unm',b[0],b[1],b[2]-b[0],b[3]-b[1])+im('unm_n',b[0],b[1],b[2]-b[0],b[3]-b[1],'nite'))(META.unm_box):'')+(S.cup?(f.washed?'':im('o_natla',107,436,50,44))+im('o_basin',86,462,88,62):'')+(M()&&!f.kippah?im('o_kippah',236,488,34,22,'','filter:drop-shadow(0 0 5px #fff0c0)'):'')+(f.ph?'':im('phone',266,440,34,24,'','filter:drop-shadow(0 0 5px #b9d0ff)'));
  if(k==='bath')s=im('o_natla',800+302,404,60,53);
  if(k==='kit')s=im('o_natla',2533+425,424,56,49)+(f.kel?im('k_bowl',2533+676,434,60,43):'')+(have('rusk')?im('rjar',2533+960,433,30,41):'')+aside()+unpacked()+brew()+(jud().cup===2?im('jcup',2533+628,428,28,48):'');
  if(k==='living')s=(f.siddur?reading?'':im('o_siddur',1333+150,484,50,48):im('o_siddur',1333+376,392,42,40))+(f.bag?'':im('o_bag',1333+852,452,64,48));
@@ -390,7 +390,7 @@ function scene(k,cx,inner,c,sub,skip){view(k,cx,inner);cap(c,S.day===1?sub:'');
 /* out of the front door, into the car, along the road, through the doors of the shul */
 async function journey(){const my=++run,gone=()=>my!==run;let g,c='I’ll drive to shul.',s='Tap the car.';byCar=false;const two=canRide(),ox=two?15:0;if(two){c='How shall I get to shul?';s='Tap the car or the bicycle.'}
  for(;;){g=await scene('street',two?495:400,(two?`<g id="bk">${pic('bike',598,663,180,113.4)}</g>`:'')+`<g id="car">${pic('car2_s',190+ox,632,380,199)}</g>`+TP('car',190+ox,640,380,190,'The car')+(two?TP('bike',598,655,180,130,'My bicycle'):'')+TP('y',0,500,62,130,'The yellow door')+TP('b',1150,500,62,130,'The blue door'),c,s,'Straight to shul');if(gone())return;if(g==='car'||g==='bike'||g==='skip')break;c=two?'How shall I get to shul?':'I’ll drive to shul.';s=two?'Tap the car or the bicycle.':'Tap the car.'}
- if(two&&g!=='skip'){S.ride=g;save();if(g==='bike')$('#bk').innerHTML=onBike(688,812,180)}
+ if(two&&g!=='skip'){S.ride=g;save();if(g==='bike')$('#bk').innerHTML=onBike(688,812,212)}
  if(g==='skip')return shul(home);await pullOff(gone,g==='bike'?'bk':'car');if(gone())return;
  const PATH=ROAD.shul;c='Where to?';s='It’s time for Shacharit. Tap the shul.';
  for(;;){g=await scene('map',330,mapSigns(['shul','home'])+TP('shul',70,960,260,310,'The shul')+TP('home',560,1230,280,250,'Home')+`<path id="rd" d="${PATH}" fill="none" stroke="#ffc75e" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 20" opacity="0"/>`+CAR(),c,s,'Straight to shul');if(gone())return;if(g!=='home')break;c='I’ve only just left home.';s='Tap the shul.'}

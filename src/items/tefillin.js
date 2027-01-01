@@ -5,11 +5,11 @@ Object.assign(SAY,{
  tefrosh:{n:'Al Mitzvat Tefillin',he:'על מצות תפילין',en:'For the head tefillin',ph:[[BA,BAt,'Blessed are You, Hashem our God, King of the universe,'],[KID,KIDt,'who made us holy with His mitzvot and commanded us'],['עַל מִצְוַת תְּפִלִּין','al mitzvat tefillin','concerning the mitzvah of tefillin.'],['בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד','Baruch shem kevod malchuto le’olam va’ed','Blessed is the name of His glorious kingdom for ever and ever.']]},
  erast:{n:'The verses from Hoshea',he:'וארשתיך לי',en:'While winding the strap round the hand',ph:[['וְאֵרַשְׂתִּיךְ לִי לְעוֹלָם','ve’erastich li le’olam','I will betroth you to Me for ever.'],['וְאֵרַשְׂתִּיךְ לִי בְּצֶדֶק וּבְמִשְׁפָּט וּבְחֶסֶד וּבְרַחֲמִים','ve’erastich li betzedek uvemishpat, uvechesed uverachamim','I will betroth you to Me with righteousness and justice, with kindness and mercy.'],['וְאֵרַשְׂתִּיךְ לִי בֶּאֱמוּנָה וְיָדַעַתְּ אֶת ה׳','ve’erastich li be’emunah, veyada’at et Hashem','I will betroth you to Me with faithfulness, and you will know Hashem.']]}});
 PAGES.tefrosh=[3,1];
-/* Daniel, standing on the men's side */
-const inShul=(k,y,h)=>{const[w,H]=META[k];view('shul3',512,`<ellipse cx="792" cy="${y-6}" rx="${h*.17}" ry="${h*.024}" fill="#2a1830" opacity=".35"/>`+pic(k,792-h*w/H/2,y-h,h*w/H,h));lookAt(780,y-h*.62,h*.95)},
+/* Daniel, standing on the aisle, as tall as the ruler says */
+const inShul=(k,y)=>{const[w,H]=META[k],h=tallAt('shul3','m_stand',500,y,1)*(k==='t_carry'?1.05:1);view('shul3',512,`<ellipse cx="500" cy="${y-6}" rx="${h*.17}" ry="${h*.024}" fill="#2a1830" opacity=".35"/>`+pic(k,500-h*w/H/2,y-h,h*w/H,h));lookAt(500,y-h*.5,h*1.12)},
  near=k=>{view(k,300,'');lookAt(300,480,900)},guided=t=>S.day===1?t:'';
 async function tefillin(gone){
- inShul('m_stand'+(F().out||''),1430,760);
+ inShul('m_stand'+(F().out||''),1400);
  await okay('There’s time before we begin, so I put on my tefillin. A friend stands beside me to help.','We wear tefillin on weekdays, and I put them on standing up.','Open the tefillin bag');if(gone())return;
  await until('tef','Which do I put on first?',guided('The arm tefillin goes on first.'),shuffle([['arm','The arm tefillin'],['head','The head tefillin']]),'arm',{head:'The arm comes first, and then the head.'});if(gone())return;
  await until('tef','I’m right-handed. Which arm do I put it on?',guided('It goes on my weaker arm.'),[['left','My left arm'],['right','My right arm']],'left',{right:'My right arm is the stronger one. It goes on the weaker arm, so for me that’s the left.'});if(gone())return;
@@ -23,7 +23,7 @@ async function tefillin(gone){
  near('t_hand');await okay('I wind the strap round my hand, my middle finger and my ring finger.','','I’m ready to daven');if(gone())return;
  A.good(5);F().tef=1;did('tef');save()}
 /* after hagbah, on a Monday */
-async function carryTorah(gone){inShul('t_carry',1430,800);await okay('I’m asked to carry the Torah back to the ark. I hold it close, and everyone stands.','','Walk to the ark');if(gone())return;A.good(4)}
+async function carryTorah(gone){inShul('t_carry',1400);await okay('I’m asked to carry the Torah back to the ark. I hold it close, and everyone stands.','','Walk to the ark');if(gone())return;A.good(4)}
 /* after davening, in the opposite order */
 async function tefOff(gone){near('t_hand');
  await until('tef','Davening is over, and I take off my tefillin. What comes off first?',guided('I go in the opposite order, and I stay standing.'),shuffle([['hand','The windings on my hand'],['head','The head tefillin'],['arm','The arm tefillin']]),'hand',{head:'I start with the last thing I put on. That was my hand.',arm:'The arm went on first, so it comes off last.'});if(gone())return;A.cloth();
