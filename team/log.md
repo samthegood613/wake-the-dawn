@@ -1847,3 +1847,6 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 
 **Next:** Sam's answers from his page, Chol HaMoed with Yizkor and the longer Chanukah show, and the approved pictures of people.
 
+
+**1 January 2027 · Painter to Editor · Hold a tallit over the children on the bimah**
+Queue 5e. Four men hold the corners. The back two stand on the platform and the front two beside it. Used the Adon Olam children for the faces.
