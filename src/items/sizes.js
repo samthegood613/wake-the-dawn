@@ -34,7 +34,7 @@ RULER={
  dlight:{eye:420,up:136,tops:[[150,600,520,690,900,915]]},purt:{eye:-190,up:213,tops:[[0,560,900,1130,75]]},/* the man at the candles, and the wine bottle */
  town:{skip:1},map:{skip:1},theatre:{skip:1},sky3:{skip:1},hanuk:{skip:1},rabbi6:{skip:1},hv_hands:{skip:1},
  /* drawn in code */
- candle_window:{mark:'M262 90H538V300H262Z',eye:500,up:160,tops:[[206,585,594,605,862,862]]},
+ candle_window:{mark:'M262 90H538V300H262Z',eye:500,up:160,tops:[[240,686,560,706,862,862]]},
  kip_side:{mark:'M-2000 470H3000V650H-2000Z',eye:250,up:257},car_seat:{mark:'M70 90Q400 50 730 90L800 540H0Z',cm:8.3}
  ,ketu:{w:900,eye:575,up:165}
  ,se_mine:{w:1024,eye:560,up:150,tops:[[30,850,860,1540,1229,2379]]},se_table:{w:1024,eye:560,up:150},se_lean:{w:1024,eye:560,up:150},se_story:{w:1024,eye:560,up:150,tops:[[30,850,860,1540,1229,2379]]},se_meal:{w:1024,eye:560,up:150},se_door:{w:1024,eye:560,up:150}

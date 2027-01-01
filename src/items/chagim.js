@@ -46,20 +46,16 @@ const CRUMB=[
  {r:'bed',n:'The bedroom',cx:430,it:[['dnut',252,524,38,'under the bedside table','a doughnut under the bedside table'],['bisc',738,372,26,'in my jacket pocket','a biscuit in my jacket pocket']]}];
 function search(){const my=++run,gone=()=>my!==run;(async()=>{let bag=0;/* in the afternoon, so that it never holds up the search */if(!seenShow.has(showKey('basket'))){S.t=1020;await onTelevision('There’s a puppet show for Pesach this afternoon.',basketShow,'Get ready for tonight',gone,'');if(gone())return;seenShow.add(showKey('basket'))}S.t=1160;homeScene();
  /* Sam: pouring it out is fine too, if that's what I'd rather do */
- let wh,wq='There’s a sealed bottle of whisky in the cupboard. It’s chametz. What do I do?',ws='If I’d like to keep it, my Rabbi can sell it for me.';
- while((wh=await pickOne(wq,ws,[['h','Hide it at the back of the cupboard',0,'cupboard'],['s','Sell it through my Rabbi',0,'sell'],['p','Pour it out',0,'pour']]))==='h'){A.no();helped('cham');wq='On Pesach I don’t own chametz, even when I can’t see it.';ws=''}if(gone())return;
- if(wh==='p')A.glug();else{A.good(3);A.page()}await okay(wh==='p'?'I pour it down the sink, and rinse out the bottle.':'I sign my Rabbi’s form, and put the bottle away in a closed cupboard.',wh==='p'?'':'He’ll sell it before Pesach, with everyone else’s chametz.');if(gone())return;
- const lt=await pickOne('The house is clean, and it’s dark outside. What shall I search with?','Either is fine. The candle is how it’s been done for generations. The torch gives a better light.',[['candle','A wax candle',0,'candle'],['torch','An electric torch',0,'torch']]);if(gone())return;lt==='candle'?A.match():A.click();
- await until('cham',`I have my ${lt} and a bag. What comes first?`,'',[['l','Start looking'],['b','Say the bracha']],'b',{l:'I say the bracha first, just before I start.'});if(gone())return;
+ const wh=await cbWhiskyBy();if(gone())return;
+ const lt=await cbLightBy();if(gone())return;
  await sayIt('biur');if(gone())return;
  for(const R of CRUMB){const got1=await torch(R,gone,lt);if(gone())return;bag+=got1}
- homeScene();const bt=await pickOne('What about the bathroom?','I never take food in there, so I don’t need to search it.',[['no','Leave it',0,'leave'],['look','Look anyway',0,'look']]);if(gone())return;
+ const bt=await cbBathBy(lt);if(gone())return;
  if(bt==='look'){await torch({r:'bath',n:'The bathroom',cx:270,it:[]},gone,lt);if(gone())return}
- homeScene();await okay('That’s every room. I tie the bag and leave it where I’ll see it in the morning.',`I found ${bag} pieces.`,'Say Kol Chamira');if(gone())return;await sayIt('chamira');if(gone())return;
+ homeScene();await okay('That’s every room. I leave the bag where I’ll see it in the morning.',`I found ${bag} pieces.`,'Say Kol Chamira');if(gone())return;await sayIt('chamira');if(gone())return;
  /* the morning */
  $('#fade').style.opacity=1;await wait(700);S.t=540;easel(1190,898,700,`<image href="${IMG.street}" width="1190" height="898"/>${tin(0)}`);Z=[760,700,420];$('#fade').style.opacity=0;A.bird();if(gone())return;
- await until('cham','It’s the morning before Pesach. When do I burn the chametz?','',[['n','Now, before the time on the shul’s calendar'],['l','After lunch'],['t','Tonight, before the seder']],'n',{l:'That’s too late. The calendar gives a time in the morning, and it must be gone by then.',t:'That’s too late. By tonight it’s Pesach.'});if(gone())return;
- await okay('I’ve finished eating chametz, and here’s the bag.','','Put it in the fire');if(gone())return;$('#panel').innerHTML='';cap('');
+ await cbBurnBy();if(gone())return;easel(1190,898,700,`<image href="${IMG.street}" width="1190" height="898"/>${tin(0)}`);$('#panel').innerHTML='';cap('');
  for(const[k,w]of[['bagel',64],['dnut',60],['rusk',66],['crack',44],['bisc',40]]){$('#drop').innerHTML=`<g class="fall">${food(k,760,662,w)}</g>`;await wait(620);if(gone())return;$('#blaze').classList.add('big');A.noise(420,.7,.22,0,.6);await wait(260);if(gone())return;$('#drop').innerHTML=''}
  await wait(500);if(gone())return;await okay('','','Say Kol Chamira again');if(gone())return;await sayIt('chamira2');if(gone())return;
  yearEnd('Ready for Pesach',[`I searched the house with a ${lt}, and found ${bag} pieces of chametz.`,wh==='p'?'I poured out the whisky.':'My Rabbi sold the whisky for me.','I said that anything I missed is like the dust of the earth, and I burnt the rest in the morning.'],'Search again',search)})()}

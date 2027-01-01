@@ -38,7 +38,7 @@ def run(b,who,w,h):
         pg.click('#panel [data-rd=bike]');pg.wait_for_timeout(200);ok(pg.get_attribute('#panel [data-rd=bike]','aria-pressed')=='true','bicycle not chosen');ok(pg.evaluate("()=>document.querySelector('#tcar image').getAttribute('height')")!=n0,'still the car on the map');sh('bicycle')
     tap('mik');ok('nothing to take' in cap(),'the dim mikveh: '+cap());sh('not_now');tap('shops');pg.wait_for_timeout(900);sh('driving');pg.wait_for_selector('#shul .tp[data-g=jud]',state='attached');sh('which_shop');big();ok(pg.locator('#panel .btn').count()==0,'a list of shops');tap('jud')
     see('go','judaica');tap('cup');see('ask','cup');v('ask');see('y','mikveh_first');ok('mikveh' in cap(),'the cup: '+cap());v('y')
-    tap('hav');see('n','havdalah');big();tap('one');ok('single wick' in cap(),'one wick: '+cap());sh('one_wick');tap('blue');ok('blue one is wrapped' in cap(),'the candle: '+cap());tap('bes');see('n','spices');big();tap('wood');v('clove')
+    tap('hav');see('n','havdalah');big();tap('one');ok('single wick' in cap(),'one wick: '+cap());sh('one_wick');tap('blue');ok('blue one is wrapped' in cap(),'the candle: '+cap());tap('bes');see('n','spices');big();tap('wood');pg.wait_for_selector('#shul .tp[data-g=clove]',state='attached');pg.wait_for_timeout(400);sh('bowls');big();tap('clove')
     tap('teh');see('y','tehillim');v('y');tap('sid');see('gran','siddur');v('gran');tap('drei');see('spin','dreidel');v('spin');v('n');see('go','all');v('go')
     see('home','where_next')
     if who=='m':
