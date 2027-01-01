@@ -83,7 +83,7 @@ def run(b,who,W,H):
         seek('clothes');sh('cupboard');drag('g_wk','me');ok('wear that in the week' in cap(),'weekday: '+cap());drag('g_g','me');sh('dressed');pg.click('[data-hb]');pg.wait_for_selector('#panel .pln')
         pg.click('#panel [data-rm=light]');pg.wait_for_timeout(500);ok('not everything is done' in cap(),'light: '+cap());sh('still_time');T.tap('cand')
     else:
-        go('living');table(0);seek('tv');hasnt('#tvon','the television is still on');sh('tv_off')
+        go('living');table(0);seek('tv');hasnt('#tvon','the television is still on');sh('tv_off');seek('path');ok('comes on when somebody walks up' in cap(),'path: '+cap());sh('path')
         go('kit');seek('fridge');has('.gl7','the fridge is not lit');sh('fridge_lit');T.tap('bulb');hasnt('[data-dim="0"]','the fridge light is still on');has('[data-dim="1"]','not dimmer');sh('fridge_dark');T.tap('f_pot');sh('pot_on_plate');T.tap('plate');till('keeps it hot');sh('plate_on')
         seek('urn');sh('urn_sink');T.tap('tap');pg.wait_for_timeout(600);T.tap('tap');ok('A little more' in cap(),'half an urn: '+cap());T.tap('tap');pg.wait_for_timeout(2300);sh('urn_full');T.tap('tap');T.tap('urn');till('stays on');has('circle[fill="#ff3b2f"]','no red light');sh('urn_on')
         go('bath');has('rect[fill="#10163c"]','the bathroom is lit already');sh('bath_dark');seek('lamp');hasnt('rect[fill="#10163c"]','still dark');sh('bath_lit')
@@ -118,7 +118,7 @@ def run(b,who,W,H):
     turn();pg.wait_for_timeout(1700);ok('last verse' in cap(),'too early: '+cap());T_sid=(lambda:T.tap('sid')) if who=='m' else (lambda:seek('sid'))
     for i in range(4):T_sid();pg.wait_for_timeout(200);(sh(f'dodi{i}') if i in(0,3) else None)
     T_sid();ok('turn to the door' in cap(),'past the last verse: '+cap());turn();till('Bo’i chalah');pg.wait_for_timeout(600);sh('turned')
-    if who=='m':T.tap('turn');till('Amidah');T.tap('sid');pg.wait_for_selector('[data-v=gs]');sh('greet');v('gs')
+    if who=='m':T.tap('turn');till('Amidah');T.tap('sid');pg.wait_for_selector('[data-v=gs]');sh('greet');v('gs');till('light over my door');sh('porch');v('ok')
     else:seek('sid')
     pg.evaluate(f'localStorage.setItem("dawn_learnt_{who}",JSON.stringify({["kinds","bless","say","shop"] if who=="w" else []}))')
     till('Shalom Aleichem');pg.wait_for_timeout(500);sh('kiddush')
@@ -144,7 +144,7 @@ def run(b,who,W,H):
     if who=='m':
         go('bed');seek('sleep');ok('First the bathroom' in cap(),'bed first: '+cap());go('bath');seek('drawer');T.tap('box');sh('tissues_night');go('bed');seek('bedlamp');ok('stays on all night' in cap(),'bedside: '+cap());seek('sleep');till('lamp is still on');sh('lamp_night')
     else:go('bed');seek('sleep');till('My room is dark');sh('dark_night')
-    v('ok');pg.wait_for_selector('#panel [data-b]');sh('end');t=pan();ok(('I took care of 2 of the 12' if who=='m' else 'I took care of 12 of the 12') in t,'count: '+t);ok('Shabbat 119b' in t and 'bathroom light stayed off' in t if who=='m' else 'Pirkei Avot 2:16' in t and 'bathroom' not in t,'the review: '+t)
+    v('ok');pg.wait_for_selector('#panel [data-b]');sh('end');t=pan();ok(('I took care of 2 of the 13' if who=='m' else 'I took care of 13 of the 13') in t,'count: '+t);ok('Shabbat 119b' in t and 'bathroom light stayed off' in t if who=='m' else 'Pirkei Avot 2:16' in t and 'bathroom' not in t,'the review: '+t)
     s=json.loads(pg.evaluate(f'localStorage.dawn_shab_door_{who}'));ok(s['urn']==s['bath']==(0 if who=='m' else 1) and s['belt']==1,f'saved: {s}');ok(not small,f'too small: {small}');pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
 if __name__=='__main__':
     with sync_playwright() as p:
