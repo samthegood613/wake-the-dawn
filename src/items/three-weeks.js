@@ -37,7 +37,7 @@ const TW_INK='stroke="#3a2417" stroke-width="4" stroke-linejoin="round" stroke-l
  /* a wooden top, painted, with its back edge at y. What stands on it has its foot between y+20 and y+200 */
  tw_table=(y,w=920,x=-60)=>`<svg x="${x}" y="${y}" width="${w}" height="${705*w/848}" viewBox="0 203 848 705" overflow="hidden">${pic('hv_board',0,0,848,908)}</svg>`,
  /* a painting whose ground goes on below its edge, folded over and over from its last strip */
- tw_deep=(n,w,h,e=100)=>tw_wide(pic(n,0,0,w,h)+[...Array(Math.ceil(h/2/e))].map((_,i)=>`<svg x="0" y="${h-2+i*(e-1)}" width="${w}" height="${e}" viewBox="0 ${h-e-1} ${w} ${e}" overflow="hidden"><g${i%2?'':` transform="translate(0 ${2*h-e-2}) scale(1 -1)"`}>${pic(n,0,0,w,h)}</g></svg>`).join(''),w),
+ tw_deep=(n,w,h,e=100)=>tw_wide(pic(n,0,0,w,h)+[...Array(Math.ceil(h*.9/e))].map((_,i)=>`<svg x="0" y="${h-2+i*(e-1)}" width="${w}" height="${e}" viewBox="0 ${h-e-1} ${w} ${e}" overflow="hidden"><g${i%2?'':` transform="translate(0 ${2*h-e-2}) scale(1 -1)"`}>${pic(n,0,0,w,h)}</g></svg>`).join(''),w),
  /* and on past its sides, for a screen wider than the painting */
  tw_wide=(a,w=800)=>`<g transform="translate(1 0) scale(-1 1)">${a}</g><g transform="translate(${2*w-1} 0) scale(-1 1)">${a}</g>`+a,
  /* my bedroom, 800 by 800, its floor going on below */
@@ -416,7 +416,7 @@ function threeWeeks(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who=
  $('#panel').innerHTML='';cap('');$('#fade').style.opacity=1;await pause(600);if(gone())return;S.t=1130;
  await new Promise(f=>{shabbatD({done:f});setTimeout(()=>$('#fade').style.opacity=0,60)});if(gone())return;
  await scene(null,{W:1200,H:800,box:[250,190,640,610],bg:'#2b2f55',say:'In the Nine Days the wine of Havdalah is given to a child of about six to nine.',sub:'There’s no child here tonight.',
-  back:()=>HUSH+roomPic('living','_n')+me(410,760,430,shabMe()),
+  back:()=>HUSH+tw_deep('living_n',1200,800,60)+me(410,760,430,shabMe()),
   things:()=>[thing('cup',590,490,120,120,tw_shade(590,486,32)+tw_foot('hv_cup1',590,490,78),'The cup of Havdalah')],
   places:()=>({me:[310,330,190,430,'I drink it'],bowl:[650,390,120,110,'Pour it into the bowl']}),
   front:()=>tw_shade(710,488,44)+tw_foot('o_basin',710,490,92),
