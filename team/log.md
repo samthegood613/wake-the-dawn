@@ -2035,3 +2035,9 @@ Measured in the joined version: the evening, the food bank, the Kohanim, the sch
 Done: on Simchat Torah I find my circle in Painter's full shul and step in. At Selichot I take a book and find a place in the shul before dawn. The peach, plum, mango and watermelon of Tu Bishvat are painted.
 Not in yet: the man with the shofar needs a tallit and tefillin on a weekday morning (asked again in the queue). The Rabbi waits for Sam.
 Note: the old bimah and floor stay under the hakafot, because we dance round the bimah and in the new painting it stands right in front of the ark.
+
+## 1 January, evening · Editor's helper · Four small things about food and smell
+Done: items 12, 15, 19 and 23 of `team/designs/not-taught-yet.md`, by hand, inside units and sights that were there already: pizza, a cone and a cake; cooking soup with Pieter; the bread that is left over; buchu, narcissus and mint.
+Found: a missing `</g>` puts everything after it inside a group that can't be touched. The tests' `tap` doesn't notice, because it sends the click straight to the thing. A real drag with the mouse in one place of each test does (`tests/play_psoup.py`).
+For Sam: does buchu count as a tree for its bracha? It has Rabbi Melamed's three signs, and he doesn't name it.
+For Painter: Pieter from the side and the front, a gas ring, a bowl of chicken, carrots, a tub of soup, a bread tin, a bin, an old crust, and buchu, narcissus and mint growing.

@@ -3,6 +3,7 @@ from playwright.sync_api import sync_playwright
 # things I see that have a bracha: fires each one, answers it rightly, wrongly then rightly, and lets one pass.
 # python3 tests/play_sights.py m,390,780 w,320,568
 RIGHT={'lightning':'maaseh','thunder':'koach','rainbow':'keshet','blossom':'ilanot'}
+SMELL={'buchu':'atzei','narcissus':'isbei','mint':'minei'}
 with sync_playwright() as p:
     for a in sys.argv[1:]:
         who,W,H=a.split(',');b=p.chromium.launch(executable_path='/usr/bin/google-chrome');pg=b.new_page(viewport={'width':int(W),'height':int(H)},device_scale_factor=2);E=[];pg.set_default_timeout(9000);pg.on('pageerror',lambda e:E.append(str(e)[:300]));pg.route('**/fonts.*/**',lambda r:r.abort());pg.goto('file://'+os.path.abspath('index.html'))
@@ -33,6 +34,19 @@ with sync_playwright() as p:
                         pg.click(f'#panel [data-q={w}]');pg.wait_for_timeout(450);ok(len(pg.inner_text('#wt'))>30,k+' no reason')
                 sh(k+'_wrong')
             pg.click(f'#panel [data-q={RIGHT[k]}]');lines();finish()
+        # good smells. Monday: I feel the stem, it says which, and I smell it after the bracha. Tuesday asks which, once one has been explained
+        sm=lambda k:pg.locator(f'#sniff [data-sm={k}]').dispatch_event('click')
+        def smelt():
+            pg.click('#panel [data-n]');pg.wait_for_selector('#sniff');ok('Now I smell it' in pg.inner_text('#panel'),'no smelling');sm('leaf');pg.wait_for_timeout(900);sh(k+'_in');pg.wait_for_timeout(1100);ok('I’ve said its bracha' in cap() and not pg.is_visible('#panel'),k+' end: '+cap())
+        for k in SMELL:
+            begin(1);card(k);sh(k);pg.click('#sight');pg.wait_for_selector('#sniff');sm('leaf');ok('before I smell it' in pg.inner_text('#wt') and pg.eval_on_selector('#panel','e=>e.classList.contains("no")'),k+' no reason');sh(k+'_first');sm('stem');ok(not pg.eval_on_selector('#panel','e=>e.classList.contains("no")'),k+' red after the stem');sh(k+'_why')
+            z=pg.evaluate("[...document.querySelectorAll('#sniff [data-sm] rect')].map(e=>{const r=e.getBoundingClientRect();return Math.min(r.width,r.height)})");ok(min(z)>=30,f'small {z}')
+            pg.click('#panel [data-x]');lines();sh(k+'_say');smelt()
+        for k in SMELL:
+            begin(2);pg.evaluate("localStorage.setItem('dawn_sights','{\"nose\":1}')");card(k);pg.click('#sight');pg.wait_for_selector('#sniff');sm('stem');pg.wait_for_selector('#panel [data-q]')
+            for w in SMELL.values():
+                if w!=SMELL[k]:pg.click(f'#panel [data-q={w}]');pg.wait_for_timeout(450);ok(len(pg.inner_text('#wt'))>30,k+' no reason')
+            ok(pg.evaluate("(p=>p.scrollHeight-p.clientHeight)(document.querySelector('#panel'))")<60,k+' choices below the fold');sh(k+'_wrong');pg.click(f'#panel [data-q={SMELL[k]}]');lines();smelt()
         # letting it pass, and "not this time": nothing is said or lost
         begin(2);before=cap();card('rainbow');pg.wait_for_timeout(14500);ok(not pg.query_selector('#sight') and cap()==before and not pg.is_visible('#panel'),'did not pass quietly');ok(pg.evaluate("localStorage.getItem('dawn_sights')") is None,'kept something');sh('passed')
         card('rainbow');pg.click('#sight');pg.click('#panel [data-no]');pg.wait_for_timeout(400);ok(not pg.is_visible('#panel') and cap()==before,'not this time')

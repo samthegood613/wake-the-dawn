@@ -208,8 +208,7 @@ YEAR.sides={n:'Two sides of my kitchen',s:'Labels, three boards, an onion and a 
   /* ================= 7. a cone, later in the evening (Berakhot 11:7). The cone or the ice cream first: both are right ================= */
   {let ice=3,cone=3;const first=[];
    const near7=`<svg x="-1350" y="-780" width="3600" height="2700" viewBox="0 560 900 675">${pic('ml_home',0,0,900,1342)}</svg>`,
-    cream=n=>n?`<g ${INK7}>${n>2?'<path d="M-72 -452Q-70 -560 0 -566Q74 -560 74 -452Q0 -424 -72 -452Z" fill="#fff3d8"/>':''}${n>1?'<path d="M-106 -372Q-118 -470 -60 -470Q0 -500 62 -470Q116 -470 108 -372Q0 -330 -106 -372Z" fill="#f2b7c0"/>':''}<path d="M-118 -310Q-128 -388 -66 -392Q0 -404 68 -392Q128 -388 118 -310Q70 -276 40 -300Q0 -262 -40 -298Q-76 -276 -118 -310Z" fill="#fff3d8"/></g>`:'',
-    wafer=n=>n?`<g ${INK7}><path d="${n>2?'M-112 -312Q0 -268 112 -312L22 0Q0 14 -22 0Z':n>1?'M-84 -214L-50 -230L-18 -206L22 -232L60 -210L66 -152L22 0Q0 14 -22 0Z':'M-58 -124L-22 -140L16 -116L46 -134L22 0Q0 14 -22 0Z'}" fill="#d99a4c"/></g><g stroke="#a86a28" stroke-width="5" opacity=".8">${n>2?'<path d="M-92 -250L44 -62M-50 -288L72 -140M20 -288L-52 -110M88 -250L-30 -40"/>':n>1?'<path d="M-62 -170L30 -30M44 -200L-36 -60"/>':'<path d="M-36 -90L20 -20M30 -90L-20 -20"/>'}</g>`:'',
+    cream=CREAM7,wafer=WAFER7,/* three-plates.js */
     glass=`<g pointer-events="none"><path d="M376 590H524L508 846H392Z" fill="#dff0f6" opacity=".5" ${INK7}/><path d="M398 620L408 820" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".8"/></g>`,
     /* what is left of the ice cream sits on what is left of the cone */
     dy=()=>[290,186,88,0][cone],look=(say,sub='')=>byHand({W:900,H:940,box:[150,40,600,850],bg:'#dcae75',say,sub,back:()=>near7+sh(450,852,230),
