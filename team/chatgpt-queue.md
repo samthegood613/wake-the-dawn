@@ -76,7 +76,8 @@ The game is being changed so that the player does things with their own hands. T
 18. **The shul, standing, four pictures,** as in the exact brief below.
 19. **The kitchen with five things wrong, and the same put right,** as in 2a.
 20. Lost in the street; the bicycle with a helmet; Korech and the glass basin, as below. Two sheets.
-21. Then go down the list below.
+21. Two scenes from the new chapters: a small table by a window at dusk with two silver candlesticks on a tray, nobody there; and an open cardboard box of wedding presents on a dining-room floor, with tissue paper, no writing. And on green, Rachel in her cream lace cardigan and plum skirt with the **flowered scarf**, both hands over her eyes, from the side: the same Rachel as in `rachel-candles`.
+22. Then go down the list below.
 
 ## The list, in order
 
