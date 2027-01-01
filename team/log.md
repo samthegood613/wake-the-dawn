@@ -1929,3 +1929,8 @@ For Painter: the Omer board, the siddur page, wall calendars, the shul yard at n
 ## 1 January, 12:11 SA time · Editor · Havdalah by itself
 Done: the game's address with #havdalah at the end opens on Havdalah alone, as Daniel or Rachel, from the drawer to Shavua tov. The song starts each bracha at its own place.
 Next: Sam's notes on Sukkot are with the helper who is rebuilding it.
+
+## 1 January · Editor · Tefillin by hand
+Done: a book of seven pictures first, then Daniel puts them on himself. The strap follows the finger: the box, the bracha, tightening, seven windings in towards him, the head, the knot, and the hand with the three verses. Taken off in the opposite order, and into the bag. Quicker on a later day, and the game remembers what he knew (`knewTefillin()`). No badge is built. `play_tefillin.py` prints `ERRORS []`.
+For Sam: is the winding of the hand in the right order, and should the spare strap go round the palm last, as it does now? The strap's path is one table, so his screenshots can change it.
+For Painter: a clean painting of the bare arm and head, in the queue.

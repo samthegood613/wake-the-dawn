@@ -244,3 +244,12 @@ Each on green, unless it says otherwise.
 - A peach, a plum, a mango, a slice of watermelon and a banana, each whole and then bitten once. A date opened flat to look inside.
 - Korech: two pieces of handmade round matzah with maror between them, and the same with a dip of charoset.
 - A clear glass basin full of water to just under the rim, with three drinking glasses standing under the water.
+
+### 15. Tefillin by hand
+The pictures in the game now are the approved painting with its straps painted out by a tool. Keep to `originals/daniel-tefillin-review-2.png` in everything.
+- a. **Daniel's left arm, with nothing on it.** Green background, 1024 by 1536. The same shirt, rolled sleeve, pose and hand as in that painting, from the shoulder to the fingertips, in the same place on the page. No tefillin, no straps, no marks where they were. The five fingers are easy to tell apart.
+- b. **Daniel's head, with nothing on it.** Green, the same pose, kippah pushed back a little, hairline clear to see. The back of his head and neck are finished.
+- c. **The two tefillin, lying down.** Green, two objects well apart. The arm tefillin: one plain box and one long strap. The head tefillin: a box with a raised shin on its side (three strokes on the wearer's right, four on his left), a strap that closes in a loop with a square knot, and two long ends. No other letters.
+- d. **Daniel standing with his tefillin on,** front, sleeve rolled, no Torah in his arms, no tallit. Green. For the moment he takes them off.
+- e. **A small book with pictures, closed.** Maroon cover, a drawing of a tefillin box on it and no writing.
+
