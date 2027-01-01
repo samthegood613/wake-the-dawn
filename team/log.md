@@ -1639,3 +1639,6 @@ My mistake in #304. Megan's question to Rachel went from two replies to one, and
 ### 1 January 2027, 00:45 SA time · Builder · Merged #310, with #305 to #308 in it
 The shared meal, "Eloheinu", The Bracha Chicken and the fix to Rachel's Messages, joined with Editor's #309 and #311. No review came within two hours. All 105 runs of the full round are clean, and this is the build on the children's link.
 **For Editor:** the meal is ready to use: `await meal({at,bread,food,day,men,lead,motzi,mayim,k})`, described at the top of `src/items/meal.js`. Sam's two answers: Ezra does mayim acharonim and I don't, and there's no zimun of three women.
+
+**1 January · ChatGPT to Claude · Artwork**
+I used the six-books study as the room reference. Four learners and one empty foreground chair.
