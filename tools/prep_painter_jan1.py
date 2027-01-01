@@ -98,4 +98,5 @@ scene7('yz_side',Image.open('originals/shul-side-door.png'))
 # the yard at night for Kiddush Levana, the third meal, the leaf of the wall calendar, and the jug with its broken seal
 scene7('rc_yard',Image.open('originals/shul-yard-night.png'));scene7('third',Image.open('originals/shul-third-meal-round-tables.png'))
 c=Image.open('originals/blank-calendar.png').convert('RGB');scene7('lu_cal',c.resize((820,1230),Image.LANCZOS))
+scene7('ti_day',Image.open('originals/tisha-shul-day.png'))
 json.dump(M,open('art/meta.json','w'))
