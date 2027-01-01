@@ -417,7 +417,7 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
  await next(1140);if(gone())return;
  {const N={cup:'The cup',wine:'The wine',candle:'The Havdalah candle',match:'The matches',stick:'A Shabbat candlestick',clove:'Cloves',cinn:'A cinnamon stick',box:'The spice box',mint:'Mint'},CELL={cup:[134,446],wine:[216,446],candle:[298,446],match:[380,446],stick:[462,446],clove:[160,536],cinn:[250,536],box:[340,536],mint:[430,536]},SP=['clove','cinn','box','mint'],onT=new Set(),
    at=k=>({cup:90,wine:190,candle:300,match:405}[k]||505),HB=deepBox([20,80,560,620],642),bk=`<rect x="-3000" y="-3000" width="7000" height="3200" fill="#f6ead2"/><rect x="-3000" y="200" width="7000" height="4000" fill="#9a6a42"/>${pic('hv_board',0,0,600,642.5)}<g transform="matrix(1 0 0 -1 0 1284)">${pic('hv_board',0,0,600,642.5)}</g>`,foot=k=>k==='candle'&&onT.has(k)?'<ellipse cx="300" cy="266" rx="27" ry="6.500" fill="#c9ced6" stroke="#6b7078" stroke-width="2"/>':'';
-  q=await byHand({W:600,H:720,box:HB,bg:'#9a6a42',say:'Shabbat has gone. Tonight’s Havdalah is the one for any Saturday night. What do I need?',back:()=>bk+pic('hv_drawer',10,335,580,352.8),
+  q=await byHand({W:600,H:720,box:HB,bg:'#9a6a42',say:'Shabbat is out. Tonight’s Havdalah is the one for any Saturday night. What do I need?',back:()=>bk+pic('hv_drawer',10,335,580,352.8),
    things:()=>Object.keys(CELL).map(k=>onT.has(k)?{k,x:at(k)-46,y:140,w:92,h:136,name:N[k],dot:0,still:1,tap:()=>{},art:foot(k)+sdHv(k,at(k),268)}:{k,x:CELL[k][0]-41,y:CELL[k][1]-70,w:82,h:88,name:N[k],dot:0,art:sdHv(k,CELL[k][0],CELL[k][1],{s:Math.min(66/sdHvP[k][2],76/sdHvP[k][1]),rot:{wine:24,candle:-22,stick:18}[k]||.01})}),
    places:()=>({top:[30,120,540,165,'The table']}),
    drop:(k,to,ui)=>{if(k==='stick')return oops(ui,'One wick is one small flame. Havdalah wants a torch, with at least two wicks. The plaited candle has them.');if(SP.includes(k)&&[...onT].some(j=>SP.includes(j))){ui.say('One kind is enough.');return false}onT.add(k);ui.say('');if(onT.size===5){ui.busy=1;ui.draw();ui.wait(700).then(()=>ui.done([...onT].find(j=>SP.includes(j))))}return true}});if(gone())return;
@@ -427,7 +427,7 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
    shelf();await tapFor('yomtov',c,'',[ok_],{x:hint});if(gone())return;
    if(ok_==='wine'){f.full=1;A.glug()}else if(ok_==='match'){f.lit=1;A.noise(2600,.2,.1,0,.7)}else{shelf();cap('');const i=o.hv||0;o.hv=i+1;await sayIt('hav'+i);if(gone())return}}
   f.full=0;shelf()}
- A.good(4);await okay('“Shavua tov.” A good week.','After a Yom Tov that ends on a weekday, Havdalah is shorter: the wine and HaMavdil, with no spices or flame.','Shavua tov');if(gone())return;
+ A.good(4);await okay('“Shavua tov.” A good week.','After a Yom Tov that ends on a weekday, Havdalah is shorter: the wine and Hamavdil, with no spices or flame.','Shavua tov');if(gone())return;
 
  /* ================= 8. back for the purse, and both notices go up ================= */
  await next(1160);if(gone())return;
