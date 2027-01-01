@@ -1905,3 +1905,7 @@ Next: the chapters, worst first, one owner each.
 ## 1 January, 10:53 SA time · Editor · Ten choices that are now taps
 Done: the two challot, the Havdalah candles, the spice boxes, the two shops, the light switch and the cup are tapped and no longer picked from a list. The glasses and the sukkah's apple are drawn again. A candle bought while wandering no longer crosses it off the story's list. Tests: wander, Shabbat, Friday, Yom Tov, lost property, Sukkot, my own shopping and the chagim print `ERRORS []`.
 Being built: the Three Weeks and Elul; the new month and the Omer; Friday and the night of Shavuot; Yom Tov and the seder; the friend who converts; the twins' first Shabbat; the sheva brachot hall.
+
+## 1 January, 10:57 SA time · Editor · A friend who converts
+Done: a chapter after Yom Tov, and a row of cards to practise with. Leah for Rachel, Josh for Daniel. 156 questions of our own, each with its place in Peninei Halacha; the Beth Din, from either chair; the Kiddush the friend sponsors. Editor read every card. `play_friend.py` prints `ERRORS []` for both. Two lines elsewhere changed to fit: Leah's list for the cottage, and who had a grandfather there in 1948 (with the Omer's owner).
+For Painter: the Beth Din's room, three dayanim, Leah and Josh from behind. All are in the queue.

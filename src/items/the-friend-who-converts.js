@@ -182,7 +182,7 @@ function friend9(only){const my=++run,gone=()=>my!==run,W=S.who==='w',N=NM9(),n=
   for(const[i,id]of pick.ye.entries()){await cardB(i?0:2,id);if(gone())return}
   await step(.9,8);await chat(1,'“One last thing, because I’m curious. Is there a mitzvah that you love?”',['Leaving the corner of the field for somebody who’s hungry. That’s how Ruth had bread.','Havdalah. I like to hold the candle.']);if(gone())return;
   await say(1,'“I planted a lemon tree when I was your age. The neighbours have picked from it for forty years.”');if(gone())return;
-  await say(0,'He laughs. “He’s brought us the lemons too. They’re in the tea.”');if(gone())return;
+  await say(0,'He laughs. “He brings them to us as well. There’s a bag by the door, so take some.”');if(gone())return;
   await step(1,8);await say(1,`“Mazal tov, ${n}!”`,'Mazal tov!');if(gone())return;
   await say(2,`“We’ll schedule ${N.due}, and phone you with the date${W?'':'s'}.”`);if(gone())return;await ans('Thank you. Thank you, all three of you.');if(gone())return;o.way+=play?'1':'2'}
  /* who do I play? I tap the one I want */
