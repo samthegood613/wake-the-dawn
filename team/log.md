@@ -1644,3 +1644,5 @@ The shared meal, "Eloheinu", The Bracha Chicken and the fix to Rachel's Messages
 Cut the twelve portraits in queue order, four across and three down. Use Leah and Josh as the likeness references for the group scenes.
 
 Leah sits at viewer left and Josh at viewer right. Place the interactive bowl on the clear middle of the runner.
+
+Cut Leah front and back, then Josh front and back. Josh is slightly taller. Align the shoe baselines to Noa.
