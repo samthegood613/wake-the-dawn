@@ -51,7 +51,7 @@ function rosh(){const my=++run,gone=()=>my!==run;(async()=>{
    Kiddush before the meal, on the meal's own table: I tap the wine to fill the cup, and the cup to say it. The challot stay covered (Peninei Halacha, Shabbat 6:8).
    The Hebrew of the Yom Tov Kiddush is the Pesach Haggadah's Kadesh, with the name of each day from Siddur Ashkenaz (the Amidah of the three festivals),
    and Rosh Hashanah's is the Metsudah Machzor's, all on Sefaria */
-const mThing=(id,n,label,x,y,w,x2='')=>{const h=w*META[n][1]/META[n][0];return`<g class="tp" data-g="${id}" tabindex="0" role="button" aria-label="${label}"><ellipse cx="${x}" cy="${y-Math.min(h*.13,w*.2)}" rx="${w*.4}" ry="${Math.min(h*.12,w*.16)}" fill="#3a2010" opacity=".28"/>${pic(n,x-w/2,y-h,w,h)}${w<96?`<rect x="${x-48}" y="${y-h}" width="96" height="${h}" fill="transparent"/>`:''}${x2}</g>`},
+const mThing=(id,n,label,x,y,w,x2='')=>{const h=w*META[n][1]/META[n][0];return`<g class="tp" data-g="${id}" tabindex="0" role="button" aria-label="${label}">${mShade(n,x,y,w,h)||`<ellipse cx="${x}" cy="${y-Math.min(h*.13,w*.2)}" rx="${w*.4}" ry="${Math.min(h*.12,w*.16)}" fill="#3a2010" opacity=".28"/>`}${pic(n,x-w/2,y-h,w,h)}${w<96?`<rect x="${x-48}" y="${y-h}" width="96" height="${h}" fill="transparent"/>`:''}${x2}</g>`},
  /* a thing of my own drawing that can be tapped: x is its middle and y its foot */
  mDrawn=(id,label,x,y,w,h,inner)=>`<g class="tp" data-g="${id}" tabindex="0" role="button" aria-label="${label}"><rect x="${x-Math.max(w,96)/2}" y="${y-h}" width="${Math.max(w,96)}" height="${h}" fill="transparent"/>${inner}</g>`,
  /* I choose by tapping the thing. Anything that isn't in ok gets its reason */

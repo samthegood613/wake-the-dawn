@@ -717,3 +717,12 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - A glass dish from the oven: "Keep a separate dish for Pesach".
 - Fruit for Tu Bishvat: "Take out naartjies and pomegranates. Look it up and more suggestions".
 - The twins' first Shabbat: "When the twins are born and we have Shabbat we bless them on Friday night and have help to push the pram the shul".
+- The tea bag: "Keep: after the water. That there are those who do like Rabbi Melamed but this is how my rabbi taught me".
+- Tefillin on Chol Hamoed, both customs in one shul: "Add a line about it. Rabbi Moshe feinstein says it's fine to have mixed in a shul". They come off "Before Hallel". The bracha on them: "No bracha".
+- A friend who converts: "My thinking was that you go with them so that people learn a little more about the Beth Din process". Who checks it: first "Show the Beth Din first", and then "Don't need the south Africa Beth Din to read it, it's my game". So Sam reads it, and it goes in like any other chapter.
+- The rehearsal: "I think it's nice that they can have some sort of rehearsal. We'd make a bank of questions of practical stuff around kashrut, Shabbat, Tefillah Brachot and more, it won't be claimed to be the Beth Din test and the dyaanim would be pleasant and friendly and explain that every test is different. I think it's actually nice to have josh or Leah be discovered to be converting, that they're well accepted". On which of them: "to me it could be Leah or Josh equally". (Editor: so Rachel goes with Leah, and Daniel with Josh. Josh is counted in the zimun on Sukkot, so his chapter comes before it in the story.)
+- After the Beth Din: "Afterwards: mazal tov, and we'll schedule the bris and Mikveh for josh or bris for Leah. On Shabbat they sponsor the kiddush to thank people for their support". (For Leah, the mikveh.)
+- The same chapter: "Leave out the day of bris and Mikveh, just mention that it happened. Unlike most of the scenes in the game, in the beth din quiz the player is passive".
+- And then: "Passive is right, but it can still be a longer one. Or actually we give them the choice - to play as Josh/Leah, or to be there and supportive".
+- On length: "Don't you think it should be more questions? You keep trying to keep it down like you pay a penalty for going longer? Let it linger, live with it".
+- The twins' names: "Names book but at the end there's an option to write a hebre name of your choice".

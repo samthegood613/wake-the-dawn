@@ -1,16 +1,16 @@
 /* ===== OUT AND ABOUT: the car, looking closely, the photo for the Rabbi, the yad, a visit to shul, and what's next ===== */
 
 /* the car drives along the painted road, smaller as it goes further away */
-const CAR=()=>`<g id="me" transform="translate(400 1535) scale(-1 1)">${pic('car2_f',-80,-62,160,121,'class="cf"')}${pic('car2_b',-80,-60,160,115,'class="cb" opacity="0"')}</g>`;
-function motor(t){A.noise(150,t,.3,0,.8,'lowpass',210);A.tone(62,t,.05,0,'triangle',74)}
-function carAt(me,q,ahead){const k=Math.max(.5,Math.min(1,.5+(q.y-700)/1500)),d=ahead?ahead.x-q.x:0;if(Math.abs(d)>1.5)me.flip=d<0?-1:1;if(ahead&&Math.abs(ahead.y-q.y)>1.5){const up=ahead.y<q.y;$('#me .cf').setAttribute('opacity',up?0:1);$('#me .cb').setAttribute('opacity',up?1:0)}me.setAttribute('transform',`translate(${q.x} ${q.y}) scale(${k*(me.flip||-1)} ${k})`)}
+const CAR=()=>`<g id="me" transform="translate(400 1535) scale(-1 1)">${biking()?onBike(0,30,118):pic('car2_f',-80,-62,160,121,'class="cf"')+pic('car2_b',-80,-60,160,115,'class="cb" opacity="0"')}</g>`;
+function motor(t){if(biking()){bell();for(let i=.5;i<t;i+=.22)A.noise(3200,.03,.05,i,2);return}A.noise(150,t,.3,0,.8,'lowpass',210);A.tone(62,t,.05,0,'triangle',74)}
+function carAt(me,q,ahead){const k=Math.max(.5,Math.min(1,.5+(q.y-700)/1500)),d=ahead?ahead.x-q.x:0;if(Math.abs(d)>1.5)me.flip=d<0?-1:1;if(ahead&&$('#me .cf')&&Math.abs(ahead.y-q.y)>1.5){const up=ahead.y<q.y;$('#me .cf').setAttribute('opacity',up?0:1);$('#me .cb').setAttribute('opacity',up?1:0)}me.setAttribute('transform',`translate(${q.x} ${q.y}) scale(${k*(me.flip||-1)} ${k})`)}
 function follow(gone,to){const rd=$('#rd'),L=rd.getTotalLength(),me=$('#me'),T=Math.max(3000,L*4.2);rd.setAttribute('opacity','.55');$('#panel').innerHTML='';Z=null;shulFit();const sv=$('#shul svg'),k=sv.clientWidth/900,tall=1600*k-innerHeight,pan=q=>{if(tall>0)sv.style.top=Math.max(-tall-90,Math.min(0,innerHeight*.5-q.y*k))+'px'};motor(T/1000);
  const ride=to&&lostRide(to,q=>rd.getPointAtLength(L*q),T);/* something may be lying by the road */
  return new Promise(f=>{const t0=performance.now(),go=t=>{const el=Math.max(0,t-t0),p=Math.min(1,(ride?ride.time(el):el)/T),e=p<.5?2*p*p:1-2*(1-p)*(1-p);pan(rd.getPointAtLength(L*e));carAt(me,rd.getPointAtLength(L*e),rd.getPointAtLength(Math.min(L,L*e+14)));p<1&&!gone()?requestAnimationFrame(go):(ride&&ride.end(),f())};requestAnimationFrame(go)})}
 /* on a small phone, a place high up on the map would be under the words. Bring it into view */
 function aim(tps){const m=/data-g="to".*?<rect x="(\d+)" y="(\d+)" width="(\d+)" height="(\d+)"/.exec(tps);if(!m)return;const[x,y,w,h]=m.slice(1).map(Number),top=$('#shul .tp[data-g=to]').getBoundingClientRect().top;if(top<$('#cap').getBoundingClientRect().bottom+8)lookAt(x+w/2,y+h/2,640)}
 /* it pulls away from the house first */
-async function pullOff(gone){const c=$('#shul #car');if(!c)return;$$('#shul .tp circle').forEach(e=>e.remove());A.door();cap('');$('#panel').innerHTML='';await wait(500);if(gone())return;motor(1.8);c.classList.add('off');await wait(1700)}
+async function pullOff(gone,id='car'){const c=$('#shul #'+id);if(!c)return;$$('#shul .tp circle').forEach(e=>e.remove());id==='car'?A.door():A.cloth();cap('');$('#panel').innerHTML='';await wait(500);if(gone())return;motor(1.8);c.classList.add('off');await wait(1700)}
 
 /* look closely: keep one part of the picture in the space between the words and the buttons */
 let Z=null;

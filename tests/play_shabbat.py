@@ -55,7 +55,7 @@ def run(b,who,W,H,mode=''):
             tap('tea');tap('c1');ok('water goes in first' in cap(),'bag in a dry cup: '+cap());ok('no' in pg.get_attribute('#cap','class').split(),'no red outline');sh('bag_first')
             tap('urn',100);sh('pouring');pg.wait_for_timeout(1500);ok('kli rishon' in cap() and 'kli sheni' in cap(),'urn: '+cap());sh('kli_rishon')
             tap('tea');sh('picked');tap('c1');ok('kli shlishi' in cap(),'bag in the first cup: '+cap());sh('kli_sheni')
-            tap('tea');tap('c2');ok('after it' in cap(),'bag before the water: '+cap());ok('no' in pg.get_attribute('#cap','class').split(),'no red outline on the second cup');sh('bag_before_water')
+            tap('tea');tap('c2');ok('Rabbi Melamed' in cap(),'bag before the water: '+cap());ok('no' not in pg.get_attribute('#cap','class').split(),'a red outline on a custom');sh('bag_before_water')
             tap('c1',300);sh('pour_two');pg.wait_for_timeout(1700);ok('kli shlishi' in cap(),'second pour: '+cap())
             tap('tea');tap('c2');ok('may go into a kli shlishi' in cap(),'bag in the second cup: '+cap());sh('tea')
             tap('sug');ok('without sugar' in cap(),'sugar: '+cap());sh('sugar');pg.click('[data-wo=y]');pg.wait_for_timeout(300);ok('plain' in cap(),'sugar, yes: '+cap());ok('no' not in pg.get_attribute('#cap','class').split(),'a red outline on the sugar')

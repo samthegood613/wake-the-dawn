@@ -35,7 +35,7 @@ def run(p,who,W,H,part=0):
         pg.wait_for_selector('.shf [data-k]');sh(f'shelf{i}');click(f'.shf [aria-label$="{bad}"]');click('#panel [data-b]');t1=pg.inner_text('.why1');sh(f'wrong{i}')
         if why not in t1:E.append(f'{bad}: {t1}')
         if i==2:click('#panel [data-g]');pg.wait_for_selector('.gd');sh('guide');click('#panel [data-ok]')
-        click('#panel [data-s]');click('.shf [aria-label$="%s"]'%('An orange sun' if i==2 else 'A blue kite'));sh(f'right{i}');click('#panel [data-b]');pg.wait_for_selector('#panel [data-v=ok]');pg.wait_for_timeout(900);sh(f'in{i}');click('#panel [data-v=ok]')
+        click('#panel [data-s]');click('.shf [aria-label$="%s"]'%('An orange sun' if i==2 else 'The UOS mark'));sh(f'right{i}');click('#panel [data-b]');pg.wait_for_selector('#panel [data-v=ok]');pg.wait_for_timeout(900);sh(f'in{i}');click('#panel [data-v=ok]')
     pg.wait_for_function("document.querySelector('#cap').innerText.includes('Noa: ')");sh('noa');click('#panel [data-v=ok]');pg.wait_for_timeout(1500);print(pg.inner_text('#cap'));sh('home')
     if not pg.evaluate("JSON.parse(localStorage.dawn_save5).f.shop"):E.append('not saved')
     messages();click('.ln[data-c=shop]')

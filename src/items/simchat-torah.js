@@ -27,12 +27,6 @@ const bimahS=(cy,empty)=>`<g transform="translate(450 ${cy})"><ellipse cy="52" r
  /* inside a small sukkah at night */
  sukkahS=()=>`<rect width="900" height="1350" fill="#18204c"/>${[...Array(40)].map((_,i)=>`<circle cx="${(i*211)%880+10}" cy="${(i*97)%360+20}" r="${2+i%3}" fill="#fff" opacity=".85"/>`).join('')}<g stroke-linecap="round" fill="none">${[...Array(46)].map((_,i)=>`<path d="M${(i*149)%960-30} ${230+(i*41)%200}q${60+i%5*14} ${-34+i%7*9} ${170+i%4*30} ${-12+i%6*8}" stroke="${['#3f6b34','#557f3c','#6a8a3e','#7d7a36'][i%4]}" stroke-width="${12+i%3*7}"/>`).join('')}<path d="M0 300H900M0 440H900" stroke="#8a5a2c" stroke-width="20"/></g><path d="M0 450H900V1950H0z" fill="#d9cdb4"/>${[150,450,750].map(x=>`<path d="M${x} 450V1350" stroke="#b3a48a" stroke-width="5"/>`).join('')}<path d="M0 450H900" stroke="#8a5a2c" stroke-width="22"/>${[...Array(9)].map((_,i)=>`<path d="M${i*105+20} 466q50 60 100 0" stroke="${['#c5503f','#e2a63c','#3f7a6a'][i%3]}" stroke-width="13" fill="none"/>`).join('')}<path d="M0 1120H900V1950H0z" fill="#7a5a3a"/>`;
 
-/* Daniel chooses, at home, whether to take his tefillin on a middle day of Sukkot. Chol Hamoed (chol-hamoed.js) asks the same */
-async function cmTef(next,gone){let q;S.cmt=0;const table=bag=>{easel(1200,800,600,roomPic('living','')+`<ellipse cx="612" cy="471" rx="54" ry="6" fill="#3a2010" opacity="${bag?.28:0}"/>`+(bag?pic('o_tefillin',557,394,110,79)+TP('tef',530,375,164,118,'My tefillin bag'):''));Z=[600,560,520];shulFit()};
-  await next(480,()=>table(1));if(gone())return;
-  await okay('It’s one of the middle days of Sukkot. Some Ashkenazi men put on tefillin today, and some don’t.','It depends on custom. Peninei Halacha, Moadim 10:2','Why?');if(gone())return;
-  q=await pickOne('Tefillin are a sign, and so is Shabbat, so we don’t wear them then. Some say sitting in the sukkah is a sign too. Others say these days are partly for work, so tefillin are worn.','Both are right. I keep the custom of my family or my shul.',[['leave','Leave my tefillin at home']]);if(gone())return;
-  if(q==='tef'){S.cmt=1;A.cloth();table(0);await wait(rewinding()?0:700);if(gone())return}}
 function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kiss:0},W=S.who==='w',pal=W?'Noa':'Ezra';let q;
  const next=async(t,fn)=>{$('#fade').style.opacity=1;await wait(rewinding()?0:600);if(gone())return;S.t=t;$('#panel').innerHTML='';cap('');fn();$('#clk').textContent=clock();$('#fade').style.opacity=0;await wait(rewinding()?0:250)},
   sheet=()=>{document.body.className='pan sh';shulFit&&shulFit()},
@@ -45,13 +39,8 @@ function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kis
 
  /* ---- the circle round the bimah. Whoever is behind it faces me, and whoever is in front has their back to me ---- */
  const CY=W?820:890,RX=285,RY=125,H=270,
-  /* tefillin on a man who walks round: the box above his hairline, or the strap and its knot from behind. [across, down] in his picture */
-  TFP={fm0:[.6,.055],fm1:[.6,.06],fm2:[.62,.052],fm3:[.6,.058],m_stand:[.64,.058],bm0:[.5,.1],bm1:[.55,.1],bm2:[.51,.1],bm3:[.49,.1]},
-  tefS=(k,h)=>{const[w,hh]=META[k],u=w*h/hh,[a,b]=TFP[k],x=(a-.5)*u,y=(b-1)*h;return k[0]==='b'
-   ?`<path d="M${x-15} ${y-7}Q${x} ${y+5} ${x+15} ${y-7}M${x-3} ${y}L${x-8} ${y+32}M${x+3} ${y}L${x+8} ${y+28}" fill="none" stroke="#17171b" stroke-width="3" stroke-linecap="round"/><rect x="${x-4}" y="${y-3}" width="8" height="7" rx="2" fill="#17171b"/>`
-   :`<path d="M${x} ${y+2}Q${x-14} ${y+1} ${x-24} ${y+7}" fill="none" stroke="#17171b" stroke-width="2.4" stroke-linecap="round"/><rect x="${x-5}" y="${y-7}" width="10" height="9" rx="1" fill="#17171b"/><path d="M${x-7} ${y+2.5}H${x+7}" stroke="#17171b" stroke-width="2.4"/>`},
-  circle=(n,holds,dancing,tef)=>{const front=(k,i)=>figW(k,0,0,H,0)+(tef&&i%2?tefS(k,H):'');
-   return`${floorS()}<g id="bk"></g>${bimahS(CY,dancing)}<g id="fr"></g><g id="wks">${[...Array(n)].map((_,i)=>{const mine=!W&&!i;return`<g class="wk"${mine?' data-me="1"':''}><ellipse cy="-3" rx="${mine?70:50}" ry="${mine?16:9}" fill="${mine?'#ffd76a':'#3a2417'}" opacity="${mine?.85:.3}"/>${mine?`<g class="mf">${figW('m_stand',0,0,H+8,0)+(tef&&S.cmt?tefS('m_stand',H+8):'')}</g>`:`<g class="ff">${front('fm'+i%4,i)}</g><g class="fb">${front('bm'+i%4,i)}</g>`}${holds(i)}</g>`}).join('')}</g>`},
+  circle=(n,holds,dancing)=>{const front=k=>figW(k,0,0,H,0);
+   return`${floorS()}<g id="bk"></g>${bimahS(CY,dancing)}<g id="fr"></g><g id="wks">${[...Array(n)].map((_,i)=>{const mine=!W&&!i;return`<g class="wk"${mine?' data-me="1"':''}><ellipse cy="-3" rx="${mine?70:50}" ry="${mine?16:9}" fill="${mine?'#ffd76a':'#3a2417'}" opacity="${mine?.85:.3}"/>${mine?`<g class="mf">${figW('m_stand',0,0,H+8,0)}</g>`:`<g class="ff">${front('fm'+i%4)}</g><g class="fb">${front('bm'+i%4)}</g>`}${holds(i)}</g>`}).join('')}</g>`},
   lulav=()=>pic('o_lulav',8,-200,78,99),
   /* the ring turns towards where I have asked it to, at its own pace. It goes anticlockwise when the angle falls */
   turning=(speed,dance,seen)=>{const els=$$('#shul .wk'),bk=$('#bk'),fr=$('#fr'),R={tot:0,go:0,a0:Math.PI/2,seen},
@@ -63,13 +52,11 @@ function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kis
 
  /* ======== 1. Hoshanot, on one of the middle days ======== */
  S.L=S.Ls=1;NO=0;
- /* tefillin on the middle days: some Ashkenazi communities wear them and some don't, and outside Israel each keeps its custom (Peninei Halacha, Moadim 10:2,
-    ph.yhb.org.il/en/12-10-02). Sam, 1 January: half with and half without, it depends on custom, and Daniel chooses. Both are right, and his choice stays on him */
- if(!W){await cmTef(next,gone);if(gone())return}
+ /* tefillin on the middle days are in chol-hamoed.js. They come off before Hallel, so nobody has them on for Hoshanot (Sam, 1 January) */
  /* from Rachel's side the men are past the mechitza, so the picture is wide enough to take them in */
- await next(540,()=>{shulStand('hm');if(W&&vw<vh){shulFit=()=>closer(1024,1536,$('#shul svg'));Z=[590,1150,780];shulFit()}});if(gone())return;
- await okay(W?'It’s one of the middle days of Sukkot. Some of the men have tefillin on and some don’t, each by his custom.':`Half the men have tefillin on, and half don’t. ${S.cmt?'I have mine on.':'Mine are at home.'}`,'We’ve said the whole of Hallel, waving the lulav.','Stay for Hoshanot');if(gone())return;
- await next(550,()=>show(circle(4,lulav,0,1)+(W?railS(CY+165)+me(230,CY+385,300)+pic('o_lulav',270,CY+160,90,114,'id="mine"')+pic('bw1',540,CY+100,110,290)+pic('bw3',690,CY+105,110,290):''),[450,CY-30,W?900:1000]));if(gone())return;
+ await next(540,()=>{shulStand('hl');if(W&&vw<vh){shulFit=()=>closer(1024,1536,$('#shul svg'));Z=[590,1150,780];shulFit()}});if(gone())return;
+ await okay('It’s one of the middle days of Sukkot. We’ve said the whole of Hallel, waving the lulav.','The men who wear tefillin today took them off before Hallel.','Stay for Hoshanot');if(gone())return;
+ await next(550,()=>show(circle(4,lulav)+(W?railS(CY+165)+me(230,CY+385,300)+pic('o_lulav',270,CY+160,90,114,'id="mine"')+pic('bw1',540,CY+100,110,290)+pic('bw3',690,CY+105,110,290):''),[450,CY-30,W?900:1000]));if(gone())return;
  let R=turning(.05,0);
  if(!W){await until('simt','The Torah is held on the bimah. Ezra has come without a lulav. “Shall I walk round with you?”','',[['join','“Come, walk beside me”'],['stay','“Without one we don’t circle. Stand here and say the words”']],'stay',{join:'Those who are holding the four species walk round. Without a lulav I don’t circle, and nor does he.'});if(gone())return;
   await okay('Ezra: “Fair enough. I’ll say them from here.”','Today a borrowed set is enough, so afterwards I’ll lend him mine for the bracha.','Pick up my lulav');if(gone())return;
