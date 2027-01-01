@@ -41,7 +41,8 @@ RULER={
  ,tw_wall:{skip:1},tw_wall1:{skip:1},near:{cm:10},tw_book:{mark:"id=\"tw_book\"",cm:17},tw_bedside:{mark:"id=\"tw_bedside\"",cm:9}
  ,sv_room:{w:2740,eye:560,up:252,tops:[[0,1060,2740,1135,1272,1379],[680,1180,2000,1290,1449,1559]]},mikveh:{w:800,eye:250,up:240,tops:[[490,545,800,640,613,730]]}
  /* the second seder: the table is as big as the one above, and the people sit, or stand, behind it */
- ,s2:{mark:'id="s2tab"',eye:560,up:150,pews:1,tops:[[-300,850,1324,1540,1229,2379]]}};
+ ,s2:{mark:'id="s2tab"',eye:560,up:150,pews:1,tops:[[-300,850,1324,1540,1229,2379]]}
+ ,er_map:{skip:1},er_box:{skip:1},er_sea:{mark:"id=\"er_sea\"",cm:2.6},er_road:{mark:"id=\"er_road\"",cm:2.3},er_tel:{mark:"id=\"er_tel\"",cm:1.4},er_bank:{mark:"id=\"er_bank\"",cm:2.6}};/* the eruv */
 for(const r of['living','kit','bed','bath'])RULER[r+'_n']=RULER[r];/* the same rooms at night */
 /* how tall each picture is, from its lowest ink to its highest, in centimetres. Where a picture has air round it (an apple, a glass), the air is counted. A name that ends in * is for all the pictures that begin that way */
 const CM={'w_*':165,'w_pstretch':173,'m_*':177,'m_pstretch':185,m_bike:195,'fm_*':172,'fd_*':174,'mom_*':165,pieter:172,norm:172,

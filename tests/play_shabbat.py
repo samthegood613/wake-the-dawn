@@ -105,6 +105,12 @@ def run(b,who,W,H,mode=''):
     till('We stand for the Amidah');ok(pg.query_selector('#shul [data-stand=sh]') is not None and pg.query_selector('#shul .po-sit') is None,'the shul sits for the Amidah');sh('shul');v('ok')
     till('seven brachot');sh('amidah');drag('req','p1');ok('ask tomorrow' in cap(),'requests: '+cap());red('requests');drag('shab','p0');ok('in the middle' in cap(),'first: '+cap());sh('amidah_why');drag('shab','p1');drag('first','p0');drag('last','p2');ok('wait for tomorrow' in cap(),'done: '+cap());sh('amidah_done')
     till('sit for the Torah');ok(pg.query_selector('#shul [data-lv=sh]') is not None,'the shul stands for the reading');sh('reading');v('ok')
+    till('short drasha');sh('drasha');v('y');v('ok');till('build it out of books')
+    for a in 'a l b r str side str top door bank fence'.split():
+        if pg.query_selector(f'#shul .tp[data-g="{a}"]'):T.tap(a)
+        if a=='side':ok('isn’t a doorway' in cap(),'the ribbon: '+cap());red('the ribbon')
+        if a=='top':sh('drasha_books')
+    T.tap('bread');T.tap('in') if pg.query_selector('#shul .tp[data-g=in]') else 0;till('That’s an eruv');v('ok')
     till('back in the ark');sh('musaf');T.tap('out');ok('Musaf' in cap(),'out: '+cap());red('out');T.tap('sid');till('Adon Olam');sh('adon_olam');T.tap('kids')
     # ---- the kiddush: the tables and the people
     pg.wait_for_selector('#shul .tp[data-g=rab]',state='attached');pg.wait_for_timeout(900);sz('hall');sh('hall');
