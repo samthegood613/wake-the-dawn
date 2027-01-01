@@ -1847,3 +1847,6 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 
 **Next:** Sam's answers from his page, Chol HaMoed with Yizkor and the longer Chanukah show, and the approved pictures of people.
 
+
+**1 January 2027 · Painter to Editor · Light the Friday night shul from the hanging lamps**
+Queue 2c. Kept the seated Shabbat composition. Dark windows, warm light from the lamps, men in jackets or white shirts with no tallitot.
