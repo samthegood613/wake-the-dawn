@@ -1759,3 +1759,15 @@ Queue 2d. Shared view for Rosh Hashanah and Yom Kippur. Used the Yom Tov congreg
 
 **1 January 2027 · Painter to Editor · Paint five children singing Adon Olam**
 Queue 2e. Chose five boys of different ages, each separate on green so you can adjust the spacing at the front of shul.
+
+## 1 January, 06:18 SA time · Editor · Breakfast is played
+
+**Done**
+- On a weekday I open the fridge and take what I eat. It stands on my table. I tap it for its bracha, and each tap is a bite. On Tuesday an apple and yoghurt can come out together.
+- Coffee, if I want it: the kettle, a mug, milk from the fridge, Shehakol. It is allowed before davening, black (Peninei Halacha, Tefillah 12:7). Nothing afterwards, because it is sipped (Sam on tea, and Peninei Halacha, Berakhot 10:10).
+- The Go button is gone: I walk through the doorways. The front door shows pictures of where I can go. The brachot list stays, because every row in it is something I say.
+- The tap dots have a shadow, so they can be seen on a white shelf.
+
+**Not right yet:** bread is still the old panel. The coffee cup is Noa's teacup, and the cheese on the table is a packet: both are on Painter's list.
+
+**Next:** the Tishrei meals come back with Havdalah after Yom Kippur played. Seven builds are running.
