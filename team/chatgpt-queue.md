@@ -341,3 +341,15 @@ After section 22. Everything is on green unless it says so, seen from the front,
 - j) `shabbat-kitchen.png`: an avocado cut in half, a lemon, a tomato, a grater, a tin shut and open, a packet, a can, a bottle with its cap, a plaster, a roll of bandage, a piece of cooked fish on a plate, a jug lying on its side, a towel, a bucket, a scourer.
 - k) `foodbank.png`, 1024 by 1536, not on green: a hall with empty shelves, a table, a hatch with a bell, and a wooden ladder against the wall with eight rungs. No people. Then, on green: a cardboard box open, full and taped shut; tins, rice, oil, carrots, potatoes, a bag of oranges, a bowl of lemons, nappies.
 - l) `kaplan.png`: Mr Kaplan, about eighty, in a wheelchair in his Shabbat suit, with Mrs Kaplan standing behind and holding the handles.
+
+### 24. Small things on a counter (after section 23)
+One sheet, each by itself on a plain background, straight from the front, no writing unless it's given here:
+- a cloth shopping bag with two handles, standing open
+- a brass counter bell
+- a small red book with the word תהלים on the cover, and nothing else
+- a box of white Shabbat candles, and a box of coloured Chanukah candles, with no writing
+- a sealed bottle of whisky with a blank label, no brand
+- a wax candle in a brass chamberstick, unlit and lit; a plain red torch
+- a cloth bag, open, and the same bag tied with string
+- three white bowls: cloves, cinnamon bark, and both with dried orange peel
+- a rolled parchment tied with nothing, and an empty mezuzah case, open, lying flat. No letters on the case

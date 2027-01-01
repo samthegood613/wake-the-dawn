@@ -35,8 +35,9 @@ def run(b,who,w,h):# the puppet show has its own test, play_television.py
     pg.click('[data-yr]');sh('daily');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');sh('chagim')
     L=pg.eval_on_selector_all('[data-y]','b=>b.map(q=>q.dataset.y)');ok([k for k in L if k in('shab','rosh','kip','chan','purim','cham','seder','omer','shav','av')]==['shab','rosh','kip','chan','purim','cham','seder','omer','shav','av'],'not in the order of the year')
     # ---- Chanukah
+    K=make(pg,E,sh)
     pg.click('[data-y=chan]');learn();sh('which')
-    pg.click('.nights [data-n="1"]');v('ok');v('go');pg.wait_for_timeout(200);ok('came for Chanukah' in cap(),'leaves without candles: '+cap());g('chan');v('y');g('drei');v('y');v('go');v('no');g('men');pg.wait_for_timeout(300);ok('see it' in cap(),'first night: '+cap());sh('where');pg.evaluate("w=>localStorage.setItem('dawn_p_chan_'+w,'1')",who);pg.click('#menu');pg.wait_for_timeout(500)
+    pg.click('.nights [data-n="1"]');v('ok');v('go');pg.wait_for_timeout(200);ok('came for Chanukah' in cap(),'leaves without candles: '+cap());K.tap('chan');K.tap('bag');K.tap('drei');K.tap('bag');v('go');v('no');g('men');pg.wait_for_timeout(300);ok('see it' in cap(),'first night: '+cap());sh('where');pg.evaluate("w=>localStorage.setItem('dawn_p_chan_'+w,'1')",who);pg.click('#menu');pg.wait_for_timeout(500)
     def fits():
         r=pg.evaluate("()=>{const b=document.querySelector('#who [data-bk]').getBoundingClientRect();return[b.top,b.bottom,innerHeight]}");ok(r[1]<=r[2]-20 or w>h,f'the menu runs off the screen {r}')
     def again(k):
@@ -46,7 +47,8 @@ def run(b,who,w,h):# the puppet show has its own test, play_television.py
     # Purim has its own test, play_purim.py
     K=make(pg,E,sh)
     # ---- the night before Pesach
-    again('cham');learn();v('no');sh('sell');v('h');pg.wait_for_timeout(200);ok('own' in cap(),'hide: '+cap());v('p' if who=='w' else 's');pg.wait_for_selector('[data-v=ok]');sh('whisky');v('ok');pg.wait_for_selector('[data-v=candle]');sh('with');v('candle' if who=='w' else 'torch');v('l');v('b');say('biur')
+    again('cham');learn();v('no');pg.wait_for_selector('#shul [data-g=bot]');pg.wait_for_timeout(500);sh('sell');K.tap('bot');K.tap('h');ok('own' in cap(),'hide: '+cap());K.tap('bot');K.tap('p' if who=='w' else 's');sh('whisky')
+    K.tap('door');ok('too dark' in cap(),'the door without a light: '+cap());sh('with');K.tap('candle' if who=='w' else 'torch');K.tap('door');ok('bracha' in cap(),'the door without a bracha: '+cap());sh('light');K.tap('sid');say('biur')
     IT={'kit':[(672,462),(352,662),(946,284),(1075,478)],'living':[(150,500),(566,684),(885,470)],'bed':[(252,524),(738,372)]}
     for r,its in IT.items():
         pg.wait_for_selector('#shul #th',state='attached');pg.wait_for_timeout(400);sh(r)
@@ -68,10 +70,10 @@ def run(b,who,w,h):# the puppet show has its own test, play_television.py
             else:pg.mouse.move(q[0],q[1]);pg.mouse.down();pg.mouse.up()
             pg.wait_for_timeout(200);ok('found' in cap() or 'bread' in cap(),f'{r} {i} not found: '+cap())
         ok(not pg.query_selector('#panel [data-nx].alt'),f'{r}: '+pan());pg.click('#panel [data-nx]')
-    pg.wait_for_selector('[data-v=look]');sh('bathroom')
-    if who=='w':v('look');pg.wait_for_selector('#shul #th',state='attached');pg.wait_for_timeout(300);sh('bath_look');ok('nothing here' in cap(),'bath: '+cap());pg.click('#panel [data-nx]')
-    else:v('no')
-    v('ok');say('chamira');pg.wait_for_timeout(1500);sh('morning');v('l');pg.wait_for_timeout(200);ok('too late' in cap(),'late: '+cap());v('n');v('ok');pg.wait_for_timeout(1050);pg.screenshot(path=f'{t}_burning.png');pg.wait_for_selector('[data-v=ok]');pg.wait_for_timeout(700);sh('fire');v('ok');say();pg.wait_for_selector('#panel [data-b]');ok('8 pieces' in pan(),'end: '+pan());sh('ready');ok(('poured' if who=='w' else 'sold') in pan(),'whisky: '+pan());pg.click('#panel [data-b]');pg.wait_for_timeout(400)
+    pg.wait_for_selector('#shul [data-g=look]');pg.wait_for_timeout(300);sh('bathroom')
+    if who=='w':K.tap('look');pg.wait_for_selector('#shul #th',state='attached');pg.wait_for_timeout(300);sh('bath_look');ok('nothing here' in cap(),'bath: '+cap());pg.click('#panel [data-nx]')
+    else:K.tap('bag');sh('tied')
+    v('ok');say('chamira');pg.wait_for_selector('#shul [data-g=cal]');pg.wait_for_timeout(900);sh('morning');K.tap('bag');ok('too late' in cap(),'late: '+cap());K.tap('cal');sh('calendar');K.tap('bag');pg.wait_for_timeout(1050);pg.screenshot(path=f'{t}_burning.png');pg.wait_for_selector('[data-v=ok]');pg.wait_for_timeout(700);sh('fire');v('ok');say();pg.wait_for_selector('#panel [data-b]');ok('8 pieces' in pan(),'end: '+pan());sh('ready');ok(('poured' if who=='w' else 'sold') in pan(),'whisky: '+pan());pg.click('#panel [data-b]');pg.wait_for_timeout(400)
     # ---- the seder, with the hands: seder_steps.py, which play_seder.py also uses
     again('seder');pg.click('[data-tbl=seder]');learn();seder(pg,er,sh,who);pg.wait_for_selector('#panel [data-b]');sh('seder_end');pg.click('#panel [data-b]');pg.wait_for_timeout(400)
     # the Omer has its own test, play_omer.py

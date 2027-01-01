@@ -54,9 +54,13 @@ def names(pg,who,W,ok,sh,tap,red,no,go,till,pages,cap,pan,T):
     if m:tap('names');pg.wait_for_selector('#panel .nm8');pg.click('#panel [data-ch]');pg.wait_for_timeout(200);write('boy',Bh,B,0,'אביגיל');till(f'{G} and {B}');ok(Bh in kept(),kept())
     tap('book');pages('pram_book')
     till('Pieter lives next door');sh('pieter');tap('piet');go('Could you push it');till('What time');sh('pieter_yes');go('Of course')
-    till('How many');sh('candles');pg.click('#panel [data-v=%s]'%('four' if m else 'two'));pg.wait_for_timeout(300)
-    if m:go('one for each twin');amen('candle_bracha','שֶׁל שַׁבָּת')
-    else:sh('candles_two');tap('cand');says('Shabbat candles','candle_bracha')
+    till('almost time for the candles');sh('candles')
+    if m:
+        for g,t in(('more','for our daughter'),('cand','We have two children'),('more','for our son')):tap(g);pg.wait_for_timeout(200);ok(t in cap(),f'{g}: '+cap())
+        sh('candles_four')
+    tap('cand')
+    if m:amen('candle_bracha','שֶׁל שַׁבָּת')
+    else:says('Shabbat candles','candle_bracha')
     sh('lit');go('to shul to welcome');till('home from shul');sh('friday_night');ok(not pg.query_selector('#shul [data-g=phone]'),'a telephone on Shabbat');no('book','No books now')
     def bless(k,w,h):
         tap(k);till('I put my hands');sh('hands_'+k);go('on her head' if k=='girl' else 'on his head');t=says('I bless our',f'bless_{k}');ok(all(x in t for x in(w,h,'Yevarechecha Hashem','veyasem lecha shalom','פָּנָיו')),f'{k}: {t}');ok(G not in t and B not in t,'a name is said before its time');till('with the same words');sh('pal_blesses_'+k);go('with the same words')

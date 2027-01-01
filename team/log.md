@@ -2020,3 +2020,9 @@ Found: a join can lose a line of the ruler without any clash. The chapter then s
 Being built: payday with savings (Sam's rule), the coffee machine, and then the armchair, the barbecue, a weekend away, and a bicycle or a coat.
 Next: measure sizes in the joined version; the twins, our first Shabbat and Friday with the new checker; asking for rain in a chapter that has a date.
 For Painter: section 23 is new. The Rabbi's `stage-2-body-b.png` still comes first.
+
+## 1 January, 18:12 SA time · Editor · Sizes in the twins, and five more questions done by hand
+Done: in the twins my siddur, my phone, the book of names, the candles, the table and our car have their true sizes. Small things lie on a table close to me (`DESK8`, `desk8` in `the-twins-days.js`), so they can still be tapped. `check_sizes.py play_twins` prints OFF 0.
+Done by hand, where there were text buttons: a candle for each twin; the whisky, the light, the bag, the bathroom and the fire on the night before Pesach (`chametz-by-hand.js`); the parchment and the slant at Noa's; the spices for the besamim box.
+The Judaica shop: what I look at stands on the counter, and goes into my bag or back on the shelf. A bell asks the lady, and the dreidel spins when I tap it (`shop-counter.js`).
+Left: what I write inside a siddur for the shul is still chosen from a list, since it's words.

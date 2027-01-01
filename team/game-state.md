@@ -209,3 +209,5 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 - Retzei is forgotten sometimes, never the first time (`dawn_shab_bent`). For a test, `dawn_forget` is `"lunch"` or `"third"`.
 - `shRabbi()`: the Rabbi at my door on Friday night explains brushing, toothpaste and soap. Shabbat day opens with it when Friday hasn't been played (`dawn_shab_paste`). In the bathroom the toothpaste is there to take or leave.
 - Married Rachel has her hair covered in the bathroom mirror. Between the fish and the chicken I change my plate and fork and drink something (Kashrut 36:4).
+
+- The night before Pesach (`chametz-by-hand.js`): the bottle goes to my Rabbi's form or the sink; I take a candle or a torch, and my siddur, before I open the door; I tie the bag; in the morning I read the time on the shul's calendar before the bag goes in the fire.
