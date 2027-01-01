@@ -471,6 +471,7 @@ const my=use?run:++run,gone=()=>my!==run;(async()=>{const o=use?use.o:{tab:[]},W
 
  /* ---- the table: Shalom Aleichem, Kiddush, washing, Hamotzi. Peninei Halacha, Shabbat 6 and 7 ---- */
  if(!o.path&&o.shul==='shul'){await next(()=>{});if(gone())return;await shPorch(shabMe(),gone);if(gone())return}
+ await shRabbi(next,gone);if(gone())return;LS.set('shab_paste',1);/* shabbat-at-home.js */
  o.cand=1;o.guest=1;when='night';S.t=LIGHTF+80;
  if(!o.table){hx=HMID.living;cur='living';await next(()=>near('living','_n',[612,470,640],me(398,750,'living')));if(gone())return;await layTable('_n',`${pal}: “We can lay it together.”`);if(gone())return}
  await next(()=>T9(items()));if(gone())return;

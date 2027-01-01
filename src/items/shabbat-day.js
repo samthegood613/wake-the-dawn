@@ -197,7 +197,8 @@ function shabbatD(only){const my=only&&only.done?run:++run,gone=()=>my!==run;(as
   /* what Friday left on or off says so when I reach for it */
   left=k=>{if(!H.reach(k))return false;if(k==='phone')o.ph=1;return true},
   morning=()=>H.leftTP()+(o.drink?'':H.tpH('kit','urn',398,376,92,108,'The urn'))+(o.water||o.drink?'':`<g transform="translate(2533 0)">${thingAt('kit','gl1',668,474)}</g>`+H.tpH('kit','glass',630,394,78,86,'A glass of water'))+H.tpH('kit','kettle',736,390,78,90,'The kettle')+H.tpH('kit','fruit',816,390,80,90,'The fruit bowl')+H.tpH('bath','basin',190,400,150,90,'The basin. Get ready')+H.tpH('living','go',962,280,180,350,'The front door. Walk to shul');
- S.t=450;S.L=S.Ls=1;NO=0;H.at('day','bed');H.tell('Shabbat morning.','My toothbrush is in the bathroom.');await next(()=>H.house());if(gone())return;
+ S.t=450;S.L=S.Ls=1;NO=0;if(!LS.get('shab_paste',0)){S.t=1140;await shRabbi(next,gone);if(gone())return;S.t=450}
+ H.at('day','bed');H.tell('Shabbat morning.','My toothbrush is in the bathroom.');await next(()=>H.house());if(gone())return;
  for(;;){q=await H.look(morning,()=>o.drink||o.water?'Shul starts at nine.':'Shul starts at nine. The urn is in the kitchen.');if(gone())return;
   if(q==='go'||q==='late')break;if(left(q))continue;
   if(q==='basin'){await next(()=>{});if(gone())return;await shBath(o);if(gone())return;await next(()=>H.house());if(gone())return;continue}/* shabbat-at-home.js */

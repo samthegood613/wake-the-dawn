@@ -192,4 +192,5 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 - Morning: the basin opens the bathroom shelf. The walk: a glass door that slides, a camera, a lamp. Friday has a thirteenth job, the light outside my door.
 - Lunch at home: everything in the kitchen is free, and the button goes to the table. Then fish bones, the onion, a spill, and the washing up.
 - Retzei is forgotten sometimes, never the first time (`dawn_shab_bent`). For a test, `dawn_forget` is `"lunch"` or `"third"`.
-- `ASKSAM` in that file holds what waits for Sam.
+- `shRabbi()`: the Rabbi at my door on Friday night explains brushing, toothpaste and soap. Shabbat day opens with it when Friday hasn't been played (`dawn_shab_paste`). In the bathroom the toothpaste is there to take or leave.
+- Married Rachel has her hair covered in the bathroom mirror. Between the fish and the chicken I change my plate and fork and drink something (Kashrut 36:4).

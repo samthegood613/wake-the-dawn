@@ -12,7 +12,7 @@ def run(b,who,W,H):
     def sh(k,chk=1):
         pg.wait_for_timeout(300);n[0]+=1;pg.screenshot(path=f'sh_{who}{W}_{n[0]:02d}_{k}.png')
         for g,w,h,x,y in pg.evaluate("()=>[...document.querySelectorAll('#shul .tp')].map(e=>{const r=e.getBoundingClientRect();return[e.dataset.g,r.width,r.height,r.left+r.width/2,r.top+r.height/2]})") if chk else []:
-            if min(w,h)<30:E.append(f'{k}: {g} too small {w:.0f} {h:.0f}')
+            if min(w,h)<(44 if k in('bath','bar','teeth','tidy') else 30):E.append(f'{k}: {g} too small {w:.0f} {h:.0f}')
             if not(0<x<W and 62<y<H-80):E.append(f'{k}: {g} out of sight {x:.0f} {y:.0f}')
     def ok(x,m):
         if not x:E.append(m)
@@ -40,10 +40,14 @@ def run(b,who,W,H):
             d=max(-W*.6,min(W*.6,W/2-x));a=W/2-d/2;pg.mouse.move(a,H*.17);pg.mouse.down();pg.mouse.move(a+d/2,H*.17,steps=3);pg.mouse.move(a+d,H*.17,steps=3);pg.wait_for_timeout(120);pg.mouse.move(a+d,H*.17);pg.mouse.up();pg.wait_for_timeout(450)
         tap(g)
     pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');pg.click('[data-y=shday]')
-    # ---- the bathroom
+    # ---- the Rabbi at my door on Friday night, and then the bathroom
+    for t,s in(('Shabbat shalom','rabbi'),('a bristle breaks',''),('Many don’t use it','opinions'),('Liquid soap is fine','')):till(t);s and sh(s);v('k')
     till('Shabbat morning');room('bath');seek('basin');till('since Friday');sh('bath')
     tap('comb');red('pulls hairs out');tap('bar');red('Rubbing a bar');sh('bar')
-    tap('tb');plain('may brush my teeth');rub('teeth',7);plain('without toothpaste');sh('teeth')
+    # m takes the toothpaste and w doesn't
+    tap('tb');plain('may brush my teeth')
+    if M:tap('paste');plain('A little toothpaste')
+    rub('teeth',7);plain('With toothpaste or without' if M else 'Without toothpaste or with it');sh('teeth')
     tap('soft');rub('hair',8);tap('liq');plain('from a pump');rub('basin',8)
     if not M:tap('el');plain('plaiting is like building')
     sh('tidy');bar('ready');pg.wait_for_timeout(1300);room('living');seek('go');till('isn’t carried');tap('out');till('soft toy');tap('on')
@@ -84,7 +88,9 @@ def run(b,who,W,H):
     pg.wait_for_selector('#panel .pln');room('kit');seek('hot');room('living');seek('table');sh('on_table',0);seek('table')
     till('Fish first');sh('fish');tap('b2');red('the whole piece')
     for k in('b0','b1','b2'):rub('fish',5);plain('come to a bone');tap(k)
-    rub('fish',4);till('as I came to it');till('don’t want the onion');sh('plate');tap('o1')
+    rub('fish',4);till('as I came to it');till('Chicken is next');sh('next')
+    for k in('clear','drink') if M else('drink','clear'):tap(k)
+    plain('a drink after the fish');sh('drank');till('don’t want the onion');sh('plate');tap('o1')
     if M:tap('side');red('is selecting');tap('o1');tap('him');plain('I’ll have it')
     else:red('is selecting')
     for k in('p1','p2','p3','p4'):tap(k)

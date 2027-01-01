@@ -121,6 +121,7 @@ def run(b,who,W,H):
     if who=='m':T.tap('turn');till('Amidah');T.tap('sid');pg.wait_for_selector('[data-v=gs]');sh('greet');v('gs');till('light over my door');sh('porch');v('ok')
     else:seek('sid')
     pg.evaluate(f'localStorage.setItem("dawn_learnt_{who}",JSON.stringify({["kinds","bless","say","shop"] if who=="w" else []}))')
+    for t in('Shabbat shalom','a bristle breaks','Many don’t use it','Liquid soap is fine'):till(t);sh('rabbi') if t[0]=='M' else None;v('k') # the Rabbi at my door
     till('Shalom Aleichem');pg.wait_for_timeout(500);sh('kiddush')
     T.tap('bread');ok('stay covered' in cap(),'uncover: '+cap());x,y,_,_=box('wine');pg.mouse.move(x,y);pg.mouse.down();pg.wait_for_timeout(700);pg.mouse.up();pg.wait_for_timeout(250);ok('filled right up' in cap(),'half a cup passed: '+cap())
     pg.mouse.move(x,y);pg.mouse.down();pg.wait_for_timeout(500);sh('pouring');pg.wait_for_timeout(2200);pg.mouse.up();pg.wait_for_timeout(300);T.tap('bread');ok('stay covered' in cap(),'uncover: '+cap());sh('full');T.tap('cup');nx();T.tap('cup');till('pour some for');sh('natla');T.tap('natla')

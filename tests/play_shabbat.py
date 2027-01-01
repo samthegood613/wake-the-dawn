@@ -10,7 +10,7 @@ from taps import make
 # Prints ERRORS [] if all is well
 def run(b,who,W,H,mode=''):
     pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(15000);E=[];pg.on('pageerror',lambda e:(E.append(str(e)),print('PAGE',e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0]
-    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_timeout(700);cap=lambda:pg.inner_text('#cap');pan=lambda:pg.inner_text('#panel')
+    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true');localStorage.setItem('dawn_forget','\"none\"')");pg.reload();pg.wait_for_timeout(700);cap=lambda:pg.inner_text('#cap');pan=lambda:pg.inner_text('#panel')
     def sh(k,fit=1):
         pg.wait_for_timeout(350);n[0]+=1;pg.screenshot(path=f'sd_{who}{W}{mode}_{n[0]:02d}_{k}.png')
         if not fit:return  # a page of a bracha may scroll on the smallest phone, as everywhere in the game
@@ -62,7 +62,7 @@ def run(b,who,W,H,mode=''):
     def fish():
         till('Fish first')
         for k in('b0','b1','b2'):work('fish',3);T.tap(k)
-        work('fish',3)
+        work('fish',3);till('Chicken is next');T.tap('clear');T.tap('drink')
     def tidy():
         till('knocked a glass');work('wet',4);till('all over the floor')
         for k in('t0','t1','t2','w0','w1','w2'):T.tap(k)
@@ -79,6 +79,7 @@ def run(b,who,W,H,mode=''):
     else:pg.evaluate(f"localStorage.setItem('dawn_shab_door_{who}',JSON.stringify({{left:[],found:[],belt:1}}))")
     pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');pg.click('[data-y=shday]')
     # ---- my home, as Friday left it, and the urn in the kitchen
+    for t in('Shabbat shalom','a bristle breaks','Many don’t use it','Liquid soap is fine'):till(t);v('k') # the Rabbi, on Friday night
     till('Shabbat morning');sh('bedroom')
     if who=='m' and not mode:seek('phone');ok('until tonight' in cap() and 'muktzeh' in cap(),'phone: '+cap());red('phone');sh('phone')
     if mode=='cold':room('living');ok(pg.query_selector('#tvon') is not None,'the television went off');seek('tv');ok('until tonight' in cap(),'tv: '+cap());sh('tv')

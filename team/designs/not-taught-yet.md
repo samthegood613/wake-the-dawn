@@ -149,6 +149,6 @@ Sam wants substantial chapters, and things that arise on a real day. These 25 fa
 3. **Fish and meat** (36:4). He writes that today there is no prohibition, and that the custom of separate plates, and a drink between, stays as good manners. What does Sam teach?
 4. **Oven and dishwasher** (25:12, 25:14). He allows one dishwasher, one load after another, and one oven with half an hour at full heat between. Many homes are stricter. Which way is shown?
 5. **Onion on a clean metal knife** (32:12). He is lenient for clean metal and glass. Many are strict. Which way?
-6. **Tablets on Shabbat** (28:5). He allows a tablet when it really hurts. Is that what Sam wants said?
-7. **Soap and toothpaste** (14:6, 14:7). Liquid soap is allowed. Toothpaste: many don't use it, and it is allowed when needed. Which way?
+6. **Tablets on Shabbat** (28:5). He allows a tablet when it really hurts. Is that what Sam wants said? **Sam, 1 January 2027: "Doesn't need to be in this game." Left out.**
+7. **Soap and toothpaste** (14:6, 14:7). Liquid soap is allowed. Toothpaste: many don't use it, and it is allowed when needed. Which way? **Sam, 1 January 2027: "Toothpaste is fine." The Rabbi explains, and I choose. Built.**
 8. **Kaddish** (23:6). Shiva is left out. Is a mourner shown saying Kaddish, or only the chazzan?

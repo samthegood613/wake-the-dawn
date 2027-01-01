@@ -788,3 +788,7 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - **The eruv.** "At some point we have a drasha, or we have a book about Eruv, and then later on, by the end, after the twins were born, you've had your helper helping a little bit, but now we put up an Eruv in the community." "We get a tour of the Eruv, so we see different ways in which times we rely on the walls, times in which we have the poles with wire that go across the roads, and you play a role in connecting it and making it."
 - **The map.** "Maybe you have to help draw out the map of the Eruv, where it's going to be, include as many families as possible, but we've only got a certain perimeter. So the idea is to either, to be creative and try and get as many people in the Eruv as you can."
 - **The school.** "You visit the Torah school, a local Torah school. You get to see the children learning, and they ask you to teach them something from what you've learned. You get to choose a selection from what you've learned about."
+
+## Shabbat at home · 1 January 2027
+- **Toothpaste.** "Toothpaste is fine. Have the Rabbi explain the opinions and that it's fine, you then have the choice in the bathroom."
+- **A headache on Shabbat.** "Doesn't need to be in this game."
