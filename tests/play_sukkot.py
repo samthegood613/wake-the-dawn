@@ -53,7 +53,7 @@ def run(b,who,W,H,how):
     pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');ok(pg.locator('[data-y=suk]').count()==1,'no Sukkot on the chapter page');pg.click('[data-y=suk]')
     # the frame stands wherever I tap, and the eye shows what hangs over it
     till('I’m going to build');sh('yard')
-    first='lawn' if how[0]!='wrong' else 'tree'
+    first='lawn' if how[0]=='right' else 'tree'
     for k in ('tree','roof','line','wall','bins','lawn') if how[0]=='wrong' else ('wall','lawn') if how[0]=='right' else ('tree',):
         tap(k);ok(not pg.locator('#cap.no').count(),'a correction while I try the spots')
         if how[0]=='wrong':
@@ -92,7 +92,7 @@ def run(b,who,W,H,how):
         for k in('palm','bamboo','palm','beam','palm') if who=='m' else ('palm','palm','palm','palm','palm'):tap(k)
         tap('p4');sh('roof');tap('p4');tap('palm');tap('eye');here('phone');sh('built');send('It’s a kosher sukkah.','First the walls, then the branches','pin');
     else:
-        put('sheet','b');send('can’t stand under it','The walls are up','r_tree');here('lawn');tap('lawn');tap('go');here('gate')
+        put('wood','b');send('can’t stand under it','The walls are up','r_tree');here('lawn');tap('lawn');tap('go');here('gate')
         sh('gate');tap('gate')
     if how[0]!='gate':
         ok(pin()=='1',f'the pin is not kept: {pin()}');till('Decorating');sh('hang')
