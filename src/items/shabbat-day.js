@@ -375,7 +375,7 @@ function shabbatD(only){const my=only&&only.done?run:++run,gone=()=>my!==run;(as
    for(;;){q=await pickOne(c,s,[]);if(gone())return;if(q==='dog'){lean=1;done9=1;A.purr?A.purr():A.cloth();pk();c='A dog people play with isn’t muktzeh. On Shabbat I may stroke him, and lift him.';s='Peninei Halacha, Shabbat 20:5';continue}
     if(q==='back')break;o.saw=1;await okay(`${pal}: “Shabbat shalom. Sit down.”`,'',`Talk until ${untilWhat}`);if(gone())return;break}}
   else{o.saw=1;await next(()=>{S.t=940;if(W){view('noadoor',450,`<g id="noa">${them('noa1',480,1250,'noadoor')}</g>`+TP('pal',370,640,230,620,'Noa'));lookAt(450,860,1000)}
-    else street(them('ez1',150,800,'street')+TP('pal',90,560,120,245,'Ezra'),[200,690,330])});if(gone())return;
+    else{ezDoor(them('ez1',520,1150,'ezdoor')+TP('pal',410,480,220,690,'Ezra'),1);lookAt(500,860,900)}});if(gone())return;
    await pickOne('','',[]);if(gone())return;await okay(`${pal}: “Shabbat shalom. Come in.”`,'',`Talk until ${untilWhat}`);if(gone())return}}
 
  /* ---- Mincha, and the third meal: the washing cup, what's left of the challah, and an apple (7:2, 7:5). fruit: an apple is enough for this one (Melaveh Malkah, 7:8) ---- */

@@ -23,6 +23,8 @@ RULER={
  sh_counter:{cm:9},hv_board:{cm:7.5},fr_open:{cm:6.5},jshop:{eye:200,up:180,tops:[[0,840,900,1280,72]]},
  /* outside. The bench in the park is 90 and the women far off agree; in the street the front door says .5 at 624 and the garden wall 1 at 744; at the shul, the arch and the gateposts */
  park:{eye:328,up:140},pond:{eye:273,up:140},street:{eye:504,up:240},out:{eye:477,up:185},noadoor:{eye:793,up:111},
+ /* Ezra's street: the edges of his path meet at 692, and his door says 1.76 at the bottom of his steps */
+ ezdoor:{eye:692,up:124},
  yd:{eye:830,up:159},yn:{eye:830,up:159},sukday:{eye:661,up:140,tops:[[190,755,620,812,75]]},
  chup:{eye:409,up:257},/* the poles and the little table, which is where people stand. The chairs in front are painted smaller */
  /* in shul, from the pews (95): .96 at 1181 and 2.3 at 1480. The steps of the ark are painted bigger than the pews beside them, so they are measured from the ark */

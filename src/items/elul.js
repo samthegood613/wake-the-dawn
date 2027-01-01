@@ -14,7 +14,7 @@ THUMB.ten=()=>`<svg viewBox="0 0 400 330" preserveAspectRatio="xMidYMid slice"><
 THUMB.elul=()=>`<img src="${IMG.shul3}" alt="" style="object-position:50% 58%;filter:brightness(.55) sepia(.3)"><svg viewBox="-60 -70 120 120"><circle r="52" fill="#fdf7e8cc"/><image href="${IMG.o_shofar}" x="-46" y="-25" width="92" height="50"/></svg>`;
 
 /* ---- the drawings ---- */
-const EL_GROUND={noadoor:['#cbbba4','#c1b099','#d3c5af','#c7b79f','#ddd0bb'],out:['#c9b28c','#bfa680','#d1bc98','#c4ad86','#ddcba8'],street:['#a39d97','#9a948f','#aca6a0','#a09a93','#c2bbb2']},
+const EL_GROUND={noadoor:['#cbbba4','#c1b099','#d3c5af','#c7b79f','#ddd0bb'],out:['#c9b28c','#bfa680','#d1bc98','#c4ad86','#ddcba8'],ezdoor:['#b3a795','#aa9e8c','#bbaf9d','#afa391','#8f8577'],street:['#a39d97','#9a948f','#aca6a0','#a09a93','#c2bbb2']},
  el_he=(x,y,t,sz=40,c='#2a1c22')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${sz}" fill="${c}" direction="rtl" font-family="Frank Ruhl Libre,serif" pointer-events="none">${t}</text>`,
 
  /* a painting whose ground is drawn on downwards from its last few lines, and on past its sides */
@@ -96,7 +96,9 @@ function elulMonth(ten){const my=++run,gone=()=>my!==run;(async()=>{const o={ask
  /* ---- my mom: I go myself, or phone her (5:5: it is best to ask oneself), and I name what I did ---- */
  const MUM=[['any','“Mom, I’m sorry for anything I’ve done.”',0,'That doesn’t say what I did. I name it.'],['name','“I’m sorry I was short with you. Please forgive me.”'],['but','“Sorry, but you did phone at a bad time.”',0,'That’s about what she did. I’m asking about what I did.']],HERS='Of course I forgive you.';
  const goMum=async night=>{
-  if(night){await ask('What do I say to my mom?','',shuffle(MUM).map(m=>[m[0],m[1]]),'name',{any:MUM[0][3],but:MUM[2][3]});if(gone())return;await okay(`Mom: “${HERS}”`,'','Good night, Mom')}
+  if(night){const at=[540,690,775,775,tallIn('out',S.who+'_stand',775),tallIn('out','mom_s',775)];
+   await scene(null,{W:1200,H:800,box:[430,370,370,420],bg:'#dbe6e4',say:'My mom is outside shul too.',back:()=>'<rect x="-900" y="-900" width="3000" height="1300" fill="#dbe6e4"/>'+el_land('out',1200,800)+dim(.34)+me('out',at[0],at[2])+man('out','mom_s',at[1],at[3],1),things:()=>[thing('mum',at[1],at[3],at[5]*.42,at[5],'','Mom',ui=>ui.done(1))]});if(gone())return;
+   await ask('What do I say to my mom?','',shuffle(MUM).map(m=>[m[0],m[1]]),'name',{any:MUM[0][3],but:MUM[2][3]});if(gone())return;await okay(`Mom: “${HERS}”`,'','Good night, Mom')}
   else{const R=[['sis','My sister'],['mom','Mom','av_mom'],['all','Everyone']];
    await scene(1185,{W:800,H:800,box:[140,30,520,740],bg:'#b98552',say:'My mom lives across town.',back:()=>tw_table(-320,2000,-600)+`<ellipse cx="400" cy="742" rx="220" ry="14" fill="#3a2417" opacity=".35"/>`+el_phone(R),
     things:()=>R.map(([k,n],i)=>thing(k,400,302+i*150,370,140,'',n,ui=>{if(k==='sis')return no(ui,'It’s best to ask myself. Someone can go for me if I’m too ashamed, or if my mom would take it better from them.');if(k==='all')return no(ui,'Texting everyone “Sorry!” means little. I go to the people I hurt.');A.tick();ui.done(1)}))});if(gone())return;
@@ -108,7 +110,7 @@ function elulMonth(ten){const my=++run,gone=()=>my!==run;(async()=>{const o={ask
   const up=(room,x,px,f,pf,pk)=>[x,px,f,pf,tallIn(room,S.who+'_stand',f),tallIn(room,pk,pf)],pk=(W?'noa':'ez')+mood;
   if(night)return{W:1200,H:800,box:P.length?[180,190,620,600]:[430,370,370,420],bg:'#dbe6e4',at:up('out',540,690,775,775,pk),back:()=>out()+el_land('out',1200,800)+dim(.34)+P.map((k,i)=>man('out',k,240+i*95,750)).join('')+me('out',540,775)+man('out',pk,690,775)};
   if(W)return{W:900,H:1600,box:P.length?[10,480,880,970]:[130,480,700,960],bg:'#efe3cb',at:up('noadoor',330,620,1400,1300,pk),back:()=>out()+el_land('noadoor',900,1600)+man('noadoor',pk,620,1300)+P.map((k,i)=>man('noadoor',k,[70,850,205][i],[1385,1400,1350][i],i===1)).join('')+me('noadoor',330,1400)};
-  return{W:1190,H:898,box:P.length?[200,350,580,550]:[440,490,350,410],bg:'#cfdfe7',at:up('street',540,690,880,880,pk),back:()=>`<rect x="-900" y="-900" width="3000" height="1300" fill="#cfdfe7"/>`+el_land('street',1190,898)+P.map((k,i)=>man('street',k,250+i*88,[850,838,862][i])).join('')+me('street',540,880)+man('street',pk,690,880)}},
+  return{W:900,H:1350,box:P.length?[20,440,860,880]:[110,430,700,880],bg:'#cfe3f2',at:up('ezdoor',235,600,1285,1180,pk),back:()=>`<rect x="-900" y="-900" width="3000" height="1300" fill="#cfe3f2"/>`+ezGround+el_land('ezdoor',900,1350)+ezOpen()+man('ezdoor',pk,600,1180)+P.map((k,i)=>man('ezdoor',k,[70,845,370][i],[1262,1270,1235][i],i===1)).join('')+me('ezdoor',235,1285)}},
   palAt=(a,tap,name)=>{const[,x,,f,,h]=a.at;return thing('pal',x,f,h*.42,h,'',name||pal,tap)};
 
  /* ---- the friend: the money first (5:4), then the words (5:5) ---- */
