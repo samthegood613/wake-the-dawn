@@ -8,7 +8,7 @@
    The order the tefillin come off is the game's own (tefOff in tefillin.js). The Hebrew is from Sefaria (Siddur Ashkenaz; Psalms 118:1-4).
    The translations are ours. Sam has ruled: Rachel says Hallel, as Rosh Chodesh is a women's festival. She does not say Musaf,
    and she is not there for Kiddush Levanah, so her chapter ends after supper */
-YEAR.rc={n:'Rosh Chodesh',s:'The new month, and the blessing on the moon',b:'Peninei Halacha',src:'Zemanim 1',c:'#2b3a6b',own:1,p:[],go:roshChodesh};
+YEAR.rc={n:'Rosh Chodesh',s:w=>w==='m'?'The new month, and the blessing on the moon':'The new month',b:'Peninei Halacha',src:'Zemanim 1',c:'#2b3a6b',own:1,p:[],go:roshChodesh};
 MONTHS.splice(1,0,['Every month','',['rc']]);
 
 /* ---- the drawings ---- */
