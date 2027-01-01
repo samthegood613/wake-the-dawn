@@ -2143,6 +2143,9 @@ From the December review (the list in `team/reviews`), and from Sam's audit for 
 - **Ezra's front door** is his own, for the afternoon before Yom Kippur, Shabbat afternoon and Elul. He opens it and comes down his path.
 - **Mom** has one face: on my phone and in person. In Elul, after Selichot, I meet her outside shul and ask her there.
 
+- **The puppet shows** end with the button on the television, which I press. The December review's finding 6.
+- **The Torah reading on Monday:** a Kohen, a Levi and a Yisrael walk up to the bimah, one after the other. Finding 18. From the women's side the bimah isn't in view, so there the Torah opens straight away.
+
 **Not used:** `seder-ezra` and `seder-noa`. The seder has painted pictures already.
 
 **Next:** the Pesach, Tu Bishvat, Elul, suit, new month, Yom Tov, Rosh Hashanah and Sukkot paintings are being put in now.
