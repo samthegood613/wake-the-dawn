@@ -69,4 +69,12 @@ P=parts('enamel-pins.png',1);pin=lambda c,r:at(P,133+c*249,138+r*246)
 for n,c,r in(('sukkah',0,0),('orchim',1,0),('tefillin',2,1),('prayer',3,2),('torah',4,0),('honest',5,0),('aveidah',6,0),('lulav',7,0)):save('pn_'+n,pin(c,r).crop(pin(c,r).getbbox()),220)
 p=pin(5,0);p=p.crop(p.getbbox()).resize((220,220),Image.LANCZOS);a=np.array(p).astype(float);y,x=np.mgrid[0:220,0:220];R=np.hypot(x-110,y-110);ring=(R>88)&(R<96)&(a[...,0]<70);mid=R<93
 g=cv2.GaussianBlur(np.random.default_rng(2).normal(0,1,(220,220)),(0,0),1.2);a[mid,:3]=(a[ring][:,:3].mean(0)+g[...,None]*[9,14,9])[mid];save('pn_none',Image.fromarray(a.clip(0,255).astype('uint8')))
+# breakfast cereal: full, half eaten, a little milk left. Each on its own 3 by 2 field, as the drawn bowls were
+P=parts('cereal-bowls.png',1)
+for r,n in enumerate(('ce_gran','ce_corn','ce_rice')):
+    for c in range(3):b=at(P,350+c*545,215+r*375);o=Image.new('RGBA',(600,400));o.paste(b,((600-b.width)//2,(400-b.height)//2+14));save(f'{n}{c}',o,270)
+# jobs at Chol Hamoed: the computer, and the shirt or blouse with its button off and on again
+P=parts('chol-hamoed-props.png',1)
+for n,x,y,h in(('ch_lap1',300,300,300),('ch_lap0',900,350,160),('ch_sh0',300,800,320),('ch_sh1',900,800,270),('ch_bl0',1500,800,320),('ch_bl1',2100,800,270)):save(n,at(P,x,y),h)
+i=Image.open('originals/west-coast-lagoon.png').convert('RGB');i.resize((420,420),Image.LANCZOS).save('art/lagoon.webp',quality=80,method=6);M['lagoon']=[420,420]
 json.dump(M,open('art/meta.json','w'))
