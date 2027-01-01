@@ -105,7 +105,7 @@ function unitNext(lines,where){const u=LS.un;if(!u)return;const P=unitOf(u.k)[5]
  u.l=[...u.l,[partT(p,w),l.filter(Boolean).map(q=>String(q).replace(/<i>.*<\/i>/,''))]];u.i++;if(u.i>=P.length)return unitEnd(where);LS.set('p_unit_'+w,{k:u.k,i:u.i,l:u.l});partGo(P[u.i],w,1)}
 /* the one review of a unit: what happened in each part. Nothing here is a mark */
 function unitEnd(where){const u=LS.un,U=unitOf(u.k),w=u.w;LS.un=null;LS.ch=null;LS.set('p_unit_'+w,null);played(u.k,w);A.good(5);
- const html=`<h2>${U[1]}</h2><div class="urev">${u.l.filter(q=>q[1].length).map(([t,l])=>`<p style="margin:0 0 8px"><b>${t}</b><br>${l.join(' ')}</p>`).join('')}</div><div class="list"><button class="btn" data-ch>Another chapter</button><button class="btn alt" data-b>Back to the start</button></div>`,
+ const html=`<h2>${U[1]}</h2><div class="urev">${u.l.filter(q=>q[1].length).map(([t,l])=>`<p style="margin:0 0 8px"><b>${t}</b><br>${l.join(' ')}</p>`).join('')}${pinsNow()}</div><div class="list"><button class="btn" data-ch>Another chapter</button><button class="btn alt" data-b>Back to the start</button></div>`,
   show=()=>{where==='scene'?(cap(''),panel(html,0),document.body.className='pan sh'):panel(html);on('[data-ch]',toChapters);on('[data-b]',title)};
  where==='late'?atHome(w,2,{},0,show):show()}
 /* a unit I left halfway: carry on at the part I reached, or start again */
