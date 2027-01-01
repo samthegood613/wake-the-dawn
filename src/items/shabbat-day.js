@@ -248,7 +248,7 @@ function shabbatD(only){const my=only&&only.done?run:++run,gone=()=>my!==run;(as
     if(k==='req')return bad('Those are for a weekday. On Shabbat I don’t ask. I keep my friend in mind, and ask tomorrow.');
     if(k!==['first','shab','last'][+p[1]])return bad({first:'Every Amidah opens with its three brachot of praise.',shab:'The bracha about Shabbat is in the middle, where the requests are on a weekday.',last:'Every Amidah closes with its three brachot of thanks.'}[k]);
     in9[p[1]]=k;A.page();if(Object.keys(in9).length===3){ui.busy=1;ui.draw();A.good(3);ui.say('Three, one and three. The thirteen requests wait for tomorrow.','Peninei Halacha, Shabbat 5:11');ui.wait(2600).then(()=>ui.done('ok'))}return true}});if(gone())return}
- await next(()=>{S.t=600;shulView(0,'sh')});if(gone())return;await okay('We sit for the Torah. A whole portion is read every week, and each of the seven people who are called up has a part of it.','Peninei Halacha, Shabbat 5:6','Go on');if(gone())return;await eruvDrasha(gone,next);if(gone())return;
+ await next(()=>{S.t=600;shulView(0,'sh')});if(gone())return;await okay('We sit for the Torah. A whole portion is read every week, and each of the seven people who are called up has a part of it.','Peninei Halacha, Shabbat 5:6','Go on');if(gone())return;S.t=640;await eruvDrasha(gone,next);if(gone())return;
  /* Musaf: my siddur, or the way out */
  const inShul=(lv,sid,out)=>{shulView(0,lv);$('#shul svg').insertAdjacentHTML('beforeend','<g id="tp7"></g>');const sx=W?-1:1;
   shulFit=()=>{const k=Math.max((vh-86)/1536,vw/1024),b=vh-86,hw=Math.min(vw/2/k,500);$('#shul svg').style.cssText=`width:${1024*k}px;height:${1536*k}px;left:${vw/2-512*k}px;top:${b-1536*k}px;overflow:visible`;

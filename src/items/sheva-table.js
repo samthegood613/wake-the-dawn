@@ -26,7 +26,7 @@ const shevaName=(k,h={})=>(h.names||{})[k]||SHP[k][4];
 function shevaPic(h={}){const out=h.out||[],U=h.up,sp=(n,x,y,w,hh)=>pic(n,x,y,w,hh);
  const seat=k=>{const[x,d,f]=SHP[k],y=786;if(k==='rb'){const w=640*META.rb_laugh[0]/700;return`<svg x="${x-d}" y="${y}" width="${w}" height="422" viewBox="0 0 ${w} 422">${sp('rb_laugh',0,0,w,640)}</svg>`}
    const[w,H]=META['sv_'+k];return f?`<g transform="translate(${x-d+w} ${y}) scale(-1 1)">${sp('sv_'+k,0,0,w,H)}</g>`:sp('sv_'+k,x-d,y,w,H)};
- let s=sp('sv_room',0,0,SVW,SVH)+(h.day?sp('sv_day',0,214.4,SVW,569):'');
+ let s=sp('sv_room',0,0,SVW,SVH)+(h.day?sp('sv_day',0,214.4,SVW,569):'')+(h.cloud?duskHall():'');
  Object.keys(SHP).filter(k=>k[0]!=='f'&&!out.includes(k)&&k!==U).sort((a,b)=>Math.abs(SHP[a][0]-1370)-Math.abs(SHP[b][0]-1370)).forEach(k=>s+=seat(k));
  s+=sp('sv_table',0,890,2740,550);
  /* the dish that is added for the new face (Mishpacha 5:25), and the cup of bentshing in front of the Rabbi */

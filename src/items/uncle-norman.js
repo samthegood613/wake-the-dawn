@@ -19,6 +19,9 @@ async function normAsks(gone,hall,nm){
 /* the tablecloth: it lies along the top and hangs over the front */
 const CLOUDN=(()=>{const P=[[250,178,46,20],[318,160,60,26],[400,142,70,30],[486,136,76,33],[574,132,78,34],[662,126,80,35],[744,128,70,36],[806,152,56,30],[858,176,44,20],[446,172,90,26],[560,172,100,28],[680,168,100,30],[776,182,70,20]];
  return`<g id="cldn" pointer-events="none" style="transition:transform 3.4s ease-in,opacity 3.4s ease-in"><g fill="#b9b6c9" opacity=".8" transform="translate(4 9)">${P.map(([x,y,a,b])=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}"/>`).join('')}</g><g fill="#fbf7ef">${P.map(([x,y,a,b])=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}"/>`).join('')}</g><g fill="none" stroke="#8d8aa6" stroke-width="2" stroke-linecap="round" opacity=".55"><path d="M352 150q28 -26 66 -18M470 128q40 -24 84 -8M632 120q36 -24 80 -6M420 178q40 14 84 2M600 180q44 14 92 0M746 156q30 10 58 0"/></g></g>`})();
+/* the same cloud at dusk, behind the bars of the hall's window, for as long as he hasn't seen the mountain */
+const DUSKN=(x,y,a,b=a)=>`<g transform="translate(${x} ${y}) scale(${a} ${b})" opacity=".96">${CLOUDN.replace('id="cldn"','').replace('#fbf7ef','#a79fc2').replace('#b9b6c9','#5f5b8a').replace('#8d8aa6','#4d4974')}</g>`,
+ duskHall=()=>`<defs><clipPath id="dkn">${[[508,547],[552,595],[636,704],[709,777],[782,848],[853,920],[925,992],[997,1064],[1108,1148],[1153,1196]].map(([a,b])=>`<rect x="${a*1.612}" y="330" width="${(b-a)*1.612}" height="440"/>`).join('')}</clipPath></defs><g clip-path="url(#dkn)">${DUSKN(646,346,1.34,1.22)}</g>`;
 async function normSees(gone){const K='wed';let cloud=1,lifting=0;S.t=565;
  /* on a small phone the picture stands lower, with more sky, so that the words don't lie on the mountain */
  const Z=vh<620?140:0,sky=`<rect x="-900" y="-1500" width="2900" height="1510" fill="#6aa3df"/><rect x="-900" y="726" width="2900" height="1500" fill="#c48a56"/>`,
