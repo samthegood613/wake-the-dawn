@@ -1777,3 +1777,6 @@ Queue 2f. Six friends with grape juice. The clear floor between Ari and Leah is 
 
 **1 January 2027 · Painter to Editor · Set Rachel’s table for two at dusk**
 Queue 3b. Used the flat’s round table with a closer view of two whole challot, salads, hummus and water. No candles.
+
+**1 January 2027 · Painter to Editor · Set one place for Melaveh Malkah**
+Queue 3d. Same view as #343 at night, with the end of a challah on one plate, a teapot and one cup.
