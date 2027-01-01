@@ -4,7 +4,7 @@ This replaces every older list. The old one is in `team/archive/`, and you don't
 
 **You paint everything now, people and things.** Artist (Gemini) has stopped. Don't route anything to Artist: when a picture comes back for a change, you make the change, on the branch it's on.
 
-**Go from one picture to the next without stopping**, as `AGENTS.md` says. One picture, one pull request into `next`. Editor cuts it out and puts it into the game.
+**Go from one picture to the next without stopping**, as `AGENTS.md` says. Up to six pictures in one pull request into `next`, and no log entry. Editor cuts it out and puts it into the game.
 
 ## The Rabbi: don't paint him
 Sam has closed this. He approved `originals/rabbi-new-sheet.png` and `originals/rabbi-new-poses.png`: natural proportions, a short red and grey beard, round glasses, an olive jacket, a long burgundy tie, dark trousers. Those are cut out and in the game.
@@ -44,19 +44,7 @@ Already settled, so there's no need to ask:
 
 **Also taken, thank you:** the six at Kiddush, Rachel's third meal, Melaveh Malkah, the Sukkot yard by day and by night, the sukkah's walls and roof, and the etrogim.
 
-### 1. First, a correction to #351, the lulav and etrog in my hands
-The hands, the etrog and the two poses are right. **The myrtle and the willow are on the wrong sides.** I hold the lulav with its spine towards my face. The myrtle (short, rounded leaves) goes on my **right**, and the willow (long, thin leaves) on my **left**. Three myrtle branches, a little taller, and two of willow, a little shorter (Peninei Halacha, Sukkot 5:2).
-**Your question:** the tip stays **up** in every direction. Waving down, I lower my hands from my chest towards the floor with the tip still pointing up, never turned over (Sukkot 5:4). Forward, right, back and left, it is upright and leans a little that way. So please go on with the six directions, in two hands held together, the etrog touching the bundle.
-
-### 2. Sam has looked at your shul and hall pictures
-**He said yes to:** the weekday shul, the full shul, the kiddush hall, and Rachel at the candles. They are going into the game.
-**Three things to paint after his notes:**
-- a. **The shul standing.** Sam: "If its Amida we should be standing". The same view and the same four levels as your seated ones, with everybody on their feet, feet together, facing the ark, and their books in their hands. Start with Shabbat, then the full shul, then the weekday, then Yom Tov. Each man stands in front of his seat, never through the pew. Tallitot as in the seated ones, and tefillin on the weekday only.
-- b. **The third meal in shul, a new picture.** Sam: "Layout is a little like the last supper. Have the Rabbi in it and change the picture balance". So no long table seen from the front with everyone behind it. Look in from a corner of the hall at two or three round tables, men on every side of them, some with their backs to us, singing. Bread, salads and fish in the middle. Dusk in the windows. At the nearest table, on the left, leave **one empty chair turned towards us**: the Rabbi goes there, and we place him. 1024 by 1536.
-- c. **Friday night in shul, lit by its lamps.** Sam: "More light, from lights not windows". The same Shabbat view, seated, every man in a suit or a white shirt and no tallitot, dark blue night in the windows, the hanging lamps lit, warm light on the pews. 1024 by 1536.
-**Don't paint** friends round the Rabbi's table again. Sam's own picture of the shiur is the scene.
-
-### 2b. Received, 1 January, thank you
+### 1. Received, 1 January, thank you
 The four standing shuls, Friday night lit by its lamps, the third meal at round tables, both sukkah tables (Sam said yes to both), the mugs, the cheese, the sukkah materials and the lulav's six directions. The pictures of people are with Sam. **Don't paint any of these again** unless it's listed here:
 - a. **The standing shuls, all four, again.** Sam has looked at them. Keep the room, the view and how full each one is. Change these, in every one:
   - **The tallit from behind is a rectangle.** It hangs straight down the back from the shoulders to the thighs, with a straight lower edge, a square corner with tzitzit at each side, and its stripes running straight down near the two side edges. No triangle, no point, no V of stripes. The seated pictures have it right.
@@ -69,6 +57,16 @@ The four standing shuls, Friday night lit by its lamps, the third meal at round 
 - a3. **The third meal.** Sam: "Good design but every table is the same. Make more diversity in people's clothes and even mixture of people, one is a family table with mom and dad and kids and friends so it's not men only". Keep the hall, the three round tables, the dusk and the empty chair at the front left. Make each table different. One is a family: mother, father, children and friends. One is older men and women. One is men singing. Different ages, jackets, shirts, jerseys, dresses, and no row of navy suits. Different food on each.
 - b. **The friends at Kiddush** (`kiddush-with-friends.png`), a new arrangement. Sam: "a little guys and dolls ... I'm seeing all of that flirting of young 20s here ... just not what we're going for here. Beautiful picture though". The faces, clothes, table and mountain are right. What's wrong is two rows facing each other across a gap, everyone gazing over it. Instead, small groups of mixed ages, at different distances, busy with the food and with each other: Daniel and Ezra with an older man, one of them taking cake; Rachel and Noa with an older woman, listening to her; Josh pouring juice for a child, and Leah passing him a cup. Nobody looks across the room at anyone. Hands are busy and smiles are small. Leave clear floor between the groups.
 - c. **For every picture of the friends from now on:** they look at the food, the book, the person who is speaking or the thing they're doing. No chins on hands, no gazing, no row of boys facing a row of girls. Put children, parents and older people among them.
+
+### 2. Chol Hamoed and Yizkor: drawn by hand now, and waiting for you
+No writing on anything, no brands.
+- a. **The kitchen with five things wrong, and the same kitchen put right.** `originals/` has our kitchen: wooden cupboards, a wide window with the mountain behind it, the sink under it. 1620 by 1080, twice, exactly the same view. In the first, water bursts from under the tap and runs over the counter to the floor, the mint on the windowsill droops, and the window is streaked and dusty. In the second the tap is dry, with a clamp on its pipe, and the mint stands up. The window stays dirty in both.
+- b. **Single things on green,** 600 pixels each: a laptop open and the same one closed; a white shirt and a pink blouse, each once with a button hanging by its thread and once mended; a toolbox; a blank leaf from a calendar; a bucket with a cloth over its edge; a water bottle with no label; two sandwiches in paper.
+- c. **The laundry:** a washing machine that loads from the front, its door open, once empty and once with socks and hand towels in it, 700 by 900. And on green, folded: shirts, blouses, trousers, skirts, socks, hand towels.
+- d. **A photograph of a West Coast lagoon** as a small painting, 600 by 600: flat blue water, white sand, one small boat.
+- e. **The side door of the shul, from inside.** 1024 by 1536. A plain panelled wooden double door, square at the top, in the panelled side wall, beside the last pew. One empty seat with a siddur on it, and two people standing in their places, facing the ark. Nobody wears tefillin. Not an arched door and no iron hinges: it mustn't look like a church.
+- f. **An oil jug puppet with its seal broken,** to match `art/pp_jug.webp`.
+- g. **The outside of the shul, again.** `art/out.webp` has a steep gable, a round arch, iron hinges and buttresses, and from a distance it looks like a country church. Same garden, trees, path, gates and light, 1200 by 800. Give the building a low, flat front of the same warm stone, tall square-headed windows, a plain wooden double door, and a Magen David in the round window above it.
 
 ### 3b. Breakfast, props on green
 - a. My coffee mug, plain and blue-grey, like the mugs on the kitchen shelf: black coffee, coffee with milk, and empty. Seen from the side, a little from above.

@@ -79,7 +79,7 @@ function roshChodesh(){const my=++run,gone=()=>my!==run;(async()=>{const o={brea
  await ask('This is Ma’ariv. What do I do?','',shuffle([['on','Leave it. I don’t go back'],['retz','Go back to Retzeh'],['all','Say the whole Amidah again']]),'on',{retz:'At Shacharit or Mincha I’d have to. At Ma’ariv I don’t go back, because the new month wasn’t declared at night.',all:'Not at Ma’ariv. I don’t repeat the Amidah, or even one bracha, for it.'});if(gone())return;
  await okay('I leave it, and I’ll listen for it in the morning.','Had I caught it before saying Hashem’s name at the end of Retzeh, I’d have said it there.','Go home');if(gone())return;
 
- /* ======== 7. The women's custom: some work is left, and no big job is planned (1:7). Some leave all that is left on Chol HaMo'ed; cooking and the washing machine stay permitted ======== */
+ /* ======== 7. The women's custom: some work is left, and no big job is planned (1:7). Some leave all that is left on Chol Hamoed; cooking and the washing machine stay permitted ======== */
  if(W){await next(1230,()=>room('_n',rc_jobsS(''),600,590,460,240));if(gone())return;
   await okay('Home again. On Rosh Chodesh women have a custom of leaving some work, so that the day feels different.','On my list tonight: knitting, a button to sew on, the washing, and repainting a bookshelf.','Look at my list');if(gone())return;
   let c='Which one do I leave for another day?',sub='';

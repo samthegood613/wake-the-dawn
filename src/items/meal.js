@@ -3,7 +3,7 @@
      at      where I sit: 'home', 'suk' (the sukkah), 'noa', 'friends' (Noa, Leah and Josh) or 'many' (three men and three women)
      bread   'loaf' or 'challot'; leave it out for food without bread
      food    from MFOOD. With bread: soup, chick, salad. Without: rusk, apple, salad, yoghurt
-     day     any of 'shab','rc','yt','chm','chan','pur'; for 'yt' and 'chm' (Chol HaMo'ed), yt is one of pesach, shavuot, sukkot, shmini, rosh
+     day     any of 'shab','rc','yt','chm','chan','pur'; for 'yt' and 'chm' (Chol Hamoed), yt is one of pesach, shavuot, sukkot, shmini, rosh
      suk     1 when I eat in a sukkah: Leishev straight after Hamotzi (Sukkot 3:5 and 3:6, the Ashkenazi custom)
      ask     1 asks me what to add in bentshing, even when the rest is being taught
      men     how many men are at the table besides me; with three, there is a zimun, and lead says who leads it

@@ -1,4 +1,4 @@
-"""Chol HaMo'ed, a wrong choice first at every step: python3 tests/play_cholhamoed.py m,390,780 w,320,568. Prints ERRORS [] if all is well"""
+"""Chol Hamoed, a wrong choice first at every step: python3 tests/play_cholhamoed.py m,390,780 w,320,568. Prints ERRORS [] if all is well"""
 import sys,os
 from playwright.sync_api import sync_playwright
 def run(b,who,W,H):
