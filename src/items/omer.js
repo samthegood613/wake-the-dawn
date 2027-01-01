@@ -4,7 +4,7 @@
    Supper on the ninth evening is the shared meal (meal.js): washing, Hamotzi, soup and chicken, and bentshing. At Ezra's he does mayim acharonim and I don't
    (Sam, 31 December). If I bring the calendar, we stand up and count between the soup and the chicken (Sam, 1 January 2027: "Between the courses").
    Zemanim 2:5: it is a mitzvah to count as soon as the night begins, so that the whole day is counted. 2:3: standing. Falafel balls on Yom HaAtzmaut are Shehakol, with Borei Nefashot afterwards (Peninei Halacha, Berakhot 8:12 and 10:4).
-   Sam, 1 January 2027: do, don't show. My calendar is a board of forty-nine cards on my wall, drawn here until it is painted. I run my finger along each full row
+   Sam, 1 January 2027: do, don't show. My calendar is a board of forty-nine pockets on my wall. I run my finger along each full row
    to find the weeks, open my siddur for the bracha, and turn over tonight's card as I count. Nothing is written or torn, because some of these nights are Shabbat and Yom Tov.
    Noa's living room and her album are painted. Lines cut: team/archive/omer.md.
    Pesach begins on Shabbat here, so day 1 is a Sunday, every seventh day is Shabbat, and 5 Iyar is a Friday: Yom HaAtzmaut is kept a day early, on day 19 */
@@ -23,24 +23,25 @@ YEAR.omer={n:'The Omer',s:'Forty-nine days',b:'Shulchan Aruch',src:'Orach Chaim 
   {h:'Sad weeks',t:['Rabbi Akiva’s students died in these weeks, because they did not treat one another with respect.','So there are weeks with no weddings, haircuts or live music. Some communities keep the first part of the Omer, and some keep the second.']}],go:omer};
 /* how each square was kept: c with the bracha, h without it, g not at all */
 const markOf=(o,i)=>i===9?o.nine||'c':(i===8&&o.trap)||(i>9&&o.nine==='g')?'h':'c';
-const OMC={c:'#e9b93f',h:'#f6e6b0',g:'#3d5f96'};
-/* my board: seven cards in a row, and a row is a week. A card is blue until I turn it over. cur: how many evenings have gone */
+/* my board: seven cards in a row, and a row is a week. An empty pocket is a night I haven't counted; after the count its card goes in. Painter's board. cur: how many evenings have gone */
 const om_xy=i=>[30+((i-1)%7)*106,26+Math.floor((i-1)/7)*86],
- om_card=(i,f,x='')=>{const[a,b]=om_xy(i);return`<g>${`<rect x="${a}" y="${b}" width="100" height="80" rx="9" fill="${f}" stroke="#3a2417" stroke-width="3.5"/>`}${f==='#f6e6b0'?`<path d="M${a+12} ${b+68}h76" stroke="#c9a14a" stroke-width="5"/>`:''}<text x="${a+50}" y="${b+54}" font-size="40" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="600" fill="${f==='#3d5f96'?'#c9d6ec':'#2b1c10'}">${i}</text>${x}</g>`},
- om_board=(o,cur,lit=0)=>`<path d="M12 16h788v634h-788z" fill="#3a241755"/><path d="M4 4h792v634h-792z" fill="#a9774a" stroke="#3a2417" stroke-width="5" stroke-linejoin="round"/><path d="M18 16h764v610h-764z" fill="#c8965f"/>${[...Array(49)].map((_,q)=>om_card(q+1,q<cur?OMC[markOf(o,q+1)]:OMC.g)).join('')}${lit?`<rect x="${om_xy(lit)[0]-3}" y="${om_xy(lit)[1]-3}" width="106" height="86" rx="11" fill="none" stroke="#ffe08a" stroke-width="9"><animate attributeName="opacity" values="1;.35;1" dur="1.8s" repeatCount="indefinite"/></rect>`:''}`,
+/* a card standing in its pocket, in front of the back of the pocket and behind its edge. f: how it was counted, or g for an empty pocket */
+ om_card=(i,f)=>{const[a,b]=om_xy(i),n=(y,z,c)=>`<text x="${a+50}" y="${b+y}" font-size="${z}" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="600" fill="${c}">${i}</text>`;
+  return f==='g'?`<g class="om0">${n(62,34,'#6b3d14')}</g>`:`<g class="om_${f}"><path d="M${a+8} ${b+72}V${b-1}q0 -6 6 -6h72q6 0 6 6v73z" fill="${f==='h'?'#f4ead0':'#f3b93a'}" stroke="#3a2417" stroke-width="3.5"/>${n(46,44,'#2b1c10')}<path d="M${a+5} ${b+56}q45 15 90 0v12q0 8 -8 8h-74q-8 0 -8 -8z" fill="#d6974a" stroke="#5f3413" stroke-width="3"/><path d="M${a+11} ${b+63}q39 11 78 0" fill="none" stroke="#f5dca4" stroke-width="2.5" stroke-dasharray="6 5"/></g>`},
+ om_board=(o,cur,lit=0)=>pic('om_brd',-14,-19,828,679)+[...Array(49)].map((_,q)=>om_card(q+1,q<cur?markOf(o,q+1):'g')).join('')+(lit?`<rect x="${om_xy(lit)[0]-3}" y="${om_xy(lit)[1]-5}" width="106" height="88" rx="11" fill="none" stroke="#fff" stroke-width="9"><animate attributeName="opacity" values="1;.35;1" dur="1.8s" repeatCount="indefinite"/></rect>`:''),
  om_wall=`<path d="M-900 -900h2600v3200h-2600z" fill="#3c3a4c"/>`;
 const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`,NUM6=['no','one','two','three','four','five','six','seven'],say6=(w,d)=>{const t=[w&&plural(NUM6[w],'week').replace(/weeks?$/,w===1?'week':'weeks'),d&&NUM6[d]+(d===1?' day':' days')].filter(Boolean).join(' and ');return t?t[0].toUpperCase()+t.slice(1)+'.':''};
 /* before the bracha: my board, and my siddur on the shelf under it. I find the weeks and the days with my finger, and then I open the siddur, or count straight away. why: the reason when I choose the other one */
-const ready=(n,br,o,c,s,why)=>{const W=n/7|0,D=n%7,rg=new Set();let d=0;const full=()=>n<7||(rg.size===W&&d===D);return byHand({W:800,H:790,bg:'#3c3a4c',box:[0,0,800,786],say:c,sub:s,
+const ready=(n,br,o,c,s,why)=>{const W=n/7|0,D=n%7,rg=new Set();let d=0;const full=()=>n<7||(rg.size===W&&d===D);return byHand({W:800,H:790,bg:'#3c3a4c',box:[-10,-16,820,802],say:c,sub:s,
  back:()=>om_wall+om_board(o,n-1,n)+'<path d="M200 768h420v18h-420z" fill="#8a6440" stroke="#3a2417" stroke-width="4"/>',
  things:()=>[...[...Array(W)].map((_,r)=>rg.has(r)||n<7?null:{k:'w'+(r+1),x:24,y:26+r*86,w:746,h:82,dot:0,name:`Row ${r+1}, a full row`,tap:ui=>{rg.add(r);A.tone(262+rg.size*30,.3,.07,0,'triangle');ui.say(say6(rg.size,d));ui.draw()}}),
   ...[...Array(n<7?0:D)].map((_,q)=>{const i=W*7+q+1,[x,y]=om_xy(i);return q<d?null:{k:'d'+(q+1),x,y,w:100,h:82,dot:0,name:'Day '+i,tap:ui=>{d=q+1;A.tone(392+d*24,.25,.06,0,'triangle');ui.say(say6(rg.size,d));ui.draw()}}}),
   full()?{k:'card',x:om_xy(n)[0]-4,y:om_xy(n)[1]-4,w:108,h:90,dot:0,name:`Tonight’s card, ${n}`,tap:ui=>{if(br){helped('omer');return ui.say(why||'The bracha comes first, and then I count.','',1)}ui.done('card')}}:null,
   {k:'sid',x:300,y:640,w:200,h:142,dot:full()?1:0,name:'My siddur, for the bracha',art:pic('o_siddur',326,640,142,137),tap:ui=>{if(!full()){helped('omer');return ui.say(rg.size<W?'First I work out the number. Each full row is a week.':'First I work out the number. The cards left over are days.','',1)}if(!br){helped('omer');return ui.say(why,'',1)}A.page();ui.done('sid')}}],
  front:()=>`<g pointer-events="none">${[...rg].map(r=>`<rect x="24" y="${22+r*86}" width="750" height="88" rx="13" fill="#fff6d022" stroke="#fff3c0" stroke-width="7"/>`).join('')}${[...Array(d)].map((_,q)=>{const[x,y]=om_xy(W*7+q+1);return`<rect x="${x-3}" y="${y-3}" width="106" height="86" rx="12" fill="none" stroke="#9fe0d0" stroke-width="8"/>`}).join('')}</g>`})};
-/* I say the count, and turn over tonight's card */
-const countIt=(n,o,w)=>{const[h,t,e]=COUNT[n],r=Math.floor((n-1)/7),a=Math.max(0,Math.min(4,r-1));let on1=0;return byHand({W:800,H:660,bg:'#3c3a4c',box:[0,Math.max(0,a*86),800,290],say:w||`<span class="he" style="display:block;text-align:center;font-size:21px;line-height:1.5">${h}</span><span style="display:block;text-align:center">${t}</span>`,sub:w?'':e,
- back:()=>om_wall+om_board(o,on1?n:n-1,n),things:()=>on1?[]:[{k:'count',x:om_xy(n)[0]-4,y:om_xy(n)[1]-4,w:108,h:90,dot:0,name:`I count, and turn over card ${n}`,tap:ui=>{if(ui.busy)return;ui.busy=1;on1=1;A.page();ui.draw();setTimeout(()=>{A.good(4);ui.done()},900)}}]})};
+/* I say the count, and put in tonight's card */
+const countIt=(n,o,w)=>{const[h,t,e]=COUNT[n],r=Math.floor((n-1)/7),a=Math.max(0,Math.min(4,r-1));let on1=0;return byHand({W:800,H:660,bg:'#3c3a4c',box:[-10,Math.max(-16,a*86-8),820,298],say:w||`<span class="he" style="display:block;text-align:center;font-size:21px;line-height:1.5">${h}</span><span style="display:block;text-align:center">${t}</span>`,sub:w?'':e,
+ back:()=>om_wall+om_board(o,on1?n:n-1,n),things:()=>on1?[]:[{k:'count',x:om_xy(n)[0]-4,y:om_xy(n)[1]-4,w:108,h:90,dot:0,name:`I count, and put in card ${n}`,tap:ui=>{if(ui.busy)return;ui.busy=1;on1=1;A.page();ui.draw();setTimeout(()=>{A.good(4);ui.done()},900)}}]})};
 /* the words go under the picture, so that nothing covers it */
 const under=(t,sub,b)=>{const q=pickOne('','',b);if($('#panel .list')){$('#panel').insertAdjacentHTML('afterbegin',`<p class="und" role="status">${t}${sub?`<small>${sub}</small>`:''}</p>`);shulFit()}return q},
  /* the same, and I tap a place in the picture */
@@ -105,12 +106,12 @@ function omer(a){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who=
    else q=await pickOne(pal+': “We said we’d remind each other. Have you counted?”','',[['now','“Not yet. Let’s count now.”'],['no','“I’ll do it at home.”']]);if(gone())return;
    if(q==='now'){await night(9,1,'We stand up to count.');if(gone())return;o.nine='c';await okay('','','Go home');return}}
   if(gone())return;await next(()=>home(1405,'_n',BOARD()+SEAT(),all));if(gone())return;
-  q=await tapOn('I’m home, and it’s late. I could lie down for a minute.','Tonight’s card is still blue.');if(gone())return;
+  q=await tapOn('I’m home, and it’s late. I could lie down for a minute.','Tonight’s pocket is still empty.');if(gone())return;
   if(q==='board'){await night(9,1,'It’s late, but it’s still night.');if(gone())return;o.nine='c';return}
   A.cloth();await next(()=>home(430,'',BOARD()+DOOR()));if(gone())return;A.bird();
-  q=await tapOn('It’s light outside. I fell asleep on the window seat, in my clothes.','I’m late for work, and the card is still blue.');if(gone())return;
+  q=await tapOn('It’s light outside. I fell asleep on the window seat, in my clothes.','I’m late for work, and the pocket is still empty.');if(gone())return;
   if(q==='board'){o.nine='h';await night(9,0,'The night has gone, but the day hasn’t.','','In the day I count without the bracha.');if(gone())return;await okay('I counted it in the day, so I haven’t missed it.','','Off to work');return}
-  A.door();await next(()=>home(1140,'_n',BOARD()));if(gone())return;o.nine='g';A.tone(220,.5,.1);await tapOn('It’s dark, and I’ve just remembered. Yesterday’s card stays blue.','I missed a whole day. I don’t stop: I carry on counting to the end, without the bracha.')};
+  A.door();await next(()=>home(1140,'_n',BOARD()));if(gone())return;o.nine='g';A.tone(220,.5,.1);await tapOn('It’s dark, and I’ve just remembered. Yesterday’s pocket stays empty.','I missed a whole day. I don’t stop: I carry on counting to the end, without the bracha.')};
 
  /* ---- Yom HaShoah: two places, and I can only be at one. The words here are ours, and Sam reads them first ---- */
  const shoah=async()=>{await next(()=>home(1095));if(gone())return;
@@ -181,10 +182,10 @@ function omer(a){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who=
 
  a=await pickUp('omer','I was in the middle of the Omer.',a,5);if(gone())return;
  /* the first night. It's still Yom Tov, so no phone */
- /* at the second seder I've already counted the first night (second-seder.js), so here I only turn over its card. In practice the chapter begins with the first night, as it always did */
- if(await kept(()=>!LS.pr&&LS.get('omer1_'+S.who,0)?'1':'0')==='1'){o.cur=0;home(1000,'',BOARD());await tapOn('Last night, at the seder, we counted one. I have a board at home for the rest.','Forty-nine cards, and a row is a week.');if(gone())return;await countIt(1,o,'We’ve counted this one already. I turn it over, and tonight there’ll be another.');if(gone())return;o.cur=1}
+ /* at the second seder I've already counted the first night (second-seder.js), so here I only put in its card. In practice the chapter begins with the first night, as it always did */
+ if(await kept(()=>!LS.pr&&LS.get('omer1_'+S.who,0)?'1':'0')==='1'){o.cur=0;home(1000,'',BOARD());await tapOn('Last night, at the seder, we counted one. I have a board at home for the rest.','Forty-nine pockets, and a row is a week.');if(gone())return;await countIt(1,o,'We’ve counted this one already. I turn it over, and tonight there’ll be another.');if(gone())return;o.cur=1}
  else{o.cur=0;home(1170,'_n',BOARD());await tapOn('It’s the second night of Pesach, and it’s dark outside. Tonight I begin to count.',W?'Women don’t have to count the Omer. I’ve chosen to, and by Ashkenazi custom I may say the bracha.':'');if(gone())return;
- await night(1,1,'I stand up. Every card is blue, and tonight I turn over the first.','My siddur is on the shelf.');if(gone())return}
+ await night(1,1,'I stand up. Every pocket is empty, and tonight the first card goes in.','My siddur is on the shelf.');if(gone())return}
  await next(()=>home(1000,''));if(gone())return;
  o.rem=await byHand({W:800,H:640,bg:'#eadfca',box:[14,10,772,610],say:'One day, and forty-eight to go. The first days of Pesach are over. How will I remember every evening?',
   back:()=>'<path d="M-900 -900h2600v3200h-2600z" fill="#eadfca"/><path d="M-900 540h2600v1600h-2600z" fill="#b98552" stroke="#3a2417" stroke-width="5"/><path d="M-900 572h2600" stroke="#94683a" stroke-width="5"/><ellipse cx="200" cy="566" rx="170" ry="14" fill="#3a201055"/><ellipse cx="582" cy="566" rx="190" ry="14" fill="#3a201055"/>'+om_phone(50,16,550,''),
@@ -226,7 +227,7 @@ function omer(a){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who=
  await next(()=>{o.cur=48;home(1170,'_n',BOARD())});if(gone())return;await tapOn('One card is left.');if(gone())return;await night(49,markOf(o,49)==='c','The last night.');if(gone())return;
  /* my own forty-nine days. I can go back to an evening, and live it the other way */
  const again={9:ninth,12:shoah,19:atz,33:fire6};
- for(;;){S.t=1200;o.cur=49;o.out=0;const n=+await byHand({W:800,H:730,bg:'#3c3a4c',box:[0,0,800,726],say:'Forty-nine days. These are mine.',sub:'Tap a shining day to go back and choose differently.',back:()=>om_wall+om_board(o,49)+[['#e9b93f','with the bracha',34],['#f6e6b0','without',392],['#3d5f96','missed',604]].map(([c,t,x])=>`<rect x="${x}" y="668" width="42" height="36" rx="7" fill="${c}" stroke="#1c1b26" stroke-width="3"/><text x="${x+54}" y="697" font-size="32" font-family="Lexend,sans-serif" fill="#f3ecdc">${t}</text>`).join(''),
+ for(;;){S.t=1200;o.cur=49;o.out=0;const n=+await byHand({W:800,H:730,bg:'#3c3a4c',box:[-10,-16,820,742],say:'Forty-nine days. These are mine.',sub:'Tap a shining day to go back and choose differently.',back:()=>om_wall+om_board(o,49)+[['#f3b93a','with the bracha',34],['#f4ead0','without',392],['#d6974a','missed',604]].map(([c,t,x])=>`<rect x="${x}" y="668" width="42" height="36" rx="7" fill="${c}" stroke="#1c1b26" stroke-width="3"/><text x="${x+54}" y="697" font-size="32" font-family="Lexend,sans-serif" fill="#f3ecdc">${t}</text>`).join(''),
    things:()=>[...Array(49)].map((_,q)=>{const i=q+1,[x,y]=om_xy(i);return{k:'n'+i,x:x-3,y:y-3,w:106,h:86,dot:0,name:`Day ${i}${DAY6[i]?', '+DAY6[i]:''}`,art:again[i]?`<rect class="om6s" x="${x-2}" y="${y-2}" width="104" height="84" rx="11" fill="none" stroke="#fff" stroke-width="14"><animate attributeName="opacity" values="1;.35;1" dur="1.8s" repeatCount="indefinite"/></rect>`:'',tap:ui=>{if(again[i]){A.tick();return ui.done(i)}ui.say(DAY6[i]?`Day ${i}: ${DAY6[i]}.`:`Day ${i}.`,'Tap a shining day to go back and choose differently.')}}}),
    bar:()=>['On to Shavuot',ui=>ui.done(0)]});if(gone())return;
   if(!n)break;await again[n]();if(gone())return}

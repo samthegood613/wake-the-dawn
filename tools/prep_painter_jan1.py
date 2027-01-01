@@ -4,6 +4,7 @@ import json,sys
 sys.path.insert(0,'tools')
 import cv2
 import numpy as np
+from scipy import ndimage as nd
 from PIL import Image
 from prep_meal import parts,at,save,M
 P=parts('tu-bishvat-whole.png',1);k=1774/740
@@ -36,4 +37,31 @@ o.save('art/bd_room.webp',quality=82,method=6);M['bd_room']=list(o.size)
 P=parts('leah-josh-seated.png',1)
 for n,x,y in(('leah_sb',570,300),('leah_sbs',1250,300),('josh_sb',560,800),('josh_sbs',1250,800)):save(n,at(P,x,y),468)
 i=Image.open('originals/kiddush-sponsored.png').convert('RGB');i.save('art/kid_sp.webp',quality=80,method=6);M['kid_sp']=list(i.size)
+# the kitchen at Chol Hamoed: mended, and two soft-edged patches from the leaking one laid over it (the tap with its water, and the thirsty mint)
+B=Image.open('originals/kitchen-repaired.png').convert('RGB');L=Image.open('originals/kitchen-leak.png').convert('RGB')
+B.crop((0,0,1620,960)).save('art/ch_kit.webp',quality=80,method=6);M['ch_kit']=[1620,960]
+for n,b,r in(('ch_leak',(440,568,1180,960),(1,1,0,1)),('ch_mint',(628,516,742,628),(1,1,1,1))):
+    w,h=b[2]-b[0],b[3]-b[1];y,x=np.mgrid[0:h,0:w];f=np.minimum(1,np.minimum.reduce([x/12+.02 if r[0] else x*0+1,y/12+.02 if r[1] else x*0+1,(w-1-x)/12+.02 if r[3] else x*0+1,(h-1-y)/12+.02 if r[2] else x*0+1]))
+    i=L.crop(b).convert('RGBA');i.putalpha(Image.fromarray((f*255).astype('uint8')));i.save(f'art/{n}.webp',quality=82,method=6);M[n]=[w,h]
+# things lost in the street, the korech in its charoset, and the small things that came with them
+P=parts('lost-and-korech.png',1)
+save('lo_gls',at(P,150,250),110);save('lo_toy',at(P,620,200),220);save('lo_apl',at(P,1560,200),300);save('se_kor2',at(P,650,700),220);save('lo_dat',at(P,1550,670),190)
+p=at(P,1050,200);a=np.array(p);l,_=nd.label(nd.binary_erosion(a[...,3]>128,iterations=3));q=np.bincount(l.ravel());q[0]=0;m=nd.binary_dilation(l==q.argmax(),iterations=4);save('lo_prs2',p,200)
+a[...,3]=np.where(m,a[...,3],0);p=Image.fromarray(a);save('lo_prs',p.crop(p.getbbox()),170)
+# my Omer board, with its rows drawn a little closer together so that it sits above my siddur on a phone
+P=parts('omer-board.png',1);i=at(P,400,400);i=i.resize((i.width,round(i.height*.813)),Image.LANCZOS);print('board',next(p for p,q in P if q.width>600),i.size);save('om_brd',i)
+# Rachel at the candles after the wedding, in the clothes of her other paintings: her scarf and her dress in the three colours she can choose
+g=np.array(max(parts('rachel-candles-side.png',1),key=lambda t:t[1].width)[1]);h=cv2.cvtColor(g[...,:3],cv2.COLOR_RGB2HSV).astype(int);f=g[...,:3].astype(float);r,gg,b=[f[...,k] for k in range(3)];yy=np.arange(len(g))[:,None]
+blue=(h[...,0]>90)&(h[...,0]<126)&(h[...,1]>50)&(yy<420);plum=(b>gg-3)&(r>gg+14)&(h[...,1]>70)&(yy>300)
+for c,to in(('pl',None),('te',(36,110,100)),('co',(206,106,66))):
+    o=f.copy()
+    for m,t in((blue,to or (118,62,82)),(plum,to)):
+        if t is None:continue
+        m=m.astype('uint8');n,l,st,_=cv2.connectedComponentsWithStats(m,connectivity=8);m=np.isin(l,[k for k in range(1,n) if st[k,4]>150]).astype('uint8')
+        m=cv2.GaussianBlur(cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((3,3),'uint8')).astype(float),(0,0),.8)[...,None];L=f@np.array([.3,.59,.11]);L=np.clip(L/L[m[...,0]>.9].mean(),0,1.9)[...,None]
+        o=o*(1-m)+np.clip(np.array(t)*L,0,255)*m
+    save('w_eyess_'+c,Image.fromarray(np.dstack([o,g[...,3]]).clip(0,255).astype('uint8')),900)
+# the candles on their table by the window at dusk, and the box of wedding presents
+for n,o in(('dusk','candles-dusk'),('wd_box','wedding-presents')):
+    i=Image.open(f'originals/{o}.png').convert('RGB');i.save(f'art/{n}.webp',quality=80,method=6);M[n]=list(i.size)
 json.dump(M,open('art/meta.json','w'))

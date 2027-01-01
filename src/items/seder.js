@@ -52,7 +52,7 @@ const SED=(()=>{const I='stroke="#3a2417" stroke-width="4" stroke-linejoin="roun
 /* the table as it is now. T: whose table, SED or the one in second-seder.js. st: step, cup (full?), mz (cov, whole, two: with the broken one between, one, gone), salt, dish, on (what's on my dish), sau (drops in the small plate), eli, cush, hid (the afikoman is behind my cushion),
    tags (the names on the plate that I know), taken (the lettuce is in my hand), lean. hide: things I'm holding, drawn by byHand() */
 function sedBoard(st,hide=[],T=SED){const A_=T.at,V=T.W,no=k=>hide.includes(k),[he,en]=SEDER15[st.step-1]||[''];
- const on=(k,i,n)=>{const x=V.dish[0]+(n>1?[-52,46,-4,40][i]:0),y=1306+(n>1?[-4,-8,20,20][i]:0);return k==='karpas'?A_('se_spud',x,y+28):k==='matzah'?A_('se_big',x,y+42):k==='maror'?A_('se_leaf',x,y+36):k==='mor'?A_('se_leaf',x,y+36)+sedDip(x,y):k==='korech'?A_('se_korech',x,y+44,140):k==='kordip'?A_('se_korech',x,y+44,140)+sedDip(x+34,y+22):
+ const on=(k,i,n)=>{const x=V.dish[0]+(n>1?[-52,46,-4,40][i]:0),y=1306+(n>1?[-4,-8,20,20][i]:0);return k==='karpas'?A_('se_spud',x,y+28):k==='matzah'?A_('se_big',x,y+42):k==='maror'?A_('se_leaf',x,y+36):k==='mor'?A_('se_leaf',x,y+36)+sedDip(x,y):k==='korech'?A_('se_korech',x,y+44,140):k==='kordip'?A_('se_kor2',x,y+44,140):
    k==='chick'?sedMini('se_chick',x,y,152,.5,.3,48,30,'mn1'):k==='salad'?sedMini('se_salad',x,y,142,.5,.42,48,30,'mn2'):k==='spud'?A_('se_spud',x,y+28):''};
  return`${T.back(st)}
  ${T.plate(st)}${st.taken&&!st.meal?`<ellipse cx="${T.bowl('chaz')[0]}" cy="${T.bowl('chaz')[1]}" rx="55" ry="38" fill="#ecd3ac"/>`+A_('se_leaf',T.bowl('chaz')[0]-12,T.bowl('chaz')[1]+22,42,{flat:1}):''}

@@ -63,8 +63,11 @@ function presents9(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who=
   {b:'Peninei Halacha, Kashrut 31',h:'What is it for?',t:'<p>It’s for things that touch <b>food that’s ready to eat</b>, and for jars that we keep food in. What never touches food stays dry.</p><p>So does what we use <b>once</b> and throw away, and a dish that <b>Jews made</b> and sold to Jews.</p>'},
   {b:'Peninei Halacha, Kashrut 31',h:'Without a bracha',t:'<p>If it’s <b>electric</b>, there are grounds to be lenient. Where it can go in, it goes in without a bracha, and dries for more than a day.</p><p>A <b>jar that food was sold in</b> can be used as it is. Whoever wants to be strict dips it, without a bracha.</p>'},
   {b:'Peninei Halacha, Kashrut 31',h:'In the water',t:'<p>Price labels and glue come off. <b>All of it goes under at once</b>, handle and lid too, and the water has to fill it.</p><p>In the water I <b>let go for a moment</b>. If I’m afraid to drop it, I wet my hand in the mikveh first, and then I can hold on.</p>'}];
- S.t=930;await next(()=>home({tap:1}));if(gone())return;
- c='Thursday. These are the presents from our wedding.';s='We want to use them on Shabbat.';let read=0;
+ S.t=930;await next(()=>{});if(gone())return;
+ /* Painter's box, just opened */
+ await byHand({W:1024,H:1536,full:1,box:[0,420,1024,1000],say:'Thursday. We open the first of our wedding presents.',back:()=>pic('wd_box',0,0,1024,1536),things:()=>[{k:'open',x:190,y:560,w:640,h:470,name:'The box of presents. I look inside',tap:ui=>{A.cloth();ui.done(1)}}]});if(gone())return;
+ await next(()=>home({tap:1}));if(gone())return;
+ c='There are two boxes of them.';s='We want to use them on Shabbat.';let read=0;
  for(;;){home({tap:1});q=await pickOne(c,s,[]);if(gone())return;s='';
   if(q==='book'){A.page();await pages7('#4b7c86',BK,'Close the book');if(gone())return;read=1;c='We take the boxes, and the book.';continue}
   if(!read){A.no();helped(K);wrongCap();c='First I look up which of them go to the mikveh.';continue}break}
