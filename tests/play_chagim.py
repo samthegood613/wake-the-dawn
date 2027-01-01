@@ -1,4 +1,5 @@
 import sys,os
+from yizkor_steps import yizkor
 from taps import make
 from playwright.sync_api import sync_playwright
 # plays the chagim: Chanukah on the first, third and eighth nights, Purim, the night before Pesach and the seder.
@@ -47,14 +48,14 @@ def run(b,who,w,h):# the puppet show has its own test, play_television.py
         for i in range(k-1,0,-1):g(i);pg.wait_for_timeout(120)
         s('lit')
         if k>1:v('ok')
-        v('r');pg.wait_for_timeout(200);ok('only for looking' in cap(),'read: '+cap());v('k');s('doughpot')
+        s('room');g('r');pg.wait_for_timeout(200);ok('only for looking' in cap(),'read: '+cap());g('k');s('doughpot')
         for _ in range(4):pg.click('#panel [data-pot]')
         for i in range(4):pg.click(f'#panel [data-b="{i}"]')
         pg.click('#panel [data-go]')
         for i in range(4):pg.click(f'#panel [data-b="{i}"]')
         pg.click('#panel [data-go]');s('doughnuts');ok('Four doughnuts.' in pan(),'doughnuts: '+pan()[:80]);pg.click('#panel [data-go]');pg.wait_for_timeout(200)
-        v('d');ok('Mine' in pan() and 'The middle' in pan(),'gelt: '+pan()[:80]);pg.click('#panel [data-s]');s('spin');pg.wait_for_timeout(3700);ok('stands for' in pan(),'dreidel');ok(pg.evaluate("()=>{const c=document.querySelector('.drd').getBoundingClientRect();return[...document.querySelectorAll('.d3s')].filter(e=>e.innerText.trim()&&!document.querySelector('#wt b').innerText.startsWith('?')).length}")==4,'four sides');s('dreidel');pg.click('#panel [data-x]');v('m');say('maoz' if shots else '');v('x');s('look');v('ok');pg.wait_for_selector('#panel [data-b]');s('end')
-    pg.click('.nights [data-n="1"]');v('no');night(1);pg.click('#panel [data-a]');pg.wait_for_timeout(400);ok('second' in cap() or 'nightfall' in cap(),'next night: '+cap());pg.click('#menu');pg.wait_for_timeout(500)
+        g('d');ok('Mine' in pan() and 'The middle' in pan(),'gelt: '+pan()[:80]);pg.click('#panel [data-s]');s('spin');pg.wait_for_timeout(3700);ok('stands for' in pan(),'dreidel');ok(pg.evaluate("()=>{const c=document.querySelector('.drd').getBoundingClientRect();return[...document.querySelectorAll('.d3s')].filter(e=>e.innerText.trim()&&!document.querySelector('#wt b').innerText.startsWith('?')).length}")==4,'four sides');s('dreidel');pg.click('#panel [data-x]');g('m');say('maoz' if shots else '');v('x');s('look');v('ok');pg.wait_for_selector('#panel [data-b]');s('end')
+    pg.click('.nights [data-n="1"]');v('ok');v('go');pg.wait_for_timeout(200);ok('came for Chanukah' in cap(),'leaves without candles: '+cap());g('chan');v('y');g('drei');v('y');v('go');v('no');night(1);pg.click('#panel [data-a]');pg.wait_for_timeout(400);ok('second' in cap() or 'nightfall' in cap(),'next night: '+cap());pg.click('#menu');pg.wait_for_timeout(500)
     def fits():
         r=pg.evaluate("()=>{const b=document.querySelector('#who [data-bk]').getBoundingClientRect();return[b.top,b.bottom,innerHeight]}");ok(r[1]<=r[2]-20 or w>h,f'the menu runs off the screen {r}')
     def again(k):
@@ -160,7 +161,7 @@ def run(b,who,w,h):# the puppet show has its own test, play_television.py
     g('fish');pg.wait_for_timeout(250);g('salad');pg.wait_for_timeout(250);ok(pg.locator('[data-v=x]').count()==0 and pg.locator('#shul [data-g=fish]').count()==0,'meal');v('ask');v('ok');sh('ask');v('ok');v('ok');pg.wait_for_timeout(300);g('beans');pg.wait_for_timeout(250);ok('something else' in cap(),'beans: '+cap());sh('meal');v('x');pg.wait_for_timeout(300);sh('tzafun');g('af');pg.wait_for_timeout(300);g('pl');pg.wait_for_timeout(2800);v('y');pg.wait_for_timeout(200);ok('taste of the matzah' in cap(),'sweet: '+cap());v('n')
     g('w');v('ok');say();v('ok');say();ok('Ya’aleh veYavo' in cap(),'bentshing: '+cap());v('ok');say('bentsh');v('ok');say();g('w');pg.wait_for_timeout(2800)
     g('w');pg.wait_for_timeout(300);sh('door0');g('door');pg.wait_for_selector('#panel [data-am]');sh('door1');am();g('door');pg.wait_for_timeout(900);sh('hallel');v('ok');ok('third covers it' in cap(),'fourth cup: '+cap());v('ok');g('w');pg.wait_for_timeout(2800);say('algefen')
-    sh('nirtzah');v('ok');sh('nextyear');say();v('gadya');pg.wait_for_selector('#panel [data-am]');sh('song');am();ok(pg.locator('#panel [data-v=gadya]').count()==0,'the song came back');v('x');pg.wait_for_selector('#panel [data-b]');sh('seder_end');pg.click('#panel [data-b]');pg.wait_for_timeout(400)
+    sh('nirtzah');v('ok');sh('nextyear');say();v('gadya');pg.wait_for_selector('#panel [data-am]');sh('song');am();ok(pg.locator('#panel [data-v=gadya]').count()==0,'the song came back');v('x');yizkor(pg,sh,er,'last day of Pesach');pg.wait_for_selector('#panel [data-b]');sh('seder_end');pg.click('#panel [data-b]');pg.wait_for_timeout(400)
     # the Omer has its own test, play_omer.py
     ok(pg.evaluate("localStorage.getItem('dawn_save5')")==old,'the morning save changed')
     c.close();return er
