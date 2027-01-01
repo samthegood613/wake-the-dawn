@@ -67,7 +67,7 @@ def run(b,who,W,H):
     v('say');ok('don’t say Leishev' in cap(),'leishev: '+cap());sh('leishev');v('eat')
     t=T.meal(dict(bread='challot',food=['soup','chick'],day=['yt'],men=0 if who=='w' else 1),who,'meal');ok('Shemini Atzeret' in t,'Ya’aleh veYavo for Shemini Atzeret: '+t[-400:])
     v('take');ok('no lulav today' in cap(),'lulav: '+cap());v('leave')
-    till('announces Yizkor');sh('yizkor');v('in');ok('both living, so in our shul' in cap(),'yizkor: '+cap());sh('yizkor_why');v('out');till('until it’s over');sh('outside');v('ok')
+    till('Next is Yizkor');sh('yizkor');v('ok');v('ok');till('on their way out');tap('seat');till('I go out now');sh('yizkor_why');tap('door');till('We wait outside');sh('outside');tap('door')
     till('asking for rain');v('ok');pg.wait_for_selector('[data-ln=chai]');pg.click('[data-ln=chai]');ok('wind and the rain' in pan(),'line: '+pan());sh('rain');pg.click('[data-ln=rain]');till('hageshem');v('ok')
     till('every scroll');sh('ark');tap('s0');tap('s1');sh('two_out');tap('s2');till('ark is empty');sh('empty');v('ok')
     if who=='m':

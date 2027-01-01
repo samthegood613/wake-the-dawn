@@ -1,4 +1,5 @@
 import sys,os,json
+from yizkor_steps import yizkor
 from playwright.sync_api import sync_playwright
 # plays the two doors: python3 tests/play_doors.py m,390,780 w,320,568
 # The story must be exactly where it was after any practice, for both people. Prints ERRORS [] if all is well
@@ -44,9 +45,10 @@ def run(b,who,W,H):
     v=lambda k:(pg.wait_for_selector(f'[data-v={k}]'),pg.wait_for_timeout(250),pg.click(f'[data-v={k}]'));nx=lambda:(pg.wait_for_selector('#panel [data-n]'),pg.wait_for_timeout(250),pg.click('#panel [data-n]'))
     v('ok');pg.wait_for_timeout(300);v('ok');pg.wait_for_selector('[data-w=sinai]');pg.wait_for_timeout(250);pg.click('[data-w=sinai]');v('ok');v('m');v('ok');v('bed')
     for _ in range(12):
-        if pg.query_selector('#panel [data-on]'):break
+        if pg.query_selector('#panel [data-on]') or 'second day of Shavuot' in pg.inner_text('#cap'):break
         if pg.query_selector('#panel [data-v=ok]'):pg.click('#panel [data-v=ok]')
         pg.wait_for_timeout(500)
+    yizkor(pg,sh,E,'second day of Shavuot')
     pg.wait_for_selector('#panel [data-on]');sh('lived');ok(json.loads(pg.evaluate(f'localStorage.dawn_story_{who}'))==['shab','shday','purim','prep','cham','seder','omer','shav'],'not kept');pg.click('#panel [data-on]');pg.wait_for_selector('[data-nx1]');ok('Yom Tov' in pg.inner_text('[data-nx1]'),'after Shavuot');sh('sofar');pg.click('[data-an]');pg.wait_for_timeout(1000);ok(not pg.is_visible('#title'),'another day')
     print(f'{who} {W} {H} ERRORS',E);pg.close()
 with sync_playwright() as p:
