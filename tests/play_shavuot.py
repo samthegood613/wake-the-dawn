@@ -74,7 +74,7 @@ def run(b,who,W,H):
         till('cold on the steps');sh('steps');hit('in');room();go('hall');room();ok('begins at one' in cap(),'too early: '+cap());sh('hall_early');chain();first[0]=1;room();go('hall')
         till('no laws in it');sh('shiur');hit('basket');ok('so that Naomi could eat' in cap(),'basket: '+cap());hit('sheaf');sh('shiur_sheaf');hit('grain');hit('shoes');pg.click('[data-hb]');till('acts of kindness');v('ok')
         ruth();room();go('table');till('same line three times');sh('tired');pg.click('[data-hb]');room();go('tea');pg.wait_for_selector('#shul .hnd[data-g=cup]',state='attached');sh('tea_table');hit('urn');no('First my cup');hit('bag');hit('cup');hit('cup');no('no water');hit('urn');pg.wait_for_timeout(1500);hit('cake');sh('tea_made');hit('cup');T.say('Shehakol');hit('cake');T.say('Borei')
-        till(O+' is at the tea table');sh('over_tea');v('h');ok('hadn’t seen' in cap(),'talk: '+cap());v('ok');first[0]=0;ten();dawn()
+        till(O+' is at the tea table');sh('over_tea');v('h');ok('hadn’t seen' in cap(),'talk: '+cap());v('ok');first[0]=0;ten();ask('sinai');v('ok');v('n');v('ok');ask('yeho');v('ok');dawn()
     else:
         till('on Yom Tov I may make tea');hit('cup');hit('urn');pg.wait_for_timeout(1500);hit('bag');hit('cup');T.say('Shehakol');room();go('tea');room();ok('had my tea' in cap(),'tea twice: '+cap())
         ruth();ten();room();go('hall');room();ok('chairs are stacked' in cap(),'missed: '+cap());sh('hall_late');chain();room();go('table');till('same line');sh('tired');hit('nap');till('half past five');sh('woke');ask('sinai');till('Bartenura');v('ok');v('n');v('ok');dawn()

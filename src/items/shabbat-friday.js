@@ -153,7 +153,7 @@ const ownWords=was=>kept(()=>new Promise(f=>{$('#panel').innerHTML='';cap('');do
  const end=v=>{A.tick();b.remove();f(v)};b.querySelector('[data-no]').onclick=()=>end(was||'');b.querySelector('[data-yes]').onclick=()=>end(t.value.replace(/\s+/g,' ').trim());t.focus({preventScroll:true})}));
 async function herPrayer(gone,back,o){let ask=[],own='',q;const K=[...Object.keys(ASKW),'own'],P=[[418,596],[560,596],[702,596],[418,742],[560,742],[702,742]],
   draw=old=>{const on=k=>k==='own'?own:ask.includes(k);box7(1200,800,back()+`<defs><linearGradient id="pgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141a45" stop-opacity="0"/><stop offset=".3" stop-color="#141a45" stop-opacity=".9"/><stop offset="1" stop-color="#141a45"/></linearGradient><clipPath id="pcc"><circle r="58"/></clipPath></defs><rect x="-1500" y="440" width="4200" height="400" fill="url(#pgr)"/><rect x="-1500" y="836" width="4200" height="2000" fill="#141a45"/>`
-   +(old?old.own?`<path d="M360 560H760Q782 560 782 582V770Q782 792 760 792H480L440 830V792H360Q338 792 338 770V582Q338 560 360 560Z" fill="#fffdf6" ${INKF}/>${lines9(esc8(old.own).replace(/(\S{18})(?=\S)/g,'$1 '),560,676,19,34,'#3a2417')}`:'':K.map((k,i)=>`<g transform="translate(${P[i]})"><g clip-path="url(#pcc)">${ASKP[k]()}</g><circle r="58" fill="none" stroke="${on(k)?'#ffc75e':'#fff6e2'}" stroke-width="${on(k)?8:3}"/></g>`+TP(k,P[i][0]-62,P[i][1]-62,124,124,(k==='own'?'In my own words':ASKW[k][0])+(on(k)?'. I asked for this':''))).join('')+TP('see',632,376,80,116,'My candles. Look at the lights')),[338,236,444,606])};
+   +(old?old.own?`<path d="M360 560H760Q782 560 782 582V770Q782 792 760 792H480L440 830V792H360Q338 792 338 770V582Q338 560 360 560Z" fill="#fffdf6" ${INKF}/>${lines9(esc8(old.own).replace(/(\S{18})(?=\S)/g,'$1 '),560,676,34,19,'#3a2417')}`:'':K.map((k,i)=>`<g transform="translate(${P[i]})"><g clip-path="url(#pcc)">${ASKP[k]()}</g><circle r="58" fill="none" stroke="${on(k)?'#ffc75e':'#fff6e2'}" stroke-width="${on(k)?8:3}"/></g>`+TP(k,P[i][0]-62,P[i][1]-62,124,124,(k==='own'?'In my own words':ASKW[k][0])+(on(k)?'. I asked for this':''))).join('')+TP('see',632,376,80,116,'My candles. Look at the lights')),[338,236,444,606])};
  const was=lastAsk();LS.set('prayer',null);
  if(was&&(was.ask.length||was.own)){draw(was);const l=askLine(was.ask.map(k=>ASKW[k][1]));q=await pickOne(l?`Last week I asked for ${l}.`:'Last week I asked for this.',l&&was.own?'And for this.':'',[['again','I ask again'],['else','Something else']]);if(gone())return;
   if(q==='again'){ask=was.ask;own=was.own}}
@@ -222,7 +222,7 @@ const my=++run,gone=()=>my!==run;(async()=>{const o={tab:[]},W=S.who==='w',pal=W
   meAt=()=>{const[x,y]={bed:[430,712],living:[when==='day'?250:398,744],kit:[when==='night'?300:975,752],bath:[0,0]}[cur];if(!x)return'';   const H=tallAt(cur,S.who+'_stand',x,y,1),d=o.hand==='chick'?'ml_chick':'ml_salad';
    return me(HX[cur]+x,y,cur)+(o.hand?`<g data-cm="${cmAt(cur,x,y,1)}">${prop(d,HX[cur]+x+6,y-H*.52,tallAt(cur,d,x,y,1)*META[d][0]/META[d][1],'data-held="1"')}</g>`:'')},
   house=()=>{night=when==='night';easel(3733,800,hx,DEFSF+Object.keys(HX).map(k=>`<svg x="${HX[k]}" y="0" width="${ROOMS[k][1]}" height="800" viewBox="0 0 ${ROOMS[k][1]} 800" style="overflow:hidden">${roomPic(k,rn(k))}${state(k,rn(k))}${when==='dusk'&&k!=='living'?`<rect width="1200" height="800" fill="#141a45" opacity=".34"/>`:''}</svg>`).join('')
-    +[800,1333,2533].map(x=>`<path d="M${x-13} 0h26v800h-26z" fill="${when==='day'?'#a5764a':'#57463c'}" ${INKF}/>`).join('')+`<g id="me7">${meAt()}</g><g id="tp7"></g>`);
+    +[800,1333,2533].map(x=>`<path d="M${x-13} 0h26v800h-26z" fill="${when==='day'?'#a5764a':'#57463c'}" ${INKF}/>`).join('')+Object.entries(HX).map(([k,x])=>`<path d="M${x-(k==='bed'?800:0)} 799H${x+ROOMS[k][1]+(k==='kit'?800:0)}V1200H${x-(k==='bed'?800:0)}Z" fill="${when==='day'||when==='dusk'&&k==='living'?{bed:'#c8ab8a',bath:'#dbc8aa',living:'#b99874',kit:'#cbaa84'}[k]:{bed:'#716968',bath:'#848388',living:'#635750',kit:'#7a6c65'}[k]}"/>`).join('')+`<g id="me7">${meAt()}</g><g id="tp7"></g>`);
    $('#clk').textContent=clock()},
   tpH=(r,j,x,y,w,h,n)=>TP(j,HX[r]+x,y,w,h,n),
   /* the panel: what time it is or what is next, and a picture of each room. more: [key, picture, name] */
@@ -233,7 +233,7 @@ const my=++run,gone=()=>my!==run;(async()=>{const o={tab:[]},W=S.who==='w',pal=W
    const done=k=>{if(end||gone())return;end=1;clearTimeout(tm);f(k)},
     draw=()=>{plan(text(),more&&more());$$('#panel [data-rm]').forEach(b=>b.onclick=()=>{const k=b.dataset.rm;A.tick();HX[k]==null?done(k):go(HMID[k])});},
     lim=v=>Math.min(0,Math.max(vw-3733*s,v)),
-    fit=()=>{const p=$('#panel').innerHTML?$('#panel').getBoundingClientRect().top:vh-90;s=Math.max((p+14)/800,vw/1500);l=lim(vw/2-hx*s);sv.style.cssText=`width:${3733*s}px;height:${800*s}px;left:${l}px;top:0;touch-action:none`},
+    fit=()=>{const p=$('#panel').innerHTML?$('#panel').getBoundingClientRect().top:vh-90;s=Math.max((p+14)/800,vw/1500);l=lim(vw/2-hx*s);sv.style.cssText=`width:${3733*s}px;height:${800*s}px;left:${l}px;top:0;touch-action:none;overflow:visible`},
     here=()=>{const k=hx<800?'bed':hx<1333?'bath':hx<2533?'living':'kit';if(k===cur)return;cur=k;A.step&&A.step();cap('');put('me7',meAt());$$('#panel [data-rm]').forEach(b=>b.dataset.rm===k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
      if(when==='day'){tick(1);const u=$('#panel .und');if(u)u.innerHTML=text();if(left()<=0)setTimeout(()=>done('late'),500)}},
     to=v=>{l=lim(v);sv.style.left=l+'px';hx=(vw/2-l)/s;here()},
@@ -501,7 +501,7 @@ const my=++run,gone=()=>my!==run;(async()=>{const o={tab:[]},W=S.who==='w',pal=W
  for(;;){q=await look(()=>nightSpots()+(!o.paper?'':tpH('bath','basin',200,408,130,62,'The basin'))+tpH('bed','sleep',300,470,160,200,'My bed'),()=>'Shabbat shalom.');if(gone())return;
   if(reachN(q))continue;if(q==='basin'){A.water();continue}
   if(!o.paper){tell('First the bathroom.');continue}break}
- S.t=LIGHTF+250;room('bed','_n',me(430,712,'bed'));Z=[400,330,800];shulFit();
+ S.t=LIGHTF+250;room('bed','_n',me(430,712,'bed'));Z=[400,390,780];shulFit();
  await okay(o.bedlamp?'My room is dark, because I switched the lamp off before Shabbat.':'My bedside lamp is still on. I don’t touch it, and it stays on all night.','','Go to sleep');if(gone())return;
  const ALLF=Object.keys(JOBSF).filter(k=>JOBSF[k][4]),got=ALLF.filter(k=>k==='paper'?o.paper&&o.paper!=='night':k==='hot'?o.pot===1&&o.plate:k==='table'?o.before:o[k]&&(k!=='door'||!(o.found||o.pock).length)).length;
  yearEnd('Friday night',[`Before Shabbat I took care of ${got} of the ${ALLF.length} things at home.${o.lamp?'':' The bathroom light stayed off.'}`,'I lit the candles, made Kiddush, and said Hamotzi over two challot.',...(o.dv?[o.dv]:[])],'Live this Friday again',()=>openYear(S.who,'shab'))})()}
