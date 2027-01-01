@@ -5,11 +5,11 @@ from taps import make
 # The third word is what the paydays gave: rabbi (nothing was given, and the Rabbi lifts the matzot), lift (nine poles, and I lift them), quiet (I'm asked, and I say no).
 # m is rabbi and w is lift unless it says otherwise. Each way draws its own map. m,390,780,lesson stops when the lesson is over, and m,390,780,map when the map is. Prints ERRORS [] if all is well
 OUT=os.environ.get('SHOTS','.')
-WAY={'rabbi':(0,'',[5,6,7,8,13,18,19,24,23,22,21,16,15,10,5],'Nineteen'),'lift':(2,1,[1,2,3,4,9,14,19,24,23,22,21,16,11,6,1],'Twenty-five'),'quiet':(0,1,[1,2,3,8,13,18,19,24,23,22,21,16,11,6,1],'Eighteen')}
+WAY={'rabbi':(0,'',[5,6,7,8,13,18,19,24,23,22,21,16,15,10,5],'Nineteen'),'lift':(2,1,[1,2,3,4,9,14,19,24,23,22,21,16,11,6,1],'Twenty-five'),'quiet':(1,1,[1,2,3,8,13,18,19,24,23,22,21,16,11,6,1],'Eighteen')}
 def run(b,who,W,H,way,stop=''):
     give,hon,loop,homes=WAY[way];pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(15000);E=[];n=[0]
-    pg.on('pageerror',lambda e:(E.append(str(e)),print('PAGE',e)));pg.route('**/fonts.*/**',lambda r:r.abort());gv=lambda:pg.evaluate(f"window.gave=k=>k==='eruv'?{give}:0;window.honour=k=>k==='eruv'&&!!{hon or 0}")
-    pg.goto('file://'+os.path.abspath('index.html')+'#parts');pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_timeout(700);gv();cap=lambda:pg.inner_text('#cap');pan=lambda:pg.inner_text('#panel')
+    pg.on('pageerror',lambda e:(E.append(str(e)),print('PAGE',e)));pg.route('**/fonts.*/**',lambda r:r.abort())
+    pg.goto('file://'+os.path.abspath('index.html')+'#parts');pg.evaluate("localStorage.setItem('dawn_all','true')");give and pg.evaluate("([w,g])=>localStorage.setItem('dawn_gave_'+w,JSON.stringify({1:{eruv:g}}))",[who,give]);pg.reload();pg.wait_for_timeout(700);cap=lambda:pg.inner_text('#cap');pan=lambda:pg.inner_text('#panel')
     red=lambda:pg.evaluate("document.querySelector('#cap').classList.contains('no')")
     def ok(x,m):
         if not x:E.append(m);print('  WRONG',m)
@@ -52,7 +52,7 @@ def run(b,who,W,H,way,stop=''):
     till('a street between');lesson()
     if stop=='lesson':return E
     # ---- the map
-    till('our side of town');sh('town');go('our side of town');till('I draw the line');sh('map');ok(('Nine' if give else 'Seven')+' poles' in cap() or ('nine' if give else 'seven')+' poles' in cap(),'poles: '+cap())
+    till('our side of town');sh('town');go('our side of town');till('I draw the line');sh('map');ok(('Seven','Eight','Nine')[give]+' poles' in cap() or (('nine' if give>1 else 'eight')+'' if give else 'seven')+' poles' in cap(),'poles: '+cap())
     er('ok');ok('no line on the map' in cap() and red(),'empty: '+cap())
     pg.mouse.click(*at(N[6][0]+60,N[6][1]+70));pg.wait_for_timeout(250);ok('Our home' in cap(),'our home: '+cap());sh('us')
     edge(21,22);ok('sea wall' in cap(),'the sea wall: '+cap());edge(21,22);ok('rub' in cap(),'rubbed out: '+cap())
