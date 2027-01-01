@@ -103,3 +103,13 @@ Parked: matching the light to real times. Later places: Beit Midrash, butcher, J
 | Done | Zimun at Shabbat lunch; the twins and the family car | In `next` |
 | Now | Chol Hamoed; Yizkor; the Chanukah show | Done. Pictures owed are in Painter's queue, section 2 |
 | Now | The twins' brit and naming | Done. It's put together from people already painted. The pictures it needs are in Painter's queue, section 14 |
+
+## Before Sam plays again
+
+Sam, 1 January 2027: he plays when the building, the text, the pictures and the chapter list are done. Then a few sample playthroughs, and the wider testers. Nobody asks him to play before that.
+
+1. **Building.** In work: a friend who converts; our first Shabbat, the twins; the hall for sheva brachot and the brit meal; taps in place of text buttons. Still to start: Uncle Norman, the shiur on lashon hara in the story, my own shopping into Friday.
+2. **The read-through.** Every chapter played from start to end by Editor or a helper, against his notes on Shabbat and `team/voice.md`: shown and not told, chosen by tapping, a wrong line cut, a scene that ends too soon given time, every conversation resolved. Each one is ticked off in `team/reviews/checked.md`.
+3. **The chapter list.** Regrouped once the chapters are settled, in the story's order, and shown to Sam on his page before it goes in.
+4. **The pictures.** Painter's queue, in order, and the new Rabbi in every scene.
+5. **Ready for testers.** A smaller download, real phones, the testers' button and the share picture.

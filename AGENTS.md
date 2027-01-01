@@ -15,6 +15,7 @@ You share this game with Claude. Sam is the designer. Read `CLAUDE.md` for the r
 **Waiting for Sam doesn't stop you.** When an item says to show him a picture, show it in the chat, save it on its branch, and go on to the next item that doesn't depend on his answer. If an item is blocked, write why in its pull request and take the next one instead. If the queue is empty, end the pass without looking for work.
 
 ## Making your usage last
+- **Plan on about 25 pictures a pass.** That's what one allowance has given. Put many props on one green sheet: it costs the same as one prop.
 - Read only the files named above and what the item needs. Don't read the whole repository, the built game or old log entries.
 - Don't run the full test set. Claude runs it on everything before it is merged.
 - One picture for each item. Make a second only if the first breaks a rule.
