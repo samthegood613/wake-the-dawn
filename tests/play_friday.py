@@ -5,7 +5,7 @@ from taps import make
 # Everything is done with real taps, drags and holds. Prints ERRORS [] if all is well
 def run(b,who,W,H):
     pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2,has_touch=False);pg.set_default_timeout(20000);E=[];pg.on('pageerror',lambda e:(E.append(str(e)),print('PAGE',e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0]
-    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_timeout(700);cap=lambda:pg.inner_text('#cap');pan=lambda:pg.inner_text('#panel')
+    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true');localStorage.setItem('dawn_prayer',JSON.stringify({w:'2026-12-25',ask:['isr'],own:'I ask it for them'}))");pg.reload();pg.wait_for_timeout(700);cap=lambda:pg.inner_text('#cap');pan=lambda:pg.inner_text('#panel')
     def sh(k):
         pg.wait_for_timeout(350);n[0]+=1;pg.screenshot(path=f'fr_{who}{W}_{n[0]:02d}_{k}.png')
         r=pg.evaluate("()=>{const c=document.querySelector('#cap').getBoundingClientRect(),d=document.querySelector('#panel'),e=d.getBoundingClientRect();return[c.height&&document.querySelector('#cap').innerText&&d.innerHTML?e.top-c.bottom:9,innerHeight-e.bottom-60,d.scrollHeight-d.clientHeight]}")
@@ -101,7 +101,11 @@ def run(b,who,W,H):
     if who=='m':
         T.tap('box');ok('bracha comes first' in cap(),'lights first: '+cap());T.tap('siddur');nx();T.tap('box');sh('match');drag('match','c1');has('#hf9','one candle');sh('one_lit');drag('match','c2');pg.wait_for_selector('[data-v=thanks]');has('image[width="1116"]','I am not seen lighting');sh('lit');v('thanks')
     else:
-        T.tap('siddur');ok('light first' in cap(),'bracha first: '+cap());T.tap('me');ok('nothing to see' in cap(),'eyes first: '+cap());T.tap('box');drag('match','c2');drag('match','c1');till('cover my eyes');T.tap('siddur');ok('cover my eyes, say it' in cap(),'eyes: '+cap());T.tap('me');pg.wait_for_selector('#panel [data-n]');has('image[height="412"]','my eyes are not covered');q=len(E);sh('eyes');del E[q:];nx();v('fam')
+        T.tap('siddur');ok('light first' in cap(),'bracha first: '+cap());T.tap('me');ok('nothing to see' in cap(),'eyes first: '+cap());T.tap('box');drag('match','c2');drag('match','c1');till('cover my eyes');T.tap('siddur');ok('cover my eyes, say it' in cap(),'eyes: '+cap());T.tap('me');pg.wait_for_selector('#panel [data-n]');has('image[height^="507.8"]','my eyes are not covered');q=len(E);sh('eyes');del E[q:];nx()
+        # her own prayer: last week's comes back once, she asks again, takes one away, adds one, says her own words, and looks at the lights
+        pg.wait_for_selector('[data-v=again]');ok('Last week I asked for peace in Israel.' in cap() and 'for them' not in cap(),'last week: '+cap());ok('ask it for them' in pg.text_content('#shul svg'),'her words are not shown');sh('last_week');v('again');sh('prayer');T.tap('isr');T.tap('fam');ok('my mother and father' in cap(),'asked: '+cap());sh('prayer_asked')
+        T.tap('own');ok(pg.input_value('#pry textarea')=='I ask it for them','her words are gone');pg.fill('#pry textarea','That <b>Noa</b> finds work');sh('prayer_own');pg.click('#pry [data-yes]');till('in my own words');ok('finds' not in cap(),'her words are in the caption')
+        k=pg.evaluate("[localStorage.dawn_prayer,localStorage.dawn_herPrayer]");ok('"fam"' in k[0] and 'isr' not in k[0] and 'finds work' in k[0] and k[1]=='true',f'kept: {k}');T.tap('see')
     till('Shabbat has come in');sh('dusk')
     if who=='m':
         seek('tv');ok('too late to switch the television off' in cap(),'tv: '+cap());has('#tvon','it went off');sh('tv_left');go('bed');T.tap('phone');ok('leave it where it is' in cap(),'phone: '+cap());go('living');seek('shul')
