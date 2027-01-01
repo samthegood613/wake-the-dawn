@@ -18,15 +18,15 @@
    WHAT OTHER FILES USE
      gave('eruv')     tenths given so far to 'food', 'school' or 'eruv', in halves: 0, .5, 1 … 0 when nothing was given
      honour('eruv')   true when that place has had at least one whole tenth, or at least half of a total that is more than a tenth
-     sold('con')      1 if I've given it up: 'con' the console, 'bike' Daniel's bicycle, 'tv' the television, 'guit' the guitar, 'car' my car for the little green one
+     sold('con')      1 if I've given it up: 'con' the console, 'bike' Daniel's bicycle, 'coffee' the coffee machine, 'tv' the television, 'guit' the guitar, 'car' my car for the little green one
      noCoffee()       1 in a month without coffee
-     treat('car')     1 if I've bought it: 'car', 'phone' or 'guit'
+     treat('car')     1 if I've bought it: 'car', 'phone', 'guit' or 'coffee' (the machine on the kitchen counter)
    A chapter shows the flat as it was at that time of the story: what goes on the second payday is still there on Purim. PAYAT says how many paydays have been before a chapter.
    The others of the year come after the first. A new chapter that comes after the wedding adds its line there.
    Kept in dawn_gave_<who>, dawn_sold_<who> and dawn_treat_<who>, by the number of the payday, so playing one again only changes that one */
-const PAYN={pay1:1,pay2:2,pay3:3},PAYAT={pay1:0,pay2:1,fshab:2,honey:2,pay3:2,twins:3,eruv:3,school:3,bank:3},
+const PAYN={pay1:1,pay2:2,pay3:3},PAYAT={pay1:0,tovel:1,pay2:1,fshab:2,honey:2,pay3:2,twins:3,eruv:3,school:3,bank:3},
  /* how many months of giving more each of them pays for */
- PAYS={con:1,guit:1,bike:2,tv:2,car:99},MONTHS_={1:'one month',2:'two months',99:'every month from now on'};
+ PAYS={con:1,guit:1,bike:2,tv:2,coffee:2,car:99},MONTHS_={1:'one month',2:'two months',99:'every month from now on'};
 const gaveAll=()=>S&&S.who&&LS.get('gave_'+S.who,{})||{},gaveSum=q=>q?(q.food||0)+(q.school||0)+(q.eruv||0):0,
  /* how many paydays there have been. An ordinary day at home is today, except in practice, where it is from before all this */
  paidBy=()=>!S?0:S.paid!=null?S.paid:S.yr?(S.yr in PAYAT?PAYAT[S.yr]:1):LS.pr&&!(S.f&&S.f.wan)?0:3,
@@ -39,7 +39,7 @@ function sold(k){return inFlat('sold_',k)}
 function treat(k){return sold(k)?0:inFlat('treat_',k)}
 function noCoffee(){let off=0;const a=gaveAll();for(let p=1;p<=paidBy();p++)if(a[p])off=a[p].cof?1:gaveSum(a[p])<=1?0:off;return off}
 /* for tests/play_payday.py: how things are in a chapter */
-function payLook(yr){const o=S.yr,p=S.paid,t=yr||o;S.yr=t;S.paid=null;const v={food:gave('food'),school:gave('school'),eruv:gave('eruv'),hon:['food','school','eruv'].filter(honour).join(),sold:Object.keys(PAYS).filter(sold).join(),treat:['car','phone','guit'].filter(treat).join(),dry:noCoffee(),car:IMG.car2_s===IMG.car0_s?'green':IMG.car2_s===IMG['car_'+S.who+'_s_new']?'new':'mine'};S.yr=o;S.paid=p;return v}
+function payLook(yr){const o=S.yr,p=S.paid,t=yr||o;S.yr=t;S.paid=null;const v={food:gave('food'),school:gave('school'),eruv:gave('eruv'),hon:['food','school','eruv'].filter(honour).join(),sold:Object.keys(PAYS).filter(sold).join(),treat:['car','phone','guit','coffee'].filter(treat).join(),dry:noCoffee(),car:IMG.car2_s===IMG.car0_s?'green':IMG.car2_s===IMG['car_'+S.who+'_s_new']?'new':'mine'};S.yr=o;S.paid=p;return v}
 
 /* ----- what is new or gone, wherever it's drawn ----- */
 const PDI='stroke="#3a2417" stroke-width="1.400" stroke-linejoin="round" stroke-linecap="round"',
@@ -48,6 +48,14 @@ const PDI='stroke="#3a2417" stroke-width="1.400" stroke-linejoin="round" stroke-
  /* a guitar on its hook, 100cm long, its middle on 0 and its top at 0 */
  guitPd=`<path d="M-5 0h10v4h-10z" fill="#7a4a26" ${PDI}/><path d="M-6 5L-5 22H5L6 5Q0 1 -6 5Z" fill="#6a3f20" ${PDI}/><path d="M-3.500 22H3.500V86H-3.500Z" fill="#8a5a30" ${PDI}/><path d="M0 76C-20 72 -24 90 -18 102C-16 107 -17 110 -22 115C-34 130 -24 152 0 152S34 130 22 115C17 110 16 107 18 102C24 90 20 72 0 76Z" fill="#d99a4e" ${PDI}/><path d="M0 81C-15 78 -19 91 -14 101" fill="none" stroke="#fff3d6" stroke-width="2" opacity=".6"/><circle cy="106" r="8" fill="#4a2c16" ${PDI}/><path d="M-11 131H11v4H-11Z" fill="#4a2c16"/><path d="M-2 8V132M0 8V132M2 8V132" stroke="#f6ead0" stroke-width=".6"/>`,
  noTvPd=(n,x='')=>`<g data-near="1"><image ${x} href="${IMG['notv'+n]}" x="783.300" y="392" width="191.300" height="112"/></g>`,
+ /* the coffee machine: 88 high and 50 wide, its foot at 0,0. on: its screen is lit. jug: its metal milk jug stands on it */
+ machPd=(on,jug=1)=>`<ellipse cy="-1" rx="28" ry="4" fill="#3a2010" opacity=".28"/><path d="M-20 -60H20V-6H-20Z" fill="#8f989e" ${PDI}/><path d="M-14 -54H14V-8H-14Z" fill="#5d666c"/><path d="M-25 -8H25V0H-25Z" fill="#3c4247" ${PDI}/><path d="M-25 -83Q-25 -88 -20 -88H20Q25 -88 25 -83V-54H-25Z" fill="#d3d8db" ${PDI}/><path d="M-19 -83H5V-65H-19Z" fill="${on?'#bfe9f5':'#2b2d36'}" ${PDI}/>${on?'<path d="M-13 -78H-4V-72Q-4 -69 -8.500 -69T-13 -72ZM-4 -76h3v4h-3" fill="none" stroke="#2f5f74" stroke-width="1.600"/>':''}<circle cx="15" cy="-74" r="5" fill="${on?'#6fae6a':'#8f989e'}" ${PDI}/><path d="M-12 -54H-2V-48H-12Z" fill="#3c4247" ${PDI}/>${jug?`<g transform="translate(15 -8) scale(.24)">${jugPd}</g>`:''}`,
+ /* its milk jug: 100 high */
+ jugPd=`<path d="M26 -78Q58 -84 54 -48Q50 -22 28 -24" fill="none" stroke="#3a2417" stroke-width="12"/><path d="M26 -78Q58 -84 54 -48Q50 -22 28 -24" fill="none" stroke="#b9c0c4" stroke-width="6"/><path d="M-44 -96L-26 -100H28L26 -60Q40 -40 36 -8Q34 0 24 0H-26Q-36 0 -38 -8Q-42 -40 -28 -62Z" fill="#c9ced2" stroke="#3a2417" stroke-width="5" stroke-linejoin="round"/><path d="M-18 -84V-62Q-28 -40 -24 -14" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/>`,
+ MACHAT=[723,476],machIn=(x=MACHAT[0],y=MACHAT[1],on=0,jug=1)=>`<g transform="translate(${x} ${y}) scale(${tallAt('kit','coffee_mach',x,y)/88})">${machPd(on,jug)}</g>`,
+ /* what goes over the painting of my kitchen. The screen is lit on a weekday in the flat */
+ kitPd=(n='')=>S&&S.who&&treat('coffee')?`<g${n?' style="filter:brightness(.62) saturate(.8)"':''}>${machIn(...MACHAT,S.yr||noCoffee()?0:1)}</g>`:'',
+ homeKit=()=>treat('coffee')?`<svg aria-hidden="true" width="${px(1200)}" height="${px(800)}" viewBox="0 0 1200 800" style="position:absolute;left:${px(2533)};top:0;pointer-events:none">${kitPd()}</svg>`:'',
  /* what goes over the painting of my living room */
  flatPd=(n='')=>{if(!S||!S.who)return'';const d=n?' style="filter:brightness(.62) saturate(.8)"':'';return(sold('tv')?noTvPd(n?'_n':''):'')+(sold('con')?'':`<g transform="translate(985 506)"${d}>${conPd}</g>`)+(treat('guit')?`<g transform="translate(524 292)"${d}>${guitPd}</g>`:'')},
  /* the same in the flat that I walk about in */
@@ -90,10 +98,51 @@ const PW=900,PH1=1180,rand=n=>'R'+String(n).replace(/(\d)(?=(\d{3})+$)/g,'$1 '),
  trolPd='<path d="M-150 -150H-110L-76 20H120L160 -110H-100" fill="none" stroke="#3a2417" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/><path d="M-98 -106H156L120 12H-76Z" fill="#dfe5e6" stroke="#3a2417" stroke-width="6"/><path d="M-60 -106Q-50 -170 0 -160Q20 -176 40 -106Z" fill="#c98a4b" stroke="#3a2417" stroke-width="6"/><path d="M50 -106V-176H100V-106Z" fill="#7da24a" stroke="#3a2417" stroke-width="6"/><circle cx="-50" cy="56" r="17" fill="#3a2417"/><circle cx="96" cy="56" r="17" fill="#3a2417"/>',
  tablePd='<g stroke="#3a2417" stroke-width="4" stroke-linejoin="round"><path d="M-88 -46H88V-30H-88Z" fill="#c98a4b"/><path d="M-76 -30H-62V34H-76ZM62 -30H76V34H62Z" fill="#a9683a"/><path d="M-140 -70H-128V34H-140ZM-140 -14H-96V34H-106V0H-128" fill="#b98957"/><path d="M140 -70H128V34H140ZM140 -14H96V34H106V0H128" fill="#b98957"/></g>';
 
+/* ----- the machine in the morning. My cup goes under it, I press, and it pours. Black before davening, as from the kettle (breakfasts.js). Without coffee it's switched off ----- */
+async function machine(){const f=F();if(busy)return;if(noCoffee())return cap('It’s switched off. No coffee this month.','There’s cold water.');if(f.cof===1||f.cof===2)return atTable(['coffee']);if(f.cof===3)return cap('I’ve had my coffee.');
+ if(!f.modeh)return nudge('I’d like to say '+MA()+' first.');if(!clean())return needWash('have some coffee');
+ if(!f.mach){f.mach=1;A.clink();objects();hots();save();return cap('My cup’s under it. Now I press the button.')}
+ busy=true;cap('');pourNoise();await wait(1700);f.cof=1;objects();hots();save();busy=false}
+function pourNoise(){A.click();A.noise(160,1.5,.05,.05,.8,'lowpass',300);for(let i=0;i<5;i++)A.noise(900+i*120,.3,.05,.3+i*.26,.8,'lowpass',1400)}
+/* the cup that stands under it in the flat */
+const machCup=()=>{const f=F(),w=27,h=w*271/226,x=2533+MACHAT[0]-6,y=MACHAT[1]-7;return f.mach&&(f.cof||0)<3?im('tea_cup'+(f.cof?f.cof+2:0),x-w/2,y-h*.91,w,h)+(f.cof?steam(x,y-h*.62):''):''};
+HS.push({id:'mach',x:3228,y:386,w:44,h:92,sx:3190,n:'The coffee machine',get q(){return F().cof?0:1},if:()=>up()&&treat('coffee'),go:machine});
+
+/* ----- it arrives. Kashrut 31:10 (https://ph.yhb.org.il/17-31-10/): "בכלי חשמל עדינים, כדוגמת כלים שיש בהם צג אלקטרוני, יש חשש סביר שיתקלקלו בעקבות הטבילה … הרוצה להקל על סמך דעות אלו
+   רשאי … כאשר אפשר נכון לחשוש לדעתם ולטבול את הכלים בלא ברכה", and of a part that touches food, is metal and comes off: "יש להטבילו לבדו בברכה". He says that of a blender's blades and a mixer's
+   beaters. That a milk jug is the same is our own step, and it's on the list for Sam ----- */
+async function machineComes(N,gone,next,me9,K){let st=0,q;const KB=deepBox([440,250,440,530],800),CRT=(x,y,o)=>`<ellipse cx="${x}" cy="${y-2}" rx="76" ry="8" fill="#2a1408" opacity=".3"/>${o===1?`<g transform="translate(${x} ${y-44}) scale(${tallAt('kit','coffee_mach',x,y,1)/88})">${machPd(0)}</g>`:''}<path d="M${x-66} ${y-104}H${x+66}L${x+62} ${y}H${x-62}Z" fill="#c99a68" ${INK7s}/>${o?`<path d="M${x-66} ${y-104}l-34 26l8 12l28 -20M${x+66} ${y-104}l34 26l-8 12l-28 -20" fill="#d9ae7c" ${INK7s}/>`:`<path d="M${x-72} ${y-112}H${x+72}V${y-90}H${x-72}Z" fill="#d9ae7c" ${INK7s}/><path d="M${x} ${y-112}V${y}" stroke="#b98957" stroke-width="12" opacity=".7"/>`}`;
+ S.t=1020;await next();if(gone())return;
+ await byHand({W:1200,H:800,bg:'#cbaa84',box:KB,say:'The coffee machine has come.',back:()=>roomPic('kit','')+me9('kit',500)+(st===2?machIn():'')+(st?CRT(700,770,st):''),
+  things:()=>st===2?[]:st?[{k:'mach',x:640,y:560,w:120,h:130,name:'The coffee machine'}]:[{k:'box',x:624,y:652,w:152,h:124,name:'The box',art:CRT(700,770,0),tap:ui=>{st=1;A.cloth();ui.say('It goes on the counter, next to the kettle.');ui.draw()}}],
+  places:()=>({counter:[680,380,86,100,'On the counter']}),drop:(k,p,ui)=>{st=2;A.clink();ui.busy=1;ui.say('There.');ui.wait(1100).then(()=>ui.done());return true}});if(gone())return;S.paid=N;
+ /* which of it goes to the mikveh? First the book, and then I do it */
+ const big=(x,y,z,jug)=>`<g transform="translate(${x} ${y}) scale(${z})">${machPd(0,jug)}</g>`,tab=(x='')=>`<rect x="-3000" y="-3000" width="7000" height="3560" fill="#efe2cc"/><path d="M-3000 560H4000V5000H-3000Z" fill="#c69560"/><path d="M-3000 560H4000" stroke="#7a4a26" stroke-width="6"/>${x}`,jugAt=(x,y,z=1.6)=>`<ellipse cx="${x}" cy="${y-2}" rx="${44*z}" ry="${6*z}" fill="#3a2010" opacity=".28"/><g transform="translate(${x} ${y}) scale(${z})">${jugPd}</g>`,BX=[20,120,860,900];
+ await byHand({W:900,H:1100,bg:'#c69560',box:BX,say:'It has a screen, and a metal milk jug that comes off.',sub:'Does a new machine go to the mikveh? I look it up.',back:()=>tab(big(300,700,4.6,0)+jugAt(600,740)),things:()=>[{k:'book',x:300,y:800,w:300,h:180,name:'The book about dishes',art:`<path d="M312 830H588V960H312Z" fill="#4b7c86" ${INK7s}/><path d="M312 830V960M330 830V960" stroke="#33565e" stroke-width="5"/><path d="M360 860H560V908H360Z" fill="#fff6e2" ${INK7s}/><text x="460" y="894" text-anchor="middle" font-size="28" font-weight="700" fill="#2a1c22">New dishes</text>`,tap:ui=>{A.page();ui.done()}}]});if(gone())return;
+ await pages7('#4b7c86',[{b:'Peninei Halacha, Kashrut 31:10',h:'Something electric',t:'<p>Water from the mikveh may well spoil an electric thing that has a <b>screen</b>.</p><p>There are opinions that electric things don’t need the mikveh, and whoever relies on them may. Others say they do, and where it can be done it’s right to do it, without a bracha.</p><p>A <b>metal part that touches the food and comes off</b> goes in by itself, with a bracha.</p>'}],'Close the book');if(gone())return;
+ {const at={};await byHand({W:900,H:1100,bg:'#c69560',box:BX,say:'What goes to the mikveh, and what stays dry?',back:()=>tab(`<path d="M40 800H430V1000H40Z" fill="#e2b3a0" ${INK7s}/><text x="235" y="985" text-anchor="middle" font-size="31" font-weight="700" fill="#2a1c22">Stays dry</text>`+(at.mach?big(235,945,2.6,0):'')),
+   things:()=>[at.mach?0:{k:'mach',x:180,y:290,w:240,h:420,name:'The machine',dot:0,art:big(300,700,4.6,0)},at.jug?0:{k:'jug',x:520,y:570,w:190,h:180,name:'The milk jug',dot:0,art:jugAt(600,740)}],front:()=>`<g pointer-events="none">${toteBag(665,1010,at.jug?'':'')}</g>`,
+   places:()=>({dry:[40,760,390,240,'It stays dry',1],bag:[510,790,310,230,'My bag, for the mikveh',1]}),
+   drop:(k,p,ui)=>{if(k==='mach'&&p==='bag'){helped(K);ui.say('It has a screen, and the water would probably spoil it. There are opinions that it doesn’t need the mikveh, and I may rely on them.','Peninei Halacha, Kashrut 31:10',1);return false}if(k==='jug'&&p==='dry'){helped(K);ui.say('The jug is metal, it holds the milk, and it comes off. It goes in by itself.','Peninei Halacha, Kashrut 31:10',1);return false}
+    at[k]=1;A.cloth();if(at.mach&&at.jug){ui.busy=1;ui.say('The machine stays dry, and the jug comes with me.');ui.wait(1700).then(()=>ui.done())}else ui.say(k==='jug'?'The jug goes in by itself, with a bracha.':'The machine stays dry.','Peninei Halacha, Kashrut 31:10');return true}});if(gone())return}
+ /* the kelim mikveh, for one small thing */
+ {let at=0;const zj=y=>tallAt('mikveh','milk_jug',420,y,1)/100,pool=()=>`<rect x="-2400" y="-900" width="5600" height="5000" fill="#cdb48a"/>${pic('mikveh',0,0,800,1422)}${[1384,1670].map(z=>pic('mikveh_floor',0,z,...META.mikveh_floor)).join('')}`,hnd=o=>{const w=120,f=(n,x,r)=>`<g transform="translate(${x} ${1078+o*10}) rotate(${r})">${pic(n,-w/2,-w*META[n][1]/META[n][0]*.3,w,w*META[n][1]/META[n][0])}</g>`;return f('hL',o?300:352,o?-20:24)+f('hR',o?540:488,o?20:-24)},MB=[190,880,460,560];
+  A.door();S.t=1050;await next(()=>{easel(800,1900,400,pool()+jugAt(420,1390,zj(1390)));Z=[420,1180,520];shulFit()});if(gone())return;await sayIt('tevilah1');if(gone())return;
+  await byHand({W:800,H:1900,bg:'#cdb48a',box:MB,say:'All of it goes under at once.',back:()=>pool()+(at?`<g transform="translate(420 1120) scale(${zj(1390)})">${jugPd}</g><ellipse cx="420" cy="1085" rx="120" ry="70" fill="#7fbccb" opacity=".42"/>${[1,1.5].map(r=>`<ellipse cx="420" cy="1085" rx="${90*r}" ry="${48*r}" fill="none" stroke="#f2fbfc" stroke-width="4" opacity=".7"/>`).join('')}`:''),
+   things:()=>at?[{k:'hands',x:290,y:1010,w:260,h:190,name:'My hands. I open them',dot:at<2?1:0,art:hnd(at>1?1:0),tap:ui=>{if(at>1)return;at=2;A.water();ui.busy=1;ui.draw();ui.say('I let go for a moment, and the water touched every part of it.','Peninei Halacha, Kashrut 31:4');ui.wait(2300).then(()=>ui.done())}}]:[{k:'jug',x:350,y:1290,w:140,h:120,name:'The milk jug',art:jugAt(420,1390,zj(1390))}],
+   places:()=>({water:[260,960,330,250,'Into the water']}),drop:(k,p,ui)=>{at=1;A.plunge?A.plunge():A.water();ui.say('It’s under, and my fingers are covering a part of it. I open my hands.');return true}});if(gone())return}
+ /* and in the morning */
+ {let c9=0;S.t=400;await next();if(gone())return;const cup=()=>c9?`<g transform="translate(0 0)">${thingAt('kit',c9>2?'tea_cup3':'tea_cup0',MACHAT[0]-7,MACHAT[1]-6)}</g>`:'';
+  await byHand({W:1200,H:800,bg:'#cbaa84',box:[600,330,230,200],say:'In the morning, before shul.',back:()=>roomPic('kit','')+machIn(...MACHAT,1)+(c9?cup():''),
+   things:()=>c9>1?[]:c9?[{k:'press',x:712,y:386,w:46,h:40,name:'The button',tap:ui=>{c9=2;ui.busy=1;pourNoise();ui.say('');ui.draw();ui.wait(1700).then(()=>{c9=3;ui.draw();ui.say('Coffee, black.');ui.wait(1200).then(()=>ui.done())})}}]:[{k:'cup',x:624,y:426,w:50,h:54,name:'My cup',art:thingAt('kit','tea_cup0',649,476)}],
+   places:()=>({under:[690,420,50,58,'Under the machine']}),drop:(k,p,ui)=>{c9=1;A.clink();ui.say('Now I press the button.');return true}});if(gone())return;
+  await sayIt('shehakol');if(gone())return;sipIt();easel(1200,800,600,roomPic('kit','')+me9('kit',500));Z=[640,500,480];shulFit();await okay('I may drink coffee before davening.','Peninei Halacha, Tefillah 12:7');if(gone())return}}
+
 /* ----- what may leave home. z: where it is in the painting of my living room. ph: how close my phone is when I photograph it. say: what I tell the buyer */
 const SELL={con:{n:'The games console',it:'the console',z:[948,430,70,86],ph:[890,402,190,140],say:'One of the controllers sticks.',pal:'All right. We hardly switch it on.'},
  tv:{n:'The television',it:'the television',z:[790,390,156,100],ph:[755,345,260,191],say:'The back of the remote is missing.',pal:'All right. Then it’s books in the evening.'},
  guit:{n:'The guitar',it:'the guitar',z:[490,290,68,160],ph:[406,270,240,200],say:'There’s a scratch on the back.',pal:'All right. It’s been on its hook for months.'},
+ coffee:{n:'The coffee machine',it:'the coffee machine',z:[696,384,54,96],ph:[640,372,166,122],say:'It drips a little after it pours.',pal:'All right. We have a kettle.'},
  bike:{n:'My bicycle',it:'the bicycle',ph:[632,660,300,210],say:'The back brake squeaks.'}},
  STRP=()=>`<path d="M-2000 890H3200V2600H-2000Z" fill="#98928e"/><image href="${IMG.street}" width="1190" height="898"/>`;
 
@@ -114,7 +163,7 @@ function payday(a){const my=++run,gone=()=>my!==run;(async()=>{const K=S.yr,N=PA
  if(!us){const got={},env=(k,x,y)=>got[k]?`<g transform="translate(${x} ${y}) scale(.2)">${envPd(0,0,'',0,1)}</g>`:'';
   await next();if(gone())return;
   for(let c='My salary has come in.',s='There are messages on my phone, and someone’s at the door.';;){
-   q=await byHand({W:1200,H:800,bg:'#b99874',box:deepBox([got.school&&got.eruv?376:545,250,600,530],800),say:c,sub:s,back:()=>room(me(900)+env('food',500,490)+env('school',560,498)+env('eruv',690,490)),
+   q=await byHand({W:1200,H:800,bg:'#b99874',box:deepBox([got.school&&got.eruv?376:545,250,600,530],800),say:c,sub:s,back:()=>room(me(840)+env('food',500,490)+env('school',560,498)+env('eruv',690,490)),
     things:()=>[got.school?0:{k:'phone',x:590,y:440,w:84,h:70,name:'My phone',art:thingAt('living','phone',632,504),tap:ui=>ui.done('phone')},got.eruv?0:{k:'door',x:1020,y:250,w:120,h:330,name:'The front door',tap:ui=>ui.done('door')},
      got.school&&got.eruv?{k:'book',x:382,y:200,w:106,h:230,name:'The bookshelf',tap:ui=>ui.done('book')}:0]});if(gone())return;
    A.tick();
@@ -196,27 +245,27 @@ function payday(a){const my=++run,gone=()=>my!==run;(async()=>{const K=S.yr,N=PA
 
  /* ================= 4. less than a tenth: there's half a pile to spend ================= */
  if(T<1){await makeNew();if(gone())return;
-  const C=[['car','This year’s model','a month'],['phone','A new phone',''],['guit','A guitar','']].filter(([k])=>!(LS.get('treat_'+S.who,{})[k])&&!(k==='car'&&LS.get('sold_'+S.who,{}).car)),pc={car:(x,y)=>pic(`car_${S.who}_s_new`,x-150,y-78,300,157),phone:(x,y)=>`<g data-near="1">${pic('phone_new',x-100,y-74,200,148)}</g>`,guit:(x,y)=>`<g transform="translate(${x-118} ${y-8}) rotate(-90) scale(1.5)">${guitPd}</g>`},at=i=>[i%2?646:242,i<2?225:620];
+  const C=[['car','This year’s model','a month'],['phone','A new phone',''],['guit','A guitar',''],['coffee','A coffee machine','']].filter(([k])=>!(LS.get('treat_'+S.who,{})[k])&&!(k==='car'&&LS.get('sold_'+S.who,{}).car)),pc={car:(x,y)=>pic(`car_${S.who}_s_new`,x-150,y-78,300,157),phone:(x,y)=>`<g data-near="1">${pic('phone_new',x-100,y-74,200,148)}</g>`,guit:(x,y)=>`<g transform="translate(${x-118} ${y-8}) rotate(-90) scale(1.5)">${guitPd}</g>`,coffee:(x,y)=>`<g transform="translate(${x} ${y+92}) scale(2.3)">${machPd(1)}</g>`},at=i=>[i%2?646:242,i<2?202:568];
   if(C.length){await next();if(gone())return;
    q=await table({say:`${rand(H)} to spend, and a catalogue.`,sub:'I can put the money on a picture.',
-    back:()=>`<path d="M52 42H862V850H52Z" fill="#3a2010" opacity=".25"/><path d="M40 30H848V838H40Z" fill="#fffdf6" ${INK7s}/><path d="M444 30V838" stroke="#d8ccb2" stroke-width="5"/>`+C.map(([k,n,z],i)=>{const[x,y]=at(i);return`<rect x="${x-184}" y="${y-165}" width="368" height="375" rx="14" fill="${['#e6eef4','#f4ead6','#e9f0e0'][i]}"/>${pc[k](x,y-10)}<text x="${x}" y="${y+134}" text-anchor="middle" font-size="34" font-weight="700" fill="#2a1c22">${n}</text><text x="${x}" y="${y+178}" text-anchor="middle" font-size="31" fill="#5a4636">${rand(H)}${z?' '+z:''}</text>`}).join(''),
-    things:()=>[{k:'cash',x:576,y:600,w:140,h:150,name:`Half a pile, ${rand(H)}`,dot:0,art:pilePd(646,672,.5,rand(H),1.4)}],
-    places:()=>Object.fromEntries(C.map(([k,n],i)=>[k,[at(i)[0]-184,at(i)[1]-165,368,375,n]])),drop:(k,p,ui)=>{A.good(2);ui.done(p);return true},bar:()=>['Close the catalogue',ui=>ui.done('none')]});if(gone())return;
-   if(q!=='none'){LS.set('treat_'+S.who,{...LS.get('treat_'+S.who,{}),[q]:N});S.paid=N;
-    did.push({car:`${I} drive a newer car.`,phone:'I have a new phone.',guit:'There’s a guitar on the wall.'}[q]);await next();if(gone())return;
-    if(q==='car'){S.t=620;await street({box:deepBox([150,390,700,460],898),say:'It’s delivered in the morning.',back:()=>whoAt('street',S.who+'_stand',265,842)+(us?whoAt('street',(W?'m':'w')+'_stand',195,842):''),things:()=>[{k:'car',x:345,y:640,w:430,h:210,name:'The new car',art:thingAt('street',`car_${S.who}_s_new`,560,853),tap:ui=>{A.tone(440,.18,.07,0,'square');A.tone(554,.18,.07,0,'square');ui.busy=1;ui.say('The hooter works.');ui.wait(1400).then(()=>ui.done())}}]})}
+    back:()=>`<path d="M52 32H862V782H52Z" fill="#3a2010" opacity=".25"/><path d="M40 20H848V770H40Z" fill="#fffdf6" ${INK7s}/><path d="M444 20V770" stroke="#d8ccb2" stroke-width="5"/>`+C.map(([k,n,z],i)=>{const[x,y]=at(i);return`<rect x="${x-184}" y="${y-165}" width="368" height="355" rx="14" fill="${['#e6eef4','#f4ead6','#e9f0e0','#f3e3dc'][i]}"/>${pc[k](x,y-10)}<text x="${x}" y="${y+128}" text-anchor="middle" font-size="34" font-weight="700" fill="#2a1c22">${n}</text><text x="${x}" y="${y+168}" text-anchor="middle" font-size="31" fill="#5a4636">${rand(H)}${z?' '+z:''}</text>`}).join(''),
+    things:()=>[{k:'cash',x:374,y:800,w:140,h:144,name:`Half a pile, ${rand(H)}`,dot:0,art:pilePd(444,868,.5,rand(H),1.3)}],
+    places:()=>Object.fromEntries(C.map(([k,n],i)=>[k,[at(i)[0]-184,at(i)[1]-165,368,355,n]])),drop:(k,p,ui)=>{A.good(2);ui.done(p);return true},bar:()=>['Close the catalogue',ui=>ui.done('none')]});if(gone())return;
+   if(q!=='none'){LS.set('treat_'+S.who,{...LS.get('treat_'+S.who,{}),[q]:N});if(q!=='coffee')S.paid=N;
+    did.push({car:`${I} drive a newer car.`,phone:'I have a new phone.',guit:'There’s a guitar on the wall.',coffee:`There’s a coffee machine in ${us?'our':'my'} kitchen, and its jug went to the mikveh.`}[q]);await next();if(gone())return;
+    if(q==='coffee')await machineComes(N,gone,next,me9,K);else if(q==='car'){S.t=620;await street({box:deepBox([150,390,700,460],898),say:'It’s delivered in the morning.',back:()=>whoAt('street',S.who+'_stand',265,842)+(us?whoAt('street',(W?'m':'w')+'_stand',195,842):''),things:()=>[{k:'car',x:345,y:640,w:430,h:210,name:'The new car',art:thingAt('street',`car_${S.who}_s_new`,560,853),tap:ui=>{A.tone(440,.18,.07,0,'square');A.tone(554,.18,.07,0,'square');ui.busy=1;ui.say('The hooter works.');ui.wait(1400).then(()=>ui.done())}}]})}
     else if(q==='phone')await table({say:'I switch it on.',things:()=>[{k:'phone',x:225,y:240,w:450,h:350,name:'My new phone',art:prop7('phone',450,570,450),tap:ui=>{A.tone(1175,.16,.07);A.tone(1568,.2,.06,.12);ui.busy=1;ui.say('My messages are on it already.');ui.wait(1400).then(()=>ui.done())}}]});
     else await byHand({W:1200,H:800,bg:'#b99874',box:deepBox([400,250,400,510],800),say:'It has a hook of its own.',back:()=>room(me(690)),things:()=>[{k:'guit',x:480,y:285,w:90,h:170,name:'The guitar',tap:ui=>{[196,247,294,392].forEach((f,i)=>A.tone(f,.9,.06,i*.09,'triangle'));ui.busy=1;ui.say('It needs tuning.');ui.wait(1700).then(()=>ui.done())}}]});
     if(gone())return}}}
 
  /* ================= 5. more than a tenth: something has to go, unless what went before still pays for it ================= */
- if(T>1&&!pay){const give=k=>{LS.set('sold_'+S.who,{...LS.get('sold_'+S.who,{}),[k]:N});S.paid=N},has=k=>k==='bike'?!W&&!sold('bike'):k==='guit'?treat('guit'):!sold(k),none=noCoffee(),
+ if(T>1&&!pay){const give=k=>{LS.set('sold_'+S.who,{...LS.get('sold_'+S.who,{}),[k]:N});S.paid=N},has=k=>k==='bike'?!W&&!sold('bike'):k==='guit'||k==='coffee'?treat(k):!sold(k),none=noCoffee(),
    card=(k,x,y,a,b,art)=>({k,x,y,w:390,h:330,name:`${a}: ${b}`,dot:0,art:`<path d="M${x+8} ${y+330}h390v9h-390z" fill="#3a2010" opacity=".25"/><rect x="${x}" y="${y}" width="390" height="330" rx="14" fill="#fffdf6" ${INK7s}/>${art(x+195,y+205)}<text x="${x+195}" y="${y+258}" text-anchor="middle" font-size="31" font-weight="700" fill="#2a1c22">${a}</text><text x="${x+195}" y="${y+300}" text-anchor="middle" font-size="28" fill="#5a4636">${b}</text>`});
   const mine9=treat('car')&&IMG[`car_${S.who}_s_new`]?`car_${S.who}_s_new`:`car_${S.who}_s`,edge=(n,x,l)=>thingAt('street',n,x+(l?-1:1)*tallAt('street',n,x,853)*META[n][0]/META[n][1]/2,853);let gave1='';
   while(!gave1){await next();if(gone())return;
    q=await table({say:`${rand((T-1)*P)} more than ${i1} budgeted for. What goes?`,sub:'',
     things:()=>[card('cup',45,40,none?'Coffee again':'My coffee','pays for one month',(x,y)=>`<g transform="translate(${x} ${y}) scale(1.2)">${cupPd()}</g>`),card('sell',465,40,'Something from home','one month, or two',(x,y)=>`<g data-near="1">${pic('phone',x-115,y-170,230,170)}</g>`),
-     card('car',255,410,'My car','pays for every month',(x,y)=>`<g data-near="1">${pic('car2_s',x-165,y-172,330,173)}</g>`)].filter(c=>c.k!=='car'||has('car')).map(c=>({...c,tap:ui=>{A.tick();ui.done(c.k)}}))});if(gone())return;
+     treat('coffee')?card('mach',465,410,'The coffee machine','pays for two months',(x,y)=>`<g transform="translate(${x} ${y+4}) scale(1.9)">${machPd(0)}</g>`):0,card('car',treat('coffee')?45:255,410,'My car','pays for every month',(x,y)=>`<g data-near="1">${pic('car2_s',x-165,y-172,330,173)}</g>`)].filter(c=>c&&(c.k!=='car'||has('car'))).map(c=>({...c,tap:ui=>{A.tick();ui.done(c.k)}}))});if(gone())return;
 
    /* ----- coffee. There's only cold water until a month at a tenth ----- */
    if(q==='cup'){gave1='cup';keep({cof:1});S.paid=N;S.t=395;did.push(`${none?'Another':'A'} month without coffee.`);await next();if(gone())return;let st=0;const fill=()=>st?'gl1':'gl0';
@@ -235,9 +284,9 @@ function payday(a){const my=++run,gone=()=>my!==run;(async()=>{const K=S.yr,N=PA
     gave1='car';give('car');did.push(`${I} drive the little green car now.`);break}
 
    /* ----- one thing from home. I walk round with my phone and photograph it ----- */
-   let o='',c=`What can ${i1} do without?`;A.tick();await next();if(gone())return;
+   let o='',c=`What can ${i1} do without?`,first=q;A.tick();await next();if(gone())return;
    while(!o){
-    q=await byHand({W:1200,H:800,bg:'#b99874',box:deepBox([466,270,690,500],800,1),say:c,sub:'',back:()=>room(thingAt('living','sh_candles0',514,500)+thingAt('living','o_siddur',692,508)+(us?thingAt('living','sh_kcup',608,510):!W?thingAt('living','o_tefillin',608,512):'')),
+    if(first==='mach')q='coffee';else q=await byHand({W:1200,H:800,bg:'#b99874',box:deepBox([466,270,690,500],800,1),say:c,sub:'',back:()=>room(thingAt('living','sh_candles0',514,500)+thingAt('living','o_siddur',692,508)+(us?thingAt('living','sh_kcup',608,510):!W?thingAt('living','o_tefillin',608,512):'')),
      things:()=>{const no=(k,x,y,w,h,name,why)=>({k,x,y,w,h,name,tap:ui=>{helped(K);ui.say(why,'',1)}});return[
       no('cand',480,416,68,88,'The Shabbat candlesticks',W?'They were my grandmother’s, and I light them every Friday.':us?'They were Rachel’s grandmother’s. They aren’t mine to sell.':'I light them every Friday. I don’t give up one mitzvah for another.'),
       no('sid',656,446,70,66,'My siddur','I daven from it every day.'),us?no('kcup',574,450,68,64,'The Kiddush cup','It was a wedding present, and we use it every Shabbat.'):!W?no('tef',574,450,68,64,'My tefillin','I put them on every weekday. I don’t give up one mitzvah for another.'):0,
@@ -247,23 +296,23 @@ function payday(a){const my=++run,gone=()=>my!==run;(async()=>{const K=S.yr,N=PA
     if(q==='back')break;let k=q;
     if(q==='out'){A.door();await next();if(gone())return;q=await street({say:'My bicycle stands outside.',things:()=>[{k:'bike',x:672,y:696,w:220,h:140,name:'My bicycle',art:thingAt('street','bike',782,834),tap:ui=>{A.tick();ui.done('bike')}}],bar:()=>['Back inside',ui=>ui.done('in')]});if(gone())return;if(q==='in'){A.door();await next();if(gone())return;continue}k=q}
     /* the photo */
-    const v=SELL[k],bk=k==='bike',[x,y,w,h]=v.ph,f=Math.min(w,h)*.16,sw=w/46,cy=y+h+w*.13;
-    q=await byHand({W:bk?1190:1200,H:bk?898:800,bg:'#17181f',box:[x-w*.05,y-w*.05,w*1.1,h+w*.34],say:us?`${pal}: “${v.pal}”`:`${v.n}, for a photo.`,sub:`It pays for ${MONTHS_[PAYS[k]]} of giving more.`,back:()=>bk?STRP()+thingAt('street','bike',782,834):room(),
+    const v=SELL[k],bk=k==='bike',kt=k==='coffee',[x,y,w,h]=v.ph,f=Math.min(w,h)*.16,sw=w/46,cy=y+h+w*.13;
+    q=await byHand({W:bk?1190:1200,H:bk?898:800,bg:'#17181f',box:[x-w*.05,y-w*.05,w*1.1,h+w*.34],say:us?`${pal}: “${v.pal}”`:`${v.n}, for a photo.`,sub:`It pays for ${MONTHS_[PAYS[k]]} of giving more.`,back:()=>bk?STRP()+thingAt('street','bike',782,834):kt?roomPic('kit',''):room(),
      front:()=>`<g pointer-events="none"><path fill-rule="evenodd" d="M-3000 -3000H5000V5000H-3000ZM${x} ${y}V${y+h}H${x+w}V${y}Z" fill="#17181f"/><path d="M${x} ${y+f}V${y}H${x+f}M${x+w-f} ${y}H${x+w}V${y+f}M${x+w} ${y+h-f}V${y+h}H${x+w-f}M${x+f} ${y+h}H${x}V${y+h-f}" fill="none" stroke="#fff" stroke-width="${sw}"/><circle cx="${x+w/2}" cy="${cy}" r="${w*.085}" fill="#fff"/><circle cx="${x+w/2}" cy="${cy}" r="${w*.07}" fill="none" stroke="#17181f" stroke-width="${sw*.5}"/><rect id="flPd" x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" opacity="0"/></g>`,
      things:()=>[{k:'shut',x:x+w/2-w*.12,y:cy-w*.12,w:w*.24,h:w*.24,name:'Take the photo',dot:0,tap:ui=>{ui.busy=1;A.click();const e=$('#flPd');if(e&&e.animate)e.animate([{opacity:1},{opacity:0}],450);ui.wait(900).then(()=>ui.done('yes'))}}],bar:()=>['Leave it here',ui=>ui.done('no')]});if(gone())return;
-    if(q==='yes')o=k;else if(bk){A.door();await next();if(gone())return}}
+    if(q==='yes')o=k;else if(kt)break;else if(bk){A.door();await next();if(gone())return}}
    if(!o)continue;
-   const v=SELL[o],bk=o==='bike',bx=bk?[560,842]:[o==='guit'?600:750,750];
+   const v=SELL[o],bk=o==='bike',kt=o==='coffee',bx=bk?[560,842]:[kt?590:o==='guit'?600:750,750];
    cap('');await chatWith(BUY[0],BUY[2],`I saw your photo. Is ${v.it} still for sale?`,[{th:v.say+' What shall I say?',o:[['Yes, and there’s nothing wrong with it',0,v.say+' I say so before anything is decided.'],[`Yes, it is. ${v.say}`,'That’s all right, I can live with that. I’ll fetch it at six.']]}],'See you at six');if(gone())return;
    /* fetched, and its place is empty from now on */
    S.t=1080;await next();if(gone())return;let took=0;
-   const held=()=>o==='con'?`<g transform="translate(${bx[0]} ${bx[1]-165}) scale(1.6)">${conPd}</g>`:o==='guit'?`<g transform="translate(${bx[0]-52} ${bx[1]-330}) scale(1.95)">${guitPd}</g>`:o==='tv'?`<path d="M${bx[0]-150} ${bx[1]-325}h300v176h-300z" fill="#2c2a28" ${INK7s}/><path d="M${bx[0]-141} ${bx[1]-316}h282v158h-282z" fill="#3f3b37"/><path d="M${bx[0]-141} ${bx[1]-316}h150l-100 158h-50z" fill="#fff" opacity=".09"/>`:'';
-   await byHand({W:bk?1190:1200,H:bk?898:800,bg:bk?'#98928e':'#b99874',box:bk?deepBox([380,430,560,420],898):deepBox(o==='guit'?[440,250,420,530]:[540,250,520,530],800),say:`${BUY[0]} is here for ${v.it}.`,back:()=>bk?STRP():room(),
+   const held=()=>kt?`<g transform="translate(${bx[0]} ${bx[1]-130}) scale(1.35)">${machPd(0)}</g>`:o==='con'?`<g transform="translate(${bx[0]} ${bx[1]-165}) scale(1.6)">${conPd}</g>`:o==='guit'?`<g transform="translate(${bx[0]-52} ${bx[1]-330}) scale(1.95)">${guitPd}</g>`:o==='tv'?`<path d="M${bx[0]-150} ${bx[1]-325}h300v176h-300z" fill="#2c2a28" ${INK7s}/><path d="M${bx[0]-141} ${bx[1]-316}h282v158h-282z" fill="#3f3b37"/><path d="M${bx[0]-141} ${bx[1]-316}h150l-100 158h-50z" fill="#fff" opacity=".09"/>`:'';
+   await byHand({W:bk?1190:1200,H:bk?898:800,bg:bk?'#98928e':'#b99874',box:bk?deepBox([380,430,560,420],898):deepBox(kt?[430,250,440,530]:o==='guit'?[440,250,420,530]:[540,250,520,530],800),say:`${BUY[0]} is here for ${v.it}.`,back:()=>bk?STRP():kt?roomPic('kit',''):room(),
     things:()=>took?[]:[{k:o,x:bk?672:v.z[0],y:bk?690:v.z[1],w:bk?220:v.z[2],h:bk?150:v.z[3],name:v.n,art:bk?thingAt('street','bike',782,834):''}],places:()=>({buyer:[bx[0]-70,bx[1]-(bk?250:410),140,bk?250:410,BUY[0],1]}),
-    front:()=>`<g pointer-events="none">${whoAt(bk?'street':'living',BUY[1],...bx)}${took?bk?thingAt('street','bike',bx[0]+95,bx[1]+2):held():''}</g>`,
+    front:()=>`<g pointer-events="none">${whoAt(bk?'street':kt?'kit':'living',BUY[1],...bx)}${took?bk?thingAt('street','bike',bx[0]+95,bx[1]+2):held():''}</g>`,
     drop:(k,p,ui)=>{took=1;give(o);A.cloth();A.good(2);ui.busy=1;ui.say(`${BUY[0]}: “Thank you. Here’s the money.”`);ui.wait(2300).then(()=>ui.done());return true}});if(gone())return;
    give(o);gave1=o;did.push(`${BUY[0]} bought ${v.it}.`);A.door();await next();if(gone())return;
-   if(bk){easel(1190,898,600,STRP()+edge(mine9,300));Z=[620,690,600];shulFit()}else{easel(1200,800,800,room(me(o==='guit'?690:1010)));Z=[o==='guit'?600:860,520,540];shulFit()}
+   if(bk){easel(1190,898,600,STRP()+edge(mine9,300));Z=[620,690,600];shulFit()}else if(kt){easel(1200,800,600,roomPic('kit','')+me9('kit',500));Z=[640,500,480];shulFit()}else{easel(1200,800,800,room(me(o==='guit'?690:1010)));Z=[o==='guit'?600:860,520,540];shulFit()}
    await okay(`It pays for ${MONTHS_[PAYS[o]]}, and the month adds up.`);if(gone())return}}
  if(T>1)typeof badge==='function'&&badge('more');
  await next();if(gone())return;S.paid=N;

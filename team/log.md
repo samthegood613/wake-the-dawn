@@ -1989,6 +1989,14 @@ Planned, from Sam: what I give and what it changes, an eruv that I draw and help
 Found: for most authorities our streets are forbidden by the Sages only, so posts and wire are enough (Shabbat 29:2); the custom is that a tenth may go to an eruv, though people in need come first (Likutim B 6:11).
 Next: join the second seder, the games, Shabbat at home and the evening as they arrive. Build giving and the eruv.
 
+## 1 January, 17:01 SA time · Editor · The second seder, games for Shabbat afternoon, and the first pins
+Done: the second night's seder at Noa's aunt and uncle's, an Ashkenazi table with all fifteen steps by hand; the first night at Ezra's is shorter. Either can be left halfway. A shelf of twelve games with invented names, six to play, a book that says why some stay shut, and the park. An offer to learn with each game. Pins, on a board by my front door.
+Sam answered ten questions (team/decisions.md). Built: on Rosh Hashanah, with guests, Ezra makes Kiddush and not Rachel (Editor did the same with Josh on the first night of Sukkot, which Sam wasn't asked about); the kettle may go in without a bracha or stay out. Going to the helpers: toothpaste, no tablet, Kaddish, rain, two ovens, the onion.
+Decided: whoever says the bracha on the candles lights them, so at the second seder I pass the flame and Noa's aunt does both. The pin for an honest sale waits until that chapter has a real choice in it.
+The eruv as well: I learn what it is, draw the map, put it up at five places, hear the bracha over the matzot, and push the pram out myself. One Friday a wire is down. The story now goes on after the morning after the wedding: presents, our first Shabbat, the days by the sea, the twins, the eruv.
+Being built: payday and what giving up pays for, the food bank and the school, the end of the day with Birkat Kohanim, Shabbat at home, two sides of one kitchen.
+For Painter: sections 20, 21 and 22 of the queue.
+
 ## 1 January · Helper · Payday
 Done: three paydays by hand. Under a tenth there's a catalogue, at a tenth the month works, and over a tenth I choose what goes: coffee, the console, the bicycle, the television, or my car for the little green one. What goes is gone in every later scene, and pays for its number of months.
 Not asked for: Uncle Norman's loan, Mrs Levin's two families, the guitar and the phone in the catalogue, telling the buyer about a fault, the puppet shows on my phone when there's no television.

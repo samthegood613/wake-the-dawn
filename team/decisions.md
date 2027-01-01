@@ -788,3 +788,19 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - **The eruv.** "At some point we have a drasha, or we have a book about Eruv, and then later on, by the end, after the twins were born, you've had your helper helping a little bit, but now we put up an Eruv in the community." "We get a tour of the Eruv, so we see different ways in which times we rely on the walls, times in which we have the poles with wire that go across the roads, and you play a role in connecting it and making it."
 - **The map.** "Maybe you have to help draw out the map of the Eruv, where it's going to be, include as many families as possible, but we've only got a certain perimeter. So the idea is to either, to be creative and try and get as many people in the Eruv as you can."
 - **The school.** "You visit the Torah school, a local Torah school. You get to see the children learning, and they ask you to teach them something from what you've learned. You get to choose a selection from what you've learned about."
+- **An honour for giving.** "Several times throughout the game you get that option, and with each one of them you get a kind of an honor if you give, a significant amount." At the eruv "you can either kind of plan and witness", "or you get given a special place of honor at the ERUV ceremony". At the school "you're just invited with a group of donors, or you're like a flagship donor, and you get a special honor".
+- **The food bank.** "Some kind of food bank tzedakah scene where you go and help out, but I need something that's educational religiously beyond that."
+- **What I give up.** "You say this is more than what I budgeted for, I'm going to have to give up on something. What should it be?" Coffee for the month: "every morning before you go to shul you can only have cold water", "and you only get the coffee back if the next month you give less than 20%. Now it's back to 10%." The games console pays for a month or two. "Television pays for a little bit more. Bicycle's a good idea." "Maybe if you downgrade your car, then you've got the option of bigger tzedakah for the whole rest of the game."
+
+## Ten answers from his page · 1 January 2027, 16:14 to 16:18 SA time
+- Bentshing after the brit, "Nodeh leshimcha betoch emunai": "Yes, keep it".
+- Toivelling the electric kettle: "Give the option, fine to leave out". (So it goes in without a bracha, or stays dry. Both are right.)
+- Games on Shabbat, may Daniel and Rachel play: "Yes, let them play".
+- Brushing teeth on Shabbat: "Toothpaste is fine. Have the Rabbi explain the opinions and that it's fine, you then have the choice in the bathroom".
+- A tablet for a headache on Shabbat: "Leave it out. Doesn't need to be in this game".
+- Asking for rain in the Amidah in Cape Town: "In Birkat Hashanim, from December".
+- Meat and milk in the kitchen: "Separate is better, and say what he allows. Just make it separate ovens and labelled. The dishwasher will be milk or meat only, you choose, and wash the others by hand."
+- An onion cut with a clean meat knife: "Strict for every knife".
+- Rachel making Kiddush on Rosh Hashanah for everyone at the table: "She makes it only when we're alone". (So Ezra makes it on Rosh Hashanah. Editor carried this over to the first night of Sukkot, with Josh; Sam hasn't been asked about that.)
+- Who says Kaddish: "A mourner too, with one line about it".
+- More things to buy when I give less than a tenth (1 January, 17:25): "Couple more options for upgrades. If you don't give as much tzedakah, you can get a new coffee machine. Let's think about this."

@@ -1,4 +1,4 @@
-"""Payday: python3 tests/play_payday.py m,390,780,more w,320,568,less m,390,780,tenth
+"""Payday: python3 tests/play_payday.py m,390,780,more w,320,568,less m,390,780,tenth w,320,568,coffee
 more: coffee goes on the first payday, the television on the second, and the third is paid for already. less: a newer car, a phone, and only a tenth in the end. tenth: everything to the eruv first, then moved, and nothing changes at home.
 Checks what gave(), honour(), sold(), treat() and noCoffee() say afterwards, and that the flat and the street show it. Prints ERRORS [] if all is well"""
 import sys,os,shutil
@@ -40,6 +40,25 @@ def run(p,who,W,H,way):
         P.into('food/');pg.wait_for_timeout(200);sh('half');P.say('Close the');P.bag('food');P.bills('rent','food','car','light','else');P.cap('catalogue');pg.wait_for_timeout(500);sh('catalogue');P.put('cash','car');P.cap('delivered');pg.wait_for_timeout(600);sh('new_car');P.tap('car');end('I drive a newer car');q=look('tisha');ok(q['food']==.5 and q['hon']=='' and q['treat']=='car' and q['car']=='new',f'the car is not new {q}')
         back();row('pay2');P.tap('pal');P.say('Yes, and then');pg.wait_for_selector('#shul .tp[data-g=p0]',state='attached');P.into('school/');P.say('Close the');P.say('Not this');P.bag('school');P.bills('rent','food','car','light','save','else');P.cap('catalogue');P.put('cash','guit');P.cap('hook');pg.wait_for_timeout(600);sh('guitar');P.tap('guit');end('a guitar')
         back();row('pay3');P.tap('pal');P.say('paid first');pg.wait_for_selector('#shul .tp[data-g=p0]',state='attached');P.into('norm','food','school');P.say('Close the');P.say('Then we close');P.bag('food','school','norm');P.bills('rent','food','car','light','else');P.cap('What goes?');P.tap('car');P.cap('little green one');pg.wait_for_timeout(700);sh('swap');P.tap('keys');P.cap('here are mine');pg.wait_for_timeout(500);sh('swapped');P.tap('green');end('the little green car');q=look('twins');ok(q['sold']=='car' and q['treat']=='guit' and q['car']=='green' and look('fshab')['car']=='new',f'not the little green car {q}')
+    elif way=='coffee':
+        # a coffee machine: the machine stays dry, and its jug goes in
+        P.into('food/');P.say('Close the');P.bag('food');P.bills('rent','food','car','light','else');P.cap('catalogue');pg.wait_for_timeout(500);sh('catalogue');P.put('cash','coffee')
+        P.cap('has come');pg.wait_for_timeout(500);sh('box');P.tap('box');pg.wait_for_timeout(300);sh('open');P.tap('mach');P.cap('comes off');pg.wait_for_timeout(400);sh('screen');P.tap('book');pg.wait_for_timeout(700);sh('page');P.say('Close the book');P.cap('stays dry?');P.put('mach','bag');P.cap('spoil');sh('not_in');P.put('jug','dry');P.cap('comes off');P.put('mach','dry');P.put('jug','bag')
+        def says():
+            for i in range(8):
+                if not pg.query_selector('#panel [lang=he],#panel .he'):pg.wait_for_timeout(300)
+                else:break
+            sh('bracha')
+            for i in range(6):
+                if not pg.query_selector('#panel [lang=he],#panel .he'):break
+                js("()=>{const b=[...document.querySelectorAll('#panel button')].filter(b=>b.offsetHeight);b.length&&b[b.length-1].click()}");pg.wait_for_timeout(600)
+        pg.wait_for_timeout(1600);says();P.cap('goes under');pg.wait_for_timeout(400);sh('mikveh');P.tap('jug');P.cap('covering');sh('under');P.tap('hands');P.cap('every part');sh('let_go')
+        P.cap('In the morning',40000);pg.wait_for_timeout(600);sh('morning');P.tap('cup');P.cap('press');sh('press');P.tap('press');P.cap('Coffee, black');sh('poured');pg.wait_for_timeout(1500);says();P.cap('before davening');pg.wait_for_timeout(300);sh('kitchen');P.say('Go on');end('a coffee machine in my kitchen');q=look('tisha');ok(q['treat']=='coffee',f'no machine {q}')
+        # an ordinary morning in the flat: the cup, the button, and coffee. In a month without it, it's off
+        pg.goto('about:blank');pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("w=>{const t=localStorage['dawn_p_treat_'+w];localStorage.clear();localStorage['dawn_treat_'+w]=t;localStorage.dawn_save5=JSON.stringify({who:w,day:1,cup:false,f:{modeh:1,washed:1},x:3190,pose:'up',log:{},help:[],got:[],L:1,t:402})}",who);pg.reload();pg.click('[data-go]');pg.wait_for_timeout(1200);h='.hs[data-h=mach]';pg.wait_for_selector(h,state='attached');pg.locator(h).dispatch_event('click');P.cap('press the button');pg.wait_for_timeout(500);sh('flat');pg.locator(h).dispatch_event('click');pg.wait_for_timeout(2600);sh('flat_poured');ok(js("S.f.cof") ==1 if js("typeof S!=='undefined'") else True,'no coffee');pg.locator(h).dispatch_event('click');pg.wait_for_timeout(1500);sh('my_coffee')
+        pg.evaluate("w=>{localStorage['dawn_gave_'+w]='{\"1\":{\"food\":2,\"cof\":1}}';const s=JSON.parse(localStorage.dawn_save5);s.f={modeh:1,washed:1};s.x=3190;localStorage.dawn_save5=JSON.stringify(s)}",who);pg.reload();pg.click('[data-go]');pg.wait_for_timeout(1200);pg.wait_for_selector(h,state='attached');pg.locator(h).dispatch_event('click');P.cap('switched off');pg.wait_for_timeout(300);sh('flat_off')
+        # and later it pays for two months of giving more
+        pg.evaluate("w=>{const t=localStorage['dawn_treat_'+w];localStorage.clear();localStorage.setItem('dawn_all','true');localStorage['dawn_treat_'+w]=t;localStorage['dawn_learnt_'+w]='[\"order\"]'}",who);back();row('pay2');P.tap('pal');P.say('Yes, and then');pg.wait_for_selector('#shul .tp[data-g=p1]',state='attached');P.into('food','school/');P.say('Close the');P.say('Not this');P.bag('food','school');P.say('Let me see');P.cap('go first');P.put('env','groc');P.bills('rent','food','car','light','save','else');P.cap('What goes?');pg.wait_for_timeout(500);sh('four');P.tap('mach');P.cap('two months');pg.wait_for_timeout(500);sh('machine_photo');P.tap('shut');P.say('It drips');P.say('See you');P.cap('is here for');pg.wait_for_timeout(500);sh('fetch');P.tap('coffee');pg.wait_for_timeout(600);sh('carried');P.cap('adds up');pg.wait_for_timeout(400);sh('empty_counter');P.say('Go on');end('Noa bought the coffee machine');ok(look('honey')['treat']=='','the machine is still there')
     else:
         P.into('eruv');P.say('Close the');P.cap('before poles');sh('eruv_first');P.tap('eruv');P.into('food/','eruv/');pg.wait_for_timeout(200);sh('tenth');P.say('Close the');P.bag('food','eruv');P.bills('rent','food','car','light');P.tap('else');pg.wait_for_timeout(200);sh('paid');x=end('The eruv got R1 000');ok('tenth' not in x,'the review counts');q=look('tisha');ok(q=={'food':.5,'school':0,'eruv':.5,'hon':'','sold':'','treat':'','dry':0,'car':'mine'},f'saved wrongly {q}')
         # left halfway and come back
@@ -49,5 +68,5 @@ def run(p,who,W,H,way):
         ok(look('purim')['sold']=='bike','the bicycle is still there');back();row('pay2');P.tap('pal');P.say('Yes, and then');pg.wait_for_selector('#shul .tp[data-g=p1]',state='attached');P.into('food','school/');pg.wait_for_timeout(200);ok('The money for the bicycle' in pg.inner_text('#cap'),'the bicycle does not pay for the second month')
     b.close();print(who,W,H,way,'ERRORS',E);assert not E
 with sync_playwright() as p:
-    for a in sys.argv[1:] or ['m,390,780,more','w,320,568,less','m,390,780,tenth']:
+    for a in sys.argv[1:] or ['m,390,780,more','w,320,568,less','m,390,780,tenth','w,320,568,coffee']:
         w,x,y,z=a.split(',');run(p,w,int(x),int(y),z)
