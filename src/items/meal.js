@@ -2,6 +2,7 @@
    await meal({...}) inside a chapter that already has its own run; it stops by itself when I leave, and gives back {left:1}.
      at      where I sit: 'home', 'suk' (the sukkah), 'noa', 'friends' (Noa, Leah and Josh) or 'many' (three men and three women)
      bread   'loaf' or 'challot'; leave it out for food without bread
+     drink   a drink from MFOOD that I have by itself, before the food comes to the table (without bread)
      food    from MFOOD. With bread: soup, chick, salad. Without: rusk, apple, salad, yoghurt
      day     any of 'shab','rc','yt','chm','chan','pur'; for 'yt' and 'chm' (Chol Hamoed), yt is one of pesach, shavuot, sukkot, shmini, rosh
      suk     1 when I eat in a sukkah: Leishev straight after Hamotzi (Sukkot 3:5 and 3:6, the Ashkenazi custom)
@@ -22,7 +23,7 @@
    third bracha, Al Hanissim in the second. 5:5 the words of the zimun. 5:7 a woman doesn't make up the three, and answers when there are three men.
    9:8 which bracha comes first: Mezonot, Hagafen, Ha'etz, Ha'adamah, Shehakol. 10:2 and 10:4 the brachot afterwards.
    4:9 and 4:10 mayim acharonim: many are lenient, and there is no bracha on it. The Hebrew is Siddur Ashkenaz, Birkat HaMazon, on Sefaria. */
-const MFOOD={soup:['ml_soup',165,'The soup'],chick:['ml_chick',195,'The chicken'],salad:['ml_salad',185,'The salad','haadamah'],rusk:['ru0',200,'The rusk','mezonot'],apple:['ap0',190,'The apple','haetz'],yoghurt:['yo0',200,'The yoghurt','shehakol']},
+const MFOOD={soup:['ml_soup',165,'The soup'],chick:['ml_chick',195,'The chicken'],salad:['ml_salad',185,'The salad','haadamah'],rusk:['ru0',200,'The rusk','mezonot'],apple:['ap0',190,'The apple','haetz'],yoghurt:['yo0',200,'The yoghurt','shehakol'],water:['gl1',300,'The water','shehakol']},
  /* the picture, where things stand (bread or the first food, left, right, the cup, the salt), what I look at, and how big things are there.
     Everything stands wholly on the tray, on the cloth in front of it or on the tabletop: Sam saw food "hovering on the edge of the tray" */
  MTAB={noa:['ntab',[[442,1016],[286,1000],[602,1000],[300,1122],[600,1118]],[442,860,760],.86],friends:['ntab_g',[[442,1016],[286,1000],[602,1000],[300,1122],[600,1118]],[442,820,800],.86],many:['ml_many',[[455,752],[322,742],[592,742],[232,744],[680,746]],[455,560,800],.74],home:['ml_home',[[450,1125],[294,1000],[612,1000],[268,1135],[656,1125]],[450,880,760],1],suk:['ml_suk',[[450,1120],[292,960],[612,960],[258,1140],[650,1130]],[450,860,800],1]},
@@ -99,6 +100,9 @@ function meal(o){const my=run,gone=()=>my!==run,k=o.k||'eat',D=o.day||[],shab=D.
    for(const a of add){if(o.teach&&!o.ask)await okay(`Today I add ${MADD[a][0]}, for ${dn[a]}.`,'','Bentsh');else await until(k,`What do I add in bentshing for ${dn[a]}?`,'',shuffle(['hanis','retzei','yaaleh']).map(z=>[z,MADD[z][0]]),a,why);if(gone())return{left:1}}
    cap('');await mealBentsh(add,o);if(gone())return{left:1}}
   else{const said=[];
+   /* 9:8: Mezonot and Ha'etz come first only when I want both now. A drink that I want first has its Shehakol first, and the food comes after it */
+   if(o.drink){const b=MFOOD[o.drink][3],was=food.splice(0,food.length,o.drink);st.food=[o.drink];set();await tap(o.thirst||'A drink first.',[o.drink]);if(gone())return{left:1};
+    cap('');await sayIt(b);if(gone())return{left:1};said.push(b);sipIt();st.food=[];set();await wait(700);if(gone())return{left:1};food.splice(0,1,...was);st.food=food.slice();set()}
    for(const b of MORDER){const has=food.filter(q=>MFOOD[q][3]===b);if(!has.length)continue;const w={};food.forEach(z=>{const m=MFOOD[z];w[z]=st.food.includes(z)?`${m[2]} is ${SAY[m[3]].n}.`:''});
     q=await tap(o.teach||st.food.length<2?`${SAY[b].n}${st.food.length>1?' comes first here':''}. Which food is it for?`:'Which food do I start with?',has,o.teach?w:Object.fromEntries(food.map(z=>[z,`${SAY[b].n} comes before ${SAY[MFOOD[z][3]].n}.`])));if(gone())return{left:1};
     cap('');await sayIt(b);if(gone())return{left:1};said.push(b);
