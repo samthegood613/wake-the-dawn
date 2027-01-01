@@ -122,3 +122,9 @@ The chapter is now played with the hand. These words stood in it before, in this
 ## The last line of the review (1 January 2027)
 Replaced when the mezuzot were added, to keep three lines on the smallest phone:
 - I said Selichot. Next comes Rosh Hashanah.
+
+
+## Taken out in the read-through, 1 January 2027
+- My friend’s door, before “Oh! Hello.”: “… opens the door.”
+- The same door, when four of us come to ask forgiveness, the first and the second time: The four of us are at …’s door. / The four of us are at the door again.
+- Selichot, when I come into shul: In shul it’s still dark outside. / In shul, late at night. / People have come in their coats.

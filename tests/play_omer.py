@@ -96,7 +96,7 @@ def run(b,who,w,h,way):
     has('Dina');day(9);v('ok');has('both communities');day(40);no('one of them');tap('kb');snap('both');day(33 if miss else 47);see('ok','band');v('ok')
     tap('board');cnt(33,not miss);tap('log1','bonfire');snap('sparks');tap('pot1');drag('log2',325,1040)
     if miss:tap('josh');see('sorry','josh');v('nice');v('ok')
-    elif byday:tap('josh');see('ok','josh');v('ok')
+    elif byday:tap('stay');see('ok','father');tap('dad');see('ok','josh');v('ok')
     else:
         for i in(2,3):tap(f'pot{i}')
         ok('need an hour' in cap(),'the potatoes: '+cap());tap('josh','potatoes');see('true','josh');v('true');v('ok')

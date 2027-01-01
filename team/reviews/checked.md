@@ -72,8 +72,31 @@ Read on 31 December, every line a player sees, from `claude/the-wedding` (#159) 
 ## Not played yet
 Rachel's Tuesday and her errands. Most of the year's chapters as Daniel. The rest of a visit to shul: the ark, the windows and the mechitza. Lighting on Chanukah's other nights. Anything with the sound on.
 
+## The read-through of 1 January, by eye, screen by screen (Editor)
+| Chapter | Result |
+|---|---|
+| Friday, Shabbat day, the wedding, payday, the twins | Fine, after the changes in the log at 21:15 |
+| The two mornings, the morning after, the wedding presents | Fine. Labels and one line changed |
+| Their first Shabbat | Fine. The candles were being lit in the dark, and now it's still day |
+| The days by the sea, a friend who converts, both seders, Tu Bishvat, the same evening | Fine. Josh needs a suit for his own Kiddush (Painter's list) |
+| Yom Tov in my kitchen | Fine. The lost property board now fills the screen |
+| The new month | Three pictures were missing where the tefillin come off. It's the shared scene now |
+
 ## Checked since, as they came in
 | What | Played as | Result |
 |---|---|---|
 | The Chanukah puppet show (#136), from the fifth night | Daniel | Fine. I chose to wait, and it gave the reason and went on. Small: it is offered as "this afternoon" while the clock at the top says 19:00 |
 | The bookcase in shul (#142), on a visit to shul | Daniel | Fine. I took Tehillim down, put it on the wrong shelf, was told why, and put it back |
+| The read-through of Purim, 1 January | Daniel, Rachel | Six lines cut. The man without a book is beside me now, the basket stands on Noa's step, and no caption covers a face at the meal |
+| The read-through of Chanukah and its show, 1 January | Daniel, Rachel | Four lines cut. All five sons are on the stage, and the dreidel lies on the table |
+| The read-through of the week before Pesach and the night of the search, 1 January | Daniel, Rachel | I carry the form to my Rabbi in front of the shul. A real coat and jeans in the bedroom, and nothing hangs in the air. The night of the search needed no change |
+| The read-through of Sukkot, 1 January | Daniel, Rachel | Five lines cut. When I look up through the roof, the sky is there |
+| The read-through of Hoshanot and Simchat Torah, 1 January | Daniel, Rachel | Five lines cut. The little boy dances beside me, supper waits on a garden table, and the Torah is back in the ark |
+
+| The Omer | Daniel and Rachel | Read line by line, and every picture looked at. Thirteen sentimental or guiding lines out. Josh’s father now stands by the fire, and I tap him |
+| The night of Shavuot | Daniel and Rachel | Read and looked at. Four lines out. At dawn the two of us are seen on the steps |
+| The Three Weeks | Daniel and Rachel | Read and looked at. The new jersey and the Shabbat clothes hung in the air: one is on the cupboard now, the other on the bed |
+| Tisha B’Av | Daniel and Rachel | Read and looked at. I stood in leather shoes in five places, and now they are canvas. My friend is seen greeting me. I am seen in shul with my tefillin |
+| Elul, my mezuzot checked and the Ten Days | Daniel and Rachel | Read and looked at. One of the three friends at the door was called Josh and looked like another man. Now he’s Josh. Five lines out |
+| Rosh Hashanah | Daniel and Rachel | Read and looked at. One line out. Small: the long words over the pumpkin cover the guests’ faces for a moment |
+| Yom Kippur | Daniel and Rachel | Read and looked at. In the break, I and the older person with no seat wore leather. At Yizkor the others are seen to go and to come back. It’s Musaf and Mincha now, as in every other chapter |

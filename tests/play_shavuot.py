@@ -59,7 +59,7 @@ def run(b,who,W,H):
         drag('par','g4');till('good of other people');sh('ten');till('read from the Torah');v('ok')
     def ask(k):go('table');hit('avot');pg.wait_for_selector(f'[data-w={k}]');pg.wait_for_timeout(200);sh('word_'+k);pg.click(f'[data-w={k}]')
     def dawn():
-        room();ok('getting light' in pan(),'dawn: '+pan());sh('blue_windows');go('tea');room();no('not tea');go('door');till('sky is getting light');pg.wait_for_timeout(5200);sh('dawn');hit('in')
+        room();ok('getting light' in pan(),'dawn: '+pan());sh('blue_windows');go('tea');room();no('not tea');go('door');till('We stand on the steps');pg.wait_for_timeout(5200);sh('dawn');hit('in')
         drag('natla','L');no('right hand')
         for i in range(6):
             drag('natla','RL'[i%2])

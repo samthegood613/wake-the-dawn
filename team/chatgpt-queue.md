@@ -374,3 +374,9 @@ All drawn in code until you paint them. No people.
 - a Chumash and a siddur, closed; a metal plate for coins; a 50c, R1 and R5 coin, plain, with no writing
 - a dry hillside with three terraces; a small ruin, smoking; a row of vines on a wire; a low wooden table with two cups; a scroll tied and open
 - an army's tent, striped; a memorial candle in a glass, unlit and lit; two old books, closed and open; a kitchen sink with a tap
+
+### 26. The shul on the map, and its back doors (after section 25)
+- a) `map-shul.png`, 680 by 740, on green: our shul as it stands on `art/map.webp` (lower left), seen from above at the same angle and in the same light. On the map it has pointed windows and a steep roof, like a church. Paint it to match `originals/shul-exterior.png`: square stone walls, a flat top, wide plain wooden doors, small square windows with yellow glass, and a round window with a blue Magen David. Keep its size and its path, so that it can be laid over the old one.
+- b) `shul-back-doors.png`, 1024 by 1536: inside our shul on Friday night, looking at the back. Two wooden doors under an arch, one lamp on each side, a red carpet up to them, dark windows. Clear floor in front for two people. No people.
+- c) `josh-suit.png`, on green: Josh standing, from the front and from behind, smiling, in his navy suit (as in `originals/leah-josh-seated.png`), a white shirt, a tie and his blue kippah. Hands by his sides. The same height and light as Josh in his checked shirt.
+- d) `josh-father-fire.png`, on green: Josh's father standing, from the front, in a jersey, trousers and his kippah, for a bonfire in the evening. The same face as in `team/shots/read1jan` and the wedding.

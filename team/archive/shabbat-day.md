@@ -24,3 +24,7 @@ A second round, on the same day:
 
 - **The Torah reading.** “Which row is for Shabbat morning?” “One card for each day of the week.” Three rows of cards: “Five are called up on a Yom Tov.”, “Three are called up on a weekday.”, “Seven, for the seven days of the week.” Now the gabbai says who is called up, before davening, and I give him seven cards off his board.
 - **The shiur.** The Rabbi stood alone behind a table. Now I sit down with the people who are listening to him.
+
+- CUT, 1 January 2027, after Havdalah: Shabbat has gone. / I lay the table once more. (The picture shows both.)
+
+- CUT, 1 January 2027, from a visit to shul: You have your siddur, and everyone is davening together.

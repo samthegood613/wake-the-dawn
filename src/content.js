@@ -28,19 +28,19 @@ const SAY={
  algefen:{n:'Al Hagefen',he:'על הגפן',en:'After wine and grape juice',part:'This is how Al Hagefen begins. All of it is in the siddur.',ph:[[BA,BAt,'Blessed are You, Hashem our God, King of the universe,'],['עַל הַגֶּפֶן וְעַל פְּרִי הַגֶּפֶן','al hagefen ve’al pri hagefen','for the vine and the fruit of the vine …']]},
  shehakol:{n:'Shehakol',he:'שהכל',en:'Before water, milk, yoghurt and many other foods',ph:[[BA,BAt,'Blessed are You, Hashem our God, King of the universe,'],['שֶׁהַכֹּל נִהְיָה בִּדְבָרוֹ','shehakol nihyah bidvaro','by whose word everything came to be.']]}};
 /* the pilot uses three window moments; TEN keeps the full set for later */
-const WIN=['eyes','clothes','shoes'],THINK={eyes:['I opened my eyes this morning. These words say thank you for that.','What was the first thing you saw today?'],clothes:['I had clothes to put on. These words say thank you for them.','What did getting dressed make you ready for?'],shoes:['When I put on my shoes, I can go where I need to go.','What did your shoes make possible for you today?']};
+const WIN=['eyes','clothes','shoes'],THINK={eyes:['I opened my eyes this morning. These words say thank you for that.','What was the first thing I saw today?'],clothes:['I had clothes to put on. These words say thank you for them.','What did getting dressed make me ready for?'],shoes:['When I put on my shoes, I can go where I need to go.','Where did my shoes take me today?']};
 /* the ten brachot that Berachot 60b ties to something you do, in siddur order */
 const TEN=[
  ['bird','אֲשֶׁר נָתַן לַשֶּׂכְוִי בִינָה לְהַבְחִין בֵּין יוֹם וּבֵין לָיְלָה','who gave the rooster the sense to tell day from night','hearing the rooster'],
- ['eyes','פּוֹקֵחַ עִוְרִים','who gives sight to the blind','your eyes opening'],
+ ['eyes','פּוֹקֵחַ עִוְרִים','who gives sight to the blind','my eyes opening'],
  ['clothes','מַלְבִּישׁ עֲרֻמִּים','who clothes the naked','getting dressed'],
  ['sit','מַתִּיר אֲסוּרִים','who frees the bound','sitting up and stretching'],
  ['stand','זוֹקֵף כְּפוּפִים','who straightens the bent','standing up straight'],
- ['floor','רוֹקַע הָאָרֶץ עַל הַמָּיִם','who spreads the earth over the waters','the floor under your feet'],
- ['shoes','שֶׁעָשָׂה לִי כָּל צָרְכִּי','who has given me everything I need','shoes on your feet'],
- ['walk','הַמֵּכִין מִצְעֲדֵי גָבֶר','who guides a person’s steps','your first steps'],
- ['head','עוֹטֵר יִשְׂרָאֵל בְּתִפְאָרָה','who crowns Israel with splendour','covering your head'],
- ['face','הַמַּעֲבִיר שֵׁנָה מֵעֵינָי','who takes the sleep from my eyes','cold water on your face']];
+ ['floor','רוֹקַע הָאָרֶץ עַל הַמָּיִם','who spreads the earth over the waters','the floor under my feet'],
+ ['shoes','שֶׁעָשָׂה לִי כָּל צָרְכִּי','who has given me everything I need','shoes on my feet'],
+ ['walk','הַמֵּכִין מִצְעֲדֵי גָבֶר','who guides a person’s steps','my first steps'],
+ ['head','עוֹטֵר יִשְׂרָאֵל בְּתִפְאָרָה','who crowns Israel with splendour','covering my head'],
+ ['face','הַמַּעֲבִיר שֵׁנָה מֵעֵינָי','who takes the sleep from my eyes','cold water on my face']];
 const BEATS=[
  ['The chazan begins the songs of praise.','בָּרוּךְ שֶׁאָמַר וְהָיָה הָעוֹלָם','Baruch She’amar','stand','In this shul we stand for Baruch She’amar, which begins Pesukei Dezimra.'],
  ['A few pages later.','אַשְׁרֵי יוֹשְׁבֵי בֵיתֶךָ','Ashrei','sit','In this shul we sit for Ashrei. It begins, “Happy are those who dwell in Your house.”'],
@@ -55,6 +55,6 @@ const READING=[
  ['It’s Monday, so the Torah is read. The ark is opened.','וַיְהִי בִּנְסֹעַ הָאָרֹן','The Torah comes out','stand','We stand while the Torah is taken out and carried through the shul. As it passes, people kiss it.'],
  ['The first person has been called up, and the reading begins.','קְרִיאַת הַתּוֹרָה','Torah reading','sit','We sit and follow in a Chumash. Three people are called up: a Kohen, a Levi and a Yisrael. Move the yad along the lines, from right to left.'],
  ['The reading is over. The Torah is lifted, open, for everyone to see.','וְזֹאת הַתּוֹרָה','Hagbah','stand','We stand, look at the writing, and say, “This is the Torah that Moshe placed before the children of Israel.”']];
-const VERBS={stand:'Stand up',sit:'Sit down',bow:'Bow',cover:'Cover your eyes',steps:'Three steps',toes:'Up on your toes'};
+const VERBS={stand:'Stand up',sit:'Sit down',bow:'Bow',cover:'Cover my eyes',steps:'Three steps',toes:'Up on my toes'};
 
 const VOICE=()=>[['music','Your own music (plays softly, on a loop, in place of the built-in tune)'],['modeh_m','Modeh Ani (man)'],['modeh_w','Modah Ani (woman)'],['netilat','Al Netilat Yadayim'],['asher','Asher Yatzar'],['tzitzit','Al Mitzvat Tzitzit'],['boker','Elohai Neshama, opening words'],['boker_m','Shelo asani goy, aved, ishah (man)'],['boker_w','Shelo asani goy, aved, she’asani kirtzono (woman)'],...TEN.map(t=>['b_'+t[0],t[1]]),['torah','Birchot HaTorah'],['shehakol','Shehakol'],['haetz','Borei Pri Ha’etz'],['ner','The Chanukah brachot'],['ner1','The Chanukah brachot, with Shehecheyanu'],['neirot','Hanerot Halalu'],['maoz','Ma’oz Tzur'],['hanis','Al Hanissim, for Purim'],...Object.keys(MEG).flatMap(k=>megParts(k).map((q,i)=>[`meg_${k}_${i}`,q.join(' ').replace(/\*/g,'')+' (The Megillah, for Purim)'])),['nishtanah','Mah Nishtanah'],['maror','Al Achilat Maror'],['hillel','Like Hillel, at the seder'],['nextyear','Next year in Yerushalayim'],['omer','The bracha for the Omer'],['biur','Al Biur Chametz'],['chamira','Kol Chamira, at night'],['chamira2','Kol Chamira, in the morning'],['hamotzi','Hamotzi'],['haadamah','Borei Pri Ha’adamah'],['mezonot','Borei Minei Mezonot'],['bentch','Birkat Hamazon, opening words'],['hamichyah','Al Hamichyah, opening words'],['nefashot','Borei Nefashot'],['likboa','Likboa Mezuzah'],['tevilah','Al Tevilat Kelim'],['tevilah1','Al Tevilat Keli'],['daven','Hashem, sefatai tiftach'],...BEATS.map((b,i)=>['s_'+i,b[1]+' ('+b[2]+')']),...READING.map((b,i)=>['s_t'+i,b[1]+' ('+b[2]+')'])];

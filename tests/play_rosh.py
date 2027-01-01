@@ -74,7 +74,7 @@ def run(b,who,W,H,far=0):
     till('Tashlich');sh('map');ok(('Most women' in cap())==(who=='w'),'who goes: '+cap());H9.tap('home' if far else 'sea')
     if not far:
         till('verses from Michah');sh('sea');H9.tap('near');ok('Shanah tovah' in cap(),'the one beside me: '+cap());H9.tap('book')
-        for i in range(3):till('slowly') if not i else pg.wait_for_timeout(300);sh(f'verse{i}');t=pg.text_content('#shul svg');ok(['pesha','yerachamenu','Vetashlich'][i] in t,f'verse {i}: '+t[:200]);H9.tap('turn')
+        for i in range(3):pg.wait_for_selector('#shul [data-g=turn]') if not i else pg.wait_for_timeout(300);sh(f'verse{i}');t=pg.text_content('#shul svg');ok(['pesha','yerachamenu','Vetashlich'][i] in t,f'verse {i}: '+t[:200]);H9.tap('turn')
         till('shake the hems');sh('read');H9.tap('hem');till('on the outside');sh('hem');pg.wait_for_timeout(1700);pg.click('#panel [data-hb]')
     pg.wait_for_selector('#panel [data-b]');sh('end');ok(('Tashlich by the sea' in pg.inner_text('#panel'))==(not far),'Tashlich in the review');ok('ate the simanim' in pg.inner_text('#panel'),'the end: '+pg.inner_text('#panel'));pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
 with sync_playwright() as p:

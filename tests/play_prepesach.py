@@ -76,7 +76,7 @@ def run(b,who,W,H):
     # 3. selling
     v('ok');pg.wait_for_selector('#shul .tp[data-g=sign]',state='attached');sh('form');has('the buyer may come','the contract')
     tap('sign');has('My name and address go in first','sign with no name');tap('name');tap('sign');has('has to be able to reach me','no number');sh('form_no_number');tap('num');tap('sign');has('where the chametz is','no place')
-    tap('any');has('exactly where','somewhere');tap('pots');has('Nobody buys','pots');sh('form_pots');tap('cup');sh('form_filled');tap('sign');has('Signed','signed');sh('form_signed');v('ok');has('My Rabbi takes the form','the Rabbi');sh('form_rabbi');v('ok')
+    tap('any');has('exactly where','somewhere');tap('pots');has('Nobody buys','pots');sh('form_pots');tap('cup');sh('form_filled');tap('sign');has('Signed','signed');sh('form_signed');v('ok');tap('form','form_give');has('everyone else’s','the Rabbi');sh('form_rabbi');bar()
     pg.wait_for_selector('#shul .tp[data-g=rice]',state='attached');sh('closed_cupboard')
     drag('pasta',400,300);tap('rice');has('may stay in the house','rice in');tap('beer');tap('matza');has('stays out','matza in');tap('door');has('medicine','no medicine');tap('med');sh('packed');tap('door');sh('shut')
     drag('tape',400,320);till('stick on it');sh('taped');tap('food');has('open it by mistake','label');drag('sold',400,160);pg.wait_for_selector('#panel [data-v=ok]');sh('labelled');v('ok')

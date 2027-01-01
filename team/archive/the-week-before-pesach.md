@@ -37,3 +37,6 @@ Sam asked for doing in place of reading and choosing. What each line taught is n
 - Cake, in the food cupboard (now biscuits)
 - A sponge and soap / A dry towel (now a spray of soapy water, and a dry cloth)
 - I burn my chametz in the street (now in a garden; no words changed)
+
+## The read-through (1 January 2027)
+- “My Rabbi takes the form.” Now I carry the form to him, and it’s in his hand. What he says is the same.

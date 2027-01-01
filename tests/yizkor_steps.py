@@ -9,7 +9,7 @@ def yizkor(pg,sh,E,line,stay=0):
     if line is not None:till(line);sh('yizkor_day');ok()
     till('Next is Yizkor');ok();till('both living');ok();till('on their way out');sh('yizkor_door')
     if stay:
-        tap('seat');till('I stay in my place');sh('yizkor_stay');ok()
+        tap('seat');till('Each person says it');sh('yizkor_stay');ok()
         for i in range(4):pg.wait_for_timeout(300);sh(f'yizkor_page{i+1}');pg.click('#panel [data-nx]')
-        till('The others come back');sh('yizkor_back');ok();return
+        till('Yizkor is said on');sh('yizkor_back');ok();return
     tap('door');till('We wait outside');sh('yizkor_outside');tap('door')

@@ -25,7 +25,7 @@ def run(b,who,W,H):
         till('small army');s('many')
         for k in('sol2','sol','sol3'):T(k);pg.wait_for_timeout(700)
         till('The few win');s('few');v('ok')
-        till('One jug');s('jugs');right=pg.evaluate("()=>[...document.querySelectorAll('#shul .pp')].find(e=>!e.querySelector('.bob>g+g')).dataset.p");bad=[f'jug{j}' for j in range(1,5) if f'jug{j}'!=right]
+        till('One jug');s('jugs');right=pg.evaluate("()=>{const g=[...document.querySelectorAll('#shul .pp')],h=e=>e.querySelector('image').getAttribute('href');return g.find(e=>g.filter(q=>h(q)===h(e)).length===1).dataset.p}");bad=[f'jug{j}' for j in range(1,5) if f'jug{j}'!=right]
         for k in bad:T(k);till('broken, so');ok('no' in pg.evaluate("document.querySelector('#cap').className"),'no red outline')
         s('broken');T(right);till('only enough for one day');s('choose');T(pick);till('safer' if pick=='wait' else 'Yes.');v('ok');T('men');till('eight days');s('eight');v('ok');till('praise and thank');s('praise');v('ok')
         for j in range(4):

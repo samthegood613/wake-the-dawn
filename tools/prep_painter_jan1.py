@@ -105,3 +105,8 @@ a=Image.open('originals/washing-machine-loaded.png').convert('RGB');b=a.copy();b
 P=parts('laundry-folded.png',1)
 for n,x,y in(('wa_sh0',185,310),('wa_sh1',545,310),('wa_bl0',900,315),('wa_bl1',1260,315),('wa_tr',185,755),('wa_sk',545,755),('wa_so',890,760),('wa_to',1255,765)):save(n,at(P,x,y),240)
 json.dump(M,open('art/meta.json','w'))
+# the jug with its seal broken, the same size as the sealed one
+a=np.array(Image.open('originals/oil-jug-broken.png').convert('RGB')).astype(int);r,g,b=a[...,0],a[...,1],a[...,2];k=g-np.maximum(r,b)
+al=np.clip(1-(k-25)/90,0,1);a[...,1]=np.where(k>0,np.maximum(r,b)+np.minimum(k,8),g)
+o=Image.fromarray(np.dstack([a,al*255]).clip(0,255).astype('uint8'),'RGBA');o=o.crop(o.getchannel('A').point(lambda v:255*(v>40)).getbbox()).resize(tuple(M['pp_jug']),Image.LANCZOS)
+o.save('art/pp_jugb.webp',quality=90,method=6);M['pp_jugb']=list(o.size);json.dump(M,open('art/meta.json','w'))

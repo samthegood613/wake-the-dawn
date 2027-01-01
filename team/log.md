@@ -2088,3 +2088,35 @@ For Painter: queue section 20, h, with an armchair and its cushion, a braai and 
 **Done.** At sheva brachot Uncle Norman says that he hasn't seen Table Mountain, because it was under a cloud all the way from the airport. The Rabbi teaches the bracha, and I tap who will say it. The next morning at the pond the cloud lifts, and he says Oseh Ma'aseh Vereshit. Peninei Halacha, Berakhot 15:2 and 15:4. The sea isn't there: on the ocean there is another bracha, and two sights seen together have one.
 The shiur on lashon hara has its turn among the evening offers in the story. My own shopping was already part of the trip for Noa. The chapter list, regrouped, waits on Sam's page before anything changes.
 **Next.** The read-through by chapter. Two helpers have the chagim.
+
+## 1 January, 21:15 SA time · Editor · Half the read-through
+**Done.** I read my half of the chapters by eye and changed what was wrong (`team/reviews/checked.md`).
+- Every large painting now ends in its own colours on a tall phone, so there are no dark strips above and below (`tools/edges.py`, `art/edges.json`; run it again after new paintings).
+- The clock moves through davening, Shabbat morning, the wedding and every meal.
+- At the wedding Josh holds a pole, because Ezra is a witness. Until Uncle Norman sees the mountain, it is under its cloud in the hall's windows too.
+- At their first Shabbat the candles are lit by daylight.
+- The reviews and the window scene say "I" and no longer "you".
+- In the new month, three pictures of taking off my tefillin were missing since 31 December. That part is now the shared scene, by hand. In every test, a picture that doesn't load is an error from now on.
+- Retzei is spelt one way everywhere.
+**Not asked for:** all of the above is Editor's, from the read-through that Sam asked for.
+**Next.** The three helpers' halves: Purim to Simchat Torah, the Omer to Yom Kippur, and the everyday chapters.
+
+## 1 January, 21:55 SA time · Helper · The read-through: Purim, Chanukah, the week before Pesach, Sukkot and Simchat Torah
+Done: every line and every screenshot of these chapters, and the night of the search. About twenty lines are cut, and kept in `team/archive/`. No halachah changed.
+- Purim: the man without a book sits down beside me, with the Megillah between us. The basket stands on Noa's step. The shelf hangs on a wall. At the meal the caption no longer covers a face.
+- Chanukah: five sons on the puppet stage, and the dreidel lies on the table.
+- The week before Pesach: I give the sale form to my Rabbi in front of the shul. A coat on a hook, jeans that look like jeans, the car in its right size, and what I find lies beside the bag.
+- Sukkot: I look up through the roof and see the sky. The washing cup no longer stands on the etrog box.
+- Simchat Torah: the little boy dances beside me, supper waits on a garden table, and Rachel sees the Torah back in the ark.
+For Painter, when there's time: Yehudah's four brothers as puppets (they're Yehudah in other colours now), the desk in the bedroom, and the seat of the car.
+
+## 1 January · Helper · The read-through, from the Omer to Yom Kippur
+Done: the Omer, Shavuot, the Three Weeks, Tisha B'Av, Elul with the Ten Days, Rosh Hashanah and Yom Kippur. Every line read, and every picture of the tests looked at. What came out is in `team/archive/`, with where it stood. No halachah, source or ruling has changed.
+Put right in the pictures: on Tisha B'Av, and in the break on Yom Kippur, people stood in leather shoes, and now they're canvas (`tools/prep_canvas.py`). At Yizkor the others are seen to go and to come back. Josh's father stands by the fire on Lag BaOmer. The two of us are on the steps at dawn on Shavuot. I'm seen in shul with my tefillin on at Mincha on Tisha B'Av. My friend is seen greeting me there. The jersey and the Shabbat clothes of the Three Weeks no longer hang in the air.
+Changed: on Lag BaOmer the button said that I shake his father's hand, also when I was Rachel. Now I tap him, and say "Shalom aleichem". In Yom Kippur it says Musaf and Mincha, as in the other chapters.
+Left: Minchah is still spelt so in Chol Hamoed and in the page of words. At the simanim the longest words cover the guests' faces on a small phone.
+
+## 1 January, 22:40 SA time · Editor · Two helpers' halves joined
+**Done.** Purim, Chanukah, the week before Pesach, Sukkot and Simchat Torah, and the Omer to Yom Kippur, are read through and joined. Painter's jug with the broken seal is in the Chanukah show. A dark room stays dark to the bottom of the phone.
+**Not done.** The sizes in Yom Kippur (food, phone, siddur), Tisha B'Av (siddur, tefillin) and Sukkot (Ezra and the table in the yard) are still off by the ruler. Josh's father wears a suit at the bonfire, and Josh has no suit for his own Kiddush.
+**Next.** The everyday chapters, when the third helper is done. Then the sizes, and the regrouped chapter list when Sam has answered.
