@@ -218,7 +218,7 @@ const my=use?run:++run,gone=()=>my!==run;(async()=>{const o=use?use.o:{tab:[]},W
   house=()=>{night=when==='night';easel(3733,800,hx,DEFSF+Object.keys(HX).map(k=>`<svg x="${HX[k]}" y="0" width="${ROOMS[k][1]}" height="800" viewBox="0 0 ${ROOMS[k][1]} 800" style="overflow:hidden">${roomPic(k,rn(k))}${state(k,rn(k))}${when==='dusk'&&k!=='living'?`<rect width="1200" height="800" fill="#141a45" opacity=".34"/>`:''}</svg>`).join('')
    /* the ceiling goes on above, for when the picture stands lower, under the words (fit). After the rooms, because the ruler measures from the first */
    +(use?Object.keys(HX).map(k=>`<g transform="translate(${HX[k]} 0) scale(1 -1)">${pic(k+rn(k),0,-1,ROOMS[k][1],800)}</g>`).join(''):'')
-    +[800,1333,2533].map(x=>`<path d="M${x-13} 0h26v800h-26z" fill="${when==='day'?'#a5764a':'#57463c'}" ${INKF}/>`).join('')+Object.entries(HX).map(([k,x])=>`<path d="M${x-(k==='bed'?800:0)} 799H${x+ROOMS[k][1]+(k==='kit'?800:0)}V1200H${x-(k==='bed'?800:0)}Z" fill="${when==='day'||when==='dusk'&&k==='living'?{bed:'#c8ab8a',bath:'#dbc8aa',living:'#b99874',kit:'#cbaa84'}[k]:{bed:'#716968',bath:'#848388',living:'#635750',kit:'#7a6c65'}[k]}"/>`).join('')+`<g id="me7">${meAt()}</g><g id="tp7"></g>`);
+    +[800,1333,2533].map(x=>`<path d="M${x-13} 0h26v800h-26z" fill="${when==='day'?'#a5764a':'#57463c'}" ${INKF}/>`).join('')+Object.entries(HX).map(([k,x])=>`<path d="M${x-(k==='bed'?800:0)} 799H${x+ROOMS[k][1]+(k==='kit'?800:0)}V1800H${x-(k==='bed'?800:0)}Z" fill="${when==='day'||when==='dusk'&&k==='living'?{bed:'#c8ab8a',bath:'#dbc8aa',living:'#b99874',kit:'#cbaa84'}[k]:{bed:'#716968',bath:'#848388',living:'#635750',kit:'#7a6c65'}[k]}"/>`).join('')+`<g id="me7">${meAt()}</g><g id="tp7"></g>`);
    $('#clk').textContent=clock()},
   tpH=(r,j,x,y,w,h,n)=>TP(j,HX[r]+x,y,w,h,n),
   /* the panel: what time it is or what is next, and a picture of each room. more: [key, picture, name] */
@@ -229,12 +229,14 @@ const my=use?run:++run,gone=()=>my!==run;(async()=>{const o=use?use.o:{tab:[]},W
    const done=k=>{if(end||gone())return;end=1;clearTimeout(tm);f(k)},
     draw=()=>{plan(text(),more&&more());$$('#panel [data-rm]').forEach(b=>b.onclick=()=>{const k=b.dataset.rm;A.tick();HX[k]==null?done(k):go(HMID[k])});},
     lim=v=>Math.min(0,Math.max(vw-3733*s,v)),
-    fit=()=>{const p=$('#panel').innerHTML?$('#panel').getBoundingClientRect().top:vh-90,c=$('#cap').getBoundingClientRect(),m=use&&$('#cap').innerText&&c.height?sv.querySelector('#me7 image'):null,hd=m?+m.getAttribute('y'):0;let T=0;s=(p+14)/800;if(m)for(let i=0;i<6;i++){T=Math.max(0,c.bottom+6-hd*s);s=(p+14-T)/800}s=Math.max(s,vw/1500);l=lim(vw/2-hx*s);sv.style.cssText=`width:${3733*s}px;height:${800*s}px;left:${l}px;top:${T}px;touch-action:none;overflow:visible`},
+    fit=()=>{const p=$('#panel').innerHTML?$('#panel').getBoundingClientRect().top:vh-90,c=$('#cap').getBoundingClientRect(),m=use&&$('#cap').innerText&&c.height?sv.querySelector('#me7 image'):null,hd=m?+m.getAttribute('y'):0;let T=0;s=(p+14)/800;if(m)for(let i=0;i<6;i++){T=Math.max(0,c.bottom+10-hd*s);s=Math.max(vw/1500,(p+14)/930,(p+14-T)/800)}s=Math.max(s,vw/1500);l=lim(vw/2-hx*s);sv.style.cssText=`width:${3733*s}px;height:${800*s}px;left:${l}px;top:${T}px;touch-action:none;overflow:visible`},
     here=()=>{const k=hx<800?'bed':hx<1333?'bath':hx<2533?'living':'kit';if(k===cur)return;cur=k;A.step&&A.step();cap('');put('me7',meAt());$$('#panel [data-rm]').forEach(b=>b.dataset.rm===k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
      if(when==='day'){tick(1);const u=$('#panel .und');if(u)u.innerHTML=text();if(left()<=0)setTimeout(()=>done('late'),500)}},
     to=v=>{l=lim(v);sv.style.left=l+'px';hx=(vw/2-l)/s;here()},
     go=x=>{sv.style.transition='left .55s ease-in-out';to(vw/2-x*s);setTimeout(()=>{if(sv.isConnected)sv.style.transition=''},600)};
    draw();shulFit=fit;fit();if(said){if(said.no){A.no();helped('shab');wrongCap()}cap(said.c,said.s);said=null}else cap('');
+   /* new words above me: the picture goes down, so that they never cover my face */
+   if(use){fit();const w9=new MutationObserver(()=>{if(!sv.isConnected)return w9.disconnect();if($('#cap').innerText)fit()});w9.observe($('#cap'),{childList:true,subtree:true,characterData:true})}
    if(when==='day'&&left()<=0)return setTimeout(()=>done('late'),900);
    sv.onpointerdown=e=>{x0=e.clientX;l0=l;mv=0;v0=0;tm=e.timeStamp;sv.style.transition=''};
    sv.onpointermove=e=>{if(x0==null)return;const d=e.clientX-x0;if(Math.abs(d)>8)mv=1;if(!mv)return;const was=l;to(l0+d);v0=(l-was)/Math.max(8,e.timeStamp-tm);tm=e.timeStamp};
