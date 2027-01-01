@@ -743,3 +743,4 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - Sizes: "We consistently have this sizing issue, how can we write it in?" (Editor: `src/items/sizes.js` and `tests/check_sizes.py`.)
 - The brit: "You get to choose the sandek, either father, a grandfather, the Rabbi or uncle Norman".
 - The cars: a tester still met "the same old green one with a canvas top" in some places. Every chapter is to have the chosen cars.
+- The wedding presents: "They should Toivel stuff they got for their wedding, more difficult level of the earlier level".
