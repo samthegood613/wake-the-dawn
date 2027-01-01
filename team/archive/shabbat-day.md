@@ -19,3 +19,8 @@ Rebuilt on 1 January 2027, so that the player does things instead of answering. 
 - **The light switch.** “Say ‘Baruch hamavdil bein kodesh lechol’ first”. I say it, and then switch the light on myself.
 - **After Havdalah.** “Straight to the sofa” · “Lay the table once more” · “Start the washing up” (“The washing up will keep. Shabbat is seen out first, with a small meal at a laid table.”).
 - **Sunday.** “Pick it up” and “Go in” (buttons). I tap the toy and the shop.
+
+A second round, on the same day:
+
+- **The Torah reading.** “Which row is for Shabbat morning?” “One card for each day of the week.” Three rows of cards: “Five are called up on a Yom Tov.”, “Three are called up on a weekday.”, “Seven, for the seven days of the week.” Now the gabbai says who is called up, before davening, and I give him seven cards off his board.
+- **The shiur.** The Rabbi stood alone behind a table. Now I sit down with the people who are listening to him.

@@ -199,7 +199,7 @@ async function twinsNamed(gone,next,us){const W=S.who==='w',K='twins',mum=W?'Dan
    Sam, 1 January 2027: "You get to choose the sandek, either father, a grandfather, the Rabbi or uncle Norman". Nobody has two honours, so the others follow from that:
    the kvatters are Daniel's parents, or Rachel's if his father is the sandek, and Grandpa holds him for the brachot, or Uncle Norman if Grandpa is the sandek.
    Mishpacha 8:11: the sandek is usually a grandfather or a Torah scholar, and the other honours are the kvatters, the chair of Eliyahu and the brachot */
- const Y=1500,RM='sv_room',cm=q=>q*cmAt(RM,0,Y,1),wm=W?'Daniel':'Me',hallN=W?{bride:'Me',groom:'Daniel',dadr:'My dad',mumr:'My mum',bro:'My brother'}:{bride:'Rachel',groom:'Me',dadd:'My dad',mumd:'My mum'},nm=k=>shevaName(k,{names:hallN}),low=k=>nm(k).replace(/^(My|The) /,z=>z.toLowerCase()),
+ const Y=1500,RM='sv_room',cm=q=>q*cmAt(RM,0,Y,1),wm=W?'Daniel':'Me',hallN=W?{bride:'Me',groom:'Daniel',dadr:'My dad',mumr:'My mom',bro:'My brother'}:{bride:'Rachel',groom:'Me',dadd:'My dad',mumd:'My mom'},nm=k=>shevaName(k,{names:hallN}),low=k=>nm(k).replace(/^(My|The) /,z=>z.toLowerCase()),
   ART={dadd:'bm_dadd',dadr:'bm_dadr',bow:'bm_bow',norm:'bm_norm',rb:'rb_show',ezra:'bm_ezra',bro:'bm_bro',chaz:'bm_chaz',mumd:'bw_mumd',mumr:'bw_mumr',gran:'bw_gran',groom:'bm_groom',bride:'bw_bride'};
  let SD='';const kvM=()=>SD==='dadd'?'mumr':'mumd',kvD=()=>SD==='dadd'?'dadr':'dadd',hold=()=>SD==='bow'?'norm':'bow',
   baby=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${CUSH8(BOY8)}</g>`,
@@ -228,7 +228,7 @@ async function twinsNamed(gone,next,us){const W=S.who==='w',K='twins',mum=W?'Dan
  S.t=540;await next(()=>brit('bride',{box:[1130,780,1480,780]}));if(gone())return;
  await okay('Nine o’clock. Ten men have come, and everyone stands.',`Only ${sn} sits. He’s the sandek.`,'Go on');if(gone())return;
  /* the kvatters */
- if(W){brit('bride',{box:L,tap:[DM]});await tap7(K,`${SD==='dadd'?'My mum and dad':'Daniel’s mum and dad'} are the kvatters.`,'I give our son to her.',[DM],{});if(gone())return;A.cloth();brit(DM,{box:L});await wait(rewinding()?0:1100);if(gone())return}
+ if(W){brit('bride',{box:L,tap:[DM]});await tap7(K,`${SD==='dadd'?'My mom and dad':'Daniel’s mom and dad'} are the kvatters.`,'I give our son to her.',[DM],{});if(gone())return;A.cloth();brit(DM,{box:L});await wait(rewinding()?0:1100);if(gone())return}
  else{brit(DM,{box:L});await okay(`${nm(DM)} takes our son from Rachel. She and ${low(DD)} are the kvatters.`,'','Go on');if(gone())return}
  A.cloth();brit(DD,{box:L});await okay(`She gives him to ${low(DD)}, who brings him in.`,'Everyone says: Blessed is he who comes.','“Baruch haba”');if(gone())return;
  if(!W){brit(DD,{box:[900,800,960,760],tap:[DD,'ezra']});await tap7(K,`I take him from ${low(DD)}.`,'',[DD],{ezra:`First I take our son from ${low(DD)}.`});if(gone())return;A.cloth();

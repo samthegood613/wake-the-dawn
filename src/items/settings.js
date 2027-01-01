@@ -17,7 +17,7 @@ function settings(sure,page){$('#who').className='who one yrs';$('#whoq').textCo
  $$('#who [data-so]').forEach(b=>b.onclick=()=>sound(b.dataset.so==='0',b.dataset.so==='0'?A.quiet:false));
  $$('#who [data-bg]').forEach(b=>b.onclick=()=>{A.on();A.tick();const on=b.dataset.bg==='1';LS.set('big',on);document.documentElement.classList.toggle('bgw',on);settings()});
  const q=s=>$('#who '+s);q('[data-wd]').onclick=()=>{A.on();A.tick();glossary()};q('[data-ab]').onclick=()=>{A.on();A.tick();settings(0,'about')};q('[data-cr]').onclick=()=>{A.on();A.tick();settings(0,'credits')};
- q('[data-sh]').onclick=async()=>{A.on();A.tick();const d={title:'Wake the Dawn',text:'A game about ordinary Jewish life.',url:LIVE},say=t=>{const e=q('[data-said]');if(e)e.textContent=t};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(LIVE);say('The link is copied.')}}catch(e){if(e&&e.name!=='AbortError')say(LIVE)}};if(q('[data-re]'))q('[data-re]').onclick=()=>{A.on();A.tick();settings(1)};
+ q('[data-sh]').onclick=async()=>{A.on();A.tick();const d={title:'Wake the Dawn',text:'A game about Jewish life.',url:LIVE},say=t=>{const e=q('[data-said]');if(e)e.textContent=t};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(LIVE);say('The link is copied.')}}catch(e){if(e&&e.name!=='AbortError')say(LIVE)}};if(q('[data-re]'))q('[data-re]').onclick=()=>{A.on();A.tick();settings(1)};
  if(q('[data-no]'))q('[data-no]').onclick=()=>{A.on();A.tick();settings()};
  if(q('[data-yes]'))q('[data-yes]').onclick=()=>{try{Object.keys(localStorage).filter(k=>/^dawn_/.test(k)&&!KEEP.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()};
  q('[data-bk]').onclick=()=>{A.on();A.tick();pickWho()}}

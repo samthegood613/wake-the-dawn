@@ -36,7 +36,7 @@ def run(b,who,W,H,E):
             if k:sh(f'{k}{i+1}')
             pg.click('#panel [data-nx]');pg.wait_for_timeout(200)
     pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('[data-yr]');pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');pg.locator('[data-y=chm]').scroll_into_view_if_needed();sh('row');ok(pg.eval_on_selector_all('[data-y]','b=>b.map(q=>q.dataset.y).join()').find('suk,chm,simt')>=0,'not between Sukkot and Simchat Torah');pg.click('[data-y=chm]')
-    till('first day of Chol');no('wk','ordinary weekday');no('yt','Yom Tov itself');sh('clothes');T('p' if who=='w' else 'g');till('dressed');no('shelf','one on the table');sh('book');T('book');pages(2,'page')
+    till('first day of Chol');no('wk','like the others');no('yt','Yom Tov itself');sh('clothes');T('p' if who=='w' else 'g');till('dressed');no('shelf','one on the table');sh('book');T('book');pages(2,'page')
     if who=='m':till('middle days');v('ok');till('Both are right');sh('tefillin');T('tef');till('without a bracha');sh('no_bracha');v('ok')
     till('standing for the Amidah');sh('amidah');v('ok');till('Where do I add');no('sk','the next one');no('md','comes before');sh('where_in');T('rz');till('three days');no('rc','Rosh Chodesh');no('pes','Pesach');sh('siddur');T('suk');say()
     till('take them off');sh('tefillin_off');v('ok')

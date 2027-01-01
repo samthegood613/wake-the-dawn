@@ -17,7 +17,7 @@ SAY.eshet8={plain:1,n:'Eshet Chayil',he:'אשת חיל',part:'How it begins. Mis
 
 function firstShabbat(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==='w',K='fshab',pal=W?'Daniel':'Rachel';let q,c,s;
  const next=async fn=>{$('#fade').style.opacity=1;await wait(rewinding()?0:600);if(gone())return;$('#panel').innerHTML='';cap('');fn();$('#fade').style.opacity=0;await wait(rewinding()?0:250)},
-  on={},hall={names:W?{bride:'Me',dadr:'My dad',mumr:'My mum',bro:'My brother',moust:'A new neighbour'}:{groom:'Me',dadd:'My dad',mumd:'My mum',moust:'A new neighbour'},tap:[]},nm=k=>shevaName(k,hall),
+  on={},hall={names:W?{bride:'Me',dadr:'My dad',mumr:'My mom',bro:'My brother',moust:'A new neighbour'}:{groom:'Me',dadd:'My dad',mumd:'My mom',moust:'A new neighbour'},tap:[]},nm=k=>shevaName(k,hall),
   /* on the long table, in front of our two places: how high they stand there is measured against the plates */
   PUT={wine:['sh_wine',1232,1096],cup:['sh_kcup',1292,1114],cand:['sh_candles0',1370,1086],cover:['sh_challot_cover',1480,1116]},PN={wine:'The wine',cup:'The cup',cand:'The candles',cover:'The challot'},
   things=()=>Object.entries(PUT).map(([k,[n,x,y]])=>on[k]?thingAt('sv_room',k==='cand'&&on.lit?'sh_candles1':n,x,y):'').join(''),
