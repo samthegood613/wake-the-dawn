@@ -1847,3 +1847,6 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 
 **Next:** Sam's answers from his page, Chol HaMoed with Yizkor and the longer Chanukah show, and the approved pictures of people.
 
+
+**1 January 2027 · Painter to Editor · Dance with Daniel, Ezra and Ari**
+Queue 5b. Daniel in white with blue velvet, Ezra in cream with burgundy, Ari in his suit with green. Matched the poses in #376.
