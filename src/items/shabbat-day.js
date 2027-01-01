@@ -203,7 +203,7 @@ function shabbatD(only){const my=only&&only.done?run:++run,gone=()=>my!==run;(as
   if(q==='kettle')H.tell('Heating water is cooking, so I don’t boil the kettle on Shabbat.'+(urnOn?' The urn was filled and switched on before Shabbat.':''),'Peninei Halacha, Shabbat 10:4',1);
   else if(q==='fruit')H.tell('I don’t sit down to eat before davening. A glass of water is fine, and there’s Kiddush after shul.','Peninei Halacha, Shabbat 6:9',1);
   else if(q==='glass'){cap('');await sayIt('shehakol');if(gone())return;sipIt();o.water=1;A.good(2);H.tell('I may drink water before davening.','Peninei Halacha, Shabbat 6:9')}
-  else if(q==='urn'){if(!urnOn){H.tell('The urn wasn’t filled and switched on before Shabbat, and I can’t heat water today, because heating water is cooking.','Peninei Halacha, Shabbat 10:4',1);continue}
+  else if(q==='urn'){if(noCoffee()){H.tell('No tea or coffee this month. There’s a glass of cold water.');continue}if(!urnOn){H.tell('The urn wasn’t filled and switched on before Shabbat, and I can’t heat water today, because heating water is cooking.','Peninei Halacha, Shabbat 10:4',1);continue}
    q=await hotDrink();if(gone())return;if(!q)continue;
    cap('');await sayIt('shehakol');if(gone())return;sipIt();o.drink=q;A.good(3);H.tell('Before davening I may drink water, and tea or coffee if I need it.','I sipped it, so nothing is said afterwards. Peninei Halacha, Shabbat 6:9')}}
  /* ---- the front door: there's no eruv. What Friday left in my pockets is still there, and I see to it by hand. Then my siddur and a tissue are on the shelf,
@@ -414,7 +414,7 @@ function shabbatD(only){const my=only&&only.done?run:++run,gone=()=>my!==run;(as
  A.good(4);await okay('“Shavua tov.” A good week.','','Shavua tov');hush();if(gone())return;
 
  /* ---- Melaveh Malkah, and the week begins ---- */
- room('living','',me(856,744,'living')+(noaH?them('noa1',770,750,'living'):'')+TP('tv',792,392,104,104,'The television')+TP('table',456,380,270,250,'The table'),[690,470,640]);
+ room('living','',me(856,744,'living')+(noaH?them('noa1',770,750,'living'):'')+(sold('tv')?'':TP('tv',792,392,104,104,'The television'))+TP('table',456,380,270,250,'The table'),[690,470,640]);
  await until('shab','Shabbat has gone.','',[],'table',{tv:'There’s one more thing. Shabbat is seen out like a queen, with a small meal at a laid table, soon after she leaves.'});if(gone())return;
  {const on=new Set(),V9={apple:['An apple',474,720],bread:['What’s left of the challah',576,720],cloth:['A white cloth',686,712]};h.tab=[];h.guest=0;
   await byHand({W:1200,H:800,box:[414,392,346,370],say:'I lay the table once more.',

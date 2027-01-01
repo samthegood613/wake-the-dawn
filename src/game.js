@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* a chapter played for practice keeps its own save, so it never changes the story. It may look at what the story has learnt, and never writes there */
-const LS={pr:false,un:null,nm(k){return(this.pr&&/^(save5|learnt_|done_|worn_|cup_|msgs_|mz_|fund_|drasha_|chan_|mem_|ribbon_|turn_|bought_|trail_|jud_|mzsaid_|lost$)/.test(k)?'dawn_p_':'dawn_')+k},get(k,d){try{let v=localStorage.getItem(this.nm(k));if(v==null&&this.pr&&/^(learnt_|cup_|worn_|mem_)/.test(k))v=localStorage.getItem('dawn_'+k);return v==null?d:JSON.parse(v)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(this.nm(k),JSON.stringify(v))}catch(e){}}};
+const LS={pr:false,un:null,nm(k){return(this.pr&&/^(save5|learnt_|done_|worn_|cup_|msgs_|mz_|fund_|drasha_|chan_|mem_|ribbon_|turn_|bought_|gave_|sold_|treat_|trail_|jud_|mzsaid_|lost$)/.test(k)?'dawn_p_':'dawn_')+k},get(k,d){try{let v=localStorage.getItem(this.nm(k));if(v==null&&this.pr&&/^(learnt_|cup_|worn_|mem_|gave_|sold_|treat_)/.test(k))v=localStorage.getItem('dawn_'+k);return v==null?d:JSON.parse(v)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(this.nm(k),JSON.stringify(v))}catch(e){}}};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 let run=0;/* leaving a scene raises this, so anything still waiting in the old scene never fires */
 const wait=ms=>{const q=run;if(rewinding())ms=0;return new Promise(f=>setTimeout(()=>q===run&&f(),ms))};
@@ -86,7 +86,7 @@ function objects(){const f=F(),k=room();let s='';
  if(k==='bed')s=(S.pose==='up'&&!f.made?(b=>im('unm',b[0],b[1],b[2]-b[0],b[3]-b[1])+im('unm_n',b[0],b[1],b[2]-b[0],b[3]-b[1],'nite'))(META.unm_box):'')+(S.cup?(f.washed?'':im('o_natla',107,436,50,44))+im('o_basin',86,462,88,62):'')+(M()&&!f.kippah?im('o_kippah',236,488,34,22,'','filter:drop-shadow(0 0 5px #fff0c0)'):'')+(f.ph?'':im('phone',266,440,34,24,'','filter:drop-shadow(0 0 5px #b9d0ff)'));
  if(k==='bath')s=im('o_natla',800+302,404,60,53);
  if(k==='kit')s=im('o_natla',2533+425,424,56,49)+(f.kel?im('k_bowl',2533+676,434,60,43):'')+(have('rusk')?im('rjar',2533+960,433,30,41):'')+aside()+unpacked()+brew()+(jud().cup===2?im('jcup',2533+628,428,28,48):'');
- if(k==='living')s=(f.siddur?reading?'':im('o_siddur',1333+150,484,50,48):im('o_siddur',1333+376,392,42,40))+(f.bag?'':im('o_bag',1333+852,452,64,48))+`<div class="wcal" style="left:${px(2010)};top:${px(254)};width:${px(82)};height:${px(98)}"><span>${wallPage()}</span></div>`;/* the calendar hangs on the wall, behind whoever walks past */
+ if(k==='living')s=(f.siddur?reading?'':im('o_siddur',1333+150,484,50,48):im('o_siddur',1333+376,392,42,40))+(f.bag?'':im('o_bag',1333+852,452,64,48))+`<div class="wcal" style="left:${px(2010)};top:${px(254)};width:${px(82)};height:${px(98)}"><span>${wallPage()}</span></div>`+homePd();/* the calendar hangs on the wall, behind whoever walks past */
  if(objects.s!==s||$('#fd')){objects.s=s;$('#objs').innerHTML=s}}
 let frames=[],reading=false,act=null,quick=false;
 const read=on=>{if(reading!==on){reading=on;objects();people();hots()}};

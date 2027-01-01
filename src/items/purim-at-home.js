@@ -20,7 +20,7 @@ const PINK='stroke="#3a2417" stroke-width="4" stroke-linejoin="round" stroke-lin
 async function beforePurim(gone){const P=S.pu={book:'shul'};let c='It’s five o’clock on the Fast of Esther.',s='Purim starts tonight. What do I take to shul?',seen=0;S.t=1020;
  const inBag=()=>(P.book==='mine'?megBook(615,805,62):'')+(P.pasta?svgAt(PASTA,668,812,74,86):'')+`<g data-cm="${NEAR8}">${(P.grag?nearAt(NEAR8,'o_gragger',668,832):'')+(P.snack?nearAt(NEAR8,'ap0',712,838):'')}</g>`;
  for(;;){const v=await byHand({W:1200,H:1100,box:[352,240,620,710],bg:'#5a3a22',back:()=>puRoom(P),say:c,sub:s,
-   things:()=>[seen?0:{k:'tv',x:796,y:390,w:172,h:106,name:'The television',tap:ui=>ui.done(pack('tv'))},
+   things:()=>[seen?0:{k:'tv',x:796,y:390,w:172,h:106,name:sold('tv')?'My phone, with the puppet show':'The television',art:sold('tv')?phoneTvPd():'',tap:ui=>ui.done(pack('tv'))},
      P.crown?0:{k:'crown',x:366,y:652,w:110,h:106,dot:0,name:'My crown',art:shade(421,750,48)+crownAt(421,752,1.1)},
      P.book==='mine'?0:{k:'book',x:478,y:652,w:100,h:112,dot:0,name:'My Megillah',art:shade(528,756,44)+megBook(528,758,78)},
      P.grag?0:{k:'grag',x:588,y:652,w:114,h:112,dot:0,name:'My gragger',art:`<g data-cm="${NEAR8}">${nearAt(NEAR8,'o_gragger',645,758)}</g>`},
