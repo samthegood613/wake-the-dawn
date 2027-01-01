@@ -4,8 +4,8 @@
    The words are from the Metsudah Machzor, Ashkenaz, the Mishnah (Yoma 8:9) and Yonah, all on Sefaria.
    Slippers fit both Sam's book (no leather) and Peninei Halacha 9:5 (nothing I'd wear outdoors all year). There's no hunger, no counting and no music here */
 YEAR.kip={n:'Yom Kippur',s:'From saying sorry to the last shofar',b:'Shulchan Aruch',src:'Orach Chaim 604 to 624',c:'#59636f',p:[
- {h:'The Day of Atonement',t:['We keep Yom Kippur like Shabbat, and we fast from sunset to nightfall. Someone who is ill asks a Rabbi and a doctor, and eats if they say so.','We don’t eat or drink, wash, use creams, or wear leather shoes.']},
- {h:'The day before',t:['It’s a mitzvah to eat, and we give tzedakah.','“For wrongs between a person and another, Yom Kippur does not atone until he has made peace with the other.”']},
+ {h:'The Day of Atonement',qt:[['ומה הם הדברים האסורים בו מלאכה אכילה ושתיה רחיצה סיכה נעילת הסנדל …','“And what is forbidden on it? Work, eating and drinking, washing, anointing, wearing shoes …”','Orach Chaim 611:1']],t:['We keep Yom Kippur like Shabbat, and we fast from sunset to nightfall. Someone who is ill asks a Rabbi and a doctor, and eats if they say so.','We don’t eat or drink, wash, use creams, or wear leather shoes.']},
+ {h:'The day before',t:['It’s a mitzvah to eat, and we give tzedakah.'],qt:[['עבירות שבין אדם לחבירו אין יום הכפורים מכפר עד שיפייסנו','“For wrongs between one person and another, Yom Kippur does not atone until he has made peace with the other.”','Orach Chaim 606:1']]},
  {h:'Five services',t:['Ma’ariv with Kol Nidrei, then Shacharit, Mussaf, Minchah and Ne’ilah.','Ne’ilah means the closing of the gates. We say it as the sun sets, and it ends with one blast of the shofar.']}],go:kippur};
 THUMB.kip=()=>`<img src="${IMG.ark}" alt="" style="object-position:50% 34%">`;
 {const m=MONTHS.find(q=>q[0]==='Tishrei')[2];m.splice(m.indexOf('Yom Kippur and Sukkot'),1,'kip','suk')}

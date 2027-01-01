@@ -101,6 +101,7 @@ const GLOSS=[
 ['Hoshana Rabbah','The seventh day of Sukkot.'],
 ['Hoshanot','Circuits with the lulav, asking Hashem to save us.'],
 ['Hoshea','Hosea, one of the prophets.'],
+['hotza’at shem ra','Saying something false that shames a person.'],
 ['Imma','Mum, in Hebrew.'],
 ['Iyar','A Hebrew month, around April or May.','אייר'],
 ['Iyov','Job, and the book about him.'],
