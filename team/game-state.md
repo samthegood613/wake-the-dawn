@@ -186,3 +186,10 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 - Shabbat day: I hang seven cards for the gabbai, Kohen and Levi first; I take the empty chair at the Rabbi's shiur; the third meal ends with bentshing and Retzei.
 - Rosh Hashanah: dinner at the shared table (`meal.js`, `MTAB.rosh`) with six friends and the simanim on it; Tashlich is at the sea, in its own painting.
 - `tests/check_sizes.py` now knows when a room is drawn wider than its picture (`w` in `RULER`), and skips what is marked `data-near`.
+
+## Shabbat at home, with my hands (1 January)
+- `src/items/shabbat-at-home.js`, called from Shabbat day in one line each; the gestures (chop, mash, squeeze, pull, turn, pour, wipe) are `rubIt()` in `src/items/rub-and-pull.js`, for any chapter.
+- Morning: the basin opens the bathroom shelf. The walk: a glass door that slides, a camera, a lamp. Friday has a thirteenth job, the light outside my door.
+- Lunch at home: everything in the kitchen is free, and the button goes to the table. Then fish bones, the onion, a spill, and the washing up.
+- Retzei is forgotten sometimes, never the first time (`dawn_shab_bent`). For a test, `dawn_forget` is `"lunch"` or `"third"`.
+- `ASKSAM` in that file holds what waits for Sam.

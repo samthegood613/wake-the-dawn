@@ -30,6 +30,7 @@ The audit and its order are in `team/play-not-read.md`. State in the afternoon o
 | The new month, the Omer, sheva brachot, their first Shabbat, tefillin, Friday, the night of Shavuot | Done, in `next` |
 | The Three Weeks, Elul, the week before Pesach, the seder, Yom Tov in the kitchen, Yom Kippur, Sukkot, Hoshanot and Simchat Torah, Chol Hamoed, Chanukah, Tu Bishvat, Purim, Tisha B’Av, the wedding, the morning after, tea at Noa’s, the work meeting and lunch, the supermarket and my own shopping, the dvar Torah, the shiurim, the bookshelf | Done, in `next` |
 | Shabbat day and Rosh Hashanah by hand | Done, in `next`, with the second round: seven cards for the gabbai, dinner with friends, Tashlich at the sea |
+| Shabbat at home by hand: numbers 2, 4, 5, 6, 9, 13 and 21 of `team/designs/not-taught-yet.md` | Built on `home1`. Waits for Sam: toothpaste, a tablet for a headache. Open: Retzei remembered before the fourth bracha, a big pickled cucumber, the rotten part of a fruit, and the avocado and drinks on the table too |
 | The second night's seder in full, games for Shabbat afternoon with the first badges, Shabbat at home, the end of the day and Birkat Kohanim | Being built by four helpers |
 | Giving, the eruv, and the Torah school: `team/designs/giving-eruv-school.md` | Designed. Being built next |
 | A true size for every room | Done, in `next`: `src/items/sizes.js` |

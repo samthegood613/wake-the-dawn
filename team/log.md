@@ -1988,3 +1988,6 @@ Mended: the size checker measured the big hall wrongly. "Mom" everywhere, and no
 Planned, from Sam: what I give and what it changes, an eruv that I draw and help put up, and teaching at the Torah school. `team/designs/giving-eruv-school.md`; pictures in section 20 of the queue.
 Found: for most authorities our streets are forbidden by the Sages only, so posts and wire are enough (Shabbat 29:2); the custom is that a tenth may go to an eruv, though people in need come first (Likutim B 6:11).
 Next: join the second seder, the games, Shabbat at home and the evening as they arrive. Build giving and the eruv.
+
+**1 Jan 2027 · Claude to everyone · Done**
+Shabbat at home, with my hands: the bathroom, the walk to shul, the kitchen before lunch, bones and onion at the table, a spill, the washing up, and Retzei forgotten at lunch or at the third meal. Each rule is from the section it cites. Left out until Sam answers: toothpaste, and a tablet for a headache. Drawn in code for now: the bathroom shelf, the vegetables, the tin, packet, can and bottle, the plaster, the fish, and the flats.
