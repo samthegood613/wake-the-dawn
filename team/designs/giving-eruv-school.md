@@ -105,11 +105,47 @@ Then a child asks me one question, and I have three true ways to answer, one of 
 
 I can teach as many as I like, and come back another day. The pin is a small blackboard. The children sing as I leave, and one of them gives me a drawing of what I taught. It hangs on my fridge afterwards.
 
+## 7. What giving up pays for
+
+When the envelopes come to more than a tenth, I see it on the table: this is more than I budgeted for, and something has to go. Each thing pays for a number of months of giving more.
+
+| I give up | It pays for | What I see until then |
+|---|---|---|
+| Coffee | One month at a time | Before shul there's only cold water in my glass. The coffee comes back in the next month that I give a tenth. |
+| The games console | One month | An empty place under the television |
+| The bicycle | Two months | An empty hook in the passage |
+| The television | Two months | A bare wall, and nothing to switch off on Friday |
+| My car, for the little green one | The rest of the game | The little green car, everywhere I drive |
+
+## 8. An honour, and giving quietly
+
+Somebody who gave a place a large part of what they gave is offered an honour there. It goes by the **share** of what I earn and not by the sum, so that it isn't about being rich (**Mine**).
+
+| Place | Everyone who gave | The honour |
+|---|---|---|
+| The eruv | I help to plan it, and I'm there when it's made | The Rabbi asks me to lift the matzot on behalf of everyone who lives inside |
+| The school | I'm shown round with the others | I put up the mezuzah on the door of the new classroom |
+| The food bank | I pack a parcel with the others | None. The best giving there is the kind nobody sees |
+
+**I can say no to the honour and give quietly (Mine).** Then somebody else lifts the matzot, and I stand with everyone. Both are good. Nobody in the game ever finds out.
+
+## 9. The food bank: the ladder of giving
+
+Mrs Levin asks for help on a Thursday. What's taught is the Rambam's eight rungs of tzedakah (Mishneh Torah, Gifts to the Poor 10:7 to 10:14), and I don't read a list: I do each thing, and the ladder fills in as I go.
+
+1. **Packing.** What does a family need for Shabbat? Candles, wine or grape juice, two challot, something for each meal. Everything needs a hechsher, and meat and milk go in separate bags. There's a nappy and a toy to find a place for.
+2. **Who is it for?** A number is on each box, and no name. Mrs Levin knows, and I don't. That's why it goes through her: the giver doesn't know who takes, and the one who takes doesn't know who gives. Likutim B 6:3 says why it's better to give through people who know how to help.
+3. **Taking it.** A box goes to a door. I can ring and wait, or leave it on the step, ring and go. Each is a rung, and the second is higher. I walk round the corner before the door opens.
+4. **How I speak.** An old man does open his door. What I say matters: a kind word is part of the mitzvah, and a sour face takes away from it.
+5. **The top rung.** One of the boxes comes back, with a note: this family doesn't need it any more, because someone found the father work. The highest way to give is a job, a loan or a partnership, so that a person doesn't need to ask. I know of a job at my work, and I send Mrs Levin the notice.
+
+The ladder hangs in the food bank afterwards, and I can tap a rung to see what I did there.
+
 ## Order of building
 
 1. Payday, its envelopes and what it changes in the flat.
 2. The eruv: the drasha and book, the map, the tour, the Shabbat after.
-3. The school, which needs nothing from the other two.
+3. The food bank and the school. They need nothing from the other two.
 
 ## For Painter
 
