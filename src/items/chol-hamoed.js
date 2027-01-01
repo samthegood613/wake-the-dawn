@@ -7,7 +7,7 @@
    that earning less isn't a loss. Sukkot (book 13) 3:4 to 3:6: bread in the sukkah, fruit and water anywhere, and Leishev after the food's bracha.
    Nobody here wears tefillin, and the text says nothing about it: customs differ (10:2), and it's for Sam. Shaving and haircuts are left out for the same reason.
    The kitchen, the sukkah, the pond and the cars are painted. What I mend, wash and pack is drawn until Painter's pictures come */
-YEAR.chm={n:'Chol HaMo’ed',s:'The middle days of Sukkot: what waits, and what doesn’t',b:'Peninei Halacha',src:'Festivals 10 to 12',c:'#5b7a3a',own:1,p:[],go:()=>cholHamoed()};
+YEAR.chm={n:'Chol Hamoed',s:'The middle days of Sukkot: what waits, and what doesn’t',b:'Peninei Halacha',src:'Festivals 10 to 12',c:'#5b7a3a',own:1,p:[],go:()=>cholHamoed()};
 THUMB.chm=()=>`<img src="${IMG.sukday}" alt="" style="object-position:50% 62%">`;
 {const m=MONTHS.find(q=>q[0]==='Tishrei')[2];m.splice(m.indexOf('Yom Kippur and Sukkot')+1,0,'chm')}
 
@@ -22,7 +22,7 @@ function cholHamoed(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who=
 
  /* ================= 1. the book, before shul ================= */
  await next(420,()=>{easel(1200,800,520,roomPic('living','')+TP('book',470,430,140,110,'My book')+TP('shelf',325,170,160,235,'The bookshelf')+TP('door',1030,190,120,440,'The front door'));lookAt(560,470,760)});if(gone())return;
- await tap7(K,'The first two days of Sukkot are over. Today is the first day of Chol HaMo’ed.','My book is open on the table.',['book'],{shelf:'The book I need is the one on the table.',door:'Shul begins at half past seven. I read about today first.'});if(gone())return;A.page();
+ await tap7(K,'The first two days of Sukkot are over. Today is the first day of Chol Hamoed.','My book is open on the table.',['book'],{shelf:'The book I need is the one on the table.',door:'Shul begins at half past seven. I read about today first.'});if(gone())return;A.page();
  await pages7('#5b7a3a',[PH('Festivals 10:1 and 10:3','The days in the middle',['Between the first days and the last days of Sukkot, and of Pesach, there are weekdays that belong to the festival.','<b>It isn’t Yom Tov.</b> I may drive, cook and switch on a light.','<b>It isn’t an ordinary week either.</b> I wear better clothes. I eat better meals, with bread, and a cloth on the table.']),
   PH('Festivals 10:2','In davening',['At Shacharit, Minchah and Ma’ariv I add <b>Ya’aleh veYavo</b> to the Amidah. It goes into Retzei, and in it I name the festival.','If I forget, and notice before the end of the Amidah, I go back to Retzei.','On Sukkot we say the whole of Hallel each day, and there is Musaf.'])],'Close the book');if(gone())return;
 
@@ -81,7 +81,7 @@ function cholHamoed(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who=
   close=k=>box7(800,920,(ZM[k]?`<clipPath id="cl8"><path d="M-2000 -2000H3000V650H-2000Z"/></clipPath><g clip-path="url(#cl8)"><g transform="translate(400 350) scale(1.9) translate(${-ZM[k][0]} ${-ZM[k][1]})">${kitA()}</g></g>`:`<rect x="-2000" y="-2000" width="5000" height="5000" fill="#ead9bd"/><path d="M-2000 470H3000V660H-2000Z" fill="#c99a68" ${INK7}/><g transform="translate(400 590) scale(2.500)">${k==='lap'?lap():top()}</g>`)
    +wood7(650,'#a5764a')+(done[k]?'':thing7('now','Now',60,680,290,210,hands)+thing7('after','After Yom Tov',450,680,290,210,leaf)),[20,60,760,840]),
   JOB={tap:['A pipe has burst under the tap, and water is running over the floor.',['now'],{after:'By then the water will have spoiled the floor and the cupboards. That’s a real loss, so this can’t wait.'},'I turn the water off, and phone the plumber. A plumber may mend it today.','Peninei Halacha, Festivals 12:2'],
-   win:['The windows are dirty. I clean them every few weeks.',['after'],{now:'A job for every few weeks isn’t saved up for Chol HaMo’ed. I can sit in the sukkah with dirty windows.'},'I stick a note on the glass, and leave them.','Peninei Halacha, Festivals 11:8'],
+   win:['The windows are dirty. I clean them every few weeks.',['after'],{now:'A job for every few weeks isn’t saved up for Chol Hamoed. I can sit in the sukkah with dirty windows.'},'I stick a note on the glass, and leave them.','Peninei Halacha, Festivals 11:8'],
    herb:['The mint is drooping. It needs water every few days.',['now'],{after:'It would be dead by then. Watering is simple, and it saves the plant.'},'I water it.','Peninei Halacha, Festivals 11:8'],
    lap:['I’ve taken these days off. Somebody at work offers me extra pay to write a report today.',['after'],{now:'I’d be earning more, and that isn’t the same as losing what I have. So it waits.'},'I answer that I’ll write it after Yom Tov, and close the computer.','Somebody who might lose their job over it asks their Rabbi. Peninei Halacha, Festivals 12:2'],
    btn:[W?'A button has come off my good blouse. I’d like to wear it this week.':'A button has come off my good shirt. I’d like to wear it this week.',['now'],{after:'I need it for these days, and anybody can sew on a button. Work for a tailor would wait.'},'I sew it on.','Peninei Halacha, Festivals 11:7']};
@@ -143,5 +143,5 @@ function cholHamoed(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who=
  cap('');await sayIt('haetz');if(gone())return;apple='ap1';pond();A.noise(1500,.12,.14,0,.8);await okay('I eat the apple, and say the bracha afterwards.','','Say Borei Nefashot');if(gone())return;apple='';pond();cap('');await sayIt('nefashot');if(gone())return;
  reading=1;pond();A.page();await okay(`${pal} has brought a book for the two of us. We learn a page before we drive home.`,'Half the day is for learning. Peninei Halacha, Festivals 10:6','Go home');if(gone())return;
  await next(1000,()=>{easel(800,1200,400,pic('sukday',0,0,800,1200)+man(me,176,1085,330));lookAt(400,790,820)});if(gone())return;
- yearEnd('Chol HaMo’ed',['I added Ya’aleh veYavo, and ate lunch in the sukkah.','I saw to the burst pipe, a button and the mint. The windows and the report can wait.',`I washed socks and hand towels, and went to the pond with ${pal}.`],'Play it again',()=>openYear(S.who,'chm'))})()}
+ yearEnd('Chol Hamoed',['I added Ya’aleh veYavo, and ate lunch in the sukkah.','I saw to the burst pipe, a button and the mint. The windows and the report can wait.',`I washed socks and hand towels, and went to the pond with ${pal}.`],'Play it again',()=>openYear(S.who,'chm'))})()}
 document.head.insertAdjacentHTML('beforeend','<style>.spin8{transform-origin:400px 320px;animation:spin8 2.4s infinite linear}@keyframes spin8{to{transform:rotate(360deg)}}</style>');

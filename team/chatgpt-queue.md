@@ -71,6 +71,12 @@ No writing on anything, no brands.
 ### 3b. Breakfast, props on green
 - a. My coffee mug, plain and blue-grey, like the mugs on the kitchen shelf: black coffee, coffee with milk, and empty. Seen from the side, a little from above.
 - b. A wedge of yellow cheese on a small plate, the same one as in the painted fridge, for the table.
+- **Cereal:** a white china bowl with a thin blue line, seen from slightly above, 600 by 400, no spoon and no hand. Nine pictures: granola, cornflakes and rice porridge, each full, half eaten, and with a little milk left.
+- **Three cereal boxes,** front and right side, 260 by 380: ochre, green and blue, each with a blank label and the matching bowl on the front.
+- **Our left-hand kitchen cupboard, open,** with one empty shelf, 500 by 400, in the same wood.
+- **A steel pot on a hob,** 600 by 500, twice: raw rice in milk, and cooked and steaming.
+- **A wine glass,** 250 by 450, three times: empty, a third full, a sixth full. Never full.
+- **A teaspoon from above,** 120 by 400, twice: clean, and with a tiny red spot.
 
 ### 4. Sukkot
 - d. My own two hands, from my own eyes, on green: the bound lulav in the right, the etrog in the left, tip down, then tip up; then the pair pointed forward, right, back, left, up and down.
