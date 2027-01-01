@@ -46,7 +46,10 @@ def run(b,who,W,H):
             if not q:break
             q.click()
         pg.wait_for_timeout(1800)
-    pg.click('#panel [data-x]');pg.wait_for_selector('#panel [data-ch]');x=pg.inner_text('#panel');ok('Careful words' in x and 'A message about Leah' in x and 'drawer' in x,'the review: '+x);sh('review');pg.click('#panel [data-ch]');pg.wait_for_selector('#who [data-u=u_words]');pg.wait_for_timeout(300)
+    pg.click('#panel [data-x]');pg.wait_for_function("Object.keys(localStorage).some(k=>/^dawn_p_unit_/.test(k)&&(JSON.parse(localStorage[k])||{}).i===1)");pg.wait_for_timeout(900)
+    x=pg.inner_text('#panel');ok('Another chapter' not in x,'a review before the shiur: '+x);l=pg.evaluate("JSON.parse(localStorage[Object.keys(localStorage).find(k=>/^dawn_p_unit_/.test(k)&&localStorage[k]!=='null')]).l.flat(2).join(' ')");ok('A message about Leah' in l and 'drawer' in l,'kept for the review: '+l);sh('shiur_follows')
+    # the shiur is played in play_careful.py, and a unit's review in play_units.py. Here the unit is noted as finished
+    pg.evaluate("w=>{{const k='dawn_played_'+w,a=JSON.parse(localStorage[k]||'[]');localStorage[k]=JSON.stringify([...a,'u_words']);localStorage['dawn_p_unit_'+w]='null'}}",who);pg.evaluate("document.querySelector('#menu').click()");pg.wait_for_selector('#who [data-u=u_words]');pg.wait_for_timeout(300)
     ok(mark('u_words')==1,'no tick on the chapter I finished');ok(not mark('u_kosher') and pg.locator('#who .pld').count()==1,'a tick on a chapter I did not finish')
     ok(pg.get_attribute('#who [data-u=u_words] .pld','aria-label')=='Played','the tick has no words');ok(not any(c.isdigit() or c=='%' for c in pg.inner_text('#who')),'something is counted on the chapter page')
     fit=pg.evaluate("()=>{const b=document.querySelector('#who [data-u=u_words]'),m=b.querySelector('.pld').getBoundingClientRect(),i=b.querySelector('i').getBoundingClientRect(),t=b.querySelector('span').getBoundingClientRect();return m.width>=18&&m.left>=i.left&&m.right<=i.right&&m.right<=t.left&&m.top>=i.top&&m.bottom<=i.bottom}");ok(fit,'the tick crowds the row')
