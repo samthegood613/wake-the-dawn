@@ -13,8 +13,8 @@
    tests/check_sizes.py plays any chapter and lists what is the wrong size. */
 const SHULR={eye:941,up:233,pews:1,tops:[[430,985,640,1012,1039,1039]]},
 RULER={
- /* our home. In the living room the door says 2.2 at 648 and the chairs 2.6 at 716; in the kitchen the worktop says 1.8 at 648 */
- living:{eye:362,up:136,tops:[[340,200,480,440,620,620],[462,455,735,505,75],[770,490,996,512,55]]},kit:{eye:400,up:136,tops:[[270,460,1100,532,90],[-400,801,1600,1400,971,971]]},
+ /* our home. In the living room the front door is 205 and the table 75, and in the kitchen the worktop is 90 */
+ living:{eye:387,up:116,tops:[[340,200,480,440,620,620],[459,455,736,512,579,718],[770,490,996,512,55]]},kit:{eye:387,up:142,tops:[[275,462,1010,486,592,657],[-400,801,1600,1400,971,971]]},
  bed:{eye:355,up:131,tops:[[206,445,306,470,58],[286,471,560,520,58]]},bath:{eye:370,up:121,tops:[[168,440,366,466,80]]},
  home2:{eye:392,up:130,tops:[[338,470,842,506,560,650]]},meal3:{eye:431,up:116,tops:[[200,560,1110,880,82]]},melaveh:{eye:431,up:116,tops:[[200,560,1110,880,82]]},
  /* close to a table */
@@ -41,17 +41,17 @@ RULER={
 for(const r of['living','kit','bed','bath'])RULER[r+'_n']=RULER[r];/* the same rooms at night */
 /* how tall each picture is, from its lowest ink to its highest, in centimetres. Where a picture has air round it (an apple, a glass), the air is counted. A name that ends in * is for all the pictures that begin that way */
 const CM={'w_*':165,'w_pstretch':173,'m_*':177,'m_pstretch':185,m_bike:195,'fm_*':172,'fd_*':174,'mom_*':165,pieter:172,norm:172,
- 'ez*':177,'josh_*':177,ari_sh:177,'leah_*':165,'noa*':165,noadoor:0,'rb_*':178,'fm*':175,'gm*':175,'bm*':175,'fw*':163,'gw*':163,'bw*':163,wd_m:177,wd_mw:177,wd_w:165,wd_wv:165,dn_w:172,dn_n:170,dn_m:182,dn_e:187,'ch_*':140,'sv_up_*':177,
+ ez2:176,noa1:164,leah_sh:163,ari_sh:175,rb_show:175,'ez*':177,'josh_*':177,'leah_*':165,'noa*':165,noadoor:0,'rb_*':178,'fm*':175,'gm*':175,'bm*':175,'fw*':163,'gw*':163,'bw*':163,wd_m:177,wd_mw:177,wd_w:165,wd_wv:165,dn_w:172,dn_n:170,dn_m:182,dn_e:187,'ch_*':140,'sv_up_*':177,
  /* in shul: standing to the floor, and from behind a pew */
  'km?l*':177,'kw?l*':165,adon0:150,adon1:140,adon2:141,adon3:134,adon4:123,
  /* for what is drawn in code: tallAt(room,'baby',x,y) */
  baby:50,child:120,basket:45,cot:95,carseat:60,chair:85,table:75,worktop:90,door:205,pew:95,
  pretzel:62,'dog*':62,car2_s:150,car2_f:150,car2_b:150,'car_m_*':195,'car_w_*':165,carbig_m:130,carbig_w:165,bike:107,
- sh_wine:31,hv_wine:31,sh_kcup:13,'hv_cup*':13,jcup:14,sh_candles0:38,sh_candles1:40,cand:22,hanuk:26,sh_challot_cover:26,sh_challot_cut:26,sh_challot:25,ml_cov:25,ml_two:25,ml_cut:25,
- ml_chick:20,ml_soup:19,ml_salad:18,sh_salad:18,ml_salt:9.5,sh_salt:9.5,'br*':21,'ap*':9.5,'ba*':14,bath:0,bath_n:0,'yo*':12,'oj*':13,'gl*':14,'ru*':17,rusk:5,rusk2:5,bagel:9.5,dnut:8,sv_past:20,tw_guavas:16,
- hv_candle0:25,hv_candle1:28,hv_match:9,hv_clove:11,hv_cinn:8,hv_box:12,hv_mint:11,sh_tissues:19,sh_tv:80,sh_urn:45,sh_urn_open:45,sh_urn_lid:5,sh_cup:8,sh_tbag:5,yt_cake:11,
+ sh_wine:31,hv_wine:31,sh_kcup:13,'hv_cup*':13,jcup:14,sh_candles0:38,sh_candles1:40,cand:22,hanuk:26,sh_challot_cover:26,sh_challot_cut:26,sh_challot:25,ml_cov:17,ml_two:16,ml_cut:13,
+ ml_chick:13,ml_soup:19,ml_salad:12,sh_salad:12,ml_salt:9,sh_salt:9,'br*':21,'ap*':9.5,'ba*':14,bath:0,bath_n:0,'yo*':12,'oj*':13,'gl*':14,'ru*':17,rusk:5,rusk2:5,bagel:9.5,dnut:8,sv_past:20,tw_guavas:16,
+ hv_candle0:25,hv_candle1:28,hv_match:9,hv_clove:11,hv_cinn:8,hv_box:12,hv_mint:11,sh_tissues:17,sh_tv:80,sh_urn:42,sh_urn_open:34,sh_urn_lid:5,sh_cup:8,sh_tbag:5,yt_cake:11,
  k_pot:20,k_pot_r:22,k_pot_s:22,k_pot_t:22,'k_bowl*':20,'k_mug*':11,'k_spoon*':24,rjar:18,p_crack:20,p_chee:11,p_juice:21,p_sweet:20,trol:62,
- 'tea_cup*':15,'tea_saucer*':8.5,tea_tin:14,tea_jar:15,tea_sugar:12,tea_jug:11,tea_bag:7,o_natla:15,o_basin:24,o_siddur:21,o_bag:27,o_tefillin:20,o_tallit:27,o_lulav:80,o_shofar:21,o_clock:14,o_keys:9,o_kippah:12,phone:10,mez:15,tw_rail:160,drei:6,jug:20,sid_open:24,tw_jersey:85,tw_socks:42,tw_rail0:160};
+ 'tea_cup*':14,'tea_saucer*':8.5,tea_tin:14,tea_jar:15,tea_sugar:12,tea_jug:11,tea_bag:6,o_natla:12,o_basin:24,o_siddur:21,o_bag:27,o_tefillin:20,o_tallit:27,o_lulav:80,o_shofar:21,o_clock:14,o_keys:9,o_kippah:12,phone:10,mez:15,tw_rail:160,drei:6,jug:20,sid_open:24,tw_jersey:85,tw_socks:42,tw_rail0:160};
 const cmOf=n=>{if(n in CM)return CM[n];const k=Object.keys(CM).find(k=>/[*?]/.test(k)&&new RegExp('^'+k.replace('?','.').replace('*','.*')+'$').test(n));return k?CM[k]:0},
  /* pixels to a centimetre, for something that stands at x,y in that room: on a table if that's where x,y is, and if not on the floor */
  cmAt=(room,x,y,floor)=>{const R=RULER[room];if(R.cm)return R.cm;const t=floor?0:(R.tops||[]).find(t=>x>=t[0]&&x<=t[2]&&y>=t[1]-4&&y<=t[3]+4);return!t?(y-R.eye)/R.up:t.length<6?(y-R.eye)/(R.up-t[4]):(t[4]+(t[5]-t[4])*Math.max(0,Math.min(1,(y-t[1])/(t[3]-t[1])))-R.eye)/R.up},
