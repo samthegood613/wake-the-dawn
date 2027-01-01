@@ -16,7 +16,9 @@ def steps(pg,E,sh,who,at=None):
     for k in('egg','zeroa','karpas','maror','charoset'):put(k,'p_'+k)
     sh('plate_five');put('chaz');has('Three matzot','matzot');put('m1','m2','m3');sh('three_matzot');put('cover')
     # 1. Kadesh
-    has('Which side','cushion');no('lean to the left','cush','r');put('cush','l');has('first cup','pour');put('wine');has('lifts his cup','kadesh');sh('kadesh');v('ok');t=K.say('Kiddush');ok('hagafen' in t and 'shehecheyanu' in t,'kiddush: '+t[:80]);has('women lean','women');v('ok');drink('cup1',1)
+    has('Which side','cushion');no('lean to the left','cush','r');put('cush','l');has('first cup','pour');put('wine');has('lifts his cup','kadesh');sh('kadesh');v('ok');t=K.say('Kiddush');ok('hagafen' in t and 'shehecheyanu' in t,'kiddush: '+t[:80]);has('women lean','women');v('ok');has('every woman should try','two customs')
+    if who=='w':v('sit');has('I drink most of the cup','sitting up');put('cup') # and for the later cups she leans, as she may
+    else:v('ok');drink('cup1',1)
     # 2 and 3. Urchatz and Karpas
     has('before we dip','urchatz');no('without a bracha','book');put('jug');h.wash()
     has('eat first','karpas');no('First comes the karpas','chaz');no('First comes the karpas','egg');put('karpas');has('piece of the potato','dip');no('maror, later on','held','c');no('four cups','held','cup');sh('karpas');drag('held',820,1060);K.say('Ha’adamah');has('sitting up','eat');put('cush');has('no need to lean','karpas lean');put('dish')

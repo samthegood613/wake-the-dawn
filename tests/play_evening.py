@@ -31,7 +31,7 @@ def run(b,who,W,H,plain):
             T.tap('keys');pg.wait_for_selector('#shul .tp[data-g=all]');sh('barchu');T.tap('all')
         else:T.tap('sid')
         till('go down the page');sh('siddur');no('so','Two brachot come before');T.tap('ma');T.tap('oh');T.tap('sh');till('right hand');sh('eyes');T.tap('eyes');till('echad');sh('covered');till('Two more');T.tap('ga');T.tap('so')
-        till('Amidah');no('fwd','First I step back');[T.tap('bck') for i in range(3)];sh('back3');no('bck','That was three');[T.tap('fwd') for i in range(3)];till('feet are together');sh('amidah')
+        T.tap('all','le_olam') if who=='m' else 0;till('Next is the Amidah');no('fwd','First I step back');[T.tap('bck') for i in range(3)];sh('back3');no('bck','That was three');[T.tap('fwd') for i in range(3)];till('feet are together');sh('amidah')
         if who=='m':pg.wait_for_selector('#shul .tp[data-g=all]');T.tap('all','aleinu')
         till('I’ve davened Ma’ariv');sh('after')
     bed();till('ready for bed');sh('bedroom');T.tap('lamp');ok('bed first' in cap(),'the lamp before I am in bed: '+cap());T.tap('bed');till('sit up');sh('sit')

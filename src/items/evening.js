@@ -60,7 +60,10 @@ async function evShul(gone,next){const pose=c=>$$('#cong .bk,#you .bk').forEach(
  await next(1140,hall);await wait(500);if(gone())return;
  await saying('The chazan calls out “Barchu”. We bow, and we all answer him.','בָּרוּךְ ה׳ הַמְבֹרָךְ לְעוֹלָם וָעֶד','Baruch Hashem hamevorach le’olam va’ed. Blessed is Hashem, who is blessed for ever.',1,gone);if(gone())return;
  pose('po-bow');await wait(900);if(gone())return;pose('');await wait(400);if(gone())return;
- await next(1142,()=>{});if(gone())return;await evPage(gone,1);if(gone())return;await evSteps(gone,1);if(gone())return;
+ await next(1142,()=>{});if(gone())return;await evPage(gone,1);if(gone())return;
+ /* on weekdays outside Israel, between Hashkiveinu and the Amidah (Tefillah 25:4, note 2; Sam: we say it in our shul) */
+ await next(1148,hall);await wait(400);if(gone())return;await saying('Before the Amidah we say “Baruch Hashem le’olam” together.','בָּרוּךְ ה׳ לְעוֹלָם אָמֵן וְאָמֵן','Baruch Hashem le’olam, amen ve’amen. Blessed is Hashem for ever, Amen and Amen.',1,gone);if(gone())return;
+ await next(1149,()=>{});if(gone())return;await evSteps(gone,1);if(gone())return;
  await next(1158,hall);await wait(500);if(gone())return;
  await saying('We end with Aleinu, and bow together.','וַאֲנַחְנוּ כּוֹרְעִים וּמִשְׁתַּחֲוִים וּמוֹדִים','Va’anachnu kor’im umishtachavim umodim. And we bend our knees, bow and give thanks.',1,gone);if(gone())return;
  pose('po-bow');await wait(1100);if(gone())return;pose('');await wait(300)}

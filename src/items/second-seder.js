@@ -20,7 +20,7 @@ Object.assign(SAY,{
 Object.assign(PAGES,{s2nish:[1,2,2],s2kid:[2,4,2]});
 YEAR.seder2={n:'The second seder',s:'The fifteen steps, at an Ashkenazi table',b:'Shulchan Aruch',src:'Orach Chaim 472 to 486',c:'#2c4a7c',p:[
   {h:'Two nights',t:['Outside Israel, Pesach begins with two days of Yom Tov, and there’s a seder on each night.','The fifteen steps are the same on both. We drink four cups, eat matzah and maror, and tell how we left Egypt.']},
-  {h:'How we do it',t:['We say Hagafen over each of the four cups.','I lean to the left for the cups, the matzah, the korech and the afikoman. I sit up for the maror.','We don’t eat kitniyot on Pesach, or roast meat at the seder.']}],go:secondSeder};
+  {h:'How we do it',t:['We say Hagafen over each of the four cups.','We lean to the left for the cups, the matzah, the korech and the afikoman. For the maror we sit up.','We don’t eat kitniyot on Pesach, or roast meat at the seder.']}],go:secondSeder};
 /* ----- the table. It is as big as Ezra's, so my things stand where they stand there (SED.W) ----- */
 /* every clip has a name of its own, because this table is drawn in the list of chapters as well */
 let s2N=0;
@@ -88,10 +88,13 @@ async function secondSeder(again){const my=++run,gone=()=>my!==run,W=S.who==='w'
   drop:(k,to,ui)=>{n++;A.cloth();if(n>3)ui.done();return true}});if(gone())return}
  st.mz='cov';st.step=1;await hand({say:'Maya: “There’s a cushion for each of us. Which side does it go?”',hide:()=>['cup'],things:()=>[th('cush','se_cush','A cushion',[520,1516])],
   places:()=>({l:[60,1370,180,150,'On my left'],r:[800,1370,180,150,'On my right']}),drop:(k,to,ui)=>{if(to==='r')return oops(ui,'We lean to the left. It’s easier to swallow that way, and my right hand is free.');A.cloth();ui.done();return true}});if(gone())return;st.cush=1;
- /* 1 Kadesh: 16:5, and 16:9 for how much. 16:12: women lean too, and if a woman forgot she doesn't drink again */
+ /* 1 Kadesh: 16:5, and 16:9 for how much. 16:12: it's right for every woman to try to lean, and the Rema writes that women have been lenient, by the Raavyah, who holds that nobody need lean today. If a woman forgot, she doesn't drink again. Sam: Noa's aunt explains both, and Rachel chooses */
  await pour('The first cup. I fill it to the top.','We drink four cups tonight, all of us.');if(gone())return;room();
  await okay('Noa’s uncle stands and lifts his cup. The matzot stay covered.','','Lift mine');if(gone())return;cap('');await sayIt('s2kid');if(gone())return;
- show();await okay('Maya: “Do the women lean too?”','Noa’s aunt: “We do. And if you forget, you needn’t drink it again.”','“I’ll show you how”');if(gone())return;await drink('I lean on my cushion, and drink most of the cup.');if(gone())return;
+ show();await okay('Maya: “Do the women lean too?”','','Listen');if(gone())return;
+ {const a='Noa’s aunt: “Rabbi Melamed writes that every woman should try to. But many Ashkenazi women have always sat up. They rely on those who say that nobody has to lean any more. I lean, and my sister sits up.”',b='Peninei Halacha, Pesach 16:12';
+ if(W){q=await pickOne(a,b,[['lean','“I’ll lean”'],['sit','“I’ll sit up”']]);if(gone())return;st.sit=q==='sit'?1:0}else{await okay(a,b,'“I’ll show you how, Maya”');if(gone())return}}
+ show();await drink(st.sit?'I drink most of the cup.':'I lean on my cushion, and drink most of the cup.');if(gone())return;
  /* 2 Urchatz: 16:14 */
  S.t+=10;st.step=2;await hand({say:'We wash our hands before we dip. What do I need?',hide:()=>['book'],things:()=>[BOOK('My Haggadah, for the bracha',ui=>oops(ui,'Not this time. We wash without a bracha now, and we say it later, before the matzah.')),JUG({tap:ui=>ui.done()})]});if(gone())return;
  show();await sederWash('Urchatz','Twice on the right hand, then twice on the left. No bracha.');if(gone())return;
@@ -207,7 +210,7 @@ async function secondSeder(again){const my=++run,gone=()=>my!==run,W=S.who==='w'
   while(sung.length<3){q=await byHand({W:1024,H:1536,bg:BG,box:deepBox(S2BOX,1536,1),say:sung.length?'Another one?':'Now the songs. Who starts?',back:()=>sedBoard(st,[],T),things:()=>[NAT,UNC,AUNT].filter(p=>!sung.includes(p[0])).map(([k,x,y,w,h,name])=>({k,x,y,w,h,name,tap:ui=>{A.good(sung.length+1);ui.done(k)}})),bar:()=>sung.length&&['“Thank you for having me”',ui=>ui.done('x')]});if(gone())return;if(q==='x')break;if(!WHO[q]||sung.includes(q))continue;sung.push(q);await sederLine(WHO[q][1],...SEDSONG[WHO[q][0]].slice(1),'Sing');if(gone())return}}
  await okay('Maya: “Next year I’d like to do it at my home.”',W?'Noa: “We’ll all come. Rachel can lay the plate.”':'Noa: “We’ll all come. Daniel can lay the plate.”','“Chag sameach”');if(gone())return;
  await yizkorDay('seder2','It’s nearly a week later, the last day of Pesach, and I’m in shul.','',gone);if(gone())return;
- yearEnd('The second seder',['I laid the plate, and did all fifteen steps with my own hands.','I drank four cups, with Hagafen over each one, and leaned to the left for them and for the matzah, the korech and the afikoman.','Natan had my afikoman, and gave it back for a present.','We counted the first night of the Omer.','On the last day I went out for Yizkor.'],'Have this seder again',()=>secondSeder(1))}
+ yearEnd('The second seder',['I laid the plate, and did all fifteen steps with my own hands.','I drank four cups, with Hagafen over each one'+(st.sit?'.':', and leaned to the left for them and for the matzah, the korech and the afikoman.'),'Natan had my afikoman, and gave it back for a present.','We counted the first night of the Omer.','On the last day I went out for Yizkor.'],'Have this seder again',()=>secondSeder(1))}
 
 /* "Choose a chapter" has one row for the seder, and here I choose the table by tapping it. The Ashkenazi one comes first. In practice, one doesn't need the other */
 /* a seder that I left halfway says so on its card, and asks when I tap it (pickUp) */
