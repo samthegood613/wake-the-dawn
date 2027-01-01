@@ -21,6 +21,7 @@ def run(b,who,w,h):
             q=pg.query_selector('#panel [data-n]')
             if not q:return
             q.dispatch_event('click');pg.wait_for_timeout(180)
+    def shop(q,k):pg.wait_for_selector(f'#shul .tp[data-g={q}]',state='attached');pg.wait_for_timeout(400);sh(k);big()
     def big():
         for g,a,c,x,y in pg.evaluate("()=>[...document.querySelectorAll('#shul .tp')].map(e=>{const b=e.getBoundingClientRect();return[e.dataset.g,b.width,b.height,b.left+b.width/2,b.top+b.height/2]})"):
             if a<44 or c<44 or x<0 or x>w or y<60 or y>h-80:er.append(f'{t} {g} is {a:.0f} by {c:.0f} at {x:.0f},{y:.0f}')
@@ -37,9 +38,9 @@ def run(b,who,w,h):
         r=pg.evaluate("()=>[...document.querySelectorAll('#panel [data-rd]')].map(e=>{const b=e.getBoundingClientRect();return Math.min(b.width,b.height)})");ok(min(r)>=44,f'small tiles {r}')
         pg.click('#panel [data-rd=bike]');pg.wait_for_timeout(200);ok(pg.get_attribute('#panel [data-rd=bike]','aria-pressed')=='true','bicycle not chosen');ok(pg.evaluate("()=>document.querySelector('#tcar image').getAttribute('height')")!=n0,'still the car on the map');sh('bicycle')
     tap('mik');ok('nothing to take' in cap(),'the dim mikveh: '+cap());sh('not_now');tap('shops');pg.wait_for_timeout(900);sh('driving');pg.wait_for_selector('#shul .tp[data-g=jud]',state='attached');sh('which_shop');big();ok(pg.locator('#panel .btn').count()==0,'a list of shops');tap('jud')
-    see('go','judaica');tap('cup');see('ask','cup');v('ask');see('y','mikveh_first');ok('mikveh' in cap(),'the cup: '+cap());v('y')
+    see('go','judaica');tap('cup');shop('bell','cup');tap('bell');sh('mikveh_first');ok('mikveh' in cap(),'the cup: '+cap());tap('bag')
     tap('hav');see('n','havdalah');big();tap('one');ok('single wick' in cap(),'one wick: '+cap());sh('one_wick');tap('blue');ok('blue one is wrapped' in cap(),'the candle: '+cap());tap('bes');see('n','spices');big();tap('wood');pg.wait_for_selector('#shul .tp[data-g=clove]',state='attached');pg.wait_for_timeout(400);sh('bowls');big();tap('clove')
-    tap('teh');see('y','tehillim');v('y');tap('sid');see('gran','siddur');v('gran');tap('drei');see('spin','dreidel');v('spin');v('n');see('go','all');v('go')
+    tap('teh');shop('bag','tehillim');tap('bag');tap('sid');see('gran','siddur');v('gran');tap('drei');shop('item','dreidel');tap('item');sh('spun');ok('great miracle' in cap(),'the dreidel: '+cap());tap('shelf');see('go','all');v('go')
     see('home','where_next')
     if who=='m':
         ok('Ride home' in pg.inner_text('#panel'),'by bicycle: '+pg.inner_text('#panel'));pg.click('#panel [data-rd=car]');ok('Drive home' in pg.inner_text('#panel'),'by car again');pg.click('#panel [data-rd=bike]')

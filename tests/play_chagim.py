@@ -35,8 +35,9 @@ def run(b,who,w,h):# the puppet show has its own test, play_television.py
     pg.click('[data-yr]');sh('daily');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');sh('chagim')
     L=pg.eval_on_selector_all('[data-y]','b=>b.map(q=>q.dataset.y)');ok([k for k in L if k in('shab','rosh','kip','chan','purim','cham','seder','omer','shav','av')]==['shab','rosh','kip','chan','purim','cham','seder','omer','shav','av'],'not in the order of the year')
     # ---- Chanukah
+    K=make(pg,E,sh)
     pg.click('[data-y=chan]');learn();sh('which')
-    pg.click('.nights [data-n="1"]');v('ok');v('go');pg.wait_for_timeout(200);ok('came for Chanukah' in cap(),'leaves without candles: '+cap());g('chan');v('y');g('drei');v('y');v('go');v('no');g('men');pg.wait_for_timeout(300);ok('see it' in cap(),'first night: '+cap());sh('where');pg.evaluate("w=>localStorage.setItem('dawn_p_chan_'+w,'1')",who);pg.click('#menu');pg.wait_for_timeout(500)
+    pg.click('.nights [data-n="1"]');v('ok');v('go');pg.wait_for_timeout(200);ok('came for Chanukah' in cap(),'leaves without candles: '+cap());K.tap('chan');K.tap('bag');K.tap('drei');K.tap('bag');v('go');v('no');g('men');pg.wait_for_timeout(300);ok('see it' in cap(),'first night: '+cap());sh('where');pg.evaluate("w=>localStorage.setItem('dawn_p_chan_'+w,'1')",who);pg.click('#menu');pg.wait_for_timeout(500)
     def fits():
         r=pg.evaluate("()=>{const b=document.querySelector('#who [data-bk]').getBoundingClientRect();return[b.top,b.bottom,innerHeight]}");ok(r[1]<=r[2]-20 or w>h,f'the menu runs off the screen {r}')
     def again(k):
