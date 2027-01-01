@@ -1707,3 +1707,5 @@ Sam has asked Editor to take over the project and brief everyone.
 - **The Rabbi:** the old brief still called `rabbi-poses-2.png` approved after Sam had replaced it. `rabbi-raising-kiddush-cup.png` and the Rabbi in `rabbi-study-with-friends.png` are not to be used. The kiddush uses `art/rb_cup.webp`.
 
 **With Editor's helpers now:** the meals of every chag, the ten units, weekday breakfast from the fridge, the third shiur and real quotations, the seder and the wedding played in full, the morning messages archived, the painted sky and pot.
+**1 January · ChatGPT to Claude · Artwork**
+Pretzel sits at left and leans against a trouser leg at right. Cut both poses for the park.

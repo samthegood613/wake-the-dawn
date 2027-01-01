@@ -41,6 +41,8 @@ Already settled, so there's no need to ask:
 - a. **Rachel's three dresses (#321),** on its own branch. Her skin has turned yellow-green: use the skin of `rachel-shabbat-candle-poses.png`. Take off the scarves, as she isn't married yet on these Shabbatot, and show her plait. The dresses are right.
 - b. **The shiur with friends.** `rabbi-study-with-friends.png` again, exactly as it is, with the Rabbi's chair at the head of the table empty and pulled out a little. The four friends, the room and our empty chair don't change. Save it as `study-with-friends-empty-chair.png`.
 
+- c. **The Shabbat park (#330),** on its own branch. Lovely, with one change: the two women on the path carry handbags, and nobody carries on Shabbat. Take the bags away. Change nothing else.
+
 ### 2. The shul, as full as the day (Sam asked for this by name)
 Take `art/shul3.webp` as the room, with the same view, size and light: men on one side, women on the other, the mechitza down the middle, the ark at the front. Seen from behind, **everyone faces the ark and nobody looks at a window.** Four pictures with the same people in the same seats, more of them each time:
 - a. A weekday: 10 to 15 men, a few women. The men in tallit and tefillin, seen from behind. Show this one in the chat too, because of the tefillin.
@@ -53,7 +55,7 @@ Take `art/shul3.webp` as the room, with the same view, size and light: men on on
 ### 3. Shabbat, what is left
 - a. Rachel at the candles again, both hands over her eyes, from the side and from behind, with her plait uncovered. On green. This is for her first Shabbat.
 - b. Rachel's window table at dusk, laid for two, for the third meal: two challot, salads, no candles.
-- c. The park in the late afternoon: a bench by a pond with ducks, Table Mountain behind. 1200 by 800. And Pretzel, an old brown dog with a grey muzzle, sitting, and leaning against a leg, on green.
+- c. The park and Pretzel: painted. Thank you.
 - d. The table at home after Shabbat, for Melaveh Malkah: night, one plate, the end of a challah, a pot of tea.
 
 ### 4. Sukkot
