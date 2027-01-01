@@ -382,6 +382,8 @@ async function leave(){busy=true;cap('');await mezuzah();$('#fade').style.opacit
 /* one painted place at a time. Each has one thing to do, and nowhere to wander */
 const TP=(g,x,y,w,h,n)=>`<g class="tp" data-g="${g}" tabindex="0" role="button" aria-label="${n}"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#0000"/><circle cx="${x+w/2}" cy="${y+h/2}" r="${h>400?12:9}" fill="#fff" stroke="#ffffff66" stroke-width="8"/></g>`;
 const view=(k,cx,inner)=>easel(...META[k],cx,`<image href="${IMG[k]}" width="${META[k][0]}" height="${META[k][1]}"/>`+inner);
+/* the mountain in a window: pink at sunrise and sunset, and under a blue sky between them */
+const viewKey=()=>S.t>=450&&S.t<1020?'view_d':'view',viewNow=()=>IMG[viewKey()];
 const bigScreen=()=>vw>=700&&vh>=700;
 /* on a wide screen, a soft copy of the painting fills what the painting doesn't reach */
 function sides(){const h=$('#shul'),i=h.querySelector('svg image'),b=h.querySelector('.bdp');if(b)b.remove();if(vw<=vh||!i||(+i.getAttribute('width')||0)<600)return;h.insertAdjacentHTML('afterbegin',`<img class="bdp" alt="" src="${i.getAttribute('href')}">`)}
