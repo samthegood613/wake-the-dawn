@@ -30,7 +30,7 @@ def run(b,who,W,H):
         s('broken');T(right);till('only enough for one day');s('choose');T(pick);till('safer' if pick=='wait' else 'Yes.');v('ok');T('men');till('eight days');s('eight');v('ok');till('praise and thank');s('praise');v('ok')
         for j in range(4):
             pg.wait_for_selector('#panel [data-n]');pg.wait_for_timeout(200);s(f'hanis{j+1}') if j in(0,1,3) else None;pg.query_selector('#panel [data-n]').dispatch_event('click')
-        till('dark soon');s('curtain');v('ok');till('put my menorah')
+        till('dark soon');s('curtain');T('off');till('put my menorah')
     s=sh;s('menorah');pg.close();return E
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome');E=[]

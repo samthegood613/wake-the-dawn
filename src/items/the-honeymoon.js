@@ -66,7 +66,7 @@ function honeymoon(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==
 
  /* ================= 2. the road ================= */
  const street=boxed=>box7(1190,898,street7()+whoAt('street','m_stand',W?256:166,842)+whoAt('street','w_stand',W?166:256,842)+`<g class="tp" data-g="car" tabindex="0" role="button" aria-label="The car">${pic('car2_s',330,666,380,199)}</g>`
-   +(boxed?thing7('box','The cool box',720,690,170,180,`<ellipse cx="805" cy="849" rx="54" ry="5" fill="#3a2010" opacity=".3"/>${pic('cool_s',755,782,100,68)}`):''),[90,360,820,520],1),
+   +(boxed?thing7('box','The cool box',720,690,170,180,`<ellipse cx="805" cy="849" rx="42" ry="4" fill="#3a2010" opacity=".3"/>${pic('cool_s',766,795,78,53)}`):''),[90,360,820,520],1),
   /* from my seat: what is through the windscreen, the siddur on the dashboard, and the wheel on the right */
   seat=(out,tps)=>box7(900,1000,`<rect x="-2000" y="-2000" width="5000" height="5000" fill="#c9a777"/><path d="M-2000 560H3000V3000H-2000Z" fill="#5b4a40"/><clipPath id="ws7"><rect x="10" y="90" width="880" height="390"/></clipPath><g clip-path="url(#ws7)">${out}</g>${pic('car_in',0,0,900,1000)}`
    +thing7('siddur','My siddur',95,760,210,215,`<ellipse cx="200" cy="958" rx="100" ry="12" fill="#3a2010" opacity=".3"/>${pic('o_siddur',110,790,180,173)}`)
@@ -156,7 +156,7 @@ function honeymoon(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==
 
  /* ================= 4. supper ================= */
  const cook=(st)=>box7(900,1260,room7+(st>1?lit7(36,560,234,70):'')+(done.counter==='cloth'?'<path d="M556 588L884 588L899 632V646L582 644Z" fill="#dfe6ea" stroke="#3a2417" stroke-width="2"/>':'')+(st?stand7('k_pot',108,600,120):'')+(st>1?steam7(96,536):'')
-   +(st>1?'':cool7(190,1215))+(st?'':thing7('pot','Our big pot',390,1030,250,185,prop7('k_pot',515,1205,220)))+(st<2?thing7('meat','The chicken',655,1060,220,155,`<ellipse cx="765" cy="1203" rx="76" ry="9" fill="#3a2010" opacity=".28"/><g transform="translate(765 1206)">${DRAW7.meat()}</g>`):''),st>1?[0,300,900,760]:[0,480,900,760]);
+   +(st>1?'':cool7(190,1215))+(st?'':thing7('pot','Our big pot',390,1030,250,185,prop7('k_pot',515,1205,176)))+(st<2?thing7('meat','The chicken',655,1060,220,155,`<ellipse cx="765" cy="1203" rx="76" ry="9" fill="#3a2010" opacity=".28"/><g transform="translate(765 1206)">${DRAW7.meat()}</g>`):''),st>1?[0,300,900,760]:[0,480,900,760]);
  S.t=1080;await next(()=>cook(0));if(gone())return;
  await tap7(K,'Supper is chicken, in our own pot.','',['pot'],{meat:'First the pot goes on the hob.'});if(gone())return;A.tone(420,.2,.08);cook(1);
  await pickOne('Our pot is on the hob.','Now the chicken.',[]);if(gone())return;A.cloth();cook(2);await okay('The chicken is cooking.','','Lay the table');if(gone())return;
