@@ -16,7 +16,8 @@ async function cmTef(next,gone){let q;S.cmt=0;const table=bag=>{easel(1200,800,6
   await next(480,()=>table(1));if(gone())return;
   await okay('It’s one of the middle days of Sukkot. Some Ashkenazi men put on tefillin today, and some don’t.','It depends on custom. Peninei Halacha, Moadim 10:2','Why?');if(gone())return;
   q=await pickOne('Tefillin are a sign, and so is Shabbat, so we don’t wear them then. Some say sitting in the sukkah is a sign too. Others say these days are partly for work, so tefillin are worn.','Both are right. I keep the custom of my family or my shul.',[['leave','Leave my tefillin at home']]);if(gone())return;
-  if(q==='tef'){S.cmt=1;A.cloth();table(0);await wait(rewinding()?0:700);if(gone())return}}
+  /* Sam, 1 January: no bracha on them on Chol Hamoed */
+  if(q==='tef'){S.cmt=1;A.cloth();table(0);await okay('I take my tefillin to shul. On Chol Hamoed I put them on without a bracha.','','Go to shul');if(gone())return}}
 function cholHamoed(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==='w',pal=W?'Noa':'Ezra',K='chm',me=S.who+'_stand',they=W?'noa':'ez';let q;
  /* the Amidah's words, with today named in them */
  const P=SAY.rcyaaleh.ph.map(p=>p.slice()),Y=YTN.sukkot;P[5]=['בְּיוֹם '+Y[0],'beyom '+Y[1],'on '+Y[2]];
