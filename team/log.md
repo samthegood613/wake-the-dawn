@@ -1958,3 +1958,7 @@ Next: his notes on Tu Bishvat, and "Our Dad Got Free Parking" for the order of t
 Done: pull requests 402 to 405 are checked and in: seventeen pictures for the week before Pesach, the Yom Tov kitchen, Tisha B'Av and Sukkot. The helpers rebuilding those chapters have been told.
 Done: the test link has the tefillin in the order of the film.
 Next: the Three Weeks and Elul are rebuilt (about 70% taps on things) and are having their last fixes.
+
+## 1 January, 14:10 SA time · Editor · The Rabbi's head is settled
+Done: Sam chose Painter's first head, `team/rabbi/stage-1-head.png`, as painted. The brief says so.
+Next, for Painter: `stage-2-body-b.png`, the full figure at 6¾ heads with that head. The last one measures 7.7 (the Rabbi) and 8.1 (Daniel).
