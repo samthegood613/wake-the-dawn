@@ -26,6 +26,4 @@ n,l,s,_=cv2.connectedComponentsWithStats(grey);keep=np.isin(l,[i for i in range(
 o=Image.open('originals/bookshelf-spines-and-open-book.png').convert('RGB').crop((300,440,1240,1010));o=np.array(o);hs=cv2.cvtColor(o,cv2.COLOR_RGB2HSV)
 m=~((hs[...,0]>45)&(hs[...,0]<75)&(hs[...,1]>150));m=cv2.erode(m.astype(np.uint8),np.ones((3,3),np.uint8));n,l,s,_=cv2.connectedComponentsWithStats(m);m=l==1+s[1:,4].argmax()
 im=Image.fromarray(np.dstack([o,soft(m)]));im=im.crop(im.getchannel('A').point(lambda v:255*(v>40)).getbbox());save(im.resize((720,round(im.height*720/im.width)),Image.LANCZOS),'sid_open')
-# the shore at Sea Point, for Tashlich: it fills the phone as it is
-save(Image.open('originals/elul-shore.png').convert('RGB'),'elul_shore')
 json.dump(M,open('art/meta.json','w'),separators=(',',':'))

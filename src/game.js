@@ -161,7 +161,7 @@ const chat=k=>k==='lost'?lostChat():k==='pal'?morningChat(k):k==='shop'?shopMess
    key      name                       who they are                                          file
    shul     Shul group                 the group that makes up the minyan                    game.js
    noa      Noa (also Noa · Shopping)  my friend who has just moved                          game.js, items/: tea-at-noas, tu-bishvat, omer, seder, rosh-chodesh, three-weeks
-   mom      Mom                        my mother, whom I call Imma                           items/elul
+   mom      Mom                        my mother, whom I call Mom                            items/elul
    ezra     Ezra                       my friend                                             items/: seder, omer, three-weeks
    thandi   Thandi (from work)         a colleague at the office                             items/: morning-messages, elul
    megan    Work · Megan               the person at work who plans the meeting              game.js

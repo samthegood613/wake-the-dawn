@@ -1,12 +1,16 @@
-/* ===== ELUL: the shofar, saying sorry, Selichot, the sea and the Ten Days =====
+/* ===== ELUL: the shofar, saying sorry and Selichot. Then, after Rosh Hashanah, THE TEN DAYS: the King in the Amidah, and kapparot =====
+   Tashlich is in the Rosh Hashanah chapter.
    Played with the hand: each step is a thing I touch or carry (by-hand.js), and the words I choose are only the ones I say to somebody.
    The bedside clock and lamp, the open book and the bedroom are drawn in three-weeks.js (tw_...). Small things drawn here wait for a painter.
    Halachah: Peninei Halacha, Yamim Nora'im (book 15), each section read on ph.yhb.org.il/en/15-CC-SS and noted beside its rule as C:S.
-   The verses are from Sefaria: Psalms 27:1, 24:1, 145:1, 84:5 and 65:3, Daniel 9:7, Micah 7:19. The translations are ours.
+   The verses are from Sefaria: Psalms 27:1, 24:1, 145:1, 84:5 and 65:3, Daniel 9:7. The translations are ours.
    The night of Selichot: the middle of the night in Cape Town in September is about a quarter to one, by the sun. That time is worked out, and not from the book.
-   Sam, 31 December: kapparot is a chicken or money, as I choose. At Tashlich Rachel chooses. Left out: going back again and again to a Torah teacher (5:5) */
-YEAR.elul={n:'Elul',s:'The shofar, asking forgiveness, Selichot and Tashlich',b:'Peninei Halacha',src:'Days of Awe 2, 3 and 5',c:'#5a4a7c',own:1,p:[],go:elulMonth};
+   Sam, 31 December: kapparot is a chicken or money, as I choose. Left out: going back again and again to a Torah teacher (5:5) */
+YEAR.elul={n:'Elul',s:'The shofar, asking forgiveness and Selichot',b:'Peninei Halacha',src:'Days of Awe 2 and 5',c:'#5a4a7c',own:1,p:[],go:()=>elulMonth()};
+YEAR.ten={n:'The Ten Days',s:'The holy King in the Amidah, and kapparot',b:'Peninei Halacha',src:'Days of Awe 5',c:'#6b4a3a',own:1,p:[],go:()=>elulMonth(1)};
 MONTHS.push(['Elul','',['elul']]);
+{const m=MONTHS.find(q=>q[0]==='Tishrei')[2];m.splice(m.indexOf('rosh')+1,0,'ten')}
+THUMB.ten=()=>`<svg viewBox="0 0 400 330" preserveAspectRatio="xMidYMid slice"><rect x="-200" y="-200" width="900" height="900" fill="#8a5c34"/>${pic('sid_open',10,60,380,225)}${el_he(290,165,'הַמֶּלֶךְ',44)}</svg>`;
 THUMB.elul=()=>`<img src="${IMG.shul3}" alt="" style="object-position:50% 58%;filter:brightness(.55) sepia(.3)"><svg viewBox="-60 -70 120 120"><circle r="52" fill="#fdf7e8cc"/><image href="${IMG.o_shofar}" x="-46" y="-25" width="92" height="50"/></svg>`;
 
 /* ---- the drawings ---- */
@@ -28,7 +32,8 @@ const EL_GROUND={out:['#c9b28c','#bfa680','#d1bc98','#c4ad86','#ddcba8'],street:
  /* a tzedakah box, its foot at y */
  el_box=(x,y)=>`${tw_shade(x,y-2,64)}<g ${TW_INK}><path d="M${x-58} ${y-112}h116v110h-116z" fill="#8fa6b8"/><path d="M${x-64} ${y-132}h128v22h-128z" fill="#a9bccb"/><path d="M${x-26} ${y-124}h52" stroke-width="7"/></g>${el_he(x,y-44,'צדקה',34)}`;
 
-function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:{},visits:0,paid:0,peace:'',thandi:'',heard:1},W=S.who==='w',pal=W?'Noa':'Ezra',other=W?'Leah':'Ari',him=W?'her':'him',L=TW_INK,HE=(x,y,t,z,c)=>el_he(x,y,t,z,c);let q;
+/* ten: the Ten Days, a chapter of its own after Rosh Hashanah */
+function elulMonth(ten){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:{},visits:0,paid:0,peace:'',thandi:'',heard:1},W=S.who==='w',pal=W?'Noa':'Ezra',other=W?'Leah':'Ari',him=W?'her':'him',L=TW_INK,HE=(x,y,t,z,c)=>el_he(x,y,t,z,c);let q;
  const scene=(t,a)=>tw_scene(gone,t,a),
   pause=ms=>wait(rewinding()?0:ms),
   no=(ui,c,s='')=>{helped('elul');ui.say(c,s,1);return false},
@@ -42,7 +47,7 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
   me=(room,x,floor,flip,k=S.who+'_stand')=>man(room,k,x,floor,flip),
   dim=(a,c='#0c1545')=>a?`<rect x="-3000" y="-3000" width="9000" height="9000" fill="${c}" opacity="${a}" pointer-events="none"/>`:'',
   /* in shul, with my siddur open in front of me. The book is 760 wide, from y 200 to 650 */
-  inShul=(x='',d=.45,e=880)=>(d==='sea'?`<g transform="translate(-180 -330)">${tw_wide(pic('elul_shore',0,0,1024,1536),1024)}</g>`:d==='pond'?`<g transform="translate(-250 -60) scale(1.2)">${tw_deep('pond',1100,733,40)}</g>`:`<g opacity=".9">${pic('shul3',-112,-560,1024,1536)}</g><rect x="-900" y="-900" width="2600" height="3000" fill="#2b1a10" opacity="${d}"/><path d="M-900 640h2600v1200h-2600z" fill="#8a5c34" ${L}/>${tw_front(e)}`)+`${tw_siddur(200)}${x}`,
+  inShul=(x='',d=.45,e=880)=>`<g opacity=".9">${pic('shul3',-112,-560,1024,1536)}</g><rect x="-900" y="-900" width="2600" height="3000" fill="#2b1a10" opacity="${d}"/><path d="M-900 640h2600v1200h-2600z" fill="#8a5c34" ${L}/>${tw_front(e)}${tw_siddur(200)}${x}`,
   BOOK={W:800,H:860,box:[20,210,760,640],bg:'#7a5533'},
   /* a verse on the right page. I read it a piece at a time, by touching it, and what it says comes up on the left page */
   verse=(t,a,V,src)=>{let i=0;const Y=k=>V.length>3?300+k*80:330+k*96;return(t===null?byHand:x=>scene(t,x))({...BOOK,...a,
@@ -57,6 +62,7 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
  /* ======== 1. The first morning of Elul (2:1): four blasts at the end of Shacharit, tekiah, shevarim, teruah, tekiah. A custom, and not an obligation; someone who
     didn't hear it needn't go looking. I listen to each, and touch in my siddur the one I heard ======== */
  S.L=S.Ls=1;NO=0;
+ if(!ten){
  {const M={tek:[[0,150]],shev:[[0,42],[54,42],[108,42]],ter:[...Array(9)].map((_,i)=>[i*17,11])},NM={tek:'Tekiah',shev:'Shevarim',ter:'Teruah'},WHAT={tek:'That was one long sound.',shev:'That was three sounds, like sighs.',ter:'That was a run of short sounds.'},
    SEQ=['tek','shev','ter','tek'],Y={tek:330,shev:440,ter:550},bars=(k,x,y,c,z=1)=>M[k].map(([a,l])=>`<rect x="${x+a*z}" y="${y}" width="${l*z}" height="${22*z}" rx="${6*z}" fill="${c}"/>`).join('');
   let n=0,on1=0;
@@ -208,33 +214,17 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
    if(q==='home')break;seen.add(q);
    if(q==='pal'&&o.asked.pal)await comeBack(0);else await{mum:goMum,pal:goPal,talk:goTalk}[q](1);if(gone())return}}
 
- /* ======== 6. Tashlich, the first afternoon of Rosh Hashanah (3:15): a custom, at the sea, a river or another natural water, with Michah 7:19. Without one, at a well or a cistern.
-    Most women didn't say it; those who wish to may. Sam: Rachel chooses ======== */
- q=await scene(990,{W:900,H:1600,box:[0,210,900,1330],bg:'#e9dcc2',say:'The first afternoon of Rosh Hashanah. Many people go to water, and say Tashlich.',sub:W?'Most women didn’t say it in the past. Those who wish to may.':'',back:()=>pic('map',0,0,900,1600)+`<rect x="-3" y="-3" width="906" height="1606" fill="none" ${L}/>`,
-  things:()=>[['sea',150,420,290,230,'The sea'],['pond',400,630,230,160,'The pond in the park'],['tap',684,1440,270,210,'My house, with its tap']].map(([k,x,f,w,h,n])=>thing(k,x,f,w,h,'',n,ui=>{if(k==='tap')return no(ui,'That’s my house. The custom is to go to water outside, like a sea or a river.');A.step();ui.done(k)}))});if(gone())return;
- o.water=q;
- {const sea=q==='sea',P={W:1100,H:733,box:[345,140,560,590],f:715,r:'pond',x:620,ps:[[430,640],[830,640]]},bk=shabMe()+'_back';P.h=tallIn(P.r,bk,P.f);const who=W?['bw1','bw2']:['bm0','bm2'];let shook=0,read=0;
-  const base=()=>`<rect x="-900" y="-900" width="3000" height="1300" fill="#f3d9a8"/>${tw_deep('pond',1100,733,40)}`+P.ps.map(([x,y],i)=>man(P.r,who[i],x,y)).join(''),
-   pondside=()=>({W:P.W,H:P.H,box:P.box,bg:'#c98a5c',back:base,
-    say:read?'Some people shake out their clothes, to show what they’re shaking off.':'I stand by the water.',
-    things:()=>[!read&&!o.watched&&thing('book',P.x+P.h*.22,P.f-P.h*.36,P.h*.34,P.h*.26,'','My machzor. I say Tashlich',ui=>{A.page();ui.done('book')}),
-      read&&thing('hem',P.x,P.f-P.h*.1,P.h*.6,P.h*.5,'','My pockets and my hem. I shake them out',ui=>{shook++;A.cloth();ui.say(shook===1?'':'');ui.draw();$$('#shul .dr animate').forEach(e=>e.beginElement&&e.beginElement())},{dot:shook>2?0:1})].filter(Boolean),
-    front:()=>me(P.r,P.x,P.f,0,bk)+(read?'':tw_foot('o_siddur',P.x+P.h*.175,P.f-P.h*.4,P.h*.126))+(shook?`<g class="dr" pointer-events="none">${[...Array(16)].map((_,i)=>`<circle cx="${P.x-50+(i*37)%100}" cy="${P.f-P.h*.45+(i*29)%60}" r="${4+i%3}" fill="#6b5a7a" opacity="0"><animate attributeName="cy" to="${P.f-P.h*.9-(i*13)%60}" dur="1.8s" fill="freeze" begin="indefinite"/><animate attributeName="cx" to="${P.x-170+(i*89)%340}" dur="1.8s" fill="freeze" begin="indefinite"/><animate attributeName="opacity" values="1;1;0" dur="1.8s" fill="freeze" begin="indefinite"/></circle>`).join('')}</g>`:''),
-    bar:()=>['Walk home',ui=>{A.step();ui.done('home')}]}),
-   /* the sea: I'm in the painting already, with my machzor open. Daniel is the man at the front, and Rachel the woman in green. The others are there to greet, or not */
-   ME=W?{book:[567,868],hem:[493,1030]}:{book:[914,900],hem:[835,1030]},OTH=W?[['man',230,1160,'An older man','“Shanah tovah.” “Shanah tovah. Good to see you here.”'],['near',842,1060,'The man beside me','“Shanah tovah.” “A good year to you.”']]:[['near',493,1060,'The woman beside me','“Shanah tovah.” “A good year to you.”'],['far',350,900,'A woman further along','“Shanah tovah.” “Shanah tovah. Good to see you here.”']],
-   seaside=()=>({W:1024,H:1536,box:[W?143:324,500,700,560],bg:'#8a6a58',back:()=>tw_wide(pic('elul_shore',0,0,1024,1536),1024),
-    say:read?'Some people shake out their clothes, to show what they’re shaking off.':'I stand by the water.',
-    things:()=>[!read&&!o.watched&&thing('book',ME.book[0],ME.book[1]+60,130,120,'','My machzor. I say Tashlich',ui=>{A.page();ui.done('book')}),
-      read&&thing('hem',ME.hem[0],ME.hem[1]+70,190,140,'','My pockets and my hem. I shake them out',ui=>{shook++;A.cloth();ui.say('');ui.draw();$$('#shul .dr animate').forEach(e=>e.beginElement&&e.beginElement())},{dot:shook>2?0:1}),
-      ...OTH.map(([k,x,f,n,t])=>thing(k,x,f,130,320,'',n,ui=>{A.tick();ui.say(t)},{dot:0}))].filter(Boolean),
-    front:()=>shook?`<g class="dr" pointer-events="none">${[...Array(18)].map((_,i)=>`<circle cx="${ME.hem[0]-60+(i*37)%120}" cy="${ME.hem[1]+(i*29)%70}" r="${5+i%3}" fill="#f3e6cc" stroke="#3a2417" stroke-width="1.500" opacity="0"><animate attributeName="cy" to="${ME.hem[1]-150-(i*23)%120}" dur="1.8s" fill="freeze" begin="indefinite"/><animate attributeName="cx" to="${ME.hem[0]+40+(i*53)%260}" dur="1.8s" fill="freeze" begin="indefinite"/><animate attributeName="opacity" values="1;1;0" dur="1.8s" fill="freeze" begin="indefinite"/></circle>`).join('')}</g>`:'',
-    bar:()=>['Walk home',ui=>{A.step();ui.done('home')}]}),shore=sea?seaside:pondside;
-  q=await scene(1000,shore());if(gone())return;
-  if(q==='book'){await(async()=>{const V=[['יָשׁוּב יְרַחֲמֵנוּ','yashuv yerachamenu','He will have compassion on us again,'],['יִכְבֹּשׁ עֲוֺנֹתֵינוּ','yichbosh avonoteinu','and tread down our wrongs.'],['וְתַשְׁלִיךְ בִּמְצֻלוֹת יָם','vetashlich bimtzulot yam','You will throw into the depths of the sea'],['כָּל־חַטֹּאותָם','kol chatotam','all their sins.']];await verse(null,{say:'I read it slowly.',turn:'Close the machzor',dim:o.water},V,'Michah 7:19')})();if(gone())return;read=1;o.say=1;
-   await byHand(shore());if(gone())return;o.shook=shook}}
+ if(o.thandi==='later'){await rings(1160);if(gone())return;cap('');
+  await chatWith('Thandi',['T','#4b6f8c','thandi'],'I’ve thought about how I spoke to you. Will you forgive me?',[{th:'What do I answer?',o:[['Yes. I forgive you.','Thank you.']]}],'Put my phone down');if(gone())return}
 
- /* ======== 7. The Ten Days: the Amidah's words (5:2). Ashkenazim do not repeat for the other changes ======== */
+ /* ======== what happened ======== */
+ const got=['mum','talk'].filter(k=>o.asked[k]).map(k=>k==='mum'?'my mom':WHO[k][0]),miss=['mum','talk'].filter(k=>!o.asked[k]).map(k=>WHO[k][0]);
+ yearEnd('After Elul',[
+  !o.paid?`I still owe ${pal} R200.`:o.peace==='yes'?`I paid ${pal} back, and we’re at peace.`:`I paid ${pal}. I have more visits to make.`,
+  got.length===2?`I asked ${got.join(' and ')} to forgive me.`:got.length?`I asked ${got[0]}. ${miss[0]} is still waiting.`:`${miss.join(' and ')} haven’t heard from me.`,
+  'I said Selichot. Next comes Rosh Hashanah.'],'Live this month again',()=>openYear(S.who,'elul'));return}
+
+ /* ======== 1. The Ten Days: the Amidah's words (5:2). Ashkenazim do not repeat for the other changes ======== */
  {const TL={mel:['הַמֶּלֶךְ','HaMelech'],kel:['הָאֵל','HaEl']},tile=(k,x,y)=>`<rect x="${x-120}" y="${y-100}" width="240" height="96" rx="8" fill="#ffeeb0" ${L}/>${HE(x,y-50,TL[k][0],44)}${tw_words(x,y-18,TL[k][1],24,'#6a5540',500)}`,
    line=(gap,c='')=>HE(578,310,'בָּרוּךְ אַתָּה ה׳',40)+(gap?`<rect x="458" y="342" width="240" height="96" rx="8" fill="#fff8e0" stroke="#8a7a68" stroke-width="4" stroke-dasharray="12 9"/>`:'')+HE(578,500,'הַקָּדוֹשׁ',44)+tw_words(214,330,'The third bracha',28,'#6a5540')+tw_words(214,372,'of the Amidah',28,'#6a5540')+c;let put1=0;
   await scene(450,{...BOOK,say:'In the Ten Days of Repentance we call Hashem the holy King.',sub:'I put the word into the third bracha.',back:()=>inShul(line(!put1)+(put1?tile('mel',578,438):'')),
@@ -251,10 +241,7 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
   await scene(470,{...BOOK,box:[20,210,760,820],say:'Another day I finish, and I can’t remember which words I said.',sub:'Habit is strong. If I’m not sure, I take it that I said the old ones.',back:()=>inShul(amidah(),.45,1180),
    things:()=>[...am3((k,ui)=>{if(k!=='av')return no(ui,'I go back to the beginning of the Amidah.');A.page();ui.done(1)}),thing('bag',290,1150,500,390,tw_shade(290,1142,230)+tw_foot('o_bag',290,1150,560),'My bag. I go to work',ui=>no(ui,'I don’t go yet. If I’m not sure, I daven the Amidah again.'))]});if(gone())return;
   A.good(2)}
- if(o.thandi==='later'){await rings(1080);if(gone())return;cap('');
-  await chatWith('Thandi',['T','#4b6f8c','thandi'],'I’ve thought about how I spoke to you. Will you forgive me?',[{th:'What do I answer?',o:[['Yes. I forgive you.','Thank you.']]}],'Put my phone down');if(gone())return}
-
- /* ======== 8. kapparot (Yamim Noraim 5:8). Sam's ruling is that I choose a chicken or money. With money, some pass it over the head, and others, who leave the
+ /* ======== 2. kapparot (Yamim Noraim 5:8). Sam's ruling is that I choose a chicken or money. With money, some pass it over the head, and others, who leave the
     custom, just give it to tzedakah: "each person may choose". So it may go over my head, or straight into the box ======== */
  {const st={},BX=[650,380,140,170,'The tzedakah box'];const TAB=`<ellipse cx="560" cy="792" rx="270" ry="14" fill="#3a2417" opacity=".25"/><g ${L}><path d="M350 560h26v226h-26zM744 560h26v226h-26z" fill="#8a5c34"/><path d="M320 530h480v34h-480z" fill="#a9743f"/></g>`,
    cash=(x,y)=>[100,50].map((n,i)=>el_note(n,x-52+i*8,y-66-i*14,104)).join('');
@@ -267,9 +254,4 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
     st.v=o.kap=k;A.cloth();k==='chick'?ui.say('“Let this be my exchange, let this be my substitute, let this be my atonement.”','Then it is slaughtered, and its meat goes to people who need a proper meal before the fast and after it.'):ui.say('“Let this be my exchange, let this be my substitute, let this be my atonement.”','I give it to tzedakah.');return true},
    bar:()=>st.v==='chick'||st.given?['Towards Yom Kippur',ui=>ui.done(1)]:null});if(gone())return}
 
- /* ======== what happened ======== */
- const got=['mum','talk'].filter(k=>o.asked[k]).map(k=>k==='mum'?'my mom':WHO[k][0]),miss=['mum','talk'].filter(k=>!o.asked[k]).map(k=>WHO[k][0]);
- yearEnd('After Elul',[
-  !o.paid?`I still owe ${pal} R200.`:o.peace==='yes'?`I paid ${pal} back, and we’re at peace.`:`I paid ${pal}. I have more visits to make.`,
-  got.length===2?`I asked ${got.join(' and ')} to forgive me.`:got.length?`I asked ${got[0]}. ${miss[0]} is still waiting.`:`${miss.join(' and ')} haven’t heard from me.`,
-  'I said Selichot. Next comes Yom Kippur.'],'Live this month again',()=>openYear(S.who,'elul'))})()}
+ yearEnd('After the Ten Days',['I said “HaMelech HaKadosh”.',o.caught?'I put a mistake right straight away.':'I went back to the beginning once.',o.kap==='chick'?'I did kapparot with a chicken.':'I gave money for kapparot.'],'Live these days again',()=>openYear(S.who,'ten'))})()}
