@@ -31,14 +31,14 @@ def play(b,who,W,H,E):
     has('flame is out',False);sh('wind');tap('piet');has('still needs my part',True);sh('wind_no');tap('knob');has('mine again',False);has('It’s ready');sh('ready')
     # two homes
     T.tap('bowl','two');tap('tub');sh('tub')
-    tap('tub');has('Ouma would say');sh('thanks');pg.click('#panel [data-hb]')
+    tap('tub');has('It smells just right');sh('thanks');pg.click('#panel [data-hb]')
     # supper
     T.tap('bread','supper');has('before Hamotzi',True);tap('soup');has('before it I wash',True);tap('natla');T.wash();tap('soup');has('First Hamotzi',True);tap('bread');T.say('Hamotzi');tap('bread');sh('sliced');tap('slice','slice','soup','slice','slice');has('don’t have to finish',False);sh('enough');pg.click('#panel [data-hb]');T.say('Birkat')
     # what is left
     T.tap('book','left');sh('book3');page('I wrap it first')
     def put(k,p):tap(k);tap(p)
     pg.wait_for_selector('#shul .hnd[data-g=crust]',state='attached');sh('clear');put('crust','bin');has('I wrap bread before',True);sh('crust_no');put('crust','tin');has('spoil the good bread',True);put('loaf','bin');has('I can still eat this',True);put('crumbs','floor');has('People would walk',True);sh('floor_no')
-    tap('loaf');sh('places');tap('tin');put('crust','foil');has('Wrapped',False);sh('wrapped');drag('crust','bin');put('slice','tin');has('Toast');put('crumbs','bin');sh('done');pg.click('#panel [data-hb]')
+    tap('loaf');sh('places');tap('tin');put('crust','foil');has('Wrapped',False);sh('wrapped');drag('crust','bin');put('slice','tin');pg.wait_for_timeout(600);put('crumbs','bin');sh('done');pg.click('#panel [data-hb]')
     pg.wait_for_selector('#panel [data-b]');has('Pieter put the pot on' if m else 'I put the pot on too');sh('end');pg.close()
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);E=[]

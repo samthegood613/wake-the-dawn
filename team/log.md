@@ -2149,3 +2149,10 @@ From the December review (the list in `team/reviews`), and from Sam's audit for 
 **Not used:** `seder-ezra` and `seder-noa`. The seder has painted pictures already.
 
 **Next:** the Pesach, Tu Bishvat, Elul, suit, new month, Yom Tov, Rosh Hashanah and Sukkot paintings are being put in now.
+
+## 2 January, 00:59 SA time · Helper · The everyday chapters, read through
+**Done.** Every everyday chapter played at 390 by 780, with each screenshot looked at and each line read. What was wrong with each is in `team/reviews/checked.md`, the counts are in `team/play-not-read.md`, and the lines that were cut are in `team/archive/everyday-read-through.md`.
+Three scenes are by hand now: the milk spoon, the kelim mikveh and the nails of Noa's mezuzot. The words no longer lie on a face in Noa's doorway, at her table, at the team lunch or at the end of the shiur on lashon hara.
+Small changes outside my own files: none in `by-hand.js`, `meal.js` or `head.html`. In `game.js`, the mikveh and four lines that said "you".
+**For Sam.** The short morning is still a card of ticks. Is that how it should stay? On the eruv map it says "Nobody carries because of a map in a game". It talks about the game, but it guards against a mistake, so I left it.
+**For Painter.** A saucepan of soup without its lid, a gas ring, a cupboard with a bin in it, a frying pan on its hob, and an open box for the dishes with a towel on its edge. They are drawn in code until then.

@@ -56,7 +56,7 @@ const CW_SRC='Peninei Halacha, Likutim II 1:11',CW_SRC3='Peninei Halacha, Likuti
    no:{ok:'Ezra isn’t in any danger. He has only learnt what Ari said about him.',lh:'I carried Ari’s words to the person they were about. That has a name of its own.',sr:'Ari did say it.'}}];
 function carefulAt(who,tale){run++;S=fresh(who,2);S.yr='careful';S.tale=tale;S.pose='up';S.t=1185;F().dressed=1;busy=false;tx=null;clearHint();$('#title').classList.remove('on');$('#lids').className='open';careful()}
 function careful(){const my=++run,gone=()=>my!==run;(async()=>{let q,cur='',taught=0,fresh7='';const slip=new Set();const d=fit6().d,M={},ALL=[...CW_HIS,...CW_MINE],P=k=>CW_PILE.find(p=>p.k===k),C=c=>ALL.find(x=>x.c===c),
- room=()=>easel(900,1350,450,`<g transform="translate(0 ${d})"><g transform="scale(1 -1)">${pic(TEACH.pic,0,-2,900,1350)}</g>${pic(TEACH.pic,0,0,900,1350)}</g>`),
+ room=(x=0)=>easel(900,1350,450,`<g transform="translate(0 ${d+x})">${aboveHim()}${pic(TEACH.pic,0,0,900,1350)}</g>`),
  mark=(k,x='')=>{const p=k&&P(k);return `<i class="k5m${p?' a0':''}${x}"${p?` data-a="${k}" style="--d:${p.d};--l:${p.l}"`:''}>${p?CW_SIGN(p):''}</i>`},
  /* a card in words: the case, and where it lies */
  words=c=>{const x=C(c);return (x.read||x.q)+(M[c]?' '+P(M[c]).n+'.':'')},
@@ -90,6 +90,8 @@ function careful(){const my=++run,gone=()=>my!==run;(async()=>{let q,cur='',taug
   cur='';c=left>1?'“Take another.”':'“And the last one.”';s=''}
  cur='';await show('“That’s the table. Look at which cases lie together.”','I tap a place to see its cards. I tap a card to read it again.','I’ve looked','all');if(gone())return;
  room();q=await pickOne('“Now ask me something.”','',[['hear','What do I do when someone starts telling me?'],['why','Why is it so serious? They’re only words']]);if(gone())return;
+ /* a long answer, so he sits lower and the words stay off his face */
+ if(q==='hear')room(150);
  await okay(q==='hear'?'“Say that you’d rather not hear it, and talk about something else. The Rambam says not to sit with people who make a habit of lashon hara, or listen to them.”':'“The Sages say that the second Temple was destroyed because of baseless hatred and lashon hara.”',(q==='hear'?'Rambam, Hilchot De’ot 7:6':'Yoma 9b')+', in '+CW_SRC,'Thank you');if(gone())return;
  if(!knows('careful'))LS.set('learnt_'+S.who,[...learnt(),'careful']);
  yearEnd('A shiur on lashon hara',['I learnt three names: lashon hara, hotza’at shem ra and rechilut. I learnt when a warning is allowed.','I placed three cases.'+(slip.size?` ${slip.size===1?'One':slip.size} went to the wrong place first, and I heard the reason.`:''),'The page is on my bookshelf now, in the Chafetz Chaim.'],'Sit down again',()=>carefulAt(S.who))})()}

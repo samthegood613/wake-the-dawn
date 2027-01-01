@@ -17,7 +17,10 @@ def run(b,who,w,h):
         pg.evaluate("([w,d,f,x])=>{localStorage.clear();localStorage.setItem('dawn_learnt_'+w,JSON.stringify(['mez','kel','order']));localStorage.setItem('dawn_save5',JSON.stringify({who:w,day:d,cup:false,f,x,pose:'up',log:{},help:[],got:[],L:1,t:480}))}",[who,day,F,x]);pg.reload();pg.wait_for_selector('#who [data-go]');pg.wait_for_timeout(500);pg.click('#who [data-go]');pg.wait_for_timeout(1100)
     cap=lambda:pg.inner_text('#cap');pan=lambda:pg.inner_text('#panel')
     def g(q):pg.wait_for_selector(f'#shul [data-g={q}]',timeout=20000);pg.wait_for_timeout(250);pg.eval_on_selector(f'#shul [data-g={q}]','e=>e.dispatchEvent(new MouseEvent("click",{bubbles:true}))')
-    def v(q):pg.wait_for_selector(f'#panel [data-v="{q}"]',timeout=20000);pg.wait_for_timeout(120);pg.click(f'#panel [data-v="{q}"]')
+    def v(q):
+        # the nail is a thing in the picture, and it has the same name as a button to go on
+        pg.wait_for_selector(f'#panel [data-v="{q}"],#shul .tp[data-g="{q}"]',state='attached',timeout=20000);pg.wait_for_timeout(120);b=pg.query_selector(f'#panel [data-v="{q}"]')
+        b.click() if b else pg.eval_on_selector(f'#shul .tp[data-g="{q}"]','e=>e.dispatchEvent(new MouseEvent("click"))')
     def clear(k,sel):  # the words and the buttons must not cover this
         pg.wait_for_timeout(550);r=pg.evaluate("s=>{const a=document.querySelector(s).getBoundingClientRect(),c=document.querySelector('#cap').getBoundingClientRect(),p=document.querySelector('#panel').getBoundingClientRect();return[a.top-c.bottom,(p.height?p.top:innerHeight)-a.bottom,a.left,innerWidth-a.right]}",sel);ok(min(r)>=-1,f'{k} covered {[round(q) for q in r]}')
     # the phone waits on the bedside table, then comes with me
@@ -42,16 +45,16 @@ def run(b,who,w,h):
     # Noa: the car, the doorway, the photo
     begin(1,2300,chat={'friend':0});pg.wait_for_timeout(400);pg.click('#nxt [data-go1]');g('to');pg.wait_for_timeout(1500);sh('drive')
     v('ok');sh('noa');g('scroll');pg.wait_for_selector('#shul [data-g=l]',state='attached',timeout=12000);pg.wait_for_timeout(600);sh('side');g('r');sh('high');g('b');g('turn');g('turn');clear('lean','#shul #mz image');sh('lean');g('fix');v('ok')
-    pg.wait_for_selector('#panel .btn');[(pg.locator('#panel .btn:not(.alt)').first.dispatch_event('click'),pg.wait_for_timeout(350)) for _ in range(6) if 'Tap with' not in pan()]
-    pg.wait_for_selector('#panel [data-v=ok]');clear('hammer','#shul #mz image');sh('hammer')
+    pg.wait_for_selector('#panel .btn');[(pg.locator('#panel .btn:not(.alt)').first.dispatch_event('click'),pg.wait_for_timeout(350)) for _ in range(6) if pg.query_selector('#panel .btn:not(.alt)')]
+    pg.wait_for_selector('#shul .tp[data-g=ok]',state='attached');clear('hammer','#shul #mz image');sh('hammer')
     for i in range(4):v('ok');pg.wait_for_timeout(700)
     def ham(a=None,b=None):
-        # one by touching the mezuzah, the other with the button; the other way round in the kitchen
+        # the nail at the top, and the nail at the bottom
         a=a or g;b=b or v
         pg.wait_for_selector('#shul [data-g=ok]',state='attached');pg.wait_for_timeout(300);clear('room hammer','#shul #mz image');sh('room_hammer');a('ok');pg.wait_for_timeout(700);b('ok');pg.wait_for_selector('#shul [data-g=ok]',state='detached');pg.wait_for_timeout(700)
     clear('up','#shul #mz image');sh('up');v('ok');pg.wait_for_selector('#shul [data-g=r]');pg.wait_for_timeout(600);sh('bedroom');g('l');pg.wait_for_timeout(200);ok('left' in cap(),'bed left: '+cap());g('w');pg.wait_for_timeout(200);ok('too low' in cap(),'bed low: '+cap());g('r');ham();sh('bed_up');v('ok');pg.wait_for_timeout(600);g('r');ham(v,g);sh('kit_up');v('ok');v('ok');sh('noa3')
     v('n');v('ok')
-    v('q');pg.wait_for_selector('#panel [data-sd]');sh('photo');pg.click('#panel [data-sd]');pg.wait_for_selector('#panel [data-pd]',timeout=9000);sh('answer');pg.click('#panel [data-pd]');pg.wait_for_selector('#shul #ppl image');sh('rabbi');v('ok');g('l');g('r');g('t');sh('lintel');v('ok');v('y');v('n');ok('without the bracha' in cap(),'ruling: '+cap());sh('ruling');v('ok');g('hall');pg.wait_for_timeout(300);g('r');pg.wait_for_timeout(700);v('ok');pg.wait_for_timeout(600);v('ok');pg.wait_for_timeout(600);ok('what to look for' in cap(),'after: '+cap());ok(pg.locator('#shul #mz image').count()==1,'no mezuzah on the lounge');sh('look_for');v('ok');pg.wait_for_timeout(600);ok('my lounge' in cap(),'Noa: '+cap());v('ok');pg.wait_for_timeout(900);ok('first mezuzot' in cap(),'home: '+cap())
+    v('q');pg.wait_for_selector('#panel [data-sd]');sh('photo');pg.click('#panel [data-sd]');pg.wait_for_selector('#panel [data-pd]',timeout=9000);sh('answer');pg.click('#panel [data-pd]');pg.wait_for_selector('#shul #ppl image');sh('rabbi');v('ok');g('l');g('r');g('t');sh('lintel');v('ok');v('y');v('n');ok('without the bracha' in pan(),'ruling: '+pan());sh('ruling');v('ok');g('hall');pg.wait_for_timeout(300);g('r');pg.wait_for_timeout(700);v('ok');pg.wait_for_timeout(600);v('ok');pg.wait_for_timeout(600);ok('what to look for' in pan(),'after: '+pan());ok(pg.locator('#shul #mz image').count()==1,'no mezuzah on the lounge');sh('look_for');v('ok');pg.wait_for_timeout(600);ok('my lounge' in cap(),'Noa: '+cap());v('ok');pg.wait_for_timeout(900);ok('first mezuzot' in cap(),'home: '+cap())
     # shul on another morning, from the front door. Every thing can be tapped, in any order, and none has to be
     dots=lambda:sorted(pg.evaluate("()=>[...document.querySelectorAll('#shul .tp')].filter(e=>e.querySelector('circle')).map(e=>e.dataset.g)"))
     def big(k):  # each thing is big enough for a finger, and clear of the badge

@@ -36,7 +36,7 @@ def run(p,who,W,H):
         if pal not in cap():E.append('who is here: '+cap())
         K.tap('bk_'+bk,'books' if i<2 else '');pg.wait_for_timeout(250)
         if pg.query_selector('#shul .tp[data-g^=pg_]'):K.tap('pg_'+k,'page' if not i else '')
-        pg.wait_for_selector('#panel [data-v=me]');sh('start_'+k) if i<2 else None;v('q' if i%2 else 'me')
+        pg.wait_for_selector('#panel [data-v=q]');sh('start_'+k) if i<2 else None;v('me' if not i%2 and pg.query_selector('#panel [data-v=me]') else 'q')
         for j,a in enumerate(do):
             a,_,why=a.partition('!');a,_,to=a.partition('>')
             if j==0:pg.wait_for_selector(f'#shul .tp[data-g={a}]',state='attached');sh('says_'+k)

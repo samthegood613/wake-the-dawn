@@ -73,8 +73,10 @@ def run(b,who,W,H):
     pg.evaluate("s=>localStorage.setItem('dawn_save5',s)",pg.evaluate("w=>JSON.stringify({who:w,day:2,cup:false,f:{modeh:1,washed:1,netilat:1,wc:1,rinsed:1,asher:1,kippah:1,corners:1,tz:1,dressed:1,shoes:1,boker:1,torah:1,davened:1,made:1,chat:{friend:1}},x:1740,pose:'up',log:{},help:[],got:[],L:1,t:480})",who));pg.reload();pg.wait_for_timeout(800);pg.click('#who [data-go]');pg.wait_for_timeout(900)
     pg.locator('.hs[data-h=shelf]').dispatch_event('click');pg.wait_for_selector('#panel [data-k=cc]');pg.click('#panel [data-k=cc]');pg.wait_for_selector('#panel [data-t=careful]');sh('contents');pg.click('#panel [data-t=careful]')
     pg.wait_for_selector('#panel .page');seen=''
-    for i in range(4):
-        pg.wait_for_timeout(350);seen+=pg.inner_text('#panel .page')+'\n';r=pg.evaluate("()=>{const p=document.querySelector('#panel'),q=p.getBoundingClientRect();return [p.scrollHeight>p.clientHeight+2,q.bottom>innerHeight-79,[...p.querySelectorAll('.he')].some(e=>e.scrollWidth>e.clientWidth+1)]}")
+    for i in range(9): # a long page is split in two on a small phone
+        pg.wait_for_timeout(350)
+        if not pg.query_selector('#panel .page'):break
+        seen+=pg.inner_text('#panel .page')+'\n';r=pg.evaluate("()=>{const p=document.querySelector('#panel'),q=p.getBoundingClientRect();return [p.scrollHeight>p.clientHeight+2,q.bottom>innerHeight-79,[...p.querySelectorAll('.he')].some(e=>e.scrollWidth>e.clientWidth+1)]}")
         ok(not r[1],f'page {i+1} is in the bottom 80px');ok(not r[2],f'page {i+1}: the Hebrew runs off the page')
         if i in(1,2,3):sh(f'page{i+1}')
         pg.click('#panel [data-n]')
