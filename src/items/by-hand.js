@@ -16,6 +16,7 @@
    });
    ui.say(words,source,wrong)  ui.draw()  ui.done(value)  ui.wait(ms)  ui.busy
    A thing with no tap: one tap picks it up, and a tap on a place puts it down. If there is only one place, one tap takes it there. It can always be dragged.
+   A thing can be a place too, if it has the same name in places(): a basket that I fill and then pick up
    byHand() is remembered as one answer (where-i-stopped.js), so draw the result again from the value it gives back, and keep that value a short string.
    In the tests: taps.py T.tap('fish'), then T.tap('table'). */
 function byHand(o){return kept(()=>new Promise(res=>{const my=run,W=o.W||800,H=o.H||600;let up=null,end=false,top=0,low=0;
@@ -25,7 +26,7 @@ function byHand(o){return kept(()=>new Promise(res=>{const my=run,W=o.W||800,H=o
   dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="${Math.max(7,W/90)}" fill="#fff" stroke="#ffffff66" stroke-width="${Math.max(6,W/100)}" pointer-events="none"/>`,
   hit=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#0000"/>`,
   put=(k,p)=>{up=null;const ok=o.drop&&o.drop(k,p,ui);if(ok)A.tick();if(!end)draw();return ok},
-  tap=q=>{if(ui.busy||end)return;if(q.tap){up=null;q.tap(ui);return}const S0=Object.keys(spots(q.k));if(S0.length===1)return put(q.k,S0[0]);up=up===q.k?null:q.k;A.tick();draw()};
+  tap=q=>{if(ui.busy||end)return;if(up&&up!==q.k&&spots(up)[q.k])return put(up,q.k);if(q.tap){up=null;q.tap(ui);return}const S0=Object.keys(spots(q.k));if(S0.length===1)return put(q.k,S0[0]);up=up===q.k?null:q.k;A.tick();draw()};
  function draw(){const T=list(),P=up?spots(up):{},was=$('#shul svg')&&$('#shul').dataset.hands===String(my)?$('#shul svg').style.cssText:'';
   easel(W,H,W/2,(o.bg?`<rect x="${-3*W}" y="${-3*H}" width="${7*W}" height="${7*H}" fill="${o.bg}"/>`:'')+(o.back?o.back():'')+Object.entries(P).map(([k,[x,y,w,h,n]])=>up?`<g class="tp" data-g="${k}" tabindex="0" role="button" aria-label="${n}">${hit(x,y,w,h)}${dot(x+w/2,y+h/2)}</g>`:'').join('')
    +T.map(q=>`<g class="tp hnd${up===q.k?' up':''}" data-g="${q.k}" tabindex="0" role="button" aria-label="${q.name}"${up===q.k?' aria-pressed="true"':''}>${q.art||''}${hit(q.x,q.y,q.w,q.h)}${q.dot===0||up?'':dot(q.x+q.w/2,q.y+q.h/2)}</g>`).join('')+(o.front?o.front():''));
