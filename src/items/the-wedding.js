@@ -370,8 +370,10 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
  await okay('The Rabbi: “We need ten men at the meal. And we need a new face: somebody who hasn’t yet shared in your simcha. Because he has come, there is more of it.”','For Ashkenazim one new face is enough. On Shabbat and Yom Tov the day itself is enough.','Come to the table');if(gone())return;
  /* the hall, sheva-table.js. Peninei Halacha, Mishpacha: 5:23 the clothes and the week, 5:24 a mitzvah and not a duty every day, 5:25 ten men, seven of them with bread, a new face and a dish for him */
  const hall={bag:1,names:W?{bride:'Me',dadr:'My dad',mumr:'My mom',bro:'My brother'}:{groom:'Me',dadd:'My dad',mumd:'My mom'}},nm=k=>shevaName(k,hall);
- await next(()=>shevaHall(hall,1370,[0,1000,1000]));if(gone())return;
- await okay('Noa and Ezra have laid the tables for thirty people.','We sit in the middle of the long table. I can drag to look along it.','Sit down');if(gone())return;
+ await next(()=>{});if(gone())return;
+ /* Painter's hall: I come in and find my place beside the one I married */
+ {const me=W?[540,520,110,160]:[424,520,120,160];await byHand({W:1024,H:1536,full:1,box:[0,480,1024,900],say:'Noa and Ezra have laid the tables for thirty people.',sub:'We sit in the middle of the long table.',back:()=>pic('sv_wide',0,0,1024,1536),things:()=>[{k:'seat',x:me[0],y:me[1],w:me[2],h:me[3],name:'My place at the head table',tap:ui=>{A.step();ui.done(1)}}]})}if(gone())return;
+ shevaHall(hall,1370,[0,1000,1000]);
  {const K=['dadd','norm','noa'];hall.tap=K;hall.tags=Object.fromEntries(K.map(k=>[k,nm(k)]));shevaHall(hall,1850)}
  await until('wed','Uncle Norman’s plane landed this morning, so he missed the wedding. Who is the new face tonight?','Tap the new face.',[],'norm',{dadd:`${W?'Daniel’s dad':'My dad'} walked to the chuppah with ${W?'Daniel':'me'}. A new face is somebody who wasn’t at the wedding.`,noa:'Noa was at the wedding, and danced with us. A new face is somebody who wasn’t there.'});if(gone())return;
  hall.tap=[];hall.tags={norm:nm('norm')};shevaHall(hall,1907);

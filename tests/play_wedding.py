@@ -164,7 +164,7 @@ def run(b,who,w,h):
         fin('move',*r[:2]);fin('down');fin('up');pg.wait_for_timeout(350)
     def seen(t,k):
         pg.wait_for_selector('#panel [data-v=ok]:not([data-hit])');ok(t in cap(),f'{k}: '+cap())
-    seen('thirty people','the hall');v('ok','hall')
+    hand('seat','hall')
     hand('dadd','faces');ok('wasn’t at the wedding' in cap(),'a new guest: '+cap());sh('newface_no');hand('norm');seen('5:25','Norman');v('ok','norman');hand('past','pastries');seen('suitcase','the suitcase');v('ok','dish')
     tp('cup');pg.wait_for_selector('#panel [data-h=R]')
     for x in 'RRLL':pg.click(f'#panel [data-h={x}]');pg.wait_for_timeout(2900)

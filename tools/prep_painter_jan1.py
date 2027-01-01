@@ -23,3 +23,11 @@ for y in range(170):
     for k in range(3):o[y,:,k]=np.interp(sx,x,row[:,k])
 save('fl_shul_dawn',Image.fromarray((o+g[...,None]*25).clip(0,255).astype('uint8')))
 json.dump(M,open('art/meta.json','w'))
+# the twins' things, and the three dayanim: listening, speaking and smiling
+P=parts('twins-props.png',1)
+for n,x,y,h in(('tw_pram',200,200,330),('tw_sb',650,250,210),('tw_sg',1100,250,210),('tw_bb',220,660,300),('tw_bg',660,660,300),('tw_pil',1100,660,220),('tw_eli',1540,650,430)):save(n,at(P,x,y),h)
+P=parts('dayanim.png',1)
+for r,t in enumerate(('','s','j')):
+    for c,n in enumerate(('dy0','dy1','dy2')):save(n+t,at(P,210+c*415,230+r*412),330)
+i=Image.open('originals/sheva-brachot-hall.png').convert('RGB');i.save('art/sv_wide.webp',quality=80,method=6);M['sv_wide']=list(i.size)
+json.dump(M,open('art/meta.json','w'))
