@@ -1901,3 +1901,21 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 ## 1 January, 10:47 SA time · Editor · The audit: play it, don't read it
 Done: `team/play-not-read.md`, Sam's priority. Every chapter counted, with what each one becomes. `src/items/by-hand.js`: one way of picking things up and putting them down, for every chapter. First scene built with it: supper in the Nine Days, out of the fridge and onto the table. `play_threeweeks.py` prints `ERRORS []` for both. Sam's eight answers on Painter's pictures are in `decisions.md` and the queue.
 Next: the chapters, worst first, one owner each.
+
+## 1 January, 10:53 SA time · Editor · Ten choices that are now taps
+Done: the two challot, the Havdalah candles, the spice boxes, the two shops, the light switch and the cup are tapped and no longer picked from a list. The glasses and the sukkah's apple are drawn again. A candle bought while wandering no longer crosses it off the story's list. Tests: wander, Shabbat, Friday, Yom Tov, lost property, Sukkot, my own shopping and the chagim print `ERRORS []`.
+Being built: the Three Weeks and Elul; the new month and the Omer; Friday and the night of Shavuot; Yom Tov and the seder; the friend who converts; the twins' first Shabbat; the sheva brachot hall.
+
+## 1 January, 10:57 SA time · Editor · A friend who converts
+Done: a chapter after Yom Tov, and a row of cards to practise with. Leah for Rachel, Josh for Daniel. 156 questions of our own, each with its place in Peninei Halacha; the Beth Din, from either chair; the Kiddush the friend sponsors. Editor read every card. `play_friend.py` prints `ERRORS []` for both. Two lines elsewhere changed to fit: Leah's list for the cottage, and who had a grandfather there in 1948 (with the Omer's owner).
+For Painter: the Beth Din's room, three dayanim, Leah and Josh from behind. All are in the queue.
+
+## 1 January, 11:19 SA time · Editor · Our first Shabbat, and the twins at their own pace
+Done: a new chapter after the morning after the wedding, where Rachel prays for a boy or a girl at the candles, and the line that answers it when the twins are born. The twins' chapters are longer and both parents wear their Shabbat clothes. Any Hebrew name can be written at the end of the names book. Hagomel at the brit checked against Berakhot 16:5. Tests print `ERRORS []`.
+For Painter: the twins, Moses baskets, pram, nurse, the grandfather who pushes the pram, the chair of Eliyahu, the candle table, the box of wedding presents, and Rachel's flowered scarf with her eyes covered.
+
+## 1 January, 11:33 SA time · Editor · A ruler for every room, and the sheva brachot hall
+Done: `src/items/sizes.js`. In the home painting Daniel was 133cm tall and the wine bottle about 50cm. Now I say where something stands, and its size follows from the room's eye line. `tests/check_sizes.py` plays a chapter and lists whatever is out. Used so far in our first Shabbat; the other rooms are next.
+Done: sheva brachot in a hall with thirty people, fifteen of them men. Ten are counted, the zimun has its wedding words, and six men and the Rabbi say the seven brachot. Two cups: the Rema, Even Ha'ezer 62:9.
+The green car: only the car lot in the twins' chapter still has it on purpose. Netlify's version is older than the new cars.
+For Painter: the sheva brachot hall as one wide painting with the same guests, and the six men standing with the cup in the right hand.
