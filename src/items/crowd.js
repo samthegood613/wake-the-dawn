@@ -59,7 +59,7 @@ const LVC={wd:{f:1,t:1,tef:1,rows:1},sh:{f:.6,t:.5},yt:{f:.9,t:.75},hh:{f:1,t:.9
  crowdMan=(c,n)=>{const L=MLOOK[scat(n+3)<c.t?1:0];return[L[n%L.length],!(c.tef&&scat(n*3+1)<c.tef)]},
  seatTaken=(c,q,r,i)=>c.rows?q==='m'||r%2&&!i:scat(r*7+i*3+(q==='w'?5:1))<c.f;
 /* me, seen from behind: in my Shabbat clothes on Shabbat, with tefillin on a weekday morning, and in my tallit once I'm married */
-function meBack(w,lv,out){const m=w==='m',tal=m&&lv!=='sn'&&lv!=='sf'&&isMarried('m');
+function meBack(w,lv,out){const m=w==='m',tal=m&&lv!=='sn'&&lv!=='sf'&&lv!=='ev'&&isMarried('m');
  if((S.yr==='shab'||S.yr==='shday')&&!tal){const q=shabMe()+'_back',[bw,bh]=META[q],H=m?1110:890;return`<g class="bk shb">${pic(q,-H*bw/bh/2,(m?360:272)-H,H*bw/bh,H)}</g>`}
  return asYr(!(lv==='wd'||lv==='hm'&&S.cmt),()=>back(w,m?tal?1:0:3,out))}
 const shulUp=(w,out,lv)=>`<g id="stnd" data-stand="${lv}">${shulInner(w,out,lv,1)}</g>`,

@@ -2,6 +2,7 @@ import sys,os
 from playwright.sync_api import sync_playwright
 from meal_steps import Table
 from taps import make
+from kohanim_steps import hagbah
 # plays Sukkot with taps and drags on the picture. What comes after the size is the way it's played:
 #  right   everything right first time, and the sukkah pin with the first photo
 #  wrong   every mistake, one after another, each with its photo and its answer, until it's right
@@ -133,6 +134,7 @@ def run(b,who,W,H,how):
         pg.wait_for_timeout(1100)
     till('We sing all of Hallel');crowd('hallel');tap('hatz');has('Not at that one','hatzlicha');tap('hosh');sh('waving');tap('hodu')
     if who=='w' and 'buy' not in how:till('give her set back');sh('give');tap('give')
+    hagbah(pg,K,E,who)
     eat=how[2] if len(how)>2 else 'out'
     if who=='w' and how[0]!='gate':
         till('I carry my plate');sh('plate');drag('plate',190,800) if eat!='out' else put('plate','out')

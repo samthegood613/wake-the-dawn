@@ -32,7 +32,8 @@ The audit and its order are in `team/play-not-read.md`. State in the afternoon o
 | Shabbat day and Rosh Hashanah by hand | Done, in `next`, with the second round: seven cards for the gabbai, dinner with friends, Tashlich at the sea |
 | The second night's seder in full, `second-seder.js`; the first night is shorter | Done. Pictures: queue 21 |
 | Games for Shabbat afternoon, the park, and the first pins: `shabbat-games.js`, `badges.js` | Done. Pictures: queue 22 |
-| Shabbat at home, the end of the day and Birkat Kohanim | Being built |
+| The end of the day (`evening.js`), Kaddish, Birkat Kohanim and hagbah | Done. Asking for rain is ready, and no chapter has a date for it yet |
+| Shabbat at home | Being built |
 | The eruv: `eruv.js`, `eruv-days.js` | Done. Pictures: queue 20 |
 | The food bank (`food-bank.js`) and the Torah school (`torah-school.js`) | Done. Pictures: queue 20 |
 | Payday and giving, and the coffee machine: `team/designs/giving-eruv-school.md` | Being built |
