@@ -7,7 +7,7 @@ Updated by ChatGPT, 30 December 2026.
 - After Monday, either character can choose Short on time. A lift is coming. Choose the prayers, check the plan against the Shacharit chart and try again with another time. The last plan stays on the device, separate from the morning save. This exercise records no prayers as said.
 - Home: Modeh Ani, washing, Asher Yatzar, tzitzit, dressing, shoes, the morning brachot (with the brachot about identity), the brachot on Torah, davening at home (Rachel).
 - Out: the mezuzah at the door, the street, the map, and shul with eight moments of Shacharit, plus Torah reading on Monday.
-- Breakfast: apple, yoghurt, water or a full bread meal, with brachot before and after. On Tuesday I can have the apple and yoghurt together, and choose which to say a bracha on first (`src/items/breakfasts.js`).
+- Breakfast: I open the fridge and take juice, yoghurt, cheese or an apple, or tap the fruit, rusks or bread on the counter. The food stands on my table, and I tap it for its bracha and then to eat. Bread is still a panel. On Tuesday the apple and yoghurt can come out together, and I tap the one to bless first. Coffee from the kettle, before davening (black) or after.
 - Banana, rusk and orange juice are built and hidden. Each appears once its pictures are in `art/`: `ba0` to `ba2`, `ru0` to `ru2`, `oj0` to `oj2`. The rusk also needs a jar people can see on the counter.
 - The bookshelf (`src/items/bookshelf.js`): six books on a painted shelf (`shelf`, `contents`, `openBook`), nine things to learn. `dawn_ribbon_m` and `dawn_ribbon_w` keep the page where I stopped. The mezuzah, the mikveh and two foods open once I've learnt how. What I've learnt is saved as `dawn_learnt_m` and `dawn_learnt_w`.
 - My dvar Torah (`src/items/dvar-torah.js`): on Tuesday, once Noa's mezuzah is up, I share something I've learnt with her.
@@ -59,8 +59,8 @@ Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`
 ## The shul, side by side
 `shulInner` in `src/game.js` draws ChatGPT's painting (`shul2`) with both sides of the mechitza. `ROWS` holds each pew's top, its floor and where people stand. `shulNear` keeps the view on the player's own side. `build.sh` leaves out the old `shul` and `shul_w`.
 
-## Tefillin (Claude, 30 December)
-`src/items/tefillin.js`: `tefillin()` before davening, `carryTorah()` after hagbah on Monday, `tefOff()` at the end. `F().tef` is 1 while they are on and 2 when they are off. The pictures come from `tools/prep26.py`. In the pews, the men (and Daniel from behind) are not yet painted wearing tefillin.
+## Tefillin (Claude, 30 December; by hand since 1 January)
+`src/items/tefillin.js`: `tefillin()` before davening, `carryTorah()` after hagbah on Monday, `tefOff()` at the end. `F().tef` is 1 while they are on and 2 when they are off. `STRAP` is the whole path of the strap, in one table. `strapGo()` is the strap that follows a finger. `tf_read()` is the book, and `tf_reach()` the button that opens it at the step I'm on. `knewTefillin()` reads `dawn_tefknew`, for the badge to come. Leaving halfway starts the tefillin again. The bare arm and head, and the two boxes, come from `tools/prep_tefillin_bare.py`; the older close-ups (`t_arm`, `t_hand`, `t_head`) are still used on Rosh Chodesh. `tests/tef.py` puts them on and takes them off for any test.
 
 ## The work meeting (Claude, from ChatGPT's design and painting, 30 December)
 `src/items/work-meeting.js`. Tuesday, after davening: Megan's message, the Chafetz Chaim (a sixth book on the shelf, topic `work`), a short drive, and the meeting. Saved as `F().work`. The meeting has two halves, both from Sam's book, 6.16: turning gossip aside, and warning the others about a painter who took my deposit.
@@ -72,7 +72,7 @@ Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`
 ## The night of Shavuot (Claude, with ChatGPT's painting, 30 December)
 `src/items/the-night-of-shavuot.js`, `YEAR.shav`, picture `shav` from `tools/prep28.py`, test `tests/play_shavuot.py`. `LEARN` holds the three things to learn; each is an async function, so another can be added there.
 
-**Rebuilt as a night with hours in it (Editor, 31 December), smallest version.** `shavuot()` runs the clock: a first sitting, a quarter to one (the Rabbi's shiur on Ruth, or the next word), three o'clock (tea, the steps, a nap, or bed), half past four (the Ten Commandments or another word), and the dawn. `sitting()` is one sitting: `word()` shows Pirkei Avot 1:1 with three words to tap (`.wd`), and each word opens a named source and a question with no right answer. `ASKED` names each word for the closing card. My chavruta is Ezra for Daniel and Leah for Rachel, and the other of Daniel and Rachel is met at the shiur and over tea. `LEARN.ten` and `passOn` are reused; `LEARN.ruth` and `LEARN.avot` are not used now, and stay until the tablets (#154) are in. The file starts from the version on `claude/tablets`, so the two merge cleanly apart from `shavuot()` itself. Halachah: Peninei Halacha, Moadim 3:2, 13:8 to 13:12, and Prayer 10:7.
+**Rebuilt as a night with hours in it (Editor, 31 December), smallest version.** `shavuot()` runs the clock: a first sitting, a quarter to one (the Rabbi's shiur on Ruth, or the next word), three o'clock (tea, the steps, a nap, or bed), half past four (the Ten Commandments or another word), and the dawn. `sitting()` is one sitting: `word()` shows Pirkei Avot 1:1 with three words to tap (`.wd`), and each word opens a named source and a question with no right answer. `ASKED` names each word for the closing card. My chavruta is Ezra for Daniel and Leah for Rachel, and the other of Daniel and Rachel is met at the shiur and over tea. `LEARN.ten` and `passOn` are reused; `LEARN.ruth` and `LEARN.avot` are not used now, and stay until the tablets (#154) are in. The file starts from the version on `claude/tablets`, so the two merge cleanly apart from `shavuot()` itself. Halachah: Peninei Halacha, Moadim 3:2, 13:8 to 13:12, and Prayer 10:7. Since 1 January it is played by hand: I drag round the shul and its hall, and each thing to learn is a thing to do.
 - Sounds and small pictures (`src/items/sounds-and-icons.js`): `hearing()` decides what I hear from the picture on the screen. `ICON` holds the small pictures for buttons.
 - The Jewish year (`MONTHS` and `THUMB` in `src/items/chagim.js`): the chagim in order. A new chag needs its key in `MONTHS` and a picture in `THUMB`.
 
@@ -103,7 +103,7 @@ Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`
 ## The story, the wedding and Shabbat (Editor, 31 December, #216)
 - **Three ways in.** "Begin with the dawn" is the story, played in order. Chapters open as they are lived, and "I've played before" opens them all after asking. Wander has no pressure.
 - **The wedding** is one chapter from both sides. Rachel is dragged round Daniel seven times, and Daniel slides the ring on by dragging it. Each walks to the chuppah with parents. Stand-ins wait for Painter (queue 6 and 9).
-- **Friday** (`src/items/shabbat-friday.js`). The clock runs towards candle lighting. I drag each room to look round and tap what needs seeing to: the fridge light, the paper, a shower, Shabbat clothes, my phone, the table. What I leave undone comes back at the meal. Rachel lights, covers her eyes and says the bracha. Daniel says the bracha and lights. The cup is filled by holding the button.
+- **Friday** (`src/items/shabbat-friday.js`). The clock runs towards candle lighting. I drag each room to look round and tap what needs seeing to: the fridge light, the paper, a shower, Shabbat clothes, my phone, the table. What I leave undone comes back at the meal. Rachel lights, covers her eyes and says the bracha. Daniel says the bracha and lights. The cup is filled by holding the button. Since 1 January my home is one strip I walk along, and everything on the list is done by hand. `herPrayer()` is Rachel asking in her own words at the candles: `dawn_prayer` keeps what she asked for, on the phone only, and `dawn_herPrayer` is true once she has used her own words (for a badge). Her words never go into what the feedback button sends.
 - **Shabbat day** (`src/items/shabbat-day.js`). Shul, counting the seven called up, the kiddush, who I talk to there, the Rabbi's shiur, lunch, an afternoon of my choosing, the third meal, three stars to tap, Havdalah in its order with two matches because the candle is finished, Melaveh Malkah, and the Judaica shop on Sunday.
 - **The Judaica shop** has no list any more. Everything on the shelves and counter is tapped.
 - **Sources** for every new chapter are in `team/sources/`, gathered from Peninei Halacha.
@@ -145,3 +145,31 @@ Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`
 
 ## 1 January (Editor)
 The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or a phone left in a pocket on Shabbat are shaken out at the front door, not lifted out.
+
+## 1 January, two new chapters (Editor)
+- **Wool and linen** (Every day, before the wedding): the verse and the rule, a rail of four suits (three coats for Rachel), labels to turn, the shaatnez laboratory, a microscope, the linen taken out.
+- **A few days by the sea** (Every day, after the morning after): packing by Leah's list, Tefillat HaDerech in full, the cottage kitchen kashered by tapping each thing and then what it needs, supper.
+
+## 1 January, joined the same night (Editor)
+- **Rosh Hashanah, Yom Kippur, Sukkot, Shemini Atzeret:** the meals are played with `src/items/meal.js`, with each day's Kiddush and its addition to bentshing. Havdalah after Yom Kippur is in `yom-kippur.js`.
+- **Seder, wedding, the week before Pesach, Noa's opening:** played step by step. A half-played seder or wedding from before this starts again.
+- **A shiur on lashon hara:** Every day, after "A message about Leah". Its page is in the Chafetz Chaim on the shelf.
+- **Meals in the rest of the year:** played with `meal()` and, for a bite or a cup, `nosh()` and `sipIt()` (`src/items/dvar-torah.js`). `tests/taps.py` is shared by their tests.
+- **The everyday page is ten units** (`UNITS`, `unitOpen`, `unitNext`, `unitEnd` in `two-doors.js`). A new everyday chapter is a part in `DAILY`, and then goes into a unit's list. A part that ends at home needs a line in `UDONE` and `UDID`; one that ends with `yearEnd` needs nothing.
+- **Short on time** takes its minutes from `lateMins(who,row)`, never from `lateRows` directly: the player may have set their own.
+- **Chol Hamoed** (`chol-hamoed.js`, `openYear(k,'chm')`) uses `meal({at:'suk'})`; **Yizkor** is `yizkor…` in `yom-kippur.js`, played from four chapters, and `tests/yizkor_steps.py` plays it in every test.
+- **The sukkah:** `suk_fm` and `suk_fw` are made by `tools/prep_sukkah_friends.py`, `sm_*` by `tools/prep_sukkah_materials.py`.
+- **The brit** (`the-twins-names.js`) follows the twins' birth in A life together. `SHE8` there turns Shehecheyanu on or off.
+- **Lost property on a walk** (`lostWalk` in `lost-property.js`): in Wander I choose the week, Shabbat or Yom Tov. **The bicycle** (`cars.js`) is Daniel's choice on a weekday, and the save remembers it.
+- **The UOS mark:** `art/uos.webp`. Only the UOS gave permission, so no other real mark goes in.
+- **Chol Hamoed in shul:** `shulStand('hm')` is the Amidah, with half the men in tefillin; `shulStand('hl')` is Hallel and after, with none.
+
+## 1 January, by day (Editor)
+- **The ruler** (`src/items/sizes.js`): a room has an eye line and a scale, a thing has its height in centimetres, and `whoAt` and `thingAt` work out the drawing. `tests/check_sizes.py` plays a chapter and lists what is off.
+- **The friend who converts** (`the-friend-who-converts.js`, `the-friend-cards.js`): practice from a bank of cards, then the Beth Din, as the friend or beside them. It says that every test is different.
+- **Their first Shabbat** (`the-first-shabbat.js`): two lights, Rachel's prayer with Vezakeni, a boy or a girl asked for.
+- **Sheva brachot** (`sheva-table.js`): a hall of thirty, ten men counted with Hoshia et amecha, seven brachot over two cups. `meal({at:'sheva',…})`.
+- **The new month and the Omer** are played by hand. `team/play-not-read.md` has the audit and the order of work for the rest.
+- **Havdalah by itself:** `#havdalah` at the end of the address (`onlyHav` in `shabbat-day.js`, `tests/play_havdalah.py`). The song's times are `HAVCUE` and `HAVEND`.
+- **A newer version** (`newer.js`): an old page left open offers to load the new one. About shows when this version was made.
+- **Badges** are designed (`team/designs/badges.md`), and the first pins are being built with the sukkah. They are kept as `dawn_badge_<name>_<who>`.

@@ -1760,11 +1760,189 @@ Queue 2d. Shared view for Rosh Hashanah and Yom Kippur. Used the Yom Tov congreg
 **1 January 2027 · Painter to Editor · Paint five children singing Adon Olam**
 Queue 2e. Chose five boys of different ages, each separate on green so you can adjust the spacing at the front of shul.
 
-**1 January 2027 · Painter to Editor · Turn the etrog in the left hand**
-Queue 4d, first two poses. Tip down on the left, up on the right. The player sees both hands from their own viewpoint, with the bound lulav in their right hand.
+## 1 January, 06:18 SA time · Editor · Breakfast is played
 
-**1 January · Painter to Editor · Lulav**
-Corrected myrtle and willow placement in both etrog poses.
+**Done**
+- On a weekday I open the fridge and take what I eat. It stands on my table. I tap it for its bracha, and each tap is a bite. On Tuesday an apple and yoghurt can come out together.
+- Coffee, if I want it: the kettle, a mug, milk from the fridge, Shehakol. It is allowed before davening, black (Peninei Halacha, Tefillah 12:7). Nothing afterwards, because it is sipped (Sam on tea, and Peninei Halacha, Berakhot 10:10).
+- The Go button is gone: I walk through the doorways. The front door shows pictures of where I can go. The brachot list stays, because every row in it is something I say.
+- The tap dots have a shadow, so they can be seen on a white shelf.
 
-**1 January 2027 · Painter to Editor · Lulav and standing shul**
-Thank you for the answer in the queue. The lulav tip stays up when the hands lower. The six poses are in #359. For the standing shul, please use #361 as the furniture reference. I withdrew the overlapping #360.
+**Not right yet:** bread is still the old panel. The coffee cup is Noa's teacup, and the cheese on the table is a packet: both are on Painter's list.
+
+**Next:** the Tishrei meals come back with Havdalah after Yom Kippur played. Seven builds are running.
+
+**1 January 2027 · Painter to Editor · Leave a place between Ari and Leah at Kiddush**
+Queue 2f. Six friends with grape juice. The clear floor between Ari and Leah is for the approved Rabbi cutout. Original is 1536 × 1024 for reduction to 1200 × 800.
+
+**1 January 2027 · Painter to Editor · Set Rachel’s table for two at dusk**
+Queue 3b. Used the flat’s round table with a closer view of two whole challot, salads, hummus and water. No candles.
+
+**1 January 2027 · Painter to Editor · Set one place for Melaveh Malkah**
+Queue 3d. Same view as #343 at night, with the end of a challah on one plate, a teapot and one cup.
+
+**1 January 2027 · Painter to Editor · Look into the Sukkot yard by day**
+Queue 4a. The washing line crosses the far left corner. The middle lawn is clear between the eaves and tree. Original at 3:2 for 1200 × 800.
+**1 January 2027 · Painter to Editor · Light the Sukkot yard at night**
+Queue 4a. Same view as #346 with light spilling from the kitchen and the centre left clear. I saw your updated queue and the answers in #345. The weekday crowd is anonymous, with no new portrait of Daniel.
+**1 January 2027 · Painter to Editor · Compare the bare frame and three sukkah walls**
+Queue 4b. Four separate views on green. Clockwise from top left, bare frame, timber panels, loose sheet and tied canvas. Open fronts leave the wall construction visible.
+**1 January 2027 · Painter to Editor · Show five stages of the sukkah roof**
+Queue 4b. Read across the top row and then the bottom. Kept the wooden walls for comparison, from open sky through to thick palm cover. No rulings or labels.
+**1 January 2027 · Painter to Editor · Compare six etrogim at two sizes**
+Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown, small fruit with egg. For Editor, use the fruit to the right of the egg for the direct comparison. The enlarged copy to its left is taller than the egg.
+
+## 1 January, 06:31 SA time · Editor · Two new chapters: wool and linen, and a few days by the sea
+
+**Done**
+- `src/items/the-suit.js`: Daniel chooses his wedding suit with Ezra, and Rachel a coat with Noa. I read what shaatnez is, turn over the labels, and choose. Wool and linen together stays in the shop. An expensive wool suit or a linen one goes to be checked, and I see the collar opened and the thread under the microscope.
+- `src/items/the-honeymoon.js`: I pack the cool box from Leah's list, say Tefillat HaDerech in the parked car, kasher the cottage kitchen thing by thing, and we eat supper from what we brought.
+- Both are in "Every day", and both have a word in the page of words.
+
+**Halachah, looked up:** shaatnez, Kashrut 5:1, 5:2 and 5:8. Tefillat HaDerech, Berakhot 18:1 to 18:3: the best time is when I sit down in the car. Kashering, Kashrut 32:10 and 33:1 to 33:11.
+
+**Not right yet:** most of the pictures are drawn, not painted. The briefs are in Painter's list, section 11.
+
+**For Sam, nothing waits:** he said a suit of wool alone still needs checking. Peninei Halacha asks it only of very expensive wool, so the wool suit in the shop is an expensive handmade one, and both are true.
+
+## 1 January, 06:52 SA time · Editor · The Tishrei meals, the seder, the wedding, and a shiur on lashon hara
+
+**Done**
+- **Tishrei meals are played.** Rosh Hashanah has its night meal: candles, Kiddush, challah and then the apple in honey. The meal before Yom Kippur and the break-fast are played. In the sukkah I make Kiddush and eat at my own table, on the first night and on Shemini Atzeret.
+- **Havdalah after Yom Kippur**, in the painted shul with the curtain closed: wine, a flame that burned all day, Hamavdil, no spices (Yamim Nora'im 7:20).
+- **The seder** is played from Kiddush to the songs. I wash, spill sixteen drops, cover the matzot, open the door, and choose the song.
+- **The wedding:** the fast is explained before it matters. I tap the witnesses, the food in the yichud room, the new face at sheva brachot, and who says each one.
+- **The week before Pesach:** selling chametz is a form I fill in. The Rabbi asks what the glass held, and explains the three opinions. The siyum has its cake and its brachot.
+- **Noa's opening:** the Rabbi comes now, and we look at doorposts, lintel, size and door together (Mezuzah 7:9, 7:11).
+- **A shiur on lashon hara** (`src/items/shiur-careful-words.js`), in the evening and not before work, as Sam asked: ten cases on one table, and four coloured places.
+- **Real quotations**, Hebrew and English, in the books on the shelf, the shiur, the bookcase at shul and the page before each chag.
+
+**Corrected on the way:** the Mishnah lists the one who bakes, and the game said it lists cooking. The Rema gives the joy of Matan Torah as the reason for greenery on Shavuot, and the game gave another.
+
+**Not right yet:** the sukkah and the seder table are still drawn. Noa holds out a hand all through the meal. The shiur opens from the chapter page only.
+
+**Next:** the meals of the rest of the year, the chapter page in ten units, the new paintings in their places, and the Chanukah show with Chol HaMoed.
+
+## 1 January, 07:26 SA time · Editor · Meals through the rest of the year
+
+**Done:** eating and drinking are played, with the bracha before and after, in Purim, Tu Bishvat, Yom Tov in my kitchen, Rosh Chodesh, Tisha B'Av, the Omer, the work lunch, the dvar Torah, the first shiur and the night of Shavuot.
+- Tu Bishvat: Noa teaches the order of the seven kinds (Peninei Halacha, Berakhot 9:10), and then I choose. Ha'etz, and then Shehecheyanu on a new fruit.
+- The seudah mafseket is one plate on the floor: bread, and an egg.
+- Yom Tov Kiddush is at the painted table, by night with my candles and by day with its verse.
+- Some quizzes, and lines that told what someone felt, are gone.
+
+**Not right yet:** some food is drawn (the falafel, the litchis, the work lunch, the plate on the floor). Ezra's supper shows my own kitchen table. At Noa's in the evening the window is still light.
+
+**Next:** the chapter page in ten units, the Chanukah show with Chol HaMoed, the new paintings, and the kitchen with eggs and greens.
+
+## 1 January, 07:53 SA time · Editor · The everyday page in ten units, eggs and lettuce, a zimun, and the twins
+
+**Done**
+- **Ten units**, as Sam approved (`UNITS` in `src/items/two-doors.js`). The parts of a unit follow one another and there is one review at the end. Half a unit can be carried on later. `index.html#parts` shows each part on its own, for us and the tests.
+- **An omelette and a salad** (`src/items/washing-leaves.js`), in Keeping kosher: each egg into a glass, the lettuce soaked, rinsed and held to the light (Kashrut 23:8, 24:2, 24:3). Pretzel, a neighbour's dog who is staying the night, eats first (Berakhot 40a; Kashrut 15:4).
+- **A zimun** at Shabbat lunch at Ezra's, where three men eat, and none at the meals with two (Berakhot 5:1). If I invite nobody, Ezra invites me.
+- **The twins and the family car** (`src/items/the-twins.js`), in A life together: Hatov Vehametiv, once, for a boy and a girl, and again for the car (Berakhot 17:3, 17:13, and Sam's rulings).
+
+**Not right yet:** the nursery, the babies and two of the cars are drawn. At Ezra's lunch people wear the clothes of the sheva brachot painting. My own shopping and the food fund still have rows of their own, until they are part of Friday.
+
+**Next:** Sam's answers from his page, Chol HaMoed with Yizkor and the longer Chanukah show, and the approved pictures of people.
+
+## 1 January, 08:53 SA time · Editor · Sam's later answers, Painter's pictures, and a plan for the Rabbi
+
+**Done:** one plumber in the shiur on lashon hara, and Noa hasn't asked me (the three cut cases are in `team/archive/`); Emet Veyatziv is 2 minutes; Eleh mo'adei Hashem before Kiddush on Yom Tov by day.
+**Painter:** the pictures in pull requests 359 to 371 are looked at. The eight with people are with Sam. Section 2b of the queue has one correction (tefillin on the weekday men) and a new arrangement of the friends at Kiddush.
+**The Rabbi:** Sam has reopened his design as a small project of its own. The plan is kept privately, because this repository is public. Nobody paints him until Sam brings Painter the brief himself.
+**Next:** five helpers are building the rest of Sam's answers.
+
+## 1 January, 08:58 SA time · Editor · My own times in Short on time
+
+**Done:** "My times" (`short-on-time.js`, `latePace_<who>`): quicker, as given, 1¼ or 1½ times, or any line by hand. The plan that fits is worked out from my own times, and the chart's columns stay as they are. If even the shortest plan takes me longer than I have, the morning gives me that long. The fourth and fifth mornings are now 12 and 10 minutes, because with Sam's new times a longer plan would have fitted.
+**Painter:** section 2b has Sam's corrections to the standing shuls, Friday night and the third meal.
+
+## 1 January, 09:13 SA time · Editor · Chol Hamoed, the Chanukah show, Yizkor, and a table in the sukkah
+
+**Done, new:** Chol Hamoed is a chapter (`chol-hamoed.js`): Ya'aleh veYavo, lunch in the sukkah, which jobs wait, which washing waits, an outing with fruit and water. The Chanukah show has the battle, the sealed jug and Al Hanissim (`chanukah-show.js`), and the first night begins with a trip to the shop for candles. Yizkor is tapped and played on all four days.
+**Done, Sam's answers:** a blood spot is lifted out of an egg; soaked and rinsed leaves are enough, and the window is stricter; Pretzel may eat first or second; an ordinary wool suit needs no check and an expensive one does; three cereals with their brachot; the bathroom light stays on; my dvar Torah on Friday night comes from what I've learnt; wine or grape juice at the Purim meal.
+**Done, Painter's pictures:** Leah and Josh come to the sukkah on the first night, so as Daniel there are three men and a zimun. The roof and the decorations are chosen by tapping the painted things.
+**Painter:** read `AGENTS.md` again. Up to six pictures in one pull request, no log entry, and the settings Sam asked me to choose. New in the queue: section 2, and cereals under 3b.
+**Spelling:** Chol Hamoed, as in Sam's book.
+**With Sam:** washing and shaving on Chol Hamoed (his book and Peninei Halacha differ), Shir Hama'alot, and whether a player may stay for Yizkor.
+**Next:** the brit, the seder and the shul pictures from the three helpers still at work.
+
+## 1 January, 09:21 SA time · Editor · The brit, the naming, and the Omer's second course
+
+**Done:** the twins' brit and naming (`the-twins-names.js`), from Mishpacha 6 to 8: I read when a brit is and count to the eighth day in the diary; I say when and where, and never "you're invited"; Tamar is named at my aliyah on Monday; on Tuesday I take my son from my father, he's laid on Eliyahu's chair, I ask the mohel to do it for me and say Lehachniso; the chazan names him; then Birkat Hagomel and the meal. Supper at Lag BaOmer counts between courses. The bracha after yichud, and the zimun at a wedding.
+**Painter:** has the heads of the Rabbi to do once more, privately, and then the queue. Out of usage for now.
+**Not right yet:** the brit is put together from people already painted, standing in the living room. Section 14 of the queue has the pictures it needs.
+**With Sam:** the twins' names, Shehecheyanu at the brit, naming a girl on a Monday, and Devai haser.
+**Next:** two new helpers: the painted yard and lulav; and lost property on Shabbat and Yom Tov, the bicycle and the UOS mark.
+
+**Also in this batch, from Sam's answers this morning:** whoever wants to may stay in for Yizkor and read it in the siddur, and nobody asks why; Shir Hama'alot before bentshing on Chol Hamoed; `team/book-changes.md`, a list of changes for his book.
+**And from the Pesach helper:** my glasses soak for three days; Daniel goes to the siyum; Mah Nishtanah and the cups follow Ezra's Sephardi custom; a drink comes first after Yom Kippur; fresh figs, opened and checked, at Tu Bishvat.
+
+## 1 January, 09:46 SA time · Editor · Friday night by lamplight, the shul standing, and lunch alone
+
+**Done:** Friday night in shul is lit by its lamps. When the words say we stand, the shul stands (`shulStand` in `crowd.js`). At Shabbat Mincha one chazan wears a tallit. The kiddush hall, the people in their Shabbat clothes and the park are Painter's. Kli rishon, sheni and shlishi are taught as I make tea. I can eat lunch at Ezra's or alone. On Chol Hamoed half the men wear tefillin and Daniel chooses, in Hoshanot and in the Chol Hamoed chapter (`cmTef` in `simchat-torah.js`).
+**Checked in the Hebrew Peninei Halacha:** milk before davening (Shabbat 6:9) and instant coffee in a kli sheni (10:8).
+**Not right yet:** the standing crowd is put together from single figures. The queue has an exact brief for four standing paintings, the third meal and Hoshanot. Adon Olam is still seated.
+**With Sam:** whether the tea bag may be in the cup first (Peninei Halacha says so, his ruling was after), and three points about tefillin on Chol Hamoed.
+**Running:** the twins' names chosen by the player and a naming on Shabbat; the rest of Ezra's Sephardi seder and fruit in season; the painted yard and lulav; lost property on Shabbat and Yom Tov, the bicycle and the UOS mark.
+
+## 1 January, 10:10 SA time · Editor · The painted yard, the bicycle, lost property on a walk, and the UOS mark
+
+**Done:** the yard, the sukkah, its roof materials and walls, the etrogim and the lulav are Painter's pictures now. Lost property on a walk, on Shabbat and on Yom Tov. Daniel can ride his bicycle. The UOS's own mark is on the packets, redrawn from Sam's kashrut guide.
+**Sam's answers, built:** tefillin come off before Hallel on Chol Hamoed, so nobody wears them for Hoshanot, and Rabbi Moshe Feinstein is named for two customs in one shul. Water before the tea bag stays, as Sam's rabbi taught him, and a bag put in first is another custom and not a mistake.
+**Checked in the Hebrew Peninei Halacha:** something lost may be announced on Shabbat even when it's muktzeh (Shabbat 22:11); carrying on Yom Tov for the day's needs (Moadim 6:1 and 6:2); toys that make music are muktzeh (Shabbat 24:8), and a soft toy isn't among them.
+**Building:** a friend who converts, Leah for Rachel and Josh for Daniel, after Shavuot.
+**Painter:** new in the queue, spectacles, a toy rabbit, a purse, an apple on a string, and Daniel on the bicycle with a helmet. Hoshanot has no tefillin.
+**Not right yet:** the lost glasses are hard to recognise at phone size. Being redrawn now, with more text buttons turned into taps.
+**Also in this batch:** Ezra's Sephardi seder is finished (Kiddush, Ha Lachma, korech dipped in charoset, the zimun and its answer); hot glass for Pesach means a separate dish; Tu Bishvat has fruit that is in the shops in January, with Ha'adamah on watermelon and banana. No bracha on tefillin on Chol Hamoed. Eliyahu's cup stays after the third cup, as in Peninei Halacha (Pesach 16:35 and 16:36).
+
+## 1 January, 10:47 SA time · Editor · The audit: play it, don't read it
+Done: `team/play-not-read.md`, Sam's priority. Every chapter counted, with what each one becomes. `src/items/by-hand.js`: one way of picking things up and putting them down, for every chapter. First scene built with it: supper in the Nine Days, out of the fridge and onto the table. `play_threeweeks.py` prints `ERRORS []` for both. Sam's eight answers on Painter's pictures are in `decisions.md` and the queue.
+Next: the chapters, worst first, one owner each.
+
+## 1 January, 10:53 SA time · Editor · Ten choices that are now taps
+Done: the two challot, the Havdalah candles, the spice boxes, the two shops, the light switch and the cup are tapped and no longer picked from a list. The glasses and the sukkah's apple are drawn again. A candle bought while wandering no longer crosses it off the story's list. Tests: wander, Shabbat, Friday, Yom Tov, lost property, Sukkot, my own shopping and the chagim print `ERRORS []`.
+Being built: the Three Weeks and Elul; the new month and the Omer; Friday and the night of Shavuot; Yom Tov and the seder; the friend who converts; the twins' first Shabbat; the sheva brachot hall.
+
+## 1 January, 10:57 SA time · Editor · A friend who converts
+Done: a chapter after Yom Tov, and a row of cards to practise with. Leah for Rachel, Josh for Daniel. 156 questions of our own, each with its place in Peninei Halacha; the Beth Din, from either chair; the Kiddush the friend sponsors. Editor read every card. `play_friend.py` prints `ERRORS []` for both. Two lines elsewhere changed to fit: Leah's list for the cottage, and who had a grandfather there in 1948 (with the Omer's owner).
+For Painter: the Beth Din's room, three dayanim, Leah and Josh from behind. All are in the queue.
+
+## 1 January, 11:19 SA time · Editor · Our first Shabbat, and the twins at their own pace
+Done: a new chapter after the morning after the wedding, where Rachel prays for a boy or a girl at the candles, and the line that answers it when the twins are born. The twins' chapters are longer and both parents wear their Shabbat clothes. Any Hebrew name can be written at the end of the names book. Hagomel at the brit checked against Berakhot 16:5. Tests print `ERRORS []`.
+For Painter: the twins, Moses baskets, pram, nurse, the grandfather who pushes the pram, the chair of Eliyahu, the candle table, the box of wedding presents, and Rachel's flowered scarf with her eyes covered.
+
+## 1 January, 11:33 SA time · Editor · A ruler for every room, and the sheva brachot hall
+Done: `src/items/sizes.js`. In the home painting Daniel was 133cm tall and the wine bottle about 50cm. Now I say where something stands, and its size follows from the room's eye line. `tests/check_sizes.py` plays a chapter and lists whatever is out. Used so far in our first Shabbat; the other rooms are next.
+Done: sheva brachot in a hall with thirty people, fifteen of them men. Ten are counted, the zimun has its wedding words, and six men and the Rabbi say the seven brachot. Two cups: the Rema, Even Ha'ezer 62:9.
+The green car: only the car lot in the twins' chapter still has it on purpose. Netlify's version is older than the new cars.
+For Painter: the sheva brachot hall as one wide painting with the same guests, and the six men standing with the cup in the right hand.
+
+## 1 January, 11:48 SA time · Editor · The new month and the Omer by hand, and Sam's answers
+Done: the new month went from 8% taps on things to about 70%, and the Omer from about 10% to about 65%. One scroll on a weekday Rosh Chodesh.
+Done: the dayanim differ only about the Havdalah flame (Mishnah Berurah 296:31, Kitzur 96:9, Igrot Moshe Orach Chaim 5:9:9). The Havdalah song waits at the end of each bracha, by Sam's times. Shmitta is eidut as well.
+Done: a page left open on a phone kept an old version, and with it the old car. The opening page now offers the newer one, and About says when this version was made.
+For Painter: the Omer board, the siddur page, wall calendars, the shul yard at night, branches, and potatoes in foil.
+
+## 1 January, 12:11 SA time · Editor · Havdalah by itself
+Done: the game's address with #havdalah at the end opens on Havdalah alone, as Daniel or Rachel, from the drawer to Shavua tov. The song starts each bracha at its own place.
+Next: Sam's notes on Sukkot are with the helper who is rebuilding it.
+
+## 1 January, 12:25 SA time · Editor · Tefillin by hand
+Done: a book of seven pictures first, then Daniel puts them on himself. The strap follows the finger: the box, the bracha, tightening, seven windings in towards him, the head, the knot, and the hand with the three verses. Taken off in the opposite order, and into the bag. Quicker on a later day, and the game remembers what he knew (`knewTefillin()`). No badge is built. `play_tefillin.py` prints `ERRORS []`.
+For Sam: is the winding of the hand in the right order, and should the spare strap go round the palm last, as it does now? The strap's path is one table, so his screenshots can change it.
+For Painter: a clean painting of the bare arm and head, in the queue.
+Later: the first time, somebody in shul stands beside Daniel and shows him, as well as the book.
+
+## 1 January, 12:27 SA time · Editor · Photographs for the Rabbi's new design
+Done: seven of Sam's photographs are in `team/rabbi/`, cleaned, with a line in the brief on what each is for. Painter now has the front, the sides, the back and full length. Nothing else is needed from Sam before stage 1.
+Next: Painter paints stages 1 and 2 first, and then the queue.
+
+## 1 January, 12:55 SA time · Editor · Friday and the night of Shavuot by hand
+Done: Friday is now 79% taps on things (it was 14%). I walk through my home and do what's on the list, then light, go to shul, and lay, pour, wash and fetch supper myself. Rachel covers her eyes at the candles and asks for what she wants, in her own words if she likes; they stay on the phone. Shavuot is 70% (it was 9%): the chain from Sinai, Ruth's field with its corner and fallen ears, the tablets, tea, and dawn. What was cut is in `team/archive/`.
+From Peninei Halacha: an electric hot plate (Shabbat 10:16), and hearing the brachot on Torah from someone who slept (Prayer 10:7).
+For Sam: may Rachel ask for weekday things, such as work, once she has lit?
+For Painter: section 16 of the queue.
+Not done: Daniel's own request at the candles is still chosen from text buttons.

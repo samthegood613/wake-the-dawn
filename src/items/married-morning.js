@@ -37,8 +37,8 @@ function marriedMorning(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.
   bedroom=v=>{easel(1300,1300,650,`<image href="${IMG[W?'bed_m1':'bed_m1s']}" width="1300" height="1300"/>${W?fig(v===2?'w_stand':'w_pstand',470,1215,540*R)+(v?'':fig('m_stand',820,1215,540,1)+bag(700,925,118)):fig('m_stand',600,1215,540)+(v?bag(628,925,118):bag(118,728,150)+TP('bag',108,718,170,130,'My tallit bag'))}`);Z=W?[650,860,760]:[510,800,vw>vh?1000:(vh-330)*900/vw];shulFit()},/* for Daniel, wide enough for the bench and the bed together */
   /* the panel under the shul changes height, and the floor I stand on stays above it */
   near=p=>{shulFit&&shulFit();return p},
-  /* shul: I stand in the aisle, facing us */
-  MX=700,MY=1318,MH=vw>vh?470:Math.min(470,(vh-385)*570/vw),inShul=d=>{S.t=425;shulView();$('#shul svg').insertAdjacentHTML('beforeend',`<g id="me8">${d>=1?inTallit(MX,MY,MH):fig('m_stand',MX,MY,MH)+`<g id="tl8">${cloth(MX,MY,MH,d)}</g>`}</g>`)},
+  /* shul on a weekday morning: I stand in the aisle behind the last row, facing us */
+  MX=757,MY=1508,MH=vw>vh?470:Math.min(470,(vh-385)*570/vw),inShul=d=>{S.t=425;shulView(0,'wd');$('#you').remove();$('#shul [data-lv]').dataset.b=1524;shulFit();$('#shul svg').insertAdjacentHTML('beforeend',`<g id="me8">${d>=1?inTallit(MX,MY,MH):fig('m_stand',MX,MY,MH)+`<g id="tl8">${cloth(MX,MY,MH,d)}</g>`}</g>`)},
   /* the kitchen table, with two cups of tea on it. Rachel on the left and Daniel on the right, each turned to the other */
   mug=x=>`<g transform="translate(${x} 524) scale(.42)"><ellipse cx="75" cy="128" rx="92" ry="17" fill="#3a2417" opacity=".28"/>${pic('k_mug',0,0,150,135)}<ellipse cx="55" cy="20" rx="44" ry="8" fill="#a8431f" opacity=".85"/></g>`,
   kitchen=()=>{S.t=490;easel(1200,800,600,roomPic('kit','')+fig('w_stand',470,728,400*R)+fig('m_stand',740,728,400,1)+(W?bag(760,498,92):'')+`<path d="M180 560H1020V900H180z" fill="#a5764a" stroke="#3a2417" stroke-width="6"/><path d="M188 580H1012" stroke="#c99a68" stroke-width="9"/>`+mug(450)+mug(660));Z=[600,480,640];shulFit()},

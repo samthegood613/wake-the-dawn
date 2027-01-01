@@ -627,3 +627,131 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - On Painter's new pictures of the Rabbi: "painter is drawing me like an alien again and we already stopped iterating on that." So nobody paints him again: he is cut from the approved sheets.
 - "Take over the project and make sure that everyone has their briefings", said to Editor.
 - Whether Editor may publish the children's link (the `gh-pages` branch) from `next` whenever a tested batch is merged: "Yes". Netlify still waits for him to ask.
+
+## One page for what waits on him · 1 January 2027
+- Sam: "When you have questions waiting on me put them into some kind of approval file that you can link to so they don't get lost".
+
+## Answers on the page · 1 January 2027, morning
+- Pictures of people. "Yes, use it": the weekday shul, the full shul of Rosh Hashanah, the kiddush hall, Rachel at the candles.
+- Friday night in shul: "More light, from lights not windows."
+- Shabbat morning in shul: "If its Amida we should be standing".
+- The third meal in shul: "Layout is a little like the last supper. Have the Rabbi in it and change the picture balance".
+- The shiur with friends round the table: "Books are sideways, Rabbi is wrong here, looks plonked in and not part of the picture".
+- Shabbat Mincha, whether the chazan wears a tallit: "Yes, the chazan".
+- Tefillin on Chol HaMoed Sukkot in shul: "Half with half without and we explain it's dependent on custom and give Daniel the option".
+- The tea bag in the third cup: "After the water. Use the terminology of kli shlishi".
+- Lifting the bag out with a spoon on to a saucer: "It's right".
+- Instant coffee straight from the urn: "Keep the second cup". "Say that some do it straight but my Rabbi said use the kli sheini".
+- Sugar and milk in the tea before davening: "Give the player the option of if they can drink it without them or not".
+- Al Hamichyah on screen after the cake at the kiddush: "Yes, show it".
+- A bracha on my own grape juice after hearing Kiddush: "No". "It depends on whether you talk to people in between, give the player that choice".
+- Besamim, one bracha for every kind, mint and cinnamon as well: "It's right".
+- A light or television left on: "Yes but I want the bathroom light on".
+- The urn: "Because I can't boil water on Shabbat, that falls under cooking".
+- Zemirot: "It's right. We can add more later when we get the music sync issues right, it's a nice way to learn new".
+- A dvar Torah at the Friday night table: "Yes".
+- The Havdalah recording: "I'll check later".
+- Carrying the lost toy home on Yom Tov: "It's right". Putting up the notice on Shabbat: "No".
+- An egg with blood in it: "Pick out the blood spot".
+- Lettuce: "Soaking and rinsing is enough". "Option to check if you'd like and explain each option. So you can't do nothing but you can stop without looking".
+- Feeding a dog first: "Use PH wording and don't make it compulsory".
+- A cold drink at the work lunch: "Yes, it's fine". Borei Nefashot after a glass of cola or water: "Yes". Falafel balls are Shehakol, and the brachot of the work lunch: "It's right".
+- Suits to check for shaatnez: "An expensive one". The lab: "Leave it unnamed".
+- Covering the counter in the holiday cottage: "It's right".
+- Cereal at breakfast: "Yes". "Give options".
+- The brachot in the Three Weeks: "It's right". "Alcohol limited game baby".
+- Kashering glass for Pesach: "In SA we do the 3 day soak".
+- Drops of wine at the seder: "13 I think let's discuss". Not settled.
+- At Ezra's seder: Mah Nishtanah in the Sephardi order, "Yes". Hagafen on the cups, "Sephardi way".
+- After Yom Kippur: "A drink first".
+- The Fast of the Firstborn, whether it has the alarm: "No". "Explain I'll be going to a siyum even though I'm a firstborn. Only for Daniel, Rachel is not a firstborn so she doesn't have to fast".
+- Purim opening on the night before the fast: "It's right". Wine at the Purim meal: "Yes".
+- Litchis on Tu Bishvat: "Don't think the season is right for that?" He asked for options.
+- Short on time, in minutes: "Brachot 2 each, pesukei 8, Brachot before shama 5, shma 3, emet veyatziv". He left Emet Veyatziv open.
+- Tefillin on that list: "Tefillin first".
+- "The earliest time for the morning Shema": "It's right".
+- The page of words, for Sephardi, tallit, seder and hechsher: "Use my lexicon".
+- A bimah and a bookcase painted in the shul: "Both".
+- Listening to lashon hara, and telling it as a joke: "It's right".
+- Saying that women are exempt from some timed mitzvot: "Yes".
+- Kiddush Levanah on Rachel's Rosh Chodesh card: "Take it off hers".
+- Tefillat HaDerech in the version of Siddur Ashkenaz; Rachel's uncovered hair at home the morning after; "Now that I'm married, I wear a tallit as well as tefillin": "It's right", all three.
+- A bracha after the food in the yichud room: "Yes". The wedding words in the zimun at sheva brachot: "Yes, the wedding words".
+- The twins' names: "You choose".
+- Drops of wine at the seder, settled: "Keep sixteen".
+- Tu Bishvat: "Fresh figs" in place of litchis, and "Leave the sweets out".
+- When I count the Omer: "Between the courses".
+- The meal before the seudah mafseket, bread, soup and salad: "It's right".
+- Kiddush on Yom Tov by day: "Do veshamru instead". Asked again, because Veshamru is the passage for Shabbat. Not built.
+- Shabbat lunch: "I always get or give an invitation but I can eat alone if I want."
+- Matzah is eidut in the mitzvah table: "It's right". Where Shmitta goes: "I'll take a look".
+
+## Answers on the page · 1 January 2027, later
+- The verse before Kiddush on Yom Tov by day: "Eleh mo'adei Hashem".
+- Emet Veyatziv: "2" minutes.
+- The plumber in the shiur on lashon hara: "You're giving it different scenarios, keep it to one scenario in the game."
+- Leah at the wedding, in place of "I nearly didn't come": "She tells us something that she noticed happened during the wedding and really found beautiful, like the walking 7 times or covering face or comments on a different customs. It's done with warmth".
+
+## The friends at Kiddush, and the Rabbi · 1 January 2027
+- The painting of the friends at Kiddush: "This is a little guys and dolls or jets vs whoever in West Side story. I'm seeing all of that flirting of young 20s here. It's not even wrong sociologically speaking just not what we're going for here. Beautiful picture though".
+- The Rabbi: "we need a new chance to come up with a proper character design for the Rabbi that hits the 3 points we mentioned. At the moment we're cobbling together a few different images and trying to fit them in everywhere, but if we had a clear and consistent character design that we could build from, scale etc, that would be much better. It can even be something that we can keep for me to use in future times that I'm using my likeness as animation. So let's plan that as a proper mini project". This reopens the design closed on 31 December. The three points: the game's style, recognisably him, good proportions.
+
+## Painter's new pictures · 1 January 2027
+- The two tables in the sukkah: "Yes, use it", both.
+- The Amidah on Shabbat, standing: "The tallitot are wrong with the triangles at the back. It's a rectangle at the back. Also bima is at the back needs to be in front. Also you have two women at the back standing on the pews. Also let's have the aseret hadibrot over the Aron Kodesh". The weekday, "Same issues as previously". Rosh Hashanah, "As per first ones".
+- The Amidah on Yom Tov: "In addition to the above, we have like 1 million women in hats and none in scarves, change a few".
+- Friday night: "Beautiful but you need to replace the bookshelf and show stars outside".
+- The third meal: "Good design but every table is the same. Make more diversity in people's clothes and even mixture of people, one is a family table with mom and dad and kids and friends so it's not men only".
+- Letters on the tablets over the ark: "I don't think text will be readable at that distance". Plain lines.
+- Short on time: "give people the option to say that they daven quicker or slower and change the times, either by a multiple or by hand."
+- The Rabbi's wardrobe: "I should have a few different outfits, similar to what we've had with some of the other characters. Something that I would wear at a wedding, something that I would wear at Shul during the week, something that I'd wear on Shabbat, maybe even a couple of other ones, something I'd wear on a Sunday when you'd meet me in the street."
+- Painter's settings are Editor's to judge: "I actually want you to judge and instruct or have me change the settings based on what's going to be most appropriate and efficient for our project."
+- What the Rabbi wears at a wedding: "Weddings is like suit and tie. Similar to shabbat and Yom Tov just more formal".
+- Washing clothes on Chol Hamoed: "Keep the exception. Change my book to match peninei halacha. Keep a log of that that we'll send to the book project". The log is `team/book-changes.md`.
+- Shaving on Chol Hamoed: "Not relevant as Daniel has a beard".
+- Before bentshing on Chol Hamoed: "Shir Hama’alot".
+- Yizkor, whether a player may stay in for it: "Let the player choose".
+- The twins' names: "No I want the player to choose the names. Also name the daughter on Shabbat so everyone's there".
+- Shehecheyanu at the brit: "He says it".
+- Devai haser at the sheva brachot: "Add it".
+- A glass dish from the oven: "Keep a separate dish for Pesach".
+- Fruit for Tu Bishvat: "Take out naartjies and pomegranates. Look it up and more suggestions".
+- The twins' first Shabbat: "When the twins are born and we have Shabbat we bless them on Friday night and have help to push the pram the shul".
+- The tea bag: "Keep: after the water. That there are those who do like Rabbi Melamed but this is how my rabbi taught me".
+- Tefillin on Chol Hamoed, both customs in one shul: "Add a line about it. Rabbi Moshe feinstein says it's fine to have mixed in a shul". They come off "Before Hallel". The bracha on them: "No bracha".
+- A friend who converts: "My thinking was that you go with them so that people learn a little more about the Beth Din process". Who checks it: first "Show the Beth Din first", and then "Don't need the south Africa Beth Din to read it, it's my game". So Sam reads it, and it goes in like any other chapter.
+- The rehearsal: "I think it's nice that they can have some sort of rehearsal. We'd make a bank of questions of practical stuff around kashrut, Shabbat, Tefillah Brachot and more, it won't be claimed to be the Beth Din test and the dyaanim would be pleasant and friendly and explain that every test is different. I think it's actually nice to have josh or Leah be discovered to be converting, that they're well accepted". On which of them: "to me it could be Leah or Josh equally". (Editor: so Rachel goes with Leah, and Daniel with Josh. Josh is counted in the zimun on Sukkot, so his chapter comes before it in the story.)
+- After the Beth Din: "Afterwards: mazal tov, and we'll schedule the bris and Mikveh for josh or bris for Leah. On Shabbat they sponsor the kiddush to thank people for their support". (For Leah, the mikveh.)
+- The same chapter: "Leave out the day of bris and Mikveh, just mention that it happened. Unlike most of the scenes in the game, in the beth din quiz the player is passive".
+- And then: "Passive is right, but it can still be a longer one. Or actually we give them the choice - to play as Josh/Leah, or to be there and supportive".
+- On length: "Don't you think it should be more questions? You keep trying to keep it down like you pay a penalty for going longer? Let it linger, live with it".
+- The twins' names: "Names book but at the end there's an option to write a hebre name of your choice".
+- Sheva brachot: "Sheva Brachot we need 10 men remember? Much bigger meal, like 20 people or more".
+- The first Shabbat after the wedding: "First Shabbat they're married, Rachel says a prayer at candle lighting for children, you choose if she asks for boy or girl and then when the twins are born we put in that her prayer was answered with extra bracha".
+- When Sam plays next: "I'm going to hold back on playing until we've done all the building work that we want to do, including all the text stuff, including all the images, including recategorizing the chapters. Then what we can do is me having a couple of sort of sample playthroughs, as well as opening it up for the broader testing."
+- **The first priority: do, don't show; show, don't tell.** "The biggest thing that I hope you have done, but I'm going to make it very explicit, and this should be a very real priority, is the do, don't, show, don't tell game mechanic. That was really my biggest criticism of the many chapters that I played through, is that so many of them, it's just a beautifully painted scene with a series of text boxes with right or wrong answers that then returns you to the next section. So in the way that we've had with so many scenes of actually giving you options like food from the fridge and who you talk to at school and different dynamics like that, I want you to do a full audit of every part of the game with those kinds of things. Ask me questions where you've got questions, but it shouldn't really need a lot of input from me. You should have all the input that I've given already, your own ideas, sense of what it's like to, explore these worlds and these kinds of games and to be able to come up with it."
+- Painter and Artist: "It obviously makes sense to use the Painter when the Painter is available… work out that budget… I don't want you to make the same mistakes that you made previously and get stuck waiting for me. So maybe let's not use the artist until after Shabbat… But at that point, if we see that Painter's out of credits, we can turn back to artist, or if you see that there are, kind of just a couple more things to wrap something up, you can also turn to artist". (Editor: so Artist paints nothing before Saturday 2 January, 21:00 Cape Town time. After that it may, when Painter is out of usage, or to finish something that needs a picture or two. The work goes on over Shabbat.)
+- Painter's people pictures over Shabbat: may I use the ones I've checked before you've seen them? "Yes, use them and show me after". (Editor: never the Rabbi.)
+- Hoshanot walk, Tisha B'Av floor: "Yes, use it". The Sukkot stall: "Yes, use it", with a new shopkeeper.
+- The Torah dancers: "Not everyone has a Sefer Torah. We have 3 and some people have and others don't. Put in as many men as are usually in shul for Yom Tov". The women: "Women are also dancing and joyous just without Torahs".
+- Kol hane'arim: "Boys and girls… Add Tzitzit on the Tallis. Make many of the kids more funky and casual".
+- Eichah in shul at night: "Not everyone has their own light, shul lights are dim. Some are sitting on kids chairs or pillows".
+- "Keep going over Shabbat, don't wait for me… send me a notification anytime the things waiting on me goes above 10." (Editor: counted every hour from his private page. None is sent on Shabbat or Yom Tov; it waits until after.)
+- Badges (an idea, for thinking about): "achievement badges… When you share a [dvar Torah], you get a [dvar Torah] award. When you've read one book on the bookshelf, you get a badge for that. When you've read all the books on the bookshelf, you get more badges. When you reply honestly about the desk, you get the Honesty in Business badge… these things only really fall when there's genuine choice… when you don't get the brachot right, you don't get the badge for it… there's got to be some kind of option to redo it. I'm not sure that should happen straight away or later on… It's not all on the rails, but that you get rewarded for making the right decisions". (Editor: thought through in `team/designs/badges.md`. Davening still has no praise.)
+- Badges, more: enamel pins. "Some apply to both of them. That has a particular color. And then you get blue ones, which are only for [Daniel], and pink ones, which are only for Rachel." Tefillin: "He has to put [on] his tefillin according to the Ashkenazi custom. If he gets it right, then he gets the badge. So maybe there's a time that he's shown it in a picture", and he does it by hand, as he put the ring on Rachel's finger.
+- Rachel's own prayer before the Shabbat candles, in a regular week: "she gets to choose different things that she asks for, or there's an open box that she types in. When you write something in yourself… you get the badge for that, and… it also remembers certain choices". On children writing something rude there, or as a name: "I think it's fine. It's only they themselves that have the consequences of it."
+- Sizes: "We consistently have this sizing issue, how can we write it in?" (Editor: `src/items/sizes.js` and `tests/check_sizes.py`.)
+- The brit: "You get to choose the sandek, either father, a grandfather, the Rabbi or uncle Norman".
+- The cars: a tester still met "the same old green one with a canvas top" in some places. Every chapter is to have the chosen cars.
+- The wedding presents: "They should Toivel stuff they got for their wedding, more difficult level of the earlier level".
+- His answers on the page, 1 January, 11:02 to 11:23:
+  - Their Hebrew names: "Right for both", "Avinu with capital A".
+  - What the friend does before converting: "Leave it unsaid".
+  - The Beth Din: "Yes, like this… Room design is wrong and we need better versions of these dayanim but fine in principle. They should only argue about things that are a genuine machloket acharonim. My choice is whether you hold your fingers to the candle before the bracha because it's a Birkat nehenin or after because it's shevach".
+  - The Havdalah song: "Wine 0:28 to 0:45, spices 1:05 to 1:22, fire 1:42 - 1:59, hamavdil 2:19 -2:55".
+  - The Shmitta year on the mitzvah table: when, where, and "eidut, it's about Shabbat/creation".
+  - Rachel's prayer at the candles: "Change it. Look it up וזכני לגדל".
+  - Their first Friday night: "Make Friday the big meal".
+- On the flame: "Rav Moshe also speaks about the two ways to do the candles with the fingers". (Igrot Moshe, Orach Chaim 5:9:9. Not read by Editor.)
+- Havdalah by itself: "send me just the Havdalah scene as a playable", so that the cantor can see how it came out. (The address ends in #havdalah.)
+- Painter's order of work: "I want painter to prioritise my character page." And on his references: "I don't want to have to do all the attaching, you do it all. I understand the implications of public, there are pictures of me online already so I'm not worried". (They are in `team/rabbi/`, with nobody else in them.)

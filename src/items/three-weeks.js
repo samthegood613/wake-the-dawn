@@ -220,13 +220,22 @@ function threeWeeks(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who=
  const DISH={chicken:'Roast chicken',fish:'Fish',spud:'Potatoes cooked with chicken',pasta:'Pasta and vegetables',grape:'Grape juice',beer:'A beer'},
   WHYNOT={chicken:'No meat in the Nine Days, and chicken is meat. I put it away.',spud:'The potatoes have taken the taste of the chicken. They go too.',grape:'Grape juice counts as wine. It waits.'},
   ART={chicken:'<ellipse cx="6" rx="56" ry="40" fill="#c97b34" '+L+'/><path d="M-70 26l34 -24" stroke="#f3ead4" stroke-width="20" stroke-linecap="round"/>',fish:'<path d="M-66 0q48 -50 100 0l30 -24v48l-30 -24q-52 50 -100 0z" fill="#8ea6b8" '+L+'/><circle cx="-40" cy="-7" r="5" fill="#22303a"/>',spud:'<g fill="#c9862f" '+L+'><ellipse cx="-30" cy="8" rx="34" ry="28"/><ellipse cx="30" cy="10" rx="34" ry="27"/><ellipse cy="-24" rx="32" ry="26"/></g>',pasta:'<path d="M-72 -6q6 56 72 56t72 -56z" fill="#3f7fc4" '+L+'/><path d="M-60 -10q18 -44 36 -8t34 -12t44 16" fill="none" stroke="#e8b54a" stroke-width="12" stroke-linecap="round"/><circle cx="-14" cy="-20" r="11" fill="#d9443b"/>',grape:glass(0,45,'#6a2a6a'),beer:'<g '+L+'><path d="M-30 -55h60v105h-60z" fill="#e8b23a"/><path d="M30 -30q34 0 34 28t-34 28" fill="none"/><path d="M-34 -55q8 -26 34 -12q30 -16 34 12z" fill="#fff"/></g>'},
-  set=new Set(),tbl=()=>draw(`<rect x="30" y="90" width="740" height="420" rx="30" fill="#8a5c34" ${L}/>`+Object.keys(DISH).filter(k=>set.has(k)).map(k=>{const i=Object.keys(DISH).indexOf(k);return`<g transform="translate(${170+(i%3)*230} ${210+Math.floor(i/3)*180})"><ellipse cy="14" rx="100" ry="66" fill="#f4f0e6" ${L}/>${ART[k]}</g>`}).join(''),'#e9d9bd',[20,80,760,440]);
+  set=new Set(),
+  /* the same fridge as on a weekday (breakfasts.js), with my table in front of it. Shelves at y 450 and 674, the table from 860 */
+  TB=[170,424,678],
+  piece=(k,x,y,z=.85)=>`<g transform="translate(${x} ${y}) scale(${z})"><ellipse cy="${/grape|beer/.test(k)?46:30}" rx="${/grape|beer/.test(k)?40:92}" ry="${/grape|beer/.test(k)?8:26}" fill="${/grape|beer/.test(k)?'#3a241733':'#f4f0e6'}" ${/grape|beer/.test(k)?'':L}/>${ART[k]}</g>`,
+  spot=(k)=>{const i=[...set].indexOf(k);return[TB[i%3],930+Math.floor(i/3)*120]},
+  mine=()=>`<rect x="-2000" y="-2000" width="5000" height="4000" fill="#ecd9b4"/>${pic('fr_open',0,0,848,1264)}${['juice','milk','yog','cheese','salad','pot'].map(k=>{const[w,h,x,y]=META['fr_no_'+k];return pic('fr_no_'+k,x,y,w,h)}).join('')}<path d="M-400 850h1648v70h-1648z" fill="#c99a63" ${L}/><path d="M-400 870h1648v1900h-1648z" fill="#d9ae78"/><path d="M-400 940h1648M-400 1030h1648M-400 1110h1648" stroke="#b98552" stroke-width="3" fill="none"/>`,
+  tbl=()=>{easel(848,1180,424,mine()+[...set].map(k=>piece(k,...spot(k))).join(''));const sv=$('#shul svg');Z=null;shulFit=()=>{const c=$('#cap').getBoundingClientRect(),d=$('#panel'),t=$('#cap').innerText&&c.height?c.bottom+6:62,b=d.innerHTML?d.getBoundingClientRect().top-6:vh-90,z=Math.min(vw/620,(b-t)/890);sv.style.cssText=`width:${848*z}px;height:${1180*z}px;left:${vw/2-424*z}px;top:${(t+b)/2-735*z}px;overflow:visible`};shulFit()};
  await next(1110,tbl);if(gone())return;
- {let c=`${pal} is coming for supper. What do I put on the table?`,s='It’s still the Nine Days.';
-  for(;;){q=await several(c,s,Object.entries(DISH),set,'Call us to the table',tbl);if(gone())return;s='';
-   const bad=Object.keys(WHYNOT).find(k=>set.has(k));if(bad){wrong();set.delete(bad);c=WHYNOT[bad];continue}
-   if(!set.has('fish')&&!set.has('pasta')){wrong();c='We’ll want something to eat. What do I put out?';continue}
-   break}}
+ {/* I take the food out of the fridge and put it on the table. What can't be served goes back, with the reason */
+  const AT2={chicken:[300,395],spud:[545,395],pasta:[300,620],fish:[545,625],grape:[345,800],beer:[500,800]};
+  q=await byHand({W:848,H:1180,bg:'#ecd9b4',box:[114,290,620,890],say:`${pal} is coming for supper, in the Nine Days.`,sub:'I take it out of the fridge and put it on the table.',back:mine,
+   things:()=>Object.keys(DISH).map(k=>{const[x,y]=set.has(k)?spot(k):AT2[k];return{k,x:x-85,y:y-60,w:170,h:115,art:piece(k,x,y),name:DISH[k],dot:set.has(k)?0:1}}),
+   places:k=>set.has(k)?{fridge:[200,300,440,540,'The fridge']}:{table:[30,870,790,290,'The table']},
+   drop:(k,to,ui)=>{if(to==='fridge'){set.delete(k);return true}if(WHYNOT[k]){helped('weeks');ui.say(WHYNOT[k],'',1);return false}set.add(k);ui.say('');return true},
+   bar:()=>set.has('fish')||set.has('pasta')?['We sit down',ui=>ui.done([...set].join(','))]:null});if(gone())return;
+  set.clear();q.split(',').forEach(k=>set.add(k))}
  o.supper=set.has('fish')?'fish':'pasta';A.good(3);tbl();
  {const fish=set.has('fish'),pasta=set.has('pasta'),kol=fish||set.has('beer');
   await okay('We sit down. I say a bracha before I eat or drink.','','Say it');if(gone())return;
@@ -263,7 +272,7 @@ function threeWeeks(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who=
  await okay(o.one?'Some leave out one thing, to remember the Temple even now.':'Clean Shabbat clothes, as on any Shabbat.','','Shabbat supper');if(gone())return;
  await next(1170,()=>room('living','_n',me(430)+them(760),600,540,600,480));if(gone())return;
  await until('weeks','It’s still the Nine Days. Shall I serve chicken and wine tonight?','',shuffle([['meat','Yes, as on any Shabbat'],['fish','No, it’s still the Nine Days']]),'meat',{fish:'On Shabbat we eat meat and drink wine, as on every Shabbat of the year.'});if(gone())return;
- await next(600,()=>{shulView()});if(gone())return;
+ await next(600,()=>{shulView(0,'sh')});if(gone())return;
  await okay('In shul the haftarah is Yeshayahu’s warning to Jerusalem.','Ashkenazim read some of its verses to the sad tune of Eichah. I listen for the change.','Listen');if(gone())return;
  A.tone(220,1.2,.07,0,'triangle');await pause(500);if(gone())return;A.tone(196,1.2,.07,0,'triangle');
  await okay('The tune drops, and the room goes quiet. Then the usual tune comes back.','','Saturday night');if(gone())return;

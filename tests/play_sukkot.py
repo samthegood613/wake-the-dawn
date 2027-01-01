@@ -1,5 +1,6 @@
 import sys,os
 from playwright.sync_api import sync_playwright
+from meal_steps import Table
 # plays Sukkot twice, wrong answers first: m builds by the wall with a roof that is too thick and buys the etrog that grew without a tip,
 # w builds on the lawn and borrows a set in shul. python3 tests/play_sukkot.py m,390,780 w,320,568
 # Prints ERRORS [] if all is well
@@ -13,8 +14,10 @@ def run(b,who,W,H):
         # every place to be tapped is on the screen, and not under the words or the buttons
         bad=pg.evaluate("()=>[...document.querySelectorAll('#shul .tp circle')].filter(c=>{const q=c.getBoundingClientRect(),x=q.x+q.width/2,y=q.y+q.height/2,t=document.elementFromPoint(x,y);return!t||!t.closest('.tp')}).map(c=>c.parentNode.dataset.g)")
         if bad:E.append(f'{k} covered {bad}')
+    def snap(k):pg.wait_for_timeout(350);n[0]+=1;pg.screenshot(path=f'sk_{who}{W}_{n[0]:02d}_{k}.png')
     def ok(x,m):
         if not x:E.append(m)
+    T=Table(pg,E,sh,snap)
     def v(k):pg.wait_for_selector(f'[data-v={k}]',timeout=40000);pg.wait_for_timeout(200);pg.click(f'[data-v={k}]');pg.wait_for_timeout(200)
     def till(t):pg.wait_for_function('t=>(document.querySelector("#cap").innerText+document.querySelector("#panel").innerText).includes(t)',arg=t,timeout=30000);pg.wait_for_timeout(500)
     def nx():
@@ -60,9 +63,14 @@ def run(b,who,W,H):
     for k in('scab','never','fine'):
         tap('e_'+k);pg.wait_for_selector('[data-v=back]');sh(k);v('back');till('next')
     tap('e_never' if who=='m' else 'e_fine');v('take');till('without a tip' if who=='m' else 'third more');sh('bought');v('ok')
-    till('Chag sameach');sh('night');ok(('not obliged' in cap())==(who=='w'),'obliged: '+cap());v('ok');v('ok');v('shehe');ok('Leishev comes first' in cap(),'order: '+cap());sh('order');v('leish');v('ok');v('ok')
-    v('before');ok('comes first' in cap(),'before: '+cap());sh('leishev');v('after');nx();sh('saying',True);nx()  # a bracha's page may scroll on the smallest phone, as Kiddush does
+    till('Chag sameach');sh('night');ok(('not obliged' in cap())==(who=='w'),'obliged: '+cap());v('ok')
+    till('Leah and Josh');sh('friends');v('ok')
+    # Kiddush at the table in the sukkah, with Leishev before Shehecheyanu, and then the whole meal
+    def order():pg.wait_for_selector('[data-v=shehe]');sh('ask');v('shehe');ok('Leishev comes first' in cap(),'order: '+cap());sh('order');v('leish')
+    t=T.kiddush('kiddush',order);ok('Chag haSukkot' in t and 'mekadesh Yisrael vehazmanim' in t,'Kiddush of the day: '+t);ok(0<t.find('leishev basukkah')<t.find('shehecheyanu'),'Leishev comes before Shehecheyanu: '+t[-500:])
+    v('before');ok('comes first' in cap(),'before: '+cap());sh('leishev');v('after')
     v('crumb');ok('olive' in cap(),'crumb: '+cap());v('olive')
+    t=T.meal(dict(bread='challot',food=['soup','chick'],day=['yt'],men=1 if who=='w' else 2),who,'meal');ok('Chag haSukkot' in t,'Ya’aleh veYavo for Sukkot: '+t[-400:]);ok(T.said.count('The bracha for the sukkah')==0,'Leishev was said twice')
     if who=='m':till('For your sukkah');sh('gift');v('ok')
     till('hanging apple');sh('apple');v('yes');ok('aren’t eaten' in cap(),'yes: '+cap());v('leave');sh('later');v('ok')
     if who=='w':till('people are holding');sh('shul');v('ok');till('on condition');sh('offer');v('take');till('it’s mine');v('ok')

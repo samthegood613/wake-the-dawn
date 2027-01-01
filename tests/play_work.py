@@ -8,7 +8,7 @@ import sys,os,shutil
 from playwright.sync_api import sync_playwright
 def run(p,who,W,H):
     b=p.chromium.launch(executable_path=shutil.which("google-chrome") or shutil.which("chromium"));pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=1);pg.set_default_timeout(12000);E=[];pg.on('pageerror',lambda e:E.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort())
-    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_timeout(600);t=f'work_{who}{W}';n=[0];click=pg.click;m=who=='m'
+    pg.goto('file://'+os.path.abspath('index.html')+'#parts');pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_timeout(600);t=f'work_{who}{W}';n=[0];click=pg.click;m=who=='m'
     def ok(x,k):
         if not x:E.append(k)
     def sh(k):
@@ -19,7 +19,7 @@ def run(p,who,W,H):
     def begin(f):
         pg.evaluate("""([w,x])=>localStorage.setItem('dawn_save5',JSON.stringify({who:w,day:2,cup:false,f:{modeh:1,washed:1,netilat:1,wc:1,rinsed:1,asher:1,kippah:1,corners:1,tz:1,dressed:1,shoes:1,boker:1,torah:1,made:1,ph:1,chat:{shul:0,mom:0,friend:0,pal:0},...x},x:1700,pose:'up',log:{},help:[],got:[],L:.5,t:388}))""",[who,f]);pg.reload();pg.wait_for_timeout(900);click('#who [data-go]');pg.wait_for_timeout(700)
     def door():
-        if not pg.query_selector('.hs[data-h=door]'):click('#go');click('#panel [data-r=living]');pg.wait_for_selector('.hs[data-h=door]',state='attached');pg.wait_for_timeout(1200)
+        if not pg.query_selector('.hs[data-h=door]'):pg.locator('.hs[data-h=x_living2],.hs[data-h=x_living]').first.dispatch_event('click');pg.wait_for_selector('.hs[data-h=door]',state='attached');pg.wait_for_timeout(1200)
         pg.locator('.hs[data-h=door]').dispatch_event('click');pg.wait_for_selector('#panel [data-a]');pg.wait_for_timeout(300)
     def seen(k):
         r=pg.evaluate("()=>{const r=document.querySelector('#shul .tp[data-g=to]').getBoundingClientRect(),c=document.querySelector('#cap').getBoundingClientRect(),p=document.querySelector('#panel').getBoundingClientRect();return [r.top+r.height/2,c.bottom,p.top]}")

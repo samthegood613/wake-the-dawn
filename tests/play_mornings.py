@@ -1,5 +1,6 @@
 import sys
 from playwright.sync_api import sync_playwright
+from tef import put_on,take_off
 
 LAB="""()=>{if(document.body.classList.contains('pan'))return [];const W=innerWidth,r=[...document.querySelectorAll('.hs.exit,#acts button')].filter(e=>e.offsetWidth&&getComputedStyle(e).visibility!='hidden').map(e=>{const r=e.getBoundingClientRect();return [e.innerText.trim(),r.left,r.right,r.top,r.bottom,e.scrollWidth>e.clientWidth+1]});const o=[];r.forEach((q,i)=>{if(q[1]<-1||q[2]>W+1||q[5])o.push('OFF '+q);r.slice(i+1).forEach(s=>{if(q[1]<s[2]&&s[1]<q[2]&&q[3]<s[4]&&s[3]<q[4])o.push('OVER '+q[0]+'/'+s[0])})});return o}"""
 BAD=set()
@@ -101,9 +102,7 @@ def run(p,who,vp=(390,780),messy=False,cup=False):
             for q in('car','shul','door'):pg.wait_for_selector(f'#shul [data-g={q}]',timeout=15000);pg.wait_for_timeout(300);sh('j'+q);pg.eval_on_selector(f'#shul [data-g={q}]','e=>e.dispatchEvent(new MouseEvent("click"))');pg.wait_for_timeout(1100);sh('k'+q)
             pg.wait_for_selector('#you',state='attached',timeout=15000);pg.wait_for_function("document.querySelector('#shul').style.display==='block'",timeout=9000);pg.wait_for_timeout(500);sh('atshul');cap('greeting');pg.click('#panel [data-x]')
             if who=='m':
-                def V(k):pg.wait_for_selector(f'#panel [data-v={k}]');pg.click(f'#panel [data-v={k}]');pg.wait_for_timeout(350)
-                V('ok');sh('tef_first');V('head');assert 'arm comes first' in pg.inner_text('#cap');V('arm');V('right');assert 'weaker' in pg.inner_text('#cap');V('left');V('out');V('heart');V('ok');pg.wait_for_selector('#panel .lines');RD();pg.wait_for_timeout(500);sh('tef_arm')
-                V('ok');V('talk');assert 'don’t speak' in pg.inner_text('#cap');V('nod');V('brow');V('hair');pg.wait_for_selector('#panel .lines');sh('tef_lines');RD();pg.wait_for_timeout(500);sh('tef_head');V('ok');pg.wait_for_selector('#panel .lines');RD();pg.wait_for_timeout(500);sh('tef_hand');V('ok');pg.wait_for_selector('#you',state='attached');pg.wait_for_timeout(600);sh('tef_done');pg.click('#panel [data-x]')
+                put_on(pg,errs,sh,first=day==1,careless=messy);pg.wait_for_selector('#you',state='attached');pg.wait_for_timeout(600);sh('tef_done');pg.click('#panel [data-x]')
             pg.wait_for_timeout(400)
             for z in range(11 if day==1 else 8):
                 for v in('stand','cover','bow','sit','steps','toes'):
@@ -111,23 +110,23 @@ def run(p,who,vp=(390,780),messy=False,cup=False):
                     if not q:break
                     q.click();pg.wait_for_timeout(960)
                 pg.wait_for_timeout(900 if z in(7,8) and day==1 else 0);sh(f'z{z}') if day==1 and z in(0,1,2,7,8) else None;pg.click('#panel [data-x]');pg.wait_for_timeout(300)
-                if pg.query_selector('#shul image[href]') and pg.query_selector('#panel [data-v=ok]') and not pg.query_selector('#you'):pg.wait_for_timeout(500);sh('carry');V('ok')
+                if pg.query_selector('#shul image[href]') and pg.query_selector('#panel [data-v=ok]') and not pg.query_selector('#you'):pg.wait_for_timeout(500);sh('carry');pg.click('#panel [data-v=ok]');pg.wait_for_timeout(350)
             if who=='m':
-                pg.wait_for_selector('#panel [data-v=hand]');sh('tefoff');V('head');assert 'last thing' in pg.inner_text('#cap');V('hand');V('ok');V('ok');pg.wait_for_timeout(500)
+                take_off(pg,errs,sh,careless=messy);pg.wait_for_timeout(500)
             cap('shul end');pg.click('#panel [data-a]')
         pg.wait_for_function("document.querySelector('#acts').style.visibility==='hidden'",timeout=9000);pg.wait_for_timeout(3000);sh(f'd{day}dawn')
         pg.wait_for_function("document.querySelector('#acts').style.visibility===''",timeout=15000);pg.wait_for_timeout(900);cap('after davening');pg.wait_for_timeout(900);sh('home');hs('phone',200) if False else None
-        hs('books',3500);hs('x_kit',5500);food='fruit' if day==1 else 'fridge';hs(food,4200);pg.wait_for_timeout(300);c=pg.query_selector('#panel [data-k="apple"]') or pg.query_selector('#panel [data-k="yoghurt"]');c and c.click();pg.wait_for_timeout(300);sh(f'd{day}food')
-        if day==1:pg.click('#panel [data-x]')
-        else:pg.click('#panel [data-q="x"]');pg.wait_for_timeout(200);print(pg.inner_text('#wt'));pg.click('#panel [data-q="shehakol"]')
-        pg.wait_for_selector('#panel .lines');pg.wait_for_timeout(200);sh('foodbr');pg.click('#panel [data-n]');pg.wait_for_selector('#panel [data-bt]');pg.click('#panel [data-bt]');pg.wait_for_timeout(200);sh('bite');pg.click('#panel [data-bt]');pg.wait_for_timeout(1300);(pg.click('#panel [data-q=bentch]'),sh('afterq'),pg.click('#panel [data-q=nefashot]')) if day==2 else None;pg.wait_for_timeout(200);RD();pg.wait_for_selector('#panel [data-a]');sh('ate')
+        # breakfast: I open the fridge and tap a food, it stands on my table, I tap it for its bracha and tap it to eat
+        def tp(g,t=350):pg.wait_for_selector(f'#shul .tp[data-g={g}]',state='attached',timeout=15000);pg.locator(f'#shul .tp[data-g={g}]').last.dispatch_event('click');pg.wait_for_timeout(t)
+        k='apple' if day==1 else 'yoghurt';hs('books',3500);hs('x_kit',5500);hs('fridge',4200);sh(f'd{day}fridge');tp('f_apples' if day==1 else 'f_yog',600);tp('shut',600) if day==2 else None;pg.wait_for_selector(f'#shul .tp[data-g={k}]',state='attached');pg.wait_for_timeout(500);cap('table');sh(f'd{day}food');tp(k)
+        if day==2:pg.click('#panel [data-v="hamotzi"]');pg.wait_for_timeout(200);cap('wrong bracha');pg.click('#panel [data-v="shehakol"]')
+        pg.wait_for_selector('#panel .lines');pg.wait_for_timeout(200);sh('foodbr');pg.click('#panel [data-n]');tp(k,300);sh('bite');tp(k,1300);(pg.click('#panel [data-v=bentch]'),sh('afterq'),pg.click('#panel [data-v=nefashot]')) if day==2 else None;pg.wait_for_timeout(200);RD();pg.wait_for_function("document.querySelector('#shul').style.display==='none'");pg.wait_for_timeout(600);cap('ate');sh('ate')
         if messy:
-            pg.click('#panel [data-b]');hs('fruit',600);hs('kcup',2500);pg.click('#panel [data-a]');pg.wait_for_timeout(1800);[(pg.click(f'#panel [data-h={q}]'),pg.wait_for_timeout(2700)) for q in 'RRLL'];sh('bnet');RD();pg.click('#panel [data-t]');pg.wait_for_timeout(2000);sh('hamotzi');RD();pg.click('#panel [data-bt]');pg.wait_for_timeout(200);sh('bread');pg.click('#panel [data-bt]');pg.wait_for_timeout(1500);sh('bentch');RD();sh('breaddone');pg.click('#panel [data-b]');hs('x_living2',5500);hs('door',3500);print(pg.inner_text('#panel'))
+            hs('fruit',600);hs('kcup',2500);pg.click('#panel [data-a]');pg.wait_for_timeout(1800);[(pg.click(f'#panel [data-h={q}]'),pg.wait_for_timeout(2700)) for q in 'RRLL'];sh('bnet');RD();pg.click('#panel [data-t]');pg.wait_for_timeout(2000);sh('hamotzi');RD();pg.click('#panel [data-bt]');pg.wait_for_timeout(200);sh('bread');pg.click('#panel [data-bt]');pg.wait_for_timeout(1500);sh('bentch');RD();sh('breaddone');pg.click('#panel [data-b]');hs('x_living2',5500);hs('door',3500);print(pg.inner_text('#panel'))
         if day==1:
-            if not messy:pg.click('#panel [data-b]')
-            pg.wait_for_timeout(300);pg.keyboard.press('Escape');pg.click('#go');pg.wait_for_timeout(500);sh('go');pg.click('#panel [data-r="bath"]');pg.wait_for_timeout(2600);hs('mirror',1200);sh('mirror');pg.click('#panel [data-x]');hs('x_bed1',2600);hs('phone',1500);sh('phone');pg.click('#panel [data-ck]');sh('clockapp');pg.click('#panel [data-hm]');pg.click('#panel [data-td]');sh('todo');pg.click('#panel [data-hm]');pg.click('#panel [data-ms]');sh('list');pg.click('#panel [data-c="friend"]');sh('thread');pg.click('#panel [data-r="0"]');pg.wait_for_timeout(300);sh('typing');pg.wait_for_timeout(1300);pg.click('#panel [data-bk]');pg.click('#panel [data-c="shul"]');pg.click('#panel [data-r="0"]');pg.wait_for_timeout(300);sh('chat');pg.click('#panel [data-bk]');pg.click('#panel [data-x]');pg.click('#go');pg.click('#panel [data-r="living"]');pg.wait_for_timeout(1800);hs('door',3000)
-        pg.click('#panel [data-a]');pg.wait_for_timeout(400)
-        if pg.query_selector('#panel [data-ph]'):sh(f'd{day}waiting');pg.click('#panel [data-a]')# unread messages: the door mentions them first
+            pg.wait_for_timeout(300);pg.keyboard.press('Escape');hs('x_living2',5500) if pg.query_selector('.hs[data-h=x_living2]') else None;hs('x_bed2',4500);hs('x_bath',4000);hs('mirror',1200);sh('mirror');pg.click('#panel [data-x]');hs('x_bed1',2600);hs('phone',1500);sh('phone');pg.click('#panel [data-ck]');sh('clockapp');pg.click('#panel [data-hm]');pg.click('#panel [data-td]');sh('todo');pg.click('#panel [data-hm]');pg.click('#panel [data-ms]');sh('list');pg.click('#panel [data-c="friend"]');sh('thread');pg.click('#panel [data-r="0"]');pg.wait_for_timeout(300);sh('typing');pg.wait_for_timeout(1300);pg.click('#panel [data-bk]');pg.click('#panel [data-c="shul"]');pg.click('#panel [data-r="0"]');pg.wait_for_timeout(300);sh('chat');pg.click('#panel [data-bk]');pg.click('#panel [data-x]');hs('x_living',4500);hs('door',3500)
+        if day==2 and not messy:hs('x_living2',5500);hs('door',3500)
+        pg.wait_for_selector('#panel .rooms [data-vs]');sh(f'd{day}door');print(pg.inner_text('#panel'));pg.click('#panel [data-a]');pg.wait_for_timeout(400)
         pg.wait_for_selector('#panel [data-g]',timeout=25000);pg.wait_for_timeout(400);sh(f'd{day}review');print(pg.inner_text('#panel'))
     pg.wait_for_timeout(200)
     if flip:pg.evaluate(f"localStorage.setItem('dawn_cup_{who}','{str(cup).lower()}')")

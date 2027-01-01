@@ -1,6 +1,6 @@
 import sys,os
 from playwright.sync_api import sync_playwright
-# plays the week before Pesach: wrong answers first, then right. m leaves his coat pocket and fasts nothing (siyum),
+# plays the week before Pesach: wrong answers first, then right. m leaves his coat pocket and goes to the siyum of the firstborn,
 # w cleans everywhere. python3 tests/play_prepesach.py m,390,780 w,320,568
 # Prints ERRORS [] if all is well
 def run(b,who,W,H):
@@ -67,9 +67,9 @@ def run(b,who,W,H):
         if k=='matza':sh('cupboard_half')
     pg.wait_for_selector('#panel [data-v=ok]');sh('sorted');v('ok')
     # 3. selling
-    v('ok');pg.wait_for_selector('#panel [data-v=read]');sh('form');v('read');sh('form_name');v('ok')
-    v('no');has('has to be able to reach me','no number');v('yes');v('any');has('exactly where','somewhere');sh('form_where');v('cup');v('yes');has('Nobody buys','pots');sh('form_pots');v('no')
-    pg.wait_for_selector('#panel [data-v=send]');v('send');pg.wait_for_selector('#panel [data-pd]');sh('sent');pg.click('#panel [data-pd]')
+    v('ok');pg.wait_for_selector('#shul .tp[data-g=sign]',state='attached');sh('form');has('the buyer may come','the contract')
+    tap('sign');has('My name and address go in first','sign with no name');tap('name');tap('sign');has('has to be able to reach me','no number');sh('form_no_number');tap('num');tap('sign');has('where the chametz is','no place')
+    tap('any');has('exactly where','somewhere');tap('pots');has('Nobody buys','pots');sh('form_pots');tap('cup');sh('form_filled');tap('sign');has('Signed','signed');sh('form_signed');v('ok');has('My Rabbi takes the form','the Rabbi');sh('form_rabbi');v('ok')
     pg.wait_for_selector('#panel [data-it=rice]');sh('closed_cupboard')
     pick('pasta','beer','rice');go();has('may stay in the house','rice in');pick('matza');go();has('stays out','matza in');go();has('medicine','no medicine');pick('med');sh('packed');go()
     hold('tape',True);v('food');has('open it by mistake','label');v('sold');sh('labelled');v('ok')
@@ -91,17 +91,28 @@ def run(b,who,W,H):
     tap('t_pan');v('boil');has('can’t be kashered','pan');v('away');v('ok')
     tap('t_mug');v('boil');has('won’t draw it all out','mug');v('away');v('ok')
     tap('t_cut');v('oven');has('boiling water is the way','forks in oven');v('boil');hold('dip')
-    tap('t_dish');v('ask');pg.wait_for_selector('#panel [data-v=ok]');sh('glass');v('ok')
+    tap('t_glass');ok(pg.locator('#panel [data-v=away]').count()==0,'the glasses can be put away unasked');v('ask');pg.wait_for_selector('#panel [data-v=ok]');sh('glass_ask');v('ok');has('three opinions','three');sh('glass_q1');v('ok');has('the main opinion','the third');v('ok');has('In South Africa we soak glass for three days','the soak');has('every 24 hours','the water');sh('glass_q2');v('ok');has('held hot chametz','a dish');sh('glass_q3');v('ok')
+    pg.wait_for_selector('#shul .tp[data-g=n12]',state='attached');sh('calendar');tap('n12');has('end on the 15th','too late');sh('calendar_late');tap('n11');has('an earlier day','the 11th');tap('n10');has('come out on the 13th','the days');sh('calendar_in');v('ok');hold('glass_wash')
+    for i in range(3):tap(f'gl{i}')
+    pg.wait_for_selector('#shul .tp[data-g=tap]',state='attached');sh('basin_dry');tap('tap');pg.wait_for_selector('#panel [data-v=ok]');has('under the water','covered');sh('basin_full');v('ok')
     pg.wait_for_selector('#panel [data-v=ok]');sh('things_done');v('ok')
-    pg.wait_for_selector('#panel [data-v=ok]');sh('kitchen_done')
+    pg.wait_for_selector('#panel [data-v=ok]');has('still in their water','kitchen done');sh('kitchen_done')
     ok(pg.evaluate("document.querySelector('#shul svg').innerHTML.split('#4e8a4a').length-1")==5,'the kitchen has not got five ticks');v('ok')
-    # 5. the firstborn
-    pg.wait_for_selector('#panel [data-v=ok]');v('ok');pg.wait_for_selector('#panel [data-v=yes]');sh('born');v('yes')
+    # the soak: the water is changed on the 11th and on the 12th, and the glasses come out on the 13th
+    for d in(11,12):
+        pg.wait_for_function(f"document.querySelector('#shul').textContent.includes('{d} Nisan')&&getComputedStyle(document.querySelector('#fade')).opacity<.05");pg.wait_for_selector('#shul .tp[data-g=bas]',state='attached');sh(f'soak{d}')
+        if d==11:tap('tap');has('old water comes out first','new water in the old')
+        tap('bas');pg.wait_for_function("document.querySelector('#cap').innerText.includes('new water')");sh(f'soak{d}_empty');tap('tap');pg.wait_for_selector('#panel [data-v=ok]');v('ok')
+    pg.wait_for_function("document.querySelector('#cap').innerText.includes('They come out')");tap('bas');pg.wait_for_selector('#panel [data-v=ok]');sh('soak_out');v('ok')
+    # 5. the firstborn: no question and no fast to choose
     if who=='m':
-        pg.wait_for_selector('#panel [data-v=fast]');sh('fast_q');v('fast');sh('fast_sure');v('weak');has('siyum is better','weak');v('ok');pg.wait_for_selector('#panel [data-v=ok]');sh('siyum');v('ok');v('ok')
-    else:has('needn’t fast','woman');v('ok')
+        pg.wait_for_function("document.querySelector('#cap').innerText.includes('message from my Rabbi')");v('ok');has('Fast of the Firstborn','the message');sh('first1');v('ok');has('firstborn of Israel were saved','what it is');sh('first2');v('ok');has('doesn’t have to fast','why a siyum');sh('first3');v('ok');has('as soon as Shacharit','settled');sh('first4');v('ok')
+        pg.wait_for_function("document.querySelector('#cap').innerText.includes('morning before Pesach')");v('ok');has('I’m going to the siyum','siyum');sh('born');v('ok')
+        pg.wait_for_function("document.querySelector('#cap').innerText.includes('tractate')");sh('siyum');v('ok');tap('drink');has('Mezonot comes before Shehakol','drink first');sh('siyum_table');tap('cake');nx();tap('drink');nx();has('so I don’t fast today','siyum');sh('siyum_done');v('ok')
+    else:
+        pg.wait_for_function("document.querySelector('#cap').innerText.includes('morning before Pesach')");v('ok');has('I’m not a firstborn','Rachel');sh('born');v('ok')
     # 6. the last chametz
-    pg.wait_for_selector('#panel [data-v=eat]');sh('dial');v('burn');has('Breakfast first','burn before eating')
+    pg.wait_for_selector('#panel [data-v=eat]');sh('dial');ok('until 10:41' in pg.inner_text('#shul') and 'burnt by 11:40' in pg.inner_text('#shul') and '08:43 to 09:42' in pg.inner_text('#shul'),'the times: '+pg.inner_text('#shul')[-200:]);v('burn');has('Breakfast first','burn before eating')
     v('eat');v('matza');has('waits for the seder','matza')
     if who=='m':
         v('wait');v('wait');has('fifth hour','fifth');v('eat');has('From the fifth hour','late eating');sh('late');v('wait');sh('sixth');has('sixth hour has begun','sixth');v('ok');has('fifth hour again','again')

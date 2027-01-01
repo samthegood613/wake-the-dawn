@@ -126,9 +126,17 @@ def run(b,who,W,H):
     nxt('dressed')
     nxt('music_nine');music([('classical','waits from Rosh Chodesh'),('dance','since the Three Weeks')],'sad' if m else 'none','even in the Nine' if m else 'nothing that has to wait')
     # 7 supper
-    pg.wait_for_selector('#panel [data-it=fish]')
-    for k in ['chicken','spud','grape','fish','beer']+([] if m else ['pasta']):it(k)
-    sh('supper_wrong');go();has('chicken is meat','meat');go();has('taken the taste','potatoes');go();has('counts as wine','grape');go();nxt('sit')
+    # the fridge and the table: the chicken is dragged, the rest go there with a tap
+    pg.wait_for_selector('#shul .hnd[data-g=fish]');pg.wait_for_timeout(700);sh('supper0')
+    at=lambda g:pg.evaluate("g=>{const r=document.querySelector(`#shul .tp[data-g=${g}]`).getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]}",g)
+    def lay(k,why=None):
+        pg.touchscreen.tap(*at(k));pg.wait_for_timeout(250)
+        if why:has(why,k)
+    a=at('fish');c=at('chicken');swipe(c,(c[0],c[1]+(pg.evaluate('innerHeight')-170-c[1])));has('chicken is meat','meat');sh('supper_no')
+    lay('spud','taken the taste');lay('grape','counts as wine')
+    if pg.query_selector('[data-hb]'):E.append('supper ready with nothing on the table')
+    for k in ['fish','beer']+([] if m else ['pasta']):lay(k)
+    sh('supper_laid');press('#panel [data-hb]');nxt('sit')
     bless(*([] if m else ['Borei Minei Mezonot'])+['Shehakol']);nxt('supper');bless(*([] if m else ['Al Hamichyah'])+['Borei Nefashot'])
     # 8 washing and swimming
     pg.wait_for_selector('#panel input');sh('shower_hot');press('#panel [data-go]');has('hot shower is a pleasure','hot')

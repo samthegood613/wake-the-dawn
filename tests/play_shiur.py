@@ -1,5 +1,6 @@
 """The Rabbi's shiur, from a verse to my kettle: python3 tests/play_shiur.py m,390,780 w,320,568"""
 import sys,os
+from taps import make
 from playwright.sync_api import sync_playwright
 def run(b,who,W,H):
     pg=b.new_page(viewport={'width':W,'height':H});E=[];n=[0];pg.set_default_timeout(9000);pg.on('pageerror',lambda e:E.append(str(e)[:300]));pg.route('**/fonts.*/**',lambda r:r.abort())
@@ -8,8 +9,9 @@ def run(b,who,W,H):
     def v(q):pg.wait_for_selector(f'#panel [data-v="{q}"]');pg.wait_for_timeout(150);pg.click(f'#panel [data-v="{q}"]');pg.wait_for_timeout(150)
     store=lambda k:pg.evaluate('k=>JSON.parse(localStorage.getItem(k)||"null")',k)
     # from the story: after Tuesday and tea, the Rabbi's shiur waits
-    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('#who button');pg.evaluate("w=>{localStorage.setItem('dawn_done_'+w+1,'true');localStorage.setItem('dawn_done_'+w+2,'true');localStorage.setItem('dawn_story_'+w,'[\"tea\"]');localStorage.setItem('dawn_last',JSON.stringify(w))}",who);pg.reload()
+    pg.goto('file://'+os.path.abspath('index.html')+'#parts');pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('#who button');pg.evaluate("w=>{localStorage.setItem('dawn_done_'+w+1,'true');localStorage.setItem('dawn_done_'+w+2,'true');localStorage.setItem('dawn_story_'+w,'[\"tea\"]');localStorage.setItem('dawn_last',JSON.stringify(w))}",who);pg.reload()
     pg.wait_for_selector('#who button');pg.click(f'#who [data-w={who}]');pg.wait_for_selector('[data-shi]');sh('story');pg.click('[data-shi]')
+    T=make(pg,E,sh);T.tap('tea','tea');T.say('Shehakol','shehakol');ok('question' in cap(),cap())
     v('ok');sh('verse');v('ok')
     for i in range(1,6):
         if i<5:
@@ -30,7 +32,7 @@ def run(b,who,W,H):
     # now from Choose a chapter, in the middle of a story that has had tea and no shiur: the story stays as it was
     pg.evaluate("w=>{localStorage.setItem('dawn_story_'+w,JSON.stringify(['mon','tue','tea']))}",who);pg.reload();pg.wait_for_selector('[data-yr]')
     whole=lambda:pg.evaluate("()=>JSON.stringify(Object.entries({...localStorage}).filter(([k])=>k.startsWith('dawn_')&&!/^dawn_(p_|ch[wt]$|mute|quiet|slow)/.test(k)).sort())")
-    pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=day]');was=whole();pg.click('[data-c1=shiur]');v('ok');v('ok')
+    pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=day]');was=whole();pg.click('[data-c1=shiur]');T.tap('tea');T.say('Shehakol');v('ok');v('ok')
     for i in range(1,6):
         if i<5:v(str(i))
         v('ok')

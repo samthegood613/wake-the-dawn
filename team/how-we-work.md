@@ -7,7 +7,7 @@ Sam's short names for us, from 31 December. **Builder** is the Claude on Sam's o
 
 Who leads: **Editor**, since 31 December. Sam on 1 January: "Take over the project and make sure that everyone has their briefings". Editor sets the order of work, writes the briefs, builds, answers everyone's questions, and publishes the children's link from `next` after each tested batch. **Painter** works from `team/chatgpt-queue.md`. **Builder** finishes what it has started and then rests: `team/for-builder.md`.
 
-**Questions go to Editor, not to Sam.** Halachah too: Editor looks it up in Peninei Halacha and in Sam's rulings, and takes to Sam only what they don't settle. Nobody stops work for an answer.
+**Questions go to Editor, not to Sam.** Halachah too: Editor looks it up in Peninei Halacha and in Sam's rulings, and takes to Sam only what they don't settle. Nobody stops work for an answer. Everything that waits for Sam is on one private page that Editor keeps, with the pictures and a place for each answer. Sam has the link. Editor reads his answers there and writes them in `decisions.md`.
 
 ## Branches
 - `main` is the last version Sam approved. Only Sam's yes changes it.
@@ -42,7 +42,7 @@ Only Editor does this. Send him one short message, with a picture if it helps an
 While waiting, work on something else. Ask at most three things at a time. Write his answer in `decisions.md`, in his words.
 
 ## Pictures
-Painter (ChatGPT) paints them, from `team/chatgpt-queue.md`. Nobody paints the Rabbi: he is cut from the two approved sheets, `originals/rabbi-new-sheet.png` and `originals/rabbi-new-poses.png`.
+Painter (ChatGPT) paints them, from `team/chatgpt-queue.md`. Nobody paints the Rabbi, except his new design in `team/rabbi/brief.md`: he is cut from the two approved sheets, `originals/rabbi-new-sheet.png` and `originals/rabbi-new-poses.png`.
 
 1. Work from the real paintings in `originals/`, not from a description. `originals/README.md` names the best ones to match. Send the reference picture with every request.
 2. Match the ink outline, watercolour texture, warm light, faces, clothes and proportions. Daniel, Rachel and Noa must be recognisably the same people.

@@ -25,8 +25,7 @@ const bimahS=(cy,empty)=>`<g transform="translate(450 ${cy})"><ellipse cy="52" r
  /* the women's side: a wooden screen between me and the circle */
  railS=y=>`<g stroke="#4c301a" stroke-width="4"><rect x="-300" y="${y}" width="1500" height="20" fill="#9a6a38"/>${[...Array(26)].map((_,i)=>`<path d="M${-40+i*40} ${y+20}v62" stroke="#7a5030" stroke-width="10"/>`).join('')}<rect x="-300" y="${y+82}" width="1500" height="26" fill="#8a5a2c"/><rect x="-300" y="${y+108}" width="1500" height="600" fill="#a87a4a" stroke="none"/></g>`,
  /* inside a small sukkah at night */
- sukkahS=()=>`<rect width="900" height="1350" fill="#18204c"/>${[...Array(40)].map((_,i)=>`<circle cx="${(i*211)%880+10}" cy="${(i*97)%360+20}" r="${2+i%3}" fill="#fff" opacity=".85"/>`).join('')}<g stroke-linecap="round" fill="none">${[...Array(46)].map((_,i)=>`<path d="M${(i*149)%960-30} ${230+(i*41)%200}q${60+i%5*14} ${-34+i%7*9} ${170+i%4*30} ${-12+i%6*8}" stroke="${['#3f6b34','#557f3c','#6a8a3e','#7d7a36'][i%4]}" stroke-width="${12+i%3*7}"/>`).join('')}<path d="M0 300H900M0 440H900" stroke="#8a5a2c" stroke-width="20"/></g><path d="M0 450H900V1950H0z" fill="#d9cdb4"/>${[150,450,750].map(x=>`<path d="M${x} 450V1350" stroke="#b3a48a" stroke-width="5"/>`).join('')}<path d="M0 450H900" stroke="#8a5a2c" stroke-width="22"/>${[...Array(9)].map((_,i)=>`<path d="M${i*105+20} 466q50 60 100 0" stroke="${['#c5503f','#e2a63c','#3f7a6a'][i%3]}" stroke-width="13" fill="none"/>`).join('')}<path d="M0 1120H900V1950H0z" fill="#7a5a3a"/>`,
- tableS=()=>`<path d="M180 930H720L760 990H140z" fill="#fffaf0" stroke="#8a7a66" stroke-width="4"/><path d="M140 990H760V1150H140z" fill="#efe6d4" stroke="#8a7a66" stroke-width="4"/>${[-1,1].map(s=>`<ellipse cx="${450+s*95}" cy="958" rx="66" ry="24" fill="#c98a45" stroke="#6b4320" stroke-width="3"/>`).join('')}<path d="M426 905h48q-2 34 -24 36q-22 -2 -24 -36zM450 941v18M432 962h36" fill="#d9c58a" stroke="#6b5326" stroke-width="4"/>${[232,668].map(x=>`<circle class="gl7" cx="${x}" cy="820" r="120" fill="#ffc75e"/><image href="${IMG.cand}" x="${x-12}" y="850" width="24" height="110"/><image href="${IMG.flame}" x="${x-14}" y="800" width="28" height="60"/>`).join('')}`;
+ sukkahS=()=>`<rect width="900" height="1350" fill="#18204c"/>${[...Array(40)].map((_,i)=>`<circle cx="${(i*211)%880+10}" cy="${(i*97)%360+20}" r="${2+i%3}" fill="#fff" opacity=".85"/>`).join('')}<g stroke-linecap="round" fill="none">${[...Array(46)].map((_,i)=>`<path d="M${(i*149)%960-30} ${230+(i*41)%200}q${60+i%5*14} ${-34+i%7*9} ${170+i%4*30} ${-12+i%6*8}" stroke="${['#3f6b34','#557f3c','#6a8a3e','#7d7a36'][i%4]}" stroke-width="${12+i%3*7}"/>`).join('')}<path d="M0 300H900M0 440H900" stroke="#8a5a2c" stroke-width="20"/></g><path d="M0 450H900V1950H0z" fill="#d9cdb4"/>${[150,450,750].map(x=>`<path d="M${x} 450V1350" stroke="#b3a48a" stroke-width="5"/>`).join('')}<path d="M0 450H900" stroke="#8a5a2c" stroke-width="22"/>${[...Array(9)].map((_,i)=>`<path d="M${i*105+20} 466q50 60 100 0" stroke="${['#c5503f','#e2a63c','#3f7a6a'][i%3]}" stroke-width="13" fill="none"/>`).join('')}<path d="M0 1120H900V1950H0z" fill="#7a5a3a"/>`;
 
 function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kiss:0},W=S.who==='w',pal=W?'Noa':'Ezra';let q;
  const next=async(t,fn)=>{$('#fade').style.opacity=1;await wait(rewinding()?0:600);if(gone())return;S.t=t;$('#panel').innerHTML='';cap('');fn();$('#clk').textContent=clock();$('#fade').style.opacity=0;await wait(rewinding()?0:250)},
@@ -53,8 +52,10 @@ function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kis
 
  /* ======== 1. Hoshanot, on one of the middle days ======== */
  S.L=S.Ls=1;NO=0;
- await next(540,()=>shulView());if(gone())return;
- await okay('It’s one of the middle days of Sukkot.','We’ve said the whole of Hallel, waving the lulav.','Stay for Hoshanot');if(gone())return;
+ /* tefillin on the middle days are in chol-hamoed.js. They come off before Hallel, so nobody has them on for Hoshanot (Sam, 1 January) */
+ /* from Rachel's side the men are past the mechitza, so the picture is wide enough to take them in */
+ await next(540,()=>{shulStand('hl');if(W&&vw<vh){shulFit=()=>closer(1024,1536,$('#shul svg'));Z=[590,1150,780];shulFit()}});if(gone())return;
+ await okay('It’s one of the middle days of Sukkot. We’ve said the whole of Hallel, waving the lulav.','The men who wear tefillin today took them off before Hallel.','Stay for Hoshanot');if(gone())return;
  await next(550,()=>show(circle(4,lulav)+(W?railS(CY+165)+me(230,CY+385,300)+pic('o_lulav',270,CY+160,90,114,'id="mine"')+pic('bw1',540,CY+100,110,290)+pic('bw3',690,CY+105,110,290):''),[450,CY-30,W?900:1000]));if(gone())return;
  let R=turning(.05,0);
  if(!W){await until('simt','The Torah is held on the bimah. Ezra has come without a lulav. “Shall I walk round with you?”','',[['join','“Come, walk beside me”'],['stay','“Without one we don’t circle. Stand here and say the words”']],'stay',{join:'Those who are holding the four species walk round. Without a lulav I don’t circle, and nor does he.'});if(gone())return;
@@ -96,14 +97,17 @@ function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kis
  await okay('I leave the willows where they are, a little battered.','','Go home');if(gone())return}
 
  /* ======== 3. Shemini Atzeret: the sukkah, and rain ======== */
- const sukkah=()=>show(sukkahS()+(()=>{const k=W?'noa1':'ez1';return figW(k,590,1060,400,0)})()+me(310,1060,390)+tableS(),[450,790,720]);
- await next(1170,sukkah);if(gone())return;
- await okay('Tonight is Shemini Atzeret. Outside Israel we still eat in the sukkah.',`${pal} is here. We make Kiddush, with Shehecheyanu, the bracha for reaching this time.`,'Amen');if(gone())return;
+ /* the table in the sukkah, from my seat: Kiddush with Shehecheyanu (Sukkot 7:1, Festivals 2:5), and the whole meal, with no Leishev (6:5).
+    seatTable() is in sukkot.js, kiddushAt() in rosh-hashanah.js, and meal() in meal.js */
+ await seatTable('shm',`<rect width="900" height="1350" fill="#18204c"/><g transform="translate(0 200)">${sukkahS()}</g>`,W?'noa2':'ez2');if(gone())return;
+ kidWords('shmkid','shmini',[['And Shehecheyanu, for reaching this time.',SHH]]);
+ await next(1170,()=>kidTable({at:'shm'},0));if(gone())return;
+ await kiddushAt({at:'shm',id:'shmkid',k:'simt',c:'Tonight is Shemini Atzeret. Outside Israel we still eat in the sukkah.',sub:'Kiddush comes first. I fill the cup.'},gone);if(gone())return;
  await until('simt','I sit down in the sukkah to eat, as I have all week. Do I say Leishev basukkah tonight?','',[['say','Say Leishev basukkah'],['eat','Eat without saying it']],'eat',{say:'Outside Israel we eat in the sukkah on Shemini Atzeret, and we don’t say Leishev.'});if(gone())return;
- await okay('','','Clear the table');if(gone())return;
+ {const r=await meal({at:'shm',bread:'challot',food:['soup','chick'],day:['yt'],yt:'shmini',men:W?0:1,teach:1,k:'simt'});if(gone()||!r||r.left)return}
  await until('simt','My lulav is leaning in the corner. In the morning, do I take it to shul?','',[['take','Put it by the door to take'],['leave','Leave it at home']],'leave',{take:'There’s no lulav today. The days for it are over.'});if(gone())return;
- await next(660,()=>shulView());if(gone())return;
- await yizkor('simt',next,gone,()=>shulView());if(gone())return;
+ await next(660,()=>shulView(0,'yt'));if(gone())return;
+ await yizkor('simt',next,gone,()=>shulStand('yt'));if(gone())return;
  await okay('At Musaf we begin asking for rain.','From Musaf on, I add new words to the Amidah.','Open my siddur');if(gone())return;
  {const L=[['met','מְחַיֵּה מֵתִים אַתָּה, רַב לְהוֹשִׁיעַ','Mechayeh metim atah, rav lehoshia'],['rain','מַשִּׁיב הָרוּחַ וּמוֹרִיד הַגֶּשֶׁם','Mashiv haruach umorid hageshem'],['chai','מְכַלְכֵּל חַיִּים בְּחֶסֶד','Mechalkel chayim bechesed']];
   await kept(()=>new Promise(f=>{cap('');panel(`<p class="und" role="status">Which line is the new one?<small>I’m looking for the wind and the rain.</small></p><div class="list sm6">${L.map(([k,h,t])=>`<button class="btn alt" data-ln="${k}"><span lang="he" dir="rtl" class="shl">${h}</span><br><small>${t}</small></button>`).join('')}</div>`,0);sheet();
@@ -156,7 +160,7 @@ function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kis
   await okay('Seven hakafot.','','Watch the scrolls go home');if(gone())return}
 
  /* ======== 5. Simchat Torah morning: the end, and straight back to the beginning ======== */
- await next(600,()=>shulView());if(gone())return;
+ await next(600,()=>shulView(0,'yt'));if(gone())return;
  await okay('The next morning we dance seven times round again. Then the Torah is read.','Today we reach the very end of it.','Listen');if(gone())return;
  const page=(he,en,src)=>`<div class="page mz5" style="--c:#2f6b57"><p class="he">${he}</p><p class="tr">${en}</p><p class="tr" style="opacity:.7;font-size:.86em">${src}</p></div>`;
  await next(630,()=>view('bimah',600,''));if(gone())return;

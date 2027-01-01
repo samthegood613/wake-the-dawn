@@ -1,4 +1,5 @@
 import sys,os
+from taps import make
 from playwright.sync_api import sync_playwright
 # plays Yom Tov in my kitchen: wrong answers first, then right. m sets the eruv and leaves a candle burning,
 # w forgets both (so she borrows a flame on Thursday and asks the Rabbi on Friday). python3 tests/play_yomtov.py m,390,780 w,320,568
@@ -21,6 +22,9 @@ def run(b,who,W,H):
         while True:
             pg.wait_for_selector('#panel [data-n]');pg.wait_for_timeout(150);last=pg.inner_text('#panel [data-n]')=='Finish';pg.click('#panel [data-n]')
             if last:break
+    def big():
+        for g,w,h,x,y in pg.evaluate("()=>[...document.querySelectorAll('#shul .tp rect')].map(e=>{const b=e.getBoundingClientRect();return[e.parentNode.dataset.g,b.width,b.height,b.left+b.width/2,b.top+b.height/2]})"):
+            if w<44 or h<44 or x<0 or x>W or y<60 or y>H-80:E.append(f'{g} is {w:.0f} by {h:.0f} at {x:.0f},{y:.0f}')
     def tap(k):pg.wait_for_selector(f'#shul .tp[data-g="{k}"]',state='attached');pg.wait_for_timeout(150);pg.evaluate(f"document.querySelector('#shul .tp[data-g=\"{k}\"]').dispatchEvent(new MouseEvent('click',{{bubbles:true}}))");pg.wait_for_timeout(200)
     def pick(*k):
         for x in k:pg.click(f'#panel [data-it={x}]')
@@ -37,7 +41,7 @@ def run(b,who,W,H):
             x,y=at(*t);pg.mouse.move(x,y,steps=10);pg.wait_for_timeout(120)
         pg.mouse.up();pg.wait_for_timeout(250)
     def taper():pg.wait_for_selector('#shul #tpr',state='attached');pg.wait_for_timeout(350)
-    CANDLES=[(250,214),(390,214)]
+    CANDLES=[(250,214),(390,214)];K=make(pg,E,sh)
     pg.evaluate(f"openYear('{who}','yomtov')")
     pg.wait_for_selector('#panel [data-v=ok]');sh('wednesday');v('ok')
     # 1. Wednesday
@@ -54,15 +58,16 @@ def run(b,who,W,H):
     else:
         v('light');has('Is there anything else','warned');sh('warned');v('light')
     # 2. candles
-    pg.wait_for_selector('#panel [data-v=bracha]');sh('candles_q');v('light');has('bracha comes first','light first');v('bracha');nx()
+    pg.wait_for_selector('#panel [data-v=bracha]');sh('candles_q');big();tap('light');has('bracha comes first','light first');v('bracha');nx()
     taper();sh('match')
     drag((400,540),CANDLES[0]);has('First I strike','match unlit')
     drag(pg.evaluate("(()=>{const m=document.querySelector('#shul #tpr g').transform.baseVal[0].matrix;return[m.e,m.f]})()"),(660,330),CANDLES[0],CANDLES[1])
     pg.wait_for_selector('#panel [data-v=blow]');sh('lit');v('blow');has('not to blow it out','blow');v('down')
     if who=='w':
         v('ask');v('ok');pg.wait_for_selector('#panel [data-v=light]');v('light');nx();v('ok')
-    else:
-        v('ok');v('ok');nx()
+    else:v('ok')
+    # Kiddush, by tapping the cup. Shehecheyanu is in it unless it was said at the candles
+    K.tap('wine');K.tap('cup','kiddush');x=K.say('Kiddush','kiddush_words');ok('mekadesh Yisrael vehazmanim' in x and ('shehecheyanu' in x)==(who=='m'),'kiddush: '+x)
     # 3. Thursday
     pg.wait_for_selector('#panel [data-v=ok]');sh('thursday');v('ok')
     if who=='w':
@@ -77,23 +82,24 @@ def run(b,who,W,H):
     pg.wait_for_selector('#panel [data-v=ok]');sh('moved');v('ok')
     pg.wait_for_selector('#panel [data-v=leave]');sh('sauce');v('leave');has('may turn it down','leave it');v('down');hold()
     pg.wait_for_selector('#panel [data-v=off]');sh('after_cooking');v('off');has('stays on','off');v('leave');v('ok')
+    K.tap('wine');K.tap('cup','kiddush_day');x=K.say('Kiddush by day');ok('Eleh mo’adei' in x and 'Moshe' not in x,'day kiddush: '+x);K.meal(1,['soup'],add=['Ya’aleh veYavo'],shot='lunch')
     # 4. carrying
     pg.wait_for_selector('#panel [data-v=ok]');sh('door');v('ok');pg.wait_for_selector('#panel [data-it=coins]')
     pick('coins');go();has('coins have no use','coins');pick('work');go();has('weekday','work');pick('phone');go();has('won’t use my phone','phone')
     go();has('cheesecake is why','no dish');pick('dish');go();has('get back in','no key');pick('key','siddur','jersey');sh('basket');go()
-    pg.wait_for_selector('#panel [data-v=ok]',timeout=30000);pg.wait_for_timeout(2500);sh('walk');v('ok')
+    pg.wait_for_selector('#panel [data-v=ok]',timeout=30000);pg.wait_for_timeout(2500);sh('walk');v('ok');K.meal(0,[('yt_cake','Shehakol')],shot='cheesecake')
     # on the way home: the toy comes with me, the purse stays
-    pg.wait_for_selector('#panel [data-v=take]');has('if it isn’t muktzeh','rule');has('set aside from Shabbat','what muktzeh is');sh('toy');v('leave');has('isn’t muktzeh, so on Yom Tov','leave the toy');sh('toy_why');v('take')
+    pg.wait_for_selector('#shul .tp[data-g=take]',state='attached');has('if it isn’t muktzeh','rule');has('set aside from Shabbat','what muktzeh is');sh('toy');v('leave');has('isn’t muktzeh, so on Yom Tov','leave the toy');sh('toy_why');big();tap('take')
     pg.wait_for_selector('#panel [data-v=ok]');has('safe at shul','toy at shul');sh('toy_shul');v('ok')
-    pg.wait_for_selector('#shul .lying[data-k=purse]',state='attached');pg.wait_for_selector('#panel [data-v=take]');has('money in it','purse');sh('purse');v('take');has('Money is muktzeh','move the purse');sh('purse_why');v('leave')
+    pg.wait_for_selector('#shul .lying[data-k=purse]',state='attached');pg.wait_for_selector('#shul .tp[data-g=take]',state='attached');has('money in it','purse');sh('purse');big();tap('take');has('Money is muktzeh','move the purse');sh('purse_why');v('leave')
     # 5. second night
-    pg.wait_for_selector('#panel [data-v=lay]');sh('tempted');v('lay');has('second day ready','lay early');v('sit')
+    pg.wait_for_selector('#panel [data-v=lay]');sh('tempted');v('lay');has('second day ready','lay early');v('sit');K.tap('cup','tea');K.say('Shehakol')
     pg.wait_for_selector('#panel [data-v=light]');sh('sky_day');v('light');has('after nightfall','early');v('wait');v('wait');sh('sky_night');v('light')
-    pg.wait_for_selector('#panel [data-v=match]');sh('second_q');v('match');has('No new fire','second match');v('bracha');nx()
+    pg.wait_for_selector('#panel [data-v=match]');sh('second_q');v('match');has('No new fire','second match');big();tap('light');has('bracha comes first','light first again');v('bracha');nx()
     taper();sh('second_taper');drag((400,540),(720,300),CANDLES[0],CANDLES[1])
     v('ok')
     if who=='w':v('kid')
-    v('ok');nx();v('ok')
+    K.tap('tab','lay_now');K.tap('wine');K.tap('cup','kiddush2');x=K.say('Kiddush');ok('shehecheyanu' in x,'second kiddush: '+x);K.meal(1,['chick','salad'],add=['Ya’aleh veYavo'],shot='supper')
     # 6. Friday
     if who=='m':pg.wait_for_selector('#panel [data-v=ok]');has('eruv is on the shelf','eruv there');sh('friday');v('ok')
     else:
@@ -102,12 +108,12 @@ def run(b,who,W,H):
     taper();tap('src');tap('a')
     pg.wait_for_selector('#panel [data-v=ok]');sh('stew');v('ok')
     if who=='w':
-        v('bracha');has('I light first','shabbat order');v('light');taper();tap('src');tap('c0');tap('c1');v('ok');nx()
+        v('bracha');has('I light first','shabbat order');big();tap('light');taper();tap('src');tap('c0');tap('c1');v('ok');nx()
     else:
         v('ok');nx();taper();tap('src');tap('c0');tap('c1');v('ok')
     pg.wait_for_selector('#panel [data-v=ok]');sh('shabbat_in');v('ok')
     # 7. Shabbat lunch and Havdalah
-    pg.wait_for_selector('#panel [data-v=ok]');sh('lunch');v('ok')
+    pg.wait_for_selector('#panel [data-v=ok]');sh('lunch');v('ok');K.tap('wine');K.tap('cup','shabbat_kiddush');K.say('Kiddush by day');K.meal(1,['yt_stew'],add=['Retzei'],shot='shabbat_lunch')
     pg.wait_for_selector('#panel [data-it=wine]');pick('wine');go();has('smell spices','no spices');pick('spice');go();has('bracha on a flame','no flame');pick('fire');sh('tray');go()
     nx();pg.wait_for_selector('#panel [data-v=ok]');sh('shavua_tov');v('ok')
     # after Shabbat: back for the purse, and both notices
