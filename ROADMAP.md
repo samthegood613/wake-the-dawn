@@ -23,6 +23,17 @@ Finished when all of this is in `next`, a full play-through as Daniel and as Rac
 ## From the review of 31 December (`team/review/review-31-dec.md`)
 Sam said yes to all of it on 1 January, in any order. Editor is building: one shared meal used everywhere; mood lines cut; menus replaced by the door, the map, the fridge and tapped things; paintings with the people the text names; the ten units and the regrouped year; the summarised parts played slowly; every open ending finished.
 
+## Done by hand, not read (Sam, 1 January)
+The audit and its order are in `team/play-not-read.md`. State at midday on 1 January:
+| Chapters | State |
+|---|---|
+| The new month, the Omer, sheva brachot, their first Shabbat | Done, in `next` |
+| The Three Weeks, Elul, Friday, the night of Shavuot, Yom Tov in the kitchen, the seder, Simchat Torah, Tisha B’Av, Sukkot, the wedding, the morning after, tea at Noa’s, work, Tu Bishvat, Purim, the dvar Torah, the shiurim, the bookshelf, Yom Kippur, the week before Pesach | Being built |
+| Shabbat day, Rosh Hashanah, Chanukah, Chol Hamoed, the supermarket and my own shopping | Next |
+| Tefillin by hand, the wedding presents at the mikveh, the sandek, a true size for every room | Being built |
+| Badges, and the board in the passage | After the chapters. Painter paints the pins |
+| The read-through against `team/voice.md`, the regrouped chapter list, a smaller download | Last, before Sam plays |
+
 ## After version 2
 The plan is `team/designs/the-year-and-a-life.md`: guests first, then the wedding, then our own home. `team/data/course-goals.md` tracks the course's practical goals.
 

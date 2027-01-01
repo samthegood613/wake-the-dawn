@@ -53,6 +53,12 @@ The game is being changed so that the player does things with their own hands. T
 
 `hoshanot-walk.png` and `tisha-floor.png` are approved as they are. Thank you.
 
+*Then the sukkah, which Sam played today and wants rebuilt. Four pictures, before anything else below:*
+- **The yard from the front,** `yard-places.png`, 1536 by 1024. Our Sukkot yard as it is now in style and light, by day, with **six clear places** a sukkah could stand, each with open ground of its own and nothing crossing in front of it: on the open lawn, under a big leafy tree, under the edge of the house's roof, beside the neighbours' tall wall, under a washing line, and beside three rubbish bins. No sukkah, no people.
+- **The same yard from straight above,** `yard-above.png`, 1536 by 1024, each thing in the same place: the tree's round crown with its shadow, the roof's edge, the top of the wall, the washing line with a few cloths, the bins, the lawn.
+- **The sukkah's parts from straight above,** `sechach-above.png`, one sheet on green: a palm branch, a leafy branch, a bamboo pole, a narrow wooden beam, a wide plank, a rolled bamboo mat, a plastic sheet, an iron sheet, each long and straight, and a bare square wooden frame.
+- **Shul on Sukkot,** `shul-lulav.png`, from exactly the viewpoint and size of `shul-standing-yom-tov.png`, with everybody in the same place. Almost all the men hold a lulav in the right hand and an etrog in the left, and about one woman in ten. The lulavim stand upright above their shoulders.
+
 *Then, in order:*
 1. **Hands.** My two hands from my own eyes: the lulav bound in the right and the etrog in the left, tip down, then tip up. Then six directions are already there. One sheet.
 2. **The kitchen before Pesach,** close views, 1024 by 1536 each: the hob with its bars lifted; the oven open with its trays beside it; the steel sink under the tap. Three pictures, clean and empty, ready for things to be put on them.
@@ -78,7 +84,9 @@ The game is being changed so that the player does things with their own hands. T
 20. Lost in the street; the bicycle with a helmet; Korech and the glass basin, as below. Two sheets.
 21. Two scenes from the new chapters: a small table by a window at dusk with two silver candlesticks on a tray, nobody there; and an open cardboard box of wedding presents on a dining-room floor, with tissue paper, no writing. And on green, Rachel in her cream lace cardigan and plum skirt with the **flowered scarf**, both hands over her eyes, from the side: the same Rachel as in `rachel-candles`.
 22. **The Beth Din's room, again, and its three dayanim.** Sam: "Room design is wrong and we need better versions of these dayanim but fine in principle". A real office in Cape Town where a Beth Din sits: a long polished table, shelves of sefarim with plain spines, a window with the mountain, good light, two chairs on our side seen from behind, nobody in them. Not a courtroom and not a kitchen. Three dayanim on the far side, pleasant and friendly, in dark suits and ties, with kippot or black hats off on the table; three different ages, faces and beards, and nobody like the Rabbi, Ezra or anybody else in the game. No writing. Also the room with nobody in it, and each dayan on green at the table: listening, speaking, laughing.
-23. Then go down the list below.
+23. **The new month and the Omer,** one sheet on green and two pictures: a wooden board with forty-nine small empty pockets, and a blank card; an open siddur with empty pages, seen from straight above; potatoes in foil, and dry branches. Then the yard of the shul at night with room for a fire, and a blank month page of a wall calendar.
+24. **Enamel pins,** one sheet on green, all the same round size with a thin gold rim: a sukkah; an open front door with a set table behind it; a tefillin box with its strap; two Shabbat candles; an open book; a price tag; a purse; a lulav and etrog. Three backgrounds of each: deep green, blue and pink. No writing.
+25. Then go down the list below.
 
 ## The list, in order
 
