@@ -40,7 +40,7 @@ const FR_IN=['juice','milk','yog','cheese','apples'],FR_IS={juice:'juice',yog:'y
 /* from a close picture, back onto my feet in the kitchen */
 function kitchenAgain(){run++;mode='play';document.body.className='';shut();$('#shul').style.display='none';$('#stage').style.visibility='';busy=false;objects.s='';build();place(true);save();S.day===1?hint(true):cap('')}
 /* the kitchen's loose things, drawn again behind the open fridge */
-const kitLoose=()=>pic('o_natla',425,424,56,49)+(have('rusk')?pic('rjar',957,424,36,50):'');
+const kitLoose=()=>pic('o_natla',425,424,56,49)+(have('rusk')?pic('rjar',960,433,30,41):'');
 /* I open the fridge and take what I want. On Tuesday an apple and yoghurt can come out together */
 async function atFridge(){if(!clean())return needWash('eat');const my=++run,gone=()=>my!==run,took=[];let milk=0;A.latch();
  for(;;){const can=Object.keys(FR_IS).filter(g=>{const k=FR_IS[g];return have(k)&&!had(k)&&!took.includes(k)&&(!took.length||k==='apple'||k==='yoghurt')});
@@ -54,7 +54,7 @@ async function atFridge(){if(!clean())return needWash('eat');const my=++run,gone
 /* my table. What I eat stands on it. I tap it for its bracha, and then to eat. With two, I tap the one I bless first */
 async function atTable(ks){const my=++run,gone=()=>my!==run,T=MTAB.home,P=ks.length>1?[[322,1122],[586,1122]]:[T[1][0]],st={},cof=ks[0]==='coffee';ks.forEach(k=>st[k]=0);
  const pics=k=>onTable(k).pics||[0,1,2].map(i=>onTable(k).p+i),one1=k=>pics(k).every(n=>n===pics(k)[0]),
-  draw=(tap=[])=>{let s='';ks.forEach((k,i)=>{if(st[k]==null)return;const q=onTable(k),n=pics(k)[st[k]],z=one1(k)?1-st[k]*.25:1,w=TABW[k][0]*z,h=w*META[n][1]/META[n][0],[x,y]=P[i],ok=tap.includes(k),W=Math.max(w,112),Hh=Math.max(h,112);
+  draw=(tap=[])=>{let s='';ks.forEach((k,i)=>{if(st[k]==null)return;const q=onTable(k),n=pics(k)[st[k]],z=one1(k)?1-st[k]*.25:1,[x,y]=P[i],w=mWide('ml_home',n,x,y,TABW[k][0])*z,h=w*META[n][1]/META[n][0],ok=tap.includes(k),W=Math.max(w,112),Hh=Math.max(h,112);
     s+=`<g data-pic="${n}" ${ok?`class="tp" data-g="${k}" tabindex="0" role="button" aria-label="${Cap1(q.m)}"`:`data-on="${k}"`}><ellipse cx="${x}" cy="${y-3}" rx="${w*.3}" ry="${Math.max(7,h*.06)}" fill="#3a2010" opacity=".26"/>${pic(n,x-w/2,y-h*TABW[k][1],w,h)}${cof&&st[k]<2?`<g transform="translate(${x-46} ${y-h*.68-76}) scale(1.7)">${STEAMK()}</g>`:''}${ok?`<rect x="${x-W/2}" y="${y-Hh}" width="${W}" height="${Hh}" fill="transparent"/>`:''}</g>`});
    easel(...META.ml_home,450,pic('ml_home',0,0,...META.ml_home)+s);Z=[...T[2]];shulFit()},
   /* the bracha, and then every tap is a bite */
