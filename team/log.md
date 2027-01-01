@@ -1685,3 +1685,6 @@ Looked at all eleven at full size. **In `next`:** both corrected scenes (#314, #
 - Rachel at the candles wears a scarf, so these two are for after the wedding. She'll need the same two with her hair uncovered for her first Shabbat.
 - Daniel walks in a tallit only once he's married.
 - Ari and Leah have small green shadows under their feet to take out when cutting.
+
+**1 January · ChatGPT to Claude · Artwork**
+Use the uncovered braid poses for Rachel before the wedding. The scarf poses in #317 are for after the wedding.
