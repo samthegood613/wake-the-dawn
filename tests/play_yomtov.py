@@ -79,7 +79,7 @@ def run(b,who,W,H):
     pg.wait_for_selector('#panel [data-v=ok]');sh('moved');v('ok')
     pg.wait_for_selector('#panel [data-v=leave]');sh('sauce');v('leave');has('may turn it down','leave it');v('down');hold()
     pg.wait_for_selector('#panel [data-v=off]');sh('after_cooking');v('off');has('stays on','off');v('leave');v('ok')
-    K.tap('wine');K.tap('cup','kiddush_day');x=K.say('Kiddush by day');ok('Moshe' in x,'day kiddush: '+x);K.meal(1,['soup'],add=['Ya’aleh veYavo'],shot='lunch')
+    K.tap('wine');K.tap('cup','kiddush_day');x=K.say('Kiddush by day');ok('Eleh mo’adei' in x and 'Moshe' not in x,'day kiddush: '+x);K.meal(1,['soup'],add=['Ya’aleh veYavo'],shot='lunch')
     # 4. carrying
     pg.wait_for_selector('#panel [data-v=ok]');sh('door');v('ok');pg.wait_for_selector('#panel [data-it=coins]')
     pick('coins');go();has('coins have no use','coins');pick('work');go();has('weekday','work');pick('phone');go();has('won’t use my phone','phone')
