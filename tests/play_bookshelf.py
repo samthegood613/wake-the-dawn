@@ -16,13 +16,17 @@ def run(p,who,W,H):
     got=lambda:pg.evaluate("w=>JSON.parse(localStorage.getItem('dawn_learnt_'+w)||'[]')",who)
     pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();begin(2)
     # wanting to have two foods sends the character to the shelf, and back again
-    begin(2,3300);tap('fruit');pg.wait_for_selector('#panel [data-k=apple]');pg.click('#panel [data-k=apple]');pg.wait_for_selector('#panel [data-two]');pg.click('#panel [data-two]');pg.wait_for_selector('#panel [data-a]');sh('first');pg.click('#panel [data-b]');pg.wait_for_timeout(300)
+    # I take an apple and yoghurt out of the fridge together
+    def two():
+        tap('fridge')
+        for g in('f_apples','f_yog'):pg.wait_for_selector(f'#shul .tp[data-g={g}]',state='attached',timeout=15000);pg.wait_for_timeout(400);pg.locator(f'#shul .tp[data-g={g}]').dispatch_event('click')
+    begin(2,3300);two();pg.wait_for_selector('#panel [data-a]');sh('first');pg.click('#panel [data-b]');pg.wait_for_timeout(300)
     if got():E.append('learnt without reading')
-    tap('fruit');pg.wait_for_selector('#panel [data-k=apple]');pg.click('#panel [data-k=apple]');pg.wait_for_selector('#panel [data-two]');pg.click('#panel [data-two]');pg.wait_for_selector('#panel [data-a]');pg.click('#panel [data-a]');book('order');sh('know');pg.click('#panel [data-a]');pg.wait_for_selector('#panel [data-k=apple]',timeout=15000);sh('two')
+    two();pg.wait_for_selector('#panel [data-a]');pg.click('#panel [data-a]');book('order');sh('know');pg.click('#panel [data-a]');pg.wait_for_selector('#shul .tp[data-g=apple]',state='attached',timeout=15000);pg.wait_for_selector('#shul .tp[data-g=yoghurt]',state='attached');pg.wait_for_timeout(500);pg.screenshot(path=f's_{who}{W}_two.png')# both stand on my table, and there is no panel to measure
     if got()!=['order']:E.append('order not learnt '+str(got()))
     # every book, from the shelf
     begin(2);tap('shelf');pg.wait_for_selector('#panel .case');sh('shelf')
-    for bk,ts in(('chumash',['bless','road','kinds']),('avot',['rav','say']),('sa',['mez','kel','desk']),('mb',[None]),('cc',[None]),('sacks',[None])):
+    for bk,ts in(('chumash',['bless','road','kinds']),('avot',['rav','say']),('sa',['mez','kel','desk']),('mb',[None]),('cc',['work','careful']),('sacks',[None])):
         for t in ts:
             if not pg.query_selector('#panel .case'):tap('shelf');pg.wait_for_selector('#panel .case')
             pg.click(f'#panel [data-k={bk}]')
@@ -31,7 +35,7 @@ def run(p,who,W,H):
             book(t or bk)
             if pg.query_selector('#panel [data-b]'):pg.click('#panel [data-b]')
             pg.wait_for_timeout(300);print('  ',bk,t,'|',pg.inner_text('#cap').replace('\n',' | '))
-    if len(got())!=11:E.append('eleven things to learn, got '+str(got()))
+    if len(got())!=12:E.append('twelve things to learn, got '+str(got()))
     # a ribbon keeps my place, and the book goes back to the shelf
     if not pg.query_selector('#panel .case'):tap('shelf');pg.wait_for_selector('#panel .case')
     pg.click('#panel [data-k=mb]');pg.wait_for_selector('#panel .page');pg.click('#panel [data-n]');pg.wait_for_timeout(200);t=pg.inner_text('#panel .page');pg.click('#panel [data-cl]');pg.wait_for_selector('#panel .rib');sh('ribbon')
@@ -45,7 +49,7 @@ def run(p,who,W,H):
     begin(2,2200);tap('door');pg.wait_for_selector('#panel [data-ph]');pg.click('#panel [data-ph]');pg.wait_for_selector('#panel [data-ms]');pg.wait_for_timeout(300);pg.click('#panel [data-ms]');pg.click('#panel [data-c=gossip]');pg.wait_for_selector('#why');t=pg.inner_text('#why');print('  ',t);sh('later')
     if 'favourably' not in t:E.append('the friend message forgets what I learnt')
     pg.reload();pg.wait_for_timeout(500)
-    if len(got())!=11:E.append('forgotten after a reload')
+    if len(got())!=12:E.append('forgotten after a reload')
     print(f's_{who}{W}','ERRORS',E);b.close()
 with sync_playwright() as p:
     for a in sys.argv[1:]:

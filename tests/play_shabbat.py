@@ -1,5 +1,7 @@
 import sys,os
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from playwright.sync_api import sync_playwright
+from meal_steps import Table
 # plays Shabbat day. m makes tea from the urn, in the wrong order first, brings a guest home and sleeps. w walks past the urn, walks to the park and
 # makes Havdalah with Noa. A fourth word plays a short piece: coffee (coffee, and a visit to Ezra) or cold (Friday left the urn empty).
 # python3 tests/play_shabbat.py m,390,780 w,320,568 m,360,640,coffee w,390,780,cold
@@ -81,8 +83,11 @@ def run(b,who,W,H,mode=''):
     till('Havdalah goes in this order');ok('Hamavdil' in cap(),'order: '+cap());sh('order_taught');v('ok')
     if who=='m' and not mode:
         till('haven’t heard Kiddush');sh('guest');v('ok');hold(500);ok('filled right up' in pan(),'half cup: '+pan());hold(2400);nx()
-    else:till('ate there');sh('alone');v('ok')
-    v('low');ok('upper one' in cap(),'low: '+cap());v('up');nx();till('three meals');v('ok')
+        v('low');ok('upper one' in cap(),'low: '+cap());v('up');nx();till('three meals');v('ok');ok('two of us' in cap() and 'zimun' in cap(),'why there is no zimun: '+cap());sh('no_zimun');v('ok')
+    else:
+        # Ezra's long table: three men in the picture, so there is a zimun
+        till('asked me to lunch');sh('ezras_table');v('ok');v('low');ok('upper one' in cap(),'low: '+cap());ok('no' in pg.get_attribute('#cap','class'),'no red outline');v('up')
+        T=Table(pg,E,lambda k:sh(k,0),lambda k:sh(k,0));T.meal(dict(bread='challot',food=['chick','salad'],day=['shab'],men=3,motzi='Ezra',mayim='Ezra'),who,'lunch');ok(T.said.count('I answer')==2,'the zimun: '+str(T.said))
     # ---- the afternoon: the bed, or the map
     pg.wait_for_selector('#shul .tp[data-g=nap]',state='attached');pg.wait_for_timeout(900);sz('bedroom');sh('afternoon')
     if mode=='coffee':
@@ -115,7 +120,7 @@ def run(b,who,W,H,mode=''):
     tap('candle');sh('hands',0);nx();ok('nails' in cap(),'nails: '+cap());sh('nails');tap('cinn');ok('Hamavdil comes last' in cap(),'order 4: '+cap());tap('cup');sh('hamavdil',0);nx()
     till('Shavua tov');sh('shavua_tov');v('ok')
     v('tv');ok('like a queen' in cap(),'tv: '+cap());v('lay');v('ok');nx();till('candle is finished');sh('list');v('ok');till('take the toy');sh('sunday_toy');v('ok');pg.wait_for_selector('#shul .lnd',state='attached');ok('a soft toy' in pg.text_content('#shul'),'board');sh('notice');v('ok');till('on the board');v('ok');till('Judaica shop is open');v('ok');till('I look round');sh('shop');v('go');ok('came for a Havdalah candle' in cap(),'left without it: '+cap());tap('drei');v('spin');ok('falls on' in cap(),'dreidel: '+cap());sh('dreidel');v('n');tap('hav');v('one');ok('single wick' in cap(),'one wick: '+cap());sh('candles');v('blue');tap('bes');v('wood');v('mix');sh('spices');v('go');pg.wait_for_selector('#panel [data-b]');sh('end');t=pan()
-    ok(('brought Ari home' if who=='m' else 'met Noa in the park') in t,'end: '+t);ok(('I made tea in a second cup' in t)==(who=='m'),'the drink in the review: '+t);ok(pg.evaluate(f"localStorage.getItem('dawn_need_hav_{who}')")=='null','the candle is still on my list')
+    ok(('brought Ari home' if who=='m' else 'met Noa in the park') in t,'end: '+t);ok(('I made tea in a second cup' in t)==(who=='m'),'the drink in the review: '+t);ok(('with a zimun' in t)==(who=='w'),'the zimun in the review: '+t);ok(pg.evaluate(f"localStorage.getItem('dawn_need_hav_{who}')")=='null','the candle is still on my list')
     pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);E=[]

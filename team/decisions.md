@@ -627,3 +627,80 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - On Painter's new pictures of the Rabbi: "painter is drawing me like an alien again and we already stopped iterating on that." So nobody paints him again: he is cut from the approved sheets.
 - "Take over the project and make sure that everyone has their briefings", said to Editor.
 - Whether Editor may publish the children's link (the `gh-pages` branch) from `next` whenever a tested batch is merged: "Yes". Netlify still waits for him to ask.
+
+## One page for what waits on him · 1 January 2027
+- Sam: "When you have questions waiting on me put them into some kind of approval file that you can link to so they don't get lost".
+
+## Answers on the page · 1 January 2027, morning
+- Pictures of people. "Yes, use it": the weekday shul, the full shul of Rosh Hashanah, the kiddush hall, Rachel at the candles.
+- Friday night in shul: "More light, from lights not windows."
+- Shabbat morning in shul: "If its Amida we should be standing".
+- The third meal in shul: "Layout is a little like the last supper. Have the Rabbi in it and change the picture balance".
+- The shiur with friends round the table: "Books are sideways, Rabbi is wrong here, looks plonked in and not part of the picture".
+- Shabbat Mincha, whether the chazan wears a tallit: "Yes, the chazan".
+- Tefillin on Chol HaMoed Sukkot in shul: "Half with half without and we explain it's dependent on custom and give Daniel the option".
+- The tea bag in the third cup: "After the water. Use the terminology of kli shlishi".
+- Lifting the bag out with a spoon on to a saucer: "It's right".
+- Instant coffee straight from the urn: "Keep the second cup". "Say that some do it straight but my Rabbi said use the kli sheini".
+- Sugar and milk in the tea before davening: "Give the player the option of if they can drink it without them or not".
+- Al Hamichyah on screen after the cake at the kiddush: "Yes, show it".
+- A bracha on my own grape juice after hearing Kiddush: "No". "It depends on whether you talk to people in between, give the player that choice".
+- Besamim, one bracha for every kind, mint and cinnamon as well: "It's right".
+- A light or television left on: "Yes but I want the bathroom light on".
+- The urn: "Because I can't boil water on Shabbat, that falls under cooking".
+- Zemirot: "It's right. We can add more later when we get the music sync issues right, it's a nice way to learn new".
+- A dvar Torah at the Friday night table: "Yes".
+- The Havdalah recording: "I'll check later".
+- Carrying the lost toy home on Yom Tov: "It's right". Putting up the notice on Shabbat: "No".
+- An egg with blood in it: "Pick out the blood spot".
+- Lettuce: "Soaking and rinsing is enough". "Option to check if you'd like and explain each option. So you can't do nothing but you can stop without looking".
+- Feeding a dog first: "Use PH wording and don't make it compulsory".
+- A cold drink at the work lunch: "Yes, it's fine". Borei Nefashot after a glass of cola or water: "Yes". Falafel balls are Shehakol, and the brachot of the work lunch: "It's right".
+- Suits to check for shaatnez: "An expensive one". The lab: "Leave it unnamed".
+- Covering the counter in the holiday cottage: "It's right".
+- Cereal at breakfast: "Yes". "Give options".
+- The brachot in the Three Weeks: "It's right". "Alcohol limited game baby".
+- Kashering glass for Pesach: "In SA we do the 3 day soak".
+- Drops of wine at the seder: "13 I think let's discuss". Not settled.
+- At Ezra's seder: Mah Nishtanah in the Sephardi order, "Yes". Hagafen on the cups, "Sephardi way".
+- After Yom Kippur: "A drink first".
+- The Fast of the Firstborn, whether it has the alarm: "No". "Explain I'll be going to a siyum even though I'm a firstborn. Only for Daniel, Rachel is not a firstborn so she doesn't have to fast".
+- Purim opening on the night before the fast: "It's right". Wine at the Purim meal: "Yes".
+- Litchis on Tu Bishvat: "Don't think the season is right for that?" He asked for options.
+- Short on time, in minutes: "Brachot 2 each, pesukei 8, Brachot before shama 5, shma 3, emet veyatziv". He left Emet Veyatziv open.
+- Tefillin on that list: "Tefillin first".
+- "The earliest time for the morning Shema": "It's right".
+- The page of words, for Sephardi, tallit, seder and hechsher: "Use my lexicon".
+- A bimah and a bookcase painted in the shul: "Both".
+- Listening to lashon hara, and telling it as a joke: "It's right".
+- Saying that women are exempt from some timed mitzvot: "Yes".
+- Kiddush Levanah on Rachel's Rosh Chodesh card: "Take it off hers".
+- Tefillat HaDerech in the version of Siddur Ashkenaz; Rachel's uncovered hair at home the morning after; "Now that I'm married, I wear a tallit as well as tefillin": "It's right", all three.
+- A bracha after the food in the yichud room: "Yes". The wedding words in the zimun at sheva brachot: "Yes, the wedding words".
+- The twins' names: "You choose".
+- Drops of wine at the seder, settled: "Keep sixteen".
+- Tu Bishvat: "Fresh figs" in place of litchis, and "Leave the sweets out".
+- When I count the Omer: "Between the courses".
+- The meal before the seudah mafseket, bread, soup and salad: "It's right".
+- Kiddush on Yom Tov by day: "Do veshamru instead". Asked again, because Veshamru is the passage for Shabbat. Not built.
+- Shabbat lunch: "I always get or give an invitation but I can eat alone if I want."
+- Matzah is eidut in the mitzvah table: "It's right". Where Shmitta goes: "I'll take a look".
+
+## Answers on the page · 1 January 2027, later
+- The verse before Kiddush on Yom Tov by day: "Eleh mo'adei Hashem".
+- Emet Veyatziv: "2" minutes.
+- The plumber in the shiur on lashon hara: "You're giving it different scenarios, keep it to one scenario in the game."
+- Leah at the wedding, in place of "I nearly didn't come": "She tells us something that she noticed happened during the wedding and really found beautiful, like the walking 7 times or covering face or comments on a different customs. It's done with warmth".
+
+## The friends at Kiddush, and the Rabbi · 1 January 2027
+- The painting of the friends at Kiddush: "This is a little guys and dolls or jets vs whoever in West Side story. I'm seeing all of that flirting of young 20s here. It's not even wrong sociologically speaking just not what we're going for here. Beautiful picture though".
+- The Rabbi: "we need a new chance to come up with a proper character design for the Rabbi that hits the 3 points we mentioned. At the moment we're cobbling together a few different images and trying to fit them in everywhere, but if we had a clear and consistent character design that we could build from, scale etc, that would be much better. It can even be something that we can keep for me to use in future times that I'm using my likeness as animation. So let's plan that as a proper mini project". This reopens the design closed on 31 December. The three points: the game's style, recognisably him, good proportions.
+
+## Painter's new pictures · 1 January 2027
+- The two tables in the sukkah: "Yes, use it", both.
+- The Amidah on Shabbat, standing: "The tallitot are wrong with the triangles at the back. It's a rectangle at the back. Also bima is at the back needs to be in front. Also you have two women at the back standing on the pews. Also let's have the aseret hadibrot over the Aron Kodesh". The weekday, "Same issues as previously". Rosh Hashanah, "As per first ones".
+- The Amidah on Yom Tov: "In addition to the above, we have like 1 million women in hats and none in scarves, change a few".
+- Friday night: "Beautiful but you need to replace the bookshelf and show stars outside".
+- The third meal: "Good design but every table is the same. Make more diversity in people's clothes and even mixture of people, one is a family table with mom and dad and kids and friends so it's not men only".
+- Letters on the tablets over the ark: "I don't think text will be readable at that distance". Plain lines.
+- Short on time: "give people the option to say that they daven quicker or slower and change the times, either by a multiple or by hand."

@@ -9,8 +9,8 @@ rows = ['Birchot HaTorah', 'Birchot HaShachar',
         'Brachot before Shema', 'Shema, all three paragraphs',
         'Shema, first verse', 'Emet Veyatziv', 'Amidah']
 columns = ['0123467', '013467', '01567', '1567', '567', '57']
-mins = [3, 3, 5, 4, 4, 1, 3, 6]
-lift = [29, 24, 16, 13, 10, 7]
+mins = [2, 2, 8, 5, 3, 1, 2, 6]
+lift = [30, 24, 16, 12, 10, 7]
 errors = []
 def args():
     out = []
@@ -27,7 +27,7 @@ with sync_playwright() as p:
         pg.set_default_timeout(5000)
         pg.on('pageerror', lambda e: errors.append(str(e)))
         pg.route('**/fonts.*/**', lambda r: r.abort())
-        pg.goto(Path('index.html').resolve().as_uri());pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload()
+        pg.goto(Path('index.html').resolve().as_uri()+'#parts');pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload()
         pg.click('[data-yr]')
         pg.click(f'[data-pw={who}]')
         pg.evaluate("localStorage.setItem('dawn_save5','untouched')")
@@ -47,7 +47,7 @@ with sync_playwright() as p:
         def plan(i):
             out = [f'{rows[int(j)]} · {mins[int(j)]} min' for j in columns[i]]
             if tef:
-                out.insert(sum(int(j) < 2 for j in columns[i]), 'Tefillin, on and off · 5 min')
+                out.insert(0, 'Tefillin, on and off · 5 min')
             return out
         reasons = set()
         for i in (4,5,0,1,2,3):
@@ -78,7 +78,7 @@ with sync_playwright() as p:
             assert total() == f'My plan: {long} minutes'
             pg.click('[data-row="5"]')
             assert pg.get_attribute('[data-row="4"]','aria-pressed') == 'false'
-            assert total() == f'My plan: {long-3} minutes'
+            assert total() == f'My plan: {long-2} minutes'
             pg.click('[data-row="4"]')
             if i == 0:
                 # The longest band fits everything; leave one row out instead
@@ -130,10 +130,43 @@ with sync_playwright() as p:
                 shot('plan')
             pg.click('[data-replay]')
         assert len(reasons) == 6
+        # My times: slower by a multiple, then one line by hand. The plan that fits is worked out from them
+        pg.click('.lateExit')
+        pg.click('[data-late]')
+        pg.click('[data-times]')
+        shot('times')
+        assert pg.locator('#late [data-m]').all_text_contents() == (['5'] if tef else []) + [str(m) for m in mins]
+        assert pg.eval_on_selector_all('#late .own button','e=>e.every(b=>b.getBoundingClientRect().width>=44&&b.getBoundingClientRect().height>=44)')
+        pg.click('[data-x="1.5"]')
+        slow = [max(1, int(m*1.5+.5)) for m in mins]
+        assert pg.locator('#late [data-m]').all_text_contents() == (['5'] if tef else []) + [str(m) for m in slow]
+        pg.click('[data-up="7"]'); pg.click('[data-up="7"]'); pg.click('[data-dn="6"]')
+        slow[7] += 2; slow[6] -= 1
+        assert pg.inner_text('[data-m="7"]') == str(slow[7])
+        shot('times-slower')
+        pg.click('[data-use]')
+        sums = [sum(slow[int(j)] for j in c) for c in columns]
+        have = max(lift[4], sums[5]); i = next((k for k in range(6) if sums[k] <= have), 5); t = 5 if tef else 0
+        assert pg.inner_text('#late .lift h2').endswith(f'I have {have+t} minutes.'), (pg.inner_text('#late .lift h2'), have)
+        pg.click('[data-start]')
+        for j in columns[i]:
+            pg.click(f'[data-row="{j}"]')
+        pg.click('[data-check]')
+        x = pg.inner_text('#late')
+        assert f'My plan: {sums[i]+t} minutes' in x and f'{sums[i]} minutes' in x, x
+        shot('plan-slower')
+        # the times are kept, and "As given" puts them back
+        pg.click('.lateExit')
+        pg.click('[data-late]')
+        pg.click('[data-times]')
+        assert pg.get_attribute('[data-x="1.5"]','aria-pressed') == 'true' and pg.inner_text('[data-m="7"]') == str(slow[7])
+        pg.click('[data-x="0.75"]'); pg.click('[data-use]'); pg.click('[data-times]'); pg.click('[data-x="1"]')
+        assert pg.locator('#late [data-m]').all_text_contents()[-8:] == [str(m) for m in mins]
+        pg.click('[data-use]')
         pg.click('.lateExit')
         pg.click('[data-late]')
         pg.click('[data-last]')
-        assert '12–14 minutes' in pg.inner_text('#late')
+        assert '9–11 minutes' in pg.inner_text('#late')
         pg.click('.lateExit')
         assert pg.evaluate("localStorage.getItem('dawn_save5')") == 'untouched'
         pg.close()
