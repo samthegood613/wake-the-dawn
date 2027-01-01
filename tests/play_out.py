@@ -81,7 +81,7 @@ def run(b,who,w,h):
             put_on(pg,er,first=not pg.evaluate("localStorage.getItem('dawn_tefknew')"),drag=0)
         pg.wait_for_selector('#panel .btn:has-text("Open the siddur")',timeout=20000);pg.click('#panel .btn')
         for _ in range(14):
-            pg.wait_for_selector('#panel [data-v]');he=pg.inner_text('#cap .he');k={'בָּרוּךְ שֶׁאָמַר וְהָיָה הָעוֹלָם':'stand','אַשְׁרֵי יוֹשְׁבֵי בֵיתֶךָ':'sit','בָּרְכוּ אֶת ה׳ הַמְבֹרָךְ':'bow','שְׁמַע יִשְׂרָאֵל':'cover','ה׳ שְׂפָתַי תִּפְתָּח':'steps','בָּרוּךְ אַתָּה ה׳':'bow','קָדוֹשׁ קָדוֹשׁ קָדוֹשׁ':'toes','וַיְהִי בִּנְסֹעַ הָאָרֹן':'stand','קְרִיאַת הַתּוֹרָה':'sit'}[he.strip()]
+            pg.wait_for_selector('#panel [data-v]');he=pg.inner_text('.sdr .he');k={'בָּרוּךְ שֶׁאָמַר וְהָיָה הָעוֹלָם':'stand','אַשְׁרֵי יוֹשְׁבֵי בֵיתֶךָ':'sit','בָּרְכוּ אֶת ה׳ הַמְבֹרָךְ':'bow','שְׁמַע יִשְׂרָאֵל':'cover','ה׳ שְׂפָתַי תִּפְתָּח':'steps','בָּרוּךְ אַתָּה ה׳':'bow','קָדוֹשׁ קָדוֹשׁ קָדוֹשׁ':'toes','וַיְהִי בִּנְסֹעַ הָאָרֹן':'stand','קְרִיאַת הַתּוֹרָה':'sit'}[he.strip()]
             pg.click(f'#panel [data-v={k}]')
             if k=='sit' and 'ת' in he and he.startswith('ק'):break
             pg.click('#panel [data-x]')

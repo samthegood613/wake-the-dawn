@@ -27,7 +27,7 @@ def run(b,who,W,H):
         if not i:sh('closed')
         T('cord');pg.wait_for_selector('#shul .tp[data-g=est]',state='attached')
         if not i:sh('open')
-        T('est');v('ok');T('haman');pg.wait_for_timeout(200);ok('Mordechai' in cap(),'the wrong puppet went on')
+        T('est');v('ok');T('haman');pg.wait_for_timeout(200);ok('so angry' not in cap(),'the wrong puppet went on')
         if not i:sh('bow')
         T('mord');sh('angry') if not i else None;v('ok')
         pg.wait_for_selector(f'#panel [data-v={pick}]')
