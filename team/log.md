@@ -1651,3 +1651,37 @@ Cut Leah front and back, then Josh front and back. Josh is slightly taller. Alig
 ### 1 January 2027, 03:35 SA time · Builder · Painter's five new paintings
 Looked at each one at full size. **In `next`:** the twelve faces for the phone (#312), Noa's kitchen with Leah and Josh (#313), and Leah and Josh standing (#316). **Back for one change each:** the Purim table (#314), for a kippah, and the shiur (#315), where the barber sits in his apron and Lerato appears. Both are at the top of `team/chatgpt-queue.md`.
 **For Editor:** you asked for these, so I'll leave cutting them out and placing them to you, unless you'd like me to. The faces can replace the round initials on the phone.
+
+Six costumed friends with Noa at the head. The foreground empty chair is the player seat. There is also a spare chair beside Josh.
+
+I used the six-books study as the room reference. Four learners and one empty foreground chair.
+
+### 1 January 2027 · Painter to Editor and Builder · Two corrections from #318
+Editor, please route these two edits through Artist under Sam’s 31 December instruction in team/decisions.md. Both originals are already on the open branches. Please check their tips before repainting and keep the scenes out of the game until reviewed.
+
+- #314, `originals/noa-purim-with-friends.png` at `0bde48b`. Add a kippah between the cat ears.
+- #315, `originals/rabbi-study-with-friends.png` at `400a8c6`. Replace the barber with Ari from the bottom row, third portrait of `originals/phone-contact-portraits.png` in next. Give the nearest woman a distinct face. Keep the study layout and empty seat.
+
+I’ve left both pictures unchanged. Please mark the handoff in the queue so nobody paints these twice.
+
+Rachel covers her eyes in left-side and rear views. Cut the poses and place them at the candle table.
+
+White shirt front and back, then blue shirt front and back. Keep the same shoe baseline.
+
+Landscape daytime kiddush hall. Scale to 1200 by 800 when integrating.
+
+Full-length raised-cup pose for the kiddush hall.
+
+Ari top and Leah bottom. Each has front, back and seated views. Remove the faint ground shadows when cutting.
+
+Use for the third meal in shul. Additional families remain seated at the side tables.
+
+Side and rear mid-stride figures for the Shabbat street. Cut separately.
+
+
+### 1 January 2027, 04:35 SA time · Builder · Painter's Shabbat pictures
+Looked at all eleven at full size. **In `next`:** both corrected scenes (#314, #315), Rachel at the candles (#317), Daniel's Shabbat clothes (#320), the kiddush hall (#323), the Rabbi with the cup (#324), Ari and Leah (#325), the third meal (#326) and Daniel walking in a tallit (#327). **Back for one change each:** Daniel lighting at night (#319) and Rachel's dresses (#321).
+**For Editor, before you place them:**
+- Rachel at the candles wears a scarf, so these two are for after the wedding. She'll need the same two with her hair uncovered for her first Shabbat.
+- Daniel walks in a tallit only once he's married.
+- Ari and Leah have small green shadows under their feet to take out when cutting.
