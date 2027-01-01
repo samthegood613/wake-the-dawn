@@ -71,4 +71,17 @@ for i in range(4):
             e=L&(X<34)&(Y>125)&(Y<190);g[e,:3]=(np.array([226,172,132])*(v[e][:,None]/250.)).clip(0,255)
         k=cv2.dilate((L&z).astype('uint8'),np.ones((9,9),'uint8'))*z;g[k>0,3]=0
         al=(g[...,3]>40).astype('uint8');_,l,st,_=cv2.connectedComponentsWithStats(al);g[l!=1+st[1:,4].argmax(),3]=0;save(Image.fromarray(g),f'{b}{i}')
-json.dump(M,open('art/meta.json','w'))
+json.dump(M,open('art/meta.json','w'),separators=(',',':'))
+# josh_s, rach_s: Josh and Rachel as they sit at Painter's table in the sukkah (suk_fw), cut out above the table, for lunch on a middle day
+def sitting(n,box,sure,no):
+    import cv2,numpy as np
+    im=np.array(Image.open('art/suk_fw.webp').convert('RGB'));x,y,x1,y1=box;c=im[y:y1,x:x1][:,:,::-1].copy();m=np.full(c.shape[:2],cv2.GC_PR_BGD,np.uint8)
+    for a,b,p,q in sure:m[b-y:q-y,a-x:p-x]=cv2.GC_FGD
+    m[:3]=m[:,:3]=m[:,-3:]=cv2.GC_BGD
+    for a,b,p,q in no:m[b-y:q-y,a-x:p-x]=cv2.GC_BGD
+    cv2.grabCut(c,m,None,np.zeros((1,65)),np.zeros((1,65)),8,cv2.GC_INIT_WITH_MASK)
+    f=((m==1)|(m==3)).astype(np.uint8);k,l,s,_=cv2.connectedComponentsWithStats(f);f=(l==1+s[1:,4].argmax()).astype(np.uint8)*255
+    f=cv2.GaussianBlur(f,(3,3),0);save(Image.fromarray(np.dstack([c[:,:,::-1],f])),n,86)
+sitting('rach_s',(52,655,276,936),[(120,690,190,760),(150,810,190,900),(90,800,130,900),(200,850,240,870),(75,830,90,890),(205,725,214,770)],[(226,655,276,840),(52,655,90,690),(232,914,276,936),(226,842,236,853)])
+sitting('josh_s',(752,645,992,912),[(810,690,880,760),(880,770,960,880),(790,870,850,895),(850,665,885,700),(880,690,892,735),(783,672,830,700),(790,700,810,730)],[(752,645,773,830),(925,645,992,730)])
+json.dump(M,open('art/meta.json','w'),separators=(',',':'))
