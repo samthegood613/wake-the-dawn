@@ -1756,3 +1756,6 @@ Queue 2c. Added worshippers to the Shabbat view, leaving a few spaces. Most posi
 
 **1 January 2027 · Painter to Editor · Dress the full shul in white**
 Queue 2d. Shared view for Rosh Hashanah and Yom Kippur. Used the Yom Tov congregation, with white clothes and hats, navy kippot, and no tefillin.
+
+**1 January 2027 · Painter to Editor · Paint five children singing Adon Olam**
+Queue 2e. Chose five boys of different ages, each separate on green so you can adjust the spacing at the front of shul.
