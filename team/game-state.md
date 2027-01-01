@@ -186,3 +186,8 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 - Shabbat day: I hang seven cards for the gabbai, Kohen and Levi first; I take the empty chair at the Rabbi's shiur; the third meal ends with bentshing and Retzei.
 - Rosh Hashanah: dinner at the shared table (`meal.js`, `MTAB.rosh`) with six friends and the simanim on it; Tashlich is at the sea, in its own painting.
 - `tests/check_sizes.py` now knows when a room is drawn wider than its picture (`w` in `RULER`), and skips what is marked `data-near`.
+
+## Payday (1 January)
+- `src/items/payday.js`: `pay1` after the work lunch and after the two days, `pay2` after the morning after the wedding, `pay3` after the days by the sea. The last has a loan to pay back first.
+- For other chapters: `gave(k)`, `honour(k)`, `sold(k)`, `treat(k)`, `noCoffee()`. `PAYAT` says how many paydays come before a chapter; a chapter after the wedding needs its entry there.
+- The living room and the flat draw what is new or gone (`flatPd`, `homePd`). With no television the puppet shows are on my phone, and Friday has one job less. Without coffee there's cold water before shul.
