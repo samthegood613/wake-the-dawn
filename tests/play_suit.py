@@ -1,7 +1,7 @@
 import sys,os
 from playwright.sync_api import sync_playwright
 # plays wool and linen: python3 tests/play_suit.py m,390,780 w,320,568
-# A third word chooses what is bought: wool (if nothing is said), linen (Daniel only) or poly, which needs no check, so my friend's is checked
+# A third word chooses what is bought: wool (if nothing is said), linen (Daniel only) or poly or plain (ordinary wool), which need no check, so my friend's is checked
 # Prints ERRORS [] if all is well
 def run(b,who,W,H,x):
     pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(15000);E=[];pg.on('pageerror',lambda e:(E.append(str(e)),print('PAGE',e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0]
@@ -31,14 +31,14 @@ def run(b,who,W,H,x):
     def pages(k):
         pg.wait_for_selector('#panel .pg7');i=0
         while pg.query_selector('#panel .pg7'):i+=1;sh(f'{k}{i}');pg.click('#panel [data-nx]');pg.wait_for_timeout(250)
-    buy=x or 'wool';mine=buy!='poly'
+    buy=x or 'wool';mine=buy not in('poly','plain')
     pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=day]');pg.click('[data-c1=suit]')
     till('come to the shop');sh('shop');go('come to the shop');pages('law')
     till('do I look at');sh('rail');tap('mix');till('folded over');sh('folded');no('buy','read the label');tap('label');ok('Wool' in cap() and 'Linen' in cap(),'label: '+cap());sh('label')
     no('buy','shaatnez');sh('no');tap('back');till('do I look at');sh('back')
     if who=='m' and buy!='linen':tap('linen');tap('label');ok('Pure linen' in cap(),cap());sh('linen');tap('back');till('do I look at')
     tap(buy);till('folded over');tap('label');sh('mine');tap('buy');till('Where do I take it');sh('street')
-    no('home' if mine else 'lab','checked before I wear' if mine else 'nothing to check');sh('street_no')
+    no('home' if mine else 'lab','checked before I wear' if mine else 'Only a very expensive one' if buy=='plain' else 'nothing to check');sh('street_no')
     if mine:tap('lab')
     else:tap('home');till('I’m home');sh('home');tap('cup');till('ready to wear');sh('cupboard');go('nothing to check');till('goes to the laboratory');sh('friend');go('goes to the laboratory')
     till('At the laboratory');sh('lab');no('pocket','Not the pocket');no('sleeve','That’s the collar');sh('lab_no');tap('collar');till('opens the collar');sh('open');tap('thread')
