@@ -8,6 +8,8 @@
    Halachah: Peninei Halacha, Shabbat: 2:4 and 2:5 (washing and clothes), 4:2 to 4:4 and 4:7 (candles), 5:11 and 5:14 (davening), 6:2, 6:5, 6:7 and 6:8
    (Kiddush), 7:3 (two loaves, the lower cut at night), 13:11 (paper), 17:9 (the fridge), 21:5 (nothing carried, not even in a pocket), 21:15 (the
    key as the belt's buckle), 23:4 (the phone), and Berakhot 3:5, in Hebrew (salt on the bread). Sam: there is no eruv in our neighbourhood.
+   Sam, 1 January 2027: "Yes but I want the bathroom light on" (it is left on, so that I can use the bathroom, and the lamp I don't want on is switched off; what
+   I forget, I don't touch); the urn, "Because I can't boil water on Shabbat, that falls under cooking"; and a dvar Torah at the table: "Yes" (fridayDvar).
    Shalom Aleichem: not found in the English edition; Sam said yes to it. The Hebrew of Kiddush is Sefaria's Siddur Ashkenaz (shabbat-0-words.js) */
 YEAR.shab={n:'Friday, and Shabbat comes in',s:'Getting ready, candles and Kiddush',b:'Shulchan Aruch',src:'Orach Chaim 250 to 274',c:'#7a4a2c',own:1,p:[],go:shabbatF};
 Object.assign(SAY,{
@@ -37,7 +39,7 @@ Object.assign(PAGES,{kiddush:[5,2,7],retzei:[1,1,1,1]});
    line and every caption are written from those two, so they cannot disagree. (They did: clock() takes no time, so clock(LIGHTF) gave the time now) */
 const LIGHTF=1090,HM=t=>String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0'),MINS=n=>n===1?'1 minute':n+' minutes',
  /* where each thing is in its room's picture (the rooms are 800 high), how long it takes, and whether Shabbat needs it */
- JOBSF={fridge:['kit',[86,243,118,520],'The fridge',3,1],urn:['kit',[396,380,100,100],'The urn',3,1],lamp:['bath',[2,250,96,96],'The light switch',1,1],paper:['bath',[386,452,84,88],'The paper',4,1],shower:['bath',[30,352,110,170],'The towel',14,1],
+ JOBSF={bedlamp:['bed',[196,346,128,112],'My bedside lamp',1,1],fridge:['kit',[86,243,118,520],'The fridge',3,1],urn:['kit',[396,380,100,100],'The urn',3,1],lamp:['bath',[2,250,96,96],'The light switch',1,1],paper:['bath',[386,452,84,88],'The paper',4,1],shower:['bath',[30,352,110,170],'The towel',14,1],
   clothes:['bed',[672,236,128,350],'The cupboard',8,1],phone:['bed',[470,430,100,100],'My phone, on the bed',2,1],table:['living',[516,426,212,190],'The table',10,1],
   door:['living',[962,280,180,350],'The front door',4,1],tv:['living',[792,392,168,104],'The television',1,1],books:['living',[318,196,112,236],'The bookshelf',12,0]},
  ROOMF={kit:'The kitchen',bath:'The bathroom',bed:'My bedroom',living:'The front room'};
@@ -60,6 +62,28 @@ const atDoor=(x='',n='')=>{const Wd=ROOMS.living[1];easel(Wd,800,Wd/2,roomPic('l
 /* money or a phone found in a pocket is muktzeh: it's shaken out, not lifted out (Shabbat 23:5). A tissue may be taken out by hand */
 const MUKF=a=>a.filter(k=>k==='coins'||k==='phone'),
  onFloor=a=>a.map((k,i)=>`<g transform="translate(${990+i*30} 622) scale(1.5)" stroke="#3a3530" stroke-width="1.200">${THINGF[k]()}</g>`).join('');
+/* ---- a dvar Torah at the Friday night table ----
+   I choose from what I have read on my shelf (the learnt_ list, bookshelf.js). Each piece is the page's own words: the Hebrew, our English, and where it is written.
+   If I have read nothing, I can read one short piece in the afternoon, or my guest shares it. Nobody says how it went */
+const SHABDV={angels:{t:'Two angels on Friday night',q:'Who walks home with us on Friday night?',ref:'Shabbat 119b',
+  he:'שְׁנֵי מַלְאֲכֵי הַשָּׁרֵת מְלַוִּין לוֹ לְאָדָם בְּעֶרֶב שַׁבָּת מִבֵּית הַכְּנֶסֶת לְבֵיתוֹ',en:'“Two ministering angels walk a person home from shul on Friday night.”',
+  say:'If a lamp is lit and the table is laid, the good angel says, “May it be like this next Shabbat too.”'}},
+ /* which page of a topic has its quotation, where it isn't the first one that has any */
+ DVPG={say:1},
+ dvOf=k=>{if(SHABDV[k])return SHABDV[k];const t=TOPIC(k);if(!t)return null;const d=DV[k]||{},p=DVPG[k]!=null?t.p[DVPG[k]]:t.p.find(p=>p.he||p.qt&&p.qt.length);
+  if(k==='thanks')return{t:t.t,q:d.q,ref:'Rabbi Sacks, “The Power of Gratitude”, Essays in Ethics',en:t.p[0].t[1]};
+  if(!p)return null;
+  /* where it is written: a verse says so itself (Devarim 6:9), and the other books are named before the place */
+  const at=p.he&&/\(([^)]*\d)\)$/.exec(p.en),nm={avot:'Pirkei Avot ',teh:'Tehillim '}[t.b.id],c=p.he?[p.he,'“'+p.en.replace(/ \([^)]*\)$/,'')+'”']:p.qt[0];
+  return{t:k==='say'?'When a job is too big':t.t,q:d.q,he:c[0],en:c[1],ref:at?at[1]:k==='say'?'Rabbi Tarfon, Pirkei Avot 2:16':p.he?(nm||'')+t.src:c[2]&&/\d/.test(c[2])?(t.b.id==='mb'?'Shulchan Aruch, Orach Chaim '+c[2].replace(/^.*Chaim /,''):c[2]):t.src,say:(k==='kel'||k==='order')&&vh>=620?d.say:'',take:d.take}},
+ /* the page, with what I open with above it */
+ shabPage=(k,b,o={})=>new Promise(f=>{const d=dvOf(k);cap(vh<620?'':o.c||'');panel(`<div class="page pg7" style="--c:#7a4a2c"><small>${d.ref}</small><h3>${d.q||d.t}</h3>${d.he?`<p class="he">${d.he}</p>`:''}<p class="tr">${d.en}</p>${d.say?`<p>${d.say}</p>`:''}</div><div class="list" style="margin-top:10px"><button class="btn" data-n>${b}</button></div>`,0);document.body.className='pan sh';shulFit&&shulFit();on('[data-n]',()=>{A.page();$('#panel').innerHTML='';f()})});
+async function fridayDvar(gone,o,pal,W){const ks=[...(o.read?[o.read]:[]),...learnt().filter(k=>dvOf(k)).slice(-4)];let k=0;
+ if(ks.length)k=await pickOne('Before we sing, we share some Torah.','What shall I share?',[...ks.map(q=>[q,dvOf(q).t]),['hear',`I ask ${pal} to share`]]);if(gone())return;
+ if(!k||k==='hear'){await okay(`${pal}: “I read something this week.”`,'','Listen');if(gone())return;await shabPage('angels','Thank you');if(gone())return;o.dv=`${pal} shared a dvar Torah from Shabbat 119b.`;return}
+ const d=dvOf(k);await shabPage(k,d.take?'What do I take from it?':'Share it',{c:'I tell it in a few words.'});if(gone())return;
+ if(d.take){const t=await pickOne('What do I take from it?','',d.take.map((q,i)=>[i,q]));if(gone())return;await okay('“'+d.take[t]+'”','',`Thank ${pal} for listening`);if(gone())return}
+ o.dv=`I shared a dvar Torah from ${k==='thanks'?'an essay by Rabbi Sacks':d.ref.replace('Rabbi Tarfon, ','')}.`}
 async function shakeOut(gone,a,show){const m=MUKF(a);if(!m.length)return;
  const one=m.length===1&&m[0]==='phone',w=m.map(k=>k==='coins'?'coins':'my phone').join(' and ');
  await until('shab',`How ${one?'does my phone':'do '+w} come out?`,'',[['lift',`I take ${one?'it':'them'} out with my hand`],['shake',`I shake ${one?'it':'them'} out`]],'shake',{lift:`${w[0].toUpperCase()+w.slice(1)} ${one?'is':'are'} muktzeh, set aside on Shabbat, so I don’t pick ${one?'it':'them'} up.`});if(gone())return;
@@ -105,8 +129,10 @@ function shabbatF(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
   urn=(x,y,lvl,on,run)=>{const k=run?'sh_urn_open':'sh_urn',w=URNW,f=w/META.sh_urn[0],H=META[k][1]*f,[a,b]=run?URNG[1]:URNG[0],gy=y-H+a*f,gh=(b-a)*f,gx=x-w/2+URNG[2]*f,gw=URNG[3]*f;
    return prop(k,x,y,w)+`<rect x="${gx}" y="${gy+gh*(1-lvl)}" width="${gw}" height="${gh*lvl}" fill="#3f9be0" opacity=".8">${run?`<animate attributeName="height" from="0" to="${gh}" dur="1.8s" fill="freeze"/><animate attributeName="y" from="${gy+gh}" to="${gy}" dur="1.8s" fill="freeze"/>`:''}</rect>${run?'':`<circle cx="${x+w*.42}" cy="${y-H*.17}" r="1.800" fill="${on?'#ff3b2f':'#6b2a2a'}" stroke="#4a3018" stroke-width=".600"/>`}`},
   kitOn=n=>{const u=o.us||0;return dim(n,u===1?`<path d="M611 408v${476-META.sh_urn_open[1]*URNW/META.sh_urn[0]-406}" stroke="#5aa9de" stroke-width="4" stroke-linecap="round"><animate attributeName="opacity" values="1;.5;1" dur=".5s" repeatCount="indefinite"/></path>${urn(606,476,1,0,1)}${prop('sh_urn_lid',512,475,URNW*.72)}`:urn(444,474,u?1:0,o.urn))+(o.urn?`<circle cx="${444+URNW*.42}" cy="${474-URNW*META.sh_urn[1]/META.sh_urn[0]*.17}" r="8" fill="#ff3b2f" opacity=".35"/>`:'')+(o.fr?fridgeOpen({lit:!o.fridge,items:Object.keys(FRIDGE_FOOD).filter(k=>k!=='salad'||!o.salad),night:!!n}):'')},
-  bedOn=()=>o.phone?'':`<g ${INKF} stroke-width="1.500"><path d="M503 480l27 -6l10 13l-28 7z" fill="#2b2f3a"/><path d="M507.500 480.500l20 -4.500l7 9l-21 5z" fill="${o.phoff?'#3a3f4c':'#9fc4ff'}" stroke="none"/></g>`,
-  state=(k,n)=>k==='living'?living(n):k==='bath'?bath(n):k==='kit'?kitOn(n):bedOn(),
+  /* the bedside lamp is painted lit by day and unlit at night */
+  bedLamp=n=>n?(o.bedlamp?'':'<path d="M250 371H284L293 408H242Z" fill="#ffe6a8" stroke="#8a6a3a" stroke-width="1.500"/><circle class="gl7" cx="267" cy="392" r="130" fill="#ffc75e" opacity=".5"/>'):o.bedlamp?'<ellipse cx="267" cy="352" rx="74" ry="66" fill="#a08c70" opacity=".22"/><path d="M250 371H284L293 408H242Z" fill="#b3a68f" stroke="#6b5a42" stroke-width="1.500"/>':'',
+  bedOn=n=>bedLamp(n)+(o.phone||n?'':`<g ${INKF} stroke-width="1.500"><path d="M503 480l27 -6l10 13l-28 7z" fill="#2b2f3a"/><path d="M507.500 480.500l20 -4.500l7 9l-21 5z" fill="${o.phoff?'#3a3f4c':'#9fc4ff'}" stroke="none"/></g>`),
+  state=(k,n)=>k==='living'?living(n):k==='bath'?bath(n):k==='kit'?kitOn(n):bedOn(n),
   /* a room is wider than a phone, so I drag it to look round. Where I was looking is kept for each room */
   seen={},room=(k,n='',x='',drag)=>{night=n==='_n';if(k==='bath'&&!o.lamp)n='';const Wd=ROOMS[k][1];easel(Wd,800,Wd/2,DEFSF+roomPic(k,n)+state(k,n)+x);$('#clk').textContent=clock();if(!drag)return;
    const sv=$('#shul svg'),fit=shulFit,lim=v=>Math.min(0,Math.max(innerWidth-sv.getBoundingClientRect().width,v));let x0=null,l0=0,mv=0;
@@ -141,8 +167,9 @@ function shabbatF(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
   urn:async()=>{const sc=x=>near('kit','',[540,430,330],x);o.us=1;A.water();sc(TP('urn',560,400,96,90,'The urn'));
    await pickOne('','',[]);if(gone())return;
    o.us=2;A.step&&A.step();sc(TP('urn',396,380,100,100,'The urn’s switch'));await pickOne('','',[]);if(gone())return;
-   o.urn=1;A.click();tick(3);sc();await okay('The urn is filled and switched on before Shabbat, because boiling water is cooking. It stays on until tomorrow night.','','Good')},
-  lamp:async()=>{o.lamp=1;A.click();tick(1);room('bath');await okay('The bathroom light stays on, because on Shabbat I don’t switch a light on or off.','','Good')},
+   o.urn=1;A.click();tick(3);sc();await okay('I fill the urn and switch it on now, because I can’t boil water on Shabbat. That falls under cooking.','It stays on until tomorrow night.','Good')},
+  lamp:async()=>{o.lamp=1;A.click();tick(1);room('bath');await okay('The bathroom light stays on until tomorrow night, so that I can use the bathroom.','On Shabbat I don’t switch a light on or off.','Good')},
+  bedlamp:async()=>{o.bedlamp=1;A.click();tick(1);room('bed','',me(430,742,430));await okay('I switch my bedside lamp off now, so that it’s dark when I sleep.','On Shabbat I don’t switch a light on or off.','Good')},
   paper:async()=>{q=await pickOne('On Shabbat I don’t tear paper along its holes. What shall I put here?','',[['tear','Tear a pile of sheets now'],['box','Put out a box of tissues'],['leave','Nothing']]);if(gone())return;if(q==='leave')return;
    const R=TP('roll',386,452,84,88,'The roll of paper');
    if(q==='tear'){room('bath','',R);await pickOne('','',[]);if(gone())return;o.paper='tear';A.cloth();tick(4);return}
@@ -171,7 +198,7 @@ function shabbatF(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
     said={cloth:'',two:'Two whole challot, for the double portion of manna that fell on Fridays.',cover:'The challot are covered while I say Kiddush over the wine.',cup:'Kiddush is said over a cup of wine or grape juice.',salt:'Salt, for the first piece of challah.'}[q]}
    o.table=1;A.good(2);tick(10);await pickOne(said,'',[['ok','Good',1]])},
   tv:async()=>{o.tv=1;A.click();tick(1);near('living','',[883,440,300]);await okay('The television goes off now, because on Shabbat I don’t switch anything on or off.','','Good')},
-  books:async()=>{tick(12);room('living','',me(392,716,380,'read'));await okay('I read for twelve minutes.','','Put it back')}};
+  books:async()=>{tick(12);room('living','',me(392,716,380,'read'));await shabPage('angels','Put it back');o.read='angels'}};
  for(;;){if(gone())return;if(left()<=0){await okay(`It’s ${clock()}: candle lighting.`,'Whatever isn’t done stays as it is.','Go to the candles');if(gone())return;break}
   room(at,'',spots(at)+(at==='bed'?me(430,742,430):''),1);
   const need=Object.entries(JOBSF).filter(([j,v])=>v[4]&&!o[j]).length;
@@ -207,7 +234,7 @@ function shabbatF(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
   if(o.pock.length){await until('shab',`At the front door my hand finds ${inPocket(o.pock)} in my pocket.`,'There’s no eruv. What now?',[['take','Take it, it’s small'],['hand','Hold it in my hand'],['home','Leave it at home']],'home',{take:'However small it is, in my pocket it’s carried. It stays at home.',hand:'In my hand it’s carried just the same. It stays at home.'});if(gone())return;const P=o.pock;o.found=P;o.pock=[];o.dish=[...(o.dish||[]),...P.filter(k=>!MUKF(P).includes(k))];doorSc('_n');await shakeOut(gone,P,m=>{o.flr=m;doorSc('_n')});if(gone())return}
   if(!o.door){await beltOn('My key isn’t on my Shabbat belt yet.','_n');if(gone())return}}
  /* kept for Shabbat day: what was left in a pocket, the belt, and whether the urn is on (dawn_shab_door_<who>, urn 1 or 0) */
- LS.set('shab_door_'+S.who,{left:o.pock,found:o.found||[],belt:o.door||o.shul==='shul'?1:0,urn:o.urn?1:0});
+ LS.set('shab_door_'+S.who,{left:o.pock,found:o.found||[],belt:o.door||o.shul==='shul'?1:0,urn:o.urn?1:0,bath:o.lamp?1:0});
  if(o.shul==='shul'){await next(()=>{S.t=LIGHTF+25;shulView(1)});if(gone())return;
   await okay('We sing six psalms, and then Lecha Dodi, to welcome Shabbat like a bride.','','Sing with them');if(gone())return}
  else{await next(()=>{S.t=LIGHTF+25;near('living','_n',CZ)});if(gone())return;
@@ -262,10 +289,12 @@ function shabbatF(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
   await next(()=>table());if(gone())return}
  if(!o.phone){A.buzz();await okay('My phone buzzes. I don’t touch it until tomorrow night.','','Leave it');if(gone())return}
  if(!o.paper||!o.lamp){await next(()=>room('bath','_n'));if(gone())return;
-  if(!o.lamp){await okay('The bathroom light is off, because I didn’t switch it on before Shabbat.','It stays off until tomorrow night.','Go on');if(gone())return}
+  if(!o.lamp){room('bath','_n','<path d="M0 800V600L170 560H360L533 690V800Z" fill="#ffe9b0" opacity=".26"/><path d="M60 800L190 575H340L420 800Z" fill="#ffe9b0" opacity=".2"/>');await okay('The bathroom light is off. I didn’t switch it on before Shabbat.','I don’t touch the switch. I leave the door open, and light comes in from the passage.','Go on');if(gone())return}
   if(!o.paper){await tissues('_n','The paper is still on its roll, and on Shabbat I don’t tear it along its holes. I use tissues.','');if(gone())return;
    await pickOne('','',[['ok','Go back to the table',1]]);if(gone())return}
   await next(()=>table());if(gone())return}
+ /* a dvar Torah at the table */
+ await fridayDvar(gone,o,pal,W);if(gone())return;
  /* zemirot: I choose which. Any of them is right */
  {const ZM={menuchah:['Menuchah Vesimchah','מְנוּחָה וְשִׂמְחָה אוֹר לַיְּהוּדִים, יוֹם שַׁבָּתוֹן יוֹם מַחֲמַדִּים','Menuchah vesimchah or laYehudim, yom Shabbaton yom machamadim','It says that Shabbat is rest and joy, and that keeping it says Hashem made the world in six days.'],
    tzur:['Tzur Mishelo','צוּר מִשֶּׁלּוֹ אָכַלְנוּ, בָּרְכוּ אֱמוּנַי, שָׂבַעְנוּ וְהוֹתַרְנוּ כִּדְבַר ה׳','Tzur mishelo achalnu, barchu emunai, savanu vehotarnu kidvar Hashem','It thanks Hashem for the food we have eaten, in the same order as Birkat Hamazon.'],
@@ -277,5 +306,10 @@ function shabbatF(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
  await okay('On Shabbat we add Retzei to Birkat Hamazon.','','Say Retzei');if(gone())return;
  cap('','');await sayIt('retzei');if(gone())return;
  await next(()=>{S.t=LIGHTF+230;near('living','_n',[612,470,640],me(398,750,410))});if(gone())return;
+ await wait(rewinding()?0:900);if(gone())return;
+ await next(()=>{S.t=LIGHTF+250;near('bed','_n',[400,440,640],me(430,742,430))});if(gone())return;
+ await okay(o.bedlamp?'My room is dark, because I switched the lamp off before Shabbat.':'My bedside lamp is still on. I don’t touch it, and it stays on all night.','','Go to sleep');if(gone())return;
+ if(!o.lamp){await next(()=>{S.t=430;room('bath','','<rect width="533" height="800" fill="#fff3c8" opacity=".1"/>')});if(gone())return;
+  await okay('Shabbat morning. The bathroom light is still off, and I don’t touch it.','It stays off until tonight.','Go on');if(gone())return}
  const ALLF=Object.keys(JOBSF).filter(k=>JOBSF[k][4]),got=ALLF.filter(k=>o[k]&&(k!=='door'||!(o.found||o.pock).length)).length;
- yearEnd('Friday night',[`Before Shabbat I took care of ${got} of the ${ALLF.length} things at home.`,W?'I lit the candles, covered my eyes and said the bracha.':'I said the bracha and lit the candles.',`I made Kiddush, washed, and said Hamotzi over two challot with ${pal}.`],'Live this Friday again',()=>openYear(S.who,'shab'))})()}
+ yearEnd('Friday night',[`Before Shabbat I took care of ${got} of the ${ALLF.length} things at home.${o.lamp?'':' The bathroom light stayed off.'}`,'I lit the candles, made Kiddush, and said Hamotzi over two challot.',...(o.dv?[o.dv]:[])],'Live this Friday again',()=>openYear(S.who,'shab'))})()}
