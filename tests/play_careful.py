@@ -4,7 +4,7 @@ a card, and no words may run out of their place. Then the page on my bookshelf, 
 import sys,os
 from playwright.sync_api import sync_playwright
 HIS=[('dan','lh'),('till','sr'),('cake','re'),('plumb','ok')]
-MINE=dict(listen='lh',joke='lh',ezra='re',all='sr',unasked='ok',done='lh')
+MINE=dict(listen='lh',joke='lh',ezra='re')
 LAP="""()=>{const R=e=>e.getBoundingClientRect(),hit=(a,b)=>a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1,bad=[],g=R(document.querySelector('.k5g')),t=R(document.querySelector('.k5t'));
  const over=[['words',document.querySelector('#cap')],['button',document.querySelector('#panel')]].filter(([n,e])=>e.innerHTML&&R(e).height).map(([n,e])=>[n,R(e)]);
  const parts=[['places',R(document.querySelector('.k5l'))],...[...document.querySelectorAll('.k5c')].map(c=>{const r=R(c);return [c.dataset.c,{left:r.left,right:r.right,top:Math.max(r.top,g.top),bottom:Math.min(r.bottom,g.bottom)}]}).filter(([n,r])=>r.bottom>r.top)];
@@ -35,7 +35,7 @@ def run(b,who,W,H):
     # the question, answered either way, and neither answer is marked wrong
     pg.wait_for_selector('#panel [data-v=y]');ok('May I say it?' in cap(),'the opening: '+cap());sh('open');v('y' if who=='m' else 'n')
     ok('Not always' in cap() and not red(),'the answer: '+cap());v('ok');ok('carrying tales' in cap() and 'Vayikra 19:16' in cap(),'the verse: '+cap());sh('verse');v('ok')
-    pg.wait_for_selector('.k5t .k5c');ok(pg.locator('.k5c').count()==10 and pg.locator('.c7h').count()==4,'not everything is on the table');ok(pg.locator('.k5c .k5m[data-a]').count()==0,'placed too soon')
+    pg.wait_for_selector('.k5t .k5c');ok(pg.locator('.k5c').count()==7 and pg.locator('.c7h').count()==4,'not everything is on the table');ok(pg.locator('.k5c .k5m[data-a]').count()==0,'placed too soon')
     ok(pg.locator('.c7h.off').count()==4 and pg.locator('.k5c:not([disabled])').count()==0,'something can be tapped before it is taught');lap('table');sh('table');v('ok')
     # the Rabbi's four: the name and its meaning, then his case, and the card is placed
     for i,(c,a) in enumerate(HIS):
@@ -45,27 +45,27 @@ def run(b,who,W,H):
         if i in(0,2,3):sh(f'{c}_eg')
         v('ok')
     # mine, in an order that isn't the table's. Each goes to a wrong place once
-    order=['done','listen','all','ezra','joke','unasked'] if who=='m' else ['joke','unasked','ezra','listen','done','all']
-    pg.wait_for_selector('.k5c.tp');ok(pg.locator('.k5c.tp').count()==6 and pg.locator('.c7h.tp').count()==0 and not pg.inner_html('#panel'),'my turn: what can be tapped');ok('any order' in cap(),'my turn: '+cap());lap('mine');sh('mine')
+    order=['ezra','listen','joke'] if who=='m' else ['joke','ezra','listen']
+    pg.wait_for_selector('.k5c.tp');ok(pg.locator('.k5c.tp').count()==3 and pg.locator('.c7h.tp').count()==0 and not pg.inner_html('#panel'),'my turn: what can be tapped');ok('any order' in cap(),'my turn: '+cap());lap('mine');sh('mine')
     for j,c in enumerate(order):
         a=MINE[c];pg.click(f'.k5c.tp[data-c={c}]');pg.wait_for_selector('.c7h.tp');pg.wait_for_timeout(200)
         ok(pg.get_attribute('.k5c.cur','data-c')==c and pg.locator('.c7h.tp').count()==4,f'{c}: not in my hand');ok(len(cap())>50 and not red(),f'{c}: the case: '+cap());lap(f'{c} held')
-        if j in(0,3):sh(f'{c}_held')
+        if j==0:sh(f'{c}_held')
         if j==1:
             # I may change my mind and take another card before I place this one
             other=order[2];pg.click(f'.k5c.tp[data-c={other}]');pg.wait_for_timeout(250);ok(pg.get_attribute('.k5c.cur','data-c')==other,'I could not take another card');pg.click(f'.k5c.tp[data-c={c}]');pg.wait_for_timeout(250)
         wrong=[x for x in ['ok','lh','sr','re'] if x!=a][j%3];pg.click(f'.c7h.tp[data-p={wrong}]');pg.wait_for_timeout(300)
         ok(cap().startswith('No. ') and len(cap())>45 and red(),f'{c} to {wrong}: no reason in a red outline: '+cap());ok(got(c) is None,f'{c}: a wrong place stayed');lap(f'{c} reason')
-        if j in(0,2,4):sh(f'{c}_why')
+        if j in(0,2):sh(f'{c}_why')
         pg.click(f'.c7h.tp[data-p={a}]');pg.wait_for_selector('#panel [data-v=ok]');ok(got(c)==a,f'{c}: not placed');ok(not red() and ('Chafetz Chaim' in cap() or 'Peninei Halacha' in cap()),f'{c}: the Rabbi gives no source: '+cap());lap(f'{c} said')
-        if j in(0,1,5):sh(f'{c}_said')
+        if j in(0,1,2):sh(f'{c}_said')
         v('ok')
-    pg.wait_for_selector('#panel [data-v=ok]');ok(pg.locator('.k5c .k5m[data-a]').count()==10 and all(got(c)==a for c,a in list(MINE.items())+HIS),'the whole table');lap('whole');sh('whole')
-    pg.click('.c7h[data-p=lh]');pg.wait_for_timeout(350);ok(sorted(pg.eval_on_selector_all('.k5c.hit','e=>e.map(q=>q.dataset.c)'))==['dan','done','joke','listen'] and pg.get_attribute('.c7h[data-p=lh]','aria-pressed')=='true','a place does not show its cards');sh('shared')
+    pg.wait_for_selector('#panel [data-v=ok]');ok(pg.locator('.k5c .k5m[data-a]').count()==7 and all(got(c)==a for c,a in list(MINE.items())+HIS),'the whole table');lap('whole');sh('whole')
+    pg.click('.c7h[data-p=lh]');pg.wait_for_timeout(350);ok(sorted(pg.eval_on_selector_all('.k5c.hit','e=>e.map(q=>q.dataset.c)'))==['dan','joke','listen'] and pg.get_attribute('.c7h[data-p=lh]','aria-pressed')=='true','a place does not show its cards');sh('shared')
     pg.click('.c7h[data-p=lh]');pg.wait_for_timeout(150);ok(pg.locator('.k5c.hit').count()==0,'the light stays on')
-    pg.click('.k5c[data-c=unasked]');pg.wait_for_timeout(250);ok(cap().strip().endswith('Allowed.') and 'hasn’t asked' in cap(),'a card read out: '+cap());lap('read');sh('read')
+    pg.click('.k5c[data-c=plumb]');pg.wait_for_timeout(250);ok(cap().strip().endswith('Allowed.') and 'hasn’t asked' in cap(),'a card read out: '+cap());lap('read');sh('read')
     v('ok');v('hear' if who=='m' else 'why');ok(('Rambam' in cap()) if who=='m' else ('Yoma 9b' in cap()),'the answer: '+cap());sh('answer');v('ok')
-    pg.wait_for_selector('[data-a]');t=pg.inner_text('#panel');ok('three names' in t and '6 went to the wrong place first' in t and 'Chafetz Chaim' in t,'the review: '+t);ok(not any(w in t.lower() for w in('well done','great','score','streak')),'praise in the review');sh('end')
+    pg.wait_for_selector('[data-a]');t=pg.inner_text('#panel');ok('three names' in t and '3 went to the wrong place first' in t and 'Chafetz Chaim' in t,'the review: '+t);ok(not any(w in t.lower() for w in('well done','great','score','streak')),'praise in the review');sh('end')
     ok('careful' in (st('dawn_p_learnt_'+who) or []) and 'careful' in (st('dawn_played_'+who) or []),'not remembered')
     # a chapter from the page of chapters never touches the story
     ok(st('dawn_story_'+who) in(None,[]),'the story changed: '+str(st('dawn_story_'+who)))
