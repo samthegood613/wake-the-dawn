@@ -1,5 +1,6 @@
 """Leaving the seder halfway and coming back: python3 tests/play_resume.py m,390,780 w,320,568"""
 import sys,os,json
+from yizkor_steps import yizkor
 from playwright.sync_api import sync_playwright
 ALL=["ok","What can we bring?","They’re Sephardi, so some things will be new to me too","ok","ok","ok",1,"u","l","ok","y","n","ok","c","s",1,"ok","1","2","pull","s","b","ok","ok","w","ok",1,"ok","ok","p","ok","m","ok","r","ok","ok","ok",1,"ok",1,"w","ok","ok",1,"ok","ok","ok",1,"u","l","s","c","m","s",1,"y","n","ok","ok",1,"rice","fish","salad","ask","ok","ok","ok","beans","x","af","pl","y","n","w","ok",1,"ok",1,"ok",1,"ok",1,"w","w","door","ok","door","ok","ok",1,"w",1,"ok",1,"gadya","ok","x"]
 def run(b,who,W,H):
@@ -20,11 +21,11 @@ def run(b,who,W,H):
     # from the last step to the end, and nothing is left behind
     pg.evaluate("([k,l])=>localStorage.setItem(k,JSON.stringify({a:0,n:3,l}))",[key,ALL]);opened();v('on');pg.wait_for_timeout(300)
     for _ in range(12):
-        if pg.query_selector('#panel [data-b]') and pg.query_selector('#panel [data-ch]'):break
+        if 'last day of Pesach' in cap():break
         for s in('#panel [data-v=ok]','#panel [data-n]'):
             if pg.query_selector(s):pg.click(s);break
         pg.wait_for_timeout(900)
-    pg.wait_for_selector('#panel [data-ch]');sh('end');ok(pg.evaluate("k=>localStorage[k]",key) in('null',None),'the trail was kept')
+    yizkor(pg,sh,E,'last day of Pesach');pg.wait_for_selector('#panel [data-ch]');sh('end');ok(pg.evaluate("k=>localStorage[k]",key) in('null',None),'the trail was kept')
     print(who,W,H,'ERRORS',E);pg.close();assert not E
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome')

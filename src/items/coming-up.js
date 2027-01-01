@@ -25,6 +25,8 @@ const fastDay=(h,m,n)=>m!==5?h.d:h.d===9&&n%7===2?0:h.d===10&&(n-1)%7===2?9:h.d;
 const inTime=e=>e===0?'begins this evening':e===1?'begins tomorrow evening':e<=10?`is in ${NUMW[e]} days`:e<=17?`is in ${e===14?'':'about '}two weeks`:`is in ${e===21?'':'about '}three weeks`;
 function comingUp(n=capeMorning()){
  const now=hebrew(n);if((YOMTOV[now.m]||[]).includes(now.d))return null;
+ /* the middle days of Sukkot, outside Israel. On Hoshana Rabbah it's Simchat Torah's line again */
+ if(now.m===7&&now.d>16&&now.d<21)return{k:'chm',t:'It’s Chol HaMo’ed',and:`and Simchat Torah ${inTime(22-now.d)}`};
  for(let i=-6;i<=22;i++){
   const h=hebrew(n+i),m=h.m===13?12:h.m===12&&h.L?0:h.m,d=fastDay(h,m,n+i),c=COMING.find(q=>q.d===d&&q.m===m);
   if(!c)continue;

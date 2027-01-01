@@ -104,7 +104,7 @@ function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kis
  await until('simt','I sit down in the sukkah to eat, as I have all week. Do I say Leishev basukkah tonight?','',[['say','Say Leishev basukkah'],['eat','Eat without saying it']],'eat',{say:'Outside Israel we eat in the sukkah on Shemini Atzeret, and we don’t say Leishev.'});if(gone())return;
  {const r=await meal({at:'shm',bread:'challot',food:['soup','chick'],day:['yt'],yt:'shmini',men:W?0:1,teach:1,k:'simt'});if(gone()||!r||r.left)return}
  await until('simt','My lulav is leaning in the corner. In the morning, do I take it to shul?','',[['take','Put it by the door to take'],['leave','Leave it at home']],'leave',{take:'There’s no lulav today. The days for it are over.'});if(gone())return;
- await next(660,()=>shulView());if(gone())return;
+ await next(660,()=>{S.full=1;shulView()});if(gone())return;
  await yizkor('simt',next,gone,()=>shulView());if(gone())return;
  await okay('At Musaf we begin asking for rain.','From Musaf on, I add new words to the Amidah.','Open my siddur');if(gone())return;
  {const L=[['met','מְחַיֵּה מֵתִים אַתָּה, רַב לְהוֹשִׁיעַ','Mechayeh metim atah, rav lehoshia'],['rain','מַשִּׁיב הָרוּחַ וּמוֹרִיד הַגֶּשֶׁם','Mashiv haruach umorid hageshem'],['chai','מְכַלְכֵּל חַיִּים בְּחֶסֶד','Mechalkel chayim bechesed']];
