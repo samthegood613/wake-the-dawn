@@ -2,7 +2,8 @@
    From Sam's book 5.11 and 5.12, checked against Peninei Halacha, Zemanim 2 to 4. The Hebrew is from Sefaria, Siddur Ashkenaz (the Metsudah siddur).
    The design is team/designs/the-omer-lived.md. What I choose marks the calendar, and at the end I can go back to an evening and live it the other way.
    Supper on the ninth evening is the shared meal (meal.js): washing, Hamotzi, soup and chicken, and bentshing. At Ezra's he does mayim acharonim and I don't
-   (Sam, 31 December). Falafel balls on Yom HaAtzmaut are Shehakol, with Borei Nefashot afterwards (Peninei Halacha, Berakhot 8:12 and 10:4).
+   (Sam, 31 December). If I bring the calendar, we stand up and count between the soup and the chicken (Sam, 1 January 2027: "Between the courses").
+   Zemanim 2:5: it is a mitzvah to count as soon as the night begins, so that the whole day is counted. 2:3: standing. Falafel balls on Yom HaAtzmaut are Shehakol, with Borei Nefashot afterwards (Peninei Halacha, Berakhot 8:12 and 10:4).
    Pesach begins on Shabbat here, so day 1 is a Sunday, every seventh day is Shabbat, and 5 Iyar is a Friday: Yom HaAtzmaut is kept a day early, on day 19 */
 SAY.omer={n:'The bracha for the Omer',he:'ספירת העומר',en:'Before counting',ph:[B1,K1,['עַל סְפִירַת הָעֹמֶר','al sefirat ha’omer','concerning the counting of the Omer.']]};
 /* night: [Hebrew, transliteration, English] */
@@ -50,11 +51,11 @@ function omer(a){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who=
   bed=()=>{S.t=430;easel(1200,800,330,roomPic('bed',''))},
   noas=(t,n,x='')=>{S.t=t;const[w,h]=META['noa'+n];view('nr_kit',450,`<g>${pic('noa'+n,345,560,540*w/h,540)}</g>${x}<rect width="900" height="1350" fill="#141a45" opacity=".3"/>`);lookAt(450,780,1050)},
   /* Daniel has supper with Ezra, just the two of us, in Ezra's kitchen: the night kitchen turned the other way round, with soup on the table */
-  ezras=(t,n)=>{S.t=t;const[w,h]=META['ez'+n],H=500,bowl=x=>`<ellipse cx="${x}" cy="640" rx="74" ry="20" fill="#f4efe4" stroke="#3a2417" stroke-width="4"/><ellipse cx="${x}" cy="636" rx="54" ry="12" fill="#d99a3a"/>`;easel(1200,800,600,`<g transform="translate(1200 0) scale(-1 1)">${roomPic('kit')}</g>`+pic('ez'+n,600-H*w/h/2,210,H*w/h,H)+`<path d="M180 560H1020V900H180z" fill="#8a6440" stroke="#3a2417" stroke-width="6"/><path d="M188 580H1012" stroke="#b98e5c" stroke-width="9"/>`+bowl(420)+bowl(780)+'<rect x="-900" y="-900" width="3000" height="2600" fill="#141a45" opacity=".25" pointer-events="none"/>');Z=[600,480,640];shulFit()},
+  ezras=(t,n,done)=>{S.t=t;const[w,h]=META['ez'+n],H=500,bowl=x=>`<ellipse cx="${x}" cy="640" rx="74" ry="20" fill="#f4efe4" stroke="#3a2417" stroke-width="4"/><ellipse cx="${x}" cy="636" rx="54" ry="12" fill="${done?'#e6decd':'#d99a3a'}"/>`;easel(1200,800,600,`<g transform="translate(1200 0) scale(-1 1)">${roomPic('kit')}</g>`+pic('ez'+n,600-H*w/h/2,210,H*w/h,H)+`<path d="M180 560H1020V900H180z" fill="#8a6440" stroke="#3a2417" stroke-width="6"/><path d="M188 580H1012" stroke="#b98e5c" stroke-width="9"/>`+bowl(420)+bowl(780)+'<rect x="-900" y="-900" width="3000" height="2600" fill="#141a45" opacity=".25" pointer-events="none"/>');Z=[600,480,640];shulFit()},
   /* supper on the ninth evening: whose it is */
   sup=W?noas:ezras,pal=W?'Noa':'Ezra',
   /* we sit down to it. Ezra's table isn't painted yet, so for Daniel the plain table stands in */
-  supper=async food=>{const r=await meal({at:W?'noa':'home',bread:'loaf',food,teach:1,k:'omer',men:W?0:1,...(W?{}:{mayim:'Ezra'})});return!r||r.left},
+  supper=async(food,mid)=>{const r=await meal({at:W?'noa':'home',bread:'loaf',food,mid,teach:1,k:'omer',men:W?0:1,...(W?{}:{mayim:'Ezra'})});return!r||r.left},
 
   next=async fn=>{$('#fade').style.opacity=1;await wait(rewinding()?0:650);if(gone())return;fn();$('#panel').innerHTML='';cap('');$('#fade').style.opacity=0;await wait(rewinding()?0:250)},
   night=async(n,br,c)=>{cap(c||'');if(n>6){await weeks(n,o);if(gone())return}if(br){await sayIt('omer');if(gone())return}cap(br?'And now I count.':'I count, without the bracha.');await countIt(n,o)};
@@ -64,8 +65,11 @@ function omer(a){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who=
   await chatWith(pal,W?AV.friend:['E','#7a4a2c','ezra'],'Do you want to come for supper tonight? Come at five, while it’s still light.',[{th:'',o:[['I’d love to','Come hungry.']]}],'Put it away');if(gone())return;
   q=await pickOne('Tonight is a new day of the Omer, and I can only count after dark.',`I’ll be at ${pal}’s by then.`,[['stay','Count at home first, and go late'],['bag','Take the calendar with me'],['late','Count when I get home']]);if(gone())return;
   if(q==='stay'){await next(()=>home(1130));if(gone())return;await night(9,1,'I wait until it’s dark.');if(gone())return;o.nine='c';await next(()=>sup(1185,1));if(gone())return;await okay(pal+': “There you are. I kept you a plate.”','I missed the beginning, and the soup.','Sit down');if(gone())return;if(await supper(['chick']))return;sup(1230,1);await okay('','','Go home');return}
-  if(q==='bag'){await next(()=>sup(1025,1));if(gone())return;await okay(pal+': “Come in. Is that a calendar?”','','“For tonight’s count.”');if(gone())return;if(await supper(['soup','chick']))return;
-   await next(()=>sup(1135,1));if(gone())return;await okay(pal+': “It’s dark now, and I haven’t counted either.”','','Count together');if(gone())return;await night(9,1);if(gone())return;o.nine='c';await okay(pal+': “I’m putting mine on the fridge tomorrow.”','','Go home');return}
+  if(q==='bag'){await next(()=>sup(1025,1));if(gone())return;await okay(pal+': “Come in. Is that a calendar?”','','“For tonight’s count.”');if(gone())return;S.t=1070;
+   /* the soup, the count, and then the chicken */
+   if(await supper(['soup','chick'],{then:['chick'],go:async set=>{await next(()=>sup(1130,1,W?'':1));if(gone())return;await okay(pal+': “It’s dark now, and I haven’t counted either.”','We stand up between the soup and the chicken.','Count together');if(gone())return;await night(9,1);if(gone())return;o.nine='c';
+    await okay(pal+': “I’m putting mine on the fridge tomorrow.”','','Sit down again');if(gone())return;S.t=1140;await next(set)}}))return;
+   await next(()=>sup(1200,3,W?'':1));if(gone())return;await okay('','','Go home');return}
   await next(()=>sup(1025,1));if(gone())return;await okay(pal+': “Come in. It’s all ready.”','','Sit down');if(gone())return;if(await supper(['soup','chick']))return;
   await next(()=>sup(1215,3));if(gone())return;
   if(o.rem==='card')await okay('There was something I wanted to do tonight. What was it?','','I’ll remember later');
@@ -124,7 +128,7 @@ function omer(a){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who=
   q=await under('Josh: “You said it was no problem. Was it?”','',[['true','“It was, a bit.”'],['no','“No, really.”']]);if(gone())return;o.made=q==='true';
   await under(q==='true'?'Josh: “Thank you for telling me. My father was in hospital. I’ll come on Sunday, with the bakkie.”':'“Good,” he says, and looks away. I carried those boxes up by myself.',q==='true'?'These weeks ask us to treat one another with respect. Telling him the truth was mine.':'',[['ok','Go on',1]])};
 
- a=await pickUp('omer','I was in the middle of the Omer.',a,2);if(gone())return;
+ a=await pickUp('omer','I was in the middle of the Omer.',a,3);if(gone())return;
  /* the first night. It's still Yom Tov, so no phone */
  home();await okay('It’s the second night of Pesach, and it’s dark outside. Tonight I begin to count.',W?'Women don’t have to count the Omer. I’ve chosen to, and by Ashkenazi custom I may say the bracha.':'','Stand up');if(gone())return;
  await sayIt('omer');if(gone())return;cap('And now I count.');await countIt(1,o);if(gone())return;
