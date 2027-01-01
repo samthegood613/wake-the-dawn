@@ -22,6 +22,7 @@ Already settled, so there's no need to ask:
 - On Shabbat nobody carries anything in the street: no bags, keys, books or phones. A tallit is worn, not carried. No phones, switched-on screens or writing indoors either.
 - Two whole challot on a Shabbat or Yom Tov table, covered until Kiddush.
 - In shul, men and women sit side by side with a mechitza down the middle, and everybody faces the ark.
+- **Your three questions of 1 January, answered from Peninei Halacha:** (1) Salt on challah that already has salt in it isn't required, and many take care to add it; either way, salt stands on the table (Berakhot 3:5, and Sam's ruling). The game already says this. (2) Coins or a phone found in a pocket on Shabbat are shaken out, not lifted out by hand (Shabbat 23:5). This is now in the game. (3) A bow isn't a knot, so a belt may be tied with one on Shabbat; a knot with a bow over it is fine for up to a week (Shabbat 13:13 and 13:15).
 - At the seder, no roast meat or chicken. Everyone leans to their left.
 - On Tisha B'Av nobody wears leather shoes, and at night people sit on the floor or on low stools.
 
@@ -37,23 +38,12 @@ Already settled, so there's no need to ask:
 
 **Done and thank you:** Daniel at the candles (#319) is right, and it is in `next` with this brief.
 
-### 1. Corrections
-- a. **Rachel's three dresses (#321),** on its own branch. Her skin has turned yellow-green: use the skin of `rachel-shabbat-candle-poses.png`. Take off the scarves, as she isn't married yet on these Shabbatot, and show her plait. The dresses are right.
-- b. **The shiur with friends.** `rabbi-study-with-friends.png` again, exactly as it is, with the Rabbi's chair at the head of the table empty and pulled out a little. The four friends, the room and our empty chair don't change. Save it as `study-with-friends-empty-chair.png`.
+**Done today, all in `next`, thank you:** Rachel's dresses, Rachel at the candles, the study with the empty chair, the park, Pretzel, the shul at its four levels, and Adon Olam. The tefillin on the weekday men are right.
 
-- c. **The Shabbat park (#330),** on its own branch. Lovely, with one change: the two women on the path carry handbags, and nobody carries on Shabbat. Take the bags away. Change nothing else.
-
-### 2. The shul, as full as the day (Sam asked for this by name)
-Take `art/shul3.webp` as the room, with the same view, size and light: men on one side, women on the other, the mechitza down the middle, the ark at the front. Seen from behind, **everyone faces the ark and nobody looks at a window.** Four pictures with the same people in the same seats, more of them each time:
-- a. A weekday: 10 to 15 men, a few women. The men in tallit and tefillin, seen from behind. Show this one in the chat too, because of the tefillin.
-- b. Shabbat: about 60% full, in Shabbat clothes, no tefillin.
-- c. Yom Tov: about 90% full.
-- d. Rosh Hashanah and Yom Kippur: every seat taken, mostly in white.
-- e. **Adon Olam:** five or six children, about five to nine, standing in a row at the front and singing, facing us. On green.
+### 1 and 2. What is left from the top of the list
 - f. **Kiddush with us in it:** a group of six at a kiddush table, standing on clear floor in front of it: Daniel, Ezra, Ari, Leah, Josh and Rachel, small glasses in hand, with a clear space the width of one man for the Rabbi. 1200 by 800. No mechitza here.
 
 ### 3. Shabbat, what is left
-- a. Rachel at the candles again, both hands over her eyes, from the side and from behind, with her plait uncovered. On green. This is for her first Shabbat.
 - b. Rachel's window table at dusk, laid for two, for the third meal: two challot, salads, no candles.
 - c. The park and Pretzel: painted. Thank you.
 - d. The table at home after Shabbat, for Melaveh Malkah: night, one plate, the end of a challah, a pot of tea.

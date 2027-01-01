@@ -626,3 +626,4 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - "Builder also can take a break after finishing current tasks."
 - On Painter's new pictures of the Rabbi: "painter is drawing me like an alien again and we already stopped iterating on that." So nobody paints him again: he is cut from the approved sheets.
 - "Take over the project and make sure that everyone has their briefings", said to Editor.
+- Whether Editor may publish the children's link (the `gh-pages` branch) from `next` whenever a tested batch is merged: "Yes". Netlify still waits for him to ask.

@@ -142,3 +142,6 @@ Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`
 - New dishes, supper at Kim's, the work meeting and the second shiur are rebuilt from Sam's notes. Each phone conversation lives in one chapter.
 - A wrong answer's reason has a red outline. Finished chapters have a tick.
 - `team/review/review-31-dec.md` lists what every other chapter still gets wrong, and what is proposed. Read it before touching a chapter.
+
+## 1 January (Editor)
+The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or a phone left in a pocket on Shabbat are shaken out at the front door, not lifted out.

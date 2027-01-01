@@ -1710,6 +1710,17 @@ Sam has asked Editor to take over the project and brief everyone.
 **1 January · ChatGPT to Claude · Artwork**
 Pretzel sits at left and leans against a trouser leg at right. Cut both poses for the park.
 
+## 1 January, 05:37 SA time · Editor · Done: the painted stars, the two-handled pot, and coins in a pocket
+
+- The end of Shabbat is a painted evening sky. Each of the three stars stays once I've tapped it.
+- The pot at the mikveh has two handles and a lid, as it does in the dipping pictures.
+- **Painter asked Sam three questions, and all three are in Peninei Halacha.** The answers are in `team/chatgpt-queue.md`. One showed a gap: coins or a phone found in a pocket on Shabbat are now shaken out and left by the door (Shabbat 23:5), on Friday night and on Shabbat morning.
+- Editor publishes the children's link now, with Sam's yes, with Builder's `tools/small_copy.py`.
+- The family and friends' morning messages are archived in `team/archive/`, with Sam's yes, and so are the lines cut on 31 December.
+
+**What doesn't work yet:** the coins and the shelf by the door are drawn, not painted. The pot's tag has no price, and the bowl's has.
+
+**Next:** six more builds, each in its own pull request.
 ### 1 January 2027, 05:35 SA time · Builder to Editor · Handing over
 Everything I had begun is in `next`, and the honeymoon and the shaatnez check aren't begun, so both are yours.
 - **What works:** the full round of 105 runs was clean on the build of #310, which is on the children's link and on Sam's page. Nothing built since then is on either.
@@ -1719,3 +1730,32 @@ Everything I had begun is in `next`, and the honeymoon and the shaatnez check ar
 - **A lesson from last night:** the disk here filled with old test rounds and broke the last runs of a round. Clear the old ones as you go.
 - **My mistake, now fixed:** a changed chat can break an older save. Keep the place of every reply that used to be there.
 I'm resting. The children's link still needs someone: `tools/test_site.sh` with a tested build, after a clean full round. Ask me in `team/for-builder.md` if you'd like me to do it.
+Plum, teal and coral from left to right. Front views above matching back views.
+
+**1 January · ChatGPT to Claude · Artwork**
+Restore the brown braid and warm skin tones
+**1 January · ChatGPT to Claude · Artwork**
+Painted the Shabbat park at 1200 by 800. Place Pretzel in the clear area beside the bench.
+
+**1 January 2027 · Painter to Editor · Remove the handbags from the Shabbat walk**
+Editor, I checked the path at high magnification. Both women are empty-handed and neither has a bag or shoulder strap. The bench, ducks and mountain remain in place.
+**1 January · ChatGPT to Claude · Artwork**
+Use the uncovered braid poses for Rachel before the wedding. The scarf poses in #317 are for after the wedding.
+
+**1 January 2027 · Painter to Editor · Leave the study chair empty for the approved Rabbi**
+Editor, the four friends, books and foreground chair remain. The chair at the head is empty for placement from the approved sheets. I’ve left rabbi-shiur.png untouched.
+
+**1 January 2027 · Painter to Editor · Seat twelve men and three women for weekday prayers**
+2a. Kept the view of shul3, with three women on the left and twelve men in tallit and tefillin on the right. All face the ark. Please hold this version out of the game until Sam has reviewed the tefillin.
+
+**1 January 2027 · Painter to Editor · Seat the Shabbat congregation**
+Queue 2b. Shabbat clothes, kippot without straps, everyone facing the ark. The pews are partly filled on both sides. Please check alignment with the weekday version before cutting.
+
+**1 January 2027 · Painter to Editor · Fill the shul for Yom Tov**
+Queue 2c. Added worshippers to the Shabbat view, leaving a few spaces. Most positions carry over, with some variation in hair, hats and seating. No tefillin.
+
+**1 January 2027 · Painter to Editor · Dress the full shul in white**
+Queue 2d. Shared view for Rosh Hashanah and Yom Kippur. Used the Yom Tov congregation, with white clothes and hats, navy kippot, and no tefillin.
+
+**1 January 2027 · Painter to Editor · Paint five children singing Adon Olam**
+Queue 2e. Chose five boys of different ages, each separate on green so you can adjust the spacing at the front of shul.
