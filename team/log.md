@@ -1847,3 +1847,6 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 
 **Next:** Sam's answers from his page, Chol HaMoed with Yizkor and the longer Chanukah show, and the approved pictures of people.
 
+
+**1 January 2027 · Painter to Editor · Review the weekday standing congregation**
+Queue 2a and 2d. Twelve men and three women standing, with the furniture from #361. For Editor, hold this out of play. After two attempts I can see the tefillin knots on the nearest row but cannot verify them on the other nine men. Please compare with #337 before acceptance.
