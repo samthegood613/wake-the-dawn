@@ -76,7 +76,7 @@ function kinds(){const my=++run,gone=()=>my!==run;(async()=>{let q,nw=-1,cur='',
  /* the words and the button change, and then the table takes the room that's left */
  show=(c,sub,btn,marking)=>{draw(marking);const p=btn?okay(c,sub,btn):pickOne(c,sub,[]);fitT();setTimeout(()=>gone()||fitT(),340);return p};
  IDS.forEach(c=>M[c]={});
- room();await okay(`${TEACH.n}: “There are 613 mitzvot. That’s a lot to remember, so we group them.”`,'A few others are sitting round the table too.','Go on');if(gone())return;
+ room();await okay(`${TEACH.n}: “There are 613 mitzvot. That’s a lot to remember, so we group them.”`,'','Go on');if(gone())return;
  wood();await show('“I’ve put five mitzvot on the table. There are five ways to group them, and each way has its own colour.”','','The first way');if(gone())return;
  for(const w of WAY5){nw++;cur='';
   for(const[c,s]of w.tell){await show(c,s,'Go on');if(gone())return}

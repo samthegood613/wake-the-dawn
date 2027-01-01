@@ -99,7 +99,7 @@ function shabbatF(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
   left=()=>LIGHTF-S.t,tick=m=>{S.t=Math.min(LIGHTF,S.t+m);$('#clk').textContent=clock()},
   dim=(n,s)=>n&&s?`<g filter="url(#ntf)">${s}</g>`:s,
   /* me, in the clothes I chose, and wearing the belt once it is on */
-  me=(x,y,H,pose='stand')=>{let k=S.who+'_'+pose+(o.out||'');if(!IMG[k])k=S.who+'_stand'+(o.out||'');const [w,h]=META[k]||META[k.replace(o.out||'~','')]||META[S.who+'_stand'],fw=H*w/h,L=x-fw/2,T=y-H,bw=fw*(W?.36:.52);
+  me=(x,y,H,pose='stand')=>{/* once I've changed, my Shabbat clothes are the painted ones */if(o.clothes&&pose==='stand'){const k=shabMe(),[w,h]=META[k],fw=H*w/h,s=k.includes('_shabs'),bw=fw*(W?s?.36:.37:.48);return`<ellipse cx="${x}" cy="${y}" rx="${H*.17}" ry="${H*.024}" fill="#0a0f2a55"/>${pic(k,x-fw/2,y-H,fw,H)}${o.bk===2?pic('sh_beltw',x+(s?fw*.085:0)-bw/2,y-H*(W?s?.585:.672:.588),bw,bw*128/520,'data-belt="1"'):''}`}let k=S.who+'_'+pose+(o.out||'');if(!IMG[k])k=S.who+'_stand'+(o.out||'');const [w,h]=META[k]||META[k.replace(o.out||'~','')]||META[S.who+'_stand'],fw=H*w/h,L=x-fw/2,T=y-H,bw=fw*(W?.36:.52);
    return`<ellipse cx="${x}" cy="${y}" rx="${H*.17}" ry="${H*.024}" fill="#0a0f2a55"/>${pic(k,L,T,fw,H)}${o.bk===2&&k.includes('_stand')?pic('sh_beltw',L+fw*(W?.585:.54)-bw/2,T+H*(W?.415:.44),bw,bw*128/520,'data-belt="1"'):''}`},
   /* ---- what each room shows now. Every picture is drawn from what I have done, so what I do stays done ---- */
   /* the table: the cloth, the challot on their board, their cover, the cup and the wine, the salt. The salad stands in front of the candles' tray, so it is drawn after them (living) */
@@ -155,7 +155,7 @@ function shabbatF(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
    o.pp=1;A.creak&&A.creak();sc(TP('box',220,478,90,84,'The box of tissues'));await pickOne(c,s,[]);if(gone())return;o.pp=2;A.cloth();sc()};
 
  /* ---- Friday afternoon. The clock runs, and I choose what to do with it ---- */
- S.t=LIGHTF-65;S.L=S.Ls=1;NO=0;let at='living';
+ S.t=LIGHTF-65;S.L=S.Ls=1;NO=0;SHABC='';let at='living';
  await next(()=>room('living'));if(gone())return;
  await okay('It’s Friday afternoon. Shabbat begins when I light the candles, and after that I don’t switch anything on or off until tomorrow night.',`${pal} is coming to eat with me. Candle lighting is at ${HM(LIGHTF)}.`,'Look round my home');if(gone())return;
  const does={
@@ -176,7 +176,7 @@ function shabbatF(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
    await tissues('','','');if(gone())return;room('bath','',R);
    await pickOne('','',[]);if(gone())return;o.paper='box';o.pp=0;A.cloth();tick(4)},
   shower:async()=>{o.shower=1;A.water();tick(14);room('bath');await okay('A hot shower before Shabbat is part of honouring it.','','Good')},
-  clothes:async()=>{const L=W?[['_p','The plum dress'],['_t','The teal dress'],['_r','The coral dress']]:[['','The white shirt'],['_g','The blue shirt']];q=await pickOne('These are the clothes I keep for Shabbat. They don’t come out during the week.','',L);if(gone())return;o.out=q;o.clothes=1;A.cloth();try{await dye(S.who,q)}catch(e){}if(gone())return;tick(8)},
+  clothes:async()=>{const L=W?[['_p','The plum dress'],['_t','The teal dress'],['_r','The coral dress']]:[['','The white shirt'],['_g','The blue shirt']];q=await pickOne('These are the clothes I keep for Shabbat. They don’t come out during the week.','',L);if(gone())return;o.out=q;o.clothes=1;SHABC={_p:'pl',_t:'te',_r:'co',_g:'bl'}[q]||'';A.cloth();try{await dye(S.who,q)}catch(e){}if(gone())return;tick(8)},
   door:async()=>{doorSc('');o.dish=o.dish||[];
    q=await kept(()=>new Promise(f=>{const all=['key','tissue','coins',...(o.phone?[]:['phone'])];cap('There’s no eruv here, so on Shabbat I carry nothing outside, not even in a pocket.','');
     panel(`<p class="und" role="status">I empty my pockets.</p><div class="list duo sm6">${all.map(k=>`<button class="btn alt" data-pk="${k}">${POCKET[k]}</button>`).join('')}</div><button class="btn" data-go style="margin-top:8px">That’s everything</button>`,0);document.body.className='pan sh';shulFit&&shulFit();
@@ -208,18 +208,23 @@ function shabbatF(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
   if(does[q]){await does[q]();if(gone())return}}
 
  /* ---- the candles: light, cover my eyes, bracha, look. Peninei Halacha, Shabbat 4 ---- */
- const CZ=[640,405,500],lit=()=>{o.cand=1;near('living','',CZ);A.match();A.tone(660,.5,.05);A.tone(880,.6,.04,.12)};
+ const CZ=[640,405,500],lit=()=>{o.cand=1;near('living','',CZ);A.match();A.tone(660,.5,.05);A.tone(880,.6,.04,.12)},
+  /* Rachel at her candles with her hands over her eyes: a plait before the wedding, and a scarf after it */
+  eyes=()=>{const k=`w_eyes${isMarried('w')?'s':''}_${SHABC||'pl'}`,[w,h]=META[k],H=412;near('living','',[545,520,560],`<ellipse cx="415" cy="752" rx="62" ry="10" fill="#0a0f2a55"/>`+pic(k,415-H*w/h/2,752-H,H*w/h,H))},
+  /* Daniel puts the match to the second candle. What's laid on the table is laid in this painting too */
+  lights=()=>{const T=o.tab||[],h=k=>T.includes(k),at=(k,[x,y,w])=>{const[a,b]=META[k],X=335+(x-597)*1.377,Y=642+(y-478)*1.377,w1=w*1.377;return pic(k,X-w1/2,Y-w1*b/a,w1,w1*b/a)};
+   easel(1116,1024,430,pic('dlight',0,0,1116,1024)+(SHABC==='bl'?pic('dlight_bl',420,350,240,250):'')+(h('two')?at(h('cover')?'sh_challot_cover':'sh_challot',[530,497,84]):'')+(h('cup')?at('sh_kcup',[592,499,29]):'')+(h('salt')?at('sh_salt',[612,501,13]):''));Z=[430,585,650];shulFit()};
  o.cand=0;o.clr=1;await next(()=>near('living','',CZ));if(gone())return;
  /* a woman lights, covers her eyes and then says the bracha, because the bracha is how she takes Shabbat on. A single man says the bracha first, as with every mitzvah (Shabbat 4:4) */
  if(W){await until('shab','Two candles, on the table where we’ll eat. What do I do first?','',[['bracha','Say the bracha'],['light','Light the candles'],['eyes','Cover my eyes']],'light',{bracha:'Saying the bracha is how I take Shabbat on. After it I couldn’t strike a match. So I light first.',eyes:'There’s nothing to see yet. I light first.'});if(gone())return;
   lit();
   await until('shab','And now?','',[['bracha','Say the bracha'],['eyes','Cover my eyes']],'eyes',{bracha:'A bracha comes before I enjoy the thing it’s for. So I cover my eyes, say it, and only then look at the lights.'});if(gone())return;
-  $('#lids').className='';await wait(rewinding()?0:700);if(gone())return;cap('','');await sayIt('nerot');if(gone())return;
+  eyes();await wait(rewinding()?0:700);if(gone())return;cap('','');await sayIt('nerot');if(gone())return;
   q=await pickOne('Many people ask for something of their own now.','',[['fam','For the people I love'],['peace','For peace at home'],['thanks','I only say thank you']]);if(gone())return;o.asked=q;
-  $('#lids').className='open';A.good(4);await okay('Shabbat has come in.','','Shabbat shalom');if(gone())return}
+  near('living','',CZ);A.good(4);await okay('Shabbat has come in.','','Shabbat shalom');if(gone())return}
  else{await until('shab','I live alone, so the candles are mine to light. Two of them, on the table where we’ll eat. What do I do first?','',[['bracha','Say the bracha'],['light','Light the candles'],['eyes','Cover my eyes']],'bracha',{light:'For me it’s like every other mitzvah. The bracha comes first, and then I light.',eyes:'For me it’s like every other mitzvah. I say the bracha, and then I light.'});if(gone())return;
-  await sayIt('nerot');if(gone())return;lit();
-  q=await pickOne('Many people ask for something of their own now.','',[['fam','For the people I love'],['peace','For peace at home'],['thanks','I only say thank you']]);if(gone())return;o.asked=q;
+  await sayIt('nerot');if(gone())return;lit();lights();
+  q=await pickOne('Many people ask for something of their own now.','',[['fam','For the people I love'],['peace','For peace at home'],['thanks','I only say thank you']]);if(gone())return;o.asked=q;near('living','',CZ);
   A.good(4);await okay('Shabbat has come in.','','Shabbat shalom');if(gone())return}
  if(!o.door)o.pock=['tissue','coins'];
  const onMe=o.pock.includes('phone');
@@ -235,7 +240,7 @@ function shabbatF(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
   if(!o.door){await beltOn('My key isn’t on my Shabbat belt yet.','_n');if(gone())return}}
  /* kept for Shabbat day: what was left in a pocket, the belt, and whether the urn is on (dawn_shab_door_<who>, urn 1 or 0) */
  LS.set('shab_door_'+S.who,{left:o.pock,found:o.found||[],belt:o.door||o.shul==='shul'?1:0,urn:o.urn?1:0,bath:o.lamp?1:0});
- if(o.shul==='shul'){await next(()=>{S.t=LIGHTF+25;shulView(1)});if(gone())return;
+ if(o.shul==='shul'){await next(()=>{S.t=LIGHTF+25;shulView(0,'sf')});if(gone())return;
   await okay('We sing six psalms, and then Lecha Dodi, to welcome Shabbat like a bride.','','Sing with them');if(gone())return}
  else{await next(()=>{S.t=LIGHTF+25;near('living','_n',CZ)});if(gone())return;
   await okay('I sing six psalms, and then Lecha Dodi, to welcome Shabbat like a bride.','','Sing it quietly');if(gone())return}

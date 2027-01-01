@@ -320,7 +320,7 @@ function beforePesach(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.wh
  await okay('It’s the morning before Pesach. Last night I searched for chametz.','What I found is waiting in a bag by the door.','Good morning');if(gone())return;
  if(W)await okay('Today is the Fast of the Firstborn. I’m not a firstborn, so I don’t fast.','','Get on with the morning');
  else{await okay('I’m a firstborn, and today firstborns fast. I’m going to the siyum, so I won’t have to.','Peninei Halacha, Pesach 13:5','Go to shul');if(gone())return;
-  {await next(470,()=>shulView());if(gone())return;
+  {await next(470,()=>shulView(0,'wd'));if(gone())return;
    await okay('After Shacharit, someone finishes a tractate of Talmud. The last lines are read out.','','Join them');if(gone())return;
    {const had=[],tbl=()=>draw(`<rect x="40" y="250" width="720" height="330" rx="26" fill="#f4f0e6" ${L}/><path d="M40 300h720" stroke="#d9cfb8" stroke-width="4"/>`
       +(had.includes('cake')?`<ellipse cx="270" cy="430" rx="120" ry="52" fill="#fdf7e8" ${L}/>`+bit([250,425,'crumb']):`<ellipse cx="270" cy="430" rx="120" ry="52" fill="#fdf7e8" ${L}/><g transform="translate(270 405) scale(1.7)">${ART.cake}</g>`+TP('cake',150,330,240,160,'A slice of cake'))

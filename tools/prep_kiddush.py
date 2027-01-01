@@ -1,4 +1,6 @@
-"""The kiddush hall on Shabbat morning, full of people: ChatGPT's portrait painting, kept whole so it fills a phone from side to side."""
+"""The kiddush hall on Shabbat morning, full of people: ChatGPT's portrait painting, kept whole so it fills a phone from side to side.
+No longer used: the hall is a wide painting now, and tools/prep_shul_levels.py makes art/kiddush.webp from it."""
+raise SystemExit(__doc__)
 import json
 from PIL import Image
 M=json.load(open('art/meta.json'))

@@ -71,7 +71,7 @@ def run(b,who,W,H):
         tap('door');pg.wait_for_selector('[data-pk]');sh('pockets');pg.click('[data-pk=key]');pg.click('[data-pk=tissue]');pg.click('[data-pk=phone]');has(img('o_keys'),'the key is not in the dish');pg.click('[data-go]')
         belt();tap('books');pg.wait_for_selector('#panel .pg7');ok('Shabbat 119b' in pan() and 'מַלְאֲכֵי' in pan(),'what I read: '+pan());sh('reading');pg.click('#panel [data-n]');pg.wait_for_timeout(200)
         table(1);v('r_bed');sh('bed');tap('clothes');v('_g');sh('dressed');v('light');v('go');till('What do I do first')
-        v('light');ok('bracha comes first' in cap(),'man lights first: '+cap());has(img('sh_candles0'),'no candlesticks');v('bracha');nx();has(img('sh_candles1'),'the candles are not lit');sh('lit');v('thanks');v('ok')
+        v('light');ok('bracha comes first' in cap(),'man lights first: '+cap());has(img('sh_candles0'),'no candlesticks');v('bracha');nx();has('image[width="1116"]','I am not seen lighting the candles');sh('lit');v('thanks');has(img('sh_candles1'),'the candles are not lit');v('ok')
         ok('still lying out' in cap(),'phone: '+cap());v('ok');ok('television is still on' in cap(),'the television: '+cap());has('#tvon','the television went off by itself');sh('tv_left');v('ok')
     else:
         table(0);tap('tv');hasnt('#tvon','the television is still on');ok('television goes off' in cap(),'tv: '+cap());sh('tv_off');v('ok')
@@ -84,7 +84,7 @@ def run(b,who,W,H):
         tap('door');pg.wait_for_selector('[data-pk]');ok(pg.locator('[data-pk=phone]').count()==0,'the phone is in the drawer and in my pocket')
         for k in('key','tissue','coins'):pg.click(f'[data-pk={k}]')
         sh('pockets');pg.click('[data-go]');v('clasp');tap('belt');tap('belt');sh('belt');v('ok');sh('ready');ok('alt' not in pg.get_attribute('[data-v=light]','class'),'the candles are not offered first: '+pan());v('light');till('What do I do first')
-        v('bracha');ok('light first' in cap(),'woman says first: '+cap());v('light');v('bracha');ok('cover my eyes' in cap(),'eyes: '+cap());v('eyes');pg.wait_for_selector('#panel [data-n]');nx();v('fam');sh('lit');v('ok');v('home')
+        v('bracha');ok('light first' in cap(),'woman says first: '+cap());v('light');v('bracha');ok('cover my eyes' in cap(),'eyes: '+cap());v('eyes');pg.wait_for_selector('#panel [data-n]');has('image[height="412"]','my eyes are not covered');nx();sh('eyes');v('fam');sh('lit');v('ok');v('home')
     ok(C[0]>=(5 if who=='m' else 14),f'the clock was checked only {C[0]} times')
     if who=='m':
         till('finds some coins');sh('atdoor');v('take');ok('carried' in cap(),'coins taken: '+cap());v('home')

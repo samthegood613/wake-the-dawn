@@ -47,7 +47,7 @@ function tuBishvat(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.
  /* ---- 1. the morning in shul. By habit, my head goes on to my arm ---- */
  S.t=445;S.L=S.Ls=1;NO=0;
  /* a little higher than usual, so that I can see my own head go down on to my arm */
- await next(()=>{shulView();shulFit=()=>{shulNear();const sv=$('#shul svg'),p=$('#panel').innerHTML?$('#panel').getBoundingClientRect():null,b=p&&p.height?p.top-8:vh-90,k=parseFloat(sv.style.width)/1024;sv.style.top=Math.min(0,b-1420*k)+'px'};shulFit()});if(gone())return;
+ await next(()=>{shulView(0,'wd');shulFit=()=>{shulNear();const sv=$('#shul svg'),p=$('#panel').innerHTML?$('#panel').getBoundingClientRect():null,b=p&&p.height?p.top-8:vh-90,k=parseFloat(sv.style.width)/1024;sv.style.top=Math.min(0,b-1420*k)+'px'};shulFit()});if(gone())return;
  await okay('It’s a weekday morning in the month of Shevat. We’ve just finished the Amidah, and I sit down.','On most weekdays, Tachanun comes next.','Lean on my arm');if(gone())return;
  me('po-sit po-cover');A.cloth();
  await okay('My head is on my arm. From the front, the gabbai calls out:','“No Tachanun today!”','Listen');if(gone())return;
