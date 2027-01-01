@@ -8,7 +8,7 @@ import sys,os,shutil
 from playwright.sync_api import sync_playwright
 def run(p,who,W,H):
     b=p.chromium.launch(executable_path=shutil.which("google-chrome") or shutil.which("chromium"));pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=1);pg.set_default_timeout(12000);E=[];pg.on('pageerror',lambda e:E.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort())
-    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_timeout(600);t=f'work_{who}{W}';n=[0];click=pg.click;m=who=='m'
+    pg.goto('file://'+os.path.abspath('index.html')+'#parts');pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_timeout(600);t=f'work_{who}{W}';n=[0];click=pg.click;m=who=='m'
     def ok(x,k):
         if not x:E.append(k)
     def sh(k):
