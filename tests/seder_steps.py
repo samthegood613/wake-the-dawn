@@ -45,7 +45,7 @@ def seder(pg,E,sh,who):
     put('matz');has('under their cover','matzot');sh('plate_names');put('book')
     # 1. Kadesh
     has('says Kiddush','kadesh');sh('kadesh');put('cup');has('Savri maranan','savri');sh('savri');v('ok');ok('hagefen' in K.say('Kiddush'),'kiddush says hagafen')
-    has('Where does my cushion go','cushion');no('like a free person','cup');no('lean to the left','cush','r');sh('cushion_no');drag('cush',150,1440);drink('cup1',1)
+    has('Where does my cushion go','cushion');no('like a free person','cup');no('lean to the left','cush','r');sh('cushion_no');drag("cush",150,1440);drink('cup1',1)
     # 2. Urchatz
     has('twice on each hand','urchatz');sh('urchatz');no('Not this time','book');put('jug');wash()
     # 3. Karpas
