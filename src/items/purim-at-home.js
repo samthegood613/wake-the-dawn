@@ -12,19 +12,20 @@ const PINK='stroke="#3a2417" stroke-width="4" stroke-linejoin="round" stroke-lin
  crownAt=(x,y,z=1)=>`<g transform="translate(${x} ${y-13*z}) scale(${z})">${CROWN.replace(/<circle ([^>]*)r="([\d.]+)"/g,'<ellipse $1rx="$2" ry="$2"')}</g>`,
  megBook=(x,y,w=84)=>`<g transform="translate(${x-w/2} ${y-w*1.25}) scale(${w/84})"><path d="M6 4H76q5 0 5 5V96q0 5 -5 5H6z" fill="#f6e7c4" ${PINK}/><path d="M4 2H70q5 0 5 5V90q0 5 -5 5H4z" fill="#7a2f4a" ${PINK}/><path d="M14 2V95" stroke="#4c1c2e" stroke-width="3"/><rect x="21" y="14" width="46" height="66" rx="4" fill="none" stroke="#e9bf55" stroke-width="2.5"/><text x="44" y="42" text-anchor="middle" font-size="19" font-weight="700" fill="#f4d98a" font-family="Frank Ruhl Libre,serif">מגילת</text><text x="44" y="64" text-anchor="middle" font-size="19" font-weight="700" fill="#f4d98a" font-family="Frank Ruhl Libre,serif">אסתר</text></g>`,
  toteBag=(x,y,inn='')=>shade(x,y-3,92)+`<path d="M${x-46} ${y-120}q-4 -66 46 -66t46 66" fill="none" stroke="#3a2417" stroke-width="15"/><path d="M${x-46} ${y-120}q-4 -66 46 -66t46 66" fill="none" stroke="#5b86b5" stroke-width="8"/><path d="M${x-84} ${y-126}H${x+84}V${y-96}H${x-84}z" fill="#39557a" ${PINK}/>${inn}<path d="M${x-88} ${y-112}H${x+88}L${x+80} ${y}H${x-80}z" fill="#5b86b5" ${PINK}/><path d="M${x-74} ${y-98}H${x+74}" stroke="#39557a" stroke-width="3" stroke-dasharray="9 7"/>`,
+ NEAR8=6,/* pixels to a centimetre on the near table: a basket of 45 is 270 tall */
  /* my room, and the near edge of the table I stand behind */
- puRoom=(P,inn='')=>{const n=S.who+'_stand',[w,h]=META[n],H=(660-362)/136*(S.who==='w'?165:177);/* the ruler of the living room, sizes.js: its eye line is at 362, 136cm up */return roomPic('living','')+pic(n+(F().out||''),660-H*w/h/2,660-H,H*w/h,H)+(P.crown?`<g transform="rotate(3 662 ${690-H})">${crownAt(662,690-H,.74)}</g>`:'')
+ puRoom=(P,inn='')=>{const n=S.who+'_stand',H=tallAt('living',n,660,660,1);return roomPic('living','')+whoAt('living',n+(F().out||''),660,660)+(P.crown?`<g transform="rotate(3 662 ${690-H})">${crownAt(662,690-H,.74)}</g>`:'')
   +`<path d="M-2000 642H3200V2600H-2000z" fill="#b98552" ${PINK}/><path d="M-2000 700H3200M-2000 780H3200M-2000 875H3200" stroke="#9a6a3c" stroke-width="3"/><path d="M-2000 952H3200V986H-2000z" fill="#8a5a30" ${PINK}/><path d="M-2000 988H3200V2600H-2000z" fill="#5a3a22"/>${[[440,1130],[880,1130]].map(([x,y])=>`<path d="M${x-26} 988H${x+26}L${x+18} 1500H${x-18}z" fill="#7a5230" ${PINK}/>`).join('')}`+inn};
 /* what I take with me. The value is what I have, and what I do next: "crown,pasta,book,snack|go" */
 async function beforePurim(gone){const P=S.pu={book:'shul'};let c='It’s five o’clock on the Fast of Esther.',s='Purim starts tonight. What do I take to shul?',seen=0;S.t=1020;
- const inBag=()=>(P.book==='mine'?megBook(615,805,62):'')+(P.pasta?svgAt(PASTA,668,812,74,86):'')+(P.grag?pic('o_gragger',630,738,74,69):'')+(P.snack?pic('ap0',700,752,66,47):'');
+ const inBag=()=>(P.book==='mine'?megBook(615,805,62):'')+(P.pasta?svgAt(PASTA,668,812,74,86):'')+`<g data-cm="${NEAR8}">${(P.grag?nearAt(NEAR8,'o_gragger',668,832):'')+(P.snack?nearAt(NEAR8,'ap0',712,838):'')}</g>`;
  for(;;){const v=await byHand({W:1200,H:1100,box:[352,240,620,710],bg:'#5a3a22',back:()=>puRoom(P),say:c,sub:s,
    things:()=>[seen?0:{k:'tv',x:796,y:390,w:172,h:106,name:'The television',tap:ui=>ui.done(pack('tv'))},
      P.crown?0:{k:'crown',x:366,y:652,w:110,h:106,dot:0,name:'My crown',art:shade(421,750,48)+crownAt(421,752,1.1)},
      P.book==='mine'?0:{k:'book',x:478,y:652,w:100,h:112,dot:0,name:'My Megillah',art:shade(528,756,44)+megBook(528,758,78)},
-     P.grag?0:{k:'grag',x:588,y:652,w:114,h:112,dot:0,name:'My gragger',art:shade(645,756,46)+pic('o_gragger',595,664,100,94)},
+     P.grag?0:{k:'grag',x:588,y:652,w:114,h:112,dot:0,name:'My gragger',art:`<g data-cm="${NEAR8}">${nearAt(NEAR8,'o_gragger',645,758)}</g>`},
      P.pasta?0:{k:'pasta',x:710,y:652,w:100,h:112,dot:0,name:'A box of pasta, to give away tomorrow',art:shade(760,756,42)+svgAt(PASTA,760,758,96,104)},
-     P.snack?0:{k:'snack',x:822,y:652,w:140,h:112,dot:0,name:'An apple and some biscuits',art:shade(892,754,62)+pic('ru0',862,680,106,75)+pic('ap0',818,684,100,71)},
+     P.snack?0:{k:'snack',x:822,y:652,w:140,h:112,dot:0,name:'An apple and some biscuits',art:`<g data-cm="${NEAR8}">${nearAt(NEAR8,'ru0',894,762)+nearAt(NEAR8,'ap0',852,772)}</g>`},
      {k:'bag',x:0,y:0,w:0,h:0,still:1,dot:0,name:'My bag',art:toteBag(660,934,inBag()),tap:()=>{}}].filter(Boolean),
    places:k=>k==='crown'?{me:[570,270,180,370,'Me']}:k==='snack'?{bag:[560,764,200,176,'My bag'],me:[570,270,180,370,'Me, to eat it now']}:{bag:[560,764,200,176,'My bag']},
    drop:(k,to,ui)=>{if(k==='crown'){P.crown=1;A.good(3);ui.say('');return true}
@@ -46,7 +47,7 @@ const basketP=(x,y,z,inn='',bow)=>`<g transform="translate(${x} ${y}) scale(${z}
  noteP=w=>`<rect width="${w}" height="${w*.48}" rx="5" fill="#8fb98a" stroke="#3a2417" stroke-width="3"/><rect x="${w*.06}" y="${w*.06}" width="${w*.88}" height="${w*.36}" rx="4" fill="none" stroke="#4f7a4c" stroke-width="2.5"/><ellipse cx="${w*.5}" cy="${w*.24}" rx="${w*.12}" ry="${w*.12}" fill="#dfeed8" stroke="#4f7a4c" stroke-width="2.5"/>`,
  FOOD8={ham:['Hamantaschen',(x,y,w)=>svgAt(HAMAN,x-w*.24,y-w*.06,w*.62,w*.56)+svgAt(HAMAN,x+w*.22,y,w*.62,w*.56)],apple:['Apples',(x,y,w)=>pic('fu_apple',x-w*.5,y-w*.8,w,w*.8)],yo:['Yoghurt',(x,y,w)=>pic('yo0',x-w*.55,y-w*.75,w*1.1,w*.75)],spud:['Raw potatoes',(x,y,w)=>svgAt(SPUD,x,y,w,w*.9)],toast:['Toast',(x,y,w)=>pic('o_toast',x-w*.45,y-w*.78,w*.9,w*.784)],scarf:['A scarf',(x,y,w)=>pic('o_scarf',x-w*.35,y-w,w*.7,w)]};
 /* what is in the basket shows over its edge */
-const inBasket=l=>l.map((k,i)=>FOOD8[k][1]((i-(l.length-1)/2)*(l.length>3?56:84),-92-(i%2)*16,l.length>3?92:108)).join('');
+const inBasket=l=>'<g data-cm="7.33">'+l.map((k,i)=>(k==='apple'?(x,y,w)=>[-.24,.24].map(d=>pic('fu_apple',x+w*d-w*.29,y-w*.05-w*.46+Math.abs(d-.24)*w*.1,w*.58,w*.463)).join(''):FOOD8[k][1])((i-(l.length-1)/2)*(l.length>3?56:84),-92-(i%2)*16,l.length>3?92:108)).join('')+'</g>';
 async function packBasket(){const got=[],K=Object.keys(FOOD8),at=k=>{const i=K.indexOf(k);return[112+(i%2)*196,180+(i>>1)*212]};
  const v=await byHand({W:800,H:700,box:[8,20,784,640],bg:'#b98552',back:()=>wood7(-200)+cloth8(668),say:'A basket for Noa. What shall I put in it?',
   things:()=>[...K.filter(k=>!got.includes(k)).map(k=>{const[x,y]=at(k);return{k,x:x-96,y:y-160,w:192,h:204,dot:0,name:FOOD8[k][0],art:shade(x,y-3,72)+FOOD8[k][1](x,y,150)+tag7(x,y+30,FOOD8[k][0],28)}}),

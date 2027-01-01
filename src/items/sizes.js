@@ -12,11 +12,16 @@ const RULER={home2:{eye:392,up:130,tops:[[338,470,842,506,560,650]]},
  kit:{eye:387,up:142,tops:[[275,462,1010,486,592,657]]},                                /* the worktop is 90 */
  bed:{w:800,eye:388,up:100},                                                            /* the bed is 160 wide, its table 55 */
  bath:{w:533,eye:373,up:130,tops:[[168,438,364,464,560,636],[440,480,520,500,651,703],[178,520,357,568,660,690]]},
- shav:{w:900,eye:720,up:154}};/* the basin's cabinet is 85, the top of the toilet 80 */
+ shav:{w:900,eye:720,up:154},
+ /* the tables of tea, of Tu Bishvat and of Purim (75); Noa's kitchen and her front door; outside the shul (the arch and the gateposts) */
+ ntab:{w:900,eye:142,up:168,tops:[[0,640,900,1210,1041,2071]]},ntab_g:{w:900,eye:142,up:168,tops:[[0,640,900,1210,1041,2071]]},purt:{w:900,eye:142,up:168,tops:[[0,640,900,1210,1041,2071]]},
+ nr_kit:{w:900,eye:567,up:125},noadoor:{w:900,eye:793,up:111},out:{eye:477,up:185}};/* the basin's cabinet is 85, the top of the toilet 80 */
 /* how tall each picture is, from its lowest ink to its highest, in centimetres. A name that ends in * is for all the pictures that begin that way */
 const CM={'w_*':165,'m_*':177,'fm_*':172,'fd_*':174,'mom_*':165,pieter:172,norm:172,
  sh_wine:31,sh_kcup:13,sh_candles0:38,sh_candles1:40,sh_challot_cover:26,sh_challot_cut:26,sh_challot:25,cand:22,
- ez2:176,noa1:164,leah_sh:163,ari_sh:175,rb_show:175,sh_salt:9,sh_salad:12,ml_chick:13,ml_salad:12,ml_cut:13,ml_two:16,ml_cov:17,sh_urn:42,sh_urn_open:34,sh_urn_lid:5,sh_tissues:17,hv_cup0:13,hv_cup1:13,ml_salt:9,o_natla:12,sh_cup:8,sh_tbag:5,yt_cake:11,'tea_cup*':14,tea_bag:6};
+ ez2:176,'noa*':164,leah_sh:163,ari_sh:175,rb_show:175,sh_salt:9,sh_salad:12,ml_chick:13,ml_salad:12,ml_cut:13,ml_two:16,ml_cov:17,sh_urn:42,sh_urn_open:34,sh_urn_lid:5,sh_tissues:17,hv_cup0:13,hv_cup1:13,ml_salt:9,o_natla:12,sh_cup:8,sh_tbag:5,yt_cake:11,'tea_cup*':14,tea_bag:6,
+ /* fruit as it lies on a plate; with the air round it, the apple and the plate of biscuits */
+ fu_banana:4,fu_fig:3.6,'fu_*':5,'ap*':9.5,'ru*':17,yo0:8.5,o_toast:8.8,o_gragger:16};
 const cmOf=n=>{if(CM[n])return CM[n];const k=Object.keys(CM).find(k=>k.endsWith('*')&&n.startsWith(k.slice(0,-1)));return k?CM[k]:0},
  /* pixels to a centimetre, for something that stands at x,y in that room: on a table if that's where x,y is, and if not on the floor */
  cmAt=(room,x,y,floor)=>{const R=RULER[room],t=floor?0:(R.tops||[]).find(t=>x>=t[0]&&x<=t[2]&&y>=t[1]-4&&y<=t[3]+4);return((t?t[4]+(t[5]-t[4])*Math.max(0,Math.min(1,(y-t[1])/(t[3]-t[1]))):y)-R.eye)/R.up},

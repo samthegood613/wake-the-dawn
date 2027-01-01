@@ -27,8 +27,8 @@ async function fastNight(o){const{gone,key,from,usual}=o,r={};let q;
   byBed=(k,x,art,cy,hand)=>`<g${hand?` class="twh" data-thing="${k}" tabindex="0" role="button" aria-label="${k==='glass'?'The glass of water':'The rusk'}"`:''}><g transform="translate(${x} 660) scale(.66)">${art}</g>${hand?`<rect x="${x-(k==='glass'?28:55)}" y="590" width="${k==='glass'?56:110}" height="80" fill="#0000"/>${tw_dot(x,cy)}`:''}</g>`,
   things=(x,hand)=>byBed('glass',x-33,fa_glass(0,0,'#7fc1e8'),626,hand)+byBed('rusk',x+30,fa_rusk(0,-24),640,hand),
   bedside=(set,x='',hand)=>fastRoom('bed','_n',(set?bedTable()+(hand?fa_trayS()+things(290,1):things(530)):'')+x,440,540,500,500),
-  me=()=>fastPerson(S.who+'_stand',330,760,400);
- await fastNext(gone,1290,()=>bedside(0,me()));if(gone())return r;
+  me=()=>whoAt('bed',S.who+'_stand',330,760);
+ await fastNext(gone,1290,()=>fastRoom('bed','_n',me(),440,430,500,720));if(gone())return r;
  await okay(...(o.intro||[`It’s the night before ${o.name}. Tomorrow is a fast.`,'']),'Get ready for bed');if(gone())return r;
  if(o.first){await o.first();if(gone())return r}
  /* the alarm: earlier or later by a quarter of an hour, and then I set it. At daybreak or after is too late, and I set it again */
@@ -52,6 +52,6 @@ async function fastNight(o){const{gone,key,from,usual}=o,r={};let q;
  if(r.stip){await fastNext(gone,r.al,()=>bedside(1));if(gone())return r;A.buzz();
   await until(key,`My alarm wakes me at ${fa_hm(r.al)}, while it’s still dark. I’m thirsty and hungry. What may I have?`,'',[['both','Water and a rusk'],['water','Only water'],['none','Nothing at all']],'both',{water:'I made up my mind last night that I might eat, so the rusk is allowed too, until daybreak.',none:'It isn’t daybreak yet, and I decided last night that I may.'});if(gone())return r;
   A.glug();await okay(`I drink my water and eat the rusk before ${fa_hm(from)}, and lie down again.`,'','Morning')}
- else{await fastNext(gone,usual,()=>fastRoom('bed','',me(),440,540,500,500));if(gone())return r;
+ else{await fastNext(gone,usual,()=>fastRoom('bed','',me(),440,430,500,720));if(gone())return r;
   await okay(`It’s ${fa_hm(usual)}. The fast began at ${fa_hm(from)}, while I was asleep, so I don’t eat or drink now.`,'To eat before it, I had to decide last night. Without that, if I woke thirsty in the dark, I could still drink.','Get up')}
  return r}
