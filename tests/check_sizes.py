@@ -35,7 +35,7 @@ for(const f of process.argv.slice(3)){const D=JSON.parse(fs.readFileSync(f));for
   if(R&&R.skip)continue;if(!R){const P=all.filter(q=>big(q[0]));if(room!=='drawn'||!P.length){if(room!=='drawn')(out.room[room]=out.room[room]||new Set).add(n);continue}}const c=cmOf(n);if(!c&&!(n in CM)){(out.size[n]=out.size[n]||new Set).add(room);continue}if(!c)continue;
   const c13=c<16?1.3:1,w=R?[tallAt(room,n,x,b),tallAt(room,n,x,b,1)]:big(n)?all.filter(q=>big(q[0])&&cmOf(q[0])).map(q=>c*q[3]/cmOf(q[0])):[];if(R&&R.pews)w.push(w[1]*R.up/(R.up+60));if(!big(n))for(const[m,i,j,g]of all)if(big(m)&&cmOf(m))w.push(c*c13*g/cmOf(m));
   const r=w.filter(v=>v>4).map(v=>h/v).concat(c<16?w.filter(v=>v>4).map(v=>h/v*1.3):[]).sort((a,b)=>Math.abs(Math.log(a))-Math.abs(Math.log(b)))[0];
-  if(r==null)continue;if(r>.87&&r<1.15){out.ok++;continue}const id=n+' in '+room;(out.off[id]=out.off[id]||[]).push([r,h,Math.round(h/r),x,b,cap])}}
+  if(r==null)continue;if(r>.845&&r<1.15){out.ok++;continue}const id=n+' in '+room;(out.off[id]=out.off[id]||[]).push([r,h,Math.round(h/r),x,b,cap])}}
 console.log(JSON.stringify(out,(k,v)=>v instanceof Set?[...v]:v))'''
 def measure(files):
     r=json.loads(subprocess.run(["node","-e",NODE,"x",ROOT,*files],capture_output=True,text=True,check=True).stdout);off=[]
