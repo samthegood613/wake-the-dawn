@@ -102,3 +102,18 @@ The chapter was rebuilt so that I do it and don’t read it. These lines stood i
 - Meat and wine wait until midday tomorrow.
 - Pick up my phone
 - I write: “I’ve been distant, and there was no good reason. I’m sorry.”
+
+
+## Taken out in the read-through, 1 January 2027
+- The last meal, at the bread: “I hold the bread in both hands.”
+- The night, when I’ve taken the curtain down: “The doors are bare.”
+- The night, before “Where do I sit?”: “Everyone is sitting low: on cushions, on children’s chairs, on the floor.”
+- The night, when I look away from the greeting: “… meant it kindly.”
+- The bookshelf, at Funny stories (now “Not today.”): “That makes me smile, so not today.”
+- The morning, under what I take: “I tap what I take.”
+- Rachel’s morning, under the question: “I tap the floor, or the door.”
+- The morning in shul: “In shul everyone sits low. There’s no curtain on the ark.”
+- Kinot, under the page: “I turn the pages slowly.”
+- Midday, before “How long do I sit low?”: At home again, still on the floor. / I’m still on the floor. The chair is where I left it last night.
+- Midday, under the question: “I tap the clock, or the chair.”
+- Midday, before “From now on I may sit on it.”: “I stand the chair up again.”

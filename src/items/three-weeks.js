@@ -277,10 +277,10 @@ function threeWeeks(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who=
  if(o.jersey){/* the jersey hangs on the cupboard door: on me today, or back into the cupboard until after Tisha B'Av */
   q=await scene(540,{W:800,H:800,box:[150,150,650,640],bg:'#e9dcc2',say:'Shabbat morning. I may wear my new jersey today, or keep it for after Tisha B’Av.',
    back:()=>tw_bed('')+me('bed',330,770,shabMe()),
-   things:()=>[{k:'jersey',x:550,y:312,w:150,h:236,art:pic('tw_jersey',548,294,156,254),name:'My new jersey'}],
-   places:()=>({me:[240,340,180,430,'Wear it today'],cup:[700,220,100,360,'The cupboard']}),
+   things:()=>[{k:'jersey',x:648,y:312,w:150,h:236,art:pic('tw_jersey',646,294,156,254),name:'My new jersey'}],
+   places:()=>({me:[240,340,180,430,'Wear it today'],cup:[680,150,120,160,'The cupboard']}),
    drop:(k,p,ui)=>{ui.done(p);return true}});if(gone())return;o.wore=q==='me'?1:0;
-  if(o.wore){cap('');await sayIt('ytSheh');if(gone())return;A.cloth();await byHand({W:800,H:800,box:[90,150,710,640],bg:'#e9dcc2',say:'I wear it to shul.',back:()=>tw_bed('')+me('bed',330,770,shabMe())+tw_piece('tw_jersey',[0,62,185,239],330,Math.round(770-204*JH),(W?112:122)*JH),start:ui=>ui.wait(1800).then(()=>ui.done(1))});if(gone())return}else A.door()}
+  if(o.wore){cap('');await sayIt('ytSheh');if(gone())return;A.cloth();await byHand({W:800,H:800,box:[90,150,710,640],bg:'#e9dcc2',say:'',back:()=>tw_bed('')+me('bed',330,770,shabMe())+tw_piece('tw_jersey',[0,62,185,239],330,Math.round(770-204*JH),(W?112:122)*JH),start:ui=>ui.wait(1800).then(()=>ui.done(1))});if(gone())return}else A.door()}
 
  /* ================= 10. The afternoon before Rosh Chodesh Av: no laundry or freshly washed clothes from then (8:19); stock up before (8:18).
     The clock on the wall goes round as I do things, and the day ends at 17:45. A load of washing runs by itself for an hour ================= */
@@ -429,7 +429,7 @@ function threeWeeks(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who=
   drop:(k,p,ui)=>{if(p==='bowl')return no(ui,'The cup of Havdalah is drunk. With no child here, that’s me.');ui.done(1);return true}});if(gone())return;
  A.glug();A.good(4);
  await scene(null,{W:800,H:800,box:[90,150,710,650],bg:'#3a3f63',say:'I hang my Shabbat clothes away. Until after Tisha B’Av, Ashkenazim don’t wear festive clothes.',back:()=>HUSH+tw_bed('_n')+me('bed',330,770),
-  things:()=>[thing('shab',520,560,170,190,`<g transform="translate(520 470) scale(.8)">${W?'<g '+L+'><path d="M-34 -96q34 22 68 0l30 24-18 46-14 -8 v40l56 104h-176l56 -104v-40l-14 8-18 -46z" fill="#7a3048"/></g>':tw_shirt(0,0,.95,'#f4eedd',0)}</g>`,'My Shabbat clothes')],
+  things:()=>[/* on my bed */thing('shab',540,612,170,190,`<g transform="translate(540 524) scale(.72)">${W?'<g '+L+'><path d="M-34 -96q34 22 68 0l30 24-18 46-14 -8 v40l56 104h-176l56 -104v-40l-14 8-18 -46z" fill="#7a3048"/></g>':tw_shirt(0,0,.95,'#f4eedd',0)}</g>`,'My Shabbat clothes')],
   places:()=>({cup:[690,190,110,380,'The cupboard']}),drop:(k,p,ui)=>{A.door();ui.done(1);return true}});if(gone())return;
 
  /* ======== what happened ======== */

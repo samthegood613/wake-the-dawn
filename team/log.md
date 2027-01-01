@@ -2083,3 +2083,9 @@ Peninei Halacha settles three things the helper had asked. Whatever is new, and 
 Changed: "barbecue" is "braai". At the braai I say Ha'adamah on the mealie and then Shehakol on the meat.
 The eruv and the Torah school now use what was really given on payday.
 For Painter: queue section 20, h, with an armchair and its cushion, a braai and its grid, Rachel in a red coat, and a blue bicycle with and without Daniel.
+
+## 1 January · Helper · The read-through, from the Omer to Yom Kippur
+Done: the Omer, Shavuot, the Three Weeks, Tisha B'Av, Elul with the Ten Days, Rosh Hashanah and Yom Kippur. Every line read, and every picture of the tests looked at. What came out is in `team/archive/`, with where it stood. No halachah, source or ruling has changed.
+Put right in the pictures: on Tisha B'Av, and in the break on Yom Kippur, people stood in leather shoes, and now they're canvas (`tools/prep_canvas.py`). At Yizkor the others are seen to go and to come back. Josh's father stands by the fire on Lag BaOmer. The two of us are on the steps at dawn on Shavuot. I'm seen in shul with my tefillin on at Mincha on Tisha B'Av. My friend is seen greeting me there. The jersey and the Shabbat clothes of the Three Weeks no longer hang in the air.
+Changed: on Lag BaOmer the button said that I shake his father's hand, also when I was Rachel. Now I tap him, and say "Shalom aleichem". In Yom Kippur it says Musaf and Mincha, as in the other chapters.
+Left: Minchah is still spelt so in Chol Hamoed and in the page of words. At the simanim the longest words cover the guests' faces on a small phone.

@@ -30,6 +30,18 @@ A robot played every chapter and counted what the player's hand did (`tests/coun
 | The supermarket | 21 | 20 | 8 | 42% |  |
 | My own shopping | 25 | 26 | 1 | 48% |  |
 
+The read-through of 1 January 2027, for the chapters from the Omer to Yom Kippur. Lines came out and pictures were put right, so the hands did much the same as before. Counted at m,390,780, and the Omer with the evening missed.
+
+| Chapter | Before: things, choices, go on | Share | After: things, choices, go on | Share |
+|---|---|---|---|---|
+| The Omer | 111, 16, 41 | 66% | 111, 16, 41 | 66% |
+| The night of Shavuot | 132, 12, 37 | 72% | 132, 12, 37 | 72% |
+| The Three Weeks | 98, 8, 38 | 68% | 98, 8, 38 | 68% |
+| Tisha B’Av | 83, 11, 9 | 80% | 83, 11, 9 | 80% |
+| Elul and the Ten Days | 144, 13, 37 | 74% | 144, 13, 37 | 74% |
+| Rosh Hashanah | 66, 11, 23 | 66% | 66, 11, 23 | 66% |
+| Yom Kippur | 80, 8, 39 | 62% | 80, 8, 39 | 62% |
+
 He's right. In most chapters fewer than three taps in ten touch anything in the picture.
 
 ## The rule

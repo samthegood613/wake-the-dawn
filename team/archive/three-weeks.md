@@ -162,3 +162,7 @@ The chapter is now played with the hand. These words stood in it before, in this
 - A good week. I change out of my Shabbat clothes.
 - From now until after Tisha B’Av, Ashkenazim don’t wear festive clothes. The fast is this week.
 - I dropped a clean one before I wore it.
+
+
+## Taken out in the read-through, 1 January 2027
+- Shabbat morning, when I’ve put on the new jersey: “I wear it to shul.”

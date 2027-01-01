@@ -13,3 +13,7 @@ A second round, on the same day:
 
 - **The night meal.** I ate alone at my kitchen table, with a whole apple on it. Honey, before Kiddush: “The honey is for the challah and the apple, after Kiddush.” After the simanim: “Hamotzi covers the soup and the chicken, because they are the meal.” “Today I add Ya’aleh veYavo, for Rosh Hashanah.” Now my friends are round the table, and the shared meal (`meal.js`) says its own lines.
 - **Tashlich.** At the pond in the park, with the verses in a panel. “First the verses, by the water.” “I said Tashlich by the pond.” Now it’s at the sea, and the verses are in my machzor, a page at a time.
+
+
+## Taken out in the read-through, 1 January 2027
+- Tashlich, over the open machzor: “I say it slowly.”

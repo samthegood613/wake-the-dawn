@@ -80,3 +80,19 @@ Sam asked for doing in place of reading and choosing. These lines stood in `src/
 - It’s evening again. Do I say the bracha tonight?
 - My cousin Tal rings from Haifa. It’s Yom HaZikaron, the day for Israel’s fallen soldiers and victims of terror.
 - Stand still with her
+
+
+## Taken out in the read-through, 1 January 2027
+- Yom HaShoah, at the memorial, under “Someone begins to read names.”: “I can look at the flames and listen, or look at who’s around me.”
+- Yom HaShoah, under “Some of the names have the same surname, one after another.”: “A family.”
+- Yom HaShoah, under what my friend tells me afterwards: “They were at the other one. I ask, and I hear a little about it.”
+- The same place, the button (now “Go on”): “The days go on”
+- Lag BaOmer, when I told Josh it was no problem, before “The boxes are still in my hall.”: “Josh is laughing with somebody.”
+- Lag BaOmer, after “You were the only one who asked.”: “Asking was my part of these weeks.”
+- Lag BaOmer, two buttons (now I tap his father, who is standing there, and say “Shalom aleichem”): Go over and meet his father / Shake his father’s hand
+- Lag BaOmer, after I say sorry to Josh: “On the day the students stopped dying, we’ve put it right between us.”
+- Lag BaOmer, after I tell Josh the truth: “These weeks ask us to treat one another with respect. Telling him the truth was mine.”
+- The last night, after “Forty-nine days.”: “These are mine.”
+- The last night, under the name of each day I tap (it stays under the title): “Tap a shining day to go back and choose differently.”
+- Yom HaShoah, at the memorial, when I look at the people round me: “The boy in front of me is holding his grandfather’s hand.” (nobody in the picture is)
+- Lag BaOmer, before “Josh’s father has come too.”: “Josh lifts his hand and smiles.” (he doesn’t, in the picture)

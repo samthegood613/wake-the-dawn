@@ -77,3 +77,10 @@ Rachel's Tuesday and her errands. Most of the year's chapters as Daniel. The res
 |---|---|---|
 | The Chanukah puppet show (#136), from the fifth night | Daniel | Fine. I chose to wait, and it gave the reason and went on. Small: it is offered as "this afternoon" while the clock at the top says 19:00 |
 | The bookcase in shul (#142), on a visit to shul | Daniel | Fine. I took Tehillim down, put it on the wrong shelf, was told why, and put it back |
+| The Omer | Daniel and Rachel | Read line by line, and every picture looked at. Thirteen sentimental or guiding lines out. Josh’s father now stands by the fire, and I tap him |
+| The night of Shavuot | Daniel and Rachel | Read and looked at. Four lines out. At dawn the two of us are seen on the steps |
+| The Three Weeks | Daniel and Rachel | Read and looked at. The new jersey and the Shabbat clothes hung in the air: one is on the cupboard now, the other on the bed |
+| Tisha B’Av | Daniel and Rachel | Read and looked at. I stood in leather shoes in five places, and now they are canvas. My friend is seen greeting me. I am seen in shul with my tefillin |
+| Elul, my mezuzot checked and the Ten Days | Daniel and Rachel | Read and looked at. One of the three friends at the door was called Josh and looked like another man. Now he’s Josh. Five lines out |
+| Rosh Hashanah | Daniel and Rachel | Read and looked at. One line out. Small: the long words over the pumpkin cover the guests’ faces for a moment |
+| Yom Kippur | Daniel and Rachel | Read and looked at. In the break, I and the older person with no seat wore leather. At Yizkor the others are seen to go and to come back. It’s Musaf and Mincha now, as in every other chapter |

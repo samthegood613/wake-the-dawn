@@ -13,7 +13,7 @@
 YEAR.kip={n:'Yom Kippur',s:'From saying sorry to the last shofar',b:'Shulchan Aruch',src:'Orach Chaim 604 to 624',c:'#59636f',p:[
  {h:'The Day of Atonement',qt:[['ומה הם הדברים האסורים בו מלאכה אכילה ושתיה רחיצה סיכה נעילת הסנדל …','“And what is forbidden on it? Work, eating and drinking, washing, anointing, wearing shoes …”','Orach Chaim 611:1']],t:['We keep Yom Kippur like Shabbat, and we fast from sunset to nightfall. Someone who is ill asks a Rabbi and a doctor, and eats if they say so.','We don’t eat or drink, wash, use creams, or wear leather shoes.']},
  {h:'The day before',t:['It’s a mitzvah to eat, and we give tzedakah.'],qt:[['עבירות שבין אדם לחבירו אין יום הכפורים מכפר עד שיפייסנו','“For wrongs between one person and another, Yom Kippur does not atone until he has made peace with the other.”','Orach Chaim 606:1']]},
- {h:'Five services',t:['Ma’ariv with Kol Nidrei, then Shacharit, Mussaf, Minchah and Ne’ilah.','Ne’ilah means the closing of the gates. We say it as the sun sets, and it ends with one blast of the shofar.']}],go:kippur};
+ {h:'Five services',t:['Ma’ariv with Kol Nidrei, then Shacharit, Musaf, Mincha and Ne’ilah.','Ne’ilah means the closing of the gates. We say it as the sun sets, and it ends with one blast of the shofar.']}],go:kippur};
 THUMB.kip=()=>`<img src="${IMG.ark}" alt="" style="object-position:50% 34%">`;
 {const m=MONTHS.find(q=>q[0]==='Tishrei')[2];m.splice(m.indexOf('Yom Kippur and Sukkot'),1,'kip','suk')}
 const KIPB=[B1,K1,['לְהַדְלִיק נֵר שֶׁל יוֹם הַכִּפּוּרִים','lehadlik ner shel yom hakippurim','to light the candle of Yom Kippur.']],
@@ -62,7 +62,7 @@ await handsOn({W:900,H:1342,box:[40,330,820,880],bg:'#d9b98c',say:'I lay the tab
   await handsOn({W:800,H:1000,box:[10,20,780,970],bg:'#e9dcc4',say:'There are a few minutes before sunset.',sub:'The fast begins a little early, before the sun is down.',back:()=>kp_hall(S.t,on1,lit),
    things:()=>[{k:'glass',x:40,y:452,w:120,h:136,name:drank?'The empty glass':'A last glass of water',art:bd_sh(100,578,44)+pic(drank?'gl0':'gl1',-65,402,330,201),tap:ui=>{if(drank)return ui.say('I’ve had my last drink until tomorrow night.');drank=1;sipIt();tick1();ui.say('My last drink until tomorrow night.');ui.draw()}},
     ...(coin?[]:[{k:'coin',x:176,y:526,w:76,h:62,name:'A coin',art:`${bd_sh(214,576,26)}<ellipse cx="214" cy="564" rx="28" ry="14" fill="#e3c25a" ${BDL}/><ellipse cx="214" cy="561" rx="18" ry="8" fill="none" stroke="#a88420" stroke-width="3"/>`}]),
-    {k:'match',x:640,y:474,w:124,h:116,name:'The matches',art:prop7('hv_match',702,578,104),tap:ui=>{match=1;A.noise(3000,.35,.06,0,.8);ui.say('The match is lit.');ui.draw()}},
+    {k:'match',x:640,y:474,w:124,h:116,name:'The matches',art:prop7('hv_match',702,578,104),tap:ui=>{match=1;A.noise(3000,.35,.06,0,.8);ui.say('');ui.draw()}},
     {k:'cands',x:410,y:340,w:210,h:246,name:'The candles',art:prop7(lit?'sh_candles1':'sh_candles0',514,580,178)+(match&&!lit?`<path d="M640 470l34 62" stroke="#c9a06a" stroke-width="8" stroke-linecap="round"/>${pic('flame',622,418,28,60)}`:''),tap:ui=>{if(on1!=='slip'){helped('kip');return ui.say('First my shoes. When I light and say the brachot, Yom Kippur begins for me.','Peninei Halacha, Yamim Nora’im 7:9',1)}if(!match)return ui.say('I need a match.');lit=1;A.noise(3000,.35,.06,0,.8);ui.say('');ui.busy=1;ui.draw();setTimeout(()=>ui.done(),1700)}},
     ...(on1==='slip'?[]:[{k:'lea',x:90,y:800,w:170,h:170,name:'My leather shoes',art:bd_sh(175,956,74)+pic('o_shoes',104,800,142,162)},{k:'slip',x:560,y:810,w:180,h:150,name:'My cloth slippers',art:kp_slip(650,950)}])],
    places:k=>k==='coin'?{box:[250,410,150,180,'The tzedakah box']}:k==='lea'||k==='slip'?{mat:[280,790,250,190,'The mat, where I put them on']}:{},
@@ -70,7 +70,7 @@ await handsOn({W:900,H:1342,box:[40,330,820,880],bg:'#d9b98c',say:'I lay the tab
     if(k==='lea'){helped('kip');ui.say('On Yom Kippur we don’t wear leather shoes.','',1);return false}on1='slip';A.cloth();tick1();ui.say('Cloth, with no leather in them.');return true}})}
  if(gone())return;
  S.t=1090;box7(800,1000,kp_hall(1085,'slip',1)+prop7('sh_candles1',514,580,178),[330,300,370,290]);$('#clk').textContent=clock();await machzor('I say the bracha on the candles.',...wordsOf(KIPB),'','Say it');if(gone())return;if(w){await machzor('And straight after it, Shehecheyanu.',...wordsOf(SHH),'','Say it');if(gone())return}
- cap('Yom Kippur has begun. I walk to shul.','');await wait(1500);if(gone())return;
+ cap('Yom Kippur has begun.','');await wait(1500);if(gone())return;
  await fade(1105,()=>shul5(.12));if(gone())return;
  await stand5('Kol Nidrei.');if(gone())return;
  for(let i=0;i<3;i++){cap(['The chazan sings Kol Nidrei.','Again, a little louder.','And a third time.'][i],'Peninei Halacha, Yamim Nora’im 7:10');[0,.5,1,1.6].forEach((t,j)=>{const f=[196,233,220,175][j];A.tone(f,.7,.05+i*.03,t,'triangle')});await wait(2700);if(gone())return}
@@ -80,27 +80,27 @@ await handsOn({W:900,H:1342,box:[40,330,820,880],bg:'#d9b98c',say:'I lay the tab
  /* I turn their pages to mine, or hold my own between us */
  {let pg=36,near=0;q=await handsOn({W:800,H:700,box:[10,10,780,690],bg:'#8a5c38',say:`The ${w?'woman':'man'} beside me has lost the place. I’m on page 42.`,back:()=>`<path d="M-2000 -2000H3000V3000H-2000z" fill="#9a6a3e"/>${[90,250,410,570].map(y=>`<path d="M-2000 ${y}H3000" stroke="#7a4f2c" stroke-width="4"/>`).join('')}`+kp_book(near?400:590,350,42,near?1.15:.95,1)+(near?'':kp_book(210,350,pg,.95,0)),
    things:()=>near?[]:[...(pg<42?[{k:'turn',x:20,y:380,w:150,h:130,name:`Turn ${w?'her':'his'} page`,tap:ui=>{pg+=2;A.page();ui.say(pg<42?'Page '+pg+'.':'');ui.draw();if(pg===42){ui.busy=1;setTimeout(()=>ui.done('show'),700)}}}]:[]),{k:'mine',x:410,y:210,w:360,h:280,name:'My own machzor, to hold between us',tap:ui=>{near=1;A.cloth();ui.say('');ui.draw();ui.busy=1;setTimeout(()=>ui.done('share'),1200)}}]})}if(gone())return;
- shul5(.12,1);await okay(q==='show'?`“Thank you,” ${she} whispers.`:`${she[0].toUpperCase()+she.slice(1)} moves closer, and we follow together.`,'','Stay for Ma’ariv');if(gone())return;
+ shul5(.12,1);await okay(q==='show'?`“Thank you,” ${she} whispers.`:'','','Stay for Ma’ariv');if(gone())return;
  await fade(630,()=>shul5(0,1));if(gone())return;
  await stand5('In the morning we’re back. In every Amidah we say vidui, the confession.','I stand for it.');if(gone())return;
  {let n=0;await handsOn({W:800,H:820,box:[14,14,772,800],bg:'#4a3322',say:'I say it quietly, leaning forward, and tap my chest at each word.','sub':'Mishnah Berurah 607:10, 11',back:()=>`<path d="M30 22h740v784h-740z" fill="#00000044"/><path d="M20 12h740v784h-740z" fill="#59636f" ${BDL}/><path d="M34 26h712v756h-712z" fill="#fffaf0"/>${VID.slice(0,n).map(([h,e],i)=>kp_vid(h,e,i,1)).join('')}`,
    things:()=>VID.slice(n).map(([h,e],i)=>({k:'v'+(n+i),x:44,y:34+(n+i)*123,w:692,h:121,dot:0,name:e,art:kp_vid(h,e,n+i,0),tap:ui=>{if(i)return ui.say('From the top of the page.');const c=VID[n][2];for(let j=0;j<c;j++){A.noise(140,.16,.3,j*.42,.8,'lowpass',120);A.tone(88,.16,.1,j*.42)}ui.busy=1;n++;ui.say('');ui.draw();setTimeout(()=>{ui.busy=0;if(n===VID.length)ui.done()},c*420)}}))})}if(gone())return;
  shul5(0,1);
  await yizkor('kip',fade,gone,()=>shul5(0));if(gone())return;
- /* the bow in Mussaf: 7:14, at Aleinu and three more times, with something between my face and the floor */
+ /* the bow in Musaf: 7:14, at Aleinu and three more times, with something between my face and the floor */
  {let at=0;await fade(720,()=>{});if(gone())return;
-  q=await handsOn({W:800,H:900,box:[10,10,780,880],bg:'#b98957',say:'In Mussaf, when we say Aleinu, we bow to the ground. I put something between my face and the floor.',sub:'Peninei Halacha, Yamim Nora’im 7:14',back:()=>at<2?kp_floor()+(at?kp_cloth(400,640,1):''):kp_down(),
+  q=await handsOn({W:800,H:900,box:[10,10,780,880],bg:'#b98957',say:'In Musaf, when we say Aleinu, we bow to the ground. I put something between my face and the floor.',sub:'Peninei Halacha, Yamim Nora’im 7:14',back:()=>at<2?kp_floor()+(at?kp_cloth(400,640,1):''):kp_down(),
    things:()=>at===0?[{k:'cloth',x:480,y:120,w:200,h:130,name:'A folded cloth',art:kp_cloth(580,236,0)}]:at===1?[{k:'cloth',x:190,y:520,w:420,h:200,name:'The cloth on the floor, to bow down on',art:'',tap:ui=>{at=2;A.cloth();ui.say('');ui.draw()}}]:[{k:'up',x:60,y:60,w:680,h:780,name:'Get up again',tap:ui=>{A.cloth();ui.done('bow')}}],
    places:()=>at?{}:{floor:[150,470,500,280,'The floor in front of me']},drop:(k,p,ui)=>{at=1;ui.say('And I go down on my knees.');return true},bar:()=>at<2?['I stay standing',ui=>ui.done('stand')]:null});if(gone())return;
-  shul5(0,1);await okay(q==='bow'?'I get up. We do this three more times, when the chazan tells of the Kohen Gadol’s service in the Temple.':'I stay standing. The shul bows four times in Mussaf.','','Go on');if(gone())return}
+  shul5(0,1);await okay(q==='bow'?'We do this three more times, when the chazan tells of the Kohen Gadol’s service in the Temple.':'The shul bows four times in Musaf.','','Go on');if(gone())return}
  /* the break: I sit, step outside, or give my seat away, as I like */
  {let sat=0,gave=0,out=0;const old=w?'kw0':'km1',me3=w?'kw3':'km0';
   for(;;){if(!out){await fade(Math.min(930,S.t+15),()=>{});if(gone())return;
-    q=await handsOn({W:800,H:920,box:[30,160,760,750],bg:'#b98957',say:gave?'':sat?'':'Mussaf is over, and there’s a break before Mincha.',back:()=>yz_room()+yz_door()+(gave?kp_sit(old+'s',w):sat?kp_sit(me3+'s',w):''),
+    q=await handsOn({W:800,H:920,box:[30,160,760,750],bg:'#b98957',say:gave?'':sat?'':'Musaf is over, and there’s a break before Mincha.',back:()=>yz_room()+yz_door()+(gave?kp_sit(old+'s',w):sat?kp_sit(me3+'s',w):''),
      things:()=>[{k:'door',x:40,y:170,w:220,h:490,name:'The side door, for some air',tap:ui=>ui.done('door')},
-      ...(gave?[]:[{k:'seat',x:470,y:sat?550:600,w:270,h:sat?290:240,name:sat?'Me, sitting. I can stand up':'My seat',art:'',tap:ui=>{sat=1-sat;A.cloth();ui.say(sat?'I sit for a while.':'');ui.draw()}},{k:'old',x:276,y:420,w:150,h:410,name:w?'An older woman with no seat':'An older man with no seat',art:kp_by(old+'l',352,810,380,!w),tap:ui=>{gave=1;sat=0;A.cloth();ui.say(w?'“Please, have my seat.” She sits down.':'“Please, have my seat.” He sits down.');ui.draw()}}])],
-     front:()=>yz_pew()+(sat?'':stand7(shabMe(),300+(gave?40:-130),890,360)),bar:()=>['Mincha is starting',ui=>ui.done('go')]});if(gone())return;if(q==='go')break;out=1;A.door()}
-   await fade(Math.min(960,S.t+20),()=>view('out',600,stand7(shabMe()+'_yk',520,770,290)+TP('door',515,350,172,236,'The doors of the shul')));if(gone())return;await pickOne('I stand outside for a while.','',[]);if(gone())return;A.door();out=0}}
+      ...(gave?[]:[{k:'seat',x:470,y:sat?550:600,w:270,h:sat?290:240,name:sat?'Me, sitting. I can stand up':'My seat',art:'',tap:ui=>{sat=1-sat;A.cloth();ui.say('');ui.draw()}},{k:'old',x:276,y:420,w:150,h:410,name:w?'An older woman with no seat':'An older man with no seat',art:kp_by(old+'l',352,810,380,!w),tap:ui=>{gave=1;sat=0;A.cloth();ui.say('“Please, have my seat.”');ui.draw()}}])],
+     front:()=>yz_pew()+(sat?'':stand7(shabMe()+'_yk',300+(gave?40:-130),890,tallAt('kip_side',shabMe(),300,890,1))),bar:()=>['Mincha is starting',ui=>ui.done('go')]});if(gone())return;if(q==='go')break;out=1;A.door()}
+   await fade(Math.min(960,S.t+20),()=>view('out',600,stand7(shabMe()+'_yk',520,770,290)+TP('door',515,350,172,236,'The doors of the shul')));if(gone())return;await pickOne('','',[]);if(gone())return;A.door();out=0}}
  await fade(990,()=>shul5(.06));if(gone())return;
  {let n=0;/* Yonah 1:1-3, 1:12, 2:1-2, 3:1-3 */await handsOn({W:800,H:860,box:[10,10,780,840],bg:'#2f4f6a',say:'It’s late afternoon, and we read the book of Yonah. Hashem sends him to the city of Nineveh.',sub:'Where does he go?',back:()=>kp_yonah(n),
    things:()=>[{k:'city',x:20,y:130,w:330,h:330,name:'The road to Nineveh',art:'',tap:ui=>{if(n<3)return ui.say(n?'Not yet.':'That’s where he was sent, and he didn’t go.',n?'':'Yonah 1:3');n=4;A.step();ui.say('Hashem sends him again, and this time he goes.','Yonah 3:1 to 3');ui.draw();ui.busy=1;setTimeout(()=>ui.done(),2600)}},
@@ -108,7 +108,7 @@ await handsOn({W:900,H:1342,box:[40,330,820,880],bg:'#d9b98c',say:'I lay the tab
  await machzor('They changed what they did.','וַיַּרְא הָאֱלֹהִים אֶת מַעֲשֵׂיהֶם כִּי שָׁבוּ מִדַּרְכָּם הָרָעָה','God saw what they did, how they were turning back from their evil ways.','Yonah 3:10','Close the book');if(gone())return;
  await fade(1095,()=>shul5(.2));if(gone())return;
  /* the ark stays open all through Ne'ilah: 7:17 */
- await ark5('The windows are getting dark. This is Ne’ilah, the closing of the gates.');if(gone())return;await stand5('The ark stays open to the end, and we stand.','Peninei Halacha, Yamim Nora’im 7:17');if(gone())return;
+ await ark5('This is Ne’ilah, the closing of the gates.');if(gone())return;await stand5('The ark stays open to the end, and we stand.','Peninei Halacha, Yamim Nora’im 7:17');if(gone())return;
  await machzor('At the very end we say the Shema, once.','שְׁמַע יִשְׂרָאֵל ה׳ אֱלֹהֵינוּ ה׳ אֶחָד','Hear, Israel: Hashem is our God, Hashem is One.','','Say it');if(gone())return;
  await saying('Baruch shem, three times, aloud.','בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד','baruch shem kevod malchuto le’olam va’ed',3,gone);if(gone())return;
  await saying('And seven times, everyone together.','ה׳ הוּא הָאֱלֹהִים','Hashem hu ha’Elohim',7,gone);if(gone())return;
@@ -162,10 +162,11 @@ async function yizkor(k,to,gone,back){const w=S.who,st=w==='m'?[['km1l',520],['k
   man=(n,x,y,h,f)=>`<ellipse cx="${x}" cy="${y}" rx="${h*.17}" ry="${h*.024}" fill="#2a1408" opacity=".3"/>${figW(yk(n),x,y,h,f)}`,
   /* beside the last row: the side door, my empty place with my siddur on it, and the people who stay */
   /* Painter's side aisle, for the men. The women's section is drawn until it's painted */
-  sideM=()=>{view('yz_side',560,(k==='kip'?pic('yz_sh',328,1184,56,38):'')+thing7('door','The side door',724,410,290,930,dot7(872,800))+man(go[0],690,1170,tallAt('yz_side',go[0],690,1170,1),1)+man(go[1],880,1290,tallAt('yz_side',go[1],880,1290,1),1)+man(shabMe(),500,1440,tallAt('yz_side',shabMe(),500,1440,1)));lookAt(560,1040,880)},
-  inside=()=>w==='m'?sideM():box7(800,920,yz_room()
+  sideM=(g,f=1)=>{view('yz_side',560,(k==='kip'?pic('yz_sh',328,1184,56,38):'')+thing7('door','The side door',724,410,290,930,dot7(872,800))+(g?man(go[0],690,1170,tallAt('yz_side',go[0],690,1170,1),f)+man(go[1],880,1290,tallAt('yz_side',go[1],880,1290,1),f):'')+man(shabMe(),500,1440,tallAt('yz_side',shabMe(),500,1440,1)));lookAt(560,1040,880)},
+  /* g: the two who go out are there. f: 1 on their way out, 0 coming back */
+  inside=(g=1,f=1)=>w==='m'?sideM(g,f):box7(800,920,yz_room()
    +thing7('door','The side door',74,326,154,334,`<g transform="translate(150 654) scale(.69) translate(-150 -654)">${yz_door()}</g>${dot7(150,430)}`)
-   +man(go[0],130,730,tallAt('kip_side',go[0],130,730),1)+man(go[1],262,790,tallAt('kip_side',go[1],262,790),1)
+   +(g?man(go[0],130,730,tallAt('kip_side',go[0],130,730),f)+man(go[1],262,790,tallAt('kip_side',go[1],262,790),f):'')
    +/* a chag, so nobody has tefillin on */st.map(([n,x])=>{const h=tallAt('kip_side',n,x,770),W1=h*META[n][0]/META[n][1];return pic(w==='m'?n+'_x':n,x-W1/2,770-h,W1,h)}).join('')
    +yz_pew()
    +man(shabMe(),372,890,tallAt('kip_side',shabMe(),372,890)),[30,160,760,750]),
@@ -174,12 +175,12 @@ async function yizkor(k,to,gone,back){const w=S.who,st=w==='m'?[['km1l',520],['k
  await okay('The custom is that those whose parents are both living go out, and the others stay.','That way nobody stands silent while the others say it.');if(gone())return;
  await to(S.t,put2);if(gone())return;
  const q=await tap7(k,'People are on their way out. I can go with them, or stay.','I tap the door, or my seat.',['door','seat'],{});if(gone())return;
- if(q==='seat'){await to(S.t,()=>{inside();$('#shul .tp')?.remove()});if(gone())return;await okay('I stay in my place. The shul is quiet.','Each person says it to themselves, with the names of the people they remember.','Open my siddur');if(gone())return;
+ if(q==='seat'){await to(S.t,()=>{inside(0);$('#shul .tp')?.remove()});if(gone())return;await okay('Each person says it to themselves, with the names of the people they remember.','','Open my siddur');if(gone())return;
   await pages7('#4a3a6a',YIZ,'Close the siddur');if(gone())return;
-  await okay('The others come back in.','Yizkor is said on Yom Kippur, Shemini Atzeret, the last day of Pesach and the second day of Shavuot.');if(gone())return;await to(S.t,back);return}
+  await to(S.t,()=>{inside(1,0);$('#shul .tp')?.remove()});if(gone())return;await okay('Yizkor is said on Yom Kippur, Shemini Atzeret, the last day of Pesach and the second day of Shavuot.');if(gone())return;await to(S.t,back);return}
  A.door();
  await to(S.t,()=>{view('out',600,man(go[0],388,752,tallAt('out',go[0],388,752))+man(go[1],805,748,tallAt('out',go[1],805,748),1)+man(shabMe(),520,770,tallAt('out',shabMe(),520,770))+`<g transform="matrix(1 0 0 -1 0 ${2*META.out[1]-1})" pointer-events="none">${pic('out',0,0,...META.out)}</g>`+TP('door',515,350,172,236,'The doors of the shul'))});if(gone())return;
- await pickOne('We wait outside for a few minutes. Then somebody opens the door for us.','Yizkor is said on Yom Kippur, Shemini Atzeret, the last day of Pesach and the second day of Shavuot.',[]);if(gone())return;A.door();
+ await pickOne('We wait outside for a few minutes.','Yizkor is said on Yom Kippur, Shemini Atzeret, the last day of Pesach and the second day of Shavuot.',[]);if(gone())return;A.door();
  await to(S.t,back)}
 /* The other two days come at the end of their own chapters: the second day of Shavuot, after Megillat Ruth (Sam's book 5.13), and the last day of Pesach */
 async function yizkorDay(k,c,s,gone){const to=async(t,fn)=>{$('#fade').style.opacity=1;await wait(rewinding()?0:600);if(gone())return;S.t=t;S.L=S.Ls=1;S.full=1;$('#panel').innerHTML='';cap('');fn();$('#clk').textContent=clock();$('#fade').style.opacity=0;await wait(rewinding()?0:250)};
@@ -219,7 +220,7 @@ const kp_room=()=>`<path d="M-2000 -2000H3000V40H-2000z" fill="#ecdfc8"/><path d
  kp_down=()=>`<path d="M-2000 -2000H3000V3000H-2000z" fill="#6b4526"/><path d="M-2000 -2000H3000V3000H-2000z" fill="#f2ecdd"/><g stroke="#d9cfb8" stroke-width="3" opacity=".8">${[...Array(44)].map((_,i)=>`<path d="M-2000 ${-540+i*47}H3000"/>`).join('')}</g><path d="M-2000 220H3000M-2000 250H3000" stroke="#3a5f96" stroke-width="16" opacity=".6"/><path d="M-2000 -2000H3000V3000H-2000z" fill="#1a0f0a" opacity=".3"/><path d="M60 380h680v210h-680z" fill="#fffaf0" ${BDL}/>${bd_he(400,452,'וַאֲנַחְנוּ כּוֹרְעִים',46)}${bd_he(400,508,'וּמִשְׁתַּחֲוִים וּמוֹדִים',46)}${bd_en(400,562,'We kneel, bow down and give thanks.',29,'#5a4632')}`,
  /* someone sitting in my place, from behind */
  /* the men without tefillin, as on every chag: the painting with _x after its name, of the same size */
- kp_by=(k,x,y,h,m)=>{const W=h*META[k][0]/META[k][1];return bd_sh(x,y-4,W*.4)+pic(m?k+'_x':k,x-W/2,y-h,W,h)},
+ kp_by=(k,x,y,h,m)=>{const W=h*META[k][0]/META[k][1];return bd_sh(x,y-4,W*.4)+pic((m?k+'_x':k)+'_yk',x-W/2,y-h,W,h)},
  kp_sit=(k,w)=>w?pic(k,526,544,160,163):pic(k+'_x',506,566,194,138),
  /* the book of Yonah, as a picture in the machzor. n: 0 the harbour, 1 the storm, 2 the fish, 3 back on land, 4 on the road */
  kp_yonah=n=>{const storm=n===1||n===2;return`<path d="M-2000 -2000H3000V480H-2000z" fill="${storm?'#5f6f82':'#f0c890'}"/>${storm?'<g fill="#3f4d60"><ellipse cx="560" cy="110" rx="190" ry="54"/><ellipse cx="400" cy="80" rx="130" ry="44"/><ellipse cx="720" cy="90" rx="130" ry="46"/></g><path d="M600 160l-34 66h34l-24 58" fill="none" stroke="#ffe08a" stroke-width="9" stroke-linejoin="round"/>':'<circle cx="640" cy="150" r="58" fill="#fff0b8"/>'}
