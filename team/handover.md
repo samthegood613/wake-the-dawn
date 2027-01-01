@@ -10,7 +10,7 @@ For any Claude that opens this project fresh. Older versions of this page are in
 | Editor | The second Claude | Leads. Builds, writes the briefs, answers questions, places the pictures |
 | Painter | ChatGPT | Paints everything, from `team/chatgpt-queue.md` |
 | Builder | The Claude on Sam's own account | Finishes what it has begun, then rests: `team/for-builder.md` |
-| Artist | Gemini | Stopped |
+| Artist | Gemini | Nothing before Saturday 2 January, 21:00 Cape Town time. After that, when Painter is out of usage or to finish something that needs a picture or two. Keep a count of what it costs |
 
 **Rules that have cost us time when forgotten**
 1. Never stop for a question. It goes in the pull request, and the work goes on. Sam lost a night to this.

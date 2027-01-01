@@ -36,6 +36,36 @@ Already settled, so there's no need to ask:
 - Each person wears the same clothes all through one event, from the front and from behind.
 - An item is done if its file is already in `originals/`. Look there first, and skip it.
 
+## Start here: the next two passes
+Two passes on 1 January gave about 25 pictures each before the usage ran out. So **plan on 25 pictures a pass**, in this order. Sheets on green hold **eight to twelve things each**, well apart, about the same size: one picture, many props. If a pass ends early, the next one goes on from the same place.
+
+The game is being changed so that the player does things with their own hands. That's why these come first.
+
+**Pass 1**
+1. **Hands.** My two hands from my own eyes: the lulav bound in the right and the etrog in the left, tip down, then tip up. Then six directions are already there. One sheet.
+2. **The kitchen before Pesach,** close views, 1024 by 1536 each: the hob with its bars lifted; the oven open with its trays beside it; the steel sink under the tap. Three pictures, clean and empty, ready for things to be put on them.
+3. **Kashering things,** one sheet: bars wrapped in foil, a roll of foil, a kettle pouring, a blowtorch, a big pot of boiling water, a stone on tongs, a cloth, a spray bottle, a shelf liner.
+4. **Places to search for chametz,** four pictures, 1024 by 1024: a window seat with cushions that lift; a work bag open; a coat on a hook with its pocket turned out; a desk drawer open.
+5. **Chametz and not,** two sheets: bread, pasta, biscuits, beer, cereal, flour, a rusk, half a bagel, crumbs; rice, lentils, tinned corn, matza, eggs, potatoes, a candle, a feather, a wooden spoon, a paper bag.
+6. **The kitchen cupboard,** open, and the same one taped shut. And a small fire in a tin drum in a back yard by morning.
+7. **The hob from above,** one sheet: four rings, a soup pot, a saucepan, a kettle, a ring of blue flames, a tall candle burning, a taper alight.
+8. **Yom Tov and Shabbat food on plates,** one sheet: egg, fish, rice, noodles, roast chicken, chocolate pudding, roll, cheesecake, kugel, salad.
+9. **Tisha B'Av things,** one sheet, as in 6c.
+10. **Elul:** the shore at Sea Point with a few people at the water's edge holding small books; the shul before dawn; and on green a man at the bimah with a shofar, front and side. Three pictures. People, so Sam sees them.
+11. **Tu Bishvat:** one sheet of fruit (peach, plum, mango, watermelon, banana, grapes, dates, olives, apple, figs), each whole. One sheet of the same, bitten once or opened.
+12. **The twins:** one sheet: a pram from the side, two baby seats, a basket, a baby asleep in a blue hat, a baby asleep in a yellow hat, a white cushion, the chair of Eliyahu.
+
+**Pass 2**
+13. **Sheva brachot in a hall:** at least 24 people at long tables, **at least twelve of them men**, all ages, Daniel and Rachel in the middle of the head table with her hair covered, and the table nearest us empty in the middle for my own plate. 1024 by 1536, and the same room wide, 1536 by 1024.
+14. **Three dayanim,** seated at a table, warm and courteous, 50 to 75, dark suits, all different from each other and from everyone in the game: one sheet on green with each one listening, speaking, and smiling. Never the Rabbi, never Ezra, and nobody real.
+15. **The Beth Din's room:** a plain, pleasant room with bookshelves, a long table with its near side empty, a window, water and glasses. No people, no flag, no emblem. 1024 by 1536.
+16. **Leah and Josh, seated,** each from the front and from behind, listening and speaking, in smart clothes. One sheet.
+17. **Kiddush at shul, sponsored:** the long tables with herring, kugel, fruit, cake, grape juice and small cups, nobody there, a small blank card standing at the front. 1024 by 1536.
+18. **The shul, standing, four pictures,** as in the exact brief below.
+19. **The kitchen with five things wrong, and the same put right,** as in 2a.
+20. Lost in the street; the bicycle with a helmet; Korech and the glass basin, as below. Two sheets.
+21. Then go down the list below.
+
 ## The list, in order
 
 **Done and thank you:** Daniel at the candles (#319) is right, and it is in `next` with this brief.
@@ -78,20 +108,20 @@ No writing on anything, no brands.
 - **A wine glass,** 250 by 450, three times: empty, a third full, a sixth full. Never full.
 - **A teaspoon from above,** 120 by 400, twice: clean, and with a tiny red spot.
 
-### 4. Sukkot
+### 4. Sukkot: b, c, e, f and g are done, thank you
 - d. My own two hands, from my own eyes, on green: the bound lulav in the right, the etrog in the left, tip down, then tip up; then the pair pointed forward, right, back, left, up and down.
 - e. In the sukkah at night, from inside: Daniel and Ezra at the table with Leah and Josh, and again Rachel and Noa with Leah and Josh. Two challot, a Kiddush cup, stars between the branches.
 - f. On green: a pile of boards; palm branches and bamboo; a plastic sheet; corrugated iron; an old wooden door; flattened cardboard; a vine on a wall; paper chains; children's drawings on string; hanging fruit; a string of small lights.
 - g. The Judaica shop's Sukkot table: etrogim in boxes, lulavim standing in a bucket, the lady at the counter. 900 by 1350.
 
-### 5. Hoshanot and Simchat Torah
+### 5. Hoshanot and Simchat Torah: received, all of it, thank you. Don't paint these again
 - a. The shul looking down at the bimah, which stands at the front between the ark and the first pews, with clear floor all round it for dancing. The ark behind it, with the two tablets above. Day, 1200 by 1200. Then the same with the ark open and empty.
 - b. On green, from the side and from behind: four men walking, each with a lulav and etrog. Then five men each holding a Torah scroll in a velvet cover upright against the right shoulder, dancing. Then Daniel, Ezra and Ari the same.
 - c. A Torah scroll in red velvet with a silver crown and breastplate; and one open on its rollers, with lines too small to read and no real letters.
 - d. The women's section, looking at the dancing, with Rachel from behind, three women beside her and children at the front, one with a paper flag. 900 by 1350.
 - e. A large tallit held up by four men over a crowd of small children on the bimah. On green.
 
-### 6. Tisha B'Av
+### 6. Tisha B'Av: a and the night of b are received, thank you
 - a. On green, front and back, sitting on the floor with knees up, in weekday clothes and canvas shoes: Daniel, Rachel, Ezra and Noa, each alone. Nobody smiling.
 - b. The shul at night, most lights off, the curtain gone from the ark, people on the floor and on low stools with small lights. Then the same by day.
 - c. On green: a plain plate; a hard-boiled egg; a bowl of lentils; a piece of bread; an apple; a flat cushion; a thin book; a small torch; leather shoes; canvas sneakers; rubber sandals.
