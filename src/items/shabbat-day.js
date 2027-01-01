@@ -86,8 +86,8 @@ const sdUrn=(x,y,k,on)=>`<ellipse cx="${x}" cy="${y-2*k}" rx="${84*k}" ry="${9*k
  sdHv=(k,x,y,o={})=>{let[n,w,h]=sdHvP[k];const s=o.s||1;if(k==='cup'&&o.full)n='hv_cup1';if(k==='candle'&&o.lit){n='hv_candle1';h=161}w*=s;h*=s;
   return(o.rot?'':`<ellipse cx="${x}" cy="${y-2}" rx="${w*.5}" ry="${4.5*s}" fill="#3a2a1a" opacity=".22"/>`)+pic(n,x-w/2,y-h,w,h,o.rot?`transform="rotate(${o.rot} ${x} ${y-h/2})"`:'')};
 
-/* hav: only the Havdalah, for another chapter (three-weeks.js). Call shabbatD({done}) with the lights down, and done is called after Hamavdil */
-function shabbatD(hav){const my=hav?run:++run,gone=()=>my!==run;(async()=>{const o={},W=S.who==='w',pal=W?'Noa':'Ezra',hs=W?'her':'him',newN=W?'Leah':'Ari';let q,c,s;
+/* only: nothing but the Havdalah. true is the address that ends in #havdalah; {done} is another chapter (three-weeks.js), which calls with the lights down and goes on after Hamavdil */
+function shabbatD(only){const my=only&&only.done?run:++run,gone=()=>my!==run;(async()=>{const o={},W=S.who==='w',pal=W?'Noa':'Ezra',hs=W?'her':'him',newN=W?'Leah':'Ari';let q,c,s;
  const next=async fn=>{$('#fade').style.opacity=1;await wait(rewinding()?0:600);if(gone())return;fn();$('#panel').innerHTML='';cap('');$('#fade').style.opacity=0;await wait(rewinding()?0:250)},
   me=(x,y,H,k=shabMe())=>{const [w,h]=META[k];return`<ellipse cx="${x}" cy="${y}" rx="${H*.17}" ry="${H*.024}" fill="#0a0f2a55"/>${pic(k,x-H*w/h/2,y-H,H*w/h,H)}`},
   them=(k,x,y,H)=>{const[w,h]=META[k];return`<ellipse cx="${x}" cy="${y}" rx="${H*.17}" ry="${H*.024}" fill="#0a0f2a55"/>`+pic(k,x-H*w/h/2,y-H,H*w/h,H)},
@@ -109,10 +109,52 @@ function shabbatD(hav){const my=hav?run:++run,gone=()=>my!==run;(async()=>{const
   laid=k=>{easel(1320,880,655,pic(k,0,0,1320,880));Z=[655,570,620];shulFit()},
   palPic=W?'noa1':'ez2';
 
+ let hv=null,hvT=0;const hush=()=>{clearInterval(hvT);if(!hv)return;const a=hv,t=setInterval(()=>{a.volume=Math.max(0,a.volume-.08);if(a.volume<=0||gone()){a.pause();clearInterval(t)}},120)};
+ const havd=async()=>{
+  const q=await kept(()=>new Promise(done=>{const T={cup:'The cup',wine:'The wine',candle:'The Havdalah candle',match:'The matches',stick:'A Shabbat candlestick',clove:'Cloves',cinn:'A cinnamon stick',box:'The spice box',mint:'Mint'},
+   CELL={cup:[134,446],wine:[216,446],candle:[298,446],match:[380,446],stick:[462,446],clove:[160,536],cinn:[250,536],box:[340,536],mint:[430,536]},SP=['clove','cinn','box','mint'],
+   onT=new Set(),st={open:0,full:0,lit:0,n:0,hands:0,sp:'',cur:-1};let busy=0;
+  const spot=k=>({cup:90,wine:190,candle:300,match:405}[k]||505),ready=()=>['cup','wine','candle','match'].every(k=>onT.has(k))&&st.sp,
+   /* the sideboard: my things stand on its top, and its drawer pulls out below. In the drawer the long things lie at a slant */
+   board=()=>mine(`<g id="hush"></g><defs><radialGradient id="hvg"><stop offset="0" stop-color="#ffd27a" stop-opacity=".6"/><stop offset=".45" stop-color="#ffc75e" stop-opacity=".25"/><stop offset="1" stop-color="#ffc75e" stop-opacity="0"/></radialGradient></defs>${pic('hv_board',0,0,600,642.5)}
+     ${st.lit?'<clipPath id="hvc"><rect y="60" width="600" height="600"/></clipPath><circle cx="300" cy="118" r="190" fill="url(#hvg)" clip-path="url(#hvc)"/>':''}
+     ${st.open?pic('hv_drawer',10,335,580,352.8)+Object.entries(CELL).filter(([k])=>!onT.has(k)).map(([k,[x,y]])=>sdHv(k,x,y,{s:Math.min(66/sdHvP[k][2],76/sdHvP[k][1]),rot:{wine:24,candle:-22,stick:18}[k]||.01})+`<text x="${x}" y="${y+15}" text-anchor="middle" font-size="14" font-weight="600" fill="#5a4630" font-family="Inter,sans-serif">${{cup:'Cup',wine:'Wine',candle:'Candle',match:'Matches',stick:'Candlestick',clove:'Cloves',cinn:'Cinnamon',box:'Spice box',mint:'Mint'}[k]}</text>`+TP(k,x-42,y-70,84,88,T[k])).join('')
+      :pic('hv_front',80,350,440,97.2)+(ready()?'':TP('drawer',40,338,520,125,'The Havdalah drawer'))}
+     ${[...onT].map(k=>(k==='candle'?`<ellipse cx="300" cy="266" rx="27" ry="6.500" fill="#c9ced6" stroke="#6b7078" stroke-width="2"/>`:'')+sdHv(k,spot(k),268,{full:st.full,lit:st.lit})+TP(k,spot(k)-48,140,96,140,T[k])).join('')}`,60,596),
+   /* the bracha on the flame: ChatGPT's painting of my hands, from side to side, with the spice I chose on the table beside them */
+   hands=()=>{mine(`<g id="hush"></g><defs><filter id="hvd"><feColorMatrix type="matrix" values=".78 0 0 0 0 0 .64 0 0 0 0 0 .5 0 0 0 0 0 1 0"/></filter></defs>${pic('hv_hands',0,0,600,894.3)}<g filter="url(#hvd)">${sdHv(st.sp,546,582,{s:.8})}</g>`
+     +TP('cup',55,380,130,195,T.cup)+TP('candle',252,150,96,270,T.candle)+TP(st.sp,496,468,100,134,T[st.sp]),108,517);
+    /* the flame's tip and my knuckles stay in sight, between the words above and the buttons below */
+    const far=shulFit;shulFit=()=>{if(vw>vh)return far();const sv=$('#shul svg'),c=$('#cap').getBoundingClientRect(),p=$('#panel').innerHTML?$('#panel').getBoundingClientRect():null,t=c.height&&$('#cap').innerText?c.bottom+6:66,b=p&&p.height?p.top-6:vh-90,z=vw/600;
+     sv.style.cssText=`width:${vw}px;height:${517*z}px;left:0;top:${b-t>=394*z?Math.min((t+b)/2-243*z,b-440*z):b-430*z}px`};shulFit()},
+   draw=()=>{st.hands?hands():board();taps(hit)},
+   next1=()=>!st.open&&!ready()?'My Havdalah things are in the drawer.':!ready()?'Havdalah needs a cup, wine, spices and a flame.':!st.full?'First the cup is filled.':!st.lit?'The candle is lit before I begin.':['The wine comes first, as it does at Kiddush.','After the wine come the spices.','After the spices comes the flame.','Hamavdil comes last, over the cup.'][st.n],
+   bar=()=>{panel('<button class="btn alt" data-hp>What comes next?</button>',0);document.body.className='pan sh';shulFit();on('[data-hp]',()=>{helped('shab');say(next1())})},
+   /* the recording keeps to me: it waits at the next bracha until I tap its thing, and skips ahead if I'm early */
+   sing=n=>{st.cur=n;if(n===0&&!hv&&FILES.v_joffe_havdalah&&!A.mute&&!rewinding()){hv=new Audio(FILES.v_joffe_havdalah);hv.volume=.8;if(A.tr)A.tr.pause();
+      hvT=setInterval(()=>{if(gone()||!hv)return clearInterval(hvT);if(!hv.paused&&st.cur<3&&hv.currentTime>=HAVEND[st.cur]+.4)hv.pause()},150)}
+     if(!hv)return;try{if(hv.currentTime<HAVCUE[n]-.4)hv.currentTime=HAVCUE[n]}catch(e){}hv.play().catch(()=>{})},
+   hit=k=>{if(busy)return;st.hands=0;
+    if(k==='drawer'){st.open=1;A.tick();draw();return say('')}
+    if(!onT.has(k)){if(k==='stick'){draw();return say('One wick is one small flame. Havdalah wants a torch, with at least two wicks. The plaited candle has them.','Peninei Halacha, Shabbat 8:6',1)}
+     if(SP.includes(k)){if(st.sp){draw();return say('One kind is enough.')}st.sp=k}
+     onT.add(k);A.tick();if(ready())st.open=0;draw();return say(SP.includes(k)?'Whatever I choose, the bracha is the same.':k==='candle'?'It’s nearly burnt down. I’ll need a new one before next week.':'')}
+    if(!ready()){draw();return say(next1())}
+    if(k==='wine'&&!st.full){busy=1;cap('');return fillCup('The cup for Havdalah.','I hold the button.','At Havdalah many people fill the cup until it runs over.<small>I keep pouring.</small>',1).then(()=>{if(gone())return;busy=0;st.full=1;draw();bar();say('')})}
+    if(k==='match'&&!st.lit){st.lit=1;A.tick();draw();return say('')}
+    if(!st.full||!st.lit||k==='wine'||k==='match'){draw();return say(next1(),'',!st.full||!st.lit)}
+    if((SP.includes(k)?'sp':k)!==['cup','sp','candle','cup'][st.n]){draw();return say(next1(),'',1)}
+    const n=st.n;busy=1;if(n===2)st.hands=1;draw();cap('');sing(n);
+    /* at the flame I see my hands first, and then the words */
+    const words=()=>{recite('hav'+n,()=>{if(gone())return;document.body.className='pan sh';busy=0;st.n++;if(st.n===4)return done(st.sp);draw();bar();
+     say(n===2?'I curl my fingers towards the flame, and see its light on my nails. I use the light, so that the bracha isn’t for nothing.':'',n===2?'Peninei Halacha, Shabbat 8:6':'')},1);requestAnimationFrame(()=>shulFit&&shulFit())};
+    if(n===2&&!rewinding()){panel('',0);$('#panel').innerHTML='';shulFit();setTimeout(()=>{if(!gone())words()},1800)}else words()};
+  draw();bar();cap('')}));if(gone()){hv&&hv.pause();clearInterval(hvT);return}
+  return q};
+ /* Havdalah by itself (the address ends in #havdalah), to send to somebody who would like to hear the song in its place */
+ if(only){if(!only.done)S.t=1160;easel(600,640,300,'<g id="hush"></g>');q=await havd();if(gone())return;if(only.done){hush();return only.done(q)}A.good(4);await okay('“Shavua tov.” A good week.','','Shavua tov');hush();return onlyHav(1)}
  /* ---- the morning: the urn, if I want it ---- */
  const door=LS.get('shab_door_'+S.who,null)||{left:[],found:[],belt:0},urnOn=!('urn' in door)||!!door.urn,tal=!W&&isMarried('m');
- let noaH=false;
- if(!hav){
  const kitchen=()=>room('kit','',sdUrn(508,474,.4,urnOn)+pic(o.water?'gl0':'gl1',655,424,84,51)+me(606,728,400)+(o.drink?'':TP('urn',462,335,96,145,'The urn'))+(o.water||o.drink?'':TP('glass',662,395,70,85,'A glass of water'))+TP('kettle',738,395,74,85,'The kettle')+TP('fruit',812,395,76,85,'The fruit bowl'),[670,440,470]);
  /* the urn is the kli rishon, the cup filled from it the kli sheni, and the cup filled from that the kli shlishi (10:7). A tea bag goes into the kli shlishi, after the
     water (10:8; Sam, 1 January: "After the water. Use the terminology of kli shlishi"). Instant coffee is cooked already: "some do it straight but my Rabbi said use
@@ -285,57 +327,16 @@ function shabbatD(hav){const my=hav?run:++run,gone=()=>my!==run;(async()=>{const
   const add=()=>{if(gone())return;const i=n,[x,y,d]=P[i],at=k=>`x="${x-d*k/2}" y="${y-d*k/2}" width="${d*k}" height="${d*k}"`;$('#shul #stars').insertAdjacentHTML('beforeend',`<g data-s="${i}" tabindex="0" role="button" aria-label="A star" style="cursor:pointer;outline:none;opacity:0;transition:opacity 1.8s"><circle cx="${x}" cy="${y}" r="62" fill="#0000"/><image href="${IMG['star'+i]}" ${at(.7)}/></g>`);
    const e=$(`#shul [data-s="${i}"]`),hit=()=>{if(e.dataset.got)return;e.dataset.got=1;e.style.transition='opacity .3s';e.style.opacity=1;const m=e.querySelector('image'),k=d/2;m.setAttribute('x',x-k);m.setAttribute('y',y-k);m.setAttribute('width',d);m.setAttribute('height',d);A.tone(880+n*110,.6,.05);n++;$('#panel .und').textContent=['','One.','Two.','Three.'][n];if(n===3){A.good(3);setTimeout(()=>f('ok'),rewinding()?0:900)}else setTimeout(add,rewinding()?0:1100)};
    e.onclick=hit;e.onkeydown=k=>k.key==='Enter'&&hit();setTimeout(()=>{e.style.opacity=.6},rewinding()?0:60)};setTimeout(add,rewinding()?0:900)}));if(gone())return;
- noaH=W&&o.saw;const SWITCH=`<g ${INK7s}><rect x="984" y="372" width="32" height="44" rx="4" fill="#f3ead6"/><rect x="993" y="382" width="14" height="22" rx="2" fill="#d8ccb0"/></g>`;
+ const noaH=W&&o.saw,SWITCH=`<g ${INK7s}><rect x="984" y="372" width="32" height="44" rx="4" fill="#f3ead6"/><rect x="993" y="382" width="14" height="22" rx="2" fill="#d8ccb0"/></g>`;
  await next(()=>{S.t=1158;room('living','_n',SWITCH+TP('on',944,330,112,124,'The light switch')+me(856,744,410)+(noaH?them('noa1',680,744,420):''),[860,470,640])});if(gone())return;
  await until('shab','The light switch is by the door.','',[['say','Say “Baruch hamavdil bein kodesh lechol” first']],'say',{on:'Until I’ve parted from Shabbat in words, I don’t do any work. I say “Blessed is He who separates the holy from the ordinary,” and then I may.'});if(gone())return;
  A.tick();room('living','',SWITCH+me(856,744,410)+(noaH?them('noa1',680,744,420):''),[860,470,640]);
  if(noaH){await okay('A woman makes Havdalah for herself when there’s no man to hear it from.','','Open the drawer');if(gone())return}
 
- }
  /* ---- Havdalah: the drawer, the table, and each bracha by tapping its thing, in the order the Rabbi taught.
     Cantor Ivor Joffe sings while I say them. Sam asked for his music here: the game's own music stops for it (a <g id="hush"> does that) ---- */
- let hv=null,hvT=0;const hush=()=>{clearInterval(hvT);if(!hv)return;const a=hv,t=setInterval(()=>{a.volume=Math.max(0,a.volume-.08);if(a.volume<=0||gone()){a.pause();clearInterval(t)}},120)};
- q=await kept(()=>new Promise(done=>{const T={cup:'The cup',wine:'The wine',candle:'The Havdalah candle',match:'The matches',stick:'A Shabbat candlestick',clove:'Cloves',cinn:'A cinnamon stick',box:'The spice box',mint:'Mint'},
-   CELL={cup:[134,446],wine:[216,446],candle:[298,446],match:[380,446],stick:[462,446],clove:[160,536],cinn:[250,536],box:[340,536],mint:[430,536]},SP=['clove','cinn','box','mint'],
-   onT=new Set(),st={open:0,full:0,lit:0,n:0,hands:0,sp:'',cur:-1};let busy=0;
-  const spot=k=>({cup:90,wine:190,candle:300,match:405}[k]||505),ready=()=>['cup','wine','candle','match'].every(k=>onT.has(k))&&st.sp,
-   /* the sideboard: my things stand on its top, and its drawer pulls out below. In the drawer the long things lie at a slant */
-   board=()=>mine(`<g id="hush"></g><defs><radialGradient id="hvg"><stop offset="0" stop-color="#ffd27a" stop-opacity=".6"/><stop offset=".45" stop-color="#ffc75e" stop-opacity=".25"/><stop offset="1" stop-color="#ffc75e" stop-opacity="0"/></radialGradient></defs>${pic('hv_board',0,0,600,642.5)}
-     ${st.lit?'<clipPath id="hvc"><rect y="60" width="600" height="600"/></clipPath><circle cx="300" cy="118" r="190" fill="url(#hvg)" clip-path="url(#hvc)"/>':''}
-     ${st.open?pic('hv_drawer',10,335,580,352.8)+Object.entries(CELL).filter(([k])=>!onT.has(k)).map(([k,[x,y]])=>sdHv(k,x,y,{s:Math.min(66/sdHvP[k][2],76/sdHvP[k][1]),rot:{wine:24,candle:-22,stick:18}[k]||.01})+`<text x="${x}" y="${y+15}" text-anchor="middle" font-size="14" font-weight="600" fill="#5a4630" font-family="Inter,sans-serif">${{cup:'Cup',wine:'Wine',candle:'Candle',match:'Matches',stick:'Candlestick',clove:'Cloves',cinn:'Cinnamon',box:'Spice box',mint:'Mint'}[k]}</text>`+TP(k,x-42,y-70,84,88,T[k])).join('')
-      :pic('hv_front',80,350,440,97.2)+(ready()?'':TP('drawer',40,338,520,125,'The Havdalah drawer'))}
-     ${[...onT].map(k=>(k==='candle'?`<ellipse cx="300" cy="266" rx="27" ry="6.500" fill="#c9ced6" stroke="#6b7078" stroke-width="2"/>`:'')+sdHv(k,spot(k),268,{full:st.full,lit:st.lit})+TP(k,spot(k)-48,140,96,140,T[k])).join('')}`,60,596),
-   /* the bracha on the flame: ChatGPT's painting of my hands, from side to side, with the spice I chose on the table beside them */
-   hands=()=>{mine(`<g id="hush"></g><defs><filter id="hvd"><feColorMatrix type="matrix" values=".78 0 0 0 0 0 .64 0 0 0 0 0 .5 0 0 0 0 0 1 0"/></filter></defs>${pic('hv_hands',0,0,600,894.3)}<g filter="url(#hvd)">${sdHv(st.sp,546,582,{s:.8})}</g>`
-     +TP('cup',55,380,130,195,T.cup)+TP('candle',252,150,96,270,T.candle)+TP(st.sp,496,468,100,134,T[st.sp]),108,517);
-    /* the flame's tip and my knuckles stay in sight, between the words above and the buttons below */
-    const far=shulFit;shulFit=()=>{if(vw>vh)return far();const sv=$('#shul svg'),c=$('#cap').getBoundingClientRect(),p=$('#panel').innerHTML?$('#panel').getBoundingClientRect():null,t=c.height&&$('#cap').innerText?c.bottom+6:66,b=p&&p.height?p.top-6:vh-90,z=vw/600;
-     sv.style.cssText=`width:${vw}px;height:${517*z}px;left:0;top:${b-t>=394*z?Math.min((t+b)/2-243*z,b-440*z):b-430*z}px`};shulFit()},
-   draw=()=>{st.hands?hands():board();taps(hit)},
-   next1=()=>!st.open&&!ready()?'My Havdalah things are in the drawer.':!ready()?'Havdalah needs a cup, wine, spices and a flame.':!st.full?'First the cup is filled.':!st.lit?'The candle is lit before I begin.':['The wine comes first, as it does at Kiddush.','After the wine come the spices.','After the spices comes the flame.','Hamavdil comes last, over the cup.'][st.n],
-   bar=()=>{panel('<button class="btn alt" data-hp>What comes next?</button>',0);document.body.className='pan sh';shulFit();on('[data-hp]',()=>{helped('shab');say(next1())})},
-   /* the recording keeps to me: it waits at the next bracha until I tap its thing, and skips ahead if I'm early */
-   sing=n=>{st.cur=n;if(n===0&&!hv&&FILES.v_joffe_havdalah&&!A.mute&&!rewinding()){hv=new Audio(FILES.v_joffe_havdalah);hv.volume=.8;if(A.tr)A.tr.pause();
-      hvT=setInterval(()=>{if(gone()||!hv)return clearInterval(hvT);if(!hv.paused&&st.cur<3&&hv.currentTime>=HAVEND[st.cur]+.4)hv.pause()},150)}
-     if(!hv)return;try{if(hv.currentTime<HAVCUE[n]-.4)hv.currentTime=HAVCUE[n]}catch(e){}hv.play().catch(()=>{})},
-   hit=k=>{if(busy)return;st.hands=0;
-    if(k==='drawer'){st.open=1;A.tick();draw();return say('')}
-    if(!onT.has(k)){if(k==='stick'){draw();return say('One wick is one small flame. Havdalah wants a torch, with at least two wicks. The plaited candle has them.','Peninei Halacha, Shabbat 8:6',1)}
-     if(SP.includes(k)){if(st.sp){draw();return say('One kind is enough.')}st.sp=k}
-     onT.add(k);A.tick();if(ready())st.open=0;draw();return say(SP.includes(k)?'Whatever I choose, the bracha is the same.':k==='candle'?'It’s nearly burnt down. I’ll need a new one before next week.':'')}
-    if(!ready()){draw();return say(next1())}
-    if(k==='wine'&&!st.full){busy=1;cap('');return fillCup('The cup for Havdalah.','I hold the button.','At Havdalah many people fill the cup until it runs over.<small>I keep pouring.</small>',1).then(()=>{if(gone())return;busy=0;st.full=1;draw();bar();say('')})}
-    if(k==='match'&&!st.lit){st.lit=1;A.tick();draw();return say('')}
-    if(!st.full||!st.lit||k==='wine'||k==='match'){draw();return say(next1(),'',!st.full||!st.lit)}
-    if((SP.includes(k)?'sp':k)!==['cup','sp','candle','cup'][st.n]){draw();return say(next1(),'',1)}
-    const n=st.n;busy=1;if(n===2)st.hands=1;draw();cap('');sing(n);
-    /* at the flame I see my hands first, and then the words */
-    const words=()=>{recite('hav'+n,()=>{if(gone())return;document.body.className='pan sh';busy=0;st.n++;if(st.n===4)return done(st.sp);draw();bar();
-     say(n===2?'I curl my fingers towards the flame, and see its light on my nails. I use the light, so that the bracha isn’t for nothing.':'',n===2?'Peninei Halacha, Shabbat 8:6':'')},1);requestAnimationFrame(()=>shulFit&&shulFit())};
-    if(n===2&&!rewinding()){panel('',0);$('#panel').innerHTML='';shulFit();setTimeout(()=>{if(!gone())words()},1800)}else words()};
-  draw();bar();cap('')}));if(gone()){hv&&hv.pause();clearInterval(hvT);return}
+ q=await havd();if(gone())return;
  o.spice={clove:'cloves',cinn:'cinnamon',box:'the spice box',mint:'mint'}[q];
- if(hav){hush();return hav.done(q)}
  A.good(4);await okay('“Shavua tov.” A good week.','','Shavua tov');hush();if(gone())return;
 
  /* ---- Melaveh Malkah, and the week begins ---- */
@@ -356,3 +357,9 @@ function shabbatD(hav){const my=hav?run:++run,gone=()=>my!==run;(async()=>{const
  await okay('The Judaica shop is open.','','Go in');if(gone())return;
  await judaica(gone,'hav');if(gone())return;
  yearEnd('Shabbat',[...(o.drink==='tea'?['I made tea in the kli shlishi, with water from the urn.']:o.drink==='coffee'?['I made coffee, with water from the urn.']:[]),`I heard Kiddush, and ${o.guest?`brought ${o.guest} home for lunch`:(o.at==='home'?'ate lunch at home':'ate lunch at Ezra’s, with a zimun')}.`,`In the afternoon I ${{nap:'slept',park:o.saw?`met ${pal} in the park`:'walked to the park',visit:`visited ${pal}`}[o.aft]}.`,'I made Havdalah, and bought a new candle.'],'Live this Shabbat again',()=>openYear(S.who,'shday'))})()}
+/* ---- Havdalah by itself ---- */
+function onlyHav(again){title();document.title='Havdalah · Wake the Dawn';$('#whoq').textContent=again?'Shavua tov':'Havdalah, sung by Cantor Ivor Joffe';$('#who').className='who one yrs';
+ $('#who').innerHTML=`<div class="list" style="margin-top:5vh">${[['m','Havdalah as Daniel'],['w','Havdalah as Rachel']].map(([k,t])=>`<button class="btn" data-hv="${k}">${t}</button>`).join('')}<button class="btn alt" data-all>The whole game</button></div>`;
+ $$('#who [data-hv]').forEach(b=>b.onclick=()=>{A.on();run++;LS.un=0;S=fresh(b.dataset.hv);S.yr='havonly';S.pose='up';S.L=S.Ls=.05;NO=1;F().dressed=1;busy=false;tx=null;clearHint();$('#title').classList.remove('on');$('#lids').className='open';homeScene();shabbatD(1)});
+ $('#who [data-all]').onclick=()=>{A.on();history.replaceState(null,'',location.pathname);title()}}
+if(location.hash==='#havdalah')addEventListener('load',()=>{const t=setInterval(()=>{if($('#who button')){clearInterval(t);onlyHav()}},60)});

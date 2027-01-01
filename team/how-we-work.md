@@ -42,7 +42,7 @@ Only Editor does this. Send him one short message, with a picture if it helps an
 While waiting, work on something else. Ask at most three things at a time. Write his answer in `decisions.md`, in his words.
 
 ## Pictures
-Painter (ChatGPT) paints them, from `team/chatgpt-queue.md`. Nobody paints the Rabbi: he is cut from the two approved sheets, `originals/rabbi-new-sheet.png` and `originals/rabbi-new-poses.png`.
+Painter (ChatGPT) paints them, from `team/chatgpt-queue.md`. Nobody paints the Rabbi, except his new design in `team/rabbi/brief.md`: he is cut from the two approved sheets, `originals/rabbi-new-sheet.png` and `originals/rabbi-new-poses.png`.
 
 1. Work from the real paintings in `originals/`, not from a description. `originals/README.md` names the best ones to match. Send the reference picture with every request.
 2. Match the ink outline, watercolour texture, warm light, faces, clothes and proportions. Daniel, Rachel and Noa must be recognisably the same people.

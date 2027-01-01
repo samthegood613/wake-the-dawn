@@ -753,3 +753,10 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
   - Rachel's prayer at the candles: "Change it. Look it up וזכני לגדל".
   - Their first Friday night: "Make Friday the big meal".
 - On the flame: "Rav Moshe also speaks about the two ways to do the candles with the fingers". (Igrot Moshe, Orach Chaim 5:9:9. Not read by Editor.)
+- Havdalah by itself: "send me just the Havdalah scene as a playable", so that the cantor can see how it came out. (The address ends in #havdalah.)
+- Painter's order of work: "I want painter to prioritise my character page." And on his references: "I don't want to have to do all the attaching, you do it all. I understand the implications of public, there are pictures of me online already so I'm not worried". (They are in `team/rabbi/`, with nobody else in them.)
+- The order of the tefillin on the hand: "I started describing and then decided to go with video instead" (a film he sent of the Ashkenazi custom; the winding follows it). The verses from Hoshea: "Yes, one with each loop".
+- The Rabbi's new design, seeing stages 1 and 2: "Both Daniel and I look a little stretched vertically", then "Yes to 6 3/4. I tuck my Tzitzit in". (Six and three quarter heads tall, and no tzitzit showing.)
+- Tu Bishvat: "the game of the year is a good idea but too simple. The tachunan is also good but very text based I wonder if there's a better way. Yes to the fruit obviously it's on your list to paint properly. Make it that 50% of the time I find a worm in the date".
+- The order of the fruit: "Add my favourite saying to the order of the fruit. To remember it, remember that Our Dad Got Free Parking. Show a little picture of a dad so happy because he got free parking".
+- Simchat Torah: "Remember for Simchat Torah that the shul is side by side. Either clear the pews and do it there or do it in the Simcha hall". (Editor chose our shul with the pews cleared.)

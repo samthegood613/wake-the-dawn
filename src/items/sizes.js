@@ -27,12 +27,13 @@ RULER={
  chup:{eye:580,up:150},/* the poles and the little table, which is where people stand. The chairs in front are painted smaller */
  /* in shul, from the pews (95): .96 at 1181 and 2.3 at 1480. The steps of the ark are painted bigger than the pews beside them, so they are measured from the ark */
  shul3:SHULR,shul_wd:SHULR,shul_sh:SHULR,shul_yt:SHULR,shul_hh:SHULR,shul_sn:SHULR,shul_sf:SHULR,
- shul_aisle:{eye:453,up:227},shav:{eye:827,up:175},
+ shul_aisle:{eye:453,up:227},shav:{eye:720,up:154},
  /* halls and shops */
  hall:{eye:560,up:249},kiddush:{eye:640,up:215,tops:[[60,800,480,930,75],[870,800,1300,930,75]]},aisle:{eye:595,up:145,tops:[[270,830,650,1075,1204,1204]]},nr_bed:{eye:567,up:125},nr_kit:{eye:567,up:125},nr_open:{eye:567,up:125},hshop:{eye:400,up:165},
  work:{eye:620,up:157,tops:[[0,880,900,1080,75]]},bed_m1:{eye:480,up:170},bed_m1s:{eye:480,up:170},bed_m2:{eye:480,up:170},/* their bedroom: the bedside table is 60 and the bench 45 */
  dlight:{eye:420,up:136,tops:[[150,600,520,690,900,915]]},purt:{eye:-190,up:213,tops:[[0,560,900,1130,75]]},/* the man at the candles, and the wine bottle */
  town:{skip:1},map:{skip:1},theatre:{skip:1},tw_wall:{skip:1},tw_wall1:{skip:1},sky3:{skip:1},hanuk:{skip:1},
+ near:{cm:10},/* inside a group that says data-cm="s" */
  /* drawn in code */
  tw_book:{mark:'id="tw_book"',cm:17},tw_bedside:{mark:'id="tw_bedside"',cm:9},el_sea:{mark:'id="el_sea"',eye:520,up:259},/* my siddur close to me, the table beside my bed, and the shore (three-weeks.js, elul.js) */
  candle_window:{mark:'M262 90H538V300H262Z',eye:500,up:160,tops:[[206,585,594,605,862,862]]},
@@ -48,7 +49,7 @@ const CM={'w_*':165,'w_pstretch':173,'m_*':177,'m_pstretch':185,m_bike:195,'fm_*
  pretzel:62,'dog*':62,car2_s:150,car2_f:150,car2_b:150,'car_m_*':195,'car_w_*':165,carbig_m:130,carbig_w:165,bike:107,
  sh_wine:31,hv_wine:31,sh_kcup:13,'hv_cup*':13,jcup:14,sh_candles0:38,sh_candles1:40,cand:22,hanuk:26,sh_challot_cover:26,sh_challot_cut:26,sh_challot:25,ml_cov:25,ml_two:25,ml_cut:25,
  ml_chick:20,ml_soup:19,ml_salad:18,sh_salad:18,ml_salt:9.5,sh_salt:9.5,'br*':21,'ap*':9.5,'ba*':14,bath:0,bath_n:0,'yo*':12,'oj*':13,'gl*':14,'ru*':17,rusk:5,rusk2:5,bagel:9.5,dnut:8,sv_past:20,tw_guavas:16,
- hv_candle0:25,hv_candle1:28,hv_match:9,hv_clove:11,hv_cinn:8,hv_box:12,hv_mint:11,sh_tissues:19,sh_tv:80,sh_urn:45,sh_urn_open:45,
+ hv_candle0:25,hv_candle1:28,hv_match:9,hv_clove:11,hv_cinn:8,hv_box:12,hv_mint:11,sh_tissues:19,sh_tv:80,sh_urn:45,sh_urn_open:45,sh_urn_lid:5,sh_cup:8,sh_tbag:5,yt_cake:11,
  k_pot:20,k_pot_r:22,k_pot_s:22,k_pot_t:22,'k_bowl*':20,'k_mug*':11,'k_spoon*':24,rjar:18,p_crack:20,p_chee:11,p_juice:21,p_sweet:20,trol:62,
  'tea_cup*':15,'tea_saucer*':8.5,tea_tin:14,tea_jar:15,tea_sugar:12,tea_jug:11,tea_bag:7,o_natla:15,o_basin:24,o_siddur:21,o_bag:27,o_tefillin:20,o_tallit:27,o_lulav:80,o_shofar:21,o_clock:14,o_keys:9,o_kippah:12,phone:10,mez:15,tw_rail:160,drei:6,jug:20,sid_open:24,tw_jersey:85,tw_socks:42,tw_rail0:160};
 const cmOf=n=>{if(n in CM)return CM[n];const k=Object.keys(CM).find(k=>/[*?]/.test(k)&&new RegExp('^'+k.replace('?','.').replace('*','.*')+'$').test(n));return k?CM[k]:0},
@@ -57,6 +58,8 @@ const cmOf=n=>{if(n in CM)return CM[n];const k=Object.keys(CM).find(k=>/[*?]/.te
  /* how tall a picture is there. A thing under 16cm may be a third bigger, so that it can be told apart on a phone */
  tallAt=(room,n,x,y,floor)=>cmOf(n)*cmAt(room,x,y,floor)*(cmOf(n)<16?1.3:1),
  whoAt=(room,n,x,y)=>stand7(n,x,y,tallAt(room,n,x,y,1)),
+ /* on a table or shelf seen close to, s pixels to a centimetre. Put the things in a group with data-cm="s", so that they can be checked */
+ nearAt=(s,n,x,y)=>prop7(n,x,y,cmOf(n)*s*(cmOf(n)<16?1.3:1)*META[n][0]/META[n][1]),
  thingAt=(room,n,x,y,floor)=>prop7(n,x,y,tallAt(room,n,x,y,floor)*META[n][0]/META[n][1]);
 /* walking through our home, I'm as tall as the ruler says */
 if(typeof document!=='undefined'){for(const r of['bed','bath','living','kit'])Object.defineProperty(TALL,r,{get:()=>Math.round(tallAt(r,(S.who||'m')+'_stand',0,FEET[r],1))});
