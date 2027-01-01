@@ -83,6 +83,9 @@ function elulMonth(ten){const my=++run,gone=()=>my!==run;(async()=>{const o={ask
   await(siddurAt?scene(siddurAt,a):byHand(a));if(gone())return;
   await verse(null,{say:'I read its first verse, a piece at a time.',turn:'Close the siddur'},[['לְדָוִד ה׳ אוֹרִי וְיִשְׁעִי','LeDavid, Hashem ori veyish’i','Of David. Hashem is my light and my help.'],['מִמִּי אִירָא','mimi ira','Whom shall I fear?'],['ה׳ מָעוֹז־חַיַּי','Hashem ma’oz chayai','Hashem is the strength of my life.'],['מִמִּי אֶפְחָד','mimi efchad','Of whom shall I be afraid?']],'Tehillim 27:1');if(gone())return}
 
+ /* ======== 2b. My mezuzot are checked (mezuzot-checked.js) ======== */
+ await mezuzahCheck(gone);if(gone())return;
+
  /* ======== 3. Who have I hurt this year? (5:4 and 5:5) ======== */
  const PEOPLE=W?[['gran','Gran','fw0'],['sis','My sister','fw3'],['dad','Dad','fm0'],['cous','My cousin','fw2']]:[['chaz','The chazan','fm1'],['dad','Dad','fm0'],['josh','Josh','fm3'],['norm','Uncle Norman','fm2']],
   HEARD=W?['sis','cous']:['dad','josh'],nm=k=>PEOPLE.find(p=>p[0]===k)[1].replace('My','my'),
@@ -222,7 +225,7 @@ function elulMonth(ten){const my=++run,gone=()=>my!==run;(async()=>{const o={ask
  yearEnd('After Elul',[
   !o.paid?`I still owe ${pal} R200.`:o.peace==='yes'?`I paid ${pal} back, and we’re at peace.`:`I paid ${pal}. I have more visits to make.`,
   got.length===2?`I asked ${got.join(' and ')} to forgive me.`:got.length?`I asked ${got[0]}. ${miss[0]} is still waiting.`:`${miss.join(' and ')} haven’t heard from me.`,
-  'I said Selichot. Next comes Rosh Hashanah.'],'Live this month again',()=>openYear(S.who,'elul'));return}
+  'My mezuzot are checked. I said Selichot.'],'Live this month again',()=>openYear(S.who,'elul'));return}
 
  /* ======== 1. The Ten Days: the Amidah's words (5:2). Ashkenazim do not repeat for the other changes ======== */
  {const TL={mel:['הַמֶּלֶךְ','HaMelech'],kel:['הָאֵל','HaEl']},tile=(k,x,y)=>`<rect x="${x-120}" y="${y-100}" width="240" height="96" rx="8" fill="#ffeeb0" ${L}/>${HE(x,y-50,TL[k][0],44)}${tw_words(x,y-18,TL[k][1],24,'#6a5540',500)}`,

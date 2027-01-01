@@ -118,3 +118,7 @@ The chapter is now played with the hand. These words stood in it before, in this
 - Early in the morning the chicken is passed over my head. “Let this be my exchange, let this be my substitute, let this be my atonement.”
 - I pass the money over my head: the price of a chicken. “Let this be my exchange, let this be my substitute, let this be my atonement.”
 - Then I give it to people who need a proper meal before the fast and after it.
+
+## The last line of the review (1 January 2027)
+Replaced when the mezuzot were added, to keep three lines on the smallest phone:
+- I said Selichot. Next comes Rosh Hashanah.

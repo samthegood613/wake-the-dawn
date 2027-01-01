@@ -83,6 +83,22 @@ def play(b,who,W,H,E,box):
         has('wake us');sh('four');go('Turn')
     else:tap('bag')
     at('page');has('Shemini Atzeret');sh('pages');tap('page');has('from Ashrei');tap('turn');tap('page');has('the earth is Hashem');tap('turn');sh('ori');tap('page');read(4,False);sh('verse');tap('turn')
+    # my mezuzot: the front door's is fine and goes straight back, the bedroom's goes to the sofer and another goes up
+    def up(fresh):
+        put=lambda p:(tap('mez'),tap(p))
+        put('left');has('on the right');put('low');has('Higher')
+        if fresh:put('right');has('First the bracha');tap('sid');pg.wait_for_selector('#panel .lines');ok=pg.inner_text('#panel');sh('bracha',True)
+        else:tap('sid');has('no bracha')
+        if fresh:
+            while pg.query_selector('#panel .lines'):
+                a=pg.query_selector('#panel [data-all]')
+                if a:a.click()
+                pg.click('#panel [data-n]');pg.wait_for_timeout(200)
+        put('right');has('slant it');go('Screw');has('right for both');tap('mez');go('Screw');has('leans in');sh('leans');tap('mez');go('Screw')
+    at('driver');sh('mezuzah');tap('driver');tap('top');tap('driver');tap('mez') # one screw left: a tap takes it there
+    at('case');sh('case');tap('case');tap('env');has('look at it myself');tap('part0');sh('letters');tap('part1','part2');has('is whole');tap('scroll');tap('env');has('doesn’t need the sofer');tap('scroll');tap('case');up(0)
+    at('case');tap('case','part2');has('letter tav');sh('crack');tap('part0','part1');tap('scroll');tap('case');has('The sofer can');tap('scroll');tap('env')
+    at('old');has('isn’t kosher any more');sh('sofer');tap('old');tap('case');has('doesn’t go back');tap('new');tap('gen');has('This is the new one');tap('old');tap('gen');tap('new');tap('case');at('sid');sh('bedroom_door');up(1)
     # 2 the notebook
     at('mum');sh('notebook')
     if who=='m':

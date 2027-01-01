@@ -38,7 +38,7 @@ RULER={
  kip_side:{mark:'M-2000 470H3000V650H-2000Z',eye:250,up:257},car_seat:{mark:'M70 90Q400 50 730 90L800 540H0Z',cm:8.3}
  ,ketu:{w:900,eye:575,up:165}
  ,se_mine:{w:1024,eye:560,up:150,tops:[[30,850,860,1540,1229,2379]]},se_table:{w:1024,eye:560,up:150},se_lean:{w:1024,eye:560,up:150},se_story:{w:1024,eye:560,up:150,tops:[[30,850,860,1540,1229,2379]]},se_meal:{w:1024,eye:560,up:150},se_door:{w:1024,eye:560,up:150}
- ,tw_wall:{skip:1},tw_wall1:{skip:1},near:{cm:10},tw_book:{mark:"id=\"tw_book\"",cm:17},ah_flats:{mark:'id="ah_flats"',cm:1.36},ah_lane:{mark:'id="ah_lane"',eye:137,up:274},tw_bedside:{mark:"id=\"tw_bedside\"",cm:9}
+ ,tw_wall:{skip:1},tw_wall1:{skip:1},near:{cm:10},mz_door:{mark:'id="mz_door"',cm:5.2},tw_book:{mark:"id=\"tw_book\"",cm:17},ah_flats:{mark:'id="ah_flats"',cm:1.36},ah_lane:{mark:'id="ah_lane"',eye:137,up:274},tw_bedside:{mark:"id=\"tw_bedside\"",cm:9}
  ,sv_room:{w:2740,eye:560,up:252,tops:[[0,1060,2740,1135,1272,1379],[680,1180,2000,1290,1449,1559]]},mikveh:{w:800,eye:250,up:240,tops:[[490,545,800,640,613,730]]}
  /* the second seder: the table is as big as the one above, and the people sit, or stand, behind it */
  ,s2:{mark:'id="s2tab"',eye:560,up:150,pews:1,tops:[[-300,850,1324,1540,1229,2379]]}
