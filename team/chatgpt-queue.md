@@ -310,3 +310,11 @@ The plan is `team/designs/giving-eruv-school.md`. After section 19, and after th
 - f) `school-children.png`, on green: eight children aged five to eight, boys with kippot and girls, each twice, sitting and standing. Mixed hair and skin. Plain school clothes with no badge.
 - g) `teacher.png`, on green: a teacher of about thirty, long skirt and cardigan, standing with a book, and standing to one side with a hand held out to invite me in.
 - h) `props-payday.png`, on green: a small pile of plain notes, a fuller pile, three envelopes, a notebook with a pencil, a coffee cup to take away, a flask, a guitar, a coffee machine.
+
+### 21. The second seder, at Noa’s aunt and uncle’s
+It’s the seder most people will play, so it comes straight after section 19. One family, in the same clothes all through: Noa’s uncle (grey hair, navy suit, blue kippah), her aunt (dark wavy hair, plum dress, patterned scarf round her shoulders), Natan, 8 (blue kippah), Maya (curly hair, pink top), Noa, and two cousins in their twenties. They are in `art/` already in one picture; match it.
+- a) `seder2-room.png`, 1024 by 1536: the whole family behind a long table with a white cloth, seen from my chair. The lower half is only the cloth, with nothing on it. Wooden chairs that don’t match, warm lamp, bookshelves.
+- b) `seder2-lean.png`: the same picture, everyone leaning to their left on a cushion with a cup of wine.
+- c) `seder2-story.png`: the same picture, Natan standing and asking, the others turned to him.
+- d) `seder2-props.png`, on green: a plain white seder plate with a blue rim and nothing on it; six separate things for it that can be told apart when they’re tiny: a roasted egg with a brown mark, a roasted bone, a boiled potato, grated horseradish, a mound of charoset, a leaf of lettuce; a bowl of matzah ball soup; an egg in salt water; a napkin folded round half a matzah; a red cushion; a ball; a story book.
+- e) `seder2-door.png`, two pictures from inside the passage: the front door shut, and wide open to the night with nobody there.
