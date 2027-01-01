@@ -8,7 +8,7 @@
      tops  tables and shelves: [left, back edge, right, front edge, the floor under the back edge, the floor under the front edge]
    A new painting of a room gets its line here, and a new thing gets its height in CM. tests/check_sizes.py plays any chapter and lists what is the wrong size. */
 const RULER={home2:{eye:392,up:130,tops:[[338,470,842,506,560,650]]},
- living:{eye:387,up:116,tops:[[459,455,736,512,579,718]]},                              /* the front door is 205, the table 75 */
+ living:{eye:387,up:116,tops:[[459,455,736,512,579,718],[60,495,272,560,600,660]]},                              /* the front door is 205, the table 75 */
  kit:{eye:387,up:142,tops:[[275,462,1010,486,592,657]]},                                /* the worktop is 90 */
  bed:{w:800,eye:388,up:100},                                                            /* the bed is 160 wide, its table 55 */
  bath:{w:533,eye:373,up:130,tops:[[168,438,364,464,560,636],[440,480,520,500,651,703],[178,520,357,568,660,690]]},
@@ -16,7 +16,7 @@ const RULER={home2:{eye:392,up:130,tops:[[338,470,842,506,560,650]]},
 /* how tall each picture is, from its lowest ink to its highest, in centimetres. A name that ends in * is for all the pictures that begin that way */
 const CM={'w_*':165,'m_*':177,'fm_*':172,'fd_*':174,'mom_*':165,pieter:172,norm:172,
  sh_wine:31,sh_kcup:13,sh_candles0:38,sh_candles1:40,sh_challot_cover:26,sh_challot_cut:26,sh_challot:25,cand:22,
- ez2:176,noa1:164,leah_sh:163,ari_sh:175,rb_show:175,sh_salt:9,sh_salad:12,ml_chick:13,ml_salad:12,ml_cut:13,ml_two:16,ml_cov:17,sh_urn:42,sh_urn_open:34,sh_urn_lid:5,sh_tissues:17,hv_cup0:13,hv_cup1:13,ml_salt:9,o_natla:12,sh_cup:8,sh_tbag:5,yt_cake:11,'tea_cup*':14,tea_bag:6};
+ ez2:176,noa1:164,leah_sh:163,ari_sh:175,rb_show:175,sh_salt:9,sh_salad:12,ml_chick:13,ml_salad:12,ml_cut:13,ml_two:16,ml_cov:17,sh_urn:42,sh_urn_open:34,sh_urn_lid:5,sh_tissues:17,hv_cup0:13,hv_cup1:13,ml_salt:9,o_natla:12,sh_cup:8,sh_tbag:5,yt_cake:11,hanuk:31,drei:8,k_bowl:13,'tea_cup*':14,tea_bag:6};
 const cmOf=n=>{if(CM[n])return CM[n];const k=Object.keys(CM).find(k=>k.endsWith('*')&&n.startsWith(k.slice(0,-1)));return k?CM[k]:0},
  /* pixels to a centimetre, for something that stands at x,y in that room: on a table if that's where x,y is, and if not on the floor */
  cmAt=(room,x,y,floor)=>{const R=RULER[room],t=floor?0:(R.tops||[]).find(t=>x>=t[0]&&x<=t[2]&&y>=t[1]-4&&y<=t[3]+4);return((t?t[4]+(t[5]-t[4])*Math.max(0,Math.min(1,(y-t[1])/(t[3]-t[1]))):y)-R.eye)/R.up},

@@ -32,7 +32,10 @@ async function jugShow(gone){let q;
   let c='They come back to the Temple, and need oil for the Menorah. The Greeks have spoiled it.',s='One jug still has the Kohen Gadol’s seal, unbroken. Tap it.';
   for(;;){tps(L,146);q=await pickOne(c,s,[]);if(ends())return;if(q==='jug'+right)break;A.no();helped('chan');wrongCap();wobble(q);c='That seal is broken, so the Greeks may have touched the oil.';s='I look for the one that’s still sealed.'}
   wobble(q);A.good(4);cast([['yeh',270],['jug',590]])}
- q=await pickOne('It’s still sealed. But there’s only enough for one day.','What should they do?',shuffle([['now','Light it today'],['wait','Wait until there’s more']]));if(gone())return;
+ /* light it, or wait? I tap the Menorah, or the olive tree that new oil would come from. The tree is drawn, like a paper puppet */
+ cast([['yeh',180],['men',430]]);$('#shul #thr').insertAdjacentHTML('beforeend',`<g id="olv" transform="translate(690 905)" stroke="#3a2417" stroke-width="4" stroke-linejoin="round"><path d="M-14 0q10 -60 -4 -110q-20 -30 -34 -44l12 -8q20 18 32 32q4 -24 24 -44l12 10q-22 30 -18 66q0 50 12 98z" fill="#8a6a4a"/><path d="M-84 -150q-20 -44 24 -62q4 -44 54 -38q40 -26 62 16q46 8 30 54q16 40 -30 46q-30 26 -62 4q-50 24 -78 -20z" fill="#8d9f6a"/>${[[-50,-180],[-20,-214],[14,-168],[44,-206],[52,-160],[-8,-142]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="8" ry="11" fill="#4a5a34" stroke-width="2.500"/>`).join('')}</g>`);
+ $('#shul #thr').insertAdjacentHTML('beforeend',`<g id="tps">${TP('now',330,600,200,350,'The Menorah')}${TP('wait',595,620,190,320,'The olive tree')}</g>`);
+ q=await pickOne('It’s still sealed. But there’s only enough for one day.','Do they light the Menorah today, or wait for new oil from the olive tree?',[]);if(ends())return;{const e=$('#shul #olv');if(e)e.remove()}
  cast([['yeh',230],['men',560]]);A.good(5);await okay(q==='now'?'Yes. They light what they have.':'It would be safer to wait. But they light what they have, today.');if(gone())return;
  /* eight days go by. I tap the Menorah, and each day leaves its light above the arches */
  $('#shul #card').insertAdjacentHTML('beforeend','<g id="days"></g>');await tapPuppet('men',560,'Will it still be burning tomorrow?','Tap the Menorah.',gone);if(gone())return;
