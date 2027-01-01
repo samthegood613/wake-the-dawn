@@ -2,6 +2,7 @@ import sys,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from playwright.sync_api import sync_playwright
 from taps import make
+from tef import put_on
 # plays the morning after the wedding, from both sides: python3 tests/play_married.py m,390,780 w,320,568
 # A third word chooses how Rachel covers her hair: w,390,780,hat (a sheitel if nothing is said)
 # It makes the mistakes too, drags as well as taps, and as Daniel leaves halfway and comes back. Prints ERRORS [] if all is well
@@ -43,10 +44,14 @@ def run(b,who,W,H,hair):
         till('Rachel is asleep');tap('bag','wake');sh('bag',0)
         tap('tef','bags');has('tallit comes first','tefillin first');sh('bags_no');tap('tal')
         for i in range(4):tap(f'c{i}','corners' if i==2 else '')
-        tap('sit','where');has('said standing','sitting');sh('where_no');tap('stand');say('tallit','bracha')
+        tap('sit','where');has('said standing','sitting');sh('where_no');tap('stand');tap('open','standing');pg.wait_for_timeout(700);sh('held_open',0);say('tallit','bracha')
         pg.click('#menu');pg.wait_for_selector('[data-c1=mar]');pg.click('[data-c1=mar]');v('on')
         pull('head','head');pg.wait_for_timeout(700);sh('half',0);tap('left','shoulder');sh('across',0);pg.wait_for_timeout(2300);pull('down');till('Mazal tov');sh('wrapped')
-        tap('head','tefillin');has('The arm comes first','the head first');tap('arm');say('Lehaniach');tap('strap','arm');pg.wait_for_timeout(1500);sh('winding',0);tap('head');say('Al Mitzvat');tap('knot','head_on');tap('hand','hand');say('Hoshea');tap('sid','siddur')
+        till('for the first time');sh('new');v('ok');say('Shehecheyanu')
+        # the same tefillin as in shul, with the book because he hasn't seen it, and a wrong try each time. I leave halfway and come back
+        put_on(pg,E,lambda k:sh('tef_'+k,0) if k in('bag_open','over','winding','head_on','hand') else None,first=1,careless=W==390,drag=1)
+        ok(pg.evaluate("JSON.parse(localStorage.getItem('dawn_tefknew')).days")==0,'counted on the day he was shown')
+        pg.wait_for_selector('#shul [data-g=sid]',state='attached');pg.click('#menu');pg.wait_for_selector('[data-c1=mar]');pg.click('[data-c1=mar]');v('on');tap('sid','siddur')
         till('I’m home');ok('a scarf' in cap(),'she has not chosen, so a scarf: '+cap());tea()
         pg.wait_for_selector('#panel [data-b]');sh('end');t=pan();ok('tallit on in shul' in t and 'Shehakol' in t and 'The morning after the wedding' in t,'end: '+t)
     else:

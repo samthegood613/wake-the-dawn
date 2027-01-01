@@ -8,7 +8,7 @@ RULE=re.search(r'const RULER=.*?\n(?=/\*)',src,re.S)[0]+re.search(r'const CM=.*?
 OFF={};NOROOM={};NOSIZE={}
 JS='''(()=>{'''+RULE+'''const N={};let ks=null;const mk=URL.createObjectURL.bind(URL);URL.createObjectURL=b=>{const u=mk(b);if(window.PAINT&&!ks)ks=Object.keys(window.PAINT);if(b.type==='image/webp'&&ks&&ks.length)N[u]=ks.shift();return u};
  const done=new Set();setInterval(()=>{const sv=document.querySelector('#shul svg');if(!sv||getComputedStyle(document.querySelector('#shul')).display==='none')return;
-  const im=[...sv.querySelectorAll('image')].map(e=>({e,n:N[e.getAttribute('href')]})).filter(o=>o.n),root=sv.getScreenCTM();if(!im.length||!root)return;const inv=root.inverse();
+  const im=[...sv.querySelectorAll('image')].map(e=>({e,n:N[e.getAttribute('href')]})).filter(o=>o.n&&o.e.getBoundingClientRect().width),root=sv.getScreenCTM();if(!im.length||!root)return;const inv=root.inverse();
   const bx=e=>{const m=inv.multiply(e.getScreenCTM()),x=+e.getAttribute('x')||0,y=+e.getAttribute('y')||0,w=+e.getAttribute('width'),h=+e.getAttribute('height');return{x:m.a*(x+w/2)+m.e,b:m.d*(y+h)+m.f,h:Math.abs(m.d)*h,w:Math.abs(m.a)*w,t:Math.abs(m.b)+Math.abs(m.c)}};
   /* a room by night is the same room. A strip of rooms side by side: each thing is measured in the room it stands in. A group with data-cm is a table or shelf close to me: that many pixels to a centimetre */
   const rn=n=>n.replace(/_n$/,''),bgs=im.filter(o=>RULER[rn(o.n)]).map(o=>({...o,n:rn(o.n),B:bx(o.e)}));

@@ -10,3 +10,5 @@ The whole chapter as it was: `git show ce25d37:src/items/married-morning.js`.
 - **The bedroom, as Rachel:** "Daniel is dressed, and his tallit bag is in his hand." "A hat", "A sheitel", "A scarf" (buttons; now three things under a mirror).
 - **Before breakfast:** "Have breakfast", "Say Shema and the Amidah" (buttons; now toast and a siddur). "I take my siddur and stand by the window." "Daven".
 - **Daniel comes home:** "Daniel comes home with his tallit bag." "I wore a tallit for the first time," he says.
+- **The morning after's own tefillin:** the arm, head and hand that this chapter had for itself. Now it opens the scene that is used on every morning, in `tefillin.js`. As it was: `git show 29a137f:src/items/married-morning.js`.
+- **Wrapping:** "The four corners go over my left shoulder." "I stand like this for a moment."
