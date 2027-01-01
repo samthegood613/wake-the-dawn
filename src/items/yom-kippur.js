@@ -126,7 +126,7 @@ async function yizkor(k,to,gone,back){const w=S.who,st=w==='m'?[['km1l',520],['k
   await pages7('#4a3a6a',YIZ,'Close the siddur');if(gone())return;
   await okay('The others come back in.','Yizkor is said on Yom Kippur, Shemini Atzeret, the last day of Pesach and the second day of Shavuot.');if(gone())return;await to(S.t,back);return}
  A.door();
- await to(S.t,()=>{view('out',600,man(go[0],388,752,290)+man(go[1],805,748,290,1)+man(w+'_stand',520,770,290)+TP('door',515,350,172,236,'The doors of the shul'))});if(gone())return;
+ await to(S.t,()=>{view('out',600,man(go[0],388,752,290)+man(go[1],805,748,290,1)+man(w+'_stand',520,770,290)+`<g transform="matrix(1 0 0 -1 0 ${2*META.out[1]-1})" pointer-events="none">${pic('out',0,0,...META.out)}</g>`+TP('door',515,350,172,236,'The doors of the shul'))});if(gone())return;
  await pickOne('We wait outside for a few minutes. Then somebody opens the door for us.','Yizkor is said on Yom Kippur, Shemini Atzeret, the last day of Pesach and the second day of Shavuot.',[]);if(gone())return;A.door();
  await to(S.t,back)}
 /* The other two days come at the end of their own chapters: the second day of Shavuot, after Megillat Ruth (Sam's book 5.13), and the last day of Pesach */
