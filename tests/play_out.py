@@ -1,5 +1,6 @@
 import sys,os
 from playwright.sync_api import sync_playwright
+from tef import put_on,take_off
 # plays what Sam's testers asked for: the phone, all the breakfast foods, Noa's door, the car, the yad, and looking round the shul.
 # python3 tests/play_out.py m,390,780 w,360,640
 def run(b,who,w,h):
@@ -75,11 +76,7 @@ def run(b,who,w,h):
         sh('street');ok((pg.query_selector('#shul [data-g=bike]') is not None)==(who=='m'),'whose bicycle');g(by);pg.wait_for_timeout(350);sh('mount');ok(by=='car' or 'rect' in pg.inner_html('#shul') and pg.evaluate("()=>document.querySelectorAll('#bk image').length")==1,'not on the bicycle');pg.wait_for_timeout(950);sh('off');g('shul');pg.wait_for_timeout(900);ok(not pan().strip(),'a button stays while driving');ok(not pg.is_visible('#phb'),'phone button in shul');g('door')
         if who=='m':  # tefillin first
             pg.wait_for_selector('#panel .btn:has-text("Put on my tefillin")',timeout=20000);pg.click('#panel [data-x]')
-            for _ in range(60):
-                pg.wait_for_timeout(300)
-                if pg.query_selector('#panel .btn:has-text("Open the siddur")'):break
-                for q in'[data-v=ok] [data-v=arm] [data-v=left] [data-v=heart] [data-v=nod] [data-v=hair] [data-ok] .btn'.split():
-                    if pg.query_selector('#panel '+q):pg.locator('#panel '+q).last.click();break
+            put_on(pg,er,first=not pg.evaluate("localStorage.getItem('dawn_tefknew')"),drag=0)
         pg.wait_for_selector('#panel .btn:has-text("Open the siddur")',timeout=20000);pg.click('#panel .btn')
         for _ in range(14):
             pg.wait_for_selector('#panel [data-v]');he=pg.inner_text('#cap .he');k={'בָּרוּךְ שֶׁאָמַר וְהָיָה הָעוֹלָם':'stand','אַשְׁרֵי יוֹשְׁבֵי בֵיתֶךָ':'sit','בָּרְכוּ אֶת ה׳ הַמְבֹרָךְ':'bow','שְׁמַע יִשְׂרָאֵל':'cover','ה׳ שְׂפָתַי תִּפְתָּח':'steps','בָּרוּךְ אַתָּה ה׳':'bow','קָדוֹשׁ קָדוֹשׁ קָדוֹשׁ':'toes','וַיְהִי בִּנְסֹעַ הָאָרֹן':'stand','קְרִיאַת הַתּוֹרָה':'sit'}[he.strip()]
@@ -91,7 +88,8 @@ def run(b,who,w,h):
         pg.click('#panel [data-x]')
         for _ in range(30):
             if pg.query_selector('#panel [data-ds]'):break
-            z=pg.query_selector('#panel [data-v=ok]') or pg.query_selector('#panel [data-v=hand]')
+            if pg.query_selector('#shul .tp[data-g=hand]'):take_off(pg,er,drag=0);continue
+            z=pg.query_selector('#panel [data-v=ok]')
             if z:z.click();pg.wait_for_timeout(500);continue  # carrying the Torah, and taking off tefillin
             for k in'stand sit bow'.split():
                 if pg.query_selector('#panel [data-x]') or pg.query_selector('#panel [data-ds]'):break

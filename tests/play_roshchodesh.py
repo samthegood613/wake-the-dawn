@@ -1,104 +1,105 @@
 import sys,os
 from taps import make
 from playwright.sync_api import sync_playwright
-# plays Rosh Chodesh: wrong answers first, then right. python3 tests/play_roshchodesh.py m,390,780 w,320,568
-# Daniel catches the slip in time and packs his tefillin; Rachel davens at home at night, is late with the slip, says Hallel,
-# and has no Musaf and no Kiddush Levanah. Prints ERRORS [] if all is well
+# plays Rosh Chodesh with my hands, mistakes first. python3 tests/play_roshchodesh.py m,390,780 w,320,568
+# Daniel puts the words in as the ribbon passes, packs his tefillin, has bread, and blesses the moon when the cloud has gone. Rachel davens at home at night, leaves her knitting,
+# is late with the words, says Hallel, and has no Musaf and no Kiddush Levanah. Prints ERRORS [] if all is well
 def run(b,who,W,H):
-    pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(20000);E=[];pg.on('pageerror',lambda e:(E.append(str(e)),print('PAGE',e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0];m=who=='m'
+    c=b.new_context(viewport={'width':W,'height':H},device_scale_factor=2,has_touch=True);pg=c.new_page();pg.set_default_timeout(20000);E=[];n=[0];m=who=='m'
+    pg.on('pageerror',lambda e:(E.append(str(e)),print('PAGE',e)));pg.route('**/fonts.*/**',lambda r:r.abort())
     pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_timeout(700);cap=lambda:pg.inner_text('#cap');pan=lambda:pg.inner_text('#panel')
     pg.evaluate(f"openYear('{who}','rc')")
     def sh(k):
         pg.wait_for_timeout(350);n[0]+=1;pg.screenshot(path=f'rc_{who}{W}_{n[0]:02d}_{k}.png')
-        r=pg.evaluate("()=>{const c=document.querySelector('#cap').getBoundingClientRect(),d=document.querySelector('#panel'),e=d.getBoundingClientRect();return[e.height&&c.height&&document.querySelector('#cap').innerText?e.top-c.bottom:9,e.height?innerHeight-e.bottom-60:0,d.scrollHeight-d.clientHeight]}")
-        if r[0]<-1 or r[1]<-1 or r[2]>2:E.append(f'{k} does not fit {r}')
+        r=pg.evaluate("()=>{const c=document.querySelector('#cap').getBoundingClientRect(),d=document.querySelector('#panel'),e=d.getBoundingClientRect(),q=d.innerHTML!=='';return[q&&e.height&&c.height&&document.querySelector('#cap').innerText?e.top-c.bottom:9,q&&e.height?innerHeight-e.bottom-60:0,d.scrollHeight-d.clientHeight,document.documentElement.scrollWidth-innerWidth]}")
+        if r[0]<-1 or r[1]<-1 or r[2]>2 or r[3]>0:E.append(f'{k} does not fit {r}')
     def ok(x,msg):
         if not x:E.append(msg)
-    def has(t,msg):
+    def has(t,msg=''):
         try:pg.wait_for_function('t=>(document.querySelector("#cap").innerText+document.querySelector("#panel").innerText).includes(t)',arg=t,timeout=8000)
-        except Exception:E.append(f'{msg}: {cap()} | {pan()}')
-    def see(k):pg.wait_for_selector(f'#panel [data-v={k}]',timeout=60000)
-    def v(k):see(k);pg.wait_for_timeout(150);pg.click(f'#panel [data-v={k}]');pg.wait_for_timeout(150)
+        except Exception:E.append(f'{msg or t}: {cap()} | {pan()}')
+    def no(t):
+        has(t)
+        if not pg.evaluate("document.querySelector('#cap').classList.contains('no')"):E.append('no red outline: '+t)
+    K=make(pg,E,sh);tap=K.tap
+    # a real drag with a finger's worth of steps, from one thing to another thing or place. At first only the thing can be seen, so the place is looked up in the book of places below
+    def drag(g,x,y):
+        q=f'#shul .hnd[data-g="{g}"]';pg.wait_for_selector(q,state='attached');pg.wait_for_timeout(200);r=pg.eval_on_selector(q,'e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]}')
+        t=pg.evaluate("([x,y])=>{const p=new DOMPoint(x,y).matrixTransform(document.querySelector('#shul svg').getScreenCTM());return[p.x,p.y]}",[x,y])
+        pg.mouse.move(*r);pg.mouse.down();pg.mouse.move((r[0]+t[0])/2,(r[1]+t[1])/2,steps=5);pg.mouse.move(*t,steps=5);pg.mouse.up();pg.wait_for_timeout(260)
     def nxt(t=None):
-        see('ok')
+        pg.wait_for_selector('#panel [data-v=ok]')
         if t:sh(t)
-        v('ok')
-    def press(q):pg.wait_for_selector(q,state='visible');pg.wait_for_timeout(150);pg.click(q);pg.wait_for_timeout(150)
-    def btn(t,k=None):
-        pg.wait_for_selector(f'#panel button:has-text("{t}")')
+        K.go()
+    def see(k):pg.wait_for_selector(f'#panel [data-v={k}]')
+    def v(k):see(k);pg.wait_for_timeout(150);pg.click(f'#panel [data-v={k}]');pg.wait_for_timeout(150)
+    def page(k):pg.wait_for_selector('#panel [data-n]');sh(k);pg.click('#panel [data-n]')
+    def bar(k=''):
+        pg.wait_for_selector('#panel [data-hb]')
         if k:sh(k)
-        press(f'#panel button:has-text("{t}")')
-    def say(k):
-        pg.wait_for_selector('#panel .lines');i=0
-        while pg.query_selector('#panel .lines'):
-            i+=1;sh(f'{k}{i}');press('#panel [data-n]')
-    def wrong(k,t,right,shot=None):
-        see(k)
-        if shot:sh(shot)
-        v(k);has(t,f'wrong {k}')
-        if right:v(right)
-    nxt('shabbat');see('sit');sh('stand_choice');wrong('sit','stood before the court','stand');btn('Amen','mevarchim');nxt('molad')
-    pg.wait_for_selector('[data-d=tue]');sh('calendar')
-    def day(d,t):press(f'[data-d="{d}"]');has(t,'day '+d)
-    day('s27','That’s today');day('s29','last day of the old month');day('sa','He said Tuesday');sh('calendar_no');press('[data-d=tue]');nxt('starts')
-    if m:nxt('monday')
-    else:see('home');sh('where_maariv');v('home')
-    nxt('maariv');nxt('forgot');see('retz');sh('maariv_q');wrong('retz','wasn’t declared at night',None);wrong('all','Not at Ma’ariv','on');nxt('left_it')
-    if m:
-        nxt('noa_buzz');press('#panel [data-r]:has-text("Is supper allowed")');pg.wait_for_selector('#panel [data-r=x]',state='visible');sh('noa');press('#panel [data-r=x]')
+        pg.click('#panel [data-hb]');pg.wait_for_timeout(200)
+    # the announcement, and the ring on the calendar
+    tap('me','stand');page('mevarchim');nxt('molad')
+    tap('s27','calendar');no('just ending');tap('s29');no('last day of the old month');tap('sa');no('He said Tuesday');sh('calendar_no');tap('tue');pg.wait_for_timeout(500);sh('ring');nxt('starts')
+    # no moon yet. Ma'ariv, and the words left out
+    tap('win','window');nxt('no_moon')
+    if m:tap('door','to_shul');tap('me','gabbai')
+    else:tap('book','where_maariv')
+    tap('small','siddur');has('Hashem’s name');sh('small_print');tap('retz');no('wasn’t declared at night');tap('av');no('Not at Ma’ariv');sh('siddur_no');tap('close')
+    if m:tap('phone','buzz');pg.wait_for_selector('#panel [data-r]:has-text("Is supper")');pg.click('#panel [data-r]:has-text("Is supper")');pg.wait_for_selector('#panel [data-r=x]',state='visible');sh('noa');pg.click('#panel [data-r=x]')
     else:
-        nxt('tasks');see('wash');sh('jobs');wrong('wash','takes almost no effort',None);wrong('cook','Cooking is allowed','knit');nxt('job_done')
-    if not m:see('shul');v('shul')
-    see('rem');sh('knock');wrong('end','only just beginning','rem');nxt('no_interrupt')
-    see('retz');sh('where_yaaleh');wrong('shema','offerings of Rosh Chodesh',None);wrong('modim','just before it','retz');say('yaaleh');nxt('finish_amidah');nxt('slip_intro')
-    pg.wait_for_selector('[data-fix]');sh('quickly')
-    if m:press('[data-fix]');nxt('caught')
-    see('here');sh('in_modim');wrong('here','go back to Retzeh',None);wrong('all','only go back as far','back')
-    wrong('back','feet have moved back','all','stepped_back');wrong('fine','Habit is strong','again','unsure');nxt('had_in_mind')
-    see('ok');sh('hallel_intro');ok(('women’s festival' in cap())!=m,'festival: '+cap());nxt('hallel');see('sit');sh('how');wrong('sit','witnesses stand','stand');wrong('whole','two paragraphs','half','whole_half');wrong('no','Ashkenazi custom','yes','bracha_q');say('hallel')
-    for i in range(5):
-        if i==2:pg.wait_for_selector('#panel [data-n]');sh('psalms')
-        press('#panel [data-n]')
-    for i in range(4):
-        if i==1:sh('hodu')
-        press('#panel [data-n]')
-    nxt('hallel_end')
+        pg.wait_for_selector('#shul .hnd[data-g=wash]',state='attached');drag('wash',450,690);no('almost no effort');sh('jobs_no');tap('cook');has('Cooking is allowed');tap('wash');sh('jobs_on');drag('knit',450,690);has('needles');sh('basket');tap('paint');has('planned');bar('basket2')
+    tap('door' if m else 'door');tap('me','knock')
+    pg.wait_for_selector('#shul .hnd[data-g=slip]',state='attached');sh('where_words');drag('slip',330,284);no('offerings of Rosh Chodesh');tap('slip');sh('slip_up');tap('modim');no('just before it');drag('slip',330,386);K.say('veYav')
+    nxt('slip_intro');tap('slip','ribbon');has('Not yet')
     if m:
-        nxt('before_musaf');see('head');sh('tef_first');wrong('head','last thing I put on',None);wrong('arm','comes off last','hand')
-        btn('Unwind my hand','unwind_hand');btn('Lift it off','head_off');btn('Unwind my arm','arm_off')
-        see('later');sh('away_q');wrong('later','respectful','away')
-        for i in range(4):
-            press('#panel [data-n]')
-            if i==1:sh('winding')
-        btn('Into the bag','wound')
-        btn('Finish Musaf','musaf')
+        has('That’s the end of Retzeh');sh('ribbon2');pg.click('#shul .tp[data-g=slip]');nxt('caught')
+    tap('modim');no('go back to Retzeh');tap('av','in_modim');no('only go back');tap('small');tap('retz')
+    tap('retz');no('feet have moved back');tap('close');no('has to be said');sh('stepped_back');tap('av');tap('small');has('thought about it');sh('sure');tap('close');no('Habit is strong');tap('av')
+    # Hallel
+    pg.wait_for_selector('#shul .tp[data-g=me]');has('Hallel');ok(('women’s festival' in cap())!=m,'festival: '+cap());tap('me','hallel');tap('h113');no('Ashkenazi custom');sh('hallel_no');tap('hbra');K.say('Hallel')
+    tap('h114');no('in order');tap('h113');tap('h114','hallel2');tap('h115a');no('leave out two');sh('hallel_half');tap('h115b');tap('h116b');tap('h117','hallel3');tap('h118')
+    for i in range(4):tap('hodu','hodu' if i==1 else '')
+    tap('c4');no('right to left')
+    for i in range(4):tap(f'c{i+1}','torah' if i==2 else '')
+    bar('torah4')
+    if m:
+        tap('head','tef');no('opposite order');tap('arm');no('comes off last');tap('hand');tap('head','tef2');tap('arm')
+        tap('sid','wind');no('into their bag first');drag('arm',290,560);no('wind the strap')
+        for k in('head','arm'):
+            for i in range(3):tap(k)
+            sh('wound_'+k)
+            drag(k,290,560) if k=='head' else tap(k)
+        sh('bagged');tap('sid');tap('me');page('musaf')
     else:nxt('across')
-    see('fast');sh('food');wrong('fast','We don’t fast','make');see('usual');sh('supper');wrong('usual','add a special dish',None);v('chick' if m else 'pud')
-    see('yes');sh('bread');v('yes' if m else 'no')
-    btn('Spread a cloth');btn('Add flowers');sh('table');btn('Sit down to eat')
-    K=make(pg,E,sh)
-    if m:K.meal(1,['rc_treat','salad'],add=['Ya’aleh veYavo'],shot='meal');see('yes');wrong('yes','don’t repeat bentshing','no','forgot_bentsh')
+    # supper from the fridge
+    pg.wait_for_selector('#shul .hnd[data-g=salad]',state='attached');sh('fridge');drag('salad',424,1060);bar();no('special dish');sh('supper_no');tap('fish');tap('chick' if m else 'pud');ok(pg.locator('#panel [data-hb]').count()==1,'no way to sit down')
+    if m:drag('loaf',424,1060);has('a mitzvah')
+    tap('cloth');tap('flowers');sh('laid');bar()
+    if m:K.meal(1,['rc_treat','salad'],add=['Ya’aleh veYavo'],shot='meal');tap('top','bentsh_again');no('don’t repeat bentshing');tap('close')
     else:K.meal(0,[('salad','adamah'),('rc_treat','Shehakol')],shot='meal')
     if m:
-        nxt('saturday');see('old');sh('wear');wrong('old','nicely dressed','nice')
-        pg.wait_for_selector('[data-b]');sh('doorway');press('[data-b]');has('still a roof','roof');sh('roof')
-        for i in range(3):press('[data-s]')
-        sh('out');press('[data-b]');nxt('cloud');see('say');sh('covered');wrong('say','doesn’t count','wait')
-        pg.wait_for_selector('[data-d=n13]');sh('nights');day('n12','Friday night');day('n16','Too late');day('n6','here to stay');sh('nights_no');press('[data-d=n13]');nxt('that_night')
-        pg.wait_for_selector('[data-s]')
-        for i in range(3):press('[data-s]')
-        press('[data-b]');btn('Look again','cloud_again');see('now');sh('veil');v('now')
-        see('sit');sh('stand_moon');wrong('sit','said standing','stand');btn('Look at the moon','look');say('moon');btn('Turn to the others','david')
-        for k in 'abc':
-            pg.wait_for_selector(f'#shul [data-g={k}]')
-            if k=='b':sh('greet')
-            pg.click(f'#shul [data-g={k}]');pg.wait_for_timeout(250)
-        see('night');sh('answer');wrong('night','turns his words round','back');see('dance');sh('dance_q');v('dance');pg.wait_for_timeout(600);nxt('dancing')
+        # Kiddush Levanah: cloud the first time; then I wait for the moon
+        tap('old','wear');no('nicely dressed');tap('door')
+        tap('moon','doorway');no('still a roof');tap('edge');has('porch roof');sh('roof');tap('out');tap('moon');has('covered, it doesn’t count');sh('covered');tap('home')
+        tap('n12','nights');no('Friday night');tap('n16');no('Too late');sh('nights_no');tap('n6');no('here to stay');tap('n13');pg.wait_for_timeout(500);sh('ringed');nxt('that_night')
+        tap('out');ok(pg.get_attribute('#rcl','data-seen')=='0','the moon is not covered at first');sh('cloud');tap('moon');has('behind the cloud');pg.wait_for_function("document.querySelector('#rcl').dataset.seen==='2'",timeout=20000);sh('clear');tap('moon')
+        tap('sid','look');K.say('moon')
+        for i in range(3):
+            tap('me','toes' if not i else '');pg.wait_for_timeout(700)
+        page('david')
+        for k in 'abc':tap(k,'greet' if k=='b' else '')
+        pg.wait_for_timeout(300);sh('greeted');v('night');no('turns his words round');sh('answer');v('back');tap('dance','circle');pg.wait_for_timeout(900);sh('dancing');tap('home')
     pg.wait_for_selector('#panel [data-b]');sh('end');lines=pg.eval_on_selector_all('#panel p','e=>e.map(x=>x.innerText)');ok(len(lines)==(3 if m else 2) and all(len(x)<=45 for x in lines),f'lines {lines}')
-    ok('Saturday night' in lines[2] if m else not any(x in pan() for x in ('moon','Musaf')),f'end {pan()}')
-    pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
+    ok('Saturday night' in lines[-1] if m else not any(x in pan() for x in ('moon','Musaf')),f'end {pan()}')
+    pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');c.close();return E
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);E=[]
     for a in sys.argv[1:]:
-        who,W,H=a.split(',');E+=run(b,who,int(W),int(H))
+        who,W,H=a.split(',')
+        try:E+=run(b,who,int(W),int(H))
+        except Exception as x:
+            E.append(f'{a} stopped: {str(x)[:500]}')
+            for c in b.contexts:
+                for q in c.pages:q.screenshot(path=f'rc_stop_{who}.png');print(q.inner_text('#cap'))
     b.close();print('ERRORS',E)

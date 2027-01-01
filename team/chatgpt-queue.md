@@ -12,7 +12,7 @@ Sam has closed this. He approved `originals/rabbi-new-sheet.png` and `originals/
 - When a scene needs him, **leave his place empty**: an empty chair, or clear floor. Editor puts him there from the approved sheets.
 - `originals/rabbi-shiur.png` stays in the game as it is. Sam loves it.
 
-**A new design is being planned** (Sam, 1 January). He will bring you its brief himself, in your chat. Until he does, the rules above stand: don't start it, and don't put his photographs or any trial of it in this repository, which is public.
+**The one exception is his new design,** in `team/rabbi/brief.md`. Paint only what that page asks for.
 
 ## Questions of halachah
 **Don't ask Sam, and don't stop.** Write the question in the pull request under "For Editor", paint what this page says, and go on to the next picture. Editor looks it up in Peninei Halacha and takes to Sam only what that doesn't settle. If a picture can't be painted without the answer, skip it and take the next.
@@ -36,7 +36,14 @@ Already settled, so there's no need to ask:
 - Each person wears the same clothes all through one event, from the front and from behind.
 - An item is done if its file is already in `originals/`. Look there first, and skip it.
 
+## First of all: the Rabbi's character
+Sam, 1 January: "I want painter to prioritise my character page." **Open `team/rabbi/brief.md` and do that before anything on this page.** The brief, the references and Sam's answers are all in that folder. Stage 1, the head, is settled. Paint stage 2 again (`stage-2-body-b.png`, 6¾ heads), push it to the same pull request, and go straight on with the list below.
+
 ## Start here: the next two passes
+**Received on 1 January, checked and in, thank you:** `torah-dancers`, `children-tallit`, `tisha-shul-night`, `sukkot-shop`, `yard-places`, `yard-above`, `sechach-above`, `shul-lulav`; `chametz-coat`, `-desk`, `-window-seat`, `-work-bag`, `-foods`, `-fire`; `pesach-foods`, `-hob`, `-oven`, `-sink`, `-cupboard-open`, `-cupboard-taped`, `kashering-things`; `yom-tov-hob`, `yom-tov-plates`; `tisha-objects`; `elul-shore`. Don’t paint these again.
+
+**Next, after the Rabbi: `simchat-torah-shul.png`, 1536 by 1024.** Our own shul on Simchat Torah, from the back, with the pews pushed against the side walls and the floor clear. **Men and women are side by side:** the mechitza runs from the back of the room towards the ark, as in `tisha-shul-night.png`, women on the left and men on the right. It never runs across the room. The ark is open in the middle at the front with the bimah before it. On the right, circles of men and boys, three of them holding a Sefer Torah, and only three. On the left, circles of women and girls holding hands. Evening, every light on, about ninety people. Then the same room again with nobody in it, `simchat-torah-shul-empty.png`. These replace `women-simchat-torah.png`, whose mechitza runs the wrong way; that was Editor's mistake in the brief, not yours.
+
 Two passes on 1 January gave about 25 pictures each before the usage ran out. So **plan on 25 pictures a pass**, in this order. Sheets on green hold **eight to twelve things each**, well apart, about the same size: one picture, many props. If a pass ends early, the next one goes on from the same place.
 
 The game is being changed so that the player does things with their own hands. That's why these come first.
@@ -45,13 +52,19 @@ The game is being changed so that the player does things with their own hands. T
 
 *First, four of yours that Sam wants changed (1 January). Keep each picture's place, size and light, and change only this. Save over the same file name:*
 - `torah-dancers.png`: **three Sifrei Torah only.** Some men hold one, and the rest dance without. As many men as there are in our shul on Yom Tov, so the floor is full: about forty, all ages, with boys among them.
-- `women-simchat-torah.png`: the women are **dancing too, and joyful,** in circles, hands joined. No Sifrei Torah with them.
+- (Replaced by `simchat-torah-shul` above: leave this one.) `women-simchat-torah.png`: the women are **dancing too, and joyful,** in circles, hands joined. No Sifrei Torah with them.
 - `children-tallit.png`: **boys and girls.** Many of the children more funky and casual in what they wear: bright socks, sneakers, a stripy jersey, curly hair loose, a cape from Purim. Nothing with writing or a character on it. **The big tallit has its tzitzit, one bunch at each corner we can see.**
 - `tisha-shul-night.png`: not everyone has their own light. **The lights of the shul are dim,** and a few people share a torch or a candle. Some sit on **children's chairs or on cushions,** some on the floor.
 
 *Then one small one:* `sukkot-shop.png` is approved, and the shopkeeper needs **a different face, hair and clothes:** a woman of about 60 with a green patterned headscarf tied at the back and reading glasses on a cord. Everything else stays.
 
 `hoshanot-walk.png` and `tisha-floor.png` are approved as they are. Thank you.
+
+*Then the sukkah, which Sam played today and wants rebuilt. Four pictures, before anything else below:*
+- **The yard from the front,** `yard-places.png`, 1536 by 1024. Our Sukkot yard as it is now in style and light, by day, with **six clear places** a sukkah could stand, each with open ground of its own and nothing crossing in front of it: on the open lawn, under a big leafy tree, under the edge of the house's roof, beside the neighbours' tall wall, under a washing line, and beside three rubbish bins. No sukkah, no people.
+- **The same yard from straight above,** `yard-above.png`, 1536 by 1024, each thing in the same place: the tree's round crown with its shadow, the roof's edge, the top of the wall, the washing line with a few cloths, the bins, the lawn.
+- **The sukkah's parts from straight above,** `sechach-above.png`, one sheet on green: a palm branch, a leafy branch, a bamboo pole, a narrow wooden beam, a wide plank, a rolled bamboo mat, a plastic sheet, an iron sheet, each long and straight, and a bare square wooden frame.
+- **Shul on Sukkot,** `shul-lulav.png`, from exactly the viewpoint and size of `shul-standing-yom-tov.png`, with everybody in the same place. Almost all the men hold a lulav in the right hand and an etrog in the left, and about one woman in ten. The lulavim stand upright above their shoulders.
 
 *Then, in order:*
 1. **Hands.** My two hands from my own eyes: the lulav bound in the right and the etrog in the left, tip down, then tip up. Then six directions are already there. One sheet.
@@ -77,7 +90,10 @@ The game is being changed so that the player does things with their own hands. T
 19. **The kitchen with five things wrong, and the same put right,** as in 2a.
 20. Lost in the street; the bicycle with a helmet; Korech and the glass basin, as below. Two sheets.
 21. Two scenes from the new chapters: a small table by a window at dusk with two silver candlesticks on a tray, nobody there; and an open cardboard box of wedding presents on a dining-room floor, with tissue paper, no writing. And on green, Rachel in her cream lace cardigan and plum skirt with the **flowered scarf**, both hands over her eyes, from the side: the same Rachel as in `rachel-candles`.
-22. Then go down the list below.
+22. **The Beth Din's room, again, and its three dayanim.** Sam: "Room design is wrong and we need better versions of these dayanim but fine in principle". A real office in Cape Town where a Beth Din sits: a long polished table, shelves of sefarim with plain spines, a window with the mountain, good light, two chairs on our side seen from behind, nobody in them. Not a courtroom and not a kitchen. Three dayanim on the far side, pleasant and friendly, in dark suits and ties, with kippot or black hats off on the table; three different ages, faces and beards, and nobody like the Rabbi, Ezra or anybody else in the game. No writing. Also the room with nobody in it, and each dayan on green at the table: listening, speaking, laughing.
+23. **The new month and the Omer,** one sheet on green and two pictures: a wooden board with forty-nine small empty pockets, and a blank card; an open siddur with empty pages, seen from straight above; potatoes in foil, and dry branches. Then the yard of the shul at night with room for a fire, and a blank month page of a wall calendar.
+24. **Enamel pins,** one sheet on green, all the same round size with a thin gold rim: a sukkah; an open front door with a set table behind it; a tefillin box with its strap; two Shabbat candles; an open book; a price tag; a purse; a lulav and etrog. Three backgrounds of each: deep green, blue and pink. No writing.
+25. Then go down the list below.
 
 ## The list, in order
 
@@ -150,7 +166,7 @@ No writing on anything, no brands.
 - b. The shul before dawn: every light on, dark windows, people in coats. And a man at the bimah with a shofar to his lips, on green.
 - c. Mom, front and three-quarter and on a phone screen, with the face she has in `originals/phone-contact-portraits.png`. Ezra's front door from the street.
 
-### 9. Tu Bishvat
+### 9. Tu Bishvat (and section 17, the fruit, which Sam asked for)
 - a. A fig tree in leaf with three figs, one small and green, two ripe. On green.
 - b. The shul garden: a lawn and a bed of turned earth, late afternoon. 900 by 1200. Five children in school clothes round a hole, one with a watering can, on green.
 - c. On green: a fig sapling with its roots in a ball of earth; planted and leaning; tied to a stick; a spade.
@@ -232,3 +248,34 @@ Each on green, unless it says otherwise.
 - A peach, a plum, a mango, a slice of watermelon and a banana, each whole and then bitten once. A date opened flat to look inside.
 - Korech: two pieces of handmade round matzah with maror between them, and the same with a dip of charoset.
 - A clear glass basin full of water to just under the rim, with three drinking glasses standing under the water.
+
+### 15. Tefillin by hand
+The pictures in the game now are the approved painting with its straps painted out by a tool. Keep to `originals/daniel-tefillin-review-2.png` in everything.
+- a. **Daniel's left arm, with nothing on it.** Green background, 1024 by 1536. The same shirt, rolled sleeve, pose and hand as in that painting, from the shoulder to the fingertips, in the same place on the page. No tefillin, no straps, no marks where they were. The five fingers are easy to tell apart.
+- b. **Daniel's head, with nothing on it.** Green, the same pose, kippah pushed back a little, hairline clear to see. The back of his head and neck are finished.
+- c. **The two tefillin, lying down.** Green, two objects well apart. The arm tefillin: one plain box and one long strap. The head tefillin: a box with a raised shin on its side (three strokes on the wearer's right, four on his left), a strap that closes in a loop with a square knot, and two long ends. No other letters.
+- d. **Daniel standing with his tefillin on,** front, sleeve rolled, no Torah in his arms, no tallit. Green. For the moment he takes them off.
+- e. **A small book with pictures, closed.** Maroon cover, a drawing of a tefillin box on it and no writing.
+
+### 16. Friday and the night of Shavuot
+Both are drawn by hand now, so these change how the chapters look the most. No writing anywhere.
+- a. **The side wall of the shul at night,** 1536 by 1024, lit: a doorway with three steps up to a hall, a long table with a white cloth, a wooden outside door. The same wood and light as `shul-shavuot-night`.
+- b. **The front steps of the shul at night and at dawn,** 1024 by 1536 each: the open door on the left with warm light in it, Table Mountain and the houses on the right.
+- c. **Ruth's field,** 1024 by 1536: a harvested barley field in the late afternoon, low hills, one tree. Clear ground in the middle. Nobody there. And on green: a wooden cart, empty and loaded; a clump of standing barley; a tied sheaf; a few fallen ears; a wide basket, empty, half full and full.
+- d. **On green:** two blank stone tablets with rounded tops, side by side; a small Torah scroll; Mount Sinai in cloud; a tent; a stone gate with a tower; a ram's horn; a pillared hall.
+- e. **On green, for Friday:** an electric hot plate with a pot on it; an urn; a shirt on a hanger in white, in light blue and a grey jersey; the top of a trouser pocket, closed, and turned inside out; a belt open with a clip at each end, and the same belt closed with a house key as its buckle.
+- f. **The inside doors of the shul, shut,** from the middle of the aisle, 1024 by 1536, at night. Square-headed, no arch.
+
+### 17. Tu Bishvat: the fruit
+Sam asked for these on 1 January. They replace the drawn fruit, and the fruit lines in sections 12, 13 and 14. On green, well apart, no plate under them, no writing. Each must be told from the others at 60 pixels wide.
+- a. **The five kinds from the saying,** in two rows. Above, whole: three olives, three dates, a small bunch of grapes, a purple fig, a pomegranate with its crown. Below, opened or bitten: an olive with its stone showing, the grapes with a few gone, the fig cut in half, the pomegranate cut open.
+- b. **The date, close up,** four pictures of one size: whole; cut open and lying flat, clean, with its stone; cut open with one small pale worm beside the stone, plain to see and not horrible; the stone by itself.
+- c. **The other fruit,** whole and then bitten once: a peach, a plum, a mango, a slice of watermelon, a banana, an orange, an apple.
+- d. **`dad-free-parking`,** 1024 by 1024, with a background: a dad in his forties, in a kippah and weekday clothes, standing beside his small parked car with both arms in the air, overjoyed, because the parking was free. A Cape Town street, daylight. A plain blue sign with a white P is allowed, and no other writing, number plate or brand. He isn't the Rabbi or anyone else in the game.
+- e. **The fig tree in an orchard,** the same tree four times, same size and place: bare in winter, in first leaf, in full leaf, and in full leaf with ripe figs.
+
+### 18. Shabbat day and Rosh Hashanah
+Both play by hand now, with these things drawn. No writing anywhere.
+- a. **The simanim,** on green, nine white plates of one size, seen from the same height, two rows: black-eyed beans; dates; leeks, sliced; beetroot, sliced; apple slices; a bowl of honey with a wooden dipper; cubes of pumpkin; a pomegranate cut open with its seeds clear; the cooked head of a fish with a slice of lemon, neat and not frightening. And one empty plate. Each must be told from the others at 60 pixels wide.
+- b. **On green:** seven plain wooden cards, each on a cord, and the small board with hooks they hang from; a linen pocket turned inside out; three coins; a folded white tissue; a small china dish; a white cotton handkerchief; a simple gold crown without a cross or any top ornament; a child's soft toy rabbit in grey.
+- c. **The listeners at the Rabbi's shiur,** on green, seen from behind, for the front of a picture: four men in kippot and two women, mixed ages, two with open books. They sit on ordinary chairs.

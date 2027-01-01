@@ -11,8 +11,8 @@
    Vayikra 19:33, and the example from Bava Metzia 58b, "אם היה גר ובא ללמוד תורה, אל יאמר לו…". Thirty-six times in the Torah: Bava Metzia 59b.
    The name: "פלוני בן אברהם אבינו", Shulchan Aruch, Even HaEzer 129:20. The leftovers back in the fridge: Shabbat 22:16, "וכן מותר להחזיר את המאכלים שנותרו מהסעודה למקרר".
    The pictures are cut by tools/prep_friend.py. The three dayanim have no names, and are nobody we know */
-const NM9=()=>M()?{n:'Josh',he:'he',He:'He',him:'him',his:'his',f:'josh_f',b:'josh_b',sh:'josh_f',due:'the bris and the mikveh',full:'Yehoshua ben Avraham avinu'}
-  :{n:'Leah',he:'she',He:'She',him:'her',his:'her',f:'leah_f',b:'leah_b',sh:'leah_sh',due:'the mikveh',full:'Leah bat Avraham avinu'};
+const NM9=()=>M()?{n:'Josh',he:'he',He:'He',him:'him',his:'his',f:'josh_f',b:'josh_b',sh:'josh_f',due:'the bris and the mikveh',full:'Yehoshua ben Avraham Avinu'}
+  :{n:'Leah',he:'she',He:'She',him:'her',his:'her',f:'leah_f',b:'leah_b',sh:'leah_sh',due:'the mikveh',full:'Leah bat Avraham Avinu'};
 YEAR.friend={n:'A friend’s big day',s:w=>w==='m'?'Josh has something to tell me':'Leah has something to tell me',b:'Peninei Halacha',src:'Converts 1; Shabbat',c:'#8a4f6d',own:1,p:[],go:()=>friend9()};
 YEAR.cards={n:'Practising with a friend',s:'Questions on cards',b:'Peninei Halacha',src:'Shabbat; Kashrut; Berakhot',c:'#8a4f6d',own:1,p:[],go:()=>friend9(1)};
 THUMB.friend=()=>`<img src="${IMG.ml_home}" alt="" style="object-position:50% 80%"><svg viewBox="-60 -60 120 120"><g transform="rotate(-9)"><rect x="-38" y="-30" width="50" height="66" rx="5" fill="#8a4f6d" stroke="#3a2417" stroke-width="4"/></g><g transform="rotate(7)"><rect x="-14" y="-32" width="50" height="66" rx="5" fill="#fff6e2" stroke="#3a2417" stroke-width="4"/><path d="M-4 -14h30M-4 0h30M-4 14h18" stroke="#8a4f6d" stroke-width="5" stroke-linecap="round"/></g></svg>`;
@@ -162,7 +162,13 @@ function friend9(only){const my=++run,gone=()=>my!==run,W=S.who==='w',N=NM9(),n=
   BD.cups=2;A.pour();await step(.3,8);await say(1,'He pours the tea. “Milk is in the small jug. Now, they’re all at your table.”');if(gone())return;
   await cardB(1,pick.ni[0]);if(gone())return;
   /* two of them differ, and both are right */
-  await cardB(0,'lower');if(gone())return;await say(0,'“In my father’s house it was the upper one, every time.”');if(gone())return;await say(2,'“And in mine the lower. The Shulchan Aruch writes the lower.”');if(gone())return;await say(0,'“So we’ll eat at each other’s tables, and hear both.”');if(gone())return;
+  /* Sam, 1 January 2027: "They should only argue about things that are a genuine machloket acharonim. My choice is whether you hold your fingers to the candle before the bracha because it's a Birkat nehenin or after because it's shevach".
+     Before: Mishnah Berurah 296:31, "ורואה בצפרנים ומברך". After: Kitzur Shulchan Aruch 96:9, "שלאחר בורא מאורי האש מסתכלין בצפרנים".
+     Rav Moshe: Igrot Moshe, Orach Chaim 5:9:9. Sam, the same day: "Rav Moshe also speaks about the two ways to do the candles with the fingers" */
+  await say(0,'“At Havdalah, when do you hold your fingers to the flame? Before the bracha, or after it?”');if(gone())return;await ans('After it. I learnt it that way at the table.');if(gone())return;
+  await say(0,'“We did it before, in my father’s house. First I see by its light, and then I make the bracha. That’s how the Mishnah Berurah has it.”');if(gone())return;
+  await say(2,'“And we did it after. First the bracha, and then I use the light. That’s how the Kitzur has it.”');if(gone())return;
+  await say(0,'“He and I have been doing Havdalah together for thirty years, and we still don’t agree.”');if(gone())return;await say(1,'“Rav Moshe Feinstein writes about both ways. Keep to your table’s.”');if(gone())return;
   await cardB(0,pick.ni[1],'back');if(gone())return;
   await cardB(2,pick.bk);if(gone())return;
   await step(.45,9);if(pick.ni[2]){await cardB(1,pick.ni[2]);if(gone())return}

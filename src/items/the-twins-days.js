@@ -111,10 +111,10 @@ async function twinsKiddush8(gone,next,say8){const W=S.who==='w',K='twins',pal=W
    ['pal',pal,...pp,[[`${pal}: “You haven’t stopped talking since davening. Shall I hold him, so you can eat?”`,'“Yes, please”']]],
    ['piet','Pieter','',326,[['Pieter: “I’ve had tea and two pieces of cake. Somebody told me that they said her name out loud in there.”','“They did. Thank you for coming”']]]],
   RK='kiddush',hall=()=>{const a=Q.filter(p=>!st.met[p[0]]).slice(0,2),who=(p,x)=>{const h=p[2]?tallAt(RK,p[2],x,1040,1):172*cmAt(RK,x,1040,1),d=p[2]?stand7(p[2],x,1040,h):`<g transform="translate(${2*x} 0) scale(-1 1)">${PIET8(x,1040,h/261)}</g>`;return st.kid?thing7(p[0],p[1],x-64,1034-h,128,h+10,d+dot7(x,1040-h*.45)):d};
-   box7(1300,1264,`<g transform="scale(1 -1)">${pic('kiddush',0,-2,1300,1264)}</g>${pic('kiddush',0,0,1300,1264)}<rect x="-2000" y="1262" width="5300" height="2000" fill="#8a5230"/>`
+   box7(1300,1264,`<rect x="-2000" y="-2000" width="5300" height="2002" fill="#6b3d1e"/>${pic('kiddush',0,0,1300,1264)}<rect x="-2000" y="1262" width="5300" height="2000" fill="#8a5230"/>`
     +(st.held?hold8(pp[0],388,1056,tallAt(RK,pp[0],0,1056,1),BOY8,1):'')+(W?hold8(C.w,478,1046,tallAt(RK,C.w,0,1046,1),GIRL8,1)+whoAt(RK,C.m,576,1040):whoAt(RK,C.m,478,1040)+hold8(C.w,576,1046,tallAt(RK,C.w,0,1046,1),GIRL8,1))
-    +a.map((p,i)=>who(p,706+i*116)).join('')+(st.held?`<g transform="translate(650 1112) scale(-.95 .95)">${PRAM8}</g>`:TWINP8(650,1112,.95,1,1))
-    +(st.kid&&!st.ate?thing7('cake','The cake',238,764,112,108,dot7(294,818)):''),[236,500,690,520],1);still8()};
+    +a.map((p,i)=>who(p,706+i*116)).join('')+(st.held?`<g transform="translate(650 1106) scale(-.76 .76)">${PRAM8}</g>`:TWINP8(650,1106,.76,1,1))
+    +(st.kid&&!st.ate?thing7('cake','The cake',238,764,112,108,dot7(294,818)):''),[236,560,690,480],1);still8()};
  S.t=690;await next(hall);if(gone())return;
  await okay('The kiddush is ours today. The Rabbi says it for everyone.','We listen to the bracha on the wine, and answer.','Amen');if(gone())return;st.kid=1;A.good(2);c='People come over to see the twins.';s='There’s cake on the table.';
  for(;;){hall();q=await pickOne(c,s,st.ate||Object.keys(st.met).length?[['ok','Walk home',1]]:[]);if(gone())return;c=s='';if(q==='ok')break;
