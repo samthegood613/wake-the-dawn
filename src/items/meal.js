@@ -17,7 +17,8 @@
      mid     a pause between the courses: {then:['chick'],go:async set=>{...}}. What is in then comes to the table only afterwards. set() puts the table back
      ten     1 when ten men have eaten bread: the zimun adds Eloheinu (5:5)
      zimun   'wed' for the meal of a wedding or of sheva brachot, with ten men: it also adds “in whose dwelling place is joy” (5:11, and Mishpacha 5:20).
-             The words are in the siddur (Koren Ashkenaz, the zimun after a wedding or sheva brachot). Sam, 1 January 2027: "Yes, the wedding words"
+             The words are in the siddur (Koren Ashkenaz, the zimun after a wedding or sheva brachot). Sam, 1 January 2027: "Yes, the wedding words".
+             Devai haser comes after the first answer and before the leader asks leave, as it does there. Sam, the same day: "Add it"
    Peninei Halacha, Berakhot. 2:11 right twice, then left twice. 2:13 the bracha before drying. 2:14 no talking until Hamotzi. 3:2 both hands on the bread.
    3:4 one person says Hamotzi for everyone. 3:5 bread has salt in it now, and many add some. 3:6 Hamotzi covers the food of the meal. 4:7 Retzei and Ya'aleh veYavo in the
    third bracha, Al Hanissim in the second. 5:5 the words of the zimun. 5:7 a woman doesn't make up the three, and answers when there are three men.
@@ -94,6 +95,7 @@ function meal(o){const my=run,gone=()=>my!==run,k=o.k||'eat',D=o.day||[],shab=D.
     /* the men who make the zimun stay in sight under the words, on a small phone too */
     if(T[0]==='ml_many'||T[0]==='ml_shab'){const base=shulFit;shulFit=()=>{const c=$('#cap').getBoundingClientRect(),p=$('#panel').innerHTML?$('#panel').getBoundingClientRect():null,t=c.height?c.bottom+6:62,b=p&&p.height?p.top-6:vh-90;Z=[450,530,Math.max(500,(b-t)*760/vw)];base()}}
     await okay(`<span class="he" style="display:block;font-size:20px">רַבּוֹתַי נְבָרֵךְ</span>${L}: “Rabotai, nevarech.”`,'My friends, let us bentsh.'+(o.teach?(zm[4]?' '+zm[4]:' This is a zimun, because three men have eaten bread together.')+(M()?'':' I answer too.'):''),'Answer');if(gone())return{left:1};cap('');await sayIt('mzim1');if(gone())return{left:1};
+    if(o.zimun==='wed'){await okay(`<span class="he" style="display:block;font-size:20px;line-height:1.35">דְּוַי הָסֵר וְגַם חָרוֹן, וְאָז אִלֵּם בְּשִׁיר יָרֹן. נְחֵנוּ בְמַעְגְּלֵי צֶדֶק, שְׁעֵה בִּרְכַּת בְּנֵי אַהֲרֹן</span>${L}: “Devai haser vegam charon, ve’az ilem beshir yaron. Nechenu vema’gelei tzedek, she’eh birkat benei Aharon.”`,'Take away pain and anger, and then even someone who can’t speak will sing. Lead us on the paths of what is right, and hear the blessing of the sons of Aharon.','Go on');if(gone())return{left:1}}
     await okay(`<span class="he" style="display:block;font-size:20px">בִּרְשׁוּת מָרָנָן וְרַבָּנָן וְרַבּוֹתַי, ${zm[0]}</span>${L}: “Birshut maranan verabanan verabotai, ${zm[1]}.”`,`With your leave, ${zm[4]?'':'teachers and friends, '}${zm[2]}`,'Answer');if(gone())return{left:1};cap('');await sayIt(zm[3]);if(gone())return{left:1}}
    const add=[];if(D.includes('chan')||D.includes('pur'))add.push('hanis');if(D.includes('shab'))add.push('retzei');if(['rc','yt','chm'].some(z=>D.includes(z)))add.push('yaaleh');
    const why={hanis:'Al Hanissim is for Chanukah and Purim.',retzei:'Retzei is for Shabbat.',yaaleh:'Ya’aleh veYavo is for Yom Tov, Chol Hamoed and Rosh Chodesh.'},dn={hanis:D.includes('pur')?'Purim':'Chanukah',retzei:'Shabbat',yaaleh:D.includes('yt')?'Yom Tov':D.includes('chm')?'Chol Hamoed':'Rosh Chodesh'};

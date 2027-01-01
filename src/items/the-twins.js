@@ -51,7 +51,7 @@ function theTwins(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==
   learn=async()=>{A.page();await pages7('#7c6bb0',[{b:'Peninei Halacha, Berakhot 17:3',h:'Good news, and its bracha',t:'<p><b>Good news that is mine alone:</b> Shehecheyanu.</p><p><b>Good news that we share:</b> Hatov Vehametiv, “who is good and does good”. It’s good to me, and to somebody else as well.</p><p>One of us says it, and the other answers Amen.</p>'},
    {b:'Peninei Halacha, Berakhot 17:13',h:'A new baby',t:'<p><b>A boy:</b> his parents say Hatov Vehametiv.</p><p><b>A girl:</b> they say Shehecheyanu when they first see her.</p>'},
    {b:'A note in my siddur',h:'What our Rabbi told us',t:'<p>We asked our Rabbi about twins, a boy and a girl.</p><p>“One of each, so Hatov for the pair.”</p>'}],'Close my siddur')};
- a=await pickUp('twins','I was in the middle of the twins’ first days.',a);if(gone())return;
+ a=await pickUp('twins','I was in the middle of the twins’ first days.',a,2);/* 2: the names and Shabbat are new questions */if(gone())return;
  S.t=840;S.L=S.Ls=1;NO=0;
  await next(ward);if(gone())return;
  await tap7(K,'Our twins were born this morning, a boy and a girl.','While the nurses weigh them, I open my siddur.',['siddur'],{door:'The nurses will phone us when they’re ready.',phone:'The nurses will phone us when they’re ready.'});if(gone())return;await learn();if(gone())return;
