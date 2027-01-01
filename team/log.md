@@ -1858,3 +1858,13 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 
 **Done:** "My times" (`short-on-time.js`, `latePace_<who>`): quicker, as given, 1¼ or 1½ times, or any line by hand. The plan that fits is worked out from my own times, and the chart's columns stay as they are. If even the shortest plan takes me longer than I have, the morning gives me that long. The fourth and fifth mornings are now 12 and 10 minutes, because with Sam's new times a longer plan would have fitted.
 **Painter:** section 2b has Sam's corrections to the standing shuls, Friday night and the third meal.
+
+## 1 January, 09:13 SA time · Editor · Chol Hamoed, the Chanukah show, Yizkor, and a table in the sukkah
+
+**Done, new:** Chol Hamoed is a chapter (`chol-hamoed.js`): Ya'aleh veYavo, lunch in the sukkah, which jobs wait, which washing waits, an outing with fruit and water. The Chanukah show has the battle, the sealed jug and Al Hanissim (`chanukah-show.js`), and the first night begins with a trip to the shop for candles. Yizkor is tapped and played on all four days.
+**Done, Sam's answers:** a blood spot is lifted out of an egg; soaked and rinsed leaves are enough, and the window is stricter; Pretzel may eat first or second; an ordinary wool suit needs no check and an expensive one does; three cereals with their brachot; the bathroom light stays on; my dvar Torah on Friday night comes from what I've learnt; wine or grape juice at the Purim meal.
+**Done, Painter's pictures:** Leah and Josh come to the sukkah on the first night, so as Daniel there are three men and a zimun. The roof and the decorations are chosen by tapping the painted things.
+**Painter:** read `AGENTS.md` again. Up to six pictures in one pull request, no log entry, and the settings Sam asked me to choose. New in the queue: section 2, and cereals under 3b.
+**Spelling:** Chol Hamoed, as in Sam's book.
+**With Sam:** washing and shaving on Chol Hamoed (his book and Peninei Halacha differ), Shir Hama'alot, and whether a player may stay for Yizkor.
+**Next:** the brit, the seder and the shul pictures from the three helpers still at work.

@@ -20,11 +20,9 @@ def run(b,who,W,H):
     opened();v('new');pg.wait_for_timeout(300);ok(pg.evaluate("k=>localStorage[k]",key) in('null',None),'start again kept the old trail');pg.wait_for_selector('#panel [data-v=ok]');ok('three weeks' in cap(),'start again: '+cap());sh('again')
     # from the last step to the end, and nothing is left behind
     pg.evaluate("([k,l])=>localStorage.setItem(k,JSON.stringify({a:0,n:3,l}))",[key,ALL]);opened();v('on');pg.wait_for_timeout(300)
-    for _ in range(12):
-        if 'last day of Pesach' in cap():break
-        for s in('#panel [data-v=ok]','#panel [data-n]'):
-            if pg.query_selector(s):pg.click(s);break
-        pg.wait_for_timeout(900)
+    for _ in range(30):  # look and tap in one step, so that a caption can't change in between
+        if pg.evaluate("""()=>{if(document.querySelector('#cap').innerText.includes('last day of Pesach'))return 1;const b=document.querySelector('#panel [data-v=ok],#panel [data-n]');if(b)b.click();return 0}"""):break
+        pg.wait_for_timeout(600)
     yizkor(pg,sh,E,'last day of Pesach');pg.wait_for_selector('#panel [data-ch]');sh('end');ok(pg.evaluate("k=>localStorage[k]",key) in('null',None),'the trail was kept')
     print(who,W,H,'ERRORS',E);pg.close();assert not E
 with sync_playwright() as p:
