@@ -2120,3 +2120,17 @@ Left: Minchah is still spelt so in Chol Hamoed and in the page of words. At the 
 **Done.** Purim, Chanukah, the week before Pesach, Sukkot and Simchat Torah, and the Omer to Yom Kippur, are read through and joined. Painter's jug with the broken seal is in the Chanukah show. A dark room stays dark to the bottom of the phone.
 **Not done.** The sizes in Yom Kippur (food, phone, siddur), Tisha B'Av (siddur, tefillin) and Sukkot (Ezra and the table in the yard) are still off by the ruler. Josh's father wears a suit at the bonfire, and Josh has no suit for his own Kiddush.
 **Next.** The everyday chapters, when the third helper is done. Then the sizes, and the regrouped chapter list when Sam has answered.
+
+## 1 January, 23:05 SA time · Editor · The front door, standing in shul, and giving back what I found
+
+From the December review (the list in `team/reviews`), and from Sam's audit for "do, don't show".
+
+**Done**
+- **The front door, after davening, opens onto the map.** It was a panel with a list of buttons. Now I tap the house I'm going to, and a slip under each sign says what I have there: "her mezuzot", "food for Noa", "my new dishes". Messages and the soup are at my own house. I drive straight there, without choosing it a second time. What I pack or learn first is done at home, as before. `doorMap()` in `out-and-about.js`.
+- **In shul I tap myself.** Standing, sitting, bowing, covering my eyes, three steps and up on my toes were six word buttons. They are six small pictures of me, from behind, in my own clothes. The words are in my siddur, which lies open below, and I tap it to turn the page. "Carry on" is gone.
+- **Lost property is given back.** The owner comes to my door, or I go to theirs, and I put it in their hands. Before, it ended with a message. Only hands show, until Painter has done the owners.
+- Yom Kippur: I wash only my fingers in the morning (Peninei Halacha, Yamim Nora'im 9:3). Purim: each of the three brachot is heard, with Amen. Tisha B'Av: my shoes go back on. Tu Bishvat: the three children are in the garden. Kiddush Levanah: more men are there. Midday windows have a midday sky.
+
+**Not right yet:** at the door of lost property nobody has a face. On a phone 320 wide the map's slips are small, though the whole house can be tapped.
+
+**For Painter:** section 26, d) to n).
