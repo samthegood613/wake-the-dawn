@@ -1,4 +1,5 @@
 import sys,os
+from taps import make
 from playwright.sync_api import sync_playwright
 # plays Tisha B'Av: wrong answers first, then right. m packs little, w packs everything. python3 tests/play_tisha.py m,390,780 w,320,568
 # Prints ERRORS [] if all is well
@@ -23,7 +24,7 @@ def run(b,who,W,H):
         for x in k:pg.click(f'[data-it={x}]')
     def go():pg.click('[data-go]');pg.wait_for_timeout(300)
     pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');sh('list');pg.click('[data-y=av]')
-    v('ok');v('wait');has('normal meal is eaten earlier','one big meal');v('eat');v('ok')
+    v('ok');v('wait');has('normal meal is eaten earlier','one big meal');v('eat');K=make(pg,E,sh);K.meal(1,['soup','salad'],shot='meal');v('ok')
     pg.wait_for_selector('[data-it=wine]');sh('spread')
     for bad,words in(('chicken','No meat'),('fish','No fish'),('wine','No wine')):
         pick(bad);go();has(words,bad)
@@ -31,7 +32,7 @@ def run(b,who,W,H):
     pick('egg','lentils');go();has('Only one cooked dish','two cooked');sh('two_cooked');pick('lentils','bread');sh('plate');go()
     pg.wait_for_selector('[data-v=tp]');sh('where')
     v('tp');has('Not at the table','table with friend');sh('not_table');v('fp');has('sits alone','floor with friend');v('tm');has('sit low','alone at table')
-    tap('fm');pg.wait_for_selector('[data-v=ok]');sh('corners');v('ok');sh('ate');v('ok')
+    tap('fm');pg.wait_for_selector('[data-v=ok]');sh('corners');v('ok');K.tap('bread');pg.wait_for_timeout(300);has('wash my hands','bread before washing');K.tap('cup','floor');K.wash();K.tap('bread','floor_bread');K.say('Hamotzi');K.tap('egg','floor_egg');x=K.say('Birkat','floor_bentsh');ok('Yerushalayim' in x,'bentshing: '+x);sh('ate');v('ok')
     pg.wait_for_selector('[data-it=water]');sh('bag');pick('water');go();has('don’t drink','water')
     if who=='w':pick('eichah','cushion','torch')
     go()
@@ -57,7 +58,7 @@ def run(b,who,W,H):
     else:pg.wait_for_selector('[data-v=hallel]');sh('mincha')
     v('hallel');has('Nachem','hallel');v('nachem');v('ok')
     v('now');has('stars come out','too soon');sh('dusk');v('stars')
-    v('chicken');has('no meat','chicken after');v('wine');has('no meat and drink no wine','wine after');sh('stars');v('water');sh('water');v('ok')
+    v('chicken');has('no meat','chicken after');v('wine');has('no meat and drink no wine','wine after');sh('stars');v('water');K.snack([('water','Shehakol')],[],'water');K.snack([('apple','etz')],['Nefashot'],'apple');sh('after');v('ok')
     if who=='m':v('ok');v('ok')
     pg.wait_for_selector('#panel [data-b]');sh('end');t=pan()
     ok('bread and a hard-boiled egg' in t,'meal: '+t);ok(('canvas' if who=='m' else 'rubber') in t,'shoes: '+t);ok(('wrote to someone' if who=='m' else 'still thinking') in t,'kind: '+t)

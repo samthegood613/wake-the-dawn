@@ -1,5 +1,5 @@
 /* ===== A SHIUR WITH THE RABBI: how a verse reaches my kettle =====
-   From Sam's book 2.5, "From Sinai to your Rabbi". The urn is Peninei Halacha, Shabbat 10:17. Shemot 20:10 and Devarim 17:11.
+   From Sam's book 2.5, "From Sinai to your Rabbi". The urn is Peninei Halacha, Shabbat 10:17. The tea is Berakhot 8:3. Shemot 20:10 and Devarim 17:11.
    The table starts empty. I find which book comes next, and each one adds a line to the answer. The picture is cut by tools/prep40.py */
 BOOKS.find(b=>b.id==='chumash').l.push({id:'road',t:'From a verse to my kettle',src:'Shemot 20:10',p:[
  {he:'לֹא תַעֲשֶׂה כָל מְלָאכָה',en:'You shall not do any melachah.'},
@@ -18,8 +18,11 @@ const fit6=()=>{const room=vh-(bigScreen()?210:165),s=vw>vh?room/1350:Math.max(r
 function shiurAt(who,tale){run++;S=fresh(who,2);S.yr='shiur';S.tale=tale;S.pose='up';S.t=1185;F().dressed=1;busy=false;tx=null;clearHint();$('#title').classList.remove('on');$('#lids').className='open';shiur6()}
 function shiur6(){const my=++run,gone=()=>my!==run;(async()=>{let q;const k=900/1024,d6=fit6().d,
  land=i=>{const[,,,x,y]=ROAD6[i],[w,h]=META['bk6_'+i];$('#shul #bks').insertAdjacentHTML('beforeend',`<g class="lnd">${pic('bk6_'+i,450+(x*k-450)*.84,y*k-(d6>250?60:0),w*k*.84,h*k*.84)}</g>`);A.cloth();A.tone(140,.12,.12)};
- view6();function view6(){easel(900,1350,450,`<g transform="translate(0 ${d6})"><g transform="scale(1 -1)">${pic('rabbi6',0,-2,900,1350)}</g>${pic('rabbi6',0,0,900,1350)}<g id="bks"></g></g>`)}
- await okay('The Rabbi: “Come and sit. There’s tea. What’s your question?”','A few others are already sitting round the table.','May I boil my kettle on Shabbat?');if(gone())return;
+ view6();function view6(){easel(900,1350,450,`<g transform="translate(0 ${d6})"><g transform="scale(1 -1)">${pic('rabbi6',0,-2,900,1350)}</g>${pic('rabbi6',0,0,900,1350)}<g id="bks"></g><g id="tea6"></g></g>`)}
+ /* a glass of tea stands at my place. I tap it and say Shehakol (Peninei Halacha, Berakhot 8:3). Sipped through the shiur, it has no bracha after it (10:10; Sam, 31 December) */
+ put('tea6',TP('tea',618,586,112,120,'My glass of tea'));
+ await tapFor('shiur','The Rabbi: “Come and sit. There’s tea.”','',['tea']);if(gone())return;cap('');await sayIt('shehakol');if(gone())return;sipIt();put('tea6','');
+ await okay('The Rabbi: “What’s your question?”','','May I boil my kettle on Shabbat?');if(gone())return;
  land(0);await okay('“Good. We start here. ‘You shall not do any melachah.’”','Shemot 20:10.','It doesn’t mention a kettle');if(gone())return;
  for(let i=1;i<6;i++){const later=ROAD6.slice(i+1).map((_,j)=>i+1+j),opt=shuffle([i,...shuffle(later).slice(0,2)]);let c=i===1?'“It doesn’t. So which book do we open next?”':'“And after that?”';
   if(opt.length>1)for(;;){q=await pickOne(c,'',opt.map(n=>[n,ROAD6[n][0]]));if(gone())return;if(+q===i)break;A.no();c=`“That one is ${ROAD6[q][1]}. There’s an older one here.”`}

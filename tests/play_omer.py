@@ -1,4 +1,5 @@
 import sys,os
+from taps import make
 from playwright.sync_api import sync_playwright
 # plays the Omer, a different way each time: python3 tests/play_omer.py m,390,780,miss w,320,568,day m,360,640,together
 # miss: I forget a whole day, and am sharp with Josh, then go back and live both again. day: I count by day, and tell Ezra too much. together: I count at supper (Noa's, or Ezra's for Daniel).
@@ -51,9 +52,11 @@ def run(b,who,w,h,way):
     if byday:see('ok','trap');ok('already counted' in cap(),'the trap: '+cap());v('ok')
     else:cnt(8,1,miss)
     chat(0);see('stay','choose9')
-    if way=='together':v('bag');v('ok');cnt(9,1);v('ok')
+    def snap(k):n[0]+=1;pg.wait_for_timeout(450);pg.screenshot(path=f'{t}_{n[0]:02}_{k}.png')   # the table with nothing in the panel: taps.py checks each thing is in sight
+    K=make(pg,er,snap)
+    if way=='together':v('bag');v('ok');K.meal(1,['soup','chick'],shot='supper');see('ok','after_supper');v('ok');cnt(9,1);v('ok')
     else:
-        v('late');see('no','prompt');v('no');see('bed','tired');v('bed');see('later','morning')
+        v('late');v('ok');K.meal(1,['soup','chick'],shot='supper');see('no','prompt');v('no');see('bed','tired');v('bed');see('later','morning')
         if miss:v('later');see('ok','missed');v('ok');cnt(10,0)
         else:v('day');cnt(9,0);v('ok');v('n');pg.wait_for_timeout(200);ok('haven’t missed' in cap(),'the next night: '+cap());v('y');cnt(10,1)
     com=way!='day';v('com' if com else 'sal')
@@ -62,6 +65,7 @@ def run(b,who,w,h,way):
     else:see('ok','salon');v('ok');v('ok');see('head','bear');v('head');v('now');see('sit','bear2');v('sit');v('ok')
     v('ok');chat({'miss':0,'day':1}.get(way,2));cnt(18,not miss);see('st','tal');v('st' if byday else 'who');v('ok')
     see('shul','atz');v({'miss':'shul','day':'eat'}.get(way,'learn'));see('ok','atz2');v('ok')
+    if way=='day':K.meal(0,[('om_falafel','Shehakol')],shot='falafel');see('ok','sing');v('ok')
     if way!='day':see('ok','atz3');v('ok')
     chat(0);pg.wait_for_selector('.omb');sh('calendar');day(3);ok('Pesach' in cap(),'pesach: '+cap());day(14);ok('Shabbat' in cap(),'shabbat: '+cap());day(20);ok('sad' in cap() and 'shining' in cap(),'sad: '+cap());sh('calendar_help');day(33 if byday else 40)
     day(9);v('ok');day(40);ok('one of them' in cap(),'both: '+cap());pg.click('[data-k6=b]');sh('both');day(33 if miss else 47);see('ok','band');v('ok')
@@ -84,7 +88,7 @@ def run(b,who,w,h,way):
     see('ok','movie_star');v('ok')
     cnt(49,not miss);pg.wait_for_selector('.lg6');sh('mine')
     if miss:
-        ok(pg.locator('.omb .gap').count()==1 and pg.locator('.omb .hf').count()>30,'the missed day is not on the calendar');day(5);day(9);chat(0);v('stay');cnt(9,1);v('ok')
+        ok(pg.locator('.omb .gap').count()==1 and pg.locator('.omb .hf').count()>30,'the missed day is not on the calendar');day(5);day(9);chat(0);v('stay');cnt(9,1);v('ok');K.meal(1,['chick'],shot='kept_plate');see('ok','after_plate');v('ok')
         pg.wait_for_selector('.lg6');ok(pg.locator('.omb .gap').count()==0 and pg.locator('.omb .hf').count()==0,'the calendar did not change');sh('changed')
         day(33);v('fire');v('josh');v('sorry');see('ok','sorry');v('ok');day(12);v('sal');v('ok');v('ok');v('head');v('sit');v('ok');v('ok')
     day(0);pg.wait_for_selector('#panel [data-b]');sh('end');ok(('talked properly' in pan()),'Josh at the end: '+pan()[:200]);ok('ten people' in pan() if way!='together' else 'whole community' in pan(),'where I was: '+pan()[:200])
