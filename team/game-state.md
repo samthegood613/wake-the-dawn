@@ -186,3 +186,8 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 - Shabbat day: I hang seven cards for the gabbai, Kohen and Levi first; I take the empty chair at the Rabbi's shiur; the third meal ends with bentshing and Retzei.
 - Rosh Hashanah: dinner at the shared table (`meal.js`, `MTAB.rosh`) with six friends and the simanim on it; Tashlich is at the sea, in its own painting.
 - `tests/check_sizes.py` now knows when a room is drawn wider than its picture (`w` in `RULER`), and skips what is marked `data-near`.
+
+## Two seders, games and pins (Editor, 1 January)
+- **The seder** has two tables, and a page where I choose one, the Ashkenazi first. `second-seder.js`: the second night at Noa's aunt and uncle's, all fifteen steps by hand, with the first night of the Omer. `seder.js`: the first night at Ezra's, shorter, where I'm a guest and Rachel and Daniel meet. Cut text: `team/archive/seder.md`.
+- **Games** (`shabbat-games.js`): a shelf of twelve boxes and a book that says why some stay shut. Six are played. A Torah offer comes once with each. The park has swings and children running. `GS_ADULTS` says whether I may play without the children (waiting for Sam).
+- **Pins** (`badges.js`): `badge(id)` where something happened with a real choice; `pinsNow()` on a last page. The board hangs by my front door. The pin for an honest sale is drawn and not given yet, because that chapter has no real choice in it.

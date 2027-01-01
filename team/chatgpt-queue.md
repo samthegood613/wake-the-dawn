@@ -318,3 +318,11 @@ It’s the seder most people will play, so it comes straight after section 19. O
 - c) `seder2-story.png`: the same picture, Natan standing and asking, the others turned to him.
 - d) `seder2-props.png`, on green: a plain white seder plate with a blue rim and nothing on it; six separate things for it that can be told apart when they’re tiny: a roasted egg with a brown mark, a roasted bone, a boiled potato, grated horseradish, a mound of charoset, a leaf of lettuce; a bowl of matzah ball soup; an egg in salt water; a napkin folded round half a matzah; a red cushion; a ball; a story book.
 - e) `seder2-door.png`, two pictures from inside the passage: the front door shut, and wide open to the night with nobody there.
+
+### 22. Pins, and games for Shabbat afternoon
+After section 21. The names and the order of the boxes are in `src/items/shabbat-games.js`, and the pins as they look now are in `src/items/badges.js`.
+- a) `pins.png`, on green: round enamel pins with a gold rim, seven of them, each with one small picture that can be told apart at the size of a thumbnail. Green rims: an open book with a red ribbon; a sukkah; an open door with a table laid inside; a red purse; a desk with a drawer open. Blue rim: tefillin in their box. Pink rim: two candles. Then three more with green rims: a doorway of two posts with a wire; a small blackboard; a plain envelope. No letters.
+- b) `pin-board.png`: a wooden frame with cream linen in it, empty, seen straight on.
+- c) `game-boxes.png`, on green: twelve boxes of games seen from the front, with a picture on each and **no writing** (the game writes the names): a fish with a crown, a starfish, a mountain with a flag, a seashell, a bowl of kugel, a lighthouse, wooden bricks, a string of beads, a heap of mixed cards, a tub of play dough, a toy xylophone, a game with lights and a battery. None may look like a real game that’s sold.
+- d) `shabbat-children.png`, on green: Ella, 8, dark curly hair and a turquoise dress, and Micah, 6, blue kippah and a white shirt, each sitting at a table seen from the front, and each standing.
+- e) `park-play.png`, on green: a girl in a red dress sitting on a swing, and the same girl with the swing forward; two children running; a frame with two swings that hang by themselves, empty; a football; a small soft ball.
