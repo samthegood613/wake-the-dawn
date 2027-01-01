@@ -1893,6 +1893,6 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 **Done:** the yard, the sukkah, its roof materials and walls, the etrogim and the lulav are Painter's pictures now. Lost property on a walk, on Shabbat and on Yom Tov. Daniel can ride his bicycle. The UOS's own mark is on the packets, redrawn from Sam's kashrut guide.
 **Sam's answers, built:** tefillin come off before Hallel on Chol Hamoed, so nobody wears them for Hoshanot, and Rabbi Moshe Feinstein is named for two customs in one shul. Water before the tea bag stays, as Sam's rabbi taught him, and a bag put in first is another custom and not a mistake.
 **Checked in the Hebrew Peninei Halacha:** something lost may be announced on Shabbat even when it's muktzeh (Shabbat 22:11); carrying on Yom Tov for the day's needs (Moadim 6:1 and 6:2); toys that make music are muktzeh (Shabbat 24:8), and a soft toy isn't among them.
-**Building:** a friend who converts. Sam: the Beth Din sees it first. So it stays hidden in the game, and a document is written for them.
+**Building:** a friend who converts, Leah for Rachel and Josh for Daniel, after Shavuot.
 **Painter:** new in the queue, spectacles, a toy rabbit, a purse, an apple on a string, and Daniel on the bicycle with a helmet. Hoshanot has no tefillin.
 **Not right yet:** the lost glasses are hard to recognise at phone size. Being redrawn now, with more text buttons turned into taps.

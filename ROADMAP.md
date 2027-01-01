@@ -97,7 +97,7 @@ Parked: matching the light to real times. Later places: Beit Midrash, butcher, J
 | Done | The chapter page in ten units | In `next` |
 | Next | The Rabbi's character, designed once and properly: the head, the body, the turnaround, faces and hands, then poses | Sam's mini project. The plan and his photographs are kept privately, outside this repository. No new scenes with him until it's done |
 | Done | The UOS's own mark on the packets, redrawn from Sam's kashrut guide (`art/uos.webp`). Editor | The other marks are made up |
-| Building | A friend who converts: Leah for Rachel, Josh for Daniel, after Shavuot. Editor | Hidden in the game until the Beth Din has read it |
+| Building | A friend who converts: Leah for Rachel, Josh for Daniel, after Shavuot. Editor | Sam reads it, as with any chapter |
 | Next | Shopping into Friday; lashon hara as a learning slot; the sweep against `team/voice.md` | Sam's yes is in `team/decisions.md` |
 | 1 January | Shaatnez when Daniel buys his suit, and the honeymoon with Tefillat HaDerech and the cottage kitchen | Done, in `next`. The pictures are drawn until Painter reaches them |
 | Done | Zimun at Shabbat lunch; the twins and the family car | In `next` |
