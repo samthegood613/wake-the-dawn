@@ -2026,3 +2026,7 @@ Done: in the twins my siddur, my phone, the book of names, the candles, the tabl
 Done by hand, where there were text buttons: a candle for each twin; the whisky, the light, the bag, the bathroom and the fire on the night before Pesach (`chametz-by-hand.js`); the parchment and the slant at Noa's; the spices for the besamim box.
 The Judaica shop: what I look at stands on the counter, and goes into my bag or back on the shelf. A bell asks the lady, and the dreidel spins when I tap it (`shop-counter.js`).
 Left: what I write inside a siddur for the shul is still chosen from a list, since it's words.
+
+## 1 January, 18:29 SA time · Editor · Asking for rain has a date, and sizes measured
+Done: at Ma'ariv on Tuesday evening I ask for rain or don't, by the nearest Tuesday in the real calendar (`evTue`, `evRain` in `evening.js`); on Yom Tov the page is left out. Both evenings pass.
+Measured in the joined version: the evening, the food bank, the Kohanim, the school, the eruv, the games and the second seder have nothing off. The washing cup in the kitchen and the crumbs in the search for chametz are smaller now.

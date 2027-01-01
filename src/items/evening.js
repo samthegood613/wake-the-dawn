@@ -34,6 +34,9 @@ async function evPage(gone,shul){let n=0,eyes=0;const w=S.who;
     if(q[0]==='sh'){eyes=1;ui.say('Shema. I cover my eyes with my right hand.');return ui.draw()}
     n++;A.tone([294,330,349,392,440][i],.8,.07,0,'triangle');ui.say(shul?'“Amen.”':['','Hashem brings on the evening. Next, Ahavat Olam: He loves us, and gave us the Torah.','','Hashem took us out of Egypt. Next, Hashkiveinu: He watches over us at night.',''][n]||'');ui.draw();
     if(n===5){ui.busy=1;ui.wait(900).then(()=>ui.done())}}}))})}
+/* this evening is a Tuesday: today if it is one, or the next, by the real calendar, as on the opening page. If that night is Yom Tov the Amidah is another one, and the page on rain is left out */
+function evTue(){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+(9-d.getDay())%7);return d}
+async function evRain(gone){const d=evTue(),n=new Date(d);n.setDate(n.getDate()+1);const p=new Intl.DateTimeFormat('en-u-ca-hebrew',{day:'numeric',month:'long'}).formatToParts(n),g=k=>p.find(q=>q.type===k).value,D={Tishri:[1,2,10,15,16,22,23],Nisan:[15,16,21,22],Sivan:[6,7]}[g('month')]||[];if(!D.includes(+g('day')))await askForRain(gone,d,1)}
 /* my own feet, seen from above: three steps back, three steps forward, and together */
 async function evSteps(gone,shul){let b=0,f=0;const k=M()?'o_shoes':'o_flats',W0=M()?190:170,[iw,ih]=META[k],H0=W0*ih/iw,at=()=>430+(b-f)*90,say=()=>b<3?['One step back.','Two.','Three steps back. Now forward.'][b-1]:['','One step forward.','Two.'][f];
  await byHand({W:800,H:1000,box:[80,130,640,850],say:'Next is the Amidah. I take three steps back, and three steps forward.',sub:'I tap the floor behind my feet, and then in front of them.',
@@ -63,7 +66,7 @@ async function evShul(gone,next){const pose=c=>$$('#cong .bk,#you .bk').forEach(
  await next(1142,()=>{});if(gone())return;await evPage(gone,1);if(gone())return;
  /* on weekdays outside Israel, between Hashkiveinu and the Amidah (Tefillah 25:4, note 2; Sam: we say it in our shul) */
  await next(1148,hall);await wait(400);if(gone())return;await saying('Before the Amidah we say “Baruch Hashem le’olam” together.','בָּרוּךְ ה׳ לְעוֹלָם אָמֵן וְאָמֵן','Baruch Hashem le’olam, amen ve’amen. Blessed is Hashem for ever, Amen and Amen.',1,gone);if(gone())return;
- await next(1149,()=>{});if(gone())return;await evSteps(gone,1);if(gone())return;
+ await next(1149,()=>{});if(gone())return;await evSteps(gone,1);if(gone())return;await evRain(gone);if(gone())return;
  await next(1158,hall);await wait(500);if(gone())return;
  await saying('We end with Aleinu, and bow together.','וַאֲנַחְנוּ כּוֹרְעִים וּמִשְׁתַּחֲוִים וּמוֹדִים','Va’anachnu kor’im umishtachavim umodim. And we bend our knees, bow and give thanks.',1,gone);if(gone())return;
  pose('po-bow');await wait(1100);if(gone())return;pose('');await wait(300)}
@@ -85,7 +88,7 @@ async function evening(after){const my=++run,gone=()=>my!==run,w=S.who,m=M(),t0=
  for(;;){if(gone())return;const q=await byHand(room());if(gone())return;
   if(q==='phone'){await evPhone(gone);if(gone())return;o.read=1;continue}
   if(q==='sky'){await evSky(gone);if(gone())return;o.stars=1;continue}
-  if(q==='home'){await next(1120,()=>{});if(gone())return;await evPage(gone);if(gone())return;await evSteps(gone);if(gone())return;o.mar=1;await next(1150,()=>{});continue}
+  if(q==='home'){await next(1120,()=>{});if(gone())return;await evPage(gone);if(gone())return;await evSteps(gone);if(gone())return;await evRain(gone);if(gone())return;o.mar=1;await next(1150,()=>{});continue}
   if(q==='shul'){A.door();await evShul(gone,next);if(gone())return;o.mar=1;await next(1170,()=>{});continue}
   break}
  /* ---- my bedroom ---- */
