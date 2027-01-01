@@ -59,8 +59,8 @@ Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`
 ## The shul, side by side
 `shulInner` in `src/game.js` draws ChatGPT's painting (`shul2`) with both sides of the mechitza. `ROWS` holds each pew's top, its floor and where people stand. `shulNear` keeps the view on the player's own side. `build.sh` leaves out the old `shul` and `shul_w`.
 
-## Tefillin (Claude, 30 December)
-`src/items/tefillin.js`: `tefillin()` before davening, `carryTorah()` after hagbah on Monday, `tefOff()` at the end. `F().tef` is 1 while they are on and 2 when they are off. The pictures come from `tools/prep26.py`. In the pews, the men (and Daniel from behind) are not yet painted wearing tefillin.
+## Tefillin (Claude, 30 December; by hand since 1 January)
+`src/items/tefillin.js`: `tefillin()` before davening, `carryTorah()` after hagbah on Monday, `tefOff()` at the end. `F().tef` is 1 while they are on and 2 when they are off. `STRAP` is the whole path of the strap, in one table. `strapGo()` is the strap that follows a finger. `tf_read()` is the book, and `tf_reach()` the button that opens it at the step I'm on. `knewTefillin()` reads `dawn_tefknew`, for the badge to come. Leaving halfway starts the tefillin again. The bare arm and head, and the two boxes, come from `tools/prep_tefillin_bare.py`; the older close-ups (`t_arm`, `t_hand`, `t_head`) are still used on Rosh Chodesh. `tests/tef.py` puts them on and takes them off for any test.
 
 ## The work meeting (Claude, from ChatGPT's design and painting, 30 December)
 `src/items/work-meeting.js`. Tuesday, after davening: Megan's message, the Chafetz Chaim (a sixth book on the shelf, topic `work`), a short drive, and the meeting. Saved as `F().work`. The meeting has two halves, both from Sam's book, 6.16: turning gossip aside, and warning the others about a painter who took my deposit.
@@ -163,3 +163,13 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 - **Lost property on a walk** (`lostWalk` in `lost-property.js`): in Wander I choose the week, Shabbat or Yom Tov. **The bicycle** (`cars.js`) is Daniel's choice on a weekday, and the save remembers it.
 - **The UOS mark:** `art/uos.webp`. Only the UOS gave permission, so no other real mark goes in.
 - **Chol Hamoed in shul:** `shulStand('hm')` is the Amidah, with half the men in tefillin; `shulStand('hl')` is Hallel and after, with none.
+
+## 1 January, by day (Editor)
+- **The ruler** (`src/items/sizes.js`): a room has an eye line and a scale, a thing has its height in centimetres, and `whoAt` and `thingAt` work out the drawing. `tests/check_sizes.py` plays a chapter and lists what is off.
+- **The friend who converts** (`the-friend-who-converts.js`, `the-friend-cards.js`): practice from a bank of cards, then the Beth Din, as the friend or beside them. It says that every test is different.
+- **Their first Shabbat** (`the-first-shabbat.js`): two lights, Rachel's prayer with Vezakeni, a boy or a girl asked for.
+- **Sheva brachot** (`sheva-table.js`): a hall of thirty, ten men counted with Hoshia et amecha, seven brachot over two cups. `meal({at:'sheva',…})`.
+- **The new month and the Omer** are played by hand. `team/play-not-read.md` has the audit and the order of work for the rest.
+- **Havdalah by itself:** `#havdalah` at the end of the address (`onlyHav` in `shabbat-day.js`, `tests/play_havdalah.py`). The song's times are `HAVCUE` and `HAVEND`.
+- **A newer version** (`newer.js`): an old page left open offers to load the new one. About shows when this version was made.
+- **Badges** are designed (`team/designs/badges.md`), and the first pins are being built with the sukkah. They are kept as `dawn_badge_<name>_<who>`.

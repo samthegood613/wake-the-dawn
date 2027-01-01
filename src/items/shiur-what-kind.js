@@ -47,10 +47,11 @@ const CARD5={tef:'Put on tefillin',pork:'Don’t eat pork',steal:'Don’t steal'
   eg:'“I put on tefillin in Cape Town, and I don’t eat pork in Cape Town. Both apply everywhere.”',
   end:['“Shmitta is the Sabbatical year. Truma and ma’aser, the tithes and agricultural gifts, apply only in the Land too.”','']},
  {k:'why',n:'Why?',q:'Why was it given?',d:'#765600',l:'#f3da7c',at:[['eid','Eidut','testimonies','eidut (to remember)'],['chok','Chukim','decrees','a chok (a decree)'],['mish','Mishpatim','clear reasons','a mishpat (with a clear reason)']],
-  c:{tef:'eid',pork:'chok',steal:'mish',matz:'eid'},mine:['steal','matz'],ask:'Which is it: eidut, chukim or mishpatim?',
-  no:{steal:'Everyone can see why we need this one.',matz:'We eat matzah to remember leaving Egypt.'},
+  c:{tef:'eid',pork:'chok',steal:'mish',matz:'eid',shm:'eid'},mine:['steal','matz','shm'],ask:'Which is it: eidut, chukim or mishpatim?',
+  no:{steal:'Everyone can see why we need this one.',matz:'We eat matzah to remember leaving Egypt.',shm:'The land rests in the seventh year, as we rest on the seventh day.'},
   tell:[['“The fifth way is from a verse. ‘When your child asks you tomorrow: What are the testimonies, the decrees and the laws?’”','Devarim 6:20'],
-   ['“Eidut are testimonies: they help us to remember. Chukim are decrees: the reason is hidden. Mishpatim are laws with a clear reason.”','']],
+   ['“Eidut are testimonies: they help us to remember. Chukim are decrees: the reason is hidden. Mishpatim are laws with a clear reason.”',''],
+   ['“Shabbat is eidut. Every seventh day we remember that Hashem made the world.”','Shemot 31:17']],
   eg:'“The Torah calls tefillin a sign and a reminder, so they’re eidut. It gives no reason for pork, so that’s a chok.”',
   end:['“A chok is from the Torah just as a mishpat is. We keep them both.”','Yoma 67b']}];
 function kindsAt(who,tale){run++;S=fresh(who,2);S.yr='kinds';S.tale=tale;S.pose='up';S.t=1185;F().dressed=1;busy=false;tx=null;clearHint();$('#title').classList.remove('on');$('#lids').className='open';kinds()}
@@ -88,6 +89,6 @@ function kinds(){const my=++run,gone=()=>my!==run;(async()=>{let q,nw=-1,cur='',
   await show(w.end[0],[w.end[1],gap.length?gap.join(' and ')+' isn’t placed here yet.':''].filter(Boolean).join('. '),nw<4?`The ${NTH[nw]} way`:'The whole table');if(gone())return}
  nw=5;cur='';await show('“So every mitzvah is in five groups, all at once.”','I tap a card to read its five. I tap a colour in the list to see which cards share it.','I’ve looked');if(gone())return;
  room();const w=await pickOne('“Which one would you like to think about this week?”','',[['eid','One that helps me remember'],['chok','One that I don’t understand'],['mish','One that looks simple']]);if(gone())return;
- await okay({eid:'“That’s eidut. Tefillin and matzah are in that group.”',chok:'“That’s a chok. Not eating pork is in that group.”',mish:'“That’s a mishpat. Not stealing is in that group.”'}[w],'','Thank you');if(gone())return;
+ await okay({eid:'“That’s eidut. Tefillin, matzah and the Shmitta year are in that group.”',chok:'“That’s a chok. Not eating pork is in that group.”',mish:'“That’s a mishpat. Not stealing is in that group.”'}[w],'','Thank you');if(gone())return;
  if(!knows('kinds'))LS.set('learnt_'+S.who,[...learnt(),'kinds']);
  yearEnd('What kind of mitzvah is it?',['I learnt the five ways to group the mitzvot: what, towards whom, when, where and why.',{eid:'This week I’ll think about a mitzvah that helps me remember.',chok:'This week I’ll think about a mitzvah that I don’t understand.',mish:'This week I’ll think about a mitzvah that looks simple.'}[w],'The page is on my bookshelf now, in the Chumash.'],'Sit down again',()=>kindsAt(S.who))})()}

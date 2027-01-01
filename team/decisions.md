@@ -737,3 +737,21 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - Kol hane'arim: "Boys and girls… Add Tzitzit on the Tallis. Make many of the kids more funky and casual".
 - Eichah in shul at night: "Not everyone has their own light, shul lights are dim. Some are sitting on kids chairs or pillows".
 - "Keep going over Shabbat, don't wait for me… send me a notification anytime the things waiting on me goes above 10." (Editor: counted every hour from his private page. None is sent on Shabbat or Yom Tov; it waits until after.)
+- Badges (an idea, for thinking about): "achievement badges… When you share a [dvar Torah], you get a [dvar Torah] award. When you've read one book on the bookshelf, you get a badge for that. When you've read all the books on the bookshelf, you get more badges. When you reply honestly about the desk, you get the Honesty in Business badge… these things only really fall when there's genuine choice… when you don't get the brachot right, you don't get the badge for it… there's got to be some kind of option to redo it. I'm not sure that should happen straight away or later on… It's not all on the rails, but that you get rewarded for making the right decisions". (Editor: thought through in `team/designs/badges.md`. Davening still has no praise.)
+- Badges, more: enamel pins. "Some apply to both of them. That has a particular color. And then you get blue ones, which are only for [Daniel], and pink ones, which are only for Rachel." Tefillin: "He has to put [on] his tefillin according to the Ashkenazi custom. If he gets it right, then he gets the badge. So maybe there's a time that he's shown it in a picture", and he does it by hand, as he put the ring on Rachel's finger.
+- Rachel's own prayer before the Shabbat candles, in a regular week: "she gets to choose different things that she asks for, or there's an open box that she types in. When you write something in yourself… you get the badge for that, and… it also remembers certain choices". On children writing something rude there, or as a name: "I think it's fine. It's only they themselves that have the consequences of it."
+- Sizes: "We consistently have this sizing issue, how can we write it in?" (Editor: `src/items/sizes.js` and `tests/check_sizes.py`.)
+- The brit: "You get to choose the sandek, either father, a grandfather, the Rabbi or uncle Norman".
+- The cars: a tester still met "the same old green one with a canvas top" in some places. Every chapter is to have the chosen cars.
+- The wedding presents: "They should Toivel stuff they got for their wedding, more difficult level of the earlier level".
+- His answers on the page, 1 January, 11:02 to 11:23:
+  - Their Hebrew names: "Right for both", "Avinu with capital A".
+  - What the friend does before converting: "Leave it unsaid".
+  - The Beth Din: "Yes, like this… Room design is wrong and we need better versions of these dayanim but fine in principle. They should only argue about things that are a genuine machloket acharonim. My choice is whether you hold your fingers to the candle before the bracha because it's a Birkat nehenin or after because it's shevach".
+  - The Havdalah song: "Wine 0:28 to 0:45, spices 1:05 to 1:22, fire 1:42 - 1:59, hamavdil 2:19 -2:55".
+  - The Shmitta year on the mitzvah table: when, where, and "eidut, it's about Shabbat/creation".
+  - Rachel's prayer at the candles: "Change it. Look it up וזכני לגדל".
+  - Their first Friday night: "Make Friday the big meal".
+- On the flame: "Rav Moshe also speaks about the two ways to do the candles with the fingers". (Igrot Moshe, Orach Chaim 5:9:9. Not read by Editor.)
+- Havdalah by itself: "send me just the Havdalah scene as a playable", so that the cantor can see how it came out. (The address ends in #havdalah.)
+- Painter's order of work: "I want painter to prioritise my character page." And on his references: "I don't want to have to do all the attaching, you do it all. I understand the implications of public, there are pictures of me online already so I'm not worried". (They are in `team/rabbi/`, with nobody else in them.)

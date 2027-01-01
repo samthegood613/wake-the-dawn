@@ -12,7 +12,7 @@ Sam has closed this. He approved `originals/rabbi-new-sheet.png` and `originals/
 - When a scene needs him, **leave his place empty**: an empty chair, or clear floor. Editor puts him there from the approved sheets.
 - `originals/rabbi-shiur.png` stays in the game as it is. Sam loves it.
 
-**A new design is being planned** (Sam, 1 January). He will bring you its brief himself, in your chat. Until he does, the rules above stand: don't start it, and don't put his photographs or any trial of it in this repository, which is public.
+**The one exception is his new design,** in `team/rabbi/brief.md`. Paint only what that page asks for.
 
 ## Questions of halachah
 **Don't ask Sam, and don't stop.** Write the question in the pull request under "For Editor", paint what this page says, and go on to the next picture. Editor looks it up in Peninei Halacha and takes to Sam only what that doesn't settle. If a picture can't be painted without the answer, skip it and take the next.
@@ -36,6 +36,9 @@ Already settled, so there's no need to ask:
 - Each person wears the same clothes all through one event, from the front and from behind.
 - An item is done if its file is already in `originals/`. Look there first, and skip it.
 
+## First of all: the Rabbi's character
+Sam, 1 January: "I want painter to prioritise my character page." **Open `team/rabbi/brief.md` and do that before anything on this page.** The brief, the references and Sam's answers are all in that folder. Paint stages 1 and 2, open the pull request, and go straight on with the list below.
+
 ## Start here: the next two passes
 Two passes on 1 January gave about 25 pictures each before the usage ran out. So **plan on 25 pictures a pass**, in this order. Sheets on green hold **eight to twelve things each**, well apart, about the same size: one picture, many props. If a pass ends early, the next one goes on from the same place.
 
@@ -52,6 +55,12 @@ The game is being changed so that the player does things with their own hands. T
 *Then one small one:* `sukkot-shop.png` is approved, and the shopkeeper needs **a different face, hair and clothes:** a woman of about 60 with a green patterned headscarf tied at the back and reading glasses on a cord. Everything else stays.
 
 `hoshanot-walk.png` and `tisha-floor.png` are approved as they are. Thank you.
+
+*Then the sukkah, which Sam played today and wants rebuilt. Four pictures, before anything else below:*
+- **The yard from the front,** `yard-places.png`, 1536 by 1024. Our Sukkot yard as it is now in style and light, by day, with **six clear places** a sukkah could stand, each with open ground of its own and nothing crossing in front of it: on the open lawn, under a big leafy tree, under the edge of the house's roof, beside the neighbours' tall wall, under a washing line, and beside three rubbish bins. No sukkah, no people.
+- **The same yard from straight above,** `yard-above.png`, 1536 by 1024, each thing in the same place: the tree's round crown with its shadow, the roof's edge, the top of the wall, the washing line with a few cloths, the bins, the lawn.
+- **The sukkah's parts from straight above,** `sechach-above.png`, one sheet on green: a palm branch, a leafy branch, a bamboo pole, a narrow wooden beam, a wide plank, a rolled bamboo mat, a plastic sheet, an iron sheet, each long and straight, and a bare square wooden frame.
+- **Shul on Sukkot,** `shul-lulav.png`, from exactly the viewpoint and size of `shul-standing-yom-tov.png`, with everybody in the same place. Almost all the men hold a lulav in the right hand and an etrog in the left, and about one woman in ten. The lulavim stand upright above their shoulders.
 
 *Then, in order:*
 1. **Hands.** My two hands from my own eyes: the lulav bound in the right and the etrog in the left, tip down, then tip up. Then six directions are already there. One sheet.
@@ -76,7 +85,11 @@ The game is being changed so that the player does things with their own hands. T
 18. **The shul, standing, four pictures,** as in the exact brief below.
 19. **The kitchen with five things wrong, and the same put right,** as in 2a.
 20. Lost in the street; the bicycle with a helmet; Korech and the glass basin, as below. Two sheets.
-21. Then go down the list below.
+21. Two scenes from the new chapters: a small table by a window at dusk with two silver candlesticks on a tray, nobody there; and an open cardboard box of wedding presents on a dining-room floor, with tissue paper, no writing. And on green, Rachel in her cream lace cardigan and plum skirt with the **flowered scarf**, both hands over her eyes, from the side: the same Rachel as in `rachel-candles`.
+22. **The Beth Din's room, again, and its three dayanim.** Sam: "Room design is wrong and we need better versions of these dayanim but fine in principle". A real office in Cape Town where a Beth Din sits: a long polished table, shelves of sefarim with plain spines, a window with the mountain, good light, two chairs on our side seen from behind, nobody in them. Not a courtroom and not a kitchen. Three dayanim on the far side, pleasant and friendly, in dark suits and ties, with kippot or black hats off on the table; three different ages, faces and beards, and nobody like the Rabbi, Ezra or anybody else in the game. No writing. Also the room with nobody in it, and each dayan on green at the table: listening, speaking, laughing.
+23. **The new month and the Omer,** one sheet on green and two pictures: a wooden board with forty-nine small empty pockets, and a blank card; an open siddur with empty pages, seen from straight above; potatoes in foil, and dry branches. Then the yard of the shul at night with room for a fire, and a blank month page of a wall calendar.
+24. **Enamel pins,** one sheet on green, all the same round size with a thin gold rim: a sukkah; an open front door with a set table behind it; a tefillin box with its strap; two Shabbat candles; an open book; a price tag; a purse; a lulav and etrog. Three backgrounds of each: deep green, blue and pink. No writing.
+25. Then go down the list below.
 
 ## The list, in order
 
@@ -231,3 +244,12 @@ Each on green, unless it says otherwise.
 - A peach, a plum, a mango, a slice of watermelon and a banana, each whole and then bitten once. A date opened flat to look inside.
 - Korech: two pieces of handmade round matzah with maror between them, and the same with a dip of charoset.
 - A clear glass basin full of water to just under the rim, with three drinking glasses standing under the water.
+
+### 15. Tefillin by hand
+The pictures in the game now are the approved painting with its straps painted out by a tool. Keep to `originals/daniel-tefillin-review-2.png` in everything.
+- a. **Daniel's left arm, with nothing on it.** Green background, 1024 by 1536. The same shirt, rolled sleeve, pose and hand as in that painting, from the shoulder to the fingertips, in the same place on the page. No tefillin, no straps, no marks where they were. The five fingers are easy to tell apart.
+- b. **Daniel's head, with nothing on it.** Green, the same pose, kippah pushed back a little, hairline clear to see. The back of his head and neck are finished.
+- c. **The two tefillin, lying down.** Green, two objects well apart. The arm tefillin: one plain box and one long strap. The head tefillin: a box with a raised shin on its side (three strokes on the wearer's right, four on his left), a strap that closes in a loop with a square knot, and two long ends. No other letters.
+- d. **Daniel standing with his tefillin on,** front, sleeve rolled, no Torah in his arms, no tallit. Green. For the moment he takes them off.
+- e. **A small book with pictures, closed.** Maroon cover, a drawing of a tefillin box on it and no writing.
+

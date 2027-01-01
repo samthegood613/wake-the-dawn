@@ -1909,3 +1909,33 @@ Being built: the Three Weeks and Elul; the new month and the Omer; Friday and th
 ## 1 January, 10:57 SA time · Editor · A friend who converts
 Done: a chapter after Yom Tov, and a row of cards to practise with. Leah for Rachel, Josh for Daniel. 156 questions of our own, each with its place in Peninei Halacha; the Beth Din, from either chair; the Kiddush the friend sponsors. Editor read every card. `play_friend.py` prints `ERRORS []` for both. Two lines elsewhere changed to fit: Leah's list for the cottage, and who had a grandfather there in 1948 (with the Omer's owner).
 For Painter: the Beth Din's room, three dayanim, Leah and Josh from behind. All are in the queue.
+
+## 1 January, 11:19 SA time · Editor · Our first Shabbat, and the twins at their own pace
+Done: a new chapter after the morning after the wedding, where Rachel prays for a boy or a girl at the candles, and the line that answers it when the twins are born. The twins' chapters are longer and both parents wear their Shabbat clothes. Any Hebrew name can be written at the end of the names book. Hagomel at the brit checked against Berakhot 16:5. Tests print `ERRORS []`.
+For Painter: the twins, Moses baskets, pram, nurse, the grandfather who pushes the pram, the chair of Eliyahu, the candle table, the box of wedding presents, and Rachel's flowered scarf with her eyes covered.
+
+## 1 January, 11:33 SA time · Editor · A ruler for every room, and the sheva brachot hall
+Done: `src/items/sizes.js`. In the home painting Daniel was 133cm tall and the wine bottle about 50cm. Now I say where something stands, and its size follows from the room's eye line. `tests/check_sizes.py` plays a chapter and lists whatever is out. Used so far in our first Shabbat; the other rooms are next.
+Done: sheva brachot in a hall with thirty people, fifteen of them men. Ten are counted, the zimun has its wedding words, and six men and the Rabbi say the seven brachot. Two cups: the Rema, Even Ha'ezer 62:9.
+The green car: only the car lot in the twins' chapter still has it on purpose. Netlify's version is older than the new cars.
+For Painter: the sheva brachot hall as one wide painting with the same guests, and the six men standing with the cup in the right hand.
+
+## 1 January, 11:48 SA time · Editor · The new month and the Omer by hand, and Sam's answers
+Done: the new month went from 8% taps on things to about 70%, and the Omer from about 10% to about 65%. One scroll on a weekday Rosh Chodesh.
+Done: the dayanim differ only about the Havdalah flame (Mishnah Berurah 296:31, Kitzur 96:9, Igrot Moshe Orach Chaim 5:9:9). The Havdalah song waits at the end of each bracha, by Sam's times. Shmitta is eidut as well.
+Done: a page left open on a phone kept an old version, and with it the old car. The opening page now offers the newer one, and About says when this version was made.
+For Painter: the Omer board, the siddur page, wall calendars, the shul yard at night, branches, and potatoes in foil.
+
+## 1 January, 12:11 SA time · Editor · Havdalah by itself
+Done: the game's address with #havdalah at the end opens on Havdalah alone, as Daniel or Rachel, from the drawer to Shavua tov. The song starts each bracha at its own place.
+Next: Sam's notes on Sukkot are with the helper who is rebuilding it.
+
+## 1 January, 12:25 SA time · Editor · Tefillin by hand
+Done: a book of seven pictures first, then Daniel puts them on himself. The strap follows the finger: the box, the bracha, tightening, seven windings in towards him, the head, the knot, and the hand with the three verses. Taken off in the opposite order, and into the bag. Quicker on a later day, and the game remembers what he knew (`knewTefillin()`). No badge is built. `play_tefillin.py` prints `ERRORS []`.
+For Sam: is the winding of the hand in the right order, and should the spare strap go round the palm last, as it does now? The strap's path is one table, so his screenshots can change it.
+For Painter: a clean painting of the bare arm and head, in the queue.
+Later: the first time, somebody in shul stands beside Daniel and shows him, as well as the book.
+
+## 1 January, 12:27 SA time · Editor · Photographs for the Rabbi's new design
+Done: seven of Sam's photographs are in `team/rabbi/`, cleaned, with a line in the brief on what each is for. Painter now has the front, the sides, the back and full length. Nothing else is needed from Sam before stage 1.
+Next: Painter paints stages 1 and 2 first, and then the queue.

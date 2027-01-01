@@ -10,7 +10,7 @@ Finished when all of this is in `next`, a full play-through as Daniel and as Rac
 | 3 | Ask the Rabbi: the milk spoon in the meat pot. An open question is a good ending | Claude | Done, in `next` |
 | 4 | More breakfasts, and what to say first when there are two foods (`team/data/food-brachot.md`) | Claude | Done, in `next`. Since 1 January it is played from the open fridge and on my table, with coffee. The banana, rusk and juice appear once I've learnt the order of brachot |
 | 5 | A luach on the wall at home, with today's Hebrew date | ChatGPT | Done, in `next` |
-| 6 | Tefillin: Daniel puts them on in shul, with a friend beside him. Windings are not taught | Claude | Done, in `next` |
+| 6 | Tefillin: Daniel puts them on in shul. Since 1 January he does it by hand, with the real strap, after a book of pictures | Claude | Done. Waiting for Sam to look at the winding of the hand |
 | 7a | Rachel and the women in shul: the approved pictures, cut out and used | Claude | Done, in `next` |
 | 8 | The bookshelf: real books to learn from, and what I learn opens the mezuzah, the mikveh and new foods | Claude | Done, in `next` |
 | 9 | The Rabbi's drasha after davening: he quotes the Rambam on the mezuzah (6:13), and the line comes back at my own front door | Claude | Done, in `next`, with the painted Rabbi |
@@ -22,6 +22,17 @@ Finished when all of this is in `next`, a full play-through as Daniel and as Rac
 
 ## From the review of 31 December (`team/review/review-31-dec.md`)
 Sam said yes to all of it on 1 January, in any order. Editor is building: one shared meal used everywhere; mood lines cut; menus replaced by the door, the map, the fridge and tapped things; paintings with the people the text names; the ten units and the regrouped year; the summarised parts played slowly; every open ending finished.
+
+## Done by hand, not read (Sam, 1 January)
+The audit and its order are in `team/play-not-read.md`. State at midday on 1 January:
+| Chapters | State |
+|---|---|
+| The new month, the Omer, sheva brachot, their first Shabbat | Done, in `next` |
+| The Three Weeks, Elul, Friday, the night of Shavuot, Yom Tov in the kitchen, the seder, Simchat Torah, Tisha B’Av, Sukkot, the wedding, the morning after, tea at Noa’s, work, Tu Bishvat, Purim, the dvar Torah, the shiurim, the bookshelf, Yom Kippur, the week before Pesach | Being built |
+| Shabbat day, Rosh Hashanah, Chanukah, Chol Hamoed, the supermarket and my own shopping | Next |
+| Tefillin by hand, the wedding presents at the mikveh, the sandek, a true size for every room | Being built |
+| Badges, and the board in the passage | After the chapters. Painter paints the pins |
+| The read-through against `team/voice.md`, the regrouped chapter list, a smaller download | Last, before Sam plays |
 
 ## After version 2
 The plan is `team/designs/the-year-and-a-life.md`: guests first, then the wedding, then our own home. `team/data/course-goals.md` tracks the course's practical goals.

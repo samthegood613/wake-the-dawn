@@ -28,9 +28,9 @@ const fbOn=()=>LS.get('beta',false)===true,fbShow=()=>{$('#fbb').hidden=!fbOn()}
 /* ----- what is kept, and what goes ----- */
 function feedbackList(){const a=LS.get('fb',[]);return Array.isArray(a)?a:[]}
 const fbKeep=m=>LS.set('fb',[...feedbackList().filter(q=>q.n!==m.n),m].sort((a,b)=>a.n-b.n).slice(-50));
-/* where I was, from the game itself: who I'm playing, the mode, the chapter and day, and the words at the top of the screen */
+/* where I was, from the game itself: who I'm playing, the mode, the chapter and day, and the words at the top of the screen. A name that somebody wrote for the twins isn't sent (hideNames8) */
 const fbWhere=()=>mode==='title'||document.body.classList.contains('titl')?'the opening page':
- [NAME(),mode,'chapter '+(S.yr||'none'),'day '+S.day,[...$('#cap').childNodes].map(q=>q.textContent).join(' ').replace(/\s+/g,' ').trim().slice(0,80)].join(' | ');
+ [NAME(),mode,'chapter '+(S.yr||'none'),'day '+S.day,[...$('#cap').childNodes].map(q=>q.textContent).join(' ').replace(/\s+/g,' ').trim()].map((q,i)=>i===4?hideNames8(q).slice(0,80):q).join(' | ');
 const fbGoing=new Set();
 /* true when it has left the phone. A Google Form never answers a page, so "left" is all that can be known */
 async function fbPost(m){if(!FB_URL||fbGoing.has(m.n))return false;fbGoing.add(m.n);const stop=new AbortController(),t=setTimeout(()=>stop.abort(),12000);
