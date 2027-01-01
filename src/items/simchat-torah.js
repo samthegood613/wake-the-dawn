@@ -97,7 +97,7 @@ function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kis
  /* ======== 3. Shemini Atzeret: the sukkah, and rain ======== */
  /* the table in the sukkah, from my seat: Kiddush with Shehecheyanu (Sukkot 7:1, Festivals 2:5), and the whole meal, with no Leishev (6:5).
     seatTable() is in sukkot.js, kiddushAt() in rosh-hashanah.js, and meal() in meal.js */
- await seatTable('shm',`<rect width="900" height="1350" fill="#18204c"/><g transform="translate(0 200)">${sukkahS()}</g>`,W?'noa1':'ez1');if(gone())return;
+ await seatTable('shm',`<rect width="900" height="1350" fill="#18204c"/><g transform="translate(0 200)">${sukkahS()}</g>`,W?'noa2':'ez2');if(gone())return;
  kidWords('shmkid','shmini',[['And Shehecheyanu, for reaching this time.',SHH]]);
  await next(1170,()=>kidTable({at:'shm'},0));if(gone())return;
  await kiddushAt({at:'shm',id:'shmkid',k:'simt',c:'Tonight is Shemini Atzeret. Outside Israel we still eat in the sukkah.',sub:'Kiddush comes first. I fill the cup.'},gone);if(gone())return;

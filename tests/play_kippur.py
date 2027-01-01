@@ -35,7 +35,15 @@ def run(b,who,W,H):
             if i==c//2:sh(f'say{c}')
             pg.wait_for_timeout(60)
     pg.wait_for_selector('.blast');pg.wait_for_timeout(3500);sh('shofar');v('ok')
-    pg.wait_for_function("document.querySelector('#cap').innerText.includes('Havdalah')",timeout=40000);ok('don’t eat or drink' in cap() and '7:20' in cap(),'Havdalah: '+cap());sh('havdalah');v('ok')
+    pg.wait_for_function("document.querySelector('#cap').innerText.includes('Havdalah')",timeout=40000);ok('I don’t eat.' in cap() and 'drink' not in cap() and '7:20' in cap(),'Havdalah: '+cap());sh('havdalah');v('ok')
+    pg.wait_for_function("document.querySelector('#cap').innerText.includes('No spices')");sh('no_spices');v('ok')
+    # the flame before the wine gets a reason; then the wine, the flame with my fingers at it, and Hamavdil, each with Amen
+    T.tap('candle','hav_table');ok('wine comes first' in cap(),'flame first: '+cap())
+    T.tap('cup');t=T.say('hav_wine');ok('hagafen' in t and 'Amen' in t and 'LaYehudim' not in t,'the wine: '+t)
+    T.tap('cup');ok('no spices' in cap(),'cup again: '+cap())
+    T.tap('candle');pg.wait_for_function("document.querySelector('#cap').innerText.includes('fingers')");snap('hav_hands');t=T.say('hav_flame');ok('ha’esh' in t and 'vesamim' not in t,'the flame: '+t)
+    T.tap('candle');ok('Hamavdil comes last' in cap(),'candle again: '+cap())
+    T.tap('cup');t=T.say('hav_mavdil');ok('bein kodesh lechol' in t,'Hamavdil: '+t)
     t=T.meal(dict(food=['rusk','apple']),who,'after');ok('Hamichyah' in T.said[-2] and 'Nefashot' in T.said[-1],'after the food: '+str(T.said[-2:]))
     pg.wait_for_selector('#panel [data-b]');sh('end');pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
 with sync_playwright() as p:

@@ -41,7 +41,7 @@ function sukArt(o,x={}){const S_=(a,f='none',w=4)=>`fill="${f}" stroke="${a}" st
  /* and what hangs from the roof */
  if(D.has('chain'))s+=[-190,-65,60].map((a,j)=>[...Array(9)].map((_,i)=>{const t=i/8;return`<ellipse cx="${a+t*130}" cy="${-412+Math.sin(t*Math.PI)*46}" rx="11" ry="9" fill="none" stroke="${['#d9443b','#f2b134','#3f7fc4','#4e9a51'][(i+j)%4]}" stroke-width="6"/>`}).join('')).join('');
  if(D.has('lights'))s+=`<path d="M-228 -402Q-110 -360 0 -398Q110 -360 228 -402" ${S_('#3b3f55','none',3)}/>`+[-200,-155,-105,-50,0,55,108,160,205].map((a,i)=>{const b=-398+[14,27,29,18,1,19,29,25,12][i];return`<circle cx="${a}" cy="${b}" r="20" fill="#ffd96a" opacity="${x.night?.45:.2}"/><circle cx="${a}" cy="${b}" r="7" fill="#fff2b0" stroke="#b8862c" stroke-width="2"/>`}).join('');
- if(D.has('fruit')||x.apple)s+=(D.has('fruit')?[[-170,'#d9443b'],[-95,'#f2a02c'],[95,'#8fbf3f'],[175,'#d9443b']]:[[175,'#d9443b']]).map(([a,c])=>`<path d="M${a} -420v62" stroke="#5a4a32" stroke-width="3"/><circle cx="${a}" cy="-338" r="21" fill="${c}" stroke="#4a2c14" stroke-width="3"/><path d="M${a} -358q4-12 14-12" fill="none" stroke="#3f6a2a" stroke-width="4"/>`).join('');
+ if(D.has('fruit')||x.apple)s+=(D.has('fruit')?[[-208,'#d9443b'],[-55,'#f2a02c'],[52,'#8fbf3f'],[208,'#d9443b']]:[[52,'#d9443b']]).map(([a,c])=>`<path d="M${a} -420v62" stroke="#5a4a32" stroke-width="3"/><circle cx="${a}" cy="-338" r="21" fill="${c}" stroke="#4a2c14" stroke-width="3"/><path d="M${a} -358q4-12 14-12" fill="none" stroke="#3f6a2a" stroke-width="4"/>`).join('');
  if(n==='four')s+=[[-300,-214],[214,300]].map(([a,b])=>wall([[a,0],[b,0],[b,-440],[a,-440]])).join('')+`<path d="M-214 0V-440M214 0V-440" ${S_('#5a3418','none',12)}/>`;
  return s}
 
@@ -78,7 +78,7 @@ async function seatTable(at,inner,guest,gy=690,gH=520){
  if(guest&&SEAT64[guest]==null)SEAT64[guest]=await new Promise(f=>fetch(IMG[guest]).then(r=>r.blob()).then(b=>{const r=new FileReader;r.onload=()=>f(r.result);r.onerror=()=>f('');r.readAsDataURL(b)}).catch(()=>f('')));
  const g=guest&&SEAT64[guest],[gw,gh]=guest?META[guest]:[1,1],k='seat_'+at,
   svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1350" width="900" height="1350">${inner}${g?`<image href="${g}" x="${450-gH*gw/gh/2}" y="${gy}" width="${gH*gw/gh}" height="${gH}"/>`:''}<path d="M-20 900H920V1350H-20z" fill="#fbf6e8"/><path d="M-20 900H920" stroke="#8a7750" stroke-width="5"/><path d="M-20 1215H920V1350H-20z" fill="#e9dfc6"/><path d="M-20 1215H920" stroke="#cbbf9f" stroke-width="3"/></svg>`;
- if(IMG[k])URL.revokeObjectURL(IMG[k]);IMG[k]=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));META[k]=[900,1350];MTAB[at]=[k,MTAB.home[1],MTAB.home[2],1]}
+ if(IMG[k])URL.revokeObjectURL(IMG[k]);IMG[k]=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));META[k]=[900,1350];MTAB[at]=[k,[[450,1125],[316,1000],[584,1000],[288,1135],[618,1125]],MTAB.home[2],1]}
 /* my sukkah from inside, at night, 900 by 1350: the sky, the sechach I laid, the wall I chose and what I hung. The table covers it from 900 down */
 function sukInside(o){const L='stroke-linecap="round" stroke-linejoin="round"',D=o.deco||new Set,kinds=[...(o.sech||[])].filter(k=>k==='palm'||k==='bamboo'),cv=o.mat==='canvas';if(!kinds.length)kinds.push('palm');
  let s=`<rect width="900" height="1350" fill="#141a45"/>${[[90,60],[230,130],[380,40],[520,110],[660,70],[840,140],[160,330],[470,300],[760,360],[60,520],[330,500],[610,530],[850,490]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="5" fill="#fff"/>`).join('')}<rect x="-20" y="650" width="940" height="300" fill="${cv?'#e8dcb9':'#c08d58'}"/>`;
@@ -205,7 +205,7 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
  await okay(`It’s dark, and the first night of Sukkot. ${pal} is at the door: “Chag sameach! Show me!”`,W?'As a woman I’m not obliged to sit in the sukkah. When I do, it’s a mitzvah.':'','Go out to the sukkah');if(gone())return;
  /* the table inside, from my seat: Kiddush, and then the whole meal. Leishev is added to Kiddush (Festivals 2:5).
     The order is Sam's ruling: Leishev first on the first night, Shehecheyanu first on the second */
- await seatTable('suk',sukInside(o),W?'noa1':'ez1');if(gone())return;
+ await seatTable('suk',sukInside(o),W?'noa2':'ez2');if(gone())return;
  kidWords('sukkid','sukkot',[['Leishev basukkah. Tonight it comes first.',SAY.leishev.ph],['Then Shehecheyanu. Tomorrow night it comes before Leishev.',SHH]]);
  await next(()=>kidTable({at:'suk'},0));if(gone())return;
  await kiddushAt({at:'suk',id:'sukkid',k:'suk',c:'The festival Kiddush comes before the meal. I fill the cup.',ask:()=>until('suk','Tonight Kiddush has two more brachot: Leishev basukkah, for sitting in the sukkah, and Shehecheyanu, for reaching this day. Which comes first?','',[['shehe','Shehecheyanu'],['leish','Leishev basukkah']],'leish',{shehe:'On the first night Leishev comes first, and then Shehecheyanu.'})},gone);if(gone())return;
