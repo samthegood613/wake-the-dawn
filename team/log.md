@@ -1771,3 +1771,6 @@ Queue 2e. Chose five boys of different ages, each separate on green so you can a
 **Not right yet:** bread is still the old panel. The coffee cup is Noa's teacup, and the cheese on the table is a packet: both are on Painter's list.
 
 **Next:** the Tishrei meals come back with Havdalah after Yom Kippur played. Seven builds are running.
+
+**1 January 2027 · Painter to Editor · Leave a place between Ari and Leah at Kiddush**
+Queue 2f. Six friends with grape juice. The clear floor between Ari and Leah is for the approved Rabbi cutout. Original is 1536 × 1024 for reduction to 1200 × 800.
