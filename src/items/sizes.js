@@ -54,5 +54,9 @@ const cmOf=n=>{if(n in CM)return CM[n];const k=Object.keys(CM).find(k=>/[*?]/.te
  tallAt=(room,n,x,y,floor)=>cmOf(n)*cmAt(room,x,y,floor)*(cmOf(n)<16?1.3:1),
  whoAt=(room,n,x,y)=>stand7(n,x,y,tallAt(room,n,x,y,1)),
  thingAt=(room,n,x,y,floor)=>prop7(n,x,y,tallAt(room,n,x,y,floor)*META[n][0]/META[n][1]);
+/* walking through our home, I'm as tall as the ruler says */
+for(const r of['bed','bath','living','kit'])Object.defineProperty(TALL,r,{get:()=>Math.round(tallAt(r,(S.who||'m')+'_stand',0,FEET[r],1))});
+/* when a panel opens or closes, a picture that fills the screen makes room for it, or takes the room back */
+new MutationObserver(()=>{if(mode==='shul'&&shulFit&&!Z)shulFit()}).observe($('#panel'),{childList:true});
 /* tests/check_sizes.py is watching, and needs to know which picture is which */
 if(window.sizeIt)Object.assign(window,{IMG_:IMG,META_:META});

@@ -25,7 +25,7 @@ const INK7='stroke="#3a2417" stroke-width="4" stroke-linejoin="round" stroke-lin
    A picture with one part of it (box) always whole between the words and the buttons. What is drawn outside the box fills the rest of the screen */
 function box7(W0,H0,inner,box,lim){easel(W0,H0,W0/2,inner);const sv=$('#shul svg');Z=[0,0,0];
  shulFit=()=>{sides();const c=$('#cap').getBoundingClientRect(),d=$('#panel'),ph=d.innerHTML?d.offsetHeight:0,t=$('#cap').innerText&&c.height?c.bottom+6:62,b=ph?vh-(parseFloat(getComputedStyle(d).bottom)||88)-ph-6:vh-88,[x,y,w,h]=box,s=Math.max(.1,Math.min((vw-6)/w,(b-t)/h,2)),l=vw/2-(x+w/2)*s;
-  sv.style.cssText=`width:${W0*s}px;height:${H0*s}px;left:${lim&&W0*s>vw?Math.min(0,Math.max(vw-W0*s,l)):l}px;top:${(t+b)/2-(y+h/2)*s}px;overflow:visible`};shulFit();$('#clk').textContent=clock()}
+  sv.style.cssText=`width:${W0*s}px;height:${H0*s}px;left:${lim&&W0*s>vw?Math.min(0,Math.max(vw-W0*s,l)):l}px;top:${!ph&&vw<vh?b-(y+h)*s:(t+b)/2-(y+h/2)*s}px;overflow:visible`};shulFit();$('#clk').textContent=clock()}
 /* I tap, and a wrong tap gets its reason. why may name each thing, and x is for all the rest */
 async function tap7(k,c,sub,ok,why={}){let q;for(;;){q=await pickOne(c,sub,[]);if(ok.includes(q))return q;A.no();helped(k);wrongCap();c=why[q]||why.x||c;sub=''}}
 /* pages to read, one after the other */
