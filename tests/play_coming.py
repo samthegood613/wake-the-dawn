@@ -18,7 +18,7 @@ OFF="()=>[...document.querySelectorAll('#title.on #who>*,#title h1')].filter(e=>
 def missing():
     h=os.path.dirname(os.path.abspath(__file__));d=next(x for x in(h+'/src/items/',h+'/../src/items/') if os.path.isdir(x))
     wall=re.search(r'const luachDays = \[([\s\S]*?)\n\];',open(d+'wall-luach.js').read())[1];c=open(d+'coming-up.js').read()
-    return [n for m,k,n in re.findall(r"\[(\d+),(\d+),'([^']+)'\]",wall) if n!='Shemini Atzeret' and f"m:{m},d:{k},n:'{n}'" not in c]
+    return [n for m,k,n in re.findall(r"\[(\d+),(\d+),'([^']+)'(?:,\d+)?\]",wall) if n!='Shemini Atzeret' and f"m:{m},d:{k},n:'{n}'" not in c]
 def run(b,w,W,H):
     E=[];t=f'{w}{W}';c=b.new_context(viewport={'width':W,'height':H});pg=c.new_page();pg.set_default_timeout(15000)
     pg.on('pageerror',lambda e:E.append(str(e)[:200]));pg.route('**/fonts.*/**',lambda r:r.abort());url='file://'+os.path.abspath('index.html')

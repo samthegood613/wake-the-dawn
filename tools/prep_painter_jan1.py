@@ -77,4 +77,25 @@ for r,n in enumerate(('ce_gran','ce_corn','ce_rice')):
 P=parts('chol-hamoed-props.png',1)
 for n,x,y,h in(('ch_lap1',300,300,300),('ch_lap0',900,350,160),('ch_sh0',300,800,320),('ch_sh1',900,800,270),('ch_bl0',1500,800,320),('ch_bl1',2100,800,270)):save(n,at(P,x,y),h)
 i=Image.open('originals/west-coast-lagoon.png').convert('RGB');i.resize((420,420),Image.LANCZOS).save('art/lagoon.webp',quality=80,method=6);M['lagoon']=[420,420]
+# breakfast: the boxes, the cupboard, the rice pot, an empty bowl; the wine glass for Purim, and a teaspoon for the eggs
+import cv2,numpy as np
+P=parts('cereal-boxes.png',1)
+for n,x in(('gran',150),('corn',390),('rice',630)):save('ce_box_'+n,at(P,x,190),300)
+P=parts('cupboard-empty.png',1);save('ce_cup',at(P,250,200),400)
+def fill(img,m,r=7):return Image.fromarray(cv2.inpaint(np.array(img.convert('RGB')),m.astype('uint8')*255,r,cv2.INPAINT_TELEA))
+def scene7(n,i):i.convert('RGB').save(f'art/{n}.webp',quality=82,method=6);M[n]=list(i.size)
+a=Image.open('originals/rice-pot-raw.png').convert('RGB');scene7('ce_pot1',a);scene7('ce_pot2',Image.open('originals/rice-pot-cooked.png'))
+m=np.zeros((500,600),'uint8');cv2.ellipse(m,(292,222),(118,60),0,0,360,1,-1);b=np.array(a).astype(float);g=np.array(a.resize((60,50)).resize((600,500),Image.BICUBIC)).astype(float)
+yy=np.linspace(0,1,500)[:,None,None];flat=np.array([246,239,224])*(1-yy*.05)+np.zeros((500,600,3));w=cv2.GaussianBlur(m.astype(float),(31,31),0)[...,None];scene7('ce_pot0',Image.fromarray((b*(1-w)+flat*w).clip(0,255).astype('uint8')))
+e=Image.open('art/ce_gran2.webp').convert('RGBA');m=np.zeros((270,405),'uint8');cv2.ellipse(m,(202,178),(90,36),0,0,360,1,-1);m[184:]=0
+v=np.array(e).astype(float);w=cv2.GaussianBlur(m.astype(float),(13,13),0)[...,None];w[186:]=0;v[...,:3]=v[...,:3]*(1-w)+np.array([222,212,196])*w;save('ce_empty',Image.fromarray(v.astype('uint8')),270)
+P=parts('wine-glasses-teaspoons.png',1)
+for n,x in(('wg0',125),('wg1',375),('wg2',625)):save(n,at(P,x,220),420)
+save('tspoon',at(P,810,220),330)
+# the new front of the shul takes the place of the old one everywhere; the side door, for Yizkor
+Image.open('originals/shul-exterior.png').convert('RGB').resize((1200,800),Image.LANCZOS).save('art/out.webp',quality=82,method=6)
+scene7('yz_side',Image.open('originals/shul-side-door.png'))
+# the yard at night for Kiddush Levana, the third meal, the leaf of the wall calendar, and the jug with its broken seal
+scene7('rc_yard',Image.open('originals/shul-yard-night.png'));scene7('third',Image.open('originals/shul-third-meal-round-tables.png'))
+c=Image.open('originals/blank-calendar.png').convert('RGB');scene7('lu_cal',c.resize((820,1230),Image.LANCZOS))
 json.dump(M,open('art/meta.json','w'))

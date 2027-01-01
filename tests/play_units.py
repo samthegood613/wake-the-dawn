@@ -33,7 +33,7 @@ def run(p,who,W,H):
         pg.click('#panel [data-ch]');page();ok(tick(u)==1,u+': no tick');ok(not pg.query_selector('#who [data-on]'),u+': asks to carry on after the end')
     pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.clear();localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('[data-yr]');pg.click('[data-yr]');page()
     ok(pg.locator('#who [data-u],#who [data-c1=mon],#who [data-c1=tue]').count()==10,'not ten units');ok(not pg.locator('#who .pld').count(),'a tick before anything was played')
-    ok(pg.locator('#who .yr button').count()==14,'rows: '+str(pg.locator('#who .yr button').count()));sh('page')
+    ok(pg.locator('#who .yr button').count()==15,'rows: '+str(pg.locator('#who .yr button').count()));sh('page')
     small=pg.evaluate("()=>[...document.querySelectorAll('#who .yr button')].filter(b=>b.getBoundingClientRect().height<44||b.scrollWidth>b.clientWidth+1).map(b=>b.innerText)");ok(not small,f'rows too small or too wide: {small}')
     # ---- A day at work: the meeting
     pg.locator('[data-u=u_work]').scroll_into_view_if_needed();pg.click('[data-u=u_work]');pg.wait_for_selector('#panel [data-r]');pg.click('#panel [data-r="0"]');pg.wait_for_selector('#panel [data-wk]');pg.click('#panel [data-wk]')

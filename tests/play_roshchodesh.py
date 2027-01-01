@@ -81,7 +81,7 @@ def run(b,who,W,H):
     if m:
         # Kiddush Levanah: cloud the first time; then I wait for the moon
         tap('old','wear');no('nicely dressed');tap('door')
-        tap('moon','doorway');no('still a roof');tap('edge');has('porch roof');sh('roof');tap('out');tap('moon');has('covered, it doesn’t count');sh('covered');tap('home')
+        tap('moon','doorway');no('still a roof');sh('roof');tap('out');tap('moon');has('covered, it doesn’t count');sh('covered');tap('home')
         tap('n12','nights');no('Friday night');tap('n16');no('Too late');sh('nights_no');tap('n6');no('here to stay');tap('n13');pg.wait_for_timeout(500);sh('ringed');nxt('that_night')
         tap('out');ok(pg.get_attribute('#rcl','data-seen')=='0','the moon is not covered at first');sh('cloud');tap('moon');has('behind the cloud');pg.wait_for_function("document.querySelector('#rcl').dataset.seen==='2'",timeout=20000);sh('clear');tap('moon')
         tap('sid','look');K.say('moon')

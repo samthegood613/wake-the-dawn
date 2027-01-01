@@ -159,13 +159,15 @@ const yz_room=()=>`<rect x="-2000" y="-2000" width="5000" height="2650" fill="#e
 async function yizkor(k,to,gone,back){const w=S.who,st=w==='m'?[['km1l',520],['km3l',690]]:[['kw0l',520],['kw2l',690]],go=w==='m'?['fm2','fm3']:['fw2','fw3'],
   man=(n,x,y,h,f)=>`<ellipse cx="${x}" cy="${y}" rx="${h*.17}" ry="${h*.024}" fill="#2a1408" opacity=".3"/>${figW(n,x,y,h,f)}`,
   /* beside the last row: the side door, my empty place with my siddur on it, and the people who stay */
-  inside=()=>box7(800,920,yz_room()
+  /* Painter's side aisle, for the men. The women's section is drawn until it's painted */
+  sideM=()=>{view('yz_side',560,thing7('door','The side door',724,410,290,930,dot7(872,800))+man(go[0],690,1170,tallAt('yz_side',go[0],690,1170,1),1)+man(go[1],880,1290,tallAt('yz_side',go[1],880,1290,1),1)+man('m_stand',500,1440,tallAt('yz_side','m_stand',500,1440,1)));lookAt(560,1040,880)},
+  inside=()=>w==='m'?sideM():box7(800,920,yz_room()
    +thing7('door','The side door',74,326,154,334,`<g transform="translate(150 654) scale(.69) translate(-150 -654)">${yz_door()}</g>${dot7(150,430)}`)
    +man(go[0],130,730,tallAt('kip_side',go[0],130,730),1)+man(go[1],262,790,tallAt('kip_side',go[1],262,790),1)
    +/* a chag, so nobody has tefillin on */st.map(([n,x])=>{const h=tallAt('kip_side',n,x,770),W1=h*META[n][0]/META[n][1];return pic(w==='m'?n+'_x':n,x-W1/2,770-h,W1,h)}).join('')
    +yz_pew()
    +man(w+'_stand',372,890,tallAt('kip_side',w+'_stand',372,890)),[30,160,760,750]),
-  put2=()=>{inside();$('#shul svg').insertAdjacentHTML('beforeend',thing7('seat','My seat',440,560,340,320,`<g transform="translate(606 622)">${pic('o_siddur',-29,-30,58,55)}</g>${dot7(606,760)}`))};
+  put2=()=>{inside();$('#shul svg').insertAdjacentHTML('beforeend',w==='m'?thing7('seat','My seat',20,1200,330,330,dot7(150,1420)):thing7('seat','My seat',440,560,340,320,`<g transform="translate(606 622)">${pic('o_siddur',-29,-30,58,55)}</g>${dot7(606,760)}`))};
  await okay('Next is Yizkor. People remember relatives who have died, and promise to give tzedakah for them.','It comes after the Torah reading, four times a year. Peninei Halacha, Festivals 2:8');if(gone())return;
  await okay('The custom is that those whose parents are both living go out, and the others stay.','That way nobody stands silent while the others say it.');if(gone())return;
  await to(S.t,put2);if(gone())return;
