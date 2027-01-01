@@ -35,7 +35,7 @@ The audit and its order are in `team/play-not-read.md`. State in the afternoon o
 | Shabbat at home, the end of the day and Birkat Kohanim | Being built |
 | The eruv: `eruv.js`, `eruv-days.js` | Done. Pictures: queue 20 |
 | Payday and giving, the food bank, the Torah school: `team/designs/giving-eruv-school.md` | Being built |
-| Two sides of one kitchen, and the onion: `two-sides.js` | Being built |
+| Two sides of one kitchen, and the onion: `two-sides.js` | Done. Drawn until Painter paints it |
 | A true size for every room | Done, in `next`: `src/items/sizes.js` |
 | The wedding presents at the mikveh, the sandek, the big Friday night of sheva brachot | Done. Pictures: queue 19, l to q |
 | The read-through against `team/voice.md`, the regrouped chapter list, a smaller download | Last, before Sam plays |

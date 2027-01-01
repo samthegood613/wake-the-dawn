@@ -1996,3 +1996,8 @@ Decided: whoever says the bracha on the candles lights them, so at the second se
 The eruv as well: I learn what it is, draw the map, put it up at five places, hear the bracha over the matzot, and push the pram out myself. One Friday a wire is down. The story now goes on after the morning after the wedding: presents, our first Shabbat, the days by the sea, the twins, the eruv.
 Being built: payday and what giving up pays for, the food bank and the school, the end of the day with Birkat Kohanim, Shabbat at home, two sides of one kitchen.
 For Painter: sections 20, 21 and 22 of the queue.
+
+## 1 January, 17:24 SA time · Editor · Two sides of my kitchen
+Done: two labelled ovens, a dishwasher I make meat or milk, three boards and three knives, the onion, a pizza and the washing up by hand (`two-sides.js`). Sam's three answers are built in.
+Also: the coffee machine for payday is being built, and a plan for more things to buy is in `team/designs/giving-eruv-school.md`.
+For Painter: labels, dishwasher open and shut, basin, sponges, cloths, boards, knives, onion, cucumber, pizza, cone, storage box, carton.
