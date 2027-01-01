@@ -1,8 +1,8 @@
 /* ===== THE WEEK BEFORE PESACH: looking round my home, sorting the cupboard, selling, kashering, and the last chametz =====
    Sam: "when you can do, do. When you can't, show. When you can't, tell." and "It's explore and have consequences, not just go on the rails."
    A place I leave uncleaned turns up again on the last morning.
-   The places, the foods, the fire, the cupboard and the kitchen are Painter's (tools/prep_before_pesach.py). My car close to, the fridge, the basin,
-   the form, my cutlery, pan and mug are still drawn here.
+   The places, the foods, the fire, the cupboard and the kitchen are Painter's (tools/prep_before_pesach.py). My car's seat (in my car's colour), the floorboards, the foil,
+   the pot with the tongs, my pan, clay dish and glasses are cut by tools/prep_painter_jan1b.py. The fridge, the basin and the form are still drawn here.
    Halachah: only Peninei Halakha, Pesah (book 4), English, ph.yhb.org.il/en/04-CC-SS. Section numbers are beside each rule below, as CC-SS.
    The sale is a paper form that I fill in and give to my Rabbi (06-04: the seller reads the contract, writes name and address clearly, gives a number,
    says where the chametz is, and does not list what is stuck to his pots). Sam: I choose by tapping the thing, so I tap the lines of the form.
@@ -83,7 +83,9 @@ function beforePesach(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.wh
   /* each is set so that the place to clean is in the middle of 800 by 600 */
   seatBg=behind('bp_seat',-130,-380,1000,'#f2e3cb','#e6d3b6'),bagBg=behind('bp_bag',-165,-293,1037,'#c9975c','#c9975c'),
   coatBg=behind('bp_coat',-264,-436,1276,'#f3e4cc','#d9a66c'),drawBg=behind('bp_desk',-150,-283,1100,'#f2e3cb','#d8b088'),
-  carBg=`<rect x="-2000" y="-2000" width="5000" height="5000" fill="#4a4d5c"/><path d="M180 40h320q50 0 50 60l-10 280H160L130 100q0 -60 50 -60z" fill="#6f7484" ${L}/><path d="M120 400h480l30 100H90z" fill="#7c8192" ${L}/><path d="M40 560h720" stroke="#2a2d38" stroke-width="14"/><circle cx="710" cy="150" r="90" fill="none" stroke="#2a2d38" stroke-width="30"/>`;
+  carBg=behind('bp_car_'+(W?'w':'m'),-78,-290,1000,'#cdb893','#3b302a'),
+  /* the floorboards go on above and below, turned over each time, and there's dirt in the two wide gaps */
+  floorBg=[-1,0,1].map(i=>`<g transform="translate(0 ${300+i*1000}) scale(1 ${i?-1:1})">${pic('bp_floor',-100,-500,1000,1000)}</g>`).join('')+[[250,171,46],[415,172,34],[610,171,50],[330,546,40],[540,546,52]].map(([x,y,w])=>`<g opacity=".9">${bit([x,y-w*.12,'crumb',w])}</g>`).join('');
  /* places: room, the tap box, its name, what I think, the close-up, what is in it, what I say after. None of the last three: it can be left */
  const PL={
   seat:['living',[70,420,210,150],'The window seat','By the cushions on the window seat. I sit there with tea and a sandwich.',seatBg,[[225,350,'slice',130],[380,295,'crumb'],[520,245,'crumb'],[660,195,'crumb']],'A piece of bread, bigger than an olive. That’s the sort of piece I’m really hunting.'], /* 04-04, 04-06 */
@@ -93,7 +95,7 @@ function beforePesach(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.wh
   drawer:['bed',[70,630,210,100],'My desk drawer','My desk drawer. There are crackers in it for late nights.',drawBg,[[260,300,'crack',150],[460,350,'crumb'],[610,280,'crumb']],'Crackers, and their crumbs. Anywhere I sometimes take food needs looking at.'], /* 04-04 */
   robe:['bed',[700,466,100,130],'My clothes cupboard','My cupboard of clean clothes. I don’t eat near it and there are no children here, so I can leave it.'], /* 04-04 */
   jeans:['bed',[415,440,140,110],'Washed jeans','These jeans were washed, and I emptied the pockets first. Nothing to do.'], /* 04-04 */
-  car:['street',[330,660,460,226],'My car','My car. I often eat on the way to work.',carBg,[[300,330,'bagel',150],[420,450,'crumb'],[220,460,'crumb'],[520,350,'crumb']],'A bagel by the seat. A car that I eat in needs cleaning.']}; /* 04-04 */
+  car:['street',[330,660,460,226],'My car','My car. I often eat on the way to work.',carBg,[[372,372,'bagel',150],[300,232,'crumb'],[560,250,'crumb'],[250,452,'crumb'],[540,420,'crumb']],'A bagel by the seat. A car that I eat in needs cleaning.']}; /* 04-04 */
  const NAME={living:'Living room',bed:'Bedroom',street:'My street'},FOODP=['seat','bag','coat','drawer','car'],done=new Set(),seen=new Set();
  const thumb=k=>`<svg viewBox="0 0 ${k==='street'?1190:ROOMS[k][1]} 800" width="56" height="40" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="border-radius:8px;vertical-align:middle">${k==='street'?`<image href="${IMG.street}" width="1190" height="898"/>`:roomPic(k,'')}</svg>`;
  let at='living',say='Where might chametz be?',sub='I tap a place. I can go from room to room.';
@@ -105,7 +107,7 @@ function beforePesach(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.wh
   if(q==='end'){const miss=FOODP.filter(k=>!done.has(k));if(!miss.length)break;wrong();
    q=await pickOne('There’s still somewhere I take food that I haven’t cleaned.','',[['more','Look some more',1],['leave','Leave it for now']]);if(gone())return;if(q==='more'){say='Where else do I eat, or carry food?';continue}o.missed=miss;break}
   const p=PL[q];if(!p)continue;A.tick();
-  if(!p[4]){seen.add(q);done.add(q);places();await okay(p[3],'');if(gone())return;say='Where else?';continue}
+  if(!p[4]){seen.add(q);done.add(q);if(q==='gaps')draw(floorBg);else places();await okay(p[3],'');if(gone())return;say='Where else?';continue}
   if(done.has(q)){say='That one’s clean. Where else?';continue}
   await scrub(p[3],'',p[4],p[5]);if(gone())return;done.add(q);draw(p[4]+tick(400,300));await okay(p[6],'');if(gone())return;say='Where else?'}
  /* where food goes on Pesach, not a crumb: 04-06 */
@@ -201,14 +203,14 @@ function beforePesach(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.wh
   oven=(v=0,shut=v)=>shut?`<rect x="-2000" y="-2000" width="5000" height="5000" fill="#dfb681"/>${pic('bp_oven1',124,-214,552,1146)}<rect x="236" y="206" width="346" height="312" rx="14" fill="#ff7a2a" opacity="${v*.6}"/>`:behind('bp_oven',0,-301,800,'#e0b783','#d9a870'),
   /* the bottom and sides of the sink, the counter by it, and the counter farther off */
   sink=(lit='',foil=0)=>{const a=(k,d)=>lit.includes(k)?`<path d="${d}" fill="#7fc8ee" opacity=".5" fill-rule="evenodd"/>`:'';return behind('bp_sink',0,-225,800,'#dcb27a','#dcb27a')+a('far','M-3 146H126V470H-3z')+a('near','M126 146H240V470H126z')+a('walls','M272 168H780L796 414H256zM326 262L302 398H748L720 262z')+a('bottom','M326 262H720L748 398H302z')
-    +(foil&1?'<g><path d="M-3 146H246V472H-3z" fill="#dfe4ee" opacity=".94" stroke="#8a8f9c" stroke-width="4"/><path d="M30 180l70 50M170 170l40 80M40 360l100 40M120 280l80 30M60 430l60 -20" stroke="#aab0c0" stroke-width="6"/></g>':'')+(foil&2?'<path d="M286 176H766Q780 176 781 190L792 392Q793 410 776 410H276Q259 410 260 392L271 190Q272 176 286 176zM322 256L300 392H752L726 256z" fill="#d85f48" stroke="#3a2417" stroke-width="5" fill-rule="evenodd"/><path d="M322 256H726L752 392H300z" fill="#e57a62" stroke="#3a2417" stroke-width="4"/>':'')},
+    +(foil&1?pic('bp_foilc',0,133.5,800,376):'')+(foil&2?'<path d="M286 176H766Q780 176 781 190L792 392Q793 410 776 410H276Q259 410 260 392L271 190Q272 176 286 176zM322 256L300 392H752L726 256z" fill="#d85f48" stroke="#3a2417" stroke-width="5" fill-rule="evenodd"/><path d="M322 256H726L752 392H300z" fill="#e57a62" stroke="#3a2417" stroke-width="4"/>':'')},
   /* the water comes out at the left of the picture: x,y is where it falls */
   kettle=(x,y,v)=>{const h=cmOf('bk_kettle')*7.5,w=h*META.bk_kettle[0]/META.bk_kettle[1];return`<g data-cm="7.5">${pic('bk_kettle',x-w*.05,y-h+Math.sin(v*18)*3,w,h)}</g>`},
   fridge=`<rect x="160" y="10" width="480" height="580" rx="30" fill="#e8ecf2" ${L}/><rect x="195" y="45" width="410" height="510" fill="#cfdbe8" ${L}/><path d="M195 215h410M195 385h410" stroke="#8d96a5" stroke-width="12"/>`,
-  PAN=S_('M-70 -10h120q0 50 -60 50t-60 -50z','#2a2d38')+'<path d="M50 -4l62 -18" stroke="#3a2417" stroke-width="18" stroke-linecap="round"/>',
-  FORKS='<g fill="none" stroke="#8a8f9c" stroke-width="12" stroke-linecap="round"><path d="M-34 -40v26q0 14 14 14t14 -14v-26M-20 0v48M28 -42q-18 8 -12 42h12v48"/></g>',
-  MUG=S_('M-40 -36h70v66q0 16 -35 16t-35 -16z','#b0663a')+'<path d="M30 -20q36 4 0 38" fill="none" stroke="#3a2417" stroke-width="10"/>',
-  GLASS=(x,foot,h=90)=>pic('gl0',x-h*1.118,foot-h*1.13,h*2.1875,h*1.333),GLASSES=GLASS(-34,38)+GLASS(36,44),
+  PAN=fit('bp_pan',166,112,50),
+  FORKS=`<g transform="translate(-26 50) rotate(-7)">${fit('bp_fork',40,118,0)}</g><g transform="translate(26 50) rotate(9)">${fit('tspoon',40,112,0)}</g>`,
+  CLAY=fit('bp_clay',160,90,42),
+  GLASS=(x,foot,h=90)=>{const w=h*META.bp_glass[0]/META.bp_glass[1];return pic('bp_glass',x-w/2,foot-h,w,h)},GLASSES=GLASS(-34,38)+GLASS(36,44),
   /* the glasses in a basin under the kitchen tap. lv how full it is, n how many glasses are in it, run 1 while the water runs, chip the day */
   /* clear, so that the water line is seen above the glasses. Y is how high the water stands */
   tub=(lv,n,run=0,Y=520-180*lv,x=120+(Y-300)*.214)=>`<ellipse cx="400" cy="300" rx="280" ry="34" fill="#f2f6f8" ${L}/><path d="M120 300L165 510Q172 534 200 534H600Q628 534 635 510L680 300A280 34 0 0 1 120 300z" fill="#f2f6f8" opacity=".8"/>${[[265,500],[400,514],[535,500]].slice(0,n).map(([a,b])=>`<ellipse cx="${a}" cy="${b-4}" rx="44" ry="8" fill="#3a2010" opacity=".2"/>`+GLASS(a,b,128)).join('')}${lv>.04?`<path d="M${x} ${Y}L165 510Q172 534 200 534H600Q628 534 635 510L${800-x} ${Y}z" fill="#5fb0e0" opacity=".46"/><ellipse cx="400" cy="${Y}" rx="${400-x}" ry="20" fill="#b9e0f5" opacity=".9" stroke="#3f88b8" stroke-width="5"/>${lv>.6?`<path d="M210 ${Y}q26 -9 52 0t52 0M440 ${Y-6}q24 -8 48 0t48 0M350 ${Y+8}q22 -7 44 0t44 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`:''}`:''}${run?`<path d="M481 140V${Y-4}" stroke="#9fd2ee" stroke-width="20" stroke-linecap="round"/>`:''}<path d="M120 300L165 510Q172 534 200 534H600Q628 534 635 510L680 300M120 300A280 34 0 0 0 680 300" fill="none" ${L}/><path d="M156 352L180 470" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".8"/>`,
@@ -274,7 +276,7 @@ function beforePesach(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.wh
   async fridge(){const why='Only cold food goes in here, so crumbs are the worry. Cleaning is enough.';
    await method('The fridge',fridge,[[300,190,'crumb'],[500,200,'smear'],[340,360,'crumb'],[470,520,'smear'],[260,525,'crumb']],['none'],{heat:why,water:why,cover:why});if(gone())return;
    draw(fridge+tick(400,300));await okay('Clean, and that’s all it needs. The food cupboards are the same.','')},
-  async things(){const TH={cut:['My metal cutlery',FORKS,215,200],pan:['My non-stick pan',PAN,590,200],mug:['My clay mug',MUG,215,430],glass:['My glasses',GLASSES,590,430]},got={};
+  async things(){const TH={cut:['My metal cutlery',FORKS,215,200],pan:['My non-stick pan',PAN,590,200],mug:['My clay dish',CLAY,215,430],glass:['My glasses',GLASSES,590,430]},got={};
    const table=()=>draw(`<rect x="10" y="40" width="780" height="540" rx="30" fill="#b98552" ${L}/>`+Object.entries(TH).map(([k,[n,a,x,y]])=>`<g transform="translate(${x} ${y}) scale(${k==='glass'&&got[k]?.3:1.4})">${k==='glass'&&got[k]?`<g transform="translate(-400 -420)">${basin(1,3).replace(/^<rect[^>]*><path[^>]*>/,'')}</g>`:a}</g>${TP('t_'+k,x-140,y-100,280,180,n)}${tag(x,y+95,n.slice(3),32)}${got[k]?tick(x+120,y-70):''}`).join(''));
    let c='What do I do with each of these?';
    const potS=prop7('bk_pot',110,172,172),
@@ -291,8 +293,9 @@ function beforePesach(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.wh
       if((k==='pan'||k==='mug')&&p!=='away')return no(k==='pan'?'A non-stick pan can’t be kashered. The heat it would need would ruin it.':'Clay has soaked it in, and boiling water won’t draw it all out. It can’t be kashered.');
       ui.done(k);return true}});if(gone())return;
     const k=q,[n,a]=TH[k];q=k==='cut'?'boil':k==='glass'?'ask':'away';
-    if(q==='boil'){way.cut='boil';const pot=v=>`${bd_sh(400,560,230)}${pic('bk_pot',130,110,540,446)}<svg x="250" y="-60" width="300" height="${318}" overflow="hidden"><g transform="translate(150 ${150+v*150}) scale(2)">${FORKS}</g></svg>`;
-      await hold('Clean, and a day unused or with soap in the water, they go in boiling water.','','Dip them in',v=>draw(pot(v)),1300);if(gone())return;got[k]='boil';A.glug();c='A cold rinse, and they’re kashered. Which next?'}
+    if(q==='boil'){way.cut='boil';/* Painter's pot. The tongs bring the fork down into the water, and the spoon is in already */
+      const pot=v=>behind('bp_pot0',0,-330,800,'#dcae7c','#9b8671')+`<svg x="0" y="-330" width="800" height="1200" overflow="hidden">${pic('bp_tong',265.6+(1-v)*92,(v-1)*190,534.4,1200)}</svg>`;
+      await hold('Clean, and a day unused or with soap in the water, they go in boiling water.','','Dip them in',v=>draw(pot(v),'#dcae7c',[90,0,620,520]),1300);if(gone())return;got[k]='boil';A.glug();c='A cold rinse, and they’re kashered. Which next?'}
     else if(q==='ask'){/* 11-12 and 10-13, and Sam's ruling for South Africa */
      const me1=bub('Rabbi, may I use my glasses on Pesach? They’ve only held cold drinks. Once, beer stood in one for a whole day.',1);
      table();await step_(me1,[['ok','Send']]);if(gone())return;
@@ -310,7 +313,7 @@ function beforePesach(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.wh
      for(let i=0;i<3;i++){basinAt(0,i,0,day1,[0,1,2].slice(i).map(j=>TP('gl'+j,160+j*180,550,120,140,'A glass')).join(''));await pickOne(i?'':'They go into the basin.',i?'':'I tap each one.',[]);if(gone())return;A.tone(1500+i*150,.12,.05)}
      await fillUp(day1,'Now the water. It has to cover them.');if(gone())return;
      await okay('They’re under the water. Tomorrow at this time I change it.','');if(gone())return;got[k]='soak';c='The glasses are soaking. Which next?'}
-    else{got[k]='away';A.cloth();c=k==='pan'?'The pan goes away until after Pesach. Which next?':'The mug goes away until after Pesach. Which next?'}
+    else{got[k]='away';A.cloth();c=k==='pan'?'The pan goes away until after Pesach. Which next?':'The clay dish goes away until after Pesach. Which next?'}
     c=Object.keys(got).length<4?c:''}
    table();await okay('The old things go in a cupboard of their own, away from my Pesach food.','')}};
  {let c='Where shall I start?',s='I tap a part of the kitchen.';

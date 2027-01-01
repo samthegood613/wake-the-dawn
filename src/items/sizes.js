@@ -34,6 +34,7 @@ RULER={
  hall:{eye:496,up:312},kiddush:{eye:640,up:215,tops:[[60,800,480,930,75],[870,800,1300,930,75]]},aisle:{eye:595,up:145,tops:[[270,830,650,1075,1204,1204]]},nr_bed:{eye:567,up:125},nr_kit:{eye:567,up:125},nr_open:{eye:567,up:125},hshop:{eye:400,up:165},
  work:{eye:620,up:157,tops:[[0,880,900,1080,75]]},bed_m1:{eye:620,up:105,tops:[[80,800,300,870,900,980]]},bed_m1s:{eye:620,up:105,tops:[[80,800,300,870,900,980]]},bed_m2:{eye:480,up:170},/* their bedroom: the bedside table is 60 and the bench 45 */
  dlight:{eye:420,up:136,tops:[[150,600,520,690,900,915]]},purt:{eye:-190,up:213,tops:[[0,560,900,1130,75]]},/* the man at the candles, and the wine bottle */
+ tu_gard:{eye:368,up:206},/* the shul's garden: the door is 89 high at 457, and the wall by the gate comes out at a metre */
  town:{skip:1},map:{skip:1},theatre:{skip:1},sky3:{skip:1},hanuk:{skip:1},rabbi6:{skip:1},hv_hands:{skip:1},
  /* drawn in code */
  balcony:{mark:'M-3000 596H4000V610H-3000Z',eye:390,up:120},
@@ -55,7 +56,7 @@ const CM={'w_*':165,'w_pstretch':173,'m_*':177,'m_pstretch':185,m_bike:195,'fm_*
  /* in shul: standing to the floor, and from behind a pew */
  'km?l*':177,'kw?l*':165,adon0:150,adon1:140,adon2:141,adon3:134,adon4:123,
  /* for what is drawn in code: tallAt(room,'baby',x,y) */
- baby:50,child:120,'kd*':118,basket:45,cot:95,carseat:60,chair:85,table:75,worktop:90,door:205,pew:95,
+ baby:50,child:120,'kd*':118,tu_k0:120,tu_k1:115,tu_k2:122,tu_k3:118,tu_k4:119,tu_hole:0,'fs_*':0,'ft_*':0,fu_green:4,'sho_*':179,bp_clay:10,bp_pan:12,bp_glass:11,bp_pot0:0,bp_tong:0,bp_fork:19,bp_foilc:0,basket:45,cot:95,carseat:60,chair:85,table:75,worktop:90,door:205,pew:95,
  pretzel:62,'dog*':62,car2_s:150,'car0_*':150,coffee_mach:40,milk_jug:11,bbq_grid:45,car2_f:150,car2_b:150,'car_m_*':195,'car_w_*':165,carbig_m:130,carbig_w:165,bike:107,
  cool_o:55,cool_s:37,pl_red4:18,meat_sl:16,kn_brd:15,sh_wine:31,hv_wine:31,sh_kcup:13,'hv_cup*':13,jcup:14,sh_candles0:38,sh_candles1:40,cand:22,hanuk:26,sh_challot_cover:26,sh_challot_cut:26,sh_challot:25,ml_cov:17,ml_two:16,ml_cut:13,
  ml_chick:13,ml_soup:19,ml_salad:12,sh_salad:12,ml_salt:9,sh_salt:9,'br*':21,'ap*':9.5,'ba*':14,bath:0,bath_n:0,'yo*':12,'oj*':13,'gl*':14,'ru*':17,rusk:5,rusk2:5,bagel:9.5,dnut:8,sv_past:20,tw_guavas:16,

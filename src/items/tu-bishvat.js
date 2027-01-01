@@ -4,7 +4,7 @@
    Sam, 1 January 2027: do, don't show. The stall, the tray, the fig tree, the spade and the can are handled (by-hand.js).
    Sam, 1 January 2027: "Tu Bishvat - the game of the year is a good idea but too simple. The tachunan is also good but very text based I wonder if there's a better way."
    "Make it that 50% of the time I find a worm in the date." "Remember that Our Dad Got Free Parking. Show a little picture of a dad so happy because he got free parking."
-   The fruit that is painted is cut by tools/prep_tu_fruit.py. The peach, plum, mango and watermelon are cut by tools/prep_painter_jan1.py. The stall and the garden tools are drawings until they're painted.
+   The fruit that is painted is cut by tools/prep_tu_fruit.py. The peach, plum, mango and watermelon are cut by tools/prep_painter_jan1.py. The garden, the children, the young fig, the soil and the spade are cut by tools/prep_painter_jan1b.py. The stall and the watering can are drawings until they're painted.
    Halachah, all from team/sources/tisha-bav-tu-bishvat.md: it is the new year for trees, which decides the year a fruit belongs to for tithes and
    orlah (Yamim Nora'im 3:3 note; Kashrut 2:4); no Tachanun on the day or at Mincha the day before (Prayer 21:7); planting fruit trees is part of
    settling the Land (Kashrut 13:1). Fruit, the seven kinds and planting on the day are not there, so they are shown as what people do, never as rules.
@@ -50,7 +50,8 @@ const fruitArt=k=>{const d=k===NEW6.k?NEW6.art:FRUIT6[k][1];return typeof d==='f
  fruitAt=(k,x,y,w)=>`<g transform="translate(${x-w/2} ${y-w/2}) scale(${w/60})">${fruitArt(k)}</g>`,
  /* a plate, with what's on it in two rows */
  plate6=(cx,cy,rx,on1)=>{const w=rx*.42;return`<ellipse cx="${cx}" cy="${cy+rx*.07}" rx="${rx*1.02}" ry="${rx*.44}" fill="#3a2417" opacity=".3"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${rx*.42}" fill="#f4efe4" stroke="#4a5a7a" stroke-width="${rx*.025}"/><ellipse cx="${cx}" cy="${cy}" rx="${rx*.8}" ry="${rx*.31}" fill="none" stroke="#7d93b8" stroke-width="${rx*.012}"/>${on1.map((k,i)=>{const c=on1.length>8?5:4,n=Math.min(c,on1.length-(i<c?0:c)),j=i%c;return fruitAt(k,cx+(j-(n-1)/2)*rx*(c>4?.36:.43),cy+(on1.length>4?(i<c?-rx*.16:rx*.1):-rx*.05),c>4?w*.86:w)}).join('')}`},
- sapling=(x,y,lean=0,H=260,roots=1)=>`<g transform="translate(${x} ${y}) rotate(${lean}) scale(${H/260})">${roots?'<path d="M-34 -6Q0 -18 34 -6L24 40Q0 52 -24 40z" fill="#5c3b22" stroke="#2a180a" stroke-width="4"/>':''}<path d="M0 0Q-5 -90 2 -190" fill="none" stroke="#6b4a26" stroke-width="12" stroke-linecap="round"/><path d="M0 -90l-30 -34M1 -125l34 -36M2 -160l-24 -38" fill="none" stroke="#6b4a26" stroke-width="7" stroke-linecap="round"/><g fill="#6f9a3f" stroke="#2f4a1c" stroke-width="3">${[[-36,-132,-40],[40,-168,35],[-28,-206,-25],[6,-214,20],[-12,-140,-70],[18,-118,60]].map(([a,b,r])=>`<ellipse cx="${a}" cy="${b}" rx="17" ry="28" transform="rotate(${r} ${a} ${b})"/>`).join('')}</g></g>`;
+ /* Painter's young fig. Its stem comes out of the ground at x,y, and H is how high it stands. roots: with its ball of earth, or the stem alone */
+ sapling=(x,y,lean=0,H=270,roots=1)=>{const k=H/META.fs_top[1],n=roots?'fs_ball':'fs_top';return`<g transform="translate(${x} ${y}) rotate(${lean})">${pic(n,-184*k,-H,META[n][0]*k,META[n][1]*k)}</g>`};
 
 function tuBishvat(){const ink=ink8,blob=blob8,leaf=leaf8,my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who==='w',nb=W?'Leah':'Ezra';let q;
  const next=async fn=>{$('#fade').style.opacity=1;await wait(rewinding()?0:600);if(gone())return;$('#panel').innerHTML='';cap('');fn();$('#fade').style.opacity=0;await wait(rewinding()?0:250)},
@@ -147,21 +148,24 @@ function tuBishvat(){const ink=ink8,blob=blob8,leaf=leaf8,my=++run,gone=()=>my!=
 
  /* ---- 4. a tree in the shul garden. The children are planting, and I help ---- */
  const left=shown.slice(0,4),hx=450,hy=900;let deep=0,fill=0,wet=0,lean=24,stage='dig',tied=0;
- const hole=()=>{const d=Math.min(deep,6),rx=90+d*13,ry=20+d*9;return`<ellipse cx="${hx}" cy="${hy}" rx="${rx}" ry="${ry}" fill="#3b2313" stroke="#221208" stroke-width="5"/><path d="M${hx-rx} ${hy}Q${hx} ${hy+ry*2.6} ${hx+rx} ${hy}Q${hx} ${hy+ry} ${hx-rx} ${hy}z" fill="#2a180a"/>`+(fill?`<ellipse cx="${hx}" cy="${hy+4}" rx="${rx*[0,.55,.8,1.04][fill]}" ry="${ry*[0,.55,.8,1][fill]}" fill="#6b4526" stroke="#2a180a" stroke-width="4"/>`:'')+(wet?`<ellipse cx="${hx}" cy="${hy+6}" rx="${130+wet*40}" ry="${34+wet*10}" fill="#1d1008" opacity="${(wet*.5).toFixed(2)}"/>`:'')},
-  pile=()=>{const d=Math.min(deep,6)*(1-fill/3);return d>.3?`<ellipse cx="735" cy="985" rx="125" ry="16" fill="#3a2417" opacity=".25"/><path d="M612 985q${50} ${-d*26} 122 ${-d*24}t124 ${d*24}q-120 22 -246 0z" fill="#6b4526" stroke="#2a180a" stroke-width="5"/><path d="M670 ${985-d*9}l10 6M740 ${985-d*14}l12 5M780 ${985-d*7}l10 6" stroke="#a07a52" stroke-width="5" stroke-linecap="round"/>`:''},
-  spade=()=>`<g transform="translate(${hx+92+deep*6} ${hy+6}) rotate(${deep%2?30:14})"><path d="M0 -210V-30" stroke="#3a2417" stroke-width="22" stroke-linecap="round"/><path d="M0 -210V-30" stroke="#a8743c" stroke-width="14" stroke-linecap="round"/><path d="M-26 -214h52" stroke="#3a2417" stroke-width="22" stroke-linecap="round"/><path d="M-26 -214h52" stroke="#a8743c" stroke-width="14" stroke-linecap="round"/><path d="M-34 -34h68l-8 58q-26 26 -52 0z" fill="#a9adb6" stroke="#44474f" stroke-width="5"/></g>`,
-  /* the painting stands so that its eye line, 185cm up, is at 419: then the Rabbi is 178 where he stands (sizes.js) */
-  /* the garden, the Rabbi, my plate on the grass, and the hole with what is in it */
-  gard=()=>{const[w,h]=META.rb_show,H=430;return`<rect x="-900" y="-900" width="2700" height="2400" fill="#cfe4ee"/><image href="${IMG.out}" x="-250" y="-137" width="1400" height="933"/><path d="M-900 700Q450 670 1800 700V2600H-900z" fill="#7f9a4e" stroke="#3f5222" stroke-width="6"/>${[[90,800],[300,1060],[620,1080],[850,830],[40,1000],[560,780],[200,1180],[480,1230],[760,1170],[330,1330],[650,1360],[860,1300]].map(([x,y])=>`<path d="M${x} ${y}q-4 -18 -14 -24M${x} ${y}q0 -20 2 -30M${x} ${y}q6 -16 16 -20" fill="none" stroke="#4f6a2c" stroke-width="5" stroke-linecap="round"/>`).join('')}
-   ${[['kd2',620,812,262],['kd3',330,800,258],['kd4',88,812,246]].map(([k,x,y,h])=>kidS(k.slice(2),x,y,h)).join('')}<ellipse cx="792" cy="862" rx="70" ry="12" fill="#3a2417" opacity=".25"/>${pic('rb_show',792-H*w/h/2,866-H,H*w/h,H)}${hole()}${left.length?plate6(130,1085,72,left):''}`},
-  yard=()=>(stage==='in'?sapling(hx,hy+(fill<3?14:2),lean,290,fill<3):'')+(tied?'<path d="M488 945V700" stroke="#3a2417" stroke-width="19" stroke-linecap="round"/><path d="M488 945V700" stroke="#a5764a" stroke-width="12" stroke-linecap="round"/><path d="M446 790Q470 808 490 790" fill="none" stroke="#e8d9b0" stroke-width="9"/>':''),
-  BOX=[40,560,830,540],
+ const HW=()=>150+Math.min(deep,6)*34,/* how wide the hole is */
+  heap=(x,base,w,n='fs_heap',x2='')=>`<g ${x2}>${pic(n,x-w/2,base-w*.343,w,w*.343)}</g>`,
+  hole=()=>deep?pic('tu_hole',hx-HW()/2,hy-HW()*.165,HW(),HW()*.33):'',
+  pile=()=>{const d=Math.min(deep,6)*(1-fill/3);return d>.3?'<ellipse cx="735" cy="1000" rx="'+(70+d*12)+'" ry="13" fill="#2a1408" opacity=".35"/>'+heap(735,1006,120+d*25):''},
+  spade=()=>`<g transform="translate(${hx+92+deep*6} ${hy+6}) rotate(${deep%2?30:14})">${pic('fs_spade',-33,-226,66,250)}</g>`,
+  /* the garden, the Rabbi and the children, each as tall as the ruler says (sizes.js), and my plate on the grass */
+  gard=()=>`<rect x="-900" y="-900" width="2700" height="920" fill="#a9cfe8"/>${tw_deep('tu_gard',900,1200,60)}${[['tu_k2',88,836],['tu_k0',205,842],['tu_k1',318,838],['tu_k3',585,838],['tu_k4',694,842],['rb_show',808,846]].map(q=>whoAt('tu_gard',...q)).join('')}${hole()}${left.length?plate6(140,1156,72,left):''}`,
+  /* the tree in its hole. Until the soil is back, only the top of its roots shows over the edge. Then it stands in the heap, with soil in front of its stem */
+  wetOn=n=>fill>2?heap(hx,hy+52,300,n,`class="wt6" style="filter:brightness(.42)" opacity="${(wet*.85).toFixed(2)}"`):'',
+  yard=()=>{const w=HW();return stage!=='in'?'':fill<3?`<clipPath id="inh6"><path d="M-900 -900H1800V${hy}H${hx+w*.3}A${w*.3} ${w*.105} 0 0 1 ${hx-w*.3} ${hy}H-900z"/></clipPath><g clip-path="url(#inh6)">${sapling(hx,hy-8,lean)}</g>${fill?heap(hx,hy+w*.1+6,w*[0,.55,.78][fill]):''}`
+   :heap(hx,hy+52,300)+wetOn('fs_heap')+(tied?pic('fs_tied',hx-140,hy+16-366,277,366)+heap(hx,hy+52,300,'fs_lip')+wetOn('fs_lip'):sapling(hx,hy-20,lean,270,0)+heap(hx,hy+52,300,'fs_lip')+wetOn('fs_lip'))},
+  BOX=[36,400,832,810],
   garden6=(x='')=>{S.t=1000;easel(900,1200,450,gard()+`<g id="yd6">${yard()}</g>`+x);shulFit=()=>{const c=$('#cap').getBoundingClientRect(),p=$('#panel').innerHTML?$('#panel').getBoundingClientRect():null,t=$('#cap').innerText&&c.height?c.bottom+6:62,b=p&&p.height?p.top-6:vh-90,z=Math.min(vw/BOX[2],(b-t)/BOX[3],2);$('#shul svg').style.cssText=`width:${900*z}px;height:${1200*z}px;left:${vw/2-(BOX[0]+BOX[2]/2)*z}px;top:${(t+b)/2-(BOX[1]+BOX[3]/2)*z}px;overflow:visible`};Z=[0];shulFit()},
   draw=()=>put('yd6',yard());
  $('#panel').innerHTML='';$('#fade').style.opacity=1;await wait(rewinding()?0:600);if(gone())return;S.t=1000;setTimeout(()=>$('#fade').style.opacity=0,120);
  /* dig: as many spadefuls as I like. When I think it's deep enough, I lift the tree in */
- await byHand({W:900,H:1200,box:BOX,bg:'#7f9a4e',back:()=>gard()+(stage==='shallow'?sapling(hx,hy-26,0,290):''),say:'The children of the shul are planting a young fig tree. Lots of shuls and families plant something around Tu Bishvat.',sub:'I dig a hole for the roots, and then lift the tree in.',
-  things:()=>[...(stage==='dig'?[{k:'tree',x:110,y:640,w:190,h:310,name:'The young fig tree',art:`<ellipse cx="205" cy="944" rx="66" ry="12" fill="#3a2417" opacity=".3"/>`+sapling(205,896,0,255),dot:0}]:[]),
+ await byHand({W:900,H:1200,box:BOX,bg:'#5d8a2c',back:()=>gard()+(stage==='shallow'?sapling(hx,hy-76):''),say:'The children of the shul are planting a young fig tree. Lots of shuls and families plant something around Tu Bishvat.',sub:'I dig a hole for the roots, and then lift the tree in.',
+  things:()=>[...(stage==='dig'?[{k:'tree',x:70,y:690,w:190,h:310,name:'The young fig tree',art:`<ellipse cx="165" cy="1004" rx="52" ry="10" fill="#2a1408" opacity=".35"/>`+sapling(165,920,0,240),dot:0}]:[]),
     {k:'dig',x:390,y:690,w:210,h:270,still:1,name:'The spade',dot:0,art:spade()+(deep<7?`<circle cx="${hx}" cy="${hy}" r="11" fill="#fff" stroke="#ffffff66" stroke-width="10"/>`:''),tap:ui=>{if(stage!=='dig')return;if(deep>=7)return ui.say('That’s a good deep hole.');deep++;A.noise(500,.18,.22,0,.6);ui.say(['','One spadeful.','Two.','Three.','Four.','Five.','Six.','Seven.'][deep]);ui.draw()}}].concat(deep?[{k:'heap',x:0,y:0,w:0,h:0,still:1,dot:0,name:'The heap of soil',art:pile(),tap:()=>{}}]:[]),
   places:()=>({hole:[300,800,300,200,'The hole']}),
   drop:(_,to,ui)=>{if(deep>=4){ui.done('ok'+deep);return true}A.no();helped('tub');stage='shallow';ui.busy=1;ui.say(deep?'Its roots stick up out of the ground. It needs a deeper hole.':'There’s no hole yet.','',1);wait(rewinding()?0:1900).then(()=>{stage='dig';ui.busy=0;ui.draw()});return true}});if(gone())return;
@@ -178,16 +182,16 @@ function tuBishvat(){const ink=ink8,blob=blob8,leaf=leaf8,my=++run,gone=()=>my!=
   e.onkeydown=v=>{if(v.key==='ArrowLeft')set(lean-4);if(v.key==='ArrowRight')set(lean+4);if(v.key==='Enter'||v.key===' ')end()}}));if(gone())return;
  lean=+q.slice(1);deep=Math.max(deep,4);
  /* fill: the heap goes back, a spadeful at a time */
- await byHand({W:900,H:1200,box:BOX,bg:'#7f9a4e',back:()=>gard()+yard(),say:'The soil goes back, round the roots.',
+ await byHand({W:900,H:1200,box:BOX,bg:'#5d8a2c',back:()=>gard()+yard(),say:'The soil goes back, round the roots.',
   things:()=>[{k:'soil',x:610,y:840,w:250,h:165,name:'The heap of soil',art:pile()}],places:()=>({hole:[300,800,300,200,'Round the roots']}),
   drop:(_,to,ui)=>{fill++;A.noise(400,.2,.2,0,.6);if(fill>=3){ui.done('full');return true}ui.say(['','Once more.','And the last of it.'][fill]);return true}});if(gone())return;
  fill=3;
  /* water: I hold the can until the soil is dark, and let go */
- const can=(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})" ${ink}><path d="M46 -66q70 -6 46 74l-14 2" fill="none" stroke-width="15"/><path d="M46 -66q70 -6 46 74l-14 2" fill="none" stroke="#7fa0b0" stroke-width="7"/><path d="M-50 20L-126 -52L-112 -68L-46 -24z" fill="#8fb0c0"/><path d="M-142 -42l26 -42l14 9l-26 42z" fill="#7fa0b0"/><path d="M-56 -60H56L64 56Q0 72 -64 56z" fill="#9fc0cf"/><path d="M-40 -40q-6 40 -8 78" fill="none" stroke="#fff" opacity=".6"/><ellipse cy="-60" rx="56" ry="12" fill="#5d7c8a"/></g>`,
+ const can=(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})" ${ink}><path d="M46 -66q70 -6 46 74l-14 2" fill="none" stroke-width="15"/><path d="M46 -66q70 -6 46 74l-14 2" fill="none" stroke="#3f7cc0" stroke-width="7"/><path d="M-50 20L-126 -52L-112 -68L-46 -24z" fill="#4a8bd2"/><path d="M-142 -42l26 -42l14 9l-26 42z" fill="#3f7cc0"/><path d="M-56 -60H56L64 56Q0 72 -64 56z" fill="#5a9be0"/><path d="M-40 -40q-6 40 -8 78" fill="none" stroke="#fff" opacity=".6"/><ellipse cy="-60" rx="56" ry="12" fill="#23508c"/></g>`,
   drops=()=>[0,1,2,3,4].map(i=>`<path d="M${hx-20+i*17} ${hy-112+(i%2)*14}q4 46 2 92" fill="none" stroke="#7fb4d8" stroke-width="6" stroke-linecap="round" stroke-dasharray="16 14"><animate attributeName="stroke-dashoffset" from="0" to="-60" dur=".4s" repeatCount="indefinite"/></path>`).join('');
  garden6(`<g id="cn6">${can(735,925,0)}</g>`+TP('can',600,830,260,170,'The watering can'));
- await kept(()=>new Promise(f=>{let dn=0,tm=0;const m=run,e=$('#shul .tp[data-g=can]'),soak=()=>{const d=$('#shul #wt6');if(d)d.setAttribute('opacity',(wet*.55).toFixed(2))};
-  $('#shul #yd6').insertAdjacentHTML('beforebegin',`<ellipse id="wt6" cx="${hx}" cy="${hy+6}" rx="172" ry="60" fill="#1d1008" opacity="0"/>`);e.style.touchAction='none';
+ await kept(()=>new Promise(f=>{let dn=0,tm=0;const m=run,e=$('#shul .tp[data-g=can]'),soak=()=>$$('#shul .wt6').forEach(d=>d.setAttribute('opacity',(wet*.85).toFixed(2)));
+  e.style.touchAction='none';
   cap('The last thing is water.','I hold the can until the soil is dark all round, then let go.');shulFit();
   const stop=()=>{if(!dn)return;dn=0;clearInterval(tm);put('cn6',can(735,925,0));if(wet>=.96){A.good(4);f('wet')}else{A.no();helped('tub');wrongCap();cap('Only the top is wet.','I hold the can a little longer.');shulFit()}},
    go=v=>{v.preventDefault();if(dn)return;dn=1;e.querySelector('circle').style.display='none';if(v.pointerId)e.setPointerCapture(v.pointerId);A.pour();put('cn6',can(hx+155,hy-170,-28)+drops());tm=setInterval(()=>{if(m!==run||!e.isConnected)return clearInterval(tm);const w0=wet;wet=Math.min(1,wet+.022);soak();if(w0<1&&wet>=1){cap('The soil is dark all round.','I let go.');shulFit()}},40)};
@@ -196,7 +200,7 @@ function tuBishvat(){const ink=ink8,blob=blob8,leaf=leaf8,my=++run,gone=()=>my!=
  await okay('Rabbi: “Planting fruit trees is part of settling the Land of Israel.”','“This one is in Cape Town. When the children look at it, I hope they think of the Land.”','Look at our tree');if(gone())return;
  /* ---- what I chose, seen again ---- */
  const crooked=Math.abs(lean)>2;
- if(crooked){garden6(`<ellipse cx="262" cy="962" rx="130" ry="10" fill="#3a2417" opacity=".25"/><path d="M140 952L384 944" stroke="#3a2417" stroke-width="19" stroke-linecap="round"/><path d="M140 952L384 944" stroke="#a5764a" stroke-width="12" stroke-linecap="round"/>`+TP('stick',130,900,262,90,'A stick'));
+ if(crooked){garden6(`<ellipse cx="262" cy="962" rx="130" ry="10" fill="#3a2417" opacity=".25"/><path d="M140 952L384 944" stroke="#3a2417" stroke-width="19" stroke-linecap="round"/><path d="M140 952L384 944" stroke="#c79a5f" stroke-width="12" stroke-linecap="round"/>`+TP('stick',130,900,262,90,'A stick'));
   await pickOne('It still leans a little, the way I left it.','One of the girls has found a stick to tie it to.',[]);if(gone())return;lean=0;tied=1;A.cloth()}
  garden6();
  await okay(crooked?'Now it has a stick to hold it up.':'It stands quite straight, the way I set it.',left.length?`The children have found my plate. ${named([left[0]]).replace(/^./,x=>x.toUpperCase())} ${/s$/.test(FRUIT6[left[0]][0])?'go':'goes'} first.`:'','Go home');if(gone())return;
