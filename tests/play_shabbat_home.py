@@ -46,7 +46,7 @@ def run(b,who,W,H):
     tap('tb');plain('may brush my teeth');rub('teeth',7);plain('without toothpaste');sh('teeth')
     tap('soft');rub('hair',8);tap('liq');plain('from a pump');rub('basin',8)
     if not M:tap('el');plain('plaiting is like building')
-    sh('tidy');bar('ready');room('living');seek('go');till('isn’t carried');tap('out');till('soft toy');tap('on')
+    sh('tidy');bar('ready');pg.wait_for_timeout(1300);room('living');seek('go');till('isn’t carried');tap('out');till('soft toy');tap('on')
     # ---- the flats, and the lamp
     till('these flats');sh('flats');tap('glass');red('slides open');sh('glass');tap('cam');plain('films everybody');tap('side');till('lamp that comes on');sh('lane');tap('wall' if M else 'far');plain('lamp came on' if M else 'stays off');sh('lamp');T.go()
     # ---- shul and the kiddush, quickly: the long way is in play_shabbat.py
