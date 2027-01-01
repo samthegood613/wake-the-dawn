@@ -86,7 +86,7 @@ function objects(){const f=F(),k=room();let s='';
  if(k==='bed')s=(S.pose==='up'&&!f.made?(b=>im('unm',b[0],b[1],b[2]-b[0],b[3]-b[1])+im('unm_n',b[0],b[1],b[2]-b[0],b[3]-b[1],'nite'))(META.unm_box):'')+(S.cup?(f.washed?'':im('o_natla',107,436,50,44))+im('o_basin',86,462,88,62):'')+(M()&&!f.kippah?im('o_kippah',232,484,44,29,'','filter:drop-shadow(0 0 5px #fff0c0)'):'')+(f.ph?'':im('phone',266,440,34,24,'','filter:drop-shadow(0 0 5px #b9d0ff)'));
  if(k==='bath')s=im('o_natla',800+302,404,60,53);
  if(k==='kit')s=im('o_natla',2533+425,424,56,49)+(f.kel?im('k_bowl',2533+676,434,60,43):'')+(have('rusk')?im('rjar',2533+960,433,30,41):'')+aside()+unpacked()+brew()+(jud().cup===2?im('jcup',2533+628,428,28,48):'');
- if(k==='living')s=(f.siddur?reading?'':im('o_siddur',1333+150,484,50,48):im('o_siddur',1333+372,384,50,48))+(f.bag?'':im('o_bag',1333+845,442,77,58));
+ if(k==='living')s=(f.siddur?reading?'':im('o_siddur',1333+150,484,50,48):im('o_siddur',1333+372,384,50,48))+(f.bag?'':im('o_bag',1333+852,452,64,48));
  if(objects.s!==s||$('#fd')){objects.s=s;$('#objs').innerHTML=s}}
 let frames=[],reading=false,act=null,quick=false;
 const read=on=>{if(reading!==on){reading=on;objects();people();hots()}};

@@ -81,7 +81,7 @@ const sdUrn=(x,y,k,on)=>`<ellipse cx="${x}" cy="${y-2*k}" rx="${84*k}" ry="${9*k
   +(st.stir?`<clipPath id="sdc"><rect width="600" height="357"/></clipPath><g clip-path="url(#sdc)"><g><g transform="translate(${sx} 366) rotate(-66)">${pic('tea_spoon',-10,-8,92,16.3)}</g><animateTransform attributeName="transform" type="translate" values="-8 0;8 0;-8 0;8 0;0 0" dur="1.2s"/></g></g>`:'')
   +(st.lift?pic('tea_bag',238,302,56,42.7):'')},
  /* what lies in the Havdalah drawer and stands on the sideboard: its painting, and how wide and how tall it stands */
- sdHvP={cup:['hv_cup0',100,101],wine:['hv_wine',40,150],candle:['hv_candle0',32,145],match:['hv_match',80,66],stick:['cand',21,108],clove:['hv_clove',54,80],cinn:['hv_cinn',100,65],box:['hv_box',46,120],mint:['hv_mint',90,77]},
+ sdHvP={cup:['hv_cup0',100,101],wine:['hv_wine',40,150],candle:['hv_candle0',32,145],match:['hv_match',80,66],stick:['cand',21,108],clove:['hv_clove',54,80],cinn:['hv_cinn',88,57],box:['hv_box',46,120],mint:['hv_mint',90,77]},
  /* x and y are the middle of its foot. o.s: its size, o.full: the cup is full, o.lit: the candle is lit, o.rot: it lies at a slant in the drawer */
  sdHv=(k,x,y,o={})=>{let[n,w,h]=sdHvP[k];const s=o.s||1;if(k==='cup'&&o.full)n='hv_cup1';if(k==='candle'&&o.lit){n='hv_candle1';h=161}w*=s;h*=s;
   return(o.rot?'':`<ellipse cx="${x}" cy="${y-2}" rx="${w*.5}" ry="${4.5*s}" fill="#3a2a1a" opacity=".22"/>`)+pic(n,x-w/2,y-h,w,h,o.rot?`transform="rotate(${o.rot} ${x} ${y-h/2})"`:'')};
@@ -97,8 +97,8 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
   /* a wrong tap: the reason, with its red outline */
   no=()=>{A.no();helped('shab')},
   /* my own drawings fill the width, between the caption and the buttons */
-  mine=(inner,y0=0,h=640)=>{easel(600,h,300,`<g transform="translate(0 ${-y0})">${inner}</g>`);
-   shulFit=()=>{const sv=$('#shul svg'),c=$('#cap').getBoundingClientRect(),p=$('#panel').innerHTML?$('#panel').getBoundingClientRect():null,t=c.height&&$('#cap').innerText?c.bottom+6:66,b=p&&p.height?p.top-6:vh-90,z=vw>vh?Math.min(vw/600,Math.max(.2,(b-66)/h)):vw/600;sv.style.cssText=`width:${600*z}px;height:${h*z}px;left:${(vw-600*z)/2}px;top:${Math.max(vw>vh?66:0,b-h*z)}px`};Z=[1];shulFit()},
+  mine=(inner,y0=0,h=640)=>{/* the painted wall goes on up, so that it isn't dark above the shelf */const wall=inner.includes(IMG.hv_hands)?'':`<defs><linearGradient id="wl9"><stop offset=".1" stop-color="#efdec9"/><stop offset=".4" stop-color="#f7e6d1"/><stop offset=".9" stop-color="#fdf5e4"/></linearGradient></defs><rect x="-300" y="-1200" width="1200" height="1202" fill="url(#wl9)"/>`;easel(600,h,300,`<g transform="translate(0 ${-y0})">${wall}${inner}</g>`);
+   shulFit=()=>{const sv=$('#shul svg'),c=$('#cap').getBoundingClientRect(),p=$('#panel').innerHTML?$('#panel').getBoundingClientRect():null,t=c.height&&$('#cap').innerText?c.bottom+6:66,b=p&&p.height?p.top-6:vh-90,z=vw>vh?Math.min(vw/600,Math.max(.2,(b-66)/h)):vw/600;sv.style.cssText=`width:${600*z}px;height:${h*z}px;left:${(vw-600*z)/2}px;top:${Math.max(vw>vh?66:0,b-h*z)}px;overflow:visible`};Z=[1];shulFit()},
   taps=hit=>$$('#shul .tp').forEach(e=>{e.onclick=()=>hit(e.dataset.g);e.onkeydown=k=>k.key==='Enter'&&hit(e.dataset.g)}),
   say=(t,sub,bad)=>{if(bad)no();cap(t,sub||'');shulFit&&shulFit()},
   /* the hall where everybody is: the kiddush by day, and the third meal at dusk. 712 of its 1300 fill a phone from side to side, its floor is at the buttons,
@@ -111,7 +111,7 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
 
  /* ---- the morning: the urn, if I want it ---- */
  const door=LS.get('shab_door_'+S.who,null)||{left:[],found:[],belt:0},urnOn=!('urn' in door)||!!door.urn,tal=!W&&isMarried('m');
- const kitchen=()=>room('kit','',sdUrn(508,474,.3,urnOn)+thingAt('kit',o.water?'gl0':'gl1',697,474)+me(606,728,'kit')+(o.drink?'':TP('urn',462,335,96,145,'The urn'))+(o.water||o.drink?'':TP('glass',662,395,70,85,'A glass of water'))+TP('kettle',738,395,74,85,'The kettle')+TP('fruit',812,395,76,85,'The fruit bowl'),[670,440,470]);
+ const kitchen=()=>room('kit','',sdUrn(508,474,.26,urnOn)+thingAt('kit',o.water?'gl0':'gl1',697,474)+me(606,728,'kit')+(o.drink?'':TP('urn',462,335,96,145,'The urn'))+(o.water||o.drink?'':TP('glass',662,395,70,85,'A glass of water'))+TP('kettle',738,395,74,85,'The kettle')+TP('fruit',812,395,76,85,'The fruit bowl'),[670,440,470]);
  /* the urn is the kli rishon, the cup filled from it the kli sheni, and the cup filled from that the kli shlishi (10:7). A tea bag goes into the kli shlishi, after the
     water (10:8; Sam, 1 January: "After the water. Use the terminology of kli shlishi"). Instant coffee is cooked already: "some do it straight but my Rabbi said use
     the kli sheini". dry: the cup that holds coffee and no water. Sugar and milk before davening: I'm asked whether I can drink it without (6:9), and both answers stand */
@@ -243,7 +243,7 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
   const r=await meal({at:'lunch8',bread:'challot',food:['chick','salad'],day:['shab'],men:3,lead:'Ezra',motzi:'Ezra',mayim:'Ezra',teach:1,k:'shab',talk:[['The second of Shabbat’s three meals.','Peninei Halacha, Shabbat 7:2','Go on']]});if(gone()||(r&&r.left))return}
 
  /* ---- the afternoon: the bed, or out on foot ---- */
- const bedroom=()=>room('bed','',me(150,735,'bed')+TP('nap',255,372,395,268,'My bed')),
+ const bedroom=()=>room('bed','',me(255,742,'bed')+TP('nap',255,372,395,268,'My bed')),
   SIGN2=W?[255,852,'Noa']:[775,560,'Ezra'],PT=W?[130,640,320,230]:[650,540,250,200],
   theMap=()=>{view('map',330,sign(...SIGN2,1)+sign(380,590,'Park',1)+sign(715,1238,'Home',1)+TP('pal',...PT,pal+'’s home')+TP('park',220,500,320,130,'The park'));lookAt(450,870,900)};
  await next(()=>{S.t=870;bedroom()});if(gone())return;c='Sleep on Shabbat afternoon is part of enjoying the day.';s='Peninei Halacha, Shabbat 5:3';
