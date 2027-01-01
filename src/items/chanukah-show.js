@@ -41,4 +41,4 @@ async function jugShow(gone){let q;
  for(let i=0;i<8;i++){$('#shul #days').insertAdjacentHTML('beforeend',`<g class="day8"><circle cx="${240+i*60}" cy="556" r="30" fill="#ffd977" opacity=".35"/><circle cx="${240+i*60}" cy="556" r="13" fill="#fff0b8" stroke="#5a3a24" stroke-width="3"/></g>`);A.tone([262,294,330,349,392,440,494,523][i],.5,.07,0,'triangle');await wait(430);if(gone())return}
  await okay('It burns for eight days.','Shabbat 21b');if(gone())return;await okay('The next year, they made these days a time to praise and thank Hashem.','We do it with Hallel and Al Hanissim, on all eight days. Peninei Halacha, Zemanim 11:5','Say Al Hanissim');if(gone())return;
  cap('');await sayIt('chnis');if(gone())return;
- curtain(false);await wait(900);if(gone())return;await okay('It will be dark soon.','','Switch it off');if(gone())return;A.tick();S.tv=1}
+ curtain(false);await wait(900);if(gone())return;await tvOff(gone,'It will be dark soon.')}

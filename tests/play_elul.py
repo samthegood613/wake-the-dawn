@@ -57,7 +57,7 @@ def play(b,who,W,H,E,box):
         if not night:
             at('mom');sh('contacts');tap('sis');has('best to ask myself');tap('all');has('means little');tap('mom')
             reply('anything I’ve done','doesn’t say what I did');reply('bad time','asking about what I did');reply('short with you');done('mom')
-        else:say('anything I’ve done','doesn’t say what I did');say('short with you','Of course I forgive you');go()
+        else:at('mum');sh('mom_night');tap('mum');say('anything I’ve done','doesn’t say what I did');say('short with you','Of course I forgive you');go()
     # the friend: the money, the words, and three people
     def friend(night=0):
         at('a');sh('wallet');tap('a');go('Close');has('R100, and I owe');tap('b','c','d');go('Close');has('only owe R200');tap('d');sh('envelope');go('Close')
@@ -70,7 +70,7 @@ def play(b,who,W,H,E,box):
     def talk(night=0):
         at('other');sh('other');tap('other');say('word for word','would only hurt');say('How are you','doesn’t undo it');say('spoke about you');has('I forgive you');go()
         w=who=='w';at('dad');sh('lunch');tap('gran' if w else 'chaz');has('didn’t hear it');tap('sis' if w else 'dad');tap('cous' if w else 'josh');has('what’s good about');sh('lunch_told');go('Sit down')
-    HAND=dict(m=(690,760),w=(620,950),n=(690,660))
+    HAND=dict(m=(600,830),w=(620,950),n=(690,660))
 
     # 1 the shofar
     at('page');sh('shofar')

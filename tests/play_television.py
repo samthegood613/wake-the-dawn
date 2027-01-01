@@ -39,7 +39,7 @@ def run(b,who,W,H):
         if not i:sh('sceptre')
         v('ok');sh('dinner') if not i else None;T('haman');pg.wait_for_selector('#panel [data-v=ok]')
         if not i:sh('wicked')
-        v('ok');pg.wait_for_function("document.querySelector('#cap').innerText.includes('the rest tonight')");v('ok');pg.wait_for_selector('#panel [data-hb]');pg.click('#panel [data-hb]');pg.wait_for_function("document.querySelector('#cap').innerText.includes('hear the Megillah')")
+        v('ok');pg.wait_for_function("document.querySelector('#cap').innerText.includes('the rest tonight')");sh('off') if not i else None;T('off');pg.wait_for_selector('#panel [data-hb]');pg.click('#panel [data-hb]');pg.wait_for_function("document.querySelector('#cap').innerText.includes('hear the Megillah')")
     for i,pick in enumerate(('stay','help')):
         opened(i,'cham');T('cord');pg.wait_for_selector('#shul .tp[data-g=phar]',state='attached')
         if not i:sh('pharaoh')
@@ -49,7 +49,7 @@ def run(b,who,W,H):
         if pick=='stay':pg.wait_for_function("document.querySelector('#cap').innerText.includes('sure that')");v('ok')
         pg.wait_for_function("document.querySelector('#cap').innerText.includes('own mother')");sh('mother') if not i else None;v('ok');T('mosh');v('ok');pg.wait_for_function("document.querySelector('#cap').innerText.includes('says no')");sh('no') if not i else None;v('ok')
         T('frog');pg.wait_for_function("document.querySelector('#cap').innerText.includes('bed')");sh('frog') if not i else None;v('ok');pg.wait_for_selector('#shul .tp[data-g=dough]',state='attached');sh('dough') if not i else None;T('dough')
-        pg.wait_for_function("document.querySelector('#cap').innerText.includes('matzah')");v('ok');pg.wait_for_function("document.querySelector('#cap').innerText.includes('Tonight')");v('ok');pg.wait_for_function("document.querySelector('#cap').innerText.includes('whisky')")
+        pg.wait_for_function("document.querySelector('#cap').innerText.includes('matzah')");v('ok');pg.wait_for_function("document.querySelector('#cap').innerText.includes('Tonight')");sh('off') if not i else None;T('off');pg.wait_for_function("document.querySelector('#cap').innerText.includes('whisky')")
     print(who,W,H,'ERRORS',E);pg.close();assert not E
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome')

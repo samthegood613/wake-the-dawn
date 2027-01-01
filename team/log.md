@@ -2136,3 +2136,16 @@ From the December review (the list in `team/reviews`), and from Sam's audit for 
 - The new month is announced before it's blessed, as in Peninei Halacha, Zemanim 1:8. It was the other way round.
 
 **For Painter:** section 26, d) to o).
+
+## 2 January, 01:05 SA time · Editor · The road to the sea, and Ezra's front door, painted
+**Done.** Painter sent seven sets tonight (#435 to #443), all checked and merged. Two chapters have theirs already:
+- **A few days by the sea.** Painted now: the cool box and what goes in it, the car from inside (its bodywork made red, like our car), the coast road, the petrol station, the picture map, the cottage's kitchen with its hob and oven lit, and every tool in it. I cook supper and rinse the saucepan in that same kitchen.
+- **Ezra's front door** is his own, for the afternoon before Yom Kippur, Shabbat afternoon and Elul. He opens it and comes down his path.
+- **Mom** has one face: on my phone and in person. In Elul, after Selichot, I meet her outside shul and ask her there.
+
+- **The puppet shows** end with the button on the television, which I press. The December review's finding 6.
+- **The Torah reading on Monday:** a Kohen, a Levi and a Yisrael walk up to the bimah, one after the other. Finding 18. From the women's side the bimah isn't in view, so there the Torah opens straight away.
+
+**Not used:** `seder-ezra` and `seder-noa`. The seder has painted pictures already.
+
+**Next:** the Pesach, Tu Bishvat, Elul, suit, new month, Yom Tov, Rosh Hashanah and Sukkot paintings are being put in now.

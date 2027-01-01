@@ -150,7 +150,7 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 
 ## 1 January, two new chapters (Editor)
 - **Wool and linen** (Every day, before the wedding): the verse and the rule, a rail of four suits (three coats for Rachel), labels to turn, the shaatnez laboratory, a microscope, the linen taken out.
-- **A few days by the sea** (Every day, after the morning after): packing by Leah's list, Tefillat HaDerech in full, the cottage kitchen kashered by tapping each thing and then what it needs, supper.
+- **A few days by the sea** (Every day, after the morning after): packing by Leah's list, Tefillat HaDerech in full, the cottage kitchen kashered by tapping each thing and then what it needs, supper. All painted since 2 January (`tools/prep_seaside.py`). `ezDoor()` in `out-and-about.js` is Ezra's own front door, `tools/prep_ezra_mom.py` cuts it and Mom.
 
 ## 1 January, joined the same night (Editor)
 - **Rosh Hashanah, Yom Kippur, Sukkot, Shemini Atzeret:** the meals are played with `src/items/meal.js`, with each day's Kiddush and its addition to bentshing. Havdalah after Yom Kippur is in `yom-kippur.js`.

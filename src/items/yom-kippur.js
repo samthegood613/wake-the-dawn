@@ -25,9 +25,9 @@ function kippur(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='w
  /* who I make peace with: Rachel with Noa, Daniel with Ezra */
  const pal=w?'Noa':'Ezra',they=w?'she':'he',them=w?'her':'him';
  const fade=async(t,go)=>{$('#panel').innerHTML='';cap('','');$('#fade').style.opacity=1;await wait(700);if(gone())return;S.t=t;$('#clk').textContent=clock();go();$('#fade').style.opacity=0},
-  home=()=>{S.L=S.Ls=.9;easel(1200,800,330,roomPic('living','')+'<g id="kc"/>')},palPic=n=>{if(w)return noaPic(n);const[a,b]=META['ez'+n];return whoAt('street','ez'+n,600,850)},
+  home=()=>{S.L=S.Ls=.9;easel(1200,800,330,roomPic('living','')+'<g id="kc"/>')},palPic=n=>{if(w)return noaPic(n);return whoAt('ezdoor','ez'+n,520,1150)},
   /* Noa at her door, Ezra at his gate */
-  door=n=>{if(w){view('noadoor',450,`<g id="noa">${noaPic(n)}</g>`);return lookAt(450,860,1000)}easel(1190,898,600,pic('street',0,0,1190,898)+`<g id="noa">${palPic(n)}</g>`);Z=[600,715,340];shulFit()},
+  door=n=>{if(w){view('noadoor',450,`<g id="noa">${noaPic(n)}</g>`);return lookAt(450,860,1000)}ezDoor(`<g id="noa">${palPic(n)}</g>`);lookAt(500,860,900)},
   /* the light in the windows goes down through the day */
   shul5=(dark,up)=>{shulView(0,'hh');if(dark)$('#shul svg').insertAdjacentHTML('beforeend',`<rect x="-3000" y="-3000" width="9000" height="9000" fill="#0c1545" opacity="${dark}" pointer-events="none"/>`);if(up)standUp()};
  const laid=[],stand5=async(c,s='')=>{$('#shul svg').insertAdjacentHTML('beforeend',TP('me',w?-6:850,1150,w?146:150,190,'Me, in my seat. I stand up'));await pickOne(c,s,[]);if(gone())return;standUp();A.cloth();$$('#shul .tp').forEach(e=>e.remove());await wait(700)},
@@ -39,7 +39,7 @@ function kippur(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='w
    {k:'phone',x:686,y:396,w:90,h:84,name:'My phone',art:prop7('phone',730,470,70),tap:ui=>{helped('kip');ui.say(`A message to everyone won’t tell ${pal} what I’m sorry for.`,'',1)}},
    {k:'door',x:1020,y:180,w:140,h:470,name:`The front door, to go to ${pal}`,tap:ui=>{A.door();ui.done()}}]});if(gone())return;
  await fade(950,()=>{door(1);$('#noa').style.opacity=0});if(gone())return;
- $('#shul svg').insertAdjacentHTML('beforeend',w?TP('knock',330,560,260,520,'Noa’s door'):TP('knock',470,520,250,320,'Ezra’s gate'));await pickOne('I knock.','',[]);if(gone())return;$$('#shul .tp').forEach(e=>e.remove());A.latch();$('#noa').style.opacity=1;
+ $('#shul svg').insertAdjacentHTML('beforeend',w?TP('knock',330,560,260,520,'Noa’s door'):TP('knock',480,470,190,340,'Ezra’s door'));await pickOne('I knock.','',[]);if(gone())return;$$('#shul .tp').forEach(e=>e.remove());A.latch();if(!w)$('#noa').insertAdjacentHTML('beforebegin',ezOpen());$('#noa').style.opacity=1;
  await okay(pal+': “Hello! I thought you’d be getting ready.”','','I’m sorry I left you with all those chairs');if(gone())return;put('noa',palPic(2));
  q=await pickOne('','',[['ask','What happened after I left?'],['help','Next time I’ll stay until the end']]);if(gone())return;
  await okay(pal+(q==='ask'?': “It took ages, and I missed my lift. I was upset with you.”':': “Thank you. I missed my lift that day, and I was upset with you.”'),'',q==='ask'?'I didn’t know. Next time I’ll stay':'I didn’t know. I’m sorry');if(gone())return;put('noa',palPic(3));
