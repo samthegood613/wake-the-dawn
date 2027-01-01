@@ -725,3 +725,4 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - The same chapter: "Leave out the day of bris and Mikveh, just mention that it happened. Unlike most of the scenes in the game, in the beth din quiz the player is passive".
 - And then: "Passive is right, but it can still be a longer one. Or actually we give them the choice - to play as Josh/Leah, or to be there and supportive".
 - On length: "Don't you think it should be more questions? You keep trying to keep it down like you pay a penalty for going longer? Let it linger, live with it".
+- The twins' names: "Names book but at the end there's an option to write a hebre name of your choice".
