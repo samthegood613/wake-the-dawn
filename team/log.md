@@ -1675,3 +1675,5 @@ Full-length raised-cup pose for the kiddush hall.
 Ari top and Leah bottom. Each has front, back and seated views. Remove the faint ground shadows when cutting.
 
 Use for the third meal in shul. Additional families remain seated at the side tables.
+
+Side and rear mid-stride figures for the Shabbat street. Cut separately.
