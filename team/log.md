@@ -1896,3 +1896,4 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 **Building:** a friend who converts, Leah for Rachel and Josh for Daniel, after Shavuot.
 **Painter:** new in the queue, spectacles, a toy rabbit, a purse, an apple on a string, and Daniel on the bicycle with a helmet. Hoshanot has no tefillin.
 **Not right yet:** the lost glasses are hard to recognise at phone size. Being redrawn now, with more text buttons turned into taps.
+**Also in this batch:** Ezra's Sephardi seder is finished (Kiddush, Ha Lachma, korech dipped in charoset, the zimun and its answer); hot glass for Pesach means a separate dish; Tu Bishvat has fruit that is in the shops in January, with Ha'adamah on watermelon and banana. No bracha on tefillin on Chol Hamoed. Eliyahu's cup stays after the third cup, as in Peninei Halacha (Pesach 16:35 and 16:36).

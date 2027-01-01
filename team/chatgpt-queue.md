@@ -185,3 +185,7 @@ Each on green, unless it says otherwise.
 - Daniel riding the bicycle we have, now with a helmet over his kippah, from the side, and the same from the front and from the back. Ordinary weekday clothes. This one goes to Sam first.
 - A red apple hanging on a short string, for the sukkah.
 
+**Fruit, the seder and the Pesach glasses** (props on green; drawn by hand now):
+- A peach, a plum, a mango, a slice of watermelon and a banana, each whole and then bitten once. A date opened flat to look inside.
+- Korech: two pieces of handmade round matzah with maror between them, and the same with a dip of charoset.
+- A clear glass basin full of water to just under the rim, with three drinking glasses standing under the water.
