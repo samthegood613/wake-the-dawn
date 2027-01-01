@@ -74,7 +74,7 @@ def run(b,who,W,H,mode=''):
     pg.wait_for_selector('[data-ck]');ok(pg.query_selector('#shul [data-lv=sh]') is not None,'the shul stands for the reading');sh('reading');pg.click('[data-ck]');ok('More than that' in pan(),'three called: '+pan())
     for i in range(5):pg.click('[data-pl]')
     pg.click('[data-ck]');ok('Fewer than that' in pan(),'eight called: '+pan());pg.click('[data-mi]');ok(pg.inner_text('#cn7')=='7','counter: '+pg.inner_text('#cn7'));sh('seven');pg.click('[data-ck]')
-    v('go');ok('Musaf' in cap(),'go: '+cap());v('stay');till('Adon Olam');sh('adon_olam');v('ok')
+    till('back in the ark');sh('sitting');v('go');ok('Musaf' in cap(),'go: '+cap());v('stay');till('Adon Olam');sh('adon_olam');v('ok')
     # ---- the kiddush: the tables and the people
     pg.wait_for_selector('#shul .tp[data-g=rab]',state='attached');pg.wait_for_timeout(900);sz('hall');sh('hall');ok(pg.query_selector('[data-v=go]') is None,'leaving before Kiddush')
     r=pg.evaluate("()=>{const b=document.querySelector('#shul svg').getBoundingClientRect();return[Math.round(b.left),Math.round(b.width)]}");ok(r[0]<=0 and r[1]>=W,f'the hall does not fill the width {r}')
@@ -109,7 +109,7 @@ def run(b,who,W,H,mode=''):
     else:
         v('out');pg.wait_for_selector('#shul .tp[data-g=park]',state='attached');pg.wait_for_timeout(900);sz('map');ok('no eruv' in cap(),'hands: '+cap());sh('map');tap('park');v('fast');ok('easy pace' in cap(),'fast: '+cap());v('slow')
         pg.wait_for_selector('#shul .tp[data-g=pal]',state='attached');pg.wait_for_timeout(900);sz('park');sh('park');tap('pal');ok('Noa' in cap(),'no friend in the park: '+cap());v('ok')
-    if who=='m':till('Mincha');v('ok')
+    if who=='m':till('Mincha');sh('mincha');v('ok')
     v('skip');ok('three meals' in cap(),'skip: '+cap());v('fruit');ok('Bread is best' in cap(),'fruit: '+cap());sh('third');v('bread');nx()
     # ---- three stars: each stays where it came out
     for i in range(3):

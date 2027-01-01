@@ -40,10 +40,10 @@ function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kis
  /* ---- the circle round the bimah. Whoever is behind it faces me, and whoever is in front has their back to me ---- */
  const CY=W?820:890,RX=285,RY=125,H=270,
   /* tefillin on a man who walks round: the box above his hairline, or the strap and its knot from behind. [across, down] in his picture */
-  TFP={fm0:[.6,.037],fm1:[.6,.042],fm2:[.62,.035],fm3:[.58,.04],m_stand:[.64,.04],bm0:[.5,.1],bm1:[.55,.1],bm2:[.51,.1],bm3:[.49,.1]},
+  TFP={fm0:[.6,.055],fm1:[.6,.06],fm2:[.62,.052],fm3:[.6,.058],m_stand:[.64,.058],bm0:[.5,.1],bm1:[.55,.1],bm2:[.51,.1],bm3:[.49,.1]},
   tefS=(k,h)=>{const[w,hh]=META[k],u=w*h/hh,[a,b]=TFP[k],x=(a-.5)*u,y=(b-1)*h;return k[0]==='b'
    ?`<path d="M${x-15} ${y-7}Q${x} ${y+5} ${x+15} ${y-7}M${x-3} ${y}L${x-8} ${y+32}M${x+3} ${y}L${x+8} ${y+28}" fill="none" stroke="#17171b" stroke-width="3" stroke-linecap="round"/><rect x="${x-4}" y="${y-3}" width="8" height="7" rx="2" fill="#17171b"/>`
-   :`<path d="M${x} ${y+2}Q${x-14} ${y+1} ${x-25} ${y+9}" fill="none" stroke="#17171b" stroke-width="3" stroke-linecap="round"/><rect x="${x-6}" y="${y-8}" width="13" height="12" rx="1.500" fill="#17171b" stroke="#000" stroke-width="1"/><path d="M${x-8} ${y+4}H${x+9}" stroke="#17171b" stroke-width="3"/>`},
+   :`<path d="M${x} ${y+2}Q${x-14} ${y+1} ${x-24} ${y+7}" fill="none" stroke="#17171b" stroke-width="2.4" stroke-linecap="round"/><rect x="${x-5}" y="${y-7}" width="10" height="9" rx="1" fill="#17171b"/><path d="M${x-7} ${y+2.5}H${x+7}" stroke="#17171b" stroke-width="2.4"/>`},
   circle=(n,holds,dancing,tef)=>{const front=(k,i)=>figW(k,0,0,H,0)+(tef&&i%2?tefS(k,H):'');
    return`${floorS()}<g id="bk"></g>${bimahS(CY,dancing)}<g id="fr"></g><g id="wks">${[...Array(n)].map((_,i)=>{const mine=!W&&!i;return`<g class="wk"${mine?' data-me="1"':''}><ellipse cy="-3" rx="${mine?70:50}" ry="${mine?16:9}" fill="${mine?'#ffd76a':'#3a2417'}" opacity="${mine?.85:.3}"/>${mine?`<g class="mf">${figW('m_stand',0,0,H+8,0)+(tef&&S.cmt?tefS('m_stand',H+8):'')}</g>`:`<g class="ff">${front('fm'+i%4,i)}</g><g class="fb">${front('bm'+i%4,i)}</g>`}${holds(i)}</g>`}).join('')}</g>`},
   lulav=()=>pic('o_lulav',8,-200,78,99),
