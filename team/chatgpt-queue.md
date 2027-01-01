@@ -131,4 +131,12 @@ Each on green, unless it says otherwise.
 - d. Noa's table as it is in `ntab`, with night in the window.
 - e. A restaurant meal in a foil tray, its double wrapping opened: potatoes, a piece of chicken, green vegetables. Disposable knife and fork beside it.
 - f. Dried fruit for Tu Bishvat on one plate: olives, dates, grapes, figs, pomegranate seeds, and an orange. Each must be told apart at phone size.
+### 14. The twins, and the kitchen
+- a. A hospital nursery, 1024 by 1536, from the front: two clear cots on wheels, empty, with a pale wall behind and clear floor between them for two grown-ups. Nothing medical, and no other babies.
+- b. Two newborn babies on green, asleep, wrapped up, seen from a little above: one in a blue hat and one in a yellow hat.
+- c. A hospital waiting room, 1024 by 1536: a window with Table Mountain, a low table, a plain door at the back right, clear floor for two people.
+- d. Three cars from the side, facing right, on green, the same size and style as `originals/` has for Daniel's and Rachel's: a blue station wagon, a teal family van, a yellow bakkie with one row of seats. No badges or number plates.
+- e. On green: a pram from the side; two baby seats that face backwards.
+- f. On green, kitchen things: a tray with three eggs; a glass with one raw egg in it, clean, and the same with one small red spot on the yolk; a whole lettuce; its leaves loose; one large leaf held by its stem; a bottle of vinegar; a metal basin of water; a frying pan, empty and then with an omelette; the omelette on a plate; a dog's bowl, empty and full.
+- g. Ezra's long table at Shabbat lunch, by day, 1024 by 1536: the same view and people as `originals/sheva-brachot-table.png`, with no suitcase. Ezra in the clothes of his second pose in `ezra-three-poses.png`, Noa as in `noa.png`. Two whole challot under a cover.
 
