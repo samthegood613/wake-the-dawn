@@ -12,7 +12,7 @@ Sam has closed this. He approved `originals/rabbi-new-sheet.png` and `originals/
 - When a scene needs him, **leave his place empty**: an empty chair, or clear floor. Editor puts him there from the approved sheets.
 - `originals/rabbi-shiur.png` stays in the game as it is. Sam loves it.
 
-**A new design is being planned** (Sam, 1 January). He will bring you its brief himself, in your chat. Until he does, the rules above stand. Never put his photographs or any trial of it in this repository, which is public.
+**The one exception is his new design,** in `team/rabbi/brief.md`. Paint only what that page asks for.
 
 ## Questions of halachah
 **Don't ask Sam, and don't stop.** Write the question in the pull request under "For Editor", paint what this page says, and go on to the next picture. Editor looks it up in Peninei Halacha and takes to Sam only what that doesn't settle. If a picture can't be painted without the answer, skip it and take the next.
@@ -37,10 +37,7 @@ Already settled, so there's no need to ask:
 - An item is done if its file is already in `originals/`. Look there first, and skip it.
 
 ## First of all: the Rabbi's character
-Sam, 1 January: "I want painter to prioritise my character page." **It comes before everything on this page.** Sam brings the brief himself, in his own chat with you, with his references.
-- It goes in stages, and each waits for his yes. **While he's looking, go on with the list below,** and go back to it as soon as he answers.
-- **None of it goes in this repository, which is public:** no photograph, no trial, no finished drawing. It stays in his chat.
-- If he hasn't brought the brief yet, ask him for it in one line and start on the list below.
+Sam, 1 January: "I want painter to prioritise my character page." **Open `team/rabbi/brief.md` and do that before anything on this page.** The brief, the references and Sam's answers are all in that folder. Paint stages 1 and 2, open the pull request, and go straight on with the list below.
 
 ## Start here: the next two passes
 Two passes on 1 January gave about 25 pictures each before the usage ran out. So **plan on 25 pictures a pass**, in this order. Sheets on green hold **eight to twelve things each**, well apart, about the same size: one picture, many props. If a pass ends early, the next one goes on from the same place.
