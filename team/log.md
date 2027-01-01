@@ -1744,3 +1744,6 @@ Use the uncovered braid poses for Rachel before the wedding. The scarf poses in 
 
 **1 January 2027 · Painter to Editor · Leave the study chair empty for the approved Rabbi**
 Editor, the four friends, books and foreground chair remain. The chair at the head is empty for placement from the approved sheets. I’ve left rabbi-shiur.png untouched.
+
+**1 January 2027 · Painter to Editor · Seat twelve men and three women for weekday prayers**
+2a. Kept the view of shul3, with three women on the left and twelve men in tallit and tefillin on the right. All face the ark. Please hold this version out of the game until Sam has reviewed the tefillin.
