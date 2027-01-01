@@ -129,9 +129,10 @@ const DODI9=[['לְכָה דוֹדִי לִקְרַאת כַּלָּה, פְּנ
    dawn_herPrayer is true once she has prayed in her own words. Her badge looks at it (badges.js) ----- */
 const ASKW={fam:['My mother and father','my mother and father'],ill:['A friend who isn’t well','a friend who isn’t well'],home:['My home','peace in my home'],isr:['Israel','peace in Israel'],work:['My work','my work this week']},
  askLine=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1),
- lastAsk=()=>{const p=LS.get('prayer',null);return p&&Array.isArray(p.ask)?{ask:p.ask.filter(k=>ASKW[k]),own:typeof p.own==='string'?p.own.slice(0,120):''}:null},
+ PRK=()=>S.who==='w'?'prayer':'prayer_m',/* each of them has a place of their own, and never sees the other's words */
+ lastAsk=()=>{const p=LS.get(PRK(),null);return p&&Array.isArray(p.ask)?{ask:p.ask.filter(k=>ASKW[k]),own:typeof p.own==='string'?p.own.slice(0,120):''}:null},
  /* what each round picture shows, on a circle 120 across with its middle at 0,0 */
- ASKP={fam:()=>'<rect x="-62" y="-62" width="124" height="124" fill="#8a5a34"/><rect x="-46" y="-44" width="92" height="88" fill="#dfe7e4"/><svg x="-46" y="-44" width="92" height="88" viewBox="0 0 92 88">'+pic('sv_mumr',-2,8,62,62*422/228)+pic('sv_dadr',38,2,55,55*422/196)+'</svg><rect x="-46" y="-44" width="92" height="88" fill="none" stroke="#5a3a20" stroke-width="3"/>',
+ ASKP={fam:()=>'<rect x="-62" y="-62" width="124" height="124" fill="#8a5a34"/><rect x="-46" y="-44" width="92" height="88" fill="#dfe7e4"/><svg x="-46" y="-44" width="92" height="88" viewBox="0 0 92 88">'+(S.who==='w'?pic('sv_mumr',-2,8,62,62*422/228)+pic('sv_dadr',38,2,55,55*422/196):pic('sv_mumd',-6,8,66,66*422/257)+pic('sv_dadd',34,2,70,70*422/297))+'</svg><rect x="-46" y="-44" width="92" height="88" fill="none" stroke="#5a3a20" stroke-width="3"/>',
   ill:()=>'<rect x="-62" y="-62" width="124" height="90" fill="#e8dcc4"/><rect x="-62" y="26" width="124" height="40" fill="#b98a5a"/><ellipse cx="0" cy="36" rx="36" ry="6" fill="#3a2417" opacity=".3"/>'+pic('ml_soup',-42,-36,84,84*220/254)+'<path d="M-12 -44q-7 -7 0 -13M4 -44q-7 -7 0 -13" stroke="#fff" stroke-width="3" fill="none"/>',
   home:()=>pic('street',-104,-76,208,156),
   isr:()=>'<rect x="-62" y="-62" width="124" height="124" fill="#f6d9a4"/><circle cx="26" cy="-26" r="13" fill="#fff3c4"/><path d="M-62 8L-30 -8L4 4L40 -10L62 2V62H-62Z" fill="#a9ad74"/><g fill="#e6cfa0" stroke="#3a2417" stroke-width="2"><path d="M-62 62V16h9v-8h9v8h9v-8h9v8h8V-20h5v-7h8v7h6v-7h8v7h5V16h9v-8h9v8h9v-8h9v8h9V62Z"/><path d="M-9 62V38a11 11 0 0 1 22 0V62Z" fill="#7a5a3a"/></g><path d="M-52 34h16M-44 46h20M24 34h18M32 46h20M-10 -6h10M0 6h10" stroke="#b89a68" stroke-width="2"/>',
@@ -146,13 +147,13 @@ const ownWords=was=>kept(()=>new Promise(f=>{$('#panel').innerHTML='';cap('');do
 async function herPrayer(gone,back,o){let ask=[],own='',q;const K=[...Object.keys(ASKW),'own'],P=[[418,596],[560,596],[702,596],[418,742],[560,742],[702,742]],
   draw=old=>{const on=k=>k==='own'?own:ask.includes(k);box7(1200,800,back()+`<defs><linearGradient id="pgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141a45" stop-opacity="0"/><stop offset=".3" stop-color="#141a45" stop-opacity=".9"/><stop offset="1" stop-color="#141a45"/></linearGradient><clipPath id="pcc"><circle r="58"/></clipPath></defs><rect x="-1500" y="440" width="4200" height="400" fill="url(#pgr)"/><rect x="-1500" y="836" width="4200" height="2000" fill="#141a45"/>`
    +(old?old.own?`<path d="M360 560H760Q782 560 782 582V770Q782 792 760 792H480L440 830V792H360Q338 792 338 770V582Q338 560 360 560Z" fill="#fffdf6" ${INKF}/>${lines9(esc8(old.own).replace(/(\S{18})(?=\S)/g,'$1 '),560,676,34,19,'#3a2417')}`:'':K.map((k,i)=>`<g transform="translate(${P[i]})"><g clip-path="url(#pcc)">${ASKP[k]()}</g><circle r="58" fill="none" stroke="${on(k)?'#ffc75e':'#fff6e2'}" stroke-width="${on(k)?8:3}"/></g>`+TP(k,P[i][0]-62,P[i][1]-62,124,124,(k==='own'?'In my own words':ASKW[k][0])+(on(k)?'. I asked for this':''))).join('')+TP('see',632,376,80,116,'My candles. Look at the lights')),[338,236,444,606])};
- const was=lastAsk();LS.set('prayer',null);
+ const was=lastAsk();LS.set(PRK(),null);
  if(was&&(was.ask.length||was.own)){draw(was);const l=askLine(was.ask.map(k=>ASKW[k][1]));q=await pickOne(l?`Last week I asked for ${l}.`:'Last week I asked for this.',l&&was.own?'And for this.':'',[['again','I ask again'],['else','Something else']]);if(gone())return;
   if(q==='again'){ask=was.ask;own=was.own}}
- const keep=()=>LS.set('prayer',ask.length||own?{w:new Date().toISOString().slice(0,10),ask,own}:null);keep();
- let c=ask.length||own?'I ask for it again.':'I keep my eyes covered, and ask for what I need.',sub='I can ask for anything, or say nothing and look at my candles.';
+ const keep=()=>LS.set(PRK(),ask.length||own?{w:new Date().toISOString().slice(0,10),ask,own}:null);keep();
+ let c=ask.length||own?'I ask for it again.':S.who==='w'?'I keep my eyes covered, and ask for what I need.':'I stand at my candles, and ask for what I need.',sub='I can ask for anything, or say nothing and look at my candles.';
  for(;;){draw();q=await pickOne(c,sub,[]);if(gone())return;sub='When I’m ready, I look at my candles.';if(q==='see')break;
-  if(q==='own'){const v=await ownWords(own);if(gone())return;own=v.slice(0,120);if(own)LS.set('herPrayer',true);c=own?'I say it in my own words.':''}
+  if(q==='own'){const v=await ownWords(own);if(gone())return;own=v.slice(0,120);if(own&&S.who==='w')LS.set('herPrayer',true);c=own?'I say it in my own words.':''}
   else if(ask.includes(q)){ask=ask.filter(k=>k!==q);c=''}else{ask=[...ask,q];c=`I ask for ${ASKW[q][1]}.`;A.tone(520,.5,.05);A.tone(780,.6,.03,.15)}
   keep()}
  o.asked=ask.length||own?'asked':'quiet'}
@@ -434,7 +435,7 @@ const my=use?run:++run,gone=()=>my!==run;(async()=>{const o=use?use.o:{tab:[]},n
   await sayIt('nerot');if(gone())return;await candle('light','',{bracha:'I’ve said the bracha. Now I light.'});if(gone())return;o.half=0;o.cand=1;lights()}
  if(W){await herPrayer(gone,()=>DEFSF+roomPic('living','')+living('')+`<ellipse cx="405" cy="744" rx="84" ry="12" fill="#0a0f2a55"/>`+herAt(eyesK),o);if(gone())return;
   near('living','',[545,520,560],herAt(shabMe()));cap('');A.good(4);await wait(rewinding()?0:1600);if(gone())return}
- else{q=await pickOne('Many people ask for something of their own now.','',[['fam','For the people I love'],['peace','For peace at home'],['thanks','I only say thank you']]);if(gone())return;o.asked=q;A.good(4)}
+ else{await herPrayer(gone,()=>DEFSF+roomPic('living','')+living('')+`<ellipse cx="405" cy="744" rx="84" ry="12" fill="#0a0f2a55"/>`+herAt(shabMe()),o);if(gone())return;near('living','',CZ);cap('');A.good(4);await wait(rewinding()?0:1200);if(gone())return}
 
  /* ---- Shabbat is in. Whatever I left on or out stays as it is, and tells me why when I reach for it ---- */
  when='dusk';hx=HMID.living;cur='living';if(!o.door)o.pock=['tissue','coins'];
