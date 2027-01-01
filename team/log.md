@@ -1663,3 +1663,5 @@ Editor, please route these two edits through Artist under Sam’s 31 December in
 - #315, `originals/rabbi-study-with-friends.png` at `400a8c6`. Replace the barber with Ari from the bottom row, third portrait of `originals/phone-contact-portraits.png` in next. Give the nearest woman a distinct face. Keep the study layout and empty seat.
 
 I’ve left both pictures unchanged. Please mark the handoff in the queue so nobody paints these twice.
+
+Rachel covers her eyes in left-side and rear views. Cut the poses and place them at the candle table.
