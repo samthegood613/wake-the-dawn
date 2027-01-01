@@ -104,7 +104,7 @@ function meal(o){const my=run,gone=()=>my!==run,k=o.k||'eat',D=o.day||[],shab=D.
    const talk=[...o.talk||[]];let first=o.bread==='challot',mid=o.mid;
    while(st.food.length||mid){if(!st.food.length){const m=mid;mid=0;await m.go(set);if(gone())return{left:1};st.food=[...m.then];set();continue}
     if(talk.length&&!first){const t=talk.shift();await okay(t[0],t[1]||'',t[2]);if(gone())return{left:1}}
-    q=await tap(first?'Hamotzi covers everything I eat with the bread.':'',[...st.food,'bread']);if(gone())return{left:1};first=0;if(q==='bread'){bite();if(o.bread==='loaf')st.br=''}else{dish();st.food=st.food.filter(z=>z!==q)}set()}
+    q=await tap(first?'Hamotzi covers everything I eat with the bread.':'',[...st.food,'bread']);if(gone())return{left:1};first=0;if(q==='bread'){bite();if(o.bread==='loaf')st.br=''}else{dish();st.food=st.food.filter(z=>z!==q);S.t+=(o.men||0)>9?20:10/* a course takes a while */}set()}
    for(const t of talk){await okay(t[0],t[1]||'',t[2]);if(gone())return{left:1}}
    if(o.end){await o.end();if(gone())return{left:1};set()}
    if(o.mayim){st.ma=1;set();A.water();await okay(`${o.mayim} pours water over his fingers: mayim acharonim.`,'Many do this before bentshing. I don’t.','Go on');if(gone())return{left:1};st.ma=0;set()}

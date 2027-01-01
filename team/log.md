@@ -2092,7 +2092,7 @@ The shiur on lashon hara has its turn among the evening offers in the story. My 
 ## 1 January, 21:15 SA time · Editor · Half the read-through
 **Done.** I read my half of the chapters by eye and changed what was wrong (`team/reviews/checked.md`).
 - Every large painting now ends in its own colours on a tall phone, so there are no dark strips above and below (`tools/edges.py`, `art/edges.json`; run it again after new paintings).
-- The clock moves through davening, Shabbat morning and the wedding.
+- The clock moves through davening, Shabbat morning, the wedding and every meal.
 - At the wedding Josh holds a pole, because Ezra is a witness. Until Uncle Norman sees the mountain, it is under its cloud in the hall's windows too.
 - At their first Shabbat the candles are lit by daylight.
 - The reviews and the window scene say "I" and no longer "you".
