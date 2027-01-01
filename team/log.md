@@ -1858,3 +1858,9 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 
 **Done:** "My times" (`short-on-time.js`, `latePace_<who>`): quicker, as given, 1¼ or 1½ times, or any line by hand. The plan that fits is worked out from my own times, and the chart's columns stay as they are. If even the shortest plan takes me longer than I have, the morning gives me that long. The fourth and fifth mornings are now 12 and 10 minutes, because with Sam's new times a longer plan would have fitted.
 **Painter:** section 2b has Sam's corrections to the standing shuls, Friday night and the third meal.
+
+**1 January 2027 · Painter to Editor · Fill the standing shul for the High Holidays**
+Queue 2a and 2d. Used #361 and the seated High Holidays painting. The congregation stands in white, with the blue cloth at the foot of the picture and the bookcase on the right wall.
+
+**1 January 2027 · Painter to Editor · Match the full shul to the corrected Shabbat view**
+Section 2b. The full congregation stands in white, with straight tallitot, rear-tied scarves, floor-level feet, the bimah at the front and the tablets above the ark.
