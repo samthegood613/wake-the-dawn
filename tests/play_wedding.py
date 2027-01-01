@@ -105,15 +105,53 @@ def run(b,who,w,h):
     if W:ok('walked round Daniel seven times' in cap(),'Leah: '+cap());v('ok','leah')
     ok('Al Hamichyah' in said and 'Borei Nefashot' in said,'the brachot after the food: '+said)
     v('spin','dance');v('chair','spin');v('jump','chair');v('ok','jump')
-    v('ok','gift');v('ok','rabbi');ok('new face' in cap(),'the rule: '+cap());v('ok','newface');tp('ez');pg.wait_for_timeout(200);ok('wasn’t at the wedding' in cap(),'a new guest: '+cap());sh('newface_no');tp('un')
+    v('ok','gift');v('ok','rabbi');ok('new face' in cap(),'the rule: '+cap());v('ok','newface')
+    # the hall. Nobody is tapped by a shortcut: I drag along the table until they are in sight, and then a finger taps them
+    def find(k):
+        pg.wait_for_selector(f'#shul [data-g="{k}"]',state='attached');pg.wait_for_function("()=>getComputedStyle(document.querySelector('#fade')).opacity<.05");pg.wait_for_timeout(600)
+        for _ in range(14):
+            r=pg.evaluate("k=>{const r=document.querySelector(`#shul [data-g=${k}]`).getBoundingClientRect(),c=document.querySelector('#cap').getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2,r.width,r.height,c.bottom]}",k)
+            if 62<r[0]<w-62 or _>9:break
+            d=max(-w*.7,min(w*.7,w/2-r[0]));x0=w/2-d/2;y0=r[4]+60;fin('move',x0,y0);fin('down')
+            for i in range(1,9):fin('move',x0+d*i/8,y0);pg.wait_for_timeout(16)
+            fin('up');pg.wait_for_timeout(500)
+        ok(min(r[2],r[3])>=43,f'{k} too small {r}');ok(r[4]<r[1]<h-80,f'{k} out of sight {r}');return r
+    def hand(k,shot=None):
+        r=find(k)
+        if shot:sh(shot)
+        hit=pg.evaluate("([x,y])=>{const t=document.elementFromPoint(x,y)?.closest('.tp');return t?t.dataset.g:''}",r[:2]);ok(hit==k,f'{k} is under {hit or "something else"}')
+        fin('move',*r[:2]);fin('down');fin('up');pg.wait_for_timeout(350)
+    def seen(t,k):
+        pg.wait_for_selector('#panel [data-v=ok]:not([data-hit])');ok(t in cap(),f'{k}: '+cap())
+    seen('thirty people','the hall');v('ok','hall')
+    hand('dadd','faces');ok('wasn’t at the wedding' in cap(),'a new guest: '+cap());sh('newface_no');hand('norm');seen('5:25','Norman');v('ok','norman');hand('past','pastries');seen('suitcase','the suitcase');v('ok','dish')
     tp('cup');pg.wait_for_selector('#panel [data-h=R]')
     for x in 'RRLL':pg.click(f'#panel [data-h={x}]');pg.wait_for_timeout(2900)
-    say();pg.wait_for_selector('#panel [data-t]');pg.click('#panel [data-t]');pg.wait_for_timeout(1800);tp('bread');say();tp('bread');sh('supper');tp('soup');pg.wait_for_selector('#panel [data-v=ok]:not([data-hit])');ok('suitcase' in cap(),'Norman: '+cap());v('ok','norman');tp('chick');v('ok','mayim');v('ok','zimun');say();pg.wait_for_selector('#panel [data-v=ok]:not([data-hit])');ok('Ezra: “Devai haser' in cap() and 'דְּוַי הָסֵר' in cap(),'devai haser: '+cap());v('ok','devai_haser');pg.wait_for_selector('#panel [data-v=ok]:not([data-hit])');ok('Eloheinu shehasimchah vim’ono' in cap(),'the wedding zimun: '+cap());v('ok','zimun_wed');pg.wait_for_selector('#panel [data-n]');ok('shehasimchah' in pan() and 'uvetuvo' in pan(),'the answer: '+pan());sh('zimun_answer');say()
-    pg.wait_for_selector('#panel [data-v=ok]:not([data-hit])');ok('sheva brachot' in cap(),'after bentshing: '+cap());v('ok','cup7')
-    for i in range(7):
-        tp(('un','ez','bro')[i%3]);pg.wait_for_selector('[data-am]');ok(f'{i+1} of 7' in pan() and ('Uncle Norman','Ezra','Rachel’s brother')[i%3] in pan(),'sheva: '+pan())
-        if i in(0,6):sh(f'sheva{i}');ok(('lichvodo','hagafen')[i//6] in pan(),'sheva words: '+pan())
-        pg.click('[data-am]');pg.wait_for_timeout(200)
+    say();pg.wait_for_selector('#panel [data-t]');pg.click('#panel [data-t]');pg.wait_for_timeout(1800);tp('bread');say();tp('bread');sh('supper');tp('soup')
+    # round the tables: all of them as Daniel, two as Rachel, and then my seat
+    G='rb noa ezra mumr dadr mumd dadd bro leah gran chaz bow teal f1 f6 f5'.split()
+    for i,k in enumerate(G if not W else G[:1]+['f6']):
+        hand(k,'round' if not i else None);pg.wait_for_selector('#panel [data-v=ok]');ok(pg.locator('#panel [data-v=seat]').count()==0,k+' said nothing');sh('visit_'+k,120);pg.click('#panel [data-v=ok]');pg.wait_for_timeout(250)
+    if W:v('seat')
+    tp('chick');hand('leah');ok('ten men' in cap(),'a woman: '+cap());sh('count_no');hand('f6');ok('bar mitzvah' in cap(),'the boy: '+cap())
+    men='groom norm rb dadd ezra dadr bro chaz moust old'.split() if W else 'f4 f5 teal bow ezra norm f1 old moust bro'.split()
+    for i,k in enumerate(men):
+        hand(k);ok(('Ten words' if i==9 else ' …' if i else 'Hoshia') in cap(),f'the count {i}: '+cap())
+        if i==4:sh('count5')
+    seen('Ten words','the count');v('ok','count10');seen('mayim','the water');v('ok','mayim')
+    seen('nevarech','zimun');v('ok','zimun');say();seen('Devai haser','devai');v('ok','devai');seen('benei Aharon','devai 2');v('ok');seen('Eloheinu shehasimchah vim’ono','the wedding zimun');v('ok','zimun_wed');pg.wait_for_selector('#panel [data-n]');ok('shehasimchah' in pan() and 'uvetuvo' in pan(),'the answer: '+pan());sh('zimun_answer');say()
+    seen('doesn’t drink','two cups');v('ok','cups');seen('second cup','the second cup');v('ok','second')
+    N={'norm':'Uncle Norman','ezra':'Ezra','dadd':'Daniel’s dad' if W else 'My dad','dadr':'My dad' if W else 'Rachel’s dad','chaz':'The chazan','bow':'Grandpa'}
+    END=['lichvodo','yotzer','yotzer','Tzion bevaneha','chatan vechalah','hechatan im hakalah','hagafen']
+    for i,k in enumerate(['dadr','norm','chaz','ezra','bow','dadd','rb']):
+        if i==3 and not W:pg.click('#menu');pg.wait_for_selector('[data-c1=wed]');pg.click('[data-c1=wed]');v('on','resume7');pg.wait_for_timeout(2500)   # I leave after three brachot, and come back to the fourth
+        if i<6:hand(k,f'who{i}' if i in(0,3) else None)
+        v('ok',f'up{i}');pg.wait_for_selector('.sv7');ok(f'{i+1} of 7' in pan() and N.get(k,'The Rabbi') in pan(),'sheva: '+pan());sh(f'sheva{i}');j=0
+        while pg.query_selector('#panel [data-nx]'):
+            pg.click('#panel [data-nx]');pg.wait_for_timeout(200);j+=1
+            if i==5:sh(f'sheva5_{j}')
+        ok(END[i] in pan(),'sheva words: '+pan());pg.click('[data-am]');pg.wait_for_timeout(250)
+    seen('The cup comes to','the cup');v('ok','drink')
     v('ok','lchaim');pg.wait_for_selector('#panel [data-b]');sh('end');pg.click('#panel [data-b]');pg.wait_for_selector('#who [data-yr]');c.close();return er
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);E=[]

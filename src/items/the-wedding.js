@@ -76,7 +76,7 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
   /* the Rabbi is Sam */
   rabbiW=(n='rb_cup')=>`<g id="rbw">${shadeW(668,907,46)+figW(n,668,905,390,0)}</g>`,
   pair=(v=1,x2='',rb='rb_cup')=>rabbiW(rb)+shadeW(385,935,60)+shadeW(520,935,42)+figW(v?'wd_wv':'wd_w',385,935,372,0)+figW('wd_m',520,935,385,0)+x2;
- a=await pickUp('wed','I stopped halfway through the wedding.',a,3);if(gone())return;
+ a=await pickUp('wed','I stopped halfway through the wedding.',a,4);if(gone())return;
 
  /* ---- the question ---- */
  S.t=1050;easel(1500,1000,820,pic('view',0,0,1500,1000));
@@ -118,9 +118,9 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
   await okay('It’s our wedding day. The Rabbi: “This is the ketubah: everything you’re promising Rachel. It’s written in Aramaic, which everyone spoke then.”','I promise to respect her, to feed her and to look after her.','I promise');if(gone())return;
   await okay('The Rabbi: “You and Rachel are both fasting today, until after the chuppah. That’s our custom: a groom and a bride come to their wedding seriously, knowing what they’re taking on.”','','Go on');if(gone())return;
   /* Sam: I choose by tapping the person. The four of them stand behind the table, each with his name */
-  {const P={ezra:['ez1',228,'Ezra',775],dad:['fm0',372,'My dad',712],chaz:['fm1',745,'The chazan',775],bro:['fm2',872,'Rachel’s brother',712]},in1=new Set(),
+  {const P={ezra:['ez1',228,'Ezra',775],dad:['fm0',372,'My dad',712],chaz:['sv_chaz',738,'The chazan',775],bro:['fm2',872,'Rachel’s brother',712]},in1=new Set(),
     names=()=>put('wtw',Object.entries(P).map(([k,[n,x,t,y]])=>TP(k,x-75,520,150,250,t)+tagW(Math.min(x,752),y,(in1.has(k)?'✓ ':'')+t)).join(''));
-   view('ketu',450,behindW(Object.values(P).map(([n,x])=>figW(n,x,1130,n==='ez1'?600:560,0)).join('')+figW('rb_ket',560,1130,640,0))+`<g id="inkw">${inked(0)}</g><g id="wtw"></g>`);Z=[450,800,1250];shulFit();
+   view('ketu',450,behindW(Object.values(P).map(([n,x])=>n==='sv_chaz'?figW(n,x,962,392,0):figW(n,x,1130,n==='ez1'?600:560,0)).join('')+figW('rb_ket',560,1130,640,0))+`<g id="inkw">${inked(0)}</g><g id="wtw"></g>`);Z=[450,800,1250];shulFit();
    let c='The Rabbi: “Who will your two witnesses be?”',s='They’ll watch everything, and sign. Tap two of them.';
    while(in1.size<2){names();q=await pickOne(c,s,[]);if(gone())return;s='';
     if(q==='dad'||q==='bro'){A.no();helped('wed');c=q==='dad'?'The Rabbi: “Your dad has a big day too. But a witness can’t be family.”':'The Rabbi: “He’s Rachel’s family. A witness can’t be related to either of you.”';continue}
@@ -198,7 +198,7 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
  /* ---- a few quiet minutes ---- */
  /* the witnesses see us go in, and then wait outside. There is food on the table, I choose by tapping it, and the bracha is said */
  const YF={rusk:['ru',545,1052,190,'mezonot','A plate of rusks'],apple:['ap',706,1100,100,'haetz','An apple'],juice:['oj',398,1004,92,'shehakol','A glass of orange juice']},ate=[],
-  yroom=w=>{view('ketu',450,behindW((w?figW('fm1',345,1130,540,0)+figW('ez1',215,1130,590,0):'')+figW('wd_w',520,1130,600,0)+figW('wd_m',705,1130,620,0))+'<g id="yfw"></g>');Z=[470,760,1000];shulFit()},
+  yroom=w=>{view('ketu',450,behindW((w?figW('sv_chaz',345,946,356,0)+figW('ez1',215,1130,590,0):'')+figW('wd_w',520,1130,600,0)+figW('wd_m',705,1130,620,0))+'<g id="yfw"></g>');Z=[470,760,1000];shulFit()},
   yfood=()=>put('yfw',Object.entries(YF).map(([k,[n,x,y,w,,t]])=>{const e=ate.includes(k),h=w*298/420;return pic(n+(e?2:0),x-w/2,y-h,w,h)+(e?'':TP(k,x-w/2,y-h,w,h,t))}).join(''));
  await next(()=>{S.t=1130;yroom(1)});if(gone())return;
  await under('Ezra and the chazan watch us go into a room by ourselves.','They are our two witnesses, and they wait outside the door.',[['ok','Close the door',1]]);if(gone())return;A.latch();yroom(0);yfood();
@@ -238,15 +238,46 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
  await next(()=>{S.t=1150;easel(1200,800,600,pic('home2',0,0,1200,800)+'<rect width="1200" height="800" fill="#f0a050" opacity=".1"/>'+shadeW(330,770,52)+figW('rb_show',330,768,400,0));Z=[520,470,640];shulFit()});if(gone())return;
  await okay('The next evening. The Rabbi: “For seven days, friends can make a meal for the two of you. After bentshing we say the sheva brachot again, over a cup of wine.”','','Go on');if(gone())return;
  await okay('The Rabbi: “We need ten men at the meal. And we need a new face: somebody who hasn’t yet shared in your simcha. Because he has come, there is more of it.”','For Ashkenazim one new face is enough. On Shabbat and Yom Tov the day itself is enough.','Come to the table');if(gone())return;
- const TB={un:[190,385,'Uncle Norman',268,462],ez:[262,355,'Ezra',236,250],bro:[343,340,'Rachel’s brother',420,205]},
-  table=x=>{const[w,h]=META.ml_many;easel(w,h,450,pic('ml_many',0,0,w,h)+x);Z=[455,560,800];shulFit()},
-  names=()=>Object.entries(TB).map(([k,[x,y,t,a,b]])=>TP(k,x-45,y-45,90,120,t)+tagW(a,b,t,20)).join('');
- await next(()=>table(names()));if(gone())return;
- await until('wed','Uncle Norman’s plane landed this morning, so he missed the wedding. Who is the new face tonight?','Tap him.',[],'un',{ez:'Ezra held a pole of the chuppah. A new face is somebody who wasn’t at the wedding.',bro:'Rachel’s brother was at the wedding. A new face is somebody who wasn’t there.'});if(gone())return;
- {const r=await meal({at:'many',bread:'loaf',food:['soup','chick'],men:3,zimun:'wed',lead:'Ezra',mayim:'Ezra',teach:1,k:'wed',talk:[['Uncle Norman: “I came straight from the airport. My suitcase is still by my chair.”','','Go on']]});if(gone()||(r&&r.left))return}
- table(pic('sh_kcup',412,668,86,86)+'<g id="svt"></g>');
- await okay('We’ve bentshed. Ezra fills a cup of wine for the sheva brachot.','Six brachot, and then the bracha on the wine.','Go on');if(gone())return;
- {const ORD=[1,2,3,4,5,6,0];let c='Who says the first one?',s2='Tap one of the men.';
-  for(let i=0;i<7;i++){put('svt',names());q=await pickOne(i===6?'And who says the bracha on the wine?':c,s2,[]);if(gone())return;if(!TB[q]){i--;continue}s2='';const[,he,tl,en]=SEVEN[ORD[i]];put('svt','');await lineW(`${TB[q][2]} · ${i+1} of 7`,he,tl,en);if(gone())return;A.tone([392,440,494,523,587,659,784][i],.6,.1);c='And the next one?'}}
- await okay(W?'The cup comes to Daniel, and then to me.':'The cup comes to me, and then to Rachel.','','L’chaim');if(gone())return;
+ /* the hall, sheva-table.js. Peninei Halacha, Mishpacha: 5:23 the clothes and the week, 5:24 a mitzvah and not a duty every day, 5:25 ten men, seven of them with bread, a new face and a dish for him */
+ const hall={bag:1,names:W?{bride:'Me',dadr:'My dad',mumr:'My mum',bro:'My brother'}:{groom:'Me',dadd:'My dad',mumd:'My mum'}},nm=k=>shevaName(k,hall);
+ await next(()=>shevaHall(hall,1370,[0,1000,1000]));if(gone())return;
+ await okay('Noa and Ezra have laid the tables for thirty people.','We sit in the middle of the long table. I can drag to look along it.','Sit down');if(gone())return;
+ {const K=['dadd','norm','noa'];hall.tap=K;hall.tags=Object.fromEntries(K.map(k=>[k,nm(k)]));shevaHall(hall,1850)}
+ await until('wed','Uncle Norman’s plane landed this morning, so he missed the wedding. Who is the new face tonight?','Tap the new face.',[],'norm',{dadd:`${W?'Daniel’s dad':'My dad'} walked to the chuppah with ${W?'Daniel':'me'}. A new face is somebody who wasn’t at the wedding.`,noa:'Noa was at the wedding, and danced with us. A new face is somebody who wasn’t there.'});if(gone())return;
+ hall.tap=[];hall.tags={norm:nm('norm')};shevaHall(hall,1907);
+ await okay('Uncle Norman stands for everybody who hasn’t celebrated with us yet. Because of him we say all seven brachot tonight.','Peninei Halacha, Mishpacha 5:25','Go on');if(gone())return;
+ put('svt',shevaMarks(hall)+TP('past',1985,985,120,125,'The dish of pastries'));
+ await pickOne('We also add something to the meal for a new face. I’ll put a dish of pastries in front of him.','Tap the pastries.',[]);if(gone())return;
+ hall.on=1;A.tone(1250,.12,.04);shevaHall(hall,1907);await okay('Uncle Norman: “I came straight from the airport. That’s my suitcase, by the table.”','','Welcome');if(gone())return;hall.tags={};
+ {const say={
+   rb:['“The first bracha thanks Hashem for the whole world. The next two are about people, and the fourth about Yerushalayim. The last two are for a groom and a bride.”','Then comes the bracha on the wine. Mishpacha 5:3 and 5:24'],
+   noa:['“Ezra and I laid the places this afternoon. Have you had any soup?”','','“Yes, thank you”'],
+   ezra:['“After bentshing I’ll fill a second cup. The Rabbi keeps the first one for the bracha on the wine.”','Shulchan Aruch, Even Ha’ezer 62:9'],
+   mumr:['“You two wear your best clothes all week. Yesterday it was white, and tonight it’s this.”','For seven days a groom and a bride dress for a celebration. Mishpacha 5:23'],
+   dadr:['“You don’t go back to work this week.”','A groom and a bride keep seven days free to be happy together. Mishpacha 5:23'],
+   mumd:['“There doesn’t have to be a meal like this every day. It’s a mitzvah whenever somebody makes one.”','Mishpacha 5:24'],
+   dadd:['“They said these brachot under the chuppah last night. I’m saying one of them tonight.”'],
+   bro:['“Tomorrow night the meal is at my flat. I still need a new face, and ten men.”','','“Ask the chazan”'],
+   leah:['“If you’re making one on Shabbat, you don’t need a new face.”','Shabbat and Yom Tov bring the joy themselves. Mishpacha 5:25'],
+   gran:['“Did you taste the sushi? Take some before it’s finished.”','','“I will, Gran”'],
+   chaz:['“I’ve looked round. More than seven of the men washed for bread, so we can say them.”','Seven of the ten eat bread, and the other three can eat fruit. Mishpacha 5:25'],
+   bow:['“Call me when you want somebody for a bracha. I’ll come up to you.”','','“Thank you, Grandpa”'],
+   teal:['“I’ve only had fruit. I ate before I came.”','He still counts, because more than seven have eaten bread. Mishpacha 5:25'],
+   f1:['“They wanted to see the bride.”','','“I’m glad you brought them”'],
+   f6:['“Am I one of the ten?”','A boy is counted after his bar mitzvah. Berakhot 5:9','“Soon”'],
+   f5:['“I flew in for the wedding, and I’m staying for the week.”','','“Thank you for coming”']};
+  const r=await meal({at:'sheva',hall,bread:'loaf',food:['soup','chick'],men:12,zimun:'wed',lead:'The Rabbi',up:'rb',mayim:'Ezra',teach:1,k:'wed',
+   mid:{then:['chick'],go:()=>shevaRound(gone,hall,say)},end:()=>shevaTen(gone,hall,'wed')});if(gone()||(r&&r.left))return}
+ /* two cups. Shulchan Aruch, Even Ha'ezer 62:9 with the Rema: the brachot on a second cup, and then the bracha on the wine over the cup of bentshing */
+ hall.kcup=2255;hall.tap=[];hall.tags={};shevaHall(hall,2255);
+ await okay('The Rabbi puts down the cup of bentshing. He doesn’t drink from it yet.','','Go on');if(gone())return;
+ hall.up='ezra';shevaHall(hall,1180,[0,1120,800,1010]);await okay('Ezra fills a second cup for the sheva brachot.','Shulchan Aruch, Even Ha’ezer 62:9','Go on');if(gone())return;
+ {const MEN=['ezra','norm','dadd','dadr','chaz','bow'],done=[];let c='I invite a different person for each bracha. Who says the first one?',s='Tap one of the men with a name over his head. I can drag to see them all.',cam=1370;
+  while(done.length<6){hall.up='';hall.tap=MEN.filter(k=>!done.includes(k));hall.tags=Object.fromEntries(hall.tap.map(k=>[k,nm(k)]));shevaHall(hall,cam);q=await pickOne(c,s,[]);if(gone())return;if(!hall.tap.includes(q))continue;
+   cam=shevaX;hall.up=q;hall.tap=[];hall.tags={};A.step();shevaHall(hall,1180,[0,1120,800,1010]);await okay(`${nm(q)} comes to us with the cup.`,'','Listen');if(gone())return;await shevaSay(nm(q),done.length);if(gone())return;done.push(q);s='';c=done.length===5?'And the last one before the wine?':'And the next one?'}}
+ hall.up='rb';hall.kcup=0;hall.tap=[];hall.tags={};shevaHall(hall,1180,[0,1120,800,1010]);
+ await okay('Now the Rabbi lifts the cup of bentshing again.','The seventh bracha is the one on the wine.','Listen');if(gone())return;await shevaSay('The Rabbi',6);if(gone())return;
+ /* the groom drinks, and gives it to the bride: Mishpacha 5:3, of the cup under the chuppah */
+ hall.up='';hall.kcup=1443;shevaHall(hall,1370);await okay(W?'The cup comes to Daniel, and he drinks.':'The cup comes to me, and I drink.','','Go on');if(gone())return;
+ hall.kcup=1297;shevaHall(hall,1370);await okay(W?'And then it comes to me.':'And then it comes to Rachel.','','L’chaim');if(gone())return;
  yearEnd('The wedding of Daniel and Rachel',[o.at==='hill'?'It began on the hill, at sunset.':'It began at Ezra’s gate.',W?`${FLW[o.fl][0]} on the chuppah, seven circles, and a ring on my forefinger.`:`A plain ${o.metal==='silver'?'silver':'gold'} ring, seven circles, and one broken glass.`,'We remembered Yerushalayim, and then everyone danced.'],'The wedding again',()=>wedding(1))})()}
