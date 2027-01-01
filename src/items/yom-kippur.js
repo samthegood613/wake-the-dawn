@@ -28,7 +28,7 @@ function kippur(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='w
   /* Noa at her door, Ezra at his gate */
   door=n=>{if(w){view('noadoor',450,`<g id="noa">${noaPic(n)}</g>`);return lookAt(450,860,1000)}easel(1190,898,600,pic('street',0,0,1190,898)+'<ellipse cx="600" cy="848" rx="62" ry="9" fill="#3a2417" opacity=".25"/>'+`<g id="noa">${palPic(n)}</g>`);Z=[600,640,560];shulFit()},
   /* the light in the windows goes down through the day */
-  shul5=(dark,up)=>{shulView();if(dark)$('#shul svg').insertAdjacentHTML('beforeend',`<rect x="-3000" y="-3000" width="9000" height="9000" fill="#0c1545" opacity="${dark}" pointer-events="none"/>`);if(up)standUp()};
+  shul5=(dark,up)=>{shulView(0,'hh');if(dark)$('#shul svg').insertAdjacentHTML('beforeend',`<rect x="-3000" y="-3000" width="9000" height="9000" fill="#0c1545" opacity="${dark}" pointer-events="none"/>`);if(up)standUp()};
  S.t=930;home();
  await until('kip',`It’s the afternoon before Yom Kippur. I promised ${pal} I’d help put the chairs away after lunch on Rosh Hashanah, and I went home early.`,'What do I do about it?',shuffle([['go','Go and speak to '+them],['pray','Ask Hashem to forgive me'],['all','Send everyone a message that says sorry']]),'go',{pray:`That comes after. First I make peace with ${pal}.`,all:`That won’t tell ${pal} what I’m sorry for.`});if(gone())return;
  await fade(950,()=>door(1));if(gone())return;A.latch();
@@ -52,7 +52,7 @@ function kippur(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='w
  S.t=1090;$('#clk').textContent=clock();await machzor('I say the bracha on the candles.',...wordsOf(KIPB),'','Say it');if(gone())return;await machzor('And straight after it, Shehecheyanu.',...wordsOf(SHH),'','Say it');if(gone())return;
  cap('Yom Kippur has begun. I walk to shul.','');await wait(1500);if(gone())return;
  await fade(1105,()=>shul5(.12,1));if(gone())return;
- await okay('Everyone is standing. The chazan sings Kol Nidrei three times.','Each time a little louder.','Listen');if(gone())return;
+ await okay('I stand for Kol Nidrei. The chazan sings it three times.','Each time a little louder.','Listen');if(gone())return;
  await machzor('Then we all answer.','וְנִסְלַח לְכָל עֲדַת בְּנֵי יִשְׂרָאֵל וְלַגֵּר הַגָּר בְּתוֹכָם','Forgive the entire congregation of the Children of Israel, and the stranger amongst them.','From the machzor','Go on');if(gone())return;
  q=await pickOne(`The ${w?'woman':'man'} beside me is turning pages. I think ${she}’s lost the place.`,'',[['show',`Show ${her} the page`],['share','Hold my machzor between us']]);if(gone())return;A.cloth();
  await okay(q==='show'?`“Thank you,” ${she} whispers.`:`${she[0].toUpperCase()+she.slice(1)} moves closer, and we follow together.`,'','Stay for Ma’ariv');if(gone())return;
@@ -69,7 +69,7 @@ function kippur(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='w
  await saying('Baruch shem, three times.','בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד','baruch shem kevod malchuto le’olam va’ed',3,gone);if(gone())return;
  await saying('And seven times, everyone together.','ה׳ הוּא הָאֱלֹהִים','Hashem hu ha’Elohim',7,gone);if(gone())return;
  S.t=1147;$('#clk').textContent=clock();shul5(.42,1);cap('It’s dark outside. Tekiah gedolah.','');if(!await blow('ged',gone,1))return;
- await okay('“Leshanah haba’ah biYerushalayim!” Next year in Jerusalem.','','Go on');if(gone())return;shul5(.42);
+ await okay('“Leshanah haba’ah biYerushalayim!” Next year in Jerusalem.','','Go on');if(gone())return;
  cap('','');await wait(2600);if(gone())return;
  /* Havdalah in shul: the Rabbi makes it, I tap the cup, the candle and the cup again, and answer Amen to each */
  {const PH7='Peninei Halacha, Yamim Nora’im 7:20',
@@ -130,8 +130,8 @@ async function yizkor(k,to,gone,back){const w=S.who,st=w==='m'?[['km1l',520],['k
  await to(S.t,back)}
 /* The other two days come at the end of their own chapters: the second day of Shavuot, after Megillat Ruth (Sam's book 5.13), and the last day of Pesach */
 async function yizkorDay(k,c,s,gone){const to=async(t,fn)=>{$('#fade').style.opacity=1;await wait(rewinding()?0:600);if(gone())return;S.t=t;S.L=S.Ls=1;S.full=1;$('#panel').innerHTML='';cap('');fn();$('#clk').textContent=clock();$('#fade').style.opacity=0;await wait(rewinding()?0:250)};
- await to(630,()=>shulView());if(gone())return;await okay(c,s);if(gone())return;
- await yizkor(k,to,gone,()=>shulView());if(gone())return;await wait(900);S.full=0}
+ await to(630,()=>shulView(0,'yt'));if(gone())return;await okay(c,s);if(gone())return;
+ await yizkor(k,to,gone,()=>shulView(0,'yt'));if(gone())return;await wait(900);S.full=0}
 /* the whole shul says a line again and again, and each tap is one of them */
 const saying=(c,he,tr,n,gone)=>new Promise(f=>{let i=0;cap(c,'');panel(`<div class="page" style="--c:#59636f"><p class="he">${he}</p><p class="tr">${tr}</p></div><div class="dots7" aria-hidden="true">${'<i></i>'.repeat(n)}</div><button class="btn" data-n>Say it with everyone</button>`,0);document.body.className='pan sh';shulFit();
  on('[data-n]',async b=>{if(b.disabled||gone())return;b.disabled=true;$$('#panel .dots7 i')[i++].className='on';A.tone(165+i*6,.7,.09,0,'triangle');A.tone(247+i*9,.7,.05,.02,'triangle');await wait(620);if(gone())return;if(i<n){b.disabled=false;return}$('#panel').innerHTML='';f()})});

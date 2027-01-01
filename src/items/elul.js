@@ -40,18 +40,18 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
  /* ======== 1. The first morning of Elul: the shofar (2:1) and Psalm 27 (2:1, note 1) ======== */
  S.L=S.Ls=1;NO=0;
  const rings='<g id="rings"></g>';
- await next(450,()=>{shulView();$('#shul svg').insertAdjacentHTML('beforeend',rings)});if(gone())return;
+ await next(450,()=>{shulView(0,'wd');$('#shul svg').insertAdjacentHTML('beforeend',rings)});if(gone())return;
  await okay('It’s the first morning of Elul, the month before Rosh Hashanah.','Shacharit is nearly over, and somebody is taking out a shofar.','Go on');if(gone())return;
  /* a custom, not an obligation, and someone who didn't hear it needn't go looking (2:1) */
  q=await pickOne('What do I do while it’s blown?','Blowing it in Elul is a custom, and not an obligation.',[['stay','Stand still and listen'],['pack','Listen while I pack my bag'],['go','Slip out and go to work']]);if(gone())return;
  if(q==='go'){o.heard=0;A.door();await okay('I slip out. I don’t have to go looking for somebody to blow it for me.','','Walk on');if(gone())return}
- else{if(q==='stay')standUp();A.cloth();
+ else{standUp();A.cloth();
   put('rings',[0,1,2].map(i=>`<circle cx="512" cy="930" r="20" fill="none" stroke="#ffc75e" stroke-width="7" opacity="0"><animate attributeName="r" values="20;230" dur="2.1s" begin="${i*.7}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".85;0" dur="2.1s" begin="${i*.7}s" repeatCount="indefinite"/></circle>`).join(''));
   cap(q==='stay'?'I stand still.':'I listen, with one hand in my bag.','Four blasts, the Ashkenazi way.');
   for(const k of['tek','shev','ter','tek'])if(!await blow(k,gone,1))return;
   put('rings','');await okay('It’s there to wake us, and to turn us back.','','Go on');if(gone())return}
 
- await next(455,()=>{if(o.heard)shulView();else art('street',me(520,860,330),560,700,620,420)});if(gone())return;
+ await next(455,()=>{if(o.heard)shulView(0,'wd');else art('street',me(520,860,330),560,700,620,420)});if(gone())return;
  const psalm=(he,tr)=>two(`<span class="he" style="font-size:21px">${he}</span>`,tr);
  {let c='From now until Shemini Atzeret, we add Psalm 27. Which page is it?',sub='It begins: “Of David. Hashem is my light.”';
   const pages=shuffle([['p27',psalm('לְדָוִד ה׳ אוֹרִי וְיִשְׁעִי','LeDavid, Hashem ori veyish’i')],['p24',psalm('לְדָוִד מִזְמוֹר לַה׳ הָאָרֶץ','LeDavid mizmor, Lashem ha’aretz')],['p145',psalm('תְּהִלָּה לְדָוִד אֲרוֹמִמְךָ','Tehillah leDavid, aromimcha')]]);
@@ -114,7 +114,7 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
 
  /* ---- what I said about someone: ask without saying what would hurt (5:5), and speak well of them to those who heard (5:4 and 5:5) ---- */
  const goTalk=async night=>{
-  const two1=x=>{if(night)art('out',me(500,775,330)+man(W?'fw2':'fm2',720,775,330,1)+dim(.34),600,600,520,380);else art('shul3',me(390,1420,620)+man(W?'fw2':'fm2',650,1420,620,1)+x,520,1140,620,720)};
+  const two1=x=>{if(night)art('out',me(500,775,330)+man(W?'fw2':'fm2',720,775,330,1)+dim(.34),600,600,520,380);else art('shul3',shulFloor('shul3')+me(390,1518,620)+man(W?'fw2':'fm2',650,1518,620,1)+x,520,1238,620,720)};
   await next(night?S.t:540,()=>two1(''));if(gone())return;
   await ask(`${other} doesn’t know what I said. What do I tell ${him}?`,'',shuffle([['all','Exactly what I said, word for word'],['some','“I spoke about you in a way I shouldn’t have. Please forgive me.”'],['none',`Nothing. If ${he} doesn’t know, there’s no harm`]]),'some',{all:`Hearing it would only hurt ${him}. When the details would cause pain, it’s better to leave them out.`,none:`Not knowing doesn’t undo it. I still go to ${him} and ask.`});if(gone())return;
   await okay(`${other}: “I don’t know what it was. Thank you for coming to me. I forgive you.”`,'','Go on');if(gone())return;

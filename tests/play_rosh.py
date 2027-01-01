@@ -36,9 +36,10 @@ def run(b,who,W,H):
     T.say();ok('etz' in T.said[-1],'the apple: '+T.said[-1]);T.tap('honey','bite');ok('bite' in cap(),'Yehi Ratzon before a bite: '+cap());T.tap('apple');t=T.say('yehi');ok('shanah tovah umetukah' in t,'Yehi Ratzon: '+t)
     ok(not pg.query_selector('#shul .tp[data-g=salt]'),'the salt can be tapped');T.tap('soup','food');T.tap('apple');T.tap('chick');pg.wait_for_selector('[data-v=ok]');ok('Ya’aleh veYavo' in cap(),'not named: '+cap());sh('add');v('ok')
     t=T.say('bentsh');ok('Ya’aleh veYavo' in t and 'haZikaron' in t,'bentshing: '+t[-400:])
-    pg.wait_for_function("document.querySelector('#cap').innerText.includes('morning of Rosh Hashanah')",timeout=40000);pg.wait_for_selector('[data-v=ok]');sh('shul');v('ok');v('say');ok('for all of us' in cap(),'say: '+cap());v('wait');ok('for me too' in cap(),'wait: '+cap());sh('stand');v('hear')
-    ok(pg.evaluate("()=>{const m=[...document.querySelectorAll('#cong image.es')].map(e=>e.getAttribute('href'));return m.length>9&&new Set(m).size>5}"),'the shul is empty')
-    ok(pg.evaluate("()=>document.querySelectorAll('#cong image.es').length>80"),'the shul is not packed')
+    pg.wait_for_function("document.querySelector('#cap').innerText.includes('morning of Rosh Hashanah')",timeout=40000);pg.wait_for_selector('[data-v=ok]');ok(pg.query_selector('#shul image[data-lv=hh]'),'not the painting of a full shul');sh('shul');v('ok');v('say');ok('for all of us' in cap(),'say: '+cap());v('wait');ok('for me too' in cap(),'wait: '+cap());sh('stand');v('hear')
+    # everybody sits in the painting, and when we stand for the shofar the drawn crowd takes its place, with every seat taken
+    ok(pg.evaluate("()=>!!document.querySelector('#shul [data-stand=hh]')"),'the shul is not the full one')
+    ok(pg.evaluate("()=>document.querySelector('#you')&&!document.querySelector('#shul .po-sit')"),'we are not standing')
     pg.wait_for_selector('.page');sh('bracha');nx();pg.wait_for_selector('.page');sh('bracha2');nx();v('talk');ok('Mussaf' in cap(),'talk: '+cap());sh('talk');v('smile')
     pg.wait_for_selector('.blast');pg.wait_for_timeout(1500);sh('tekiah');ok('Tekiah' in pg.inner_text('#panel'),'not named');pg.wait_for_timeout(5200);sh('both')
     pg.wait_for_selector('[data-v=ter]',timeout=60000);v('ter');ok('sighing' in cap(),'first middle: '+cap());sh('which');v('shev')

@@ -8,9 +8,9 @@ const LOOKS={m:(()=>{const nv=[48,60,92],ch=[84,86,94],bk=[46,46,54],gr=[142,146
   H={bk:[46,38,38],bl:[204,166,108],rd:[162,84,46],br:[96,64,44]},Q={bk:[50,50,58],nv:[48,60,96],ta:[150,124,92],bu:[116,46,58],gy:[110,112,120],ol:[106,108,82]};
   return[[0,cr,bu,H.bk,Q.nv],[2,nv,cr,H.bl,Q.gy],[1,te,lb,null,Q.bk],[3,bu,null,H.bk,Q.bk],[2,ro,bk,null,Q.ta],[0,pl,gy,H.br,Q.bk],[1,wh,nv,H.bl,Q.bu],[3,lb,null,H.bl,Q.nv],[0,gn,mu,null,Q.ta],[2,cr,bu,H.bk,Q.bk],[1,bk,ro,null,Q.gy],[2,te,nv,H.rd,Q.bk],
    [0,ro,te,H.bk,Q.gy],[3,mu,null,H.rd,Q.ol],[1,nv,wh,null,Q.nv],[2,pl,gy,H.br,Q.bk],[0,wh,gn,null,Q.bk],[1,mu,te,H.bk,Q.nv],[3,cr,null,H.br,Q.bu],[2,or,bk,H.bl,Q.ta],[0,bk,or,null,Q.bk],[1,lb,pl,H.bl,Q.gy],[2,wh,mu,H.bk,Q.nv],[0,bu,cr,null,Q.bk],[3,gn,null,H.bk,Q.ta],[1,gy,bu,H.br,Q.bk]]})()};
-const CROWD={},crowdKey=(w,v,c)=>w+v+c+(S.yr?'x':'');
-function dress(key,w,v,c){return CROWD[key]=CROWD[key]||(async()=>{
- const[i,...to]=LOOKS[w][v],n='k'+w+i+c,sx=w==='m'&&S.yr?'_x':'',im=new Image(),mk=new Image();im.src=IMG[n+sx]||IMG[n];mk.src=IMG['cm_'+n+sx];await Promise.all([im.decode(),mk.decode()]);
+const CROWD={},crowdKey=(w,v,c,x=!!S.yr)=>w+v+c+(x?'x':'');
+function dress(key,w,v,c,x=!!S.yr){return CROWD[key]=CROWD[key]||(async()=>{
+ const[i,...to]=LOOKS[w][v],n='k'+w+i+c,sx=w==='m'&&x?'_x':'',im=new Image(),mk=new Image();im.src=IMG[n+sx]||IMG[n];mk.src=IMG['cm_'+n+sx];await Promise.all([im.decode(),mk.decode()]);
  const z=c==='s'?.62:1,W=Math.round(im.naturalWidth*z),H=Math.round(im.naturalHeight*z),px=q=>{const cv=document.createElement('canvas');cv.width=W;cv.height=H;const t=cv.getContext('2d',{willReadFrequently:true});t.drawImage(q,0,0,W,H);return[cv,t,t.getImageData(0,0,W,H)]};
  const[cv,t,D]=px(im),d=D.data,m=px(mk)[2].data,sum=[0,0,0,0],num=[0,0,0,0],lum=q=>d[q]*.3+d[q+1]*.59+d[q+2]*.11,
   /* which part this is, and how surely: top, head, hair or skirt */
@@ -25,9 +25,47 @@ function dress(key,w,v,c){return CROWD[key]=CROWD[key]||(async()=>{
  t.putImageData(D,0,0);const b=await new Promise(f=>cv.toBlob(f,'image/png'));return URL.createObjectURL(b)})().catch(e=>{console.warn('crowd',key,e);return''})}
 /* the paintings stand in until each person is dressed. It goes a few at a time, so nothing stops moving */
 async function dressAll(){const by={};$$('#shul [data-cr]').forEach(e=>(by[e.dataset.cr]=by[e.dataset.cr]||[]).push(e));const K=Object.keys(by);
- await Promise.all([0,1,2].map(async()=>{for(;;){const k=K.shift();if(!k)return;const[w,v,c]=k.split('|'),u=await dress(crowdKey(w,v,c),w,+v,c);if(u)by[k].forEach(e=>e.setAttribute('href',u))}}))}
+ await Promise.all([0,1,2].map(async()=>{for(;;){const k=K.shift();if(!k)return;const[w,v,c,x]=k.split('|'),u=await dress(crowdKey(w,v,c,!!x),w,+v,c,!!x);if(u)by[k].forEach(e=>e.setAttribute('href',u))}}))}
 /* get everyone dressed before I arrive. On a weekday there are only a few people, and on a chag or in the evening nobody has tefillin on */
 async function warmShul(){const yr=S.yr,few=yr!=='rosh'&&yr!=='kip',cnt=R=>R.reduce((a,q)=>a+q[2].length+q[3].length,0),n=Math.min(26,few?cnt(ROWS):26),K=[];for(const c of'sl')for(let v=0;v<n;v++)for(const w of[S.who||'m',S.who==='w'?'m':'w'])K.push([w,v,c]);
  for(const[w,v,c]of K){if(S.yr!==yr)return;await dress(crowdKey(w,v,c),w,v,c);await wait(8)}}
+/* x: nobody has tefillin on. back() looks at S.yr for that */
+const asYr=(x,f)=>{const y=S.yr;S.yr=x?y||'x':'';const r=f();S.yr=y;return r};
 /* one person in the pews, seen from the back. They keep their own picture while they bow or cover their eyes */
-const pewPerson=(w,v)=>back(w,LOOKS[w][v][0],'').replace(/<image class="e([ls])"/g,(t,c)=>`<image data-cr="${w}|${v}|${c}" class="e${c}"`).replace(/<image class="e[cb]"[^>]*>/g,'').replace(/<g class="[pn]b/,'<g class="nb cw');
+const pewPerson=(w,v,x=!!S.yr)=>asYr(x,()=>back(w,LOOKS[w][v][0],'')).replace(/<image class="e([ls])"/g,(t,c)=>`<image data-cr="${w}|${v}|${c}|${x?'x':''}" class="e${c}"`).replace(/<image class="e[cb]"[^>]*>/g,'').replace(/<g class="[pn]b/,'<g class="nb cw');
+
+/* ---- the shul with everybody painted in it, all facing the ark (tools/prep_shul_levels.py): wd, a weekday morning, 12 men in tallit and tefillin;
+   sh, Shabbat morning; sf, Friday night, lit by its own lamps; sn, Shabbat Mincha; yt, Yom Tov; hh, Rosh Hashanah and Yom Kippur. Sam: 10 to 15 men in the week, 60% on Shabbat, 90% on Yom Tov, 100% on the High Holidays.
+   Everybody in them sits. When the shul stands (the Amidah, Hallel, the shofar, Kol Nidrei), standUp() changes the painting for the crowd that is drawn
+   one by one, as full as the day is: LVC below. Sam, 1 January: "If its Amida we should be standing".
+   sf has nobody in a tallit, and sn only the chazan. A tallit isn't worn at night (Shulchan Aruch, Orach Chaim 18:1; Peninei Halacha, Yamim Nora'im 7:11, ph.yhb.org.il/en/15-07-11:
+   normally not at Ma'ariv, and on Yom Kippur night it is, so hh stays for Kol Nidrei). At Mincha on Shabbat the chazan wears one (Sam, 1 January).
+   I sit in the last row, drawn in front of them, and only I move. The weekday painting shows tefillin, so it's for a weekday morning and nothing else.
+   Where everybody has to stand, bow or dance, the men and women above are still drawn one by one (shulInner with no level).
+   LVME: where I sit on the men's side and on the women's, and the top of my pew. none: I'm drawn somewhere else in the scene */
+const LVME={sf:[922,1269,64,1268],wd:[920,1265,70,1266],sh:[922,1269,64,1268],sn:[922,1269,64,1268],yt:[980,1275,80,1274],hh:[980,1275,80,1274]};
+/* the floorboards carry on below the painting, so that no edge shows when I sit high on a phone */
+const shulFloor=k=>`<image href="${IMG['fl_'+k]}" y="1533" width="1024" height="170"/>`;
+/* what I wear on Shabbat (painted; tools/prep_shul_levels.py): what I chose on Friday, and plum or white if I haven't chosen. After the wedding Rachel's hair is covered */
+let SHABC='';/* pl, te or co for her, bl for his blue shirt */
+const shabMe=()=>S.who==='w'?(isMarried('w')?'w_shabs_':'w_shab_')+(SHABC||'pl'):'m_shab'+(SHABC==='bl'?'_bl':'');
+/* the standing shul. f: how many of the seats are taken. t: how many of the men wear a tallit. tef: how many wear tefillin. hm is a middle day of Sukkot: half
+   the men have tefillin on and half don't, by each one's custom (Peninei Halacha, Moadim 10:2; Sam, 1 January), and S.cmt is whether I do */
+const LVC={wd:{f:1,t:1,tef:1,rows:1},sh:{f:.6,t:.5},yt:{f:.9,t:.75},hh:{f:1,t:.9},hm:{f:.6,t:.6,tef:.5}},
+ /* an even scatter between 0 and 1 */
+ scat=n=>n*.618034%1,
+ MLOOK=LOOKS.m.reduce((a,q,i)=>(a[q[0]%2].push(i),a),[[],[]]),
+ /* the n'th person: which look, and whether tefillin are left off */
+ crowdMan=(c,n)=>{const L=MLOOK[scat(n+3)<c.t?1:0];return[L[n%L.length],!(c.tef&&scat(n*3+1)<c.tef)]},
+ seatTaken=(c,q,r,i)=>c.rows?q==='m'||r%2&&!i:scat(r*7+i*3+(q==='w'?5:1))<c.f;
+/* me, seen from behind: in my Shabbat clothes on Shabbat, with tefillin on a weekday morning, and in my tallit once I'm married */
+function meBack(w,lv,out){const m=w==='m',tal=m&&lv!=='sn'&&lv!=='sf'&&isMarried('m');
+ if((S.yr==='shab'||S.yr==='shday')&&!tal){const q=shabMe()+'_back',[bw,bh]=META[q],H=m?1110:890;return`<g class="bk shb">${pic(q,-H*bw/bh/2,(m?360:272)-H,H*bw/bh,H)}</g>`}
+ return asYr(!(lv==='wd'||lv==='hm'&&S.cmt),()=>back(w,m?tal?1:0:3,out))}
+const shulUp=(w,out,lv)=>`<g id="stnd" data-stand="${lv}">${shulInner(w,out,lv,1)}</g>`,
+ shulStand=lv=>{easel(1024,1536,512,shulUp(S.who,F().out||'',lv));shulFit=shulNear;shulFit()};
+function shulFull(w,out,lv,none){const[mx,my,wx,wy]=LVME[lv],m=w==='m',x=m?mx:wx,top=m?my:wy,[tall,feet,k]=m?[1110,360,1.75]:[890,272,1.63],fl=1480,s=(fl-top)/.95*k/tall,yr=S.yr;
+ let b=meBack(w,lv,out);
+ /* on Shabbat, in the clothes I have on at home */
+ let at=`translate(${x} ${(fl-feet*s).toFixed(1)}) scale(${s.toFixed(3)})`;if((yr==='shab'||yr==='shday')&&b.includes('shb')){const q=shabMe()+'_back',[bw,bh]=META[q],H=m?385:q.includes('_shabs')?370:410;at=`translate(${x} ${top-(m?82:84)})`;b=pic(q,-H*bw/bh/2,0,H*bw/bh,H)}
+ return`<g id="lvl" data-was="${lv}"><defs><clipPath id="row0"><path d="M-200 0H1224V${top}H-200Z"/></clipPath></defs><image href="${IMG['shul_'+lv]}" width="1024" height="1536" data-lv="${lv}"/>${lv==='sf'?`<image href="${IMG.shul_sn_sky}" width="1024" height="1536"/>`:''}${shulFloor('shul_'+lv)}<g id="cong">${none?'':`<g id="you" clip-path="url(#row0)">${G(at,b)}</g>`}</g></g>`}

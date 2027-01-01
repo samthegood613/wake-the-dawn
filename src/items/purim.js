@@ -15,7 +15,7 @@ const MEG={crown:['וַיָּשֶׂם כֶּתֶר מַלְכוּת בְּרֹא
  plan:['וַיְבַקֵּשׁ *הָמָן לְהַשְׁמִיד אֶת כָּל הַיְּהוּדִים','Haman wanted to destroy all the Jews.'],
  esther:['וַתֹּאמֶר אֶסְתֵּר אִישׁ צַר וְאוֹיֵב *הָמָן הָרָע הַזֶּה','Esther said, “An enemy who hates us: this wicked Haman!”'],
  light:['לַיְּהוּדִים הָיְתָה אוֹרָה וְשִׂמְחָה וְשָׂשֹׂן וִיקָר','The Jews had light and gladness, joy and honour.']};
-const shulView=(night)=>{easel(1024,1536,512,shulInner(S.who,F().out||'')+(night?'<rect x="-50" y="-50" width="1124" height="1636" fill="#0c1545" opacity=".36"/>':''));$$('#shul .bk').forEach(e=>e.setAttribute('class','bk po-sit'));shulFit=shulNear;shulFit()};
+const shulView=(night,lv)=>{easel(1024,1536,512,shulInner(S.who,F().out||'',lv)+(night?'<rect x="-50" y="-50" width="1124" height="1810" fill="#0c1545" opacity=".36"/>':''));$$('#shul .bk').forEach(e=>e.setAttribute('class','bk po-sit'));shulFit=shulNear;shulFit()};
 /* one line of the Megillah. The reader stops at Haman's name until I've made my noise, and then goes on */
 /* a real reading: each line is cut after Haman's name, and each piece is a clip of its own (meg_plan_0, meg_plan_1). Without clips there are soft notes */
 const megParts=k=>{const o=[[]];MEG[k][0].split(' ').forEach((q,i,w)=>{o[o.length-1].push(q);if(q[0]==='*'&&i<w.length-1)o.push([])});return o};
@@ -65,7 +65,7 @@ function purim(){const my=++run,gone=()=>my!==run;(async()=>{let q,drank;const r
   const step=l=>{easel(1200,800,600,pic('out',0,0,1200,800)+'<rect x="-900" y="-900" width="3000" height="2600" fill="#0c1545" opacity=".42" pointer-events="none"/>'+[['rusk','ru0',548,'My biscuits'],['apple','ap0',652,'My apple']].filter(t=>l.includes(t[0])).map(([id,n,x,nm])=>`<g class="tp" data-g="${id}" tabindex="0" role="button" aria-label="${nm}"><ellipse cx="${x}" cy="612" rx="40" ry="7" fill="#1a1208" opacity=".4"/>${pic(n,x-46,552,92,92*META[n][1]/META[n][0])}<rect x="${x-50}" y="540" width="100" height="84" fill="transparent"/></g>`).join(''));Z=[600,560,330];shulFit()};
   S.t=1200;await nosh(gone,{k:'purim',c:'It’s dark, and I’ve heard the Megillah. The fast is over.',things:[['rusk','mezonot'],['apple','haetz']],draw:step});if(gone())return}
  /* the day */
- $('#fade').style.opacity=1;await wait(700);if(gone())return;S.t=510;shulView();$('#fade').style.opacity=0;cap('Purim morning. We read it all again, after Shacharit.');await read(['plan','light']);if(gone())return;
+ $('#fade').style.opacity=1;await wait(700);if(gone())return;S.t=510;shulView(0,'wd');$('#fade').style.opacity=0;cap('Purim morning. We read it all again, after Shacharit.');await read(['plan','light']);if(gone())return;
  const left={food:'Send food to a friend',poor:'Give to people who are poor'};let c='I’ve heard the Megillah twice. What next?',sent='';S.t=600;
  while(Object.keys(left).length){easel(1200,800,560,roomPic('living',''));q=await pickOne(c,'',[...Object.entries(left),['meal','Sit down to the meal']]);if(gone())return;
   if(q==='meal'){c='The meal is this afternoon. I’ll do my giving first.';continue}delete left[q];

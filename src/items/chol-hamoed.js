@@ -5,7 +5,7 @@
    10:6 and 11:15 half the day for learning, short outings that don't tire, driving for an outing, the windscreen and not the whole car. 11:2 work that is long, hard or
    skilled waits. 11:7 a button. 11:8 watering, and windows. 11:11 and 11:12 washing clothes. 11:13 paperwork for business. 12:2 a real loss, a burst pipe, and
    that earning less isn't a loss. Sukkot (book 13) 3:4 to 3:6: bread in the sukkah, fruit and water anywhere, and Leishev after the food's bracha.
-   Nobody here wears tefillin, and the text says nothing about it: customs differ (10:2), and it's for Sam. Shaving and haircuts are left out for the same reason.
+   Tefillin: customs differ (10:2), and Daniel chooses. Shaving isn't mentioned: Daniel has a beard (Sam).
    The kitchen, the sukkah, the pond and the cars are painted. What I mend, wash and pack is drawn until Painter's pictures come */
 YEAR.chm={n:'Chol Hamoed',s:'The middle days of Sukkot: what waits, and what doesn’t',b:'Peninei Halacha',src:'Festivals 10 to 12',c:'#5b7a3a',own:1,p:[],go:()=>cholHamoed()};
 THUMB.chm=()=>`<img src="${IMG.sukday}" alt="" style="object-position:50% 62%">`;
@@ -27,10 +27,11 @@ function cholHamoed(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who=
   PH('Festivals 10:2','In davening',['At Shacharit, Minchah and Ma’ariv I add <b>Ya’aleh veYavo</b> to the Amidah. It goes into Retzei, and in it I name the festival.','If I forget, and notice before the end of the Amidah, I go back to Retzei.','On Sukkot we say the whole of Hallel each day, and there is Musaf.'])],'Close the book');if(gone())return;
 
  /* ================= 2. Ya'aleh veYavo ================= */
- /* half the men with tefillin and half without (Sam, 1 January) is shulStand('hm'), made with the choice for Daniel in simchat-torah.js. Until it's here, nobody has them on */
- const inShul=()=>{if(typeof shulStand==='function')shulStand('hm');else{shulView();standUp()}};
+ /* half the men with tefillin and half without (Sam, 1 January) */
+ const inShul=()=>shulStand('hm');
+ if(!W){await cmTef(next,gone);if(gone())return}
  await next(465,inShul);if(gone())return;
- await okay('In shul we’re standing for the Amidah. I’ve come to Retzei, and here I add Ya’aleh veYavo.','','Look in my siddur');if(gone())return;
+ await okay('In shul we’re standing for the Amidah. I’ve come to Retzei, and here I add Ya’aleh veYavo.','Half the men have tefillin on, and half don’t.','Look in my siddur');if(gone())return;
  const line=(k,y,he,tr)=>thing7(k,tr,70,y-74,660,148,`<rect x="84" y="${y-64}" width="632" height="128" rx="16" fill="#f3e6c8" stroke="#a5764a" stroke-width="3"/><text x="400" y="${y-4}" text-anchor="middle" font-size="50" font-weight="700" fill="#2a1c22" direction="rtl" font-family="'Frank Ruhl Libre',serif">${he}</text><text x="400" y="${y+44}" text-anchor="middle" font-size="31" fill="#4a3524">${tr}</text>`),
   siddur=()=>box7(800,920,`<rect x="-2000" y="-2000" width="5000" height="5000" fill="#8a5c38"/><path d="M10 40H790V900H10Z" fill="#274a86" ${INK7}/><path d="M30 56H770V884H30Z" fill="#fffaf0" ${INK7s}/><text x="400" y="150" text-anchor="middle" font-size="56" font-weight="700" fill="#2a1c22" direction="rtl" font-family="'Frank Ruhl Libre',serif">יַעֲלֶה וְיָבֹא</text><text x="400" y="206" text-anchor="middle" font-size="32" fill="#4a3524">Ya’aleh veYavo … beyom …</text><path d="M200 240H600" stroke="#a5764a" stroke-width="3"/>`
    +line('rc',330,'רֹאשׁ הַחֹדֶשׁ הַזֶּה','Rosh haChodesh hazeh')+line('pes',510,YTN.pesach[0],'Chag haMatzot hazeh')+line('suk',690,Y[0],'Chag haSukkot hazeh'),[10,40,780,860]);

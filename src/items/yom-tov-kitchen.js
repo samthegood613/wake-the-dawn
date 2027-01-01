@@ -256,7 +256,7 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
  const walk=(k,late)=>scene(1190,898,`<image href="${IMG.street}" width="1190" height="898"/>`+(late?'<rect width="1190" height="898" fill="#141a45" opacity=".4"/>':'')+me(470,880,430)+lostLying(k,700,810,1.1),[280,400,640,500]);
  await next(950,()=>walk('toy'));if(gone())return;
  await until('yomtov','A child’s soft toy is lying on the pavement. On Yom Tov I may carry it, if it isn’t muktzeh.','Muktzeh means things set aside from Shabbat and Yom Tov use, like money.',[['leave','Leave it there'],['take','Take it to shul']],'take',{leave:'Returning it is a mitzvah. A soft toy isn’t muktzeh, so on Yom Tov it can come with me.'});if(gone())return;
- await next(960,()=>shulView());if(gone())return;
+ await next(960,()=>shulView(0,'yt'));if(gone())return;
  await okay('I leave the toy rabbit somewhere safe at shul.','The notice can go up when Yom Tov and Shabbat are over.','Carry on home');if(gone())return;
  await next(975,()=>walk('purse'));if(gone())return;
  await until('yomtov','A purse is lying on the pavement, with money in it.','What do I do now?',[['take','Pick it up and take it to shul'],['leave','Leave it, and come back after Shabbat']],'leave',{take:'Money is muktzeh, so on Yom Tov I don’t move it. I come back when Yom Tov and Shabbat are over.'});if(gone())return;
