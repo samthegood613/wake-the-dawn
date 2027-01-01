@@ -58,7 +58,11 @@ def run(b,who,W,H):
     for k in('koh','lev','y0','y1','y2','y3','y4'):tap(k)
     bar('all of them');till('We stand for the Amidah');v('ok');till('seven brachot')
     for k,p in(('first','p0'),('shab','p1'),('last','')):tap(k);p and tap(p) # the last has one place left, and goes there by itself
-    till('sit for the Torah');v('ok');till('back in the ark');tap('sid');till('Adon Olam');tap('kids')
+    till('sit for the Torah');v('ok');till('short drasha');v('y');v('ok');till('build it out of books') # the eruv: the long way is in play_shabbat.py
+    for a in 'a l b r str top door bank fence'.split():
+        if pg.query_selector(f'#shul .tp[data-g="{a}"]'):tap(a)
+    tap('bread');tap('in') if pg.query_selector('#shul .tp[data-g=in]') else 0;till('That’s an eruv');v('ok')
+    till('back in the ark');tap('sid');till('Adon Olam');tap('kids')
     ev=lambda k:(pg.wait_for_selector(f'#shul .tp[data-g={k}]',state='attached'),pg.wait_for_timeout(500),pg.evaluate(f"document.querySelector('#shul .tp[data-g={k}]').dispatchEvent(new MouseEvent('click',{{bubbles:true}}))"),pg.wait_for_timeout(300))
     pg.wait_for_timeout(900);ev('rab');v('ok');ev('cake');T.say()
     if M:ev('new');v('ok');v('ask')
