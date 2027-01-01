@@ -639,6 +639,9 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - The shiur with friends round the table: "Books are sideways, Rabbi is wrong here, looks plonked in and not part of the picture".
 - Shabbat Mincha, whether the chazan wears a tallit: "Yes, the chazan".
 - Tefillin on Chol HaMoed Sukkot in shul: "Half with half without and we explain it's dependent on custom and give Daniel the option".
-- The tea bag in the third cup: "After the water".
+- The tea bag in the third cup: "After the water. Use the terminology of kli shlishi".
 - Lifting the bag out with a spoon on to a saucer: "It's right".
-- Instant coffee straight from the urn: "Keep the second cup". "Some do it".
+- Instant coffee straight from the urn: "Keep the second cup". "Say that some do it straight but my Rabbi said use the kli sheini".
+- Sugar and milk in the tea before davening: "Give the player the option of if they can drink it without them or not".
+- Al Hamichyah on screen after the cake at the kiddush: "Yes, show it".
+- A bracha on my own grape juice after hearing Kiddush: "No". "It depends on whether you talk to people in between, give the player that choice".
