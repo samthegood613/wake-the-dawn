@@ -2128,9 +2128,11 @@ From the December review (the list in `team/reviews`), and from Sam's audit for 
 **Done**
 - **The front door, after davening, opens onto the map.** It was a panel with a list of buttons. Now I tap the house I'm going to, and a slip under each sign says what I have there: "her mezuzot", "food for Noa", "my new dishes". Messages and the soup are at my own house. I drive straight there, without choosing it a second time. What I pack or learn first is done at home, as before. `doorMap()` in `out-and-about.js`.
 - **In shul I tap myself.** Standing, sitting, bowing, covering my eyes, three steps and up on my toes were six word buttons. They are six small pictures of me, from behind, in my own clothes. The words are in my siddur, which lies open below, and I tap it to turn the page. "Carry on" is gone.
-- **Lost property is given back.** The owner comes to my door, or I go to theirs, and I put it in their hands. Before, it ended with a message. Only hands show, until Painter has done the owners.
+- **Lost property is given back.** The owner comes to my door, or I go to theirs, and I put it in their hands. Before, it ended with a message. It is seen from above, across the doorstep, and only hands show until Painter has done the owners.
 - Yom Kippur: I wash only my fingers in the morning (Peninei Halacha, Yamim Nora'im 9:3). Purim: each of the three brachot is heard, with Amen. Tisha B'Av: my shoes go back on. Tu Bishvat: the three children are in the garden. Kiddush Levanah: more men are there. Midday windows have a midday sky.
 
 **Not right yet:** at the door of lost property nobody has a face. On a phone 320 wide the map's slips are small, though the whole house can be tapped.
 
-**For Painter:** section 26, d) to n).
+- The new month is announced before it's blessed, as in Peninei Halacha, Zemanim 1:8. It was the other way round.
+
+**For Painter:** section 26, d) to o).
