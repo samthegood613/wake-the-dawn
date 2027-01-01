@@ -149,7 +149,7 @@ function drawEruv(o){return kept(()=>new Promise(res=>{const my=run,{W,H,N,E,hom
    if(!ids.length)return bad('There’s no line on the map yet.','',[]);
    if(!n){if(P.bad.length)return bad('Here the street is open, and there’s no pole for it. A gap of ten amot, about four and a half metres, spoils the whole line.','Peninei Halacha, Shabbat 29:2',P.bad.slice(0,1).map(c));
     const g={};ids.forEach(id=>id.split('-').forEach(i=>g[i]=(g[i]||0)+1));return bad('The line has to come back to where it began. Here it’s open.','Peninei Halacha, Shabbat 29:4',Object.keys(g).filter(i=>g[i]===1).map(i=>N[i]))}
-   if(!I.in(shul.x,shul.y))return bad('The shul is outside the line. Everyone is carrying to shul.','',[[shul.x,shul.y]]);
+   if(!I.in(shul.x,shul.y))return bad('The shul is outside the line, and that’s where we’re all going.','',[[shul.x,shul.y]]);
    if(!I.in(us.x,us.y))return bad('Our own home is outside the line, and the twins’ pram is in it.','',[[us.x,us.y]]);
    /* only what has the inside on one side of it and the outside on the other is the line */
    const keep=ids.filter(id=>{const[a,b,d,e]=lineEr8(id.split('-')),l=Math.hypot(d-a,e-b),x=(a+d)/2,y=(b+e)/2,u=(e-b)/l*24,v=-(d-a)/l*24;return I.in(x+u,y+v)!==I.in(x-u,y-v)});

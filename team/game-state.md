@@ -186,3 +186,7 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 - Shabbat day: I hang seven cards for the gabbai, Kohen and Levi first; I take the empty chair at the Rabbi's shiur; the third meal ends with bentshing and Retzei.
 - Rosh Hashanah: dinner at the shared table (`meal.js`, `MTAB.rosh`) with six friends and the simanim on it; Tashlich is at the sea, in its own painting.
 - `tests/check_sizes.py` now knows when a room is drawn wider than its picture (`w` in `RULER`), and skips what is marked `data-near`.
+
+## The eruv (1 January)
+`src/items/eruv.js`: the page on my shelf and the Rabbi's drasha on Shabbat (the same board, `BD.eruv`), and the map. `ERMAP` is the whole map in numbers, so Painter's map (20a) can take the place of the drawing in `mapEr8()`. `drawEruv()` gives back the stretches I drew. Seven poles, and up to three more from `gave('eruv')`.
+`src/items/eruv-days.js`: the walk to five places, the matzot, the Friday message, the pram, and a Friday with a wire down. `honour('eruv')` asks me to lift the matzot. `pullEr8()` is something I guide with a finger all the way, with a tap that does the same.

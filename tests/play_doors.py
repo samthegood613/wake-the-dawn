@@ -25,9 +25,9 @@ def run(b,who,W,H):
         pg.locator(sel).scroll_into_view_if_needed();pg.click(sel);pg.wait_for_timeout(1300);ok(not pg.is_visible('#title'),k+' does not open');ok(pg.inner_text('#cap')!='' or not pg.is_visible('#cap'),k+': an empty caption');menu();pg.wait_for_selector('[data-tb=day]')
     for k in ROWS:opens(f'[data-{k}]',k)
     # every part still opens on its own, from the page that is for us: index.html#parts
-    pg.evaluate("location.hash='#parts'");pg.click('[data-tb=day]');ok(pg.locator('[data-c1],[data-late]').count()==len(DAY)+4,'a part is missing')
+    pg.evaluate("location.hash='#parts'");pg.click('[data-tb=day]');ok(pg.locator('[data-c1],[data-late]').count()==len(DAY)+5,'a part is missing')
     for k in DAY:opens(f'[data-c1={k}]',k)
-    pg.evaluate("history.replaceState(null,'',location.pathname)");pg.click('[data-tb=day]');ok(pg.locator('#who .yr button').count()==12,'the parts stay on the page')
+    pg.evaluate("history.replaceState(null,'',location.pathname)");pg.click('[data-tb=day]');ok(pg.locator('#who .yr button').count()==13,'the parts stay on the page')
     ok(story()==s0,'practice wrote to the story: '+story());pg.click('[data-tb=year]');sh('year');ok(pg.locator('[data-y]').count()>=10,'the year');pg.click('[data-bk]');ok(not pg.query_selector('[data-go]'),'practice counts as beginning')
     # my own Monday, stopped half way; then the other person's story; then practice; and mine is still there
     pg.click(f'#who [data-w={who}]');pg.wait_for_selector('#panel .btn');pg.evaluate("w=>{const s=JSON.parse(localStorage.dawn_save5);s.f.modeh=1;s.t=402;localStorage.dawn_save5=JSON.stringify(s)}",who) if pg.evaluate("localStorage.dawn_save5&&localStorage.dawn_save5!=='null'") else pg.evaluate("w=>localStorage.setItem('dawn_save5',JSON.stringify({who:w,day:1,cup:false,f:{modeh:1},x:430,pose:'lie',log:{},help:[],got:[],L:.2,t:402}))",who)
