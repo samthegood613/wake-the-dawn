@@ -22,6 +22,21 @@ Which envelope comes first (6:5, 6:11): food comes before clothes, and clothes b
 | A tenth | The month works as it is. |
 | More, up to a fifth | The month doesn't add up until something goes. I choose what, by taking it out of the month. |
 
+### Savings (Sam's rule; the prices and the number of paydays are Editor's, for Sam to change)
+
+There are fifteen parts in a hundred that I can give or keep. What I don't give goes into the envelope marked "For later", and it stays there from month to month.
+
+| I give | I save | |
+|---|---|---|
+| Nothing | 3 shares | Three times quicker than at a tenth |
+| 5% | 2 shares | Twice as quick |
+| 10% | 1 share | |
+| 15% | Nothing | And nothing has to go |
+| 20% | One share short | Something has to go: coffee, or a thing from home |
+
+Prices in shares: phone 1, coffee machine 2, guitar 2, this year's model of the car 6. There are six paydays in the story, so at nothing the car comes on the second, and at a tenth it comes on the sixth. A payday after the first can be done in one tap: "The same as last month."
+I can buy whenever there's enough, whatever I give that month. Everybody can have nice things, and a tenth means waiting for them.
+
 ### Things to buy when I give less (the coffee machine is Sam's; the rest is Editor's, for Sam to change)
 
 Each thing I buy is seen every day afterwards, and brings one mitzvah or one question with it. None of them is better than what giving does, and nobody remarks on either.
