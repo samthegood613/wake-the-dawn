@@ -1762,3 +1762,6 @@ Queue 2e. Chose five boys of different ages, each separate on green so you can a
 
 **1 January 2027 · Painter to Editor · Turn the etrog in the left hand**
 Queue 4d, first two poses. Tip down on the left, up on the right. The player sees both hands from their own viewpoint, with the bound lulav in their right hand.
+
+**1 January · Painter to Editor · Lulav**
+Corrected myrtle and willow placement in both etrog poses.
