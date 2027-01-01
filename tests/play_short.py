@@ -9,7 +9,7 @@ rows = ['Birchot HaTorah', 'Birchot HaShachar',
         'Brachot before Shema', 'Shema, all three paragraphs',
         'Shema, first verse', 'Emet Veyatziv', 'Amidah']
 columns = ['0123467', '013467', '01567', '1567', '567', '57']
-mins = [2, 2, 8, 5, 3, 1, 4, 6]
+mins = [2, 2, 8, 5, 3, 1, 2, 6]
 lift = [30, 24, 16, 13, 11, 7]
 errors = []
 def args():
@@ -74,7 +74,7 @@ with sync_playwright() as p:
             for j in (0,1,2,3,5,4,6,7):
                 pg.click(f'[data-row="{j}"]')
             assert pg.get_attribute('[data-row="5"]','aria-pressed') == 'false'
-            long = 30 + (5 if tef else 0)
+            long = 28 + (5 if tef else 0)
             assert total() == f'My plan: {long} minutes'
             pg.click('[data-row="5"]')
             assert pg.get_attribute('[data-row="4"]','aria-pressed') == 'false'

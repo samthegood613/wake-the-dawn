@@ -1847,3 +1847,9 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 
 **Next:** Sam's answers from his page, Chol HaMoed with Yizkor and the longer Chanukah show, and the approved pictures of people.
 
+## 1 January, 08:53 SA time · Editor · Sam's later answers, Painter's pictures, and a plan for the Rabbi
+
+**Done:** one plumber in the shiur on lashon hara, and Noa hasn't asked me (the three cut cases are in `team/archive/`); Emet Veyatziv is 2 minutes; Eleh mo'adei Hashem before Kiddush on Yom Tov by day.
+**Painter:** the pictures in pull requests 359 to 371 are looked at. The eight with people are with Sam. Section 2b of the queue has one correction (tefillin on the weekday men) and a new arrangement of the friends at Kiddush.
+**The Rabbi:** Sam has reopened his design as a small project of its own. The plan is kept privately, because this repository is public. Nobody paints him until Sam brings Painter the brief himself.
+**Next:** five helpers are building the rest of Sam's answers.

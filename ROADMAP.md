@@ -95,6 +95,7 @@ Parked: matching the light to real times. Later places: Beit Midrash, butcher, J
 | Done | The night-before alarm for Esther and Tammuz; the kashrut checklist with my Rabbi; the music player in the Three Weeks; the morning after the wedding; the time calculator | Editor and helpers |
 | Now | The mikveh; supper at Kim's; the work meeting; finished-chapter ticks; the mitzvah categories on one table; a home chapter for each message; looking round the shul; Erev Shabbat shown being done | Helpers |
 | Done | The chapter page in ten units | In `next` |
+| Next | The Rabbi's character, designed once and properly: the head, the body, the turnaround, faces and hands, then poses | Sam's mini project. The plan and his photographs are kept privately, outside this repository. No new scenes with him until it's done |
 | Next | The UOS mark in the supermarket; shopping into Friday; lashon hara as a learning slot; the sweep against `team/voice.md` | Sam's yes is in `team/decisions.md` |
 | 1 January | Shaatnez when Daniel buys his suit, and the honeymoon with Tefillat HaDerech and the cottage kitchen | Done, in `next`. The pictures are drawn until Painter reaches them |
 | Done | Zimun at Shabbat lunch; the twins and the family car | In `next` |

@@ -13,8 +13,8 @@ const lateReasons = [
 ];
 // Section 6.8, printed page 175. Rows are in reading order.
 // Each string lists the marked columns, numbered from the left.
-// The number after it is the row's minutes: Sam's own times. Emet Veyatziv is the one
-// he left open; 4 is the number that keeps all six columns inside the chart's bands.
+// The number after it is the row's minutes: Sam's own times, 1 January 2027.
+// With them the second, third and fourth columns come out a little under the chart's bands.
 const lateRows = [
   ['Birchot HaTorah','123',2],
   ['Birchot HaShachar','1234',2],
@@ -22,7 +22,7 @@ const lateRows = [
   ['Brachot before Shema','12',5],
   ['Shema, all three paragraphs','12',3],
   ['Shema, first verse','3456',1],
-  ['Emet Veyatziv','12345',4],
+  ['Emet Veyatziv','12345',2],
   ['Amidah','123456',6]
 ];
 // The chart has no tefillin row. The five minutes are Sam's ruling.

@@ -685,3 +685,20 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - Kiddush on Yom Tov by day: "Do veshamru instead". Asked again, because Veshamru is the passage for Shabbat. Not built.
 - Shabbat lunch: "I always get or give an invitation but I can eat alone if I want."
 - Matzah is eidut in the mitzvah table: "It's right". Where Shmitta goes: "I'll take a look".
+
+## Answers on the page · 1 January 2027, later
+- The verse before Kiddush on Yom Tov by day: "Eleh mo'adei Hashem".
+- Emet Veyatziv: "2" minutes.
+- The plumber in the shiur on lashon hara: "You're giving it different scenarios, keep it to one scenario in the game."
+- Leah at the wedding, in place of "I nearly didn't come": "She tells us something that she noticed happened during the wedding and really found beautiful, like the walking 7 times or covering face or comments on a different customs. It's done with warmth".
+
+## The friends at Kiddush, and the Rabbi · 1 January 2027
+- The painting of the friends at Kiddush: "This is a little guys and dolls or jets vs whoever in West Side story. I'm seeing all of that flirting of young 20s here. It's not even wrong sociologically speaking just not what we're going for here. Beautiful picture though".
+- The Rabbi: "we need a new chance to come up with a proper character design for the Rabbi that hits the 3 points we mentioned. At the moment we're cobbling together a few different images and trying to fit them in everywhere, but if we had a clear and consistent character design that we could build from, scale etc, that would be much better. It can even be something that we can keep for me to use in future times that I'm using my likeness as animation. So let's plan that as a proper mini project". This reopens the design closed on 31 December. The three points: the game's style, recognisably him, good proportions.
+
+## Painter's new pictures · 1 January 2027
+- The two tables in the sukkah: "Yes, use it", both.
+- The Amidah on Shabbat, standing: "The tallitot are wrong with the triangles at the back. It's a rectangle at the back. Also bima is at the back needs to be in front. Also you have two women at the back standing on the pews. Also let's have the aseret hadibrot over the Aron Kodesh". The weekday, "Same issues as previously". Rosh Hashanah, "As per first ones".
+- The Amidah on Yom Tov: "In addition to the above, we have like 1 million women in hats and none in scarves, change a few".
+- Friday night: "Beautiful but you need to replace the bookshelf and show stars outside".
+- The third meal: "Good design but every table is the same. Make more diversity in people's clothes and even mixture of people, one is a family table with mom and dad and kids and friends so it's not men only".
