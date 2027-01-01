@@ -25,9 +25,7 @@ The chapter was rebuilt so that I do it and don’t read it. These lines stood i
 - My leather shoes are off. What do I put on?
 - My smart leather pair
 - Canvas sneakers
-- Rubber sandals
 - Canvas sneakers. No leather in them.
-- Rubber sandals. No leather in them.
 - The leather pair can stay by the wall until tomorrow night.
 - Walking to shul
 - Reading Eichah

@@ -4,11 +4,16 @@ The chapter was rebuilt so that I do it and don’t read it. These lines stood i
 
 
 ## SUKKOT, part one: building the sukkah, choosing an etrog, the first night, and the lulav in shul
+- Under the washing line
 - Sukkot is five days after Yom Kippur. I’m going to build a sukkah in my back yard, and eat in it for the festival.
 - Look at the yard
+- Where shall I build it?
 - I tap a place in the yard.
+- Not under the tree. A sukkah has to be under the open sky, and here the branches would be over my head.
+- Not under the roof’s edge. A sukkah has to be under the open sky, and here the house is over it.
 - Try somewhere else
 - The wall next door shades this corner. That’s fine. It stands beside the sukkah, and nothing is over it.
+- A washing line overhead is fine. The sky is still open above me.
 - Open lawn, with nothing but sky above it. That’s good.
 - The boards for the walls are on one side, and a pile of branches for the roof on the other.
 - What do I put up first?
@@ -18,6 +23,7 @@ The chapter was rebuilt so that I do it and don’t read it. These lines stood i
 - How many walls?
 - Two walls aren’t enough. I need at least two, and a little of a third.
 - What are the walls made of?
+- Each one stands at least about 80 cm high, and starts close to the ground.
 - A loose bedsheet
 - The wind takes the sheet, and it flaps about. A wall has to stand in a normal wind.
 - Canvas is light. How do I fasten it?
@@ -25,6 +31,8 @@ The chapter was rebuilt so that I do it and don’t read it. These lines stood i
 - Tie it top and bottom
 - Up it goes, and the bottom swings out in the wind. Cloth has to be fastened well.
 - Go to the pile
+- The vine on the wall
+- An old wooden door
 - Not the plastic sheet. Plastic didn’t grow from the ground, and sechach has to.
 - Not the iron sheet. Metal never grew, and sechach has to have grown from the ground.
 - Not the vine. It’s still growing. Sechach has to be cut off from the ground.
@@ -32,6 +40,9 @@ The chapter was rebuilt so that I do it and don’t read it. These lines stood i
 - Not the cardboard. It’s been made into something else, like paper, and it can’t be sechach.
 - What goes on the roof? I choose from what’s lying about.
 - There has to be something on top. What grew from the ground, and has been cut?
+- More sun than shade.
+- More shade than sun.
+- Hardly any light gets through.
 - One at a time. How much is enough?
 - Still more sun than shade. It isn’t a sukkah yet.
 - Leave it, and ask my Rabbi
@@ -41,7 +52,20 @@ The chapter was rebuilt so that I do it and don’t read it. These lines stood i
 - I hang it all close under the roof, and step back to look.
 - I leave it plain.
 - Decorations hang within about 30 cm of the sechach.
+- It stands beside the neighbours’ wall. Shade from the side is fine.
+- Open lawn, open sky. Good.
+- Two walls and a little of a third is enough. Four with a door would be better still.
+- Three walls, good.
+- Four walls and a door. That’s the nicest way.
+- The wooden walls will stand up to the wind.
+- Canvas tied top and bottom. It won’t flap.
+- But that roof is very thick. If rain can’t get through, some say it isn’t valid. Take some off before tonight.
+- The roof is good and shady. Look up tonight, and see that a star or two shows.
+- The roof is right: more shade than sun, and you’ll still see the stars.
+- My sukkah. Does it look all right to you?
+- The Rabbi says it’s too thick.
 - It’s still very thick. A few more off.
+- That’s it. More shade than sun, and room for the rain. It’s a kosher sukkah.
 - At the Judaica shop, the etrogim are laid out on the counter. Noa has come to look with me.
 - At the Judaica shop, the etrogim are laid out on the counter. I need one for myself.
 - Women aren’t obliged to take the four species, and I’m not buying a set. I want to learn to choose.
@@ -50,6 +74,7 @@ The chapter was rebuilt so that I do it and don’t read it. These lines stood i
 - “Pick them up. Take your time,” says the lady at the counter.
 - I tap an etrog to look at it closely.
 - “I’d choose this one”
+- We leave it on the counter for somebody else.
 - She wraps it up, and lays the lulav beside it.
 - Go out to the sukkah
 - The stars show through the roof.
@@ -62,6 +87,11 @@ The chapter was rebuilt so that I do it and don’t read it. These lines stood i
 - It goes with the eating. Ashkenazim say Leishev when eating, after the food’s bracha.
 - On the first night, how much bread do I have in the sukkah?
 - At least an olive’s size
+- “Help yourself.”
+- “Just one bite, then.”
+- “Leave that one. There are apples inside.”
+- Decorations aren’t eaten during the festival. It stays on its string.
+- Not even a bite. What’s hung to decorate isn’t eaten during the festival.
 - The first morning of Sukkot. All round me people are holding a lulav and an etrog.
 - The woman beside me holds out her set. “It’s yours,” she says, “on condition that you give it back to me.”
 - Women aren’t obliged. Ashkenazi women who take it say the bracha.
@@ -86,3 +116,5 @@ The chapter was rebuilt so that I do it and don’t read it. These lines stood i
 - Then Hallel, sung in full every day of Sukkot. We wave again at “Hodu” and at “Ana Hashem hoshia na”.
 - Then Hallel, sung in full every day of Sukkot. All the lulavim move together at “Hodu”.
 - I give her set back. “Thank you,” I say.
+- In shul I borrowed a set, and gave it back.
+- In shul I waved my lulav.

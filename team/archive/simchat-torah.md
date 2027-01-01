@@ -92,6 +92,7 @@ The chapter was rebuilt so that I do it and don’t read it. These lines stood i
 - Reach out and touch it
 - Clap as it goes by
 - Tali watches me, and then she does the same.
+- A man holds his scroll close to the screen.
 - Tali tugs my sleeve. “I can’t see!”
 - Make room for her at the front
 - She waves her flag over everyone’s heads.
@@ -118,6 +119,7 @@ The chapter was rebuilt so that I do it and don’t read it. These lines stood i
 - Let the tallit down
 - All the small children go up together, under a tallit.
 - This is Kol Hane’arim.
+- One little boy finds me through the screen, and waves.
 - Hold Tali’s flag up for him
 - Then all the children shout “Amen!”
 - I answered “Hoshana!” from the women’s section.

@@ -407,7 +407,7 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
  {/* Hallel: we wave at Hodu, and at Ana Hashem hoshia na, and not at hatzlicha na (5:5) */
   const L=[['hodu','הוֹדוּ לַה׳ כִּי טוֹב','Hodu laHashem ki tov','Thank Hashem, for He is good'],['hosh','אָנָּא ה׳ הוֹשִׁיעָה נָּא','Ana Hashem hoshia na','Please, Hashem, save us'],['hatz','אָנָּא ה׳ הַצְלִיחָה נָּא','Ana Hashem hatzlicha na','Please, Hashem, help us succeed']],got=[];
   /* the whole shul stands for Hallel. Sam, 1 January 2027: "Almost all the men and around 10% of the women" have a lulav and etrog */
-  const hal=(lit=[])=>boxed(1024,1966,SLL()+`<g transform="translate(${W?68:452} 1545) scale(.72)">${pageS(0,L.map(l=>[...l,lit.includes(l[0]),!lit.includes(l[0])]),'Hallel')}</g>`,[W?0:384,870,640,1060],1),
+  const hal=(lit=[])=>boxed(1024,1966,SLL()+`<g transform="translate(${W?96:480} 1490) scale(.64)">${pageS(0,L.map(l=>[...l,lit.includes(l[0]),!lit.includes(l[0])]),'Hallel')}</g>`,[W?0:384,1075,640,780],1),
    wave=async()=>{const e=$('#shul #lul5');for(let i=0;i<3&&e&&!rewinding();i++){e.setAttribute('transform','translate(7 -16)');await wait(190);if(gone())return;e.removeAttribute('transform');await wait(150);if(gone())return}};
   await next(590,()=>hal());if(gone())return;
   let c='We sing all of Hallel, every day of Sukkot. The lulavim move at two of these lines.',s='Which two?';

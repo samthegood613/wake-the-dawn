@@ -125,7 +125,7 @@ function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kis
  /* ======== 1. Hoshanot, on one of the middle days ========
     Someone who has no lulav doesn't circle, and is asked to stand at the bimah and hold the Torah. The ark stays open. We go to the right (Sukkot 5:10).
     Tefillin on the middle days are in chol-hamoed.js. They come off before Hallel, so nobody has them on for Hoshanot (Sam, 1 January) */
- if(!W){await next(545,()=>boxed(1000,1000,floor5()+manS('m_stand',330,800,186)+manS('ez2',455,800,186),[150,180,700,760]));if(gone())return;
+ if(!W){await next(545,()=>boxed(1000,1000,floor5()+manS('m_stand',330,800,186)+manS('ez2',455,800,186),[190,570,400,270]));if(gone())return;
   await until('simt','One of the middle days of Sukkot, and we’ve said Hallel. Ezra has come without a lulav. “Shall I walk round with you?”','',[['join','“Come, walk beside me.”'],['hold','“We walk with a lulav. Would you hold the Torah for us?”']],'hold',{join:'Those who hold the four species walk round. Somebody without a lulav is asked to hold the Torah at the bimah.'});if(gone())return;
   {const st={ark:0,sef:0,lul:0,etr:0};
    await byHand({W:1000,H:1000,box:[150,40,700,930],say:'Ezra goes up to the bimah. I open the ark.',back:()=>floor5(0,st.ark)+(st.ark?ARK5.filter(a=>a[0]!=='r').map(a=>inArk(...a)).join(''):'')+manS('ez2',498,496,172)+(st.sef?seferS(498,436,98):'')+bim5(),
@@ -133,7 +133,7 @@ function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kis
     things:()=>[!st.ark&&{k:'ark',x:440,y:45,w:120,h:170,name:'The ark',tap:ui=>{st.ark=1;A.cloth();ui.say('I take out one scroll, and bring it to Ezra.');ui.draw()}},
      st.ark&&!st.sef&&{k:'sef',x:430,y:100,w:80,h:112,art:inArk(...ARK5[0]),name:'The Torah scroll'},
      st.sef&&!st.lul&&{k:'lul',x:384,y:800,w:110,h:126,art:`<ellipse cx="436" cy="905" rx="46" ry="6" fill="#3a2417" opacity=".3"/><g transform="translate(420 904) rotate(12)">${pic('lv_b',-20,-118,40,118)}</g>`,name:'My lulav'},
-     st.sef&&!st.etr&&{k:'etr',x:516,y:838,w:90,h:84,art:`<ellipse cx="560" cy="904" rx="22" ry="5" fill="#3a2417" opacity=".3"/>${pic('et_fine',542,842,36,63)}`,name:'My etrog'},
+     st.sef&&!st.etr&&{k:'etr',x:508,y:824,w:112,h:104,art:`<ellipse cx="560" cy="904" rx="22" ry="5" fill="#3a2417" opacity=".3"/>${pic('et_fine',542,842,36,63)}`,name:'My etrog'},
      st.sef&&{k:'me',x:270,y:620,w:120,h:180,art:manS('m_stand',330,800,186),name:'Me',still:1,dot:0,tap:()=>{}}],
     places:k=>k==='sef'?{ez:[410,310,180,180,'Ezra, at the bimah']}:k==='lul'||k==='etr'?{hand:[250,600,160,210,'My hands']}:{},
     drop:(k,p,ui)=>{if(k==='sef'){st.sef=1;A.cloth();ui.say('Ezra holds it. My lulav and etrog are on the pew.','The lulav goes in my right hand, and the etrog in my left.');return 1}st[k]=1;A.cloth();if(st.lul&&st.etr){A.good(2);ui.done('held')}return 1}})}if(gone())return;
@@ -222,7 +222,7 @@ function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kis
  {const st={open:0},out={},MEN=W?{a:['fm0',392,'A man by the steps'],b:['fm3',500,'A man by the steps'],c:['fm2',608,'A man by the steps']}:{a:['fm1',395,'An older man by the steps'],b:['ez2',500,'Ezra'],c:[meB(),640,'Me']},free=()=>Object.keys(MEN).filter(k=>!Object.values(out).includes(k));
   const man=k=>{const[n,x]=MEN[k],c=Object.keys(out).find(z=>out[z]===k),y=k==='c'&&!W?486:412,H=k==='c'&&!W?192:172;return manS(n,x,y,H)+(c?k==='c'&&!W?seferS(x+34,y-66,120,c,8):seferS(x-16,y-58,108,c,-8):'')};
   await byHand({W:1000,H:1000,box:W?[340,60,320,400]:[335,60,395,440],say:'The shul is full. Tonight every scroll comes out.',sub:'I open the ark.',back:()=>floor5(1,st.open)+Object.keys(MEN).map(man).join(''),
-   things:()=>st.open?ARK5.filter(a=>!out[a[0]]).map(([c,x])=>({k:c,x:x-20,y:100,w:39,h:116,art:inArk(c,x),name:{r:'The red scroll',b:'The blue scroll',g:'The green scroll'}[c]})):[{k:'ark',x:440,y:45,w:120,h:170,name:'The ark',tap:ui=>{st.open=1;A.cloth();ui.say('There are three.',W?'I watch each one go into somebody’s arms.':'I hand them out, and one is for me.');ui.draw()}}],
+   things:()=>st.open?ARK5.filter(a=>!out[a[0]]).map(([c,x])=>({k:c,x:x-23,y:96,w:45,h:124,art:inArk(c,x),name:{r:'The red scroll',b:'The blue scroll',g:'The green scroll'}[c]})):[{k:'ark',x:440,y:45,w:120,h:170,name:'The ark',tap:ui=>{st.open=1;A.cloth();ui.say('There are three.',W?'I watch each one go into somebody’s arms.':'I hand them out, and one is for me.');ui.draw()}}],
    places:k=>{const f=free();if(W)return{[f[0]]:[MEN[f[0]][1]-54,235,108,185,MEN[f[0]][2]]};const P={};f.forEach(z=>{if(z!=='c')P[z]=[MEN[z][1]-54,235,108,185,MEN[z][2]];else{P.cR=[650,300,110,130,'My right shoulder'];P.cL=[556,300,76,130,'My left shoulder']}});return P},
    drop:(k,p,ui)=>{if(p==='cL'){oops(ui,'A Torah rests on the right shoulder.','I hold it upright, with both arms round it.');return 0}out[k]=p==='cR'?'c':p;A.tone(392+Object.keys(out).length*130,.7,.07,0,'triangle');const n=Object.keys(out).length;ui.say(p==='cR'?'Upright, against my right shoulder, with both arms round it.':['','One is out, and everybody stands.','Somebody starts to sing.',''][n]);if(n===3){o.col=Object.keys(out).find(z=>out[z]==='c');A.good(4);ui.wait(1500).then(()=>ui.done(o.col||'r'))}return 1}}).then(v=>o.col=v);if(gone())return}
 
