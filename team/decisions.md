@@ -753,3 +753,4 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
   - Rachel's prayer at the candles: "Change it. Look it up וזכני לגדל".
   - Their first Friday night: "Make Friday the big meal".
 - On the flame: "Rav Moshe also speaks about the two ways to do the candles with the fingers". (Igrot Moshe, Orach Chaim 5:9:9. Not read by Editor.)
+- Havdalah by itself: "send me just the Havdalah scene as a playable", so that the cantor can see how it came out. (The address ends in #havdalah.)
