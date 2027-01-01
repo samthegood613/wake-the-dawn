@@ -7,7 +7,7 @@
    The night of Selichot: the middle of the night in Cape Town in September is about a quarter to one, by the sun. That time is worked out, and not from the book.
    Sam, 31 December: kapparot is a chicken or money, as I choose. Left out: going back again and again to a Torah teacher (5:5) */
 YEAR.elul={n:'Elul',s:'The shofar, asking forgiveness and Selichot',b:'Peninei Halacha',src:'Days of Awe 2 and 5',c:'#5a4a7c',own:1,p:[],go:()=>elulMonth()};
-YEAR.ten={n:'The Ten Days',s:'The holy King in the Amidah, and kapparot',b:'Peninei Halacha',src:'Days of Awe 5',c:'#6b4a3a',own:1,p:[],go:()=>elulMonth(1)};
+YEAR.ten={n:'The Ten Days',s:'A fast, the holy King, and kapparot',b:'Peninei Halacha',src:'Days of Awe 5',c:'#6b4a3a',own:1,p:[],go:()=>elulMonth(1)};
 MONTHS.push(['Elul','',['elul']]);
 {const m=MONTHS.find(q=>q[0]==='Tishrei')[2];m.splice(m.indexOf('rosh')+1,0,'ten')}
 THUMB.ten=()=>`<svg viewBox="0 0 400 330" preserveAspectRatio="xMidYMid slice"><rect x="-200" y="-200" width="900" height="900" fill="#8a5c34"/>${pic('sid_open',10,60,380,225)}${el_he(290,165,'הַמֶּלֶךְ',44)}</svg>`;
@@ -227,6 +227,9 @@ function elulMonth(ten){const my=++run,gone=()=>my!==run;(async()=>{const o={ask
   got.length===2?`I asked ${got.join(' and ')} to forgive me.`:got.length?`I asked ${got[0]}. ${miss[0]} is still waiting.`:`${miss.join(' and ')} haven’t heard from me.`,
   'My mezuzot are checked. I said Selichot.'],'Live this month again',()=>openYear(S.who,'elul'));return}
 
+ /* ======== 0. The day after Rosh Hashanah: the Fast of Gedaliah (minor-fasts.js) ======== */
+ await mfGedaliah(gone,'elul');if(gone())return;
+
  /* ======== 1. The Ten Days: the Amidah's words (5:2). Ashkenazim do not repeat for the other changes ======== */
  {const TL={mel:['הַמֶּלֶךְ','HaMelech'],kel:['הָאֵל','HaEl']},tile=(k,x,y)=>`<rect x="${x-120}" y="${y-100}" width="240" height="96" rx="8" fill="#ffeeb0" ${L}/>${HE(x,y-50,TL[k][0],44)}${tw_words(x,y-18,TL[k][1],24,'#6a5540',500)}`,
    line=(gap,c='')=>HE(578,310,'בָּרוּךְ אַתָּה ה׳',40)+(gap?`<rect x="458" y="342" width="240" height="96" rx="8" fill="#fff8e0" stroke="#8a7a68" stroke-width="4" stroke-dasharray="12 9"/>`:'')+HE(578,500,'הַקָּדוֹשׁ',44)+tw_words(214,330,'The third bracha',28,'#6a5540')+tw_words(214,372,'of the Amidah',28,'#6a5540')+c;let put1=0;
@@ -257,4 +260,4 @@ function elulMonth(ten){const my=++run,gone=()=>my!==run;(async()=>{const o={ask
     st.v=o.kap=k;A.cloth();k==='chick'?ui.say('“Let this be my exchange, let this be my substitute, let this be my atonement.”','Then it is slaughtered, and its meat goes to people who need a proper meal before the fast and after it.'):ui.say('“Let this be my exchange, let this be my substitute, let this be my atonement.”','I give it to tzedakah.');return true},
    bar:()=>st.v==='chick'||st.given?['Towards Yom Kippur',ui=>ui.done(1)]:null});if(gone())return}
 
- yearEnd('After the Ten Days',['I said “HaMelech HaKadosh”.',o.caught?'I put a mistake right straight away.':'I went back to the beginning once.',o.kap==='chick'?'I did kapparot with a chicken.':'I gave money for kapparot.'],'Live these days again',()=>openYear(S.who,'ten'))})()}
+ yearEnd('After the Ten Days',['I fasted, and said “HaMelech HaKadosh”.',o.caught?'I put a mistake right straight away.':'I went back to the beginning once.',o.kap==='chick'?'I did kapparot with a chicken.':'I gave money for kapparot.'],'Live these days again',()=>openYear(S.who,'ten'))})()}

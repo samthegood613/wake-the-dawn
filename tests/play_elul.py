@@ -1,5 +1,6 @@
 import sys,os
 from playwright.sync_api import sync_playwright
+from taps import make
 # plays Elul by hand: the mistakes first, then what's right. python3 tests/play_elul.py m,390,780 w,320,568
 # A real finger taps and drags (touch events). Daniel follows the shofar, goes to Ezra first and comes back to him, and is too slow with HaMelech HaKadosh.
 # Rachel goes to work before the shofar, and leaves Noa until after Selichot. Then the Ten Days. With `box` at the end, the money for kapparot goes straight into the box. Prints ERRORS [] if all is well
@@ -126,6 +127,20 @@ def play(b,who,W,H,E,box):
     if not(len(lines)==3 and all(len(x)<=45 for x in lines)):E.append(f'lines {lines}')
     # the Ten Days, a chapter of their own
     pg.evaluate(f"openYear('{who}','ten')")
+    # the Fast of Gedaliah. One sleeps, and the other gets up before daybreak
+    has('Rosh Hashanah is over');sh('gedaliah_night');go('Get ready')
+    if who=='m':go('sleep until');go('Sleep');has('05:04');has('while I was asleep');sh('slept');go('Get up')
+    else:
+        go('wake early');go('Set the alarm');has('too late')
+        for i in range(9):go('Earlier')
+        go('Set the alarm');has('04:45');go('Put them');go('Sleep');has('My alarm wakes me');go('Water and a rusk');go('Morning')
+    at('tem');sh('ged0');tap('tem');has('Babylon');tap('vine');has('governor');tap('note');has('warned');sh('ged_note');tap('table');has('Mitzpah');sh('ged_table');go('Start')
+    at('mug');sh('coffee');tap('cal');has('another day instead');drag('mug','me');has('any more');drag('mug','sink');has('go on fasting');sh('poured');go('Carry on')
+    at('glass');sh('sunset');tap('glass');has('Not yet')
+    for i in range(3):tap('star');pg.wait_for_timeout(300)
+    has('fast is over');sh('stars');tap('glass');T=make(pg,E,sh);T.say('Shehakol');has('');at('rusk');sh('drunk')
+    if who=='m':tap('rusk');T.say('Mezonot')
+    else:go('In to supper')
     # 7 the Ten Days
     at('mel');sh('king');drag('kel',(578,400));has('rest of the year');drag('mel',(578,400));sh('king_in');go('Daven');at('mel');sh('quickly')
     if who=='w':tap('mel');has('straight away');sh('caught');go('Finish')
