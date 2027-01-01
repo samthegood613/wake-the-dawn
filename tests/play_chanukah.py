@@ -36,7 +36,7 @@ def run(b,who,W,H,N,E):
         says('need 8',True)
         for i in(1,3,4,5,6,7,8):tap(f'c{i}')
     else:
-        says(f'need {N}',True);tap('c4');tap('c3');tap('match');says('no gaps',True);tap('c4');tap('c1')
+        says(f'need {N}',True);tap('c4');N>2 and tap('c3');tap('match');says('no gaps',True);tap('c4');tap('c1')
     tap('match');says('still light',True);sh('dusk');tap('sky');says('stars are out');sh('stars');tap('match')
     says('light first');tap(f'c{N}');says('shamash comes first',True);sh('match');tap('c0');says('may use its light');tap('c1');says('brachot first',True);sh('shamash');tap('sid')
     # the brachot for tonight
