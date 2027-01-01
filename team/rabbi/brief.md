@@ -57,5 +57,5 @@ In order, each in the outfit named, full length on green: standing and teaching 
 
 ## Sam's answers
 - **The six heads:** number 5, with the beard as in the sketch. "Now we're talking" to the smile, then "a rounder beard rather than square, just neat".
-- **Stage 1:** painted on 1 January. Waiting for Sam's answer. Editor suggests: the cheeks and the beard slightly narrower, as in `photo-front-close.jpg`, and the orange of the moustache run into the brown and silver round it instead of sitting as one patch. Don't wait for him: paint that version as well, `stage-1-head-b.png`, so he can choose between the two.
+- **Stage 1:** painted on 1 January. Sam: "Show me with the changes before I approve". **So paint `stage-1-head-b.png` first, before anything else.** The changes: the cheeks and the beard slightly narrower, as in `photo-front-close.jpg`, and the orange of the moustache run into the brown and silver round it instead of sitting as one patch. Change nothing else in the head. Editor shows it to Sam.
 - **Stage 2:** painted on 1 January. Sam: "Both Daniel and I look a little stretched vertically". Then, shown the heights side by side: "Yes to 6 3/4. I tuck my Tzitzit in". Paint it again with those proportions and no tzitzit showing. Everything else about it stays: the clothes, the face, the watch and the ring.
