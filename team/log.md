@@ -1946,3 +1946,15 @@ From Peninei Halacha: an electric hot plate (Shabbat 10:16), and hearing the bra
 For Sam: may Rachel ask for weekday things, such as work, once she has lit?
 For Painter: section 16 of the queue.
 Not done: Daniel's own request at the candles is still chosen from text buttons.
+
+## 1 January, 13:46 SA time · Editor · The order of the tefillin on the hand, and Painter's new pictures
+Done: Sam sent a film of the Ashkenazi custom, and the hand now follows it: in from the wrist, twice round the middle finger, once round the middle and ring fingers together, back across the knuckles, and the rest round the palm. Each finger turn has one line from Hoshea (Sam: "Yes, one with each loop"). The finished hand looks the same as in the picture he approved. The first time, Ezra stands beside Daniel. `play_tefillin.py` prints `ERRORS []` at both widths, and `OFF 0`.
+Done: Painter's pull requests 400, 401 and 402 are checked and in: the dancers with three Sifrei Torah, the children under the tallit, the women dancing, the night of Tisha B'Av, the shop, and the yard from the front and from above.
+For Painter: the Rabbi's stage 2 again, shorter for his head (`team/rabbi/proportions.jpg`), and the Tu Bishvat fruit in section 17 of the queue.
+For Sam: does the new head look like him?
+Next: his notes on Tu Bishvat, and "Our Dad Got Free Parking" for the order of the fruit.
+
+## 1 January, 13:59 SA time · Editor · Painter's Pesach pictures, and Sukkot in shul
+Done: pull requests 402 to 405 are checked and in: seventeen pictures for the week before Pesach, the Yom Tov kitchen, Tisha B'Av and Sukkot. The helpers rebuilding those chapters have been told.
+Done: the test link has the tefillin in the order of the film.
+Next: the Three Weeks and Elul are rebuilt (about 70% taps on things) and are having their last fixes.
