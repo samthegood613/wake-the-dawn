@@ -1974,3 +1974,10 @@ Mended: a place that a picture draws again when it's fitted to the screen can st
 Settled from Peninei Halacha: Shehecheyanu on Yom Kippur, at the candles or after Kol Nidrei (Yamim Nora'im 7:9 and 7:10).
 Not asked for: The Ten Days as a short chapter of its own; cheesecake carried in a basket; chametz burnt in a garden; shopping moved to Before Shabbat.
 Next: the twins and the wedding presents; then the Ashkenazi seder on the second night, played in full, and the shelf of games for Shabbat afternoon.
+
+## 1 January, 15:27 SA time · Editor · The twins' brit, the wedding presents, and our first Shabbat
+Done: I choose the sandek from five men, and the meal after the brit is in the hall. Sixteen wedding presents are sorted onto three towels and toivelled, each in its own way. At the sheva brachot the two cups are mixed. On our first Shabbat the big meal is on Friday night, with the Rabbi and six men, and Rachel says Vezakeni legadel in the wording Sam approved.
+Mended: my siddur, the matches and the tissues on Friday follow the ruler.
+For Sam, on his page: the zimun after a brit, and whether the electric kettle has a bracha.
+For Painter: section 19, l to q.
+Next: the Ashkenazi seder on the second night, which a helper is building; games for Shabbat afternoon, once Peninei Halacha has been read for them.

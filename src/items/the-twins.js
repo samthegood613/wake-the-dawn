@@ -100,4 +100,4 @@ function theTwins(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==
  await okay('Tomorrow we fetch the twins in it.','','Go inside');if(gone())return;
  if(!await twinsHome8(gone,next,wall,car)||gone())return;
  if(!await twinsNamed(gone,next,us)||gone())return;
- yearEnd('The twins, and a bigger car',['We said Hatov Vehametiv for the twins, one bracha for the pair.',`We said ${SAY[CAR8.b].n} for ${CARS8[car].n.replace('The','the')} too.`,`${GIRL8[1]} got her name in shul, and ${BOY8[1]} at his brit.`],'Meet the twins again',()=>openYear(S.who,'twins'))})()}
+ yearEnd('The twins',['We said Hatov Vehametiv for the twins, one bracha for the pair.',`We said ${SAY[CAR8.b].n} for ${CARS8[car].n.replace('The','the')} too.`,`${GIRL8[1]} got her name in shul, and ${BOY8[1]} at his brit. ${S8.sn[0].toUpperCase()+S8.sn.slice(1)} was the sandek.`],'Meet the twins again',()=>openYear(S.who,'twins'))})()}

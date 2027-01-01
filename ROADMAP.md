@@ -31,7 +31,7 @@ The audit and its order are in `team/play-not-read.md`. State in the afternoon o
 | The Three Weeks, Elul, the week before Pesach, the seder, Yom Tov in the kitchen, Yom Kippur, Sukkot, Hoshanot and Simchat Torah, Chol Hamoed, Chanukah, Tu Bishvat, Purim, Tisha B’Av, the wedding, the morning after, tea at Noa’s, the work meeting and lunch, the supermarket and my own shopping, the dvar Torah, the shiurim, the bookshelf | Done, in `next` |
 | Shabbat day and Rosh Hashanah by hand | Done, in `next`. A second round is being built: Rosh Hashanah dinner with friends, people at the Rabbi’s shiur, Tashlich at the sea |
 | A true size for every room | Done, in `next`: `src/items/sizes.js` |
-| The wedding presents at the mikveh, the sandek, the big Friday night of sheva brachot | Being built |
+| The wedding presents at the mikveh, the sandek, the big Friday night of sheva brachot | Done. Pictures: queue 19, l to q |
 | Badges, and the board in the passage | After the chapters. Painter paints the pins |
 | The read-through against `team/voice.md`, the regrouped chapter list, a smaller download | Last, before Sam plays |
 

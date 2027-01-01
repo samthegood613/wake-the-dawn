@@ -93,32 +93,52 @@ def names(pg,who,W,ok,sh,tap,red,no,go,till,pages,cap,pan,T):
     till('Monday evening');sh('monday')
     if m:pg.click('#panel [data-v=ch]');pg.wait_for_selector('#panel .nm8');ok(pg.inner_text('#panel [data-ch]')==B,'his name is not on the button');pg.click('#panel [data-ch]');till('nine tomorrow')
     ok(B in pg.inner_text('#cap'),cap());pg.click('#panel [data-v=ok]')
-    till('Ten men have come');sh('brit_all');go('nine o’clock')
-    if m:pg.wait_for_selector('#panel [data-v]');sh('kvatter');go('My mother takes')
-    else:till('the kvatters');sh('kvatter');tap('mum')
+    SD=SAND.get((who,W),'norm' if m else 'rb');NM={'dadd':'My dad' if m else 'Daniel’s dad','dadr':'Rachel’s dad' if m else 'My dad','bow':'Grandpa','rb':'The Rabbi','norm':'Uncle Norman'};sn=NM[SD];lo=sn.replace('My ','my ').replace('The ','the ')
+    till('Who do I ask to be the sandek');sh('choose');tap(SD);ok(sn in cap(),'the sandek answers: '+cap());sh('asked');go(sn)
+    till('Ten men have come');ok(f'Only {lo} sits' in cap(),cap());sh('brit_all');go('Nine o’clock')
+    if m:pg.wait_for_selector('#panel [data-v]');sh('kvatter');go('takes our son')
+    else:till('the kvatters');sh('kvatter');DM='mumr' if SD=='dadd' else 'mumd';tap(DM)
+    DM='mumr' if SD=='dadd' else 'mumd';DD='dadr' if SD=='dadd' else 'dadd';HO='norm' if SD=='bow' else 'bow'
     till('who brings him in');sh('father');go('She gives him to')
-    if m:till('I take him');sh('take');no('ez','First I take');tap('dad');till('Ezra will put');sh('mine');no('rab','First comes the chair');tap('ez')
+    if m:till('I take him');sh('take');no('ezra','First I take');tap(DD);till('Ezra will put');sh('mine');no('sand','First comes the chair');tap('ezra')
     else:till('He gives him to Daniel');sh('daniel');go('gives him to Ezra')
     pg.wait_for_selector('#panel [data-am]');amen('eliyahu','אֵלִיָּהוּ הַנָּבִיא')
     if m:
-        till('Whose lap');sh('whose_lap');no('moh','He stands');tap('rab');till('The mitzvah is mine');sh('mohel');no('ez','A mohel is');tap('moh');pg.wait_for_selector('#panel [data-v]');sh('ask')
+        till('Whose lap');sh('whose_lap');no('moh','He stands');tap('sand');till('The mitzvah is mine');sh('mohel');no('ezra','A mohel is');tap('moh');pg.wait_for_selector('#panel [data-v]');sh('ask')
         pg.click('#menu');pg.wait_for_selector('[data-c1=twins]');pg.click('[data-c1=twins]');pg.wait_for_selector('#panel [data-v=on]');pg.wait_for_timeout(300);pg.click('#panel [data-v=on]');till('beside the mohel');go('beside the mohel')
-    else:till('Rabbi’s lap');sh('lap');go('asks the mohel')
+    else:till('’s lap');ok(lo in cap(),cap());sh('lap');go('asks the mohel')
     amen('al_hamilah','עַל הַמִּילָה')
     if m:says('Lehachnis','lehachniso');says('Shehecheyanu','shehecheyanu');amen('answer','Keshem','chuppah')
     else:amen('lehachniso','Avraham avinu');amen('shehecheyanu','shehecheyanu');says('We all answer','answer')
     till('The brit is done');sh('cup')
-    if m:no('dad','The cup is empty');tap('cup')
+    if m:no(HO,'The cup is empty');tap('cup')
     else:go('The brit is done')
     amen('hagafen','hagafen');amen('koret','כּוֹרֵת הַבְּרִית');pg.wait_for_selector('#panel [data-v]');sh('his_name');go('What is his name');amen('boy_named',Bh+' בֶּן דָּנִיֵּאל',B+' ben Daniel')
-    till(B+'. The chazan');sh('cup_to_her');tap('rach' if m else 'cup');pg.wait_for_selector('#panel [data-v]');sh('before_gomel');go('our son')
+    till(B+'. The chazan');sh('cup_to_her');tap('bride' if m else 'cup');pg.wait_for_selector('#panel [data-v]');sh('before_gomel');go('our son')
     if m:amen('gomel','הַגּוֹמֵל');ok('yigmelech' in says('We all answer her','gomel_answer'),'the answer to her')
     else:ok('hagomel' in says('Hagomel','gomel'),'Hagomel');amen('gomel_answer','yigmelech')
-    till('Breakfast is ready');sh('guests');tap('food');till('a plate for Pieter');sh('plate');tap('piet');go('Mazal tov!');go('there and back');sh('plate_given')
-    for k,w in(('mum','asleep'),('rab','is a mitzvah'),('moh','tomorrow morning'),('gran','one umbrella'),('bro','never held a baby')):tap(k);sh('g_'+k,0);go(w)
-    sh('guests_end');pg.click('#panel [data-v=ok]');till('What do I tell them');sh('words');pg.click('#panel [data-v=him]');till('Our son is '+B);sh('word_him');pg.click('#panel [data-v=her]');till('Our daughter is '+G);pg.click('#panel [data-v=ty]');till('to the kvatters');sh('word_ty');pg.click('#panel [data-v=ok]')
+    till('the table is being laid');sh('guests');tap('food');till('a plate for Pieter');sh('plate');tap('piet');go('Mazal tov!');go('there and back');sh('plate_given')
+    for k,w in(('mum','asleep'),('moh','tomorrow morning')):tap(k);sh('g_'+k,0);go(w)
+    sh('guests_end');pg.click('#panel [data-v=ok]');till('What do I tell them');sh('words');pg.click('#panel [data-v=him]');till('Our son is '+B);sh('word_him');pg.click('#panel [data-v=her]');till('Our daughter is '+G);pg.click('#panel [data-v=ty]');till('who was the sandek');sh('word_ty');pg.click('#panel [data-v=ok]')
     pg.wait_for_selector('#shul .tp[data-g=cup]',state='attached');pg.wait_for_timeout(900);sh('meal',0);ok(not pg.evaluate("document.body.innerText.includes('undefined')"),'undefined')
-    T.meal(1,['salad','yoghurt'],zimun=1,shot='meal');return G,B
+    def see(g):
+        for _ in range(9):
+            a=pg.evaluate("g=>{const e=document.querySelector(`#shul .tp[data-g=\"${g}\"]`);if(!e)return null;const r=e.getBoundingClientRect();return[r.left+r.width/2,innerWidth]}",g)
+            if a and 24<a[0]<a[1]-24:break
+            pg.locator('#shul .svl').nth(0 if a[0]<a[1]/2 else 1).click();pg.wait_for_timeout(450)
+        tap(g)
+    def mid():
+        till('go round the tables');sh('round',0)
+        for k in('rb','gran','bro','norm','leah','bow','dadr','dadd','noa','f6')[:10 if W==390 else 4]:
+            see(k);till(':');sh('r_'+k,0);pg.click('#panel [data-v=ok]');pg.wait_for_timeout(300)
+        if W!=390:till('Who else');pg.click('#panel [data-v=seat]')
+    def ten():
+        till('We need ten men');sh('ten',0);see('mumd');ok('It takes ten men' in cap() and red(),cap())
+        for k in('groom','dadr','dadd','rb','norm','bro','chaz','ezra','bow','teal'):see(k)
+        till('Ten words');go('Ten words')
+    txt=T.meal(1,['soup','chick'],zimun=1,shot='meal',mid=mid,end=ten)
+    for w in('yevarech avi hayeled','ba’al brit hamilah','rach hanimol'):ok(w in txt,'bentshing at a brit: '+w)
+    return G,B
 def run(b,who,W,H):
     pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(15000);E=[];pg.on('pageerror',lambda e:(E.append(str(e)),print('PAGE',e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0]
     pg.goto('file://'+os.path.abspath('index.html')+'#parts');pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_timeout(700);cap=lambda:pg.inner_text('#cap');pan=lambda:pg.inner_text('#panel')
@@ -160,10 +180,11 @@ def run(b,who,W,H):
     till('Who says it');sh('car_who');tap('pal' if who=='m' else 'me');say('car_hatov','hatov vehameitiv');pg.wait_for_selector('#panel [data-v]');go('has said' if who=='m' else 'Amen')
     till('The seats go in the back');sh('load');no('car','aren’t in yet');yes('seats','facing the back');sh('seats_in');no('car','pram isn’t in');yes('pram','in the boot');till('Everything fits');sh('full');tap('car');till('Tomorrow we fetch');sh('home');go('Tomorrow we fetch')
     T=make(pg,E);G,B=names(pg,who,W,ok,sh,tap,red,no,go,till,pages,cap,pan,T)
-    pg.wait_for_selector('#panel [data-b]');sh('end');t=pan();ok('one bracha for the pair' in t and 'We said Hatov Vehametiv for the' in t and f'{G} got her name in shul' in t and f'{B} at his brit' in t and not any(x in t for x in('Tamar','Natan')),'end: '+t)
+    pg.wait_for_selector('#panel [data-b]');sh('end');t=pan();ok('one bracha for the pair' in t and 'We said Hatov Vehametiv for the' in t and f'{G} got her name in shul' in t and f'{B} at his brit' in t and 'was the sandek' in t and not any(x in t for x in('Tamar','Natan')),'end: '+t)
     pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
+SAND={}
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);E=[]
     for a in sys.argv[1:]:
-        who,W,H=a.split(',');E+=run(b,who,int(W),int(H))
+        who,W,H,*sd=a.split(',');W=int(W);SAND.update({(who,W):sd[0]} if sd else {});E+=run(b,who,int(W),int(H))
     b.close();print('ERRORS',E)

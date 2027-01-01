@@ -72,13 +72,13 @@ const CUSH8=([,,cap8,wrap],bare)=>`${bare?`<path d="M-84 -6Q-96 -64 -50 -84Q20 -
  <path d="M-34 -42Q-28 -88 22 -86Q70 -78 84 -52Q34 -32 -34 -42Z" fill="${wrap}" ${INK7s}/><path d="M-22 -50Q10 -78 74 -56" fill="none" stroke="#3a2417" stroke-width="2.5" opacity=".5"/>
  <ellipse cx="-48" cy="-64" rx="27" ry="25" fill="#f0c3a0" ${INK7s}/><path d="M-44 -89Q-78 -92 -77 -62Q-74 -48 -64 -44Q-62 -72 -44 -89Z" fill="${cap8}" ${INK7s}/><path d="M-50 -68q5 4 9 0M-36 -66q4 4 8 0" fill="none" stroke="#3a2417" stroke-width="2.6" stroke-linecap="round"/><path d="M-43 -53q5 3 9 0" fill="none" stroke="#a5644a" stroke-width="2.6" stroke-linecap="round"/>`,
  /* where a painting's hands are: across from its middle, and up from its foot, as parts of its height */
- HAND8={m_shab:[.04,.42],noa3:[.02,.43],ez3:[.02,.43],m_read:[.05,.57],w_stand:[.05,.43],fw1:[.02,.405],fm0:[.02,.365]},
+ HAND8={m_shab:[.04,.42],noa3:[.02,.43],ez3:[.02,.43],m_read:[.05,.57],w_stand:[.05,.43],fw1:[.02,.405],fm0:[.02,.365],bm_groom:[.02,.37],bm_dadr:[.01,.37],bm_dadd:[.05,.49],bm_bow:[.05,.475],bm_norm:[.07,.47],bw_bride:[.01,.45],bw_mumd:[.02,.37],bw_mumr:[.02,.37]},
  /* somebody standing with the baby. The hands in the painting are under the cushion, and the fingers come round its edge */
  hold8=(n,x,y,h,who,bare)=>{const[a,b]=HAND8[n.startsWith('w_shabs')?'w_stand':n.startsWith('m_shab')?'m_shab':n],k=h/400*.72,X=x+a*h,Y=y-b*h;return stand7(n,x,y,h)+`<g transform="translate(${X} ${Y}) scale(${k})">${CUSH8(who,bare)}${[-58,58].map(q=>`<g fill="#e5aa82" ${INK7s}>${[-12,0,12].map(i=>`<rect x="${q+i-7}" y="${bare?-16:-14}" width="13" height="25" rx="6.500"/>`).join('')}</g>`).join('')}</g>`},
  /* the chair of Eliyahu: tall, carved and covered in blue. Its foot is at x,y, and its seat is 124 up */
  ELI8=(x,y,on)=>`<g transform="translate(${x} ${y})"><ellipse cy="-4" rx="82" ry="10" fill="#2a1408" opacity=".3"/><path d="M-62 -100V0M62 -100V0" stroke="#7a4a22" stroke-width="17"/><path d="M-68 -120V-322Q-40 -322 -34 -344Q0 -384 34 -344Q40 -322 68 -322V-120Z" fill="#a06c38" ${INK7}/><path d="M-46 -130V-296Q0 -336 46 -296V-130Z" fill="#2f4f8a" ${INK7s}/><path d="M-34 -136V-288Q0 -316 34 -288V-136" fill="none" stroke="#d9b35a" stroke-width="4"/><ellipse cx="-68" cy="-330" rx="11" ry="11" fill="#d9b35a" ${INK7s}/><ellipse cx="68" cy="-330" rx="11" ry="11" fill="#d9b35a" ${INK7s}/><path d="M-80 -124H80V-96H-80Z" fill="#a06c38" ${INK7}/><path d="M-72 -138Q0 -148 72 -138V-120H-72Z" fill="#2f4f8a" ${INK7s}/>${on?`<g transform="translate(0 -134) scale(.72)">${CUSH8(BOY8)}</g>`:''}</g>`,
  /* a small table with the kiddush cup on it, empty or full */
- CUP8=(x,y,wine)=>`<ellipse cx="${x}" cy="${y-3}" rx="62" ry="9" fill="#2a1408" opacity=".3"/><path d="M${x-40} ${y-150}V${y}M${x+40} ${y-150}V${y}" stroke="#7a4a22" stroke-width="12"/><path d="M${x-62} ${y-164}H${x+62}V${y-142}H${x-62}Z" fill="#b98957" ${INK7}/>${pic('sh_kcup',x-45,y-246,90,90)}${wine?`<ellipse cx="${x}" cy="${y-234.500}" rx="21" ry="4.500" fill="#7a1f35"/>`:''}`,
+ CUP8=(x,y,wine)=>`<ellipse cx="${x}" cy="${y-3}" rx="62" ry="9" fill="#2a1408" opacity=".3"/><path d="M${x-40} ${y-150}V${y}M${x+40} ${y-150}V${y}" stroke="#7a4a22" stroke-width="12"/><path d="M${x-62} ${y-164}H${x+62}V${y-142}H${x-62}Z" fill="#b98957" ${INK7}/><g transform="translate(${x} ${y-163}) scale(.46) translate(${-x} ${163-y})">${pic('sh_kcup',x-45,y-246,90,90)}${wine?`<ellipse cx="${x}" cy="${y-234.500}" rx="21" ry="4.500" fill="#7a1f35"/>`:''}</g>`,
  /* a basket on its stand, with a baby in it */
  BASK8=(x,y,k,[,,a,b])=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse cy="128" rx="120" ry="12" fill="#2a1408" opacity=".3"/><path d="M-96 126L70 6M96 126L-70 6" stroke="#9a6a3a" stroke-width="14" stroke-linecap="round"/><path d="M-138 -96Q-150 -262 0 -262Q150 -262 138 -96Z" fill="#d9b57c" ${INK7}/><path d="M-112 -92Q-120 -232 0 -232Q120 -232 112 -92Z" fill="#fffdf6" ${INK7s}/>${BABE8(a,b)}<path d="M-140 -104Q0 -66 140 -104Q138 8 96 22H-96Q-138 8 -140 -104Z" fill="#d9b57c" ${INK7}/><path d="M-128 -62Q0 -28 128 -62M-116 -24Q0 6 116 -24" fill="none" stroke="#a87c42" stroke-width="5" stroke-dasharray="16 9"/><path d="M-142 -110Q0 -70 142 -110V-88Q0 -48 -142 -88Z" fill="#fffdf6" ${INK7s}/></g>`;
 
@@ -136,7 +136,7 @@ async function twinsNamed(gone,next,us){const W=S.who==='w',K='twins',mum=W?'Dan
  await book8();if(gone())return;
  for(;;){nest('',{nm:1});q=await pickOne(`${GIRL8[1]} and ${BOY8[1]}.`,'',[['ok','Tell everyone the days',1],['ch','Change a name']]);if(gone())return;if(q==='ok')break;A.page();await book8();if(gone())return}
  nest('phone');await tap7(K,`I write to ${pal}.`,'',['phone'],{book:'I know the days now. I write the message.',names:'We’ve chosen their names. I write the message.'});if(gone())return;cap('');
- await chatWith(pal,W?AV.friend:['E','#7a4a2c','ezra'],'Mazal tov! When is the brit?',[{th:'How do I say it?',o:[['You’re invited to the brit on Tuesday.','','Going to the meal at a brit is a mitzvah, and nobody should have to say no. So we only say when and where it is.'],['Our daughter gets her name in shul on Shabbat. The brit is on Tuesday at nine, at our house.','Thank you for telling me. I’ll be there for both.']]}],'Put it away');if(gone())return;
+ await chatWith(pal,W?AV.friend:['E','#7a4a2c','ezra'],'Mazal tov! When is the brit?',[{th:'How do I say it?',o:[['You’re invited to the brit on Tuesday.','','Going to the meal at a brit is a mitzvah, and nobody should have to say no. So we only say when and where it is.'],['Our daughter gets her name in shul on Shabbat. The brit is on Tuesday at nine, in the hall at shul.','Thank you for telling me. I’ll be there for both.']]}],'Put it away');if(gone())return;
 
  /* ================= 2. Friday: how the twins come to shul, and Pieter next door ================= */
  const street8=(x='')=>box7(1190,898,street7()+x,[170,500,800,370],1)||still(),meS=(x,y,h)=>stand7(W?'w_stand':'m_stand',x,y,h*(W?.93:1));
@@ -190,41 +190,56 @@ async function twinsNamed(gone,next,us){const W=S.who==='w',K='twins',mum=W?'Dan
  await okay(`${GIRL8[1]} bat Daniel. Everyone says “Mazal tov!”`,'','Go to the kiddush');if(gone())return;
  if(!await twinsKiddush8(gone,next,say8)||gone())return;
  S.t=790;await next(()=>gate(1));if(gone())return;await okay(`${GIRL8[1]} has her name. Pieter pushes the twins home.`,'','“Thank you, Pieter”');if(gone())return;
- /* Monday evening: the chair has come, and it's the last time that I can change his name */
- const eve=()=>room(ELI8(150,850)+stand7('w_stand',320,862,372)+stand7('m_stand',450,862,400)+BASK8(650,750,.82,BOY8),[30,255,750,620]);
- S.t=1170;await next(eve);if(gone())return;c='Monday evening. Ezra has brought the chair of Eliyahu from shul.';
+ /* Monday evening: the last time that I can change his name */
+ const eve=()=>room(stand7('w_stand',250,862,372)+stand7('m_stand',390,862,400)+BASK8(600,750,.82,BOY8),[30,255,750,620]);
+ S.t=1170;await next(eve);if(gone())return;c='Monday evening. Our son is eight days old tomorrow.';
  for(;;){eve();q=await pickOne(c,`Our son’s name is ${BOY8[1]}.`,[['ok','Good night',1],['ch','Change his name']]);if(gone())return;if(q==='ok')break;A.page();await book8('b');if(gone())return;c='The brit is at nine tomorrow.'}
 
- /* ================= 3. Tuesday, at home: the brit ================= */
- const H=400,Y=772,wm=W?'Daniel':'Me',
-  /* who stands where. b: who has the baby. early: before the cup, with the chair of Eliyahu and the sandek */
-  brit=(b,o={})=>{const has=(k,n,x,h=H)=>b===k?hold8(n,x,Y,h,BOY8):stand7(n,x,Y,h),P={},put8=(k,t,x,s,w=122)=>{P[k]=(o.tap||[]).includes(k)?thing7(k,t,x-w/2,Y-H-6,w,H+10,s+dot7(x,Y-H*.5)):s},early=!o.late;
-   put8('pram','The pram',214,`<g transform="translate(${o.cupx?214:232} ${Y}) scale(-.86 .86)">${PRAM8}</g>`);
-   put8('rach',W?'Me':'Rachel',100,has('rach','w_stand',100,H*.93));
-   if(early){put8('mum',mum,350,has('mum','fw1',350,H*.95));put8('dad',W?'His father':'My father',464,has('dad','fm0',464));put8('dan',wm,590,has('dan',b==='dan'?'m_read':'m_stand',590));
-    put8('eli','The chair of Eliyahu',722,ELI8(722,Y,b==='eli'),140);put8('ez','Ezra',822,stand7('ez3',826,Y-6,H),96);
-    put8('rab','The Rabbi',944,`<ellipse cx="940" cy="${Y-4}" rx="86" ry="11" fill="#2a1408" opacity=".3"/>${pic('rb_sit',944-255*.3,Y-420,255*.6,420)}`+(b==='rab'?`<g transform="translate(928 ${Y-420*.3}) scale(.72)">${CUSH8(BOY8)}</g>`:''),140);
-    put8('moh','The mohel',1070,o.moh?'':stand7('gm3',1070,Y,H));put8('chaz','The chazan',1160,o.wide?stand7('fm1',1168,Y,H):'')}
-   else{put8('cup','The cup',o.cupx||826,CUP8(o.cupx||826,Y,o.wine),130);if(!o.cupx)put8('dan',wm,540,has('dan','m_stand',540));else put8('dan',wm,520,has('dan',b==='dan'?'m_read':'m_stand',520));
-    put8('dad',W?'His father':'My father',670,o.cupx?'':has('dad','fm0',670));put8('chaz','The chazan',950,o.cupx?'':stand7('fm1',950,Y,H));put8('ez','Ezra',1075,o.cupx?'':stand7('ez3',1075,Y,H));put8('bro','Rachel’s brother',1165,o.cupx?'':stand7('fm2',1165,Y,H))}
-   box7(1200,800,`<rect x="-1500" y="-1500" width="4200" height="1510" fill="#efe2cc"/><rect x="-1500" y="790" width="4200" height="1500" fill="#c9975f"/>${pic('home2',0,0,1200,800)}<path d="M0 800H1200M0 860H1200M0 930H1200" stroke="#a87845" stroke-width="3" opacity=".6"/>`
-    +['pram','rach','mum','dad','dan','eli','ez','cup','chaz','bro','moh','rab'].map(k=>P[k]||'').join('')+(o.moh?stand7('gm3',930,Y+34,H+20):'')+(o.wide?stand7('gm0',700,900,H)+stand7('gm1',560,900,H)+stand7('gm2',1010,900,H)+stand7('fm2',440,900,H):''),o.box||[30,350,640,440],1);still()},
-  L=[28,350,640,440],MID=[400,350,660,450],R=[560,350,640,450],C=[480,350,640,440];
- S.t=540;await next(()=>brit('rach',{wide:1,box:[10,340,1180,570]}));if(gone())return;
- await okay('Tuesday, nine o’clock. Ten men have come, and everyone stands.','Only the Rabbi sits. He’s the sandek.','Go on');if(gone())return;
+ /* ================= 3. Tuesday: the brit, in the hall next to the shul =================
+   Sam, 1 January 2027: "You get to choose the sandek, either father, a grandfather, the Rabbi or uncle Norman". Nobody has two honours, so the others follow from that:
+   the kvatters are Daniel's parents, or Rachel's if his father is the sandek, and Grandpa holds him for the brachot, or Uncle Norman if Grandpa is the sandek.
+   Mishpacha 8:11: the sandek is usually a grandfather or a Torah scholar, and the other honours are the kvatters, the chair of Eliyahu and the brachot */
+ const Y=1500,RM='sv_room',cm=q=>q*cmAt(RM,0,Y,1),wm=W?'Daniel':'Me',hallN=W?{bride:'Me',groom:'Daniel',dadr:'My dad',mumr:'My mum',bro:'My brother'}:{bride:'Rachel',groom:'Me',dadd:'My dad',mumd:'My mum'},nm=k=>shevaName(k,{names:hallN}),low=k=>nm(k).replace(/^(My|The) /,z=>z.toLowerCase()),
+  ART={dadd:'bm_dadd',dadr:'bm_dadr',bow:'bm_bow',norm:'bm_norm',rb:'rb_show',ezra:'bm_ezra',bro:'bm_bro',chaz:'bm_chaz',mumd:'bw_mumd',mumr:'bw_mumr',gran:'bw_gran',groom:'bm_groom',bride:'bw_bride'};
+ let SD='';const kvM=()=>SD==='dadd'?'mumr':'mumd',kvD=()=>SD==='dadd'?'dadr':'dadd',hold=()=>SD==='bow'?'norm':'bow',
+  baby=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${CUSH8(BOY8)}</g>`,
+  hallBg=`<rect x="-2000" y="1600" width="6800" height="3000" fill="#a5623b"/><g transform="translate(0 3378) scale(1 -1)">${pic('sv_room',0,0,2740,1690)}</g><rect x="0" y="2490" width="2740" height="1000" fill="#a5623b"/>${pic('sv_room',0,0,2740,1690)}${pic('sv_day',0,214.4,2740,569)}`,
+  /* the sandek on his chair, with the baby on his lap */
+  sits=(x,on)=>{const h=cm(177);if(SD==='rb')return`<ellipse cx="${x}" cy="${Y-6}" rx="140" ry="17" fill="#2a1408" opacity=".3"/>${pic('rb_sit',x-h*.182,Y-h,h*.364,h)}`+(on?baby(x-h*.05,Y-h*.318,cm(.31)):'');
+   const[w,t]=META['bs_'+SD],k=h/t,m=w*k/2;return`<ellipse cx="${x}" cy="${Y-6}" rx="140" ry="17" fill="#2a1408" opacity=".3"/><g transform="translate(${2*x} 0) scale(-1 1)"><g transform="translate(${x-m} ${Y-h}) scale(${k})"><path d="M2 636V498M104 622V498" stroke="#8a5a30" stroke-width="13"/><path d="M-6 300V500" stroke="#8a5a30" stroke-width="13"/><path d="M-6 300Q-6 292 4 296L10 400H-4Z" fill="#a06c38" ${INK7s}/><path d="M-12 490H118V508H-12Z" fill="#a06c38" ${INK7s}/></g>${pic('bs_'+SD,x-m,Y-h,w*k,h)}</g>`+(on?baby(x-m*.22,Y-h*.31,cm(.31)):'')};
+ /* who stands where. b: who has the baby. o.late: the chazan's brachot, with the cup */
+ const brit=(b,o={})=>{const late=o.late,P=[],cap8=new Set(['groom','bride']),
+   who=(k,x)=>{cap8.add(k);const n=k==='groom'&&b==='groom'&&!late?'bm_groom':ART[k],h=tallAt(RM,n,x,Y,1),f=b===k?hold8(n,x,Y,h,BOY8):whoAt(RM,n,x,Y);P.push((o.tap||[]).includes(k)?thing7(k,nm(k),x-108,Y-h-8,216,h+14,f+dot7B(x,Y-h*.62)):f)},
+   put8=(k,t,x,w,h,f)=>P.push((o.tap||[]).includes(k)?thing7(k,t,x-w/2,Y-h,w,h+10,f+dot7B(x,Y-h*.5)):f),
+   cupAt=x=>put8('cup','The cup',x,216,cm(112),`<g transform="translate(${x} ${Y}) scale(${cm(.44)})">${CUP8(0,0,o.wine)}</g>`);
+  P.push(`<g transform="translate(300 ${Y}) scale(-1.5 1.5)">${PRAM8}</g>`);
+  if(o.pick){who('bride',560);who('groom',790);SDS.forEach((k,i)=>who(k,1030+i*225))}
+  else if(!late){who('bride',560);who(kvM(),790);who(kvD(),1020);who('groom',1260);put8('eli','The chair of Eliyahu',1500,210,cm(128),`<g transform="translate(1500 ${Y}) scale(${cm(.373)})">${ELI8(0,0,b==='eli')}</g>`);who('ezra',1730);cap8.add(SD);put8('sand',nm(SD),1990,230,cm(130),sits(1990,b==='sand'));
+   if(!o.moh)put8('moh','The mohel',2240,216,cm(177),whoAt(RM,'gm3',2240,Y));who('chaz',2480)}
+  else{who('bride',560);if(o.cupx)cupAt(790);who('groom',1020);who(hold(),1250);if(!o.cupx)cupAt(1470);who('chaz',1690);who('ezra',1920);cap8.add(SD);P.push(sits(2170,0));P.push(whoAt(RM,'gm3',2420,Y))}
+  /* everyone else stands behind, and is seen between the heads of those in front */
+  const back=['mumr','gran','dadr','norm','bow','rb','bro','mumd','dadd','ezra','chaz'].filter(k=>!cap8.has(k)),bk=back.map((k,i)=>whoAt(RM,ART[k],[675,905,1140,1380,1610,1845,2110,2360,450][i],1075)).join('');
+  box7(2740,1690,hallBg+bk+P.join('')+(o.moh?whoAt(RM,'gm3',1790,Y+70):''),o.box||[440,800,920,760],1);still()},
+  L=[440,800,910,760],MID=[1010,800,880,760],R=[1390,800,980,760],C=[900,800,930,760],SDS=['dadd','dadr','bow','rb','norm'];
+ S.t=505;await next(()=>brit('',{pick:1,tap:SDS,box:[915,815,1130,730]}));if(gone())return;
+ q=await tap7(K,'Tuesday, in the hall next to the shul. Who do I ask to be the sandek?','He holds our son on his lap during the brit. He’s usually a grandfather or a Torah scholar. Peninei Halacha, Mishpacha 8:11',SDS,{});if(gone())return;SD=q;A.step();
+ await okay(`${nm(SD)}: ${{dadd:`“Yes! My father was the sandek for ${W?'Daniel':'you'}.”`,dadr:'“Yes. I’ve never done it before, so show me where to sit.”',bow:'“Yes. My hands are steady, and he’ll be on a cushion.”',rb:'“Yes, thank you. Put a low stool under my feet, if there is one.”',norm:'“Me? Yes! Which chair is mine?”'}[SD]}`,'','“The one next to Eliyahu’s”');if(gone())return;
+ const sn=low(SD),DM=kvM(),DD=kvD(),HO=hold();
+ S.t=540;await next(()=>brit('bride',{box:[1130,780,1480,780]}));if(gone())return;
+ await okay('Nine o’clock. Ten men have come, and everyone stands.',`Only ${sn} sits. He’s the sandek.`,'Go on');if(gone())return;
  /* the kvatters */
- if(W){brit('rach',{box:L,tap:['mum']});await tap7(K,'Daniel’s mother and father are the kvatters.','I give our son to her.',['mum'],{});if(gone())return;A.cloth();brit('mum',{box:L});await wait(rewinding()?0:1100);if(gone())return}
- else{brit('mum',{box:L});await okay('My mother takes our son from Rachel. She and my father are the kvatters.','','Go on');if(gone())return}
- A.cloth();brit('dad',{box:L});await okay(`She gives him to ${W?'her husband':'my father'}, who brings him in.`,'Everyone says: Blessed is he who comes.','“Baruch haba”');if(gone())return;
- if(!W){brit('dad',{box:[280,350,640,440],tap:['dad','ez']});await tap7(K,'I take him from my father.','',['dad'],{ez:'First I take our son from my father.'});if(gone())return;A.cloth();
-  brit('dan',{box:MID,tap:['ez','rab']});await tap7(K,'Ezra will put him on the chair of Eliyahu.','I give him to Ezra.',['ez'],{rab:'The Rabbi is the sandek, and he holds him later. First comes the chair of Eliyahu.'});if(gone())return}
- else{brit('dan',{box:MID});await okay('He gives him to Daniel, and Daniel gives him to Ezra.','','Go on');if(gone())return}
+ if(W){brit('bride',{box:L,tap:[DM]});await tap7(K,`${SD==='dadd'?'My mum and dad':'Daniel’s mum and dad'} are the kvatters.`,'I give our son to her.',[DM],{});if(gone())return;A.cloth();brit(DM,{box:L});await wait(rewinding()?0:1100);if(gone())return}
+ else{brit(DM,{box:L});await okay(`${nm(DM)} takes our son from Rachel. She and ${low(DD)} are the kvatters.`,'','Go on');if(gone())return}
+ A.cloth();brit(DD,{box:L});await okay(`She gives him to ${low(DD)}, who brings him in.`,'Everyone says: Blessed is he who comes.','“Baruch haba”');if(gone())return;
+ if(!W){brit(DD,{box:[900,800,960,760],tap:[DD,'ezra']});await tap7(K,`I take him from ${low(DD)}.`,'',[DD],{ezra:`First I take our son from ${low(DD)}.`});if(gone())return;A.cloth();
+  brit('groom',{box:[1140,800,980,760],tap:['ezra','sand']});await tap7(K,'Ezra will put him on the chair of Eliyahu.','I give him to Ezra.',['ezra'],{sand:`${SD==='rb'?'The Rabbi':nm(SD)} is the sandek, and he holds him later. First comes the chair of Eliyahu.`});if(gone())return}
+ else{brit('groom',{box:MID});await okay('He gives him to Daniel, and Daniel gives him to Ezra.','','Go on');if(gone())return}
  A.cloth();brit('eli',{box:MID});await wait(rewinding()?0:900);if(gone())return;
  await line8('Ezra lays him on the chair, and the mohel says','זֶה הַכִּסֵּא שֶׁל אֵלִיָּהוּ הַנָּבִיא זָכוּר לַטּוֹב','Zeh hakisei shel Eliyahu haNavi, zachur latov','This is the chair of Eliyahu the prophet, who is remembered for good.','Go on');if(gone())return;
- if(!W){brit('eli',{box:R,tap:['rab','moh']});await tap7(K,'I pick him up. Whose lap do I lay him on?','',['rab'],{moh:'That’s the mohel. He stands.'});if(gone())return;A.cloth();
-  brit('rab',{box:R,tap:['moh','ez']});await tap7(K,'The mitzvah is mine, because I’m his father. Who do I ask to do it for me?','',['moh'],{ez:'Ezra isn’t trained for it. A mohel is.'});if(gone())return;
-  brit('rab',{box:R,moh:1});await okay('I stand beside the mohel.','','“Please do it for me”');if(gone())return}
- else{brit('rab',{box:R});await okay('Daniel lays him on the Rabbi’s lap, and asks the mohel to do the mitzvah for him.','','Go on');if(gone())return;brit('rab',{box:R,moh:1})}
+ if(!W){brit('eli',{box:R,tap:['sand','moh']});await tap7(K,'I pick him up. Whose lap do I lay him on?','',['sand'],{moh:'That’s the mohel. He stands.'});if(gone())return;A.cloth();
+  brit('sand',{box:[1600,800,770,760],tap:['moh','ezra']});await tap7(K,'The mitzvah is mine, because I’m his father. Who do I ask to do it for me?','',['moh'],{ezra:'Ezra isn’t trained for it. A mohel is.'});if(gone())return;
+  brit('sand',{box:R,moh:1});await okay('I stand beside the mohel.','','“Please do it for me”');if(gone())return}
+ else{brit('sand',{box:R});await okay(`Daniel lays him on ${sn.replace(/^my /,'my ')}’s lap, and asks the mohel to do the mitzvah for him.`,'','Go on');if(gone())return;brit('sand',{box:R,moh:1})}
  await line8('The mohel',BA+', אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ עַל הַמִּילָה',BAt+', asher kideshanu bemitzvotav vetzivanu al hamilah','Blessed are You, Hashem our God, King of the universe, who made us holy with His mitzvot and commanded us about the brit.');if(gone())return;
  if(W){await line8('Daniel',BA+', אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ לְהַכְנִיסוֹ בִּבְרִיתוֹ שֶׁל אַבְרָהָם אָבִינוּ',BAt+', asher kideshanu bemitzvotav vetzivanu lehachniso bivrito shel Avraham avinu','Blessed are You, Hashem our God, King of the universe, who made us holy with His mitzvot and commanded us to bring him into the covenant of Avraham, our father.');if(gone())return;
   await line8('Daniel',BA+', שֶׁהֶחֱיָנוּ וְקִיְּמָנוּ וְהִגִּיעָנוּ לַזְּמַן הַזֶּה',BAt+', shehecheyanu vekiyemanu vehigi’anu lazman hazeh','Blessed are You, Hashem our God, King of the universe, who has kept us alive, sustained us, and brought us to this time.');if(gone())return;
@@ -232,27 +247,42 @@ async function twinsNamed(gone,next,us){const W=S.who==='w',K='twins',mum=W?'Dan
  else{cap('');await sayIt('brit8');if(gone())return;await sayIt('shem8');if(gone())return;
   await line8('Everyone answers','אָמֵן. כְּשֵׁם שֶׁנִּכְנַס לַבְּרִית, כֵּן יִכָּנֵס לְתוֹרָה וּלְחֻפָּה וּלְמַעֲשִׂים טוֹבִים','Amen. Keshem shenichnas labrit, ken yikanes leTorah ulechuppah ulema’asim tovim','Amen. Just as he has come into the covenant, so may he come to Torah, to the chuppah and to good deeds.','Go on');if(gone())return}
  /* the cup, and his name */
- await next(()=>brit('dad',{late:1,box:C,tap:W?[]:['cup','dad']}));if(gone())return;
- if(W){await okay('The brit is done. Daniel’s father holds our son, and the chazan says the brachot.','Daniel fills the cup for him.','Go on');if(gone())return}
- else{await tap7(K,'The brit is done. My father holds our son, and the chazan says the brachot.','I fill the cup for him.',['cup'],{dad:'My father holds him until the brachot are finished. The cup is empty.'});if(gone())return}
- A.pour&&A.pour();brit('dad',{late:1,wine:1,box:C});await wait(rewinding()?0:900);if(gone())return;
+ await next(()=>brit(HO,{late:1,box:C,tap:W?[]:['cup',HO]}));if(gone())return;
+ if(W){await okay(`The brit is done. ${nm(HO)} holds our son, and the chazan says the brachot.`,'Daniel fills the cup for him.','Go on');if(gone())return}
+ else{await tap7(K,`The brit is done. ${nm(HO)} holds our son, and the chazan says the brachot.`,'I fill the cup for him.',['cup'],{[HO]:`${nm(HO)} holds him until the brachot are finished. The cup is empty.`});if(gone())return}
+ A.pour&&A.pour();brit(HO,{late:1,wine:1,box:C});await wait(rewinding()?0:900);if(gone())return;
  await line8('The chazan',BA+', בּוֹרֵא פְּרִי הַגָּפֶן',BAt+', borei peri hagafen','Blessed are You, Hashem our God, King of the universe, who creates the fruit of the vine.');if(gone())return;
  await line8('The chazan','אֲשֶׁר קִדַּשׁ יְדִיד מִבֶּטֶן … בָּרוּךְ אַתָּה ה׳, כּוֹרֵת הַבְּרִית','asher kidash yedid mibeten … Baruch atah Hashem, koret habrit','who made the beloved one holy from before his birth … Blessed are You, Hashem, who makes the covenant.');if(gone())return;
- brit('dad',{late:1,wine:1,box:C});await okay('The chazan: “What is his name?”',W?`Daniel: “${BOY8[1]} ben Daniel.”`:'',W?'Go on':`“${BOY8[1]} ben Daniel”`);if(gone())return;
+ brit(HO,{late:1,wine:1,box:C});await okay('The chazan: “What is his name?”',W?`Daniel: “${BOY8[1]} ben Daniel.”`:'',W?'Go on':`“${BOY8[1]} ben Daniel”`);if(gone())return;
  await line8('The chazan',`קַיֵּם אֶת הַיֶּלֶד הַזֶּה לְאָבִיו וּלְאִמּוֹ, וְיִקָּרֵא שְׁמוֹ בְּיִשְׂרָאֵל ${BOY8[0]} בֶּן דָּנִיֵּאל … זֶה הַקָּטֹן גָּדוֹל יִהְיֶה`,`kayem et hayeled hazeh le’aviv ule’imo, veyikare shemo beYisrael ${BOY8[1]} ben Daniel … Zeh hakatan gadol yihyeh`,`Keep this child for his father and mother, and let his name be called in Israel ${BOY8[1]} ben Daniel … May this little one grow to be great.`,'Go on');if(gone())return;A.good(4);
  /* the cup for his mother, and Hagomel */
- await next(()=>brit('dan',{late:1,wine:1,cupx:376,box:L,tap:W?['cup']:['rach']}));if(gone())return;
+ await next(()=>brit('groom',{late:1,wine:1,cupx:1,box:L,tap:W?['cup']:['bride']}));if(gone())return;
  if(W){await tap7(K,`${BOY8[1]}. The chazan drinks, and sends the cup to me.`,'I drink from it too.',['cup'],{});if(gone())return;A.pour&&A.pour()}
- else{await tap7(K,`${BOY8[1]}. The chazan drinks, and the cup goes to his mother.`,'I take it to Rachel.',['rach'],{});if(gone())return;A.pour&&A.pour()}
- brit('rach',{late:1,cupx:376,box:L});
+ else{await tap7(K,`${BOY8[1]}. The chazan drinks, and the cup goes to his mother.`,'I take it to Rachel.',['bride'],{});if(gone())return;A.pour&&A.pour()}
+ brit('bride',{late:1,cupx:1,box:L});
  if(W){await okay('Daniel gives me our son.','Ten men are still here, so now I say Hagomel.','Say it');if(gone())return;cap('');await sayIt('gom8');if(gone())return;
   await line8('Everyone answers','אָמֵן. מִי שֶׁגְּמָלֵךְ כָּל טוֹב, הוּא יִגְמְלֵךְ כָּל טוֹב, סֶלָה','Amen. Mi shegemalech kol tov, Hu yigmelech kol tov, selah','Amen. May He who has done all good to you go on doing all good to you, selah.','Go on');if(gone())return}
  else{await okay('Rachel drinks from it, and I give her our son.','Ten men are still here, so now she says Hagomel.','Listen');if(gone())return;
   await line8('Rachel',BA+', הַגּוֹמֵל לְחַיָּבִים טוֹבוֹת, שֶׁגְּמָלַנִי כָּל טוֹב',BAt+', hagomel lechayavim tovot, shegemalani kol tov','Blessed are You, Hashem our God, King of the universe, who does good to those who don’t deserve it, and who has done all good to me.','Amen');if(gone())return;cap('');await sayIt('goa8');if(gone())return}
 
- /* ================= 4. the meal. The painting is an evening with a suitcase in it, so the window is made lighter and the pram stands at the suitcase ================= */
- if(!await twinsGuests8(gone,next,say8)||gone())return;
- const over=`<path d="M4 42L104 92V398L4 470Z" fill="#8fc0d8" opacity=".62" style="mix-blend-mode:screen"/><g transform="translate(188 944) scale(-1.28 1.28)">${PRAM8}</g>`;
- S.t=585;await next(()=>{const[w,h]=META.ml_many;easel(w,h,450,pic('ml_many',0,0,w,h)+over);Z=[455,560,800];shulFit()});if(gone())return;
- const r=await meal({at:'many',bread:'loaf',food:['salad','yoghurt'],men:3,ten:1,lead:'Uncle Norman',mayim:'Uncle Norman',teach:1,k:K,over,talk:[['Uncle Norman: “Which of them is which?”','',`“${BOY8[1]} has the blue hat”`]]});if(gone()||(r&&r.left))return;
- return 1}
+ /* ================= 4. the meal, in the same hall ================= */
+ if(!await twinsGuests8(gone,next,say8,{hallBg,brit,nm,low,cm,DM,DD,SD,RM,ART})||gone())return;
+ const hall={day:1,names:hallN,over:`<g transform="translate(1880 1452) scale(-1.4 1.4)">${PRAM8}</g>`},say={
+  rb:['“This meal is a mitzvah. So sit and eat, and leave the plates to somebody else.”','Peninei Halacha, Mishpacha 8:10','“I will”'],
+  gran:[`“I was in shul the day ${W?'you were':'Rachel was'} named. It rained, and we all walked home under one umbrella.”`,'','“I didn’t know that”'],
+  bro:['“I’ve never held a baby. Will you show me?”','','“Sit down, and put your arm under his head”'],
+  norm:SD==='norm'?['“I held him, and he looked straight at me. Which of them is which, now that they’re both in the pram?”','',`“${BOY8[1]} has the blue hat”`]:['“Which of them is which?”','',`“${BOY8[1]} has the blue hat”`],
+  leah:[`“${BOY8[1]} and ${GIRL8[1]}. I’ve written them both down, so that I daven for the right people.”`,'','“Thank you, Leah”'],
+  bow:[SD==='bow'?'“He slept on my knees from the first bracha to the last.”':'“He’s heavier than he looks.”','','“Thank you for holding him”'],
+  dadr:[SD==='dadr'?'“So that’s what a sandek does. I sat down, and everyone else stood up.”':`“${BOY8[1]}. I like saying it.”`],
+  dadd:[SD==='dadd'?'“I had the best seat in the room.”':'“I carried him in, and my arms are still bent.”'],
+  noa:['“I put a pot of soup in your fridge again. The other pot is still at your flat.”','','“I’ll bring it back”'],
+  f6:['“Did it hurt him?”','','“A little. He’s asleep now”']};
+ S.t=585;await next(()=>shevaHall(hall,1370));if(gone())return;
+ const r=await meal({at:'sheva',hall,bread:'loaf',food:['soup','chick'],men:12,ten:1,zimun:'brit',lead:'The Rabbi',up:'rb',mayim:'Uncle Norman',teach:1,k:K,
+  mid:{then:['chick'],go:()=>shevaRound(gone,hall,say,'Between the courses I get up, and go round the tables.')},end:()=>shevaTen(gone,hall,K)});if(gone()||(r&&r.left))return;
+ S8.sandek=SD;S8.sn=sn;return 1}
+const S8={};
+/* the white dot on a big picture */
+const dot7B=(x,y)=>`<g pointer-events="none"><circle cx="${x}" cy="${y}" r="30" fill="#fff" opacity=".55"/><circle cx="${x}" cy="${y}" r="16" fill="#fff" stroke="#3a2417" stroke-width="3.5"/></g>`;
+

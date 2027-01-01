@@ -57,11 +57,11 @@ async function twinsHome8(gone,next,wall,car){const W=S.who==='w',K='twins',pal=
  A.door();return 1}
 
 /* Kiddush at our own table on Friday night. I choose who says it. room(o) is the room with all of us in it, and o.tap says who can be tapped. back() is what else stands on the table */
-async function kiddush8(gone,next,K,room,back){
- const pal=S.who==='w'?'Daniel':'Rachel';room({tap:['me','pal']});let q=await pickOne(K==='fshab'?'One of us says Kiddush for both of us. Who says it?':'One of us says Kiddush for everyone. Who says it?','A man or a woman can. Peninei Halacha, Shabbat 6:1',[]);if(gone())return;const mine=q==='me';A.tick();
- const cand='The candles are lit. I don’t move them on Shabbat.',bread='The challot stay covered until after Kiddush.',ko={at:'home',back,id:'kiddush',k:K,c:'I fill the cup.',why:{cand}};
+async function kiddush8(gone,next,K,room,back,tab){
+ const pal=S.who==='w'?'Daniel':'Rachel';room({tap:['me','pal']});let q=await pickOne('One of us says Kiddush for everyone. Who says it?','A man or a woman can. Peninei Halacha, Shabbat 6:1',[]);if(gone())return;const mine=['me',S.who==='w'?'bride':'groom'].includes(q);A.tick();
+ const cand='The candles are lit. I don’t move them on Shabbat.',bread='The challot stay covered until after Kiddush.',ko={at:'home',back,tab,id:'kiddush',k:K,c:'I fill the cup.',why:{cand}};
  await next(()=>kidTable(ko,0));if(gone())return;
- if(mine){await kiddushAt(ko,gone);if(gone())return;await okay(K==='fshab'?`${pal} answers “Amen”.`:'Everyone answers “Amen”.',K==='fshab'?`I drink, and pass the cup to ${pal}.`:'I drink, and pass the cup round.','“Shabbat shalom”');if(gone())return}
+ if(mine){await kiddushAt(ko,gone);if(gone())return;await okay('Everyone answers “Amen”.','I drink, and pass the cup round.','“Shabbat shalom”');if(gone())return}
  else{await mTap(gone,K,'I fill the cup.',['wine'],{cup:'The cup is empty. First the wine.',bread,cand});if(gone())return;A.water();kidTable(ko,1);
   await mTap(gone,K,`I give the cup to ${pal}.`,['cup'],{wine:'The cup is full.',bread,cand});if(gone())return;
   await next(()=>room());if(gone())return;
@@ -75,11 +75,11 @@ async function kiddush8(gone,next,K,room,back){
    Daniel's parents are with us until the brit, where they're the kvatters */
 async function twinsTable8(gone,next,four){const W=S.who==='w',K='twins',pal=W?'Daniel':'Rachel',mum=W?'Daniel’s mother':'My mother',dad=W?'Daniel’s father':'My father',C=shab8();let q;
  const extra=(a,b,y,k)=>four?KNER8(a,y,1,k)+KNER8(b,y,1,k):'',
-  room=(o={})=>{const Y=776,H=385,p=(k,n,x,h,t)=>{const f=o.hold===k?hold8(n,x,Y,h,BOY8,1):stand7(n,x,Y,h);return(o.tap||[]).includes(k)?thing7(k,t,x-58,Y-h-6,116,h+10,f+dot7(x,Y-h*.45)):f},
-    bask=(k,x,w)=>{let g=BASK8(x,724,.5,w);if(o.hold&&k==='boy')g=g.replace(BABE8(w[2],w[3]),'');if(o.cry===k)g+=`<g class="st7" fill="none" stroke="#3a2417" stroke-width="6" stroke-linecap="round"><path d="M${x-52} 590q-16 -18 -8 -38M${x+52} 590q16 -18 8 -38M${x} 576v-30"/></g>`;return(o.tap||[]).includes(k)?thing7(k,k==='boy'?'Our son':'Our daughter',x-76,584,152,214,g+dot7(x,690)):g};
+  room=(o={})=>{const Y=738,p=(k,n,x,t)=>{const h=tallAt('home2',n,x,Y,1),f=o.hold===k?hold8(n,x,Y,h,BOY8,1):stand7(n,x,Y,h);return(o.tap||[]).includes(k)?thing7(k,t,x-73,Y-h-6,146,h+10,f+dot7(x,Y-h*.45)):f},
+    bask=(k,x,w)=>{let g=BASK8(x,744,.64,w);if(o.hold&&k==='boy')g=g.replace(BABE8(w[2],w[3]),'');if(o.cry===k)g+=`<g class="st7" fill="none" stroke="#3a2417" stroke-width="6" stroke-linecap="round"><path d="M${x-62} 566q-16 -18 -8 -38M${x+62} 566q16 -18 8 -38M${x} 552v-30"/></g>`;return(o.tap||[]).includes(k)?thing7(k,k==='boy'?'Our son':'Our daughter',x-88,560,176,206,g+dot7(x,700)):g};
    box7(1200,800,`<rect x="-1500" y="-1500" width="4200" height="1510" fill="#d9ccb8"/><rect x="-1500" y="790" width="4200" height="1500" fill="#b4854f"/>${pic('home2',0,0,1200,800)}<path d="M62 78L270 152V440L62 480Z" fill="#141a45" opacity=".62"/><rect width="1200" height="800" fill="#141a45" opacity=".13"/>`
-    +prop7('sh_candles1',600,462,92)+extra(536,664,462,.72)+prop7(o.eaten?'sh_challot_cut':'sh_challot_cover',730,474,104)+prop7('sh_kcup',806,466,46)+prop7('sh_wine',498,464,26)
-    +bask('girl',78,GIRL8)+p('dad','fm0',214,H,dad)+p('mum','fw1',318,H*.95,mum)+p(W?'me':'pal',C.w,W?440:556,H*.9,W?'Me':'Rachel')+p(W?'pal':'me',C.m,W?556:440,H,W?'Daniel':'Me')+bask('boy',684,BOY8),[2,370,770,425],1);still8()};
+    +thingAt('home2','sh_candles1',598,484)+extra(540,656,484,.8)+thingAt('home2',o.eaten?'sh_challot_cut':'sh_challot_cover',700,496)+thingAt('home2','sh_kcup',508,494)+thingAt('home2','sh_wine',482,482)
+    +bask('girl',92,GIRL8)+p('dad','fm0',252,dad)+p('mum','fw1',376,mum)+p(W?'me':'pal',C.w,W?496:800,W?'Me':'Rachel')+p(W?'pal':'me',C.m,W?800:496,W?'Daniel':'Me')+bask('boy',940,BOY8),[2,254,1034,520],1);still8()};
  const back=()=>'<rect width="900" height="1342" fill="#141a45" opacity=".2"/>'+mThing('cand','sh_candles1','The candles',450,968,150)+extra(330,570,962,1.05);
  S.t=1155;await next(()=>room());if(gone())return;
  await okay(`${W?'Daniel’s':'My'} mother and father are here until the brit.`,'We stand round the table and sing Shalom Aleichem.','Sing');if(gone())return;cap('');await sayIt('shal8');if(gone())return;
@@ -110,11 +110,11 @@ async function twinsKiddush8(gone,next,say8){const W=S.who==='w',K='twins',pal=W
    ['josh','Josh','fm3',332,[['Josh: “And him? What’s his name?”','“He gets it on Tuesday, at his brit”']]],
    ['pal',pal,...pp,[[`${pal}: “You haven’t stopped talking since davening. Shall I hold him, so you can eat?”`,'“Yes, please”']]],
    ['piet','Pieter','',326,[['Pieter: “I’ve had tea and two pieces of cake. Somebody told me that they said her name out loud in there.”','“They did. Thank you for coming”']]]],
-  hall=()=>{const a=Q.filter(p=>!st.met[p[0]]).slice(0,2),who=(p,x)=>{const d=p[2]?stand7(p[2],x,1040,p[3]):`<g transform="translate(${2*x} 0) scale(-1 1)">${PIET8(x,1040,1.28)}</g>`;return st.kid?thing7(p[0],p[1],x-56,1034-p[3],112,p[3]+10,d+dot7(x,1040-p[3]*.45)):d};
-   box7(1300,1264,`<g transform="scale(1 -1)">${pic('kiddush',0,-2,1300,1264)}</g>${pic('kiddush',0,0,1300,1264)}`
-    +(st.held?hold8(pp[0],380,1062,pp[1],BOY8,1):'')+(W?hold8(C.w,480,1046,316,GIRL8,1)+stand7(C.m,580,1040,340):stand7(C.m,480,1040,340)+hold8(C.w,580,1046,316,GIRL8,1))
-    +(st.held?`<g transform="translate(690 1064) scale(-.86 .86)">${PRAM8}</g>`:TWINP8(690,1064,.86,1,1))+a.map((p,i)=>who(p,806+i*116)).join('')
-    +(st.kid&&!st.ate?thing7('cake','The cake',238,764,112,108,dot7(294,818)):''),[236,640,746,450],1);still8()};
+  RK='kiddush',hall=()=>{const a=Q.filter(p=>!st.met[p[0]]).slice(0,2),who=(p,x)=>{const h=p[2]?tallAt(RK,p[2],x,1040,1):172*cmAt(RK,x,1040,1),d=p[2]?stand7(p[2],x,1040,h):`<g transform="translate(${2*x} 0) scale(-1 1)">${PIET8(x,1040,h/261)}</g>`;return st.kid?thing7(p[0],p[1],x-64,1034-h,128,h+10,d+dot7(x,1040-h*.45)):d};
+   box7(1300,1264,`<rect x="-2000" y="-2000" width="5300" height="2002" fill="#6b3d1e"/>${pic('kiddush',0,0,1300,1264)}<rect x="-2000" y="1262" width="5300" height="2000" fill="#8a5230"/>`
+    +(st.held?hold8(pp[0],388,1056,tallAt(RK,pp[0],0,1056,1),BOY8,1):'')+(W?hold8(C.w,478,1046,tallAt(RK,C.w,0,1046,1),GIRL8,1)+whoAt(RK,C.m,576,1040):whoAt(RK,C.m,478,1040)+hold8(C.w,576,1046,tallAt(RK,C.w,0,1046,1),GIRL8,1))
+    +a.map((p,i)=>who(p,706+i*116)).join('')+(st.held?`<g transform="translate(650 1106) scale(-.76 .76)">${PRAM8}</g>`:TWINP8(650,1106,.76,1,1))
+    +(st.kid&&!st.ate?thing7('cake','The cake',238,764,112,108,dot7(294,818)):''),[236,560,690,480],1);still8()};
  S.t=690;await next(hall);if(gone())return;
  await okay('The kiddush is ours today. The Rabbi says it for everyone.','We listen to the bracha on the wine, and answer.','Amen');if(gone())return;st.kid=1;A.good(2);c='People come over to see the twins.';s='There’s cake on the table.';
  for(;;){hall();q=await pickOne(c,s,st.ate||Object.keys(st.met).length?[['ok','Walk home',1]]:[]);if(gone())return;c=s='';if(q==='ok')break;
@@ -125,28 +125,25 @@ async function twinsKiddush8(gone,next,say8){const W=S.who==='w',K='twins',pal=W
 
 /* ================= Tuesday, after the brit: everyone who has come, before we sit down =================
    The meal itself is meal()'s own table, and it will move into the big hall */
-async function twinsGuests8(gone,next,say8){const W=S.who==='w',mum=W?'Daniel’s mother':'My mother',gran=W?'My grandmother':'Rachel’s grandmother',bro=W?'My brother':'Rachel’s brother',met={};let q,c='Breakfast is ready, and everyone is talking.',s='',plate=0;
- const plat=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse rx="42" ry="11" fill="#fffdf6" ${INK7s}/>${pic('br2',-26,-34,52,52*META.br2[1]/META.br2[0])}</g>`,
-  room=(talk)=>{const Y=776,H=392,p=(k,t,x,f,done,w=118)=>talk?f:thing7(k,t,x-w/2,Y-H-4,w,H+8,f+(done?'':dot7(x,Y-H*.45)));
-  box7(1200,800,`<rect x="-1500" y="-1500" width="4200" height="1510" fill="#efe2cc"/><rect x="-1500" y="790" width="4200" height="1500" fill="#c9975f"/>${pic('home2',0,0,1200,800)}`
-   +prop7('br0',700,466,84)+prop7('ml_salad',800,468,74)
-   +(met.rab&&!talk?p('gran',gran,226,stand7('fw0',226,Y,H*.92),met.gran):p('rab','The Rabbi',226,stand7('rb_show',226,Y,H),met.rab))+(met.moh&&!talk?p('bro',bro,350,stand7('fm2',350,Y,H*.98),met.bro):p('moh','The mohel',350,stand7('gm3',350,Y,H*.98),met.moh))
-   +p('mum',mum,100,hold8('fw1',100,Y,H*.95,BOY8),met.mum)
-   +stand7(W?'w_stand':'m_stand',474,Y,H*(W?.93:1))+(plate===1?plat(W?484:512,Y-H*.43):'')
-   +p('piet','Pieter',636,`<g transform="translate(1272 0) scale(-1 1)">${PIET8(636,Y,1.5)}</g>`+(plate===2?plat(622,Y-150):''),met.piet&&plate!==1,130)
-   +(talk||plate?'':thing7('food','The food',710,376,140,110,dot7(752,430))),[30,366,830,430],1);still8()};
+async function twinsGuests8(gone,next,say8,{hallBg,nm,low,cm,DM,SD,RM,ART}){const W=S.who==='w',met={},Y=1500;let q,c='The brit is finished, and the table is being laid.',s='',plate=0;
+ const plat=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse rx="${cm(13)}" ry="${cm(3.4)}" fill="#fffdf6" ${INK7s}/>${pic('br2',-cm(8),-cm(10.5),cm(16),cm(16)*META.br2[1]/META.br2[0])}</g>`,
+  room=talk=>{const h=cm(177),p=(k,t,x,f,done,w=216)=>talk?f:thing7(k,t,x-w/2,Y-h-6,w,h+12,f+(done?'':dot7B(x,Y-h*.45))),T=Y-cm(75);
+   const others=['gran','dadr','mumr','rb','norm','bow','dadd','mumd','chaz','ezra','bro'].filter(k=>k!==DM).map((k,i)=>whoAt(RM,ART[k],[330,560,790,1010,1240,1480,1715,1950,2180,2410][i],1060)).join('');
+   box7(2740,1690,hallBg+others
+   +p('mum',nm(DM),960,hold8(ART[DM],960,Y,h,BOY8),met.mum)+whoAt(RM,W?'bw_bride':'bm_groom',1200,Y)+(plate===1?plat(1200,Y-cm(W?80:72)):'')
+   +p('piet','Pieter',1440,`<g transform="translate(2880 0) scale(-1 1)">${PIET8(1440,Y,cm(172)/261)}</g>`+(plate===2?plat(1400,Y-cm(72)):''),met.piet&&plate!==1)
+   +p('moh','The mohel',740,whoAt(RM,'gm3',740,Y),met.moh)
+   +`<ellipse cx="1760" cy="${Y-4}" rx="200" ry="20" fill="#2a1408" opacity=".3"/><path d="M1580 ${T}H1940L1952 ${Y-14}H1568Z" fill="#fffdf6" ${INK7}/><path d="M1640 ${T+20}L1632 ${Y-20}M1760 ${T+20}V${Y-20}M1880 ${T+20}L1888 ${Y-20}" stroke="#c9b98f" stroke-width="5" opacity=".7"/><ellipse cx="1760" cy="${T}" rx="182" ry="24" fill="#fffdf6" ${INK7}/>`
+   +prop7('br0',1690,T+8,cm(34))+prop7('ml_salad',1845,T+10,cm(26))+(talk||plate?'':thing7('food','The food',1580,T-cm(32),360,cm(56),dot7B(1760,T+50))),[630,815,1330,740],1);still8()};
  S.t=575;await next(room);if(gone())return;
  for(;;){room();q=await pickOne(c,s,[['ok','Say a few words',1]]);if(gone())return;if(q==='ok')break;c=s='';
   if(q==='food'){plate=1;A.cloth();c='I take a plate for Pieter.';continue}
-  if(q==='mum'){await okay(`${mum}: “He’s asleep. I’ll keep him here, and you go and eat.”`,'','“Thank you”');if(gone())return}
-  if(q==='rab'){await okay('The Rabbi: “This meal is a mitzvah. So sit and eat, and leave the plates to somebody else.”','Peninei Halacha, Mishpacha 8:10','“I will”');if(gone())return}
-  if(q==='moh'){await okay('The mohel: “I’ll come back tomorrow morning to see him. If you want to ask me anything before then, phone me.”','','“We will. Thank you”');if(gone())return}
-  if(q==='gran'){await okay(`${gran}: “I was in shul the day ${W?'you were':'Rachel was'} named. It rained, and we all walked home under one umbrella.”`,'','“I didn’t know that”');if(gone())return}
-  if(q==='bro'){await okay(`${bro}: “I’ve never held a baby. Will you show me?”`,'','“Sit down, and put your arm under his head”');if(gone())return}
+  if(q==='mum'){await okay(`${nm(DM)}: “He’s asleep. I’ll keep him here, and you go and eat.”`,'','“Thank you”');if(gone())return}
+  if(q==='moh'){await okay('The mohel: “I can’t stay for the meal. I’ll come tomorrow morning to see him. If you want to ask me anything before then, phone me.”','','“We will. Thank you”');if(gone())return}
   if(q==='piet'){if(!met.piet){await okay('Pieter: “Mazal tov! Is that how you say it? And what’s his name?”','',`“${BOY8[1]}”`);if(gone())return}
    if(plate===1){plate=2;A.cloth();room();await okay('“This is for you. Thank you for Shabbat, there and back.”','','Give him the plate');if(gone())return}else if(!plate)c='Pieter has nothing to eat yet.'}
   met[q]=1;A.tick()}
- const L={him:['Our son’s name',`“Our son is ${BOY8[1]}. ${say8(BOY8)}”`],her:['Our daughter’s name',`“Our daughter is ${GIRL8[1]}. ${say8(GIRL8)}”`],ty:['Thank everyone','“Thank you to the Rabbi, to the mohel, to the kvatters, and to everyone who came and helped.”']},said=[];
+ const L={him:['Our son’s name',`“Our son is ${BOY8[1]}. ${say8(BOY8)}”`],her:['Our daughter’s name',`“Our daughter is ${GIRL8[1]}. ${say8(GIRL8)}”`],ty:['Thank everyone',`“Thank you to ${low(SD)}, who was the sandek, to the mohel, to the kvatters, and to everyone who came and helped.”`]},said=[];
  c='What do I tell them?';
  for(;;){room(1);q=await pickOne(c,'',[...Object.keys(L).filter(k=>!said.includes(k)).map(k=>[k,L[k][0]]),...said.length?[['ok','Sit down to eat',1]]:[]]);if(gone())return;if(q==='ok')break;said.push(q);c=L[q][1]}
  return 1}

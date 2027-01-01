@@ -168,6 +168,8 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 - **The ruler** (`src/items/sizes.js`): a room has an eye line and a scale, a thing has its height in centimetres, and `whoAt` and `thingAt` work out the drawing. `tests/check_sizes.py` plays a chapter and lists what is off.
 - **The friend who converts** (`the-friend-who-converts.js`, `the-friend-cards.js`): practice from a bank of cards, then the Beth Din, as the friend or beside them. It says that every test is different.
 - **Their first Shabbat** (`the-first-shabbat.js`): two lights, Rachel's prayer with Vezakeni, a boy or a girl asked for.
+- **The wedding presents** (`the-wedding-presents.js`): sixteen things on three towels (with a bracha, without, stays dry), then dipped one at a time.
+- **The brit** (`the-twins-days.js`): I choose the sandek, and the meal is in the hall. On the first Shabbat the sheva brachot meal is on Friday night, and the two cups are mixed.
 - **Sheva brachot** (`sheva-table.js`): a hall of thirty, ten men counted with Hoshia et amecha, seven brachot over two cups. `meal({at:'sheva',…})`.
 - **The new month and the Omer** are played by hand. `team/play-not-read.md` has the audit and the order of work for the rest.
 - **Havdalah by itself:** `#havdalah` at the end of the address (`onlyHav` in `shabbat-day.js`, `tests/play_havdalah.py`). The song's times are `HAVCUE` and `HAVEND`.
