@@ -24,31 +24,50 @@ def run(b,who,W,H):
         pg.wait_for_selector('#panel [data-v]');pg.click('#panel [data-v]');pg.wait_for_timeout(260)
     def start(k):pg.goto('file://'+os.path.abspath('index.html')+'#parts');pg.reload();pg.wait_for_selector('[data-yr]');pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=day]');pg.click(f'[data-c1={k}]')
     pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");start('fshab')
-    till('we lay the table');sh('bare')
-    for k,w in(('cup','Our names are on the bottom'),('cand','fifty-one'),('wine','For your first Shabbat'),('cover','onion')):tap(k);till(w);sh('put_'+k);pg.click('#panel [data-v]');pg.wait_for_timeout(260)
-    go('two places','laid');till('Two candles');sh('candles')
+    till('we bring our own things');sh('bare')
+    for k,w in(('cup','Our names are on the bottom'),('cand','fifty-one'),('wine','For your first Shabbat'),('cover','onion')):tap(k);till(w);sh('put_'+k)
+    pg.click('#panel [data-v]');pg.wait_for_timeout(260)
+    go('Our places are laid','laid');till('Two candles');sh('candles')
     if m:go('Rachel lights')
     else:tap('cand')
     pg.wait_for_timeout(2100);sh('covering',0)
     if m:go('She covers');till('shel Shabbat');ok('שֶׁל שַׁבָּת' in cap()+pan(),'the bracha');sh('bracha');pg.click('#panel button:not([disabled])')
     else:go('I cover my eyes');ok('Shabbat' in T.say('Shabbat candles','bracha'),'the bracha')
-    till('Many women pray');ok('4:1' in cap(),'no source');go('Many women pray','prays');till('a boy or a girl');sh('which');ok(pg.locator('#panel [data-v]').count()==2,'not two to choose from');pg.click('#panel [data-v=%s]'%('g' if m else 'b'))
-    till('please give us a '+('daughter' if m else 'son'));sh('prayer');ok(pg.evaluate("k=>localStorage.getItem(k)",'dawn_ask8_'+who)==('"g"' if m else '"b"'),'what was asked is not kept')
+    till('Many women pray');ok('4:1' in cap(),'no source');go('Many women pray','prays')
+    if m:
+        for i,w in enumerate(('Vezakeni legadel','zera kodesh','ume’irim et ha’olam')):till(w);sh(f'zak{i}');pg.click('#panel [data-am]');pg.wait_for_timeout(260)
+    else:z=T.say('Her prayer','zak');ok('legadel' in z and 'uvema’asim tovim' in z,'her prayer: '+z)
+    till('a boy or a girl');sh('which');ok(pg.locator('#panel [data-v]').count()==2,'not two to choose from');pg.click('#panel [data-v=%s]'%('g' if m else 'b'))
+    till('Please give us a '+('daughter' if m else 'son'));sh('prayer');ok(pg.evaluate("k=>localStorage.getItem(k)",'dawn_ask8_'+who)==('"g"' if m else '"b"'),'what was asked is not kept')
     # I leave in the middle of it and come back
-    pg.evaluate("document.querySelector('#menu').click()");pg.wait_for_selector('[data-tb=day]');start('fshab');pg.wait_for_selector('#panel [data-v]');sh('resume');pg.click('#panel [data-v]');till('please give us a '+('daughter' if m else 'son'));go('please give us')
-    go('Shabbat shalom','look');go('goes to shul' if not m else 'I go to shul','shul');go('Shalom Aleichem','home');T.say('Shalom','shalom');go('Eshet Chayil','eshet0');ok('mi yimtza' in T.say('Eshet','eshet'),'Eshet Chayil')
-    till('Who says it');sh('who');tap('pal' if m else 'me');tap('wine');tap('cup','kid')
+    pg.evaluate("document.querySelector('#menu').click()");pg.wait_for_selector('[data-tb=day]');start('fshab');pg.wait_for_selector('#panel [data-v]');sh('resume');pg.click('#panel [data-v]');till('Please give us a '+('daughter' if m else 'son'));go('Please give us')
+    go('Shabbat shalom','look');go('Shalom Aleichem','home');T.say('Shalom','shalom');go('Eshet Chayil','eshet0');ok('mi yimtza' in T.say('Eshet','eshet'),'Eshet Chayil')
+    till('Who says it');sh('who');tap('bride');tap('wine');tap('cup','kid')
     if m:
         for i,w in enumerate(('Yom hashishi','hagafen','mekadesh haShabbat')):till(w);sh(f'kid{i}');pg.click('#panel [data-am]');pg.wait_for_timeout(260)
         go('passes the cup')
     else:ok('mekadesh haShabbat' in T.say('Kiddush','kiddush'),'Kiddush');go('I drink')
+    def see(g):
+        pg.wait_for_selector(f'#shul .tp[data-g="{g}"]',state='attached')
+        for _ in range(9):
+            a=pg.evaluate("g=>{const e=document.querySelector(`#shul .tp[data-g=\"${g}\"]`);if(!e)return null;const r=e.getBoundingClientRect();return[r.left+r.width/2,innerWidth]}",g)
+            if a and 24<a[0]<a[1]-24:break
+            pg.locator('#shul .svl').nth(0 if a[0]<a[1]/2 else 1).click();pg.wait_for_timeout(900)
+        tap(g)
     def mid():
-        for _ in range(8):
-            pg.wait_for_selector('#panel [data-v]')
-            if 'every Friday' in cap():break
-            sh('talk',0);pg.click('#panel [data-v]');pg.wait_for_timeout(320)
-        till('every Friday');sh('every');pg.click('#panel [data-v=%s]'%('torah' if m else 'guest'));till('You choose' if m else 'new in shul');sh('plan');pg.click('#panel [data-v]');pg.wait_for_selector('#shul .tp[data-g=chick]',state='attached');pg.wait_for_timeout(300)
-    T.meal(1,['soup','chick'],add=('Retzei',),motzi=1 if m else 0,mid=mid,shot='meal');go('on their own','end0');pg.wait_for_selector('#panel [data-b]');sh('end');t=pan()
+        till('go round the tables');sh('round',0);l=('moust','rb','ezra','noa','mumd','norm','bow')[:7 if m else 2]
+        for k in l:see(k);till(':');sh('r_'+k,0);pg.click('#panel [data-v=ok]');pg.wait_for_timeout(300)
+        if not m:till('Who else');pg.click('#panel [data-v=seat]')
+    T.meal(1,['soup','chick'],add=('Retzei',),motzi=1 if m else 0,zimun=1,mid=mid,shot='meal');go('Shabbat is our new face','sheva')
+    for i,k in enumerate(('bow','dadd','ezra','chaz','norm','bro')):
+        till('first one' if not i else 'before the wine' if i==5 else 'next one')
+        if not i:sh('ask7',0)
+        see(k);till(f'{i+1} of 7');sh(f'seven{i}',0);pg.click('#panel [data-am]');pg.wait_for_timeout(260)
+    go('for the seventh','seventh');till('7 of 7');pg.click('#panel [data-am]');till('mix the wine');sh('mix0');tap('shv');pg.wait_for_timeout(700);sh('mix1',0);till('back again');tap('ben');go('The Rabbi drinks first')
+    if m:till('I give it to Rachel');sh('give',0);tap('bride');go('Rachel drinks')
+    else:go('he drinks');go('it comes to')
+    go('until Shabbat is out');till('every Friday');sh('every');pg.click('#panel [data-v=%s]'%('torah' if m else 'guest'));till('You choose' if m else 'new in shul');sh('plan');pg.click('#panel [data-v]')
+    pg.wait_for_selector('#panel [data-b]');sh('end');t=pan()
     ok('two candles' in t and ('a daughter' if m else 'a son') in t and ('learn something' if m else 'join us') in t,'end: '+t)
     ok(not any(w in ' '.join(seen).lower() for w in('twin','both of them','pregnan','baby','babies','answered')),'a hint of what is coming')
     # the news: once with what was asked, and without a word if nothing was, or if what is kept is odd
@@ -68,5 +87,8 @@ with sync_playwright() as p:
     for a in sys.argv[1:] or['m,390,780','w,320,568']:
         who,W,H=a.split(',')
         try:E+=run(b,who,int(W),int(H))
-        except Exception as x:E.append(f'{a} stopped: {str(x)[:700]}')
+        except Exception as x:
+            for c in b.contexts:
+                for q in c.pages:q.screenshot(path=f'fshab_stop_{who}{W}.png');E.append(q.inner_text('#cap')[:120])
+            E.append(f'{a} stopped: {str(x)[:700]}')
     b.close();print('ERRORS',E)
