@@ -76,6 +76,8 @@ function meal(o){const my=run,gone=()=>my!==run,k=o.k||'eat',D=o.day||[],shab=D.
    if(o.mayim){st.ma=1;set();A.water();await okay(`${o.mayim} pours water over his fingers: mayim acharonim.`,'Many do this before bentshing. I don’t.','Go on');if(gone())return{left:1};st.ma=0;set()}
    /* three men who ate together, and I am one of them if I'm Daniel */
    if((o.men||0)+(M()?1:0)>=3){const L=o.lead||'The host';
+    /* the men who make the zimun stay in sight under the words, on a small phone too */
+    if(T[0]==='ml_many'||T[0]==='ml_shab'){const base=shulFit;shulFit=()=>{const c=$('#cap').getBoundingClientRect(),p=$('#panel').innerHTML?$('#panel').getBoundingClientRect():null,t=c.height?c.bottom+6:62,b=p&&p.height?p.top-6:vh-90;Z=[450,530,Math.max(500,(b-t)*760/vw)];base()}}
     await okay(`<span class="he" style="display:block;font-size:20px">רַבּוֹתַי נְבָרֵךְ</span>${L}: “Rabotai, nevarech.”`,'My friends, let us bentsh.'+(o.teach?' This is a zimun, because three men have eaten bread together.'+(M()?'':' I answer too.'):''),'Answer');if(gone())return{left:1};cap('');await sayIt('mzim1');if(gone())return{left:1};
     await okay(`<span class="he" style="display:block;font-size:20px">בִּרְשׁוּת מָרָנָן וְרַבָּנָן וְרַבּוֹתַי, נְבָרֵךְ שֶׁאָכַלְנוּ מִשֶּׁלּוֹ</span>${L}: “Birshut maranan verabanan verabotai, nevarech she’achalnu mishelo.”`,'With your leave, teachers and friends, let us bless Him whose food we have eaten.','Answer');if(gone())return{left:1};cap('');await sayIt('mzim2');if(gone())return{left:1}}
    const add=[];if(D.includes('chan')||D.includes('pur'))add.push('hanis');if(D.includes('shab'))add.push('retzei');if(D.includes('rc')||D.includes('yt'))add.push('yaaleh');

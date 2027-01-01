@@ -201,7 +201,7 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
  /* ---- lunch: at home with the guest I asked, or at Ezra's long table. Sam, 31 December: "Yes to Zimun as part of Shabbat. Sometimes we'll have 3 men at the meal
     and do the zimun and sometimes we don't." At home there are two of us, so there is none. In the picture of Ezra's table there are three men, so there is one,
     and Rachel answers it. Peninei Halacha, Berakhot 5:1, 5:5 and 5:7 ---- */
- const loaves=`<g transform="translate(600 560)">${[0,1].map(i=>`<ellipse cx="${-46+i*92}" cy="0" rx="50" ry="20" fill="#c98a45" stroke="#6b4320" stroke-width="3"/><path d="M${-80+i*92} -4q16 -14 34 0q16 -14 34 0" fill="none" stroke="#6b4320" stroke-width="3"/>`).join('')}</g>`,
+ const loaves=`<g transform="translate(604 482) scale(.72)">${[0,1].map(i=>`<ellipse cx="${-46+i*92}" cy="0" rx="50" ry="20" fill="#c98a45" stroke="#6b4320" stroke-width="3"/><path d="M${-80+i*92} -4q16 -14 34 0q16 -14 34 0" fill="none" stroke="#6b4320" stroke-width="3"/>`).join('')}</g>`,
   lunch=()=>room('living','',loaves+me(430,744,410)+(o.guest?guestW(S.who,3,790,744,395):''),[612,470,640]);
  if(o.guest){await next(()=>{S.t=770;lunch()});if(gone())return;
   await okay(`${o.guest}: “I came late, and I haven’t heard Kiddush.”`,'So I make it again, for both of us.','Fill the cup');if(gone())return;
