@@ -726,3 +726,4 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - And then: "Passive is right, but it can still be a longer one. Or actually we give them the choice - to play as Josh/Leah, or to be there and supportive".
 - On length: "Don't you think it should be more questions? You keep trying to keep it down like you pay a penalty for going longer? Let it linger, live with it".
 - The twins' names: "Names book but at the end there's an option to write a hebre name of your choice".
+- Sheva brachot: "Sheva Brachot we need 10 men remember? Much bigger meal, like 20 people or more".
