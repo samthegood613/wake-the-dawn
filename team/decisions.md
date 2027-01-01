@@ -760,3 +760,5 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - Tu Bishvat: "the game of the year is a good idea but too simple. The tachunan is also good but very text based I wonder if there's a better way. Yes to the fruit obviously it's on your list to paint properly. Make it that 50% of the time I find a worm in the date".
 - The order of the fruit: "Add my favourite saying to the order of the fruit. To remember it, remember that Our Dad Got Free Parking. Show a little picture of a dad so happy because he got free parking".
 - Simchat Torah: "Remember for Simchat Torah that the shul is side by side. Either clear the pews and do it there or do it in the Simcha hall". (Editor chose our shul with the pews cleared.)
+- What Rachel asks for at the Shabbat candles, such as her work this week: "Yes, leave them".
+- The Rabbi's head, stage 1, with Editor's two changes suggested: "Show me with the changes before I approve".
