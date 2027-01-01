@@ -277,7 +277,7 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
   if(to==='gate'){o.gave=1;break}
   const f=fault();boxed(1370,2064,yardArt(o,{table:1}),near(...BOX));await snap();if(gone())return;cap('');
   const p=askPhoto((o.asked?'':'My sukkah. ')+how()+(o.asked?' How’s this?':' Is it all right?'),'sukphoto',f?f[1]:`${WHERE[o.spot]} The walls stand firm, there’s more shade than sun, and rain can come through. It’s a kosher sukkah.${pin}`);
-  (async()=>{while(!gone()&&!$('[data-pd]'))await wait(60);if(gone())return;const u=$('#rp .bub');if(f){A.no();u&&u.classList.add('no')}else{A.good(5);LS.set('badge_sukkah_'+S.who,1);const m=$('#panel .ms1');if(m)m.scrollTop=9999}})();
+  (async()=>{while(!gone()&&!$('[data-pd]'))await wait(60);if(gone())return;const u=$('#rp .bub');if(f){A.no();u&&u.classList.add('no')}else{A.good(5);badge('sukkah');const m=$('#panel .ms1');if(m)m.scrollTop=9999}})();
   await p;if(gone())return;if(!f)break;o.asked++;await next(0);if(gone())return;no=f.slice(2);
   /* to move it I lift the branches off first */
   if(f[0]==='spot'){o.heap=[...o.heap,...o.roof];o.roof=[];laid();await place(no);if(gone())return;await next(0);if(gone())return;no=0;to='front'}else to=f[0]}}
@@ -445,7 +445,7 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
     /* open to the garden, with people going past: they aren't alone together */
     await next(0,()=>boxed(1370,2064,yardArt(o,{table:1,sit:ra(172,372,142)+jo(296,372,142),people:who('fw0',262,92,318)+who('fm1',180,120,340)}),near(-300,-540,640,720),1));if(gone())return;
     say('I take my plate out and sit down with Josh.','The sukkah is open to the garden, and the neighbours come past.');await pause(3400);if(gone())return;
-    LS.set('badge_orchim_'+S.who,1);A.good(5);cap('');panel(PIN);shulFit();await pause(3200);if(gone())return;$('#panel').innerHTML=''}}}
+    badge('orchim');A.good(5);cap('');panel(PIN);shulFit();await pause(3200);if(gone())return;$('#panel').innerHTML=''}}}
  {const inn=o.eat==='in',tb=x=>boxed(900,1350,inn?pic('ml_home',0,0,900,1350)+x:pic('ml_suk',0,0,900,1350)+(o.josh==='join'?`<clipPath id="jcl"><path d="M0 0H900V690H0z"/></clipPath><g clip-path="url(#jcl)">${jo(640,694,250)}</g>`:'')+(o.own?boxE(180,905,.62,etrog(o.etrog,180,892,.5)):'')+x,[60,560,780,660]),br=mThing('bread','br0','The bread',450,1040,230),cup=mThing('cup','o_natla','The washing cup',190,1040,130),
    card=inn?'':thingS('card','The card with Leishev',620,900,210,170,'<ellipse cx="725" cy="1054" rx="96" ry="9" fill="#3a2010" opacity=".25"/><path d="M640 1052L654 920H804L818 1052z" fill="#fbf3dc" stroke="#3a2417" stroke-width="4" stroke-linejoin="round"/><text x="729" y="974" text-anchor="middle" direction="rtl" font-size="30" fill="#2f4a78" font-family="\'Frank Ruhl Libre\',serif">לֵישֵׁב בַּסֻּכָּה</text><text x="729" y="1010" text-anchor="middle" font-size="18" fill="#3a2a18" font-family="Lexend,sans-serif">Leishev basukkah</text>',[729,1036]);
   await next(770,()=>tb(cup+br+card));if(gone())return;

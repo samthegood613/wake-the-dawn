@@ -124,7 +124,7 @@ const DODI9=[['לְכָה דוֹדִי לִקְרַאת כַּלָּה, פְּנ
 /* ----- Rachel's own prayer at her candles. Sam, 1 January 2027: "she gets to choose different things that she asks for, or there's an open box that she types in."
    "Many women pray after lighting": Peninei Halacha, Shabbat 4:1. The bracha has brought Shabbat in for her, so she says her own words, and nothing is written down.
    dawn_prayer keeps what she asked for, and it comes back once, the next Friday. Her own words are never in the caption, because the testers' button sends the caption.
-   dawn_herPrayer is true once she has prayed in her own words. It's for a badge that comes later ----- */
+   dawn_herPrayer is true once she has prayed in her own words. Her badge looks at it (badges.js) ----- */
 const ASKW={fam:['My mother and father','my mother and father'],ill:['A friend who isn’t well','a friend who isn’t well'],home:['My home','peace in my home'],isr:['Israel','peace in Israel'],work:['My work','my work this week']},
  askLine=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1),
  lastAsk=()=>{const p=LS.get('prayer',null);return p&&Array.isArray(p.ask)?{ask:p.ask.filter(k=>ASKW[k]),own:typeof p.own==='string'?p.own.slice(0,120):''}:null},
