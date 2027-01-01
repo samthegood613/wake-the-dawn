@@ -363,3 +363,11 @@ One sheet, each by itself on a plain background, straight from the front, no wri
 - a cloth bag, open, and the same bag tied with string
 - three white bowls: cloves, cinnamon bark, and both with dried orange peel
 - a rolled parchment tied with nothing, and an empty mezuzah case, open, lying flat. No letters on the case
+
+### 25. The power cut, the mezuzot, Zachor and two fasts (after section 24)
+All drawn in code until you paint them. No people.
+- a home's board of switches; a gas lamp on a gatepost, lit; our road at night with every house dark
+- a front doorway with a mezuzah, close; a mezuzah parchment open and rolled (no real letters); a magnifying glass; a screwdriver; a sofer's table with a quill and ink; a wooden box for genizah
+- a Chumash and a siddur, closed; a metal plate for coins; a 50c, R1 and R5 coin, plain, with no writing
+- a dry hillside with three terraces; a small ruin, smoking; a row of vines on a wire; a low wooden table with two cups; a scroll tied and open
+- an army's tent, striped; a memorial candle in a glass, unlit and lit; two old books, closed and open; a kitchen sink with a tap

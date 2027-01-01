@@ -1,4 +1,4 @@
-"""Lighting for Chanukah in my window, by hand: the third night and the eighth, or the first (the shop and the show are in play_chanukahshow.py and play_chagim.py).
+"""Lighting for Chanukah in my window, by hand: the third night and the eighth, or the first and then the Tenth of Tevet, after the first and the eighth (the shop and the show are in play_chanukahshow.py and play_chagim.py).
 python3 tests/play_chanukah.py m,390,780,3 w,320,568,1 m,390,780,8. Prints ERRORS [] if all is well"""
 import sys,os
 from playwright.sync_api import sync_playwright
@@ -70,7 +70,25 @@ def run(b,who,W,H,N,E):
         pg.click('#panel [data-v=hamotzi]');says('fried in oil',True);sh('bracha');pg.click('#panel [data-v=mezonot]');T.say('Mezonot')
         for i in range(3):tap('dn')
         pg.click('#panel [data-v=hamichyah]');T.say('');says('fried in oil')
-    sh('night');pg.click('[data-hb]');pg.wait_for_selector('#panel [data-b]');sh('end');c.close()
+    sh('night');pg.click('[data-hb]');pg.wait_for_selector('#panel [data-b]');sh('end')
+    # a week later: the Tenth of Tevet
+    if N!=3:
+        go=lambda t:(pg.wait_for_selector(f'#panel .btn:has-text("{t}")'),pg.wait_for_timeout(250),pg.click(f'#panel .btn:has-text("{t}")'),pg.wait_for_timeout(250))
+        if N==8:go('Another night');pg.wait_for_selector('.nights');sh('which2');pg.click('[data-tv]')
+        else:pg.evaluate("w=>openYear(w,'tevet')",who)
+        says('Chanukah was a week ago');sh('tevet_night');go('Get ready')
+        if N==8:go('sleep until');go('Sleep');says('04:15');says('while I was asleep');go('Get up')
+        else:
+            go('wake early')
+            for i in range(12):go('Earlier')
+            go('Set the alarm');says('04:00');go('Put them');go('Sleep');says('My alarm wakes me');go('Water and a rusk');go('Morning')
+        says('still open');sh('siege0');tap('a');says('with his army');tap('c');says('all round');tap('b');says('Every road is shut');sh('siege');go('Start')
+        says('other sad things');sh('table0')
+        for k,t in(('gr','Greek'),('ez','Ezra'),('can','Kaddish')):tap(k);says(t)
+        sh('table1');go('Carry on');says('sun has set');tap('rusk');says('Not yet',True)
+        for i in range(3):tap('star');pg.wait_for_timeout(300)
+        says('fast is over');sh('stars');tap('rusk');T.say('Mezonot');pg.wait_for_timeout(500);tap('glass');T.say('Shehakol');pg.wait_for_selector('#panel [data-b]');sh('tevet_end')
+    c.close()
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome');E=[]
     for a in sys.argv[1:] or['m,390,780,3','w,320,568,1','m,390,780,8']:

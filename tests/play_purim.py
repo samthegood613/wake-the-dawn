@@ -32,6 +32,10 @@ def run(b,who,w,h):# the puppet show has its own test, play_television.py
         fits();pg.click(f'[data-y={k}]')
     # ---- Purim
     pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');pg.click('[data-y=purim]');learn()
+    # the Shabbat before: Zachor, with no money. Then, after the fast's morning, the half shekel
+    Z=make(pg,er,sh);Z.tap('sid','zachor');ok('follow in a Chumash' in cap(),'siddur: '+cap());Z.tap('box');ok('muktzeh' in cap(),'money on Shabbat: '+cap());sh('no_money');Z.tap('chum');Z.tap('z2');ok('isn’t there yet' in cap(),'ahead: '+cap())
+    for i in range(4):Z.tap(f'z{i}');sh(f'zachor{i}') if i in(0,2) else 0
+    pg.wait_for_function("()=>document.querySelector('#cap').innerText.includes('Haman came from Amalek')",timeout=20000);sh('zachor_end');pg.click('#panel [data-hb]')
     # the night before the Fast of Esther: one of us sets the alarm (too late first), the other sleeps until the usual time
     pg.wait_for_selector('#panel [data-v=ok]',timeout=20000);ok('Fast of Esther' in cap(),'the night before: '+cap());sh('fast_night');v('ok');pg.wait_for_selector('#panel [data-v=yes]');ok('05:37' in cap() and '06:00' in pan(),'the fast: '+cap()+pan());sh('fast_decide')
     if who=='m':
@@ -42,7 +46,11 @@ def run(b,who,w,h):# the puppet show has its own test, play_television.py
         v('ok');v('both');sh('fast_ate');v('ok')
     else:
         v('no');v('ok');pg.wait_for_selector('#panel [data-v=ok]');ok('06:00' in cap() and '05:37' in cap(),'slept: '+cap());sh('fast_slept');v('ok')
-    K=make(pg,er,sh)
+    K=make(pg,er,sh);K.tap('r5','half');ok('Half of a rand' in cap(),'R5 first: '+cap())
+    for k in('h2','h1','h4'):K.tap(k)
+    ok('terumah' in cap(),'three halves: '+cap());sh('half_given')
+    if who=='m':K.tap('r5');ok('add as much' in cap(),'more: '+cap())
+    pg.click('#panel [data-hb]')
     AT=dict(bag=(660,850),shelf=(225,250),bsk=(596,440),later=(130,185),a=(215,500),b=(585,500),shul=(215,1095),noa=(285,760),box=(655,515))
     def drag(k,to):
         # carried with the finger to the middle of a place

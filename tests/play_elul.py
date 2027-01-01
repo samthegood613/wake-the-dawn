@@ -1,5 +1,6 @@
 import sys,os
 from playwright.sync_api import sync_playwright
+from taps import make
 # plays Elul by hand: the mistakes first, then what's right. python3 tests/play_elul.py m,390,780 w,320,568
 # A real finger taps and drags (touch events). Daniel follows the shofar, goes to Ezra first and comes back to him, and is too slow with HaMelech HaKadosh.
 # Rachel goes to work before the shofar, and leaves Noa until after Selichot. Then the Ten Days. With `box` at the end, the money for kapparot goes straight into the box. Prints ERRORS [] if all is well
@@ -83,6 +84,22 @@ def play(b,who,W,H,E,box):
         has('wake us');sh('four');go('Turn')
     else:tap('bag')
     at('page');has('Shemini Atzeret');sh('pages');tap('page');has('from Ashrei');tap('turn');tap('page');has('the earth is Hashem');tap('turn');sh('ori');tap('page');read(4,False);sh('verse');tap('turn')
+    # my mezuzot: the front door's is fine and goes straight back, the bedroom's goes to the sofer and another goes up
+    def up(fresh):
+        put=lambda p:(tap('mez'),tap(p))
+        put('left');has('on the right');put('low');has('Higher')
+        if fresh:put('right');has('First the bracha');tap('sid');pg.wait_for_selector('#panel .lines');ok=pg.inner_text('#panel');sh('bracha',True)
+        else:tap('sid');has('no bracha')
+        if fresh:
+            while pg.query_selector('#panel .lines'):
+                a=pg.query_selector('#panel [data-all]')
+                if a:a.click()
+                pg.click('#panel [data-n]');pg.wait_for_timeout(200)
+        put('right');has('slant it');go('Screw');has('right for both');tap('mez');go('Screw');has('leans in');sh('leans');tap('mez');go('Screw')
+    at('driver');sh('mezuzah');tap('driver');tap('top');tap('driver');tap('mez') # one screw left: a tap takes it there
+    at('case');sh('case');tap('case');tap('env');has('look at it myself');tap('part0');sh('letters');tap('part1','part2');has('is whole');tap('scroll');tap('env');has('doesn’t need the sofer');tap('scroll');tap('case');up(0)
+    at('case');tap('case','part2');has('letter tav');sh('crack');tap('part0','part1');tap('scroll');tap('case');has('The sofer can');tap('scroll');tap('env')
+    at('old');has('isn’t kosher any more');sh('sofer');tap('old');tap('case');has('doesn’t go back');tap('new');tap('gen');has('This is the new one');tap('old');tap('gen');tap('new');tap('case');at('sid');sh('bedroom_door');up(1)
     # 2 the notebook
     at('mum');sh('notebook')
     if who=='m':
@@ -111,6 +128,20 @@ def play(b,who,W,H,E,box):
     if not(len(lines)==3 and all(len(x)<=45 for x in lines)):E.append(f'lines {lines}')
     # the Ten Days, a chapter of their own
     pg.evaluate(f"openYear('{who}','ten')")
+    # the Fast of Gedaliah. One sleeps, and the other gets up before daybreak
+    has('Rosh Hashanah is over');sh('gedaliah_night');go('Get ready')
+    if who=='m':go('sleep until');go('Sleep');has('05:04');has('while I was asleep');sh('slept');go('Get up')
+    else:
+        go('wake early');go('Set the alarm');has('too late')
+        for i in range(9):go('Earlier')
+        go('Set the alarm');has('04:45');go('Put them');go('Sleep');has('My alarm wakes me');go('Water and a rusk');go('Morning')
+    at('tem');sh('ged0');tap('tem');has('Babylon');tap('vine');has('governor');tap('note');has('warned');sh('ged_note');tap('table');has('Mitzpah');sh('ged_table');go('Start')
+    at('mug');sh('coffee');tap('cal');has('another day instead');drag('mug','me');has('any more');drag('mug','sink');has('go on fasting');sh('poured');go('Carry on')
+    at('glass');sh('sunset');tap('glass');has('Not yet')
+    for i in range(3):tap('star');pg.wait_for_timeout(300)
+    has('fast is over');sh('stars');tap('glass');T=make(pg,E,sh);T.say('Shehakol');has('');at('rusk');sh('drunk')
+    if who=='m':tap('rusk');T.say('Mezonot')
+    else:go('In to supper')
     # 7 the Ten Days
     at('mel');sh('king');drag('kel',(578,400));has('rest of the year');drag('mel',(578,400));sh('king_in');go('Daven');at('mel');sh('quickly')
     if who=='w':tap('mel');has('straight away');sh('caught');go('Finish')

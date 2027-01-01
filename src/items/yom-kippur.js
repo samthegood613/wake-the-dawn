@@ -99,8 +99,8 @@ await handsOn({W:900,H:1342,box:[40,330,820,880],bg:'#d9b98c',say:'I lay the tab
     q=await handsOn({W:800,H:920,box:[30,160,760,750],bg:'#b98957',say:gave?'':sat?'':'Mussaf is over, and there’s a break before Mincha.',back:()=>yz_room()+yz_door()+(gave?kp_sit(old+'s',w):sat?kp_sit(me3+'s',w):''),
      things:()=>[{k:'door',x:40,y:170,w:220,h:490,name:'The side door, for some air',tap:ui=>ui.done('door')},
       ...(gave?[]:[{k:'seat',x:470,y:sat?550:600,w:270,h:sat?290:240,name:sat?'Me, sitting. I can stand up':'My seat',art:'',tap:ui=>{sat=1-sat;A.cloth();ui.say(sat?'I sit for a while.':'');ui.draw()}},{k:'old',x:276,y:420,w:150,h:410,name:w?'An older woman with no seat':'An older man with no seat',art:kp_by(old+'l',352,810,380,!w),tap:ui=>{gave=1;sat=0;A.cloth();ui.say(w?'“Please, have my seat.” She sits down.':'“Please, have my seat.” He sits down.');ui.draw()}}])],
-     front:()=>yz_pew()+(sat?'':stand7(w?'w_stand':'m_stand',300+(gave?40:-130),890,360)),bar:()=>['Mincha is starting',ui=>ui.done('go')]});if(gone())return;if(q==='go')break;out=1;A.door()}
-   await fade(Math.min(960,S.t+20),()=>view('out',600,stand7(w?'w_stand':'m_stand',520,770,290)+TP('door',515,350,172,236,'The doors of the shul')));if(gone())return;await pickOne('I stand outside for a while.','',[]);if(gone())return;A.door();out=0}}
+     front:()=>yz_pew()+(sat?'':stand7(w?'w_shab':'m_shab',300+(gave?40:-130),890,360)),bar:()=>['Mincha is starting',ui=>ui.done('go')]});if(gone())return;if(q==='go')break;out=1;A.door()}
+   await fade(Math.min(960,S.t+20),()=>view('out',600,stand7(w?'w_shab':'m_shab',520,770,290)+TP('door',515,350,172,236,'The doors of the shul')));if(gone())return;await pickOne('I stand outside for a while.','',[]);if(gone())return;A.door();out=0}}
  await fade(990,()=>shul5(.06));if(gone())return;
  {let n=0;/* Yonah 1:1-3, 1:12, 2:1-2, 3:1-3 */await handsOn({W:800,H:860,box:[10,10,780,840],bg:'#2f4f6a',say:'It’s late afternoon, and we read the book of Yonah. Hashem sends him to the city of Nineveh.',sub:'Where does he go?',back:()=>kp_yonah(n),
    things:()=>[{k:'city',x:20,y:130,w:330,h:330,name:'The road to Nineveh',art:'',tap:ui=>{if(n<3)return ui.say(n?'Not yet.':'That’s where he was sent, and he didn’t go.',n?'':'Yonah 1:3');n=4;A.step();ui.say('Hashem sends him again, and this time he goes.','Yonah 3:1 to 3');ui.draw();ui.busy=1;setTimeout(()=>ui.done(),2600)}},
@@ -160,13 +160,13 @@ async function yizkor(k,to,gone,back){const w=S.who,st=w==='m'?[['km1l',520],['k
   man=(n,x,y,h,f)=>`<ellipse cx="${x}" cy="${y}" rx="${h*.17}" ry="${h*.024}" fill="#2a1408" opacity=".3"/>${figW(n,x,y,h,f)}`,
   /* beside the last row: the side door, my empty place with my siddur on it, and the people who stay */
   /* Painter's side aisle, for the men. The women's section is drawn until it's painted */
-  sideM=()=>{view('yz_side',560,thing7('door','The side door',724,410,290,930,dot7(872,800))+man(go[0],690,1170,tallAt('yz_side',go[0],690,1170,1),1)+man(go[1],880,1290,tallAt('yz_side',go[1],880,1290,1),1)+man('m_stand',500,1440,tallAt('yz_side','m_stand',500,1440,1)));lookAt(560,1040,880)},
+  sideM=()=>{view('yz_side',560,thing7('door','The side door',724,410,290,930,dot7(872,800))+man(go[0],690,1170,tallAt('yz_side',go[0],690,1170,1),1)+man(go[1],880,1290,tallAt('yz_side',go[1],880,1290,1),1)+man('m_shab',500,1440,tallAt('yz_side','m_shab',500,1440,1)));lookAt(560,1040,880)},
   inside=()=>w==='m'?sideM():box7(800,920,yz_room()
    +thing7('door','The side door',74,326,154,334,`<g transform="translate(150 654) scale(.69) translate(-150 -654)">${yz_door()}</g>${dot7(150,430)}`)
    +man(go[0],130,730,tallAt('kip_side',go[0],130,730),1)+man(go[1],262,790,tallAt('kip_side',go[1],262,790),1)
    +/* a chag, so nobody has tefillin on */st.map(([n,x])=>{const h=tallAt('kip_side',n,x,770),W1=h*META[n][0]/META[n][1];return pic(w==='m'?n+'_x':n,x-W1/2,770-h,W1,h)}).join('')
    +yz_pew()
-   +man(w+'_stand',372,890,tallAt('kip_side',w+'_stand',372,890)),[30,160,760,750]),
+   +man(w+'_shab',372,890,tallAt('kip_side',w+'_shab',372,890)),[30,160,760,750]),
   put2=()=>{inside();$('#shul svg').insertAdjacentHTML('beforeend',w==='m'?thing7('seat','My seat',20,1200,330,330,dot7(150,1420)):thing7('seat','My seat',440,560,340,320,`<g transform="translate(606 622)">${pic('o_siddur',-29,-30,58,55)}</g>${dot7(606,760)}`))};
  await okay('Next is Yizkor. People remember relatives who have died, and promise to give tzedakah for them.','It comes after the Torah reading, four times a year. Peninei Halacha, Festivals 2:8');if(gone())return;
  await okay('The custom is that those whose parents are both living go out, and the others stay.','That way nobody stands silent while the others say it.');if(gone())return;
@@ -176,7 +176,7 @@ async function yizkor(k,to,gone,back){const w=S.who,st=w==='m'?[['km1l',520],['k
   await pages7('#4a3a6a',YIZ,'Close the siddur');if(gone())return;
   await okay('The others come back in.','Yizkor is said on Yom Kippur, Shemini Atzeret, the last day of Pesach and the second day of Shavuot.');if(gone())return;await to(S.t,back);return}
  A.door();
- await to(S.t,()=>{view('out',600,man(go[0],388,752,tallAt('out',go[0],388,752))+man(go[1],805,748,tallAt('out',go[1],805,748),1)+man(w+'_stand',520,770,tallAt('out',w+'_stand',520,770))+`<g transform="matrix(1 0 0 -1 0 ${2*META.out[1]-1})" pointer-events="none">${pic('out',0,0,...META.out)}</g>`+TP('door',515,350,172,236,'The doors of the shul'))});if(gone())return;
+ await to(S.t,()=>{view('out',600,man(go[0],388,752,tallAt('out',go[0],388,752))+man(go[1],805,748,tallAt('out',go[1],805,748),1)+man(w+'_shab',520,770,tallAt('out',w+'_shab',520,770))+`<g transform="matrix(1 0 0 -1 0 ${2*META.out[1]-1})" pointer-events="none">${pic('out',0,0,...META.out)}</g>`+TP('door',515,350,172,236,'The doors of the shul'))});if(gone())return;
  await pickOne('We wait outside for a few minutes. Then somebody opens the door for us.','Yizkor is said on Yom Kippur, Shemini Atzeret, the last day of Pesach and the second day of Shavuot.',[]);if(gone())return;A.door();
  await to(S.t,back)}
 /* The other two days come at the end of their own chapters: the second day of Shavuot, after Megillat Ruth (Sam's book 5.13), and the last day of Pesach */

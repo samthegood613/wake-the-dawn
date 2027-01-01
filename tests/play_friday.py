@@ -1,11 +1,13 @@
 import sys,os,json,re
 from playwright.sync_api import sync_playwright
 from taps import make
-# plays Friday twice: m forgets things and meets them later, w gets everything ready. python3 tests/play_friday.py m,390,780 w,320,568
+# plays Friday twice: m forgets things and meets them later, w gets everything ready, and the power goes off at her supper. python3 tests/play_friday.py m,390,780 w,320,568
+# m,390,780,power: it goes off at his supper too
 # Everything is done with real taps, drags and holds. Prints ERRORS [] if all is well
-def run(b,who,W,H):
+def run(b,who,W,H,power=0):
+    power=power or who=='w'
     pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2,has_touch=False);pg.set_default_timeout(20000);E=[];pg.on('pageerror',lambda e:(E.append(str(e)),print('PAGE',e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0]
-    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true');localStorage.setItem('dawn_prayer',JSON.stringify({w:'2026-12-25',ask:['isr'],own:'I ask it for them'}))");pg.reload();pg.wait_for_timeout(700);cap=lambda:pg.inner_text('#cap');pan=lambda:pg.inner_text('#panel')
+    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true');localStorage.setItem('dawn_power','%s');"%int(bool(power))+"localStorage.setItem('dawn_prayer',JSON.stringify({w:'2026-12-25',ask:['isr'],own:'I ask it for them'}))");pg.reload();pg.wait_for_timeout(700);cap=lambda:pg.inner_text('#cap');pan=lambda:pg.inner_text('#panel')
     def sh(k):
         pg.wait_for_timeout(350);n[0]+=1;pg.screenshot(path=f'fr_{who}{W}_{n[0]:02d}_{k}.png')
         r=pg.evaluate("()=>{const c=document.querySelector('#cap').getBoundingClientRect(),d=document.querySelector('#panel'),e=d.getBoundingClientRect();return[c.height&&document.querySelector('#cap').innerText&&d.innerHTML?e.top-c.bottom:9,innerHeight-e.bottom-60,d.scrollHeight-d.clientHeight]}")
@@ -128,14 +130,22 @@ def run(b,who,W,H):
     T.wash('wash');T.tap('bread');pg.wait_for_selector('#shul .tp[data-g=half]',state='attached');pg.wait_for_timeout(600);T.tap('half');ok('must be whole' in cap(),'half: '+cap());T.tap('up');pg.click('[data-hm]');pg.wait_for_timeout(250);ok('two whole loaves' in cap(),'one loaf: '+cap());T.tap('low');sh('both');pg.click('[data-hm]');nx()
     T.tap('up');ok('Tonight it’s the lower' in cap(),'upper: '+cap());T.tap('low');till('baked with salt');sh('salt')
     if who=='w':T.tap('salt');ok('like an altar' in cap(),'salt: '+cap())
-    T.tap('bread');pg.wait_for_selector('#panel .pln');pg.wait_for_timeout(700);sh('night')
+    T.tap('bread')
+    if power:
+        till('power has gone off');has('[data-dark]','it is not dark');sh('power_off');v('ok');pg.wait_for_selector('#panel .pln');pg.wait_for_timeout(700);ok('candles here' in cap(),'dark: '+cap());sh('dark_home')
+        seek('cands');ok('muktzeh' in cap(),'candles: '+cap());ok('no' in pg.get_attribute('#cap','class'),'no red outline')
+        seek('door');till('whole road is dark');sh('dark_road');T.tap('gas');ok('lit it for themselves' in cap(),'gas lamp: '+cap());sh('dark_gas');T.tap('in');pg.wait_for_selector('#panel .pln')
+        go('kit');hasnt('circle[fill="#ff3b2f"]','a red light is on with the power off');seek('torch');ok('electric too' in cap(),'torch: '+cap());sh('dark_kitchen');seek('board');ok('don’t touch' in cap(),'switches: '+cap())
+        if who=='w':seek('hot');ok('leave the pot' in cap(),'pot in the dark: '+cap());seek('fridge');T.tap('f_salad');go('living');seek('table')
+        else:hasnt('.tp[data-g=fridge]','the fridge can be opened');go('living')
+        seek('table');till('light of the candles');sh('dark_meal');T.tap('cands');ok('muktzeh' in cap(),'candles at the table: '+cap());T.tap('salad' if who=='w' else 'bread');till('power is back');hasnt('[data-dark]','it is still dark');sh('power_back');v('ok')
+    pg.wait_for_selector('#panel .pln');pg.wait_for_timeout(700);sh('night')
     if who=='m':
         ok('buzzing' in cap(),'the phone does not buzz: '+cap());go('kit');seek('fridge');ok('stays shut' in cap(),'fridge: '+cap());ok('no' in pg.get_attribute('#cap','class'),'no red outline');sh('fridge_shut')
         go('bath');has('rect[fill="#10163c"]','the bathroom is lit');sh('bath_night');seek('lamp');ok('didn’t switch the light on' in cap(),'lamp: '+cap());seek('roll');ok('I use tissues' in cap(),'roll: '+cap());go('living');seek('table')
         T.tap('bread');
     else:
-        seek('table');ok('still in the kitchen' in cap(),'no food: '+cap());go('kit');seek('fridge');ok('light stays off' in cap(),'fridge dim: '+cap());sh('fridge_shabbat');T.tap('f_salad');sh('carry');has('[data-held]','nothing in my hands');go('living');seek('table');has('image[data-p=salad]','no salad on the table')
-        go('kit');seek('hot');ok('It’s hot' in cap(),'pot: '+cap());go('living');seek('table');sh('brought');seek('table');pg.wait_for_timeout(700);sh('meal');T.tap('salad');T.tap('chick')
+        ok('warming up' in cap(),'the hot plate: '+cap());has('image[data-p=salad]','no salad on the table');go('kit');has('circle[fill="#ff3b2f"]','the hot plate is still off');seek('hot');ok('hot again' in cap(),'pot: '+cap());sh('carry');has('[data-held]','nothing in my hands');go('living');seek('table');sh('brought');seek('table');pg.wait_for_timeout(700);sh('meal');T.tap('salad');T.tap('chick')
     till('share some Torah');sh('dvar');vs=pg.evaluate("[...document.querySelectorAll('#shul .tp')].map(e=>e.dataset.g)")
     if who=='m':ok(vs==['hear','angels'],'what I can share: '+str(vs));T.tap('angels');pg.wait_for_selector('#panel .pg7');ok('119b' in pan(),'my page');sh('dvar_page');pg.click('#panel [data-n]')
     else:ok(vs==['hear','kinds','bless','say'],'what I can share: '+str(vs));T.tap('say');pg.wait_for_selector('#panel .pg7');ok('Pirkei Avot 2:16' in pan(),'my page');pg.click('#panel [data-n]');v('"0"');v('ok')
@@ -151,5 +161,5 @@ if __name__=='__main__':
     with sync_playwright() as p:
         b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);E=[]
         for a in sys.argv[1:]:
-            who,W,H=a.split(',');E+=run(b,who,int(W),int(H))
+            who,W,H,*x=a.split(',');E+=run(b,who,int(W),int(H),x)
         b.close();print('ERRORS',E)

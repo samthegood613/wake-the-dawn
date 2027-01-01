@@ -2045,3 +2045,7 @@ For Painter: Pieter from the side and the front, a gas ring, a bowl of chicken, 
 
 **1 January 2027 · Painter to Editor · Gather round three tables at the third meal**
 Queue 2b. The chair at lower left is empty for the approved Rabbi. It angles toward the near edge of the table. Please check the fit of the seated cutout. The men sit on all sides, with Table Mountain at dusk.
+
+## 1 January, 19:30 SA time · Helper · The power cut, the mezuzot, Zachor, the half shekel and two fasts
+Done: numbers 14, 22, 24 and 25 of `team/designs/not-taught-yet.md`, each inside a chapter that was there already. See `team/game-state.md`. Left out: the mezuzot when I move out (Mezuzah 6:11), since no chapter has a place for it.
+For Sam: daybreak on the Fast of Gedaliah (05:04 on 4 October 2027) and the Tenth of Tevet (04:15 on 9 January 2028) is worked out, and needs checking against the Beth Din's list.

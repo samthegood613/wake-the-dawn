@@ -50,7 +50,7 @@ async function purimGlass(gone){const wood=()=>wood7(-200)+'<path d="M-2000 560H
  cap('');await sayIt('hagafen');if(gone())return;draw(.34,'glass');await pickOne('','',[]);if(gone())return;sipIt();draw(.17,'glass');await pickOne('','',[]);if(gone())return;sipIt();draw(0);await wait(rewinding()?0:700);return k}
 function purim(){const my=++run,gone=()=>my!==run;(async()=>{let q,drank;const read=async ks=>{for(const k of ks){await megLine(k,gone);if(gone())return}};
  /* the night before the Fast of Esther, and the early morning (fast-alarm.js). The bedroom is lit for it, and then the evening light comes back */
- {const L=S.L,Ls=S.Ls,no=NO;S.L=S.Ls=1;NO=0;await fastNight({gone,key:'purim',name:'the Fast of Esther',from:PU_DAWN,usual:PU_USUAL});if(gone())return;
+ {const L=S.L,Ls=S.Ls,no=NO;S.L=S.Ls=1;NO=0;/* the Shabbat before, and then the fast (purim-zachor.js) */await zachorDay(gone);if(gone())return;await fastNight({gone,key:'purim',name:'the Fast of Esther',from:PU_DAWN,usual:PU_USUAL});if(gone())return;await halfShekel(gone);if(gone())return;
   await fastNext(gone,1020,()=>{S.L=L;S.Ls=Ls;NO=no;homeScene()});if(gone())return}
  /* the night */
  S.tv=0;const P=await beforePurim(gone);if(gone())return;
@@ -108,7 +108,7 @@ function purim(){const my=++run,gone=()=>my!==run;(async()=>{let q,drank;const r
  await until('purim','We’ve eaten and sung. What do we add in bentshing today?','',[['h','Hallel'],['a','Al Hanissim'],['x','Nothing extra']],'a',{h:'We don’t say Hallel on Purim. Reading the Megillah is our Hallel.',x:'On Purim we thank Hashem for the miracle.'});if(gone())return;
  /* the shared bentshing, with Purim's own lines after the opening of Al Hanissim. The Purim lines should move into meal.js */
  {const base=MADD.hanis[1];MADD.hanis[1]=[...base,...SAY.hanis.ph];cap('');const p=mealBentsh(['hanis'],{day:['pur']});MADD.hanis[1]=base;await p;if(gone())return}
- yearEnd('Purim',['I heard the Megillah at night and by day.',`I sent Noa ${sent}.`,`I gave to two people, and ate the Purim meal with friends${ATE.length?'. I had '+(ATE.length>1?ATE.slice(0,-1).join(', ')+' and '+ATE[ATE.length-1]:ATE[0]):''}.`,`I said Hagafen over a little ${drank==='juice'?'grape juice':'wine'}.`],'Purim again',purim)})()}
+ yearEnd('Purim',['I heard Zachor, and the Megillah twice.',`I sent Noa ${sent}.`,`I gave to two people, and ate the Purim meal with friends${ATE.length?'. I had '+(ATE.length>1?ATE.slice(0,-1).join(', ')+' and '+ATE[ATE.length-1]:ATE[0]):''}.`,`I said Hagafen over a little ${drank==='juice'?'grape juice':'wine'}.`],'Purim again',purim)})()}
 
 /* I choose what I eat. The dishes are the ones in the painting, and what I take goes onto my plate */
 let ATE=[];
