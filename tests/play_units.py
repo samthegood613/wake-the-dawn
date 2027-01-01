@@ -13,6 +13,13 @@ def run(p,who,W,H):
         if not x:E.append(k)
     def sh(k):n[0]+=1;pg.wait_for_timeout(500);pg.screenshot(path=f'units_{who}{W}_{n[0]:02}_{k}.png')
     def v(q):pg.wait_for_selector(f'#panel [data-v="{q}"]',timeout=60000);pg.wait_for_timeout(200);pg.click(f'#panel [data-v="{q}"]');pg.wait_for_timeout(200)
+    # a drink is tapped, and its brachot are said, before and after
+    def drink(g):
+        q=f'#shul .tp[data-g={g}]';pg.wait_for_selector(q,state='attached');pg.wait_for_timeout(400);pg.dispatch_event(q,'click')
+        for _ in range(12):
+            pg.wait_for_selector('#panel [data-n],#panel [data-v]')
+            if not pg.query_selector('#panel [data-n]'):break
+            pg.click('#panel [data-n]');pg.wait_for_timeout(200)
     ls=lambda k:pg.evaluate('k=>JSON.parse(localStorage.getItem(k)||"null")',k)
     tick=lambda u:pg.locator(f'#who [data-u={u}] .pld').count()
     def page():
@@ -46,12 +53,14 @@ def run(p,who,W,H):
     leave();ok(tick('u_work')==0,'a tick for half a unit');pg.click('[data-u=u_work]');pg.wait_for_selector('#who [data-on]');x=pg.inner_text('#who');ok('A work lunch' in x and 'Start again' in x,'carry on: '+x);sh('carry_on');pg.click('#who [data-on]')
     pg.wait_for_selector('#panel [data-lu=drink]',timeout=30000);pg.wait_for_timeout(300);pg.click('#panel [data-lu=drink]');pg.wait_for_selector('#panel [data-yes]');pg.click('#panel [data-yes]')
     pg.wait_for_selector('#shul .tp[aria-label="Work"]',state='attached',timeout=30000);pg.wait_for_timeout(600);pg.locator('#shul .tp[aria-label="Work"]').dispatch_event('click');pg.wait_for_selector('#panel [data-v=ok]',timeout=60000)
-    v('ok');v('cola');v('ok');pg.wait_for_function("document.querySelector('#cap').innerText.includes('Only a drink')",timeout=60000);v('ok');v('ok');pg.wait_for_function("document.querySelector('#cap').innerText.trim()==''");v('ok')
+    v('ok');v('cola');v('ok');pg.wait_for_function("document.querySelector('#cap').innerText.includes('Only a drink')",timeout=60000);v('ok');v('ok');pg.wait_for_function("document.querySelector('#cap').innerText.trim()==''")
+    drink('cola')
+    v('ok')
     review('u_work','A day at work',['A meeting at work','A work lunch'],['only what they needed to know','only a cold drink'])
     # start again is offered too: a unit left at its second part can be begun from the first
     pg.evaluate("w=>localStorage.setItem('dawn_p_unit_'+w,JSON.stringify({k:'u_work',i:1,l:[['A meeting at work',['x']]]}))",who);pg.click('[data-u=u_work]');pg.wait_for_selector('#who [data-new]');pg.click('#who [data-new]');pg.wait_for_selector('#panel [data-r]');ok(ls('dawn_p_unit_'+who)['i']==0,'did not start again');leave()
     # ---- Learning with the Rabbi: the shiur
-    pg.locator('[data-u=u_learn]').scroll_into_view_if_needed();pg.click('[data-u=u_learn]');v('ok');v('ok')
+    pg.locator('[data-u=u_learn]').scroll_into_view_if_needed();pg.click('[data-u=u_learn]');drink('tea');v('ok');v('ok')
     for i in range(1,6):
         if i<5:v(str(i))
         v('ok')
