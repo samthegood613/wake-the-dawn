@@ -706,3 +706,4 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - Short on time: "give people the option to say that they daven quicker or slower and change the times, either by a multiple or by hand."
 - The Rabbi's wardrobe: "I should have a few different outfits, similar to what we've had with some of the other characters. Something that I would wear at a wedding, something that I would wear at Shul during the week, something that I'd wear on Shabbat, maybe even a couple of other ones, something I'd wear on a Sunday when you'd meet me in the street."
 - Painter's settings are Editor's to judge: "I actually want you to judge and instruct or have me change the settings based on what's going to be most appropriate and efficient for our project."
+- What the Rabbi wears at a wedding: "Weddings is like suit and tie. Similar to shabbat and Yom Tov just more formal".

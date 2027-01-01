@@ -100,4 +100,4 @@ Parked: matching the light to real times. Later places: Beit Midrash, butcher, J
 | 1 January | Shaatnez when Daniel buys his suit, and the honeymoon with Tefillat HaDerech and the cottage kitchen | Done, in `next`. The pictures are drawn until Painter reaches them |
 | Done | Zimun at Shabbat lunch; the twins and the family car | In `next` |
 | Now | Chol Hamoed; Yizkor; the Chanukah show | Done. Pictures owed are in Painter's queue, section 2 |
-| Now | The twins' brit and naming | Built on `brit`, being checked |
+| Now | The twins' brit and naming | Done. It's put together from people already painted. The pictures it needs are in Painter's queue, section 14 |

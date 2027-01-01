@@ -1868,3 +1868,11 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 **Spelling:** Chol Hamoed, as in Sam's book.
 **With Sam:** washing and shaving on Chol Hamoed (his book and Peninei Halacha differ), Shir Hama'alot, and whether a player may stay for Yizkor.
 **Next:** the brit, the seder and the shul pictures from the three helpers still at work.
+
+## 1 January, 09:21 SA time · Editor · The brit, the naming, and the Omer's second course
+
+**Done:** the twins' brit and naming (`the-twins-names.js`), from Mishpacha 6 to 8: I read when a brit is and count to the eighth day in the diary; I say when and where, and never "you're invited"; Tamar is named at my aliyah on Monday; on Tuesday I take my son from my father, he's laid on Eliyahu's chair, I ask the mohel to do it for me and say Lehachniso; the chazan names him; then Birkat Hagomel and the meal. Supper at Lag BaOmer counts between courses. The bracha after yichud, and the zimun at a wedding.
+**Painter:** has the heads of the Rabbi to do once more, privately, and then the queue. Out of usage for now.
+**Not right yet:** the brit is put together from people already painted, standing in the living room. Section 14 of the queue has the pictures it needs.
+**With Sam:** the twins' names, Shehecheyanu at the brit, naming a girl on a Monday, and Devai haser.
+**Next:** two new helpers: the painted yard and lulav; and lost property on Shabbat and Yom Tov, the bicycle and the UOS mark.

@@ -160,3 +160,12 @@ Each on green, unless it says otherwise.
 - f. On green, kitchen things: a tray with three eggs; a glass with one raw egg in it, clean, and the same with one small red spot on the yolk; a whole lettuce; its leaves loose; one large leaf held by its stem; a bottle of vinegar; a metal basin of water; a frying pan, empty and then with an omelette; the omelette on a plate; a dog's bowl, empty and full.
 - g. Ezra's long table at Shabbat lunch, by day, 1024 by 1536: the same view and people as `originals/sheva-brachot-table.png`, with no suitcase. Ezra in the clothes of his second pose in `ezra-three-poses.png`, Noa as in `noa.png`. Two whole challot under a cover.
 
+**For the brit, when the rest of this list is done** (people, so each goes to Sam first):
+- Daniel's parents, standing, full length, from the front, in smart clothes: his father with the baby on a white cushion, and his mother beside him with empty arms.
+- The chair of Eliyahu: a tall carved armchair, deep blue velvet, no writing. Prop on green.
+- A newborn boy asleep on a white cushion, seen from the side. Prop on green.
+- The mohel seen from behind: dark suit, black hat, nothing in his hands.
+- The twins, each in a basket, one with a blue blanket and one with a cream one, seen from above. Prop on green.
+- Daniel in a suit and tie, and Rachel in a long dress with her hair covered, standing, for the morning of the brit.
+- A long table laid for the meal in the morning: bagels, salads, fish and fruit, no people.
+
