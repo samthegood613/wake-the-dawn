@@ -24,14 +24,14 @@ Finished when all of this is in `next`, a full play-through as Daniel and as Rac
 Sam said yes to all of it on 1 January, in any order. Editor is building: one shared meal used everywhere; mood lines cut; menus replaced by the door, the map, the fridge and tapped things; paintings with the people the text names; the ten units and the regrouped year; the summarised parts played slowly; every open ending finished.
 
 ## Done by hand, not read (Sam, 1 January)
-The audit and its order are in `team/play-not-read.md`. State at midday on 1 January:
+The audit and its order are in `team/play-not-read.md`. State in the afternoon of 1 January:
 | Chapters | State |
 |---|---|
 | The new month, the Omer, sheva brachot, their first Shabbat, tefillin, Friday, the night of Shavuot | Done, in `next` |
-| The Three Weeks, Elul, Yom Tov in the kitchen, the seder, Simchat Torah, Tisha B’Av, Sukkot, the wedding, the morning after, tea at Noa’s, work, Tu Bishvat, Purim, the dvar Torah, the shiurim, the bookshelf, Yom Kippur, the week before Pesach | Being built |
+| The Three Weeks, Elul, the week before Pesach, the seder, Yom Tov in the kitchen, Yom Kippur, Sukkot, Hoshanot and Simchat Torah, Chol Hamoed, Chanukah, Tu Bishvat, Purim, Tisha B’Av, the wedding, the morning after, tea at Noa’s, the work meeting and lunch, the supermarket and my own shopping, the dvar Torah, the shiurim, the bookshelf | Done, in `next` |
 | Shabbat day and Rosh Hashanah by hand | Done, in `next`. A second round is being built: Rosh Hashanah dinner with friends, people at the Rabbi’s shiur, Tashlich at the sea |
-| Chanukah, Chol Hamoed, the supermarket and my own shopping | Next |
-| The wedding presents at the mikveh, the sandek, a true size for every room | Being built |
+| A true size for every room | Done, in `next`: `src/items/sizes.js` |
+| The wedding presents at the mikveh, the sandek, the big Friday night of sheva brachot | Being built |
 | Badges, and the board in the passage | After the chapters. Painter paints the pins |
 | The read-through against `team/voice.md`, the regrouped chapter list, a smaller download | Last, before Sam plays |
 

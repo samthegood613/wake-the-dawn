@@ -4,31 +4,31 @@ The audit Sam asked for on 1 January 2027, by Editor. His words: "do, don't show
 ## What I found
 A robot played every chapter and counted what the player's hand did (`tests/count_play.py`). A **thing** is something in the picture that was tapped or dragged. A **choice** is one text button out of several. A **go on** is the only way forward. Wrong answers the tests give on purpose are counted too.
 
-| Chapter | Things | Choices | Go on | Things, of all |
-|---|---|---|---|---|
-| The Three Weeks | 1 | 73 | 55 | 0% |
-| Elul | 5 | 58 | 41 | 4% |
-| The Rabbi’s shiur | 2 | 19 | 22 | 4% |
-| The morning after the wedding | 1 | 8 | 6 | 6% |
-| The dvar Torah | 4 | 30 | 11 | 8% |
-| The new month | 13 | 85 | 51 | 8% |
-| The night of Shavuot | 10 | 36 | 56 | 9% |
-| Friday | 10 | 53 | 31 | 10% |
-| The work meeting | 7 | 25 | 9 | 17% |
-| Tu Bishvat | 14 | 23 | 30 | 20% |
-| Hoshanot and Simchat Torah | 23 | 39 | 40 | 22% |
-| Sukkot | 37 | 70 | 37 | 25% |
-| The work lunch | 16 | 28 | 20 | 25% |
-| Yom Kippur | 24 | 20 | 50 | 25% |
-| The wedding | 27 | 17 | 58 | 26% |
-| Tisha B’Av | 33 | 57 | 35 | 26% |
-| Yom Tov in my kitchen | 51 | 92 | 51 | 26% |
-| Shabbat | 51 | 48 | 45 | 35% |
-| The week before Pesach | 70 | 69 | 51 | 36% |
-| Rosh Hashanah | 27 | 25 | 14 | 40% |
-| The chagim, seder and all | 181 | 116 | 140 | 41% |
-| The supermarket | 21 | 20 | 8 | 42% |
-| My own shopping | 25 | 26 | 1 | 48% |
+| Chapter | Things | Choices | Go on | Things, of all | Since 1 January |
+|---|---|---|---|---|---|
+| The Three Weeks | 1 | 73 | 55 | 0% | 68% |
+| Elul | 5 | 58 | 41 | 4% | 70% |
+| The Rabbi’s shiur | 2 | 19 | 22 | 4% | 68% |
+| The morning after the wedding | 1 | 8 | 6 | 6% | 64% |
+| The dvar Torah | 4 | 30 | 11 | 8% | 64% |
+| The new month | 13 | 85 | 51 | 8% | 70% |
+| The night of Shavuot | 10 | 36 | 56 | 9% | 70% |
+| Friday | 10 | 53 | 31 | 10% | 79% |
+| The work meeting | 7 | 25 | 9 | 17% | 70% |
+| Tu Bishvat | 14 | 23 | 30 | 20% | 86% |
+| Hoshanot and Simchat Torah | 23 | 39 | 40 | 22% |  |
+| Sukkot | 37 | 70 | 37 | 25% |  |
+| The work lunch | 16 | 28 | 20 | 25% | 50% |
+| Yom Kippur | 24 | 20 | 50 | 25% | 62% |
+| The wedding | 27 | 17 | 58 | 26% | 63% |
+| Tisha B’Av | 33 | 57 | 35 | 26% |  |
+| Yom Tov in my kitchen | 51 | 92 | 51 | 26% | 74% |
+| Shabbat | 51 | 48 | 45 | 35% | 70% |
+| The week before Pesach | 70 | 69 | 51 | 36% | 69% |
+| Rosh Hashanah | 27 | 25 | 14 | 40% | 67% |
+| The chagim, seder and all | 181 | 116 | 140 | 41% |  |
+| The supermarket | 21 | 20 | 8 | 42% |  |
+| My own shopping | 25 | 26 | 1 | 48% |  |
 
 He's right. In most chapters fewer than three taps in ten touch anything in the picture.
 

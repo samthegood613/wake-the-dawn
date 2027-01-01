@@ -1,6 +1,6 @@
 /* ===== YOM KIPPUR: a seat beside me =====
    From ChatGPT's design. The practice is Sam's book 5.16 (the day before, the five services, Yonah, the single blast), with Peninei Halacha,
-   Yamim Nora'im 5:4 and 5:5 (asking forgiveness, and naming what I did) and 7:9 (the candles, with Shehecheyanu straight after).
+   Yamim Nora'im 5:4 and 5:5 (asking forgiveness, and naming what I did) and 7:9 and 7:10 (the candles: a woman says Shehecheyanu straight after, a man in shul after Kol Nidrei).
    The words are from the Metsudah Machzor, Ashkenaz, the Mishnah (Yoma 8:9) and Yonah, all on Sefaria.
    The meal before the fast and the food after it are the shared meal (meal.js), played. Yamim Nora'im 7:20: after the fast I don't eat or drink
    until I've heard Havdalah over wine. The game says only "I don't eat" (Shabbat 8:8 lets water be drunk before Havdalah).
@@ -56,7 +56,7 @@ await handsOn({W:900,H:1342,box:[40,330,820,880],bg:'#d9b98c',say:'I lay the tab
  {const out=q==='go',easy=[[pal+': “Have an easy fast.”','','“You too”']];let r;
   await fade(1035,()=>{r=meal(!out?{at:'home',bread:'loaf',food:['soup','chick'],teach:1,k:'kip'}:w?{at:'friends',bread:'loaf',food:['soup','chick'],men:1,teach:1,k:'kip',talk:easy}:{at:'many',bread:'loaf',food:['soup','chick'],men:3,lead:'Ezra',motzi:'Ezra',mayim:'Ezra',teach:1,k:'kip',talk:easy})});if(gone())return;
   r=await r;if(gone()||!r||r.left)return;await fade(1075,home);if(gone())return}
- /* any order, and the candles last: with the brachot I accept the day, and after Shehecheyanu I do no melachah (7:8, 7:9). Leather: 9:5. Tzedakah the day before: Sam's book 5.16 */
+ /* any order, and the candles last: with the brachot I accept the day, and from then I do no melachah (7:8, 7:9). Leather: 9:5. Tzedakah the day before: Sam's book 5.16 */
  {let on1='',coin=0,drank=0,lit=0,match=0,T0=1076;const tick1=ui=>{T0+=3;S.t=T0;$('#clk').textContent=clock()};S.t=T0;
   $('#fade').style.opacity=1;await wait(500);if(gone())return;$('#fade').style.opacity=0;
   await handsOn({W:800,H:1000,box:[10,20,780,970],bg:'#e9dcc4',say:'There are a few minutes before sunset.',sub:'The fast begins a little early, before the sun is down.',back:()=>kp_hall(S.t,on1,lit),
@@ -69,12 +69,14 @@ await handsOn({W:900,H:1342,box:[40,330,820,880],bg:'#d9b98c',say:'I lay the tab
    drop:(k,p,ui)=>{if(k==='coin'){coin=1;A.tone(1900,.14,.06);A.tone(2500,.2,.05,.07);tick1();ui.say('Tzedakah, before the day comes in.');return true}
     if(k==='lea'){helped('kip');ui.say('On Yom Kippur we don’t wear leather shoes.','',1);return false}on1='slip';A.cloth();tick1();ui.say('Cloth, with no leather in them.');return true}})}
  if(gone())return;
- S.t=1090;box7(800,1000,kp_hall(1085,'slip',1)+prop7('sh_candles1',514,580,178),[330,300,370,290]);$('#clk').textContent=clock();await machzor('I say the bracha on the candles.',...wordsOf(KIPB),'','Say it');if(gone())return;await machzor('And straight after it, Shehecheyanu.',...wordsOf(SHH),'','Say it');if(gone())return;
+ S.t=1090;box7(800,1000,kp_hall(1085,'slip',1)+prop7('sh_candles1',514,580,178),[330,300,370,290]);$('#clk').textContent=clock();await machzor('I say the bracha on the candles.',...wordsOf(KIPB),'','Say it');if(gone())return;if(w){await machzor('And straight after it, Shehecheyanu.',...wordsOf(SHH),'','Say it');if(gone())return}
  cap('Yom Kippur has begun. I walk to shul.','');await wait(1500);if(gone())return;
  await fade(1105,()=>shul5(.12));if(gone())return;
  await stand5('Kol Nidrei.');if(gone())return;
- for(let i=0;i<3;i++){cap(['The chazan sings Kol Nidrei.','Again, a little louder.','And a third time.'][i],'Peninei Halacha, Yamim Nora’im 7:11');[0,.5,1,1.6].forEach((t,j)=>{const f=[196,233,220,175][j];A.tone(f,.7,.05+i*.03,t,'triangle')});await wait(2700);if(gone())return}
+ for(let i=0;i<3;i++){cap(['The chazan sings Kol Nidrei.','Again, a little louder.','And a third time.'][i],'Peninei Halacha, Yamim Nora’im 7:10');[0,.5,1,1.6].forEach((t,j)=>{const f=[196,233,220,175][j];A.tone(f,.7,.05+i*.03,t,'triangle')});await wait(2700);if(gone())return}
  await machzor('Then we all answer.','וְנִסְלַח לְכָל עֲדַת בְּנֵי יִשְׂרָאֵל וְלַגֵּר הַגָּר בְּתוֹכָם','Forgive the entire congregation of the Children of Israel, and the stranger amongst them.','From the machzor','Go on');if(gone())return;
+ /* she has said it at the candles, so she only answers Amen (7:9). Men say it here, at the start of the day (7:10) */
+ if(!w){await machzor('I say Shehecheyanu.',...wordsOf(SHH),'','Say it');if(gone())return}
  /* I turn their pages to mine, or hold my own between us */
  {let pg=36,near=0;q=await handsOn({W:800,H:700,box:[10,10,780,690],bg:'#8a5c38',say:`The ${w?'woman':'man'} beside me has lost the place. I’m on page 42.`,back:()=>`<path d="M-2000 -2000H3000V3000H-2000z" fill="#9a6a3e"/>${[90,250,410,570].map(y=>`<path d="M-2000 ${y}H3000" stroke="#7a4f2c" stroke-width="4"/>`).join('')}`+kp_book(near?400:590,350,42,near?1.15:.95,1)+(near?'':kp_book(210,350,pg,.95,0)),
    things:()=>near?[]:[...(pg<42?[{k:'turn',x:20,y:380,w:150,h:130,name:`Turn ${w?'her':'his'} page`,tap:ui=>{pg+=2;A.page();ui.say(pg<42?'Page '+pg+'.':'');ui.draw();if(pg===42){ui.busy=1;setTimeout(()=>ui.done('show'),700)}}}]:[]),{k:'mine',x:410,y:210,w:360,h:280,name:'My own machzor, to hold between us',tap:ui=>{near=1;A.cloth();ui.say('');ui.draw();ui.busy=1;setTimeout(()=>ui.done('share'),1200)}}]})}if(gone())return;

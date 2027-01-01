@@ -40,8 +40,11 @@ def run(b,who,W,H):
     pg.wait_for_selector('#shul .tp[data-g=lea]',state='attached');sh('hall');no('cands','First my shoes');no('lea','leather');sh('shoes');drag('slip',(400,880));no('cands','match')
     if who=='m':X.tap('coin');X.tap('glass');no('glass','last drink')
     else:X.tap('glass');drag('coin',(325,500))
-    X.tap('match');sh('ready');X.tap('cands');snap('lit');pg.wait_for_selector('.page');sh('candles');nx();pg.wait_for_timeout(200);sh('shehecheyanu');nx()
-    X.tap('me','kolnidrei');till('third time');snap('third');pg.wait_for_selector('.page');sh('answer');nx();pg.wait_for_selector('#shul .tp[data-g=mine]',state='attached');sh('lost')
+    X.tap('match');sh('ready');X.tap('cands');snap('lit');pg.wait_for_selector('.page');sh('candles');nx()
+    if who=='w':pg.wait_for_timeout(200);sh('shehecheyanu');nx()
+    X.tap('me','kolnidrei');till('third time');snap('third');pg.wait_for_selector('.page');sh('answer');nx()
+    if who=='m':pg.wait_for_timeout(300);sh('shehecheyanu');nx()
+    pg.wait_for_selector('#shul .tp[data-g=mine]',state='attached');sh('lost')
     if who=='m':
         for i in range(3):X.tap('turn')
     else:X.tap('mine')

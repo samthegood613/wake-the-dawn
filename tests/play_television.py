@@ -12,12 +12,13 @@ def run(b,who,W,H):
     def opened(watch,chag='purim'):
         pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('[data-yr]');pg.evaluate("w=>localStorage.setItem('dawn_learnt_'+w,'[\"purim\",\"chan\",\"cham\"]')",who);pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');pg.click(f'[data-y={chag}]')
         if chag=='purim':v('ok');v('no');v('ok');v('ok')  # the night before the Fast of Esther (play_chagim.py plays it properly)
+        if chag=='purim':
+            if watch<0:pg.wait_for_selector('#panel [data-hb]');pg.click('#panel [data-hb]');return
+            pg.wait_for_selector('#shul .hnd[data-g=tv]',state='attached');pg.wait_for_timeout(300);pg.locator('#shul .hnd[data-g=tv]').dispatch_event('click')
         pg.wait_for_selector('#panel [data-v=tv]')
-        if chag=='purim':v('tv');pg.wait_for_selector('#panel [data-v=no]')
         if watch==0:sh('lit')
         v('tv' if watch>=0 else 'no')
-        if watch<0:v('go')
-    opened(-1);pg.wait_for_selector('#panel [data-v=ok]');ok('hear the Megillah' in cap(),'without the show: '+cap())
+    opened(-1);pg.wait_for_function("document.querySelector('#cap').innerText.includes('hear the Megillah')");ok('hear the Megillah' in cap(),'without the show: '+cap())
     for i,pick in enumerate(('go','wait')):
         opened(i)
         if not i:sh('closed')
@@ -35,7 +36,7 @@ def run(b,who,W,H):
         if not i:sh('sceptre')
         v('ok');sh('dinner') if not i else None;T('haman');pg.wait_for_selector('#panel [data-v=ok]')
         if not i:sh('wicked')
-        v('ok');pg.wait_for_function("document.querySelector('#cap').innerText.includes('the rest tonight')");v('ok');v('go');pg.wait_for_function("document.querySelector('#cap').innerText.includes('hear the Megillah')")
+        v('ok');pg.wait_for_function("document.querySelector('#cap').innerText.includes('the rest tonight')");v('ok');pg.wait_for_selector('#panel [data-hb]');pg.click('#panel [data-hb]');pg.wait_for_function("document.querySelector('#cap').innerText.includes('hear the Megillah')")
     for i,pick in enumerate(('stay','help')):
         opened(i,'cham');T('cord');pg.wait_for_selector('#shul .tp[data-g=phar]',state='attached')
         if not i:sh('pharaoh')

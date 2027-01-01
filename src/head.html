@@ -236,10 +236,11 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 .prayers button::before{content:"";flex:none;width:20px;height:20px;border:1px solid var(--soft);border-radius:6px;text-align:center;line-height:20px}
 .prayers [aria-pressed=true]::before{content:"✓";background:var(--gold);color:var(--goldink)}
 .prayers small{display:block;color:var(--gold);font-size:13px}
-#hot [data-h="luach"]{background:#fff2d2;border:2px solid #8a5932;border-top:17px solid #854637;border-radius:3px;box-shadow:2px 4px 5px #4d2d1d55;transform:rotate(-2deg)}
-#hot [data-h="luach"] span{opacity:1;background:none;color:#452a1d;top:50%;transform:translate(-50%,-50%);font:600 31px Georgia,serif}
-#hot [data-h="luach"] small{display:block;font:600 14px system-ui}
-#hot [data-h="luach"]::before{content:"";position:absolute;top:-22px;left:13px;right:13px;height:13px;border-inline:4px solid #563f31}
+#objs .wcal{position:absolute;box-sizing:border-box;background:#fff2d2;border:2px solid #8a5932;border-top:17px solid #854637;border-radius:3px;box-shadow:2px 4px 5px #4d2d1d55;transform:rotate(-2deg)}
+#hot [data-h="luach"] span{display:none}
+#objs .wcal span{position:absolute;left:50%;text-align:center;color:#452a1d;top:50%;transform:translate(-50%,-50%);font:600 31px Georgia,serif}
+#objs .wcal small{display:block;font:600 14px system-ui}
+#objs .wcal::before{content:"";position:absolute;top:-22px;left:13px;right:13px;height:13px;border-inline:4px solid #563f31}
 .luach{text-align:center}
 .luach .leaf{margin:10px auto;background:#fff2d2;color:#442c1e;border-top:12px solid #934b38;border-radius:6px;padding:10px}
 .luach .leaf h3{font-size:30px;margin:4px 0}

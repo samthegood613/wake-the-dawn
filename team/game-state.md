@@ -174,3 +174,8 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 - **A newer version** (`newer.js`): an old page left open offers to load the new one. About shows when this version was made.
 - **Badges** are designed (`team/designs/badges.md`), and the first pins are being built with the sukkah. They are kept as `dawn_badge_<name>_<who>`.
 - **Shabbat day and Rosh Hashanah by hand** (1 January). Both use Friday’s rooms, pouring, washing and table. Shabbat: the urn and its cups, my pockets and belt, the seven brachot laid in order, the call-up cards, the shiur’s questions, lunch fetched from the kitchen. Rosh Hashanah: the three sounds by ear, the two-day calendar, nine simanim eaten in any order after the date, the rows of the machzor. Lines taken out are in `team/archive/`.
+- **Nearly every chapter is played by hand** (1 January, afternoon). `byHand({…})` in `by-hand.js` is how. New files: `chanukah.js`, `tests/play_chanukah.py`, `play_cholhamoed.py`, `play_purim.py`, `play_seder.py`. Lines taken out are in `team/archive/`.
+- **Sukkot** is built in any order in the yard, looked at from above, and sent to the Rabbi, who answers what I really did. Badge flags: `badge_sukkah_<who>`, `badge_orchim_<who>`.
+- **Every room has a line in the ruler.** `tests/check_sizes.py` also lists plain strips at the bottom of a phone, and `check_sizes.py again FILE` measures again without playing. `team/reviews/sizes.md` has the list for each chapter.
+- **Yom Kippur:** Rachel says Shehecheyanu at the candles, Daniel in shul after Kol Nidrei (Yamim Nora’im 7:9, 7:10).
+- **Elul** ends before Rosh Hashanah. Tashlich has left it.

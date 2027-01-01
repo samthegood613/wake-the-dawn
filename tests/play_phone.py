@@ -49,7 +49,7 @@ def run(p,who,W,H,part=0):
         for _ in range(9):
             pg.wait_for_timeout(900)
             if pg.query_selector('#panel .app'):break
-            sh('desk_book');pg.locator('#panel .btn:not(.alt)').last.click()
+            sh('desk_book');pg.locator('#panel .page [data-n],#panel .btn:not(.alt)').last.click()
         sh('desk');reply(2,(0,1));has(pg.inner_text('#panel .ms1'),'before I drove');has(pg.inner_text('#panel'),'knows what');pg.click('#panel [data-hm]')
         s=end();[has(s,x) for x in('Josh','Leah','Kim','drawer')]
     # a thread saved under the old one-step shape: the old yes carries on from Kim's answer, and the old no starts again

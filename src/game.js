@@ -86,7 +86,7 @@ function objects(){const f=F(),k=room();let s='';
  if(k==='bed')s=(S.pose==='up'&&!f.made?(b=>im('unm',b[0],b[1],b[2]-b[0],b[3]-b[1])+im('unm_n',b[0],b[1],b[2]-b[0],b[3]-b[1],'nite'))(META.unm_box):'')+(S.cup?(f.washed?'':im('o_natla',107,436,50,44))+im('o_basin',86,462,88,62):'')+(M()&&!f.kippah?im('o_kippah',236,488,34,22,'','filter:drop-shadow(0 0 5px #fff0c0)'):'')+(f.ph?'':im('phone',266,440,34,24,'','filter:drop-shadow(0 0 5px #b9d0ff)'));
  if(k==='bath')s=im('o_natla',800+302,404,60,53);
  if(k==='kit')s=im('o_natla',2533+425,424,56,49)+(f.kel?im('k_bowl',2533+676,434,60,43):'')+(have('rusk')?im('rjar',2533+960,433,30,41):'')+aside()+unpacked()+brew()+(jud().cup===2?im('jcup',2533+628,428,28,48):'');
- if(k==='living')s=(f.siddur?reading?'':im('o_siddur',1333+150,484,50,48):im('o_siddur',1333+376,392,42,40))+(f.bag?'':im('o_bag',1333+852,452,64,48));
+ if(k==='living')s=(f.siddur?reading?'':im('o_siddur',1333+150,484,50,48):im('o_siddur',1333+376,392,42,40))+(f.bag?'':im('o_bag',1333+852,452,64,48))+`<div class="wcal" style="left:${px(2010)};top:${px(254)};width:${px(82)};height:${px(98)}"><span>${wallPage()}</span></div>`;/* the calendar hangs on the wall, behind whoever walks past */
  if(objects.s!==s||$('#fd')){objects.s=s;$('#objs').innerHTML=s}}
 let frames=[],reading=false,act=null,quick=false;
 const read=on=>{if(reading!==on){reading=on;objects();people();hots()}};
@@ -216,7 +216,7 @@ function goOut(seen){const f=F();if(f.wan)return town();if(f.davened){const ms=o
 /* the front door's places, as they are painted on the map */
 const DOORMAP={work:'570 860 300 170',noa:'130 645 300 170',shul:'40 1000 300 170',home:'550 1245 300 170'};
 const glow=()=>{const e=$('#lamp2');if(e)e.style.opacity=F()[room()==='kit'?'lamp3':'lamp2']?1:0};
-function hots(){const ht=HS.filter(h=>roomAt(h.x)===room()&&(!h.if||h.if())).map(h=>`<button class="hs${h.exit?' exit':''}${h.q?' q':''}${h.lab?' lab':''}" data-h="${h.id}" style="left:${px(h.x)};top:${px(h.y)};width:${px(h.w)};height:${px(h.h)}" aria-label="${h.exit?'Go to the '+h.n.toLowerCase():h.n}"><span>${h.id==='luach'?wallPage():h.n}</span></button>`).join('');if(hots.s!==ht){hots.s=ht;$('#hot').innerHTML=ht}}
+function hots(){const ht=HS.filter(h=>roomAt(h.x)===room()&&(!h.if||h.if())).map(h=>`<button class="hs${h.exit?' exit':''}${h.q?' q':''}${h.lab?' lab':''}" data-h="${h.id}" style="left:${px(h.x)};top:${px(h.y)};width:${px(h.w)};height:${px(h.h)}" aria-label="${h.exit?'Go to the '+h.n.toLowerCase():h.n}"><span>${h.n}</span></button>`).join('');if(hots.s!==ht){hots.s=ht;$('#hot').innerHTML=ht}}
 /* leaving by the edge of one room brings you in at the edge of the next */
 let pace=.35,turn=0;
 /* five pictures make two steps, three for one and two for the other, so each step gets half the time */
@@ -405,7 +405,9 @@ const put=(id,s)=>{const e=$('#shul #'+id);if(e)e.innerHTML=s},pic=(n,x,y,w,h,x2
 /* one question at a time, under the picture. Resolves with the button or the place that was tapped */
 function pickOne(c,sub,b){return kept(()=>pickNow(c,sub,b))}
 function pickNow(c,sub,b){document.body.className='pan sh';cap(c,sub);$('#panel').classList.remove('no');$('#panel').innerHTML=b.length?`<div class="list${b.length>1&&b.every(q=>q[1].length<17)?' duo':''}">${b.map((q,i)=>`<button class="btn${q[2]?'':' alt'}" data-v="${q[0]}">${ICON[q[3]]||''}${q[1]}</button>`).join('')}</div>`:'';if(Z&&shulFit)shulFit();
- return new Promise(f=>{on('[data-v]',q=>{A.tick();f(q.dataset.v)});$$('#shul .tp').forEach(e=>{e.onclick=()=>f(e.dataset.g);e.onkeydown=q=>q.key==='Enter'&&f(e.dataset.g)})})}
+ return new Promise(f=>{on('[data-v]',q=>{A.tick();end(q.dataset.v)});const end=v=>{if(rewire===tie)rewire=null;f(v)},tie=()=>$$('#shul .tp').forEach(e=>{if(e.onclick)return;e.onclick=()=>end(e.dataset.g);e.onkeydown=q=>q.key==='Enter'&&end(e.dataset.g)});$$('#shul .tp').forEach(e=>e.onclick=null);tie();rewire=tie})}
+/* some pictures draw their places again when they're fitted to the screen. While a choice is waiting, the new ones can be tapped too */
+let rewire=null;const refit=()=>{if(shulFit)shulFit();if(rewire)rewire()};
 const okay=(c,sub,t)=>pickOne(c,sub,[['ok',t||'Go on',1]]);
 /* keep asking until it is right, and say why each time */
 async function until(k,c,sub,b,right,why){let q;while((q=await pickOne(c,sub,b))!==right){A.no();helped(k);wrongCap();c=why[q]||c;sub=''}A.good(3);return q}
@@ -513,6 +515,6 @@ function start(who,day){clearHint();S=fresh(who,day);S.Ls=.04;busy=true;$('#lids
  wait(1500).then(()=>{panel('<button class="btn" data-x>Open your eyes</button>',0);$('#cap').style.display='block';on('[data-x]',async()=>{$('#cap').style.display='';shut();$('#lids').className='open';await wait(1500);got('eyes');busy=false;light(.06);save();S.day===1?go1(`Good morning. I’m ${NAME()}. Let’s start the day together.`):cap('Good morning. What comes first?','Tap Hint whenever you’d like some help.')})})}
 function resume(sv){S={...fresh(sv.who,sv.day),...sv};S.Ls=S.L;begin();$('#lids').className='open';S.day===1?go1('Welcome back.'):cap('Welcome back.','Tap Hint whenever you’d like some help.')}
 $('#menu').onclick=()=>{A.on();LS.pr&&!(S&&S.f&&S.f.wan)?toChapters():title()};$('#mute').onclick=()=>{A.on();A.toggle()};$('#tostudio').onclick=studio;$('#tosettings').onclick=()=>{A.on();A.tick();settings()};if(location.hash==='#voices')$('#tostudio').style.display='';/* the recording page is for us, not for players */$('#tonotes').onclick=()=>{$('#title').classList.remove('on');document.body.className='';look(()=>title())};
-addEventListener('resize',()=>{clearTimeout(resize.t);resize.t=setTimeout(()=>{if(mode!=='studio'&&mode!=='shul')resize();vw=innerWidth;vh=innerHeight;if(mode==='shul'&&shulFit)shulFit()},120)});
+addEventListener('resize',()=>{clearTimeout(resize.t);resize.t=setTimeout(()=>{if(mode!=='studio'&&mode!=='shul')resize();vw=innerWidth;vh=innerHeight;if(mode==='shul')refit()},120)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&mode==='play'&&!busy)shut()});
 muteIcon();DB.open().then(()=>DB.all()).then(a=>{a.forEach(([k,b])=>{try{FILES[k]=URL.createObjectURL(b)}catch(e){}});vw=innerWidth;vh=innerHeight;resize();dyeAll();title();requestAnimationFrame(tick)});
