@@ -109,6 +109,7 @@ def run(b,who,W,H):
         pg.wait_for_selector('#shul .tp[data-g=fridge]',state='attached');big();tap('fridge');ok('light stays off' in cap(),'fridge dim: '+cap());hasnt('.gl7','the fridge is lit on Shabbat');big();sh('fridge_shabbat');tap('f_salad');sh('salad_out');v('ok')
         till('zemirot');has('image[data-p=salad]','the salad is not on the table');sh('salad_table')
     till('zemirot');v('tzur' if who=='m' else 'menuchah');ok(('Tzur mishelo' if who=='m' else 'Menuchah vesimchah') in cap(),'zemer: '+cap());sh('zemer');v('ok')
+    ok('zimun' in cap() and 'two of us' in cap(),'why there is no zimun: '+cap());sh('no_zimun');v('ok');pg.wait_for_timeout(200)
     ok('Retzei' in cap(),'bentching: '+cap());v('ok');pg.wait_for_selector('#panel [data-n]');sh('retzei');ok('רְצֵה' in pan(),'Retzei is not shown: '+pan()[:80]);nx()
     pg.wait_for_selector('#panel [data-b]');sh('end');t=pan();ok(('I took care of 2 of the 10' if who=='m' else 'I took care of 10 of the 10') in t,'count: '+t)
     s=json.loads(pg.evaluate(f'localStorage.dawn_shab_door_{who}'));ok(s['urn']==(0 if who=='m' else 1) and s['belt']==1,f'saved: {s}');pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
