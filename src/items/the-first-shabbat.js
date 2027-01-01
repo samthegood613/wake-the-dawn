@@ -14,14 +14,14 @@ SAY.eshet8={plain:1,n:'Eshet Chayil',he:'אשת חיל',part:'How it begins. Mis
 
 function firstShabbat(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==='w',K='fshab',pal=W?'Daniel':'Rachel';let q,c,s;
  const next=async fn=>{$('#fade').style.opacity=1;await wait(rewinding()?0:600);if(gone())return;$('#panel').innerHTML='';cap('');fn();$('#fade').style.opacity=0;await wait(rewinding()?0:250)},
-  on={},PUT={cand:['sh_candles0',600,462,92],cover:['sh_challot_cover',690,474,104],cup:['sh_kcup',516,466,50],wine:['sh_wine',484,464,26]},
+  on={},PUT={wine:['sh_wine',508,482],cup:['sh_kcup',540,494],cand:['sh_candles0',598,484],cover:['sh_challot_cover',672,496]},
   /* our home, with its table. o.bare: it's still being laid. Two people, the table behind them, and a box of wedding presents */
-  room=(o={})=>{const Y=776,H=392,C=o.week?{w:'w_stand',m:'m_stand'}:shab8(),p=(k,n,x,h,t)=>(o.tap||[]).includes(k)?thing7(k,t,x-62,Y-h-6,124,h+10,stand7(n,x,Y,h)+dot7(x,Y-h*.45)):stand7(n,x,Y,h),x1=o.bare?250:400,x2=o.bare?360:790,night=!o.week;
+  room=(o={})=>{const Y=738,HT=k=>tallAt('home2',k,0,Y,1),C=o.week?{w:'w_stand',m:'m_stand'}:shab8(),p=(k,n,x,t)=>(o.tap||[]).includes(k)?thing7(k,t,x-62,Y-HT(n)-6,124,HT(n)+10,whoAt('home2',n,x,Y)+dot7(x,Y-HT(n)*.45)):whoAt('home2',n,x,Y),x1=o.bare?330:408,x2=o.bare?434:788,night=!o.week;
    box7(1200,800,`<rect x="-1500" y="-1500" width="4200" height="1510" fill="${night?'#d9ccb8':'#efe2cc'}"/><rect x="-1500" y="790" width="4200" height="1500" fill="${night?'#b4854f':'#c9975f'}"/>${pic('home2',0,0,1200,800)}${night?'<path d="M62 78L270 152V440L62 480Z" fill="#141a45" opacity=".62"/><rect width="1200" height="800" fill="#141a45" opacity=".13"/>':''}`
-    +Object.entries(PUT).map(([k,[n,x,y,w]])=>!o.bare||on[k]?prop7(k==='cand'&&!o.bare?'sh_candles1':k==='cover'&&o.eaten?'sh_challot_cut':n,x,y,w):'').join('')
-    +p(W?'me':'pal',C.w,W?x1:x2,H*.93,W?'Me':'Rachel')+p(W?'pal':'me',C.m,W?x2:x1,H,W?'Daniel':'Me')
-    +(o.bare?`<ellipse cx="618" cy="${Y-4}" rx="190" ry="12" fill="#2a1408" opacity=".3"/><path d="M436 660L456 772H780L800 660Z" fill="#c99a68" ${INK7}/><path d="M430 644H806V672H430Z" fill="#d9ae7c" ${INK7}/>${tag7(618,730,'From the wedding',26)}`
-     +[['cand','My grandmother’s candlesticks',478,100],['cup','The cup',566,74],['cover','The challot and their cover',656,88],['wine','The wine',746,26]].map(([k,t,x,w],i)=>on[k]?'':thing7(k,t,x-45,530,90,140,prop7(PUT[k][0],x,656,w)+(o.still?'':dot7(x,k==='wine'?600:630)))).join(''):''),o.bare?[190,370,626,425]:[320,370,560,425],1);still8()};
+    +Object.entries(PUT).map(([k,[n,x,y]])=>!o.bare||on[k]?thingAt('home2',k==='cand'&&!o.bare?'sh_candles1':k==='cover'&&o.eaten?'sh_challot_cut':n,x,y):'').join('')
+    +p(W?'me':'pal',C.w,W?x1:x2,W?'Me':'Rachel')+p(W?'pal':'me',C.m,W?x2:x1,W?'Daniel':'Me')
+    +(o.bare?`<ellipse cx="668" cy="774" rx="176" ry="10" fill="#2a1408" opacity=".3"/><path d="M508 706L518 774H818L828 706Z" fill="#c99a68" ${INK7}/><path d="M502 694H834V714H502Z" fill="#d9ae7c" ${INK7}/>${tag7(668,746,'From the wedding',23)}`
+     +[['cand','My grandmother’s candlesticks',546],['cup','The cup',628],['cover','The challot and their cover',710],['wine','The wine',792]].map(([k,t,x],i)=>on[k]?'':thing7(k,t,x-41,590,82,120,thingAt('home2',PUT[k][0],x,702,1)+(o.still?'':dot7(x,k==='cup'?690:672)))).join(''):''),o.bare?[262,262,580,530]:[318,262,560,490],1);still8()};
  a=await pickUp(K,'I was in the middle of our first Shabbat.',a,1);if(gone())return;
  S.L=S.Ls=1;NO=0;
 

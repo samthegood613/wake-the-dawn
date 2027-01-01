@@ -19,13 +19,13 @@ You share this game with Claude. Sam is the designer. Read `CLAUDE.md` for the r
 - Read only the files named above and what the item needs. Don't read the whole repository, the built game or old log entries.
 - Don't run the full test set. Claude runs it on everything before it is merged.
 - One picture for each item. Make a second only if the first breaks a rule.
-- **Settings for painting: the smaller model (Sol), or Astra at Light. Never Fast mode.** The picture is made by a separate image model, so more thinking here mostly costs usage. The one exception is the new design for the Rabbi, in its own chat with Sam: Astra at Medium.
+- **Settings for painting: the smaller model (Sol), or Astra at Light. Never Fast mode.** The picture is made by a separate image model, so more thinking here mostly costs usage. The one exception is the new design for the Rabbi (`team/rabbi/brief.md`): Astra at Medium.
 - Look at each picture once, against the brief. Don't crop, zoom and describe it at length.
 
 ## Never
 - Merge into `main`, deploy, or change anything on the live site.
 - Settle a question of Jewish law, or ask Sam one. Write it in the pull request under "For Editor", and go on to the next picture. Editor looks it up in Rabbi Melamed's Peninei Halacha and takes to Sam only what it doesn't settle.
-- Paint the Rabbi. Sam has closed that. Leave his place empty, as `team/chatgpt-queue.md` says.
+- Paint the Rabbi, except his new design in `team/rabbi/brief.md`, which comes before the queue. Leave his place empty, as `team/chatgpt-queue.md` says.
 - Hand a picture to Artist. You are Painter, and since 1 January 2027 you paint everything.
 - Build an item that `ROADMAP.md` gives to Claude, or delete Claude's branches.
 - Put a new picture of Daniel in tefillin into the game before Sam has said yes to it.
