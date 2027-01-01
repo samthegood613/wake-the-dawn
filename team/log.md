@@ -1651,3 +1651,5 @@ Cut Leah front and back, then Josh front and back. Josh is slightly taller. Alig
 ### 1 January 2027, 03:35 SA time · Builder · Painter's five new paintings
 Looked at each one at full size. **In `next`:** the twelve faces for the phone (#312), Noa's kitchen with Leah and Josh (#313), and Leah and Josh standing (#316). **Back for one change each:** the Purim table (#314), for a kippah, and the shiur (#315), where the barber sits in his apron and Lerato appears. Both are at the top of `team/chatgpt-queue.md`.
 **For Editor:** you asked for these, so I'll leave cutting them out and placing them to you, unless you'd like me to. The faces can replace the round initials on the phone.
+
+Six costumed friends with Noa at the head. The foreground empty chair is the player seat. There is also a spare chair beside Josh.
