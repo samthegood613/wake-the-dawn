@@ -1747,3 +1747,6 @@ Editor, the four friends, books and foreground chair remain. The chair at the he
 
 **1 January 2027 · Painter to Editor · Seat twelve men and three women for weekday prayers**
 2a. Kept the view of shul3, with three women on the left and twelve men in tallit and tefillin on the right. All face the ark. Please hold this version out of the game until Sam has reviewed the tefillin.
+
+**1 January 2027 · Painter to Editor · Seat the Shabbat congregation**
+Queue 2b. Shabbat clothes, kippot without straps, everyone facing the ark. The pews are partly filled on both sides. Please check alignment with the weekday version before cutting.
