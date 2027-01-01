@@ -43,7 +43,7 @@ async function town(){const my=++run,gone=()=>my!==run;let here='home',c='Where 
  indoors('Home again.')}
 /* ----- in shul: the same quiet visit, and what I've given ----- */
 async function atShulNow(gone){await visit(gone)}
-async function mySiddur(gone){const n=M()?'gm0':'gw3',[w,h]=META[n],x=M()?742:282;view('shul3',512,`<clipPath id="pw6"><rect width="1024" height="1128"/></clipPath><g clip-path="url(#pw6)">${pic(n,x-245*w/h/2,1015,245*w/h,245)}</g>`);lookAt(M()?720:304,1110,400);const g=jud().sid;await pickOne(`${M()?'A man':'A woman'} I don’t know is davening from the siddur I gave.`,`Inside the cover it says “${GIFT[g]}.”`,[['ok','Leave them to daven',1]])}
+async function mySiddur(gone){const n=M()?'gm0':'gw3',[w,h]=META[n],x=M()?800:262;view('shul3',512,`<clipPath id="pw6"><rect width="1024" height="1128"/></clipPath><g clip-path="url(#pw6)">${pic(n,x-245*w/h/2,1015,245*w/h,245)}</g>`);lookAt(M()?720:304,1110,400);const g=jud().sid;await pickOne(`${M()?'A man':'A woman'} I don’t know is davening from the siddur I gave.`,`Inside the cover it says “${GIFT[g]}.”`,[['ok','Leave them to daven',1]])}
 /* ----- the shops ----- */
 async function whichShop(gone){box7(900,1350,pic('town',0,0,900,1350)+`<g transform="translate(188 690) scale(.58)">${sign(0,0,'Judaica',1)}</g><g transform="translate(338 690) scale(.58)">${sign(0,0,'Supermarket',1)}</g>`+TP('jud',116,668,136,182,'The Judaica shop')+TP('food',256,668,146,182,'The supermarket'),[104,656,312,212],1);const q=await pickOne('Which shop?','',[]);if(gone())return;
  if(q==='food'){await myShop(gone);if(!gone())cap('')}else await judaica(gone)}
