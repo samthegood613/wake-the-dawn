@@ -276,7 +276,7 @@ From a young tester, passed on by Sam: "It's amazing! But I don't want to immedi
 
 ## The Rabbi's new picture · 31 December
 - "New me with light pants still coming." So he goes in once the light trousers are painted.
-- Then, once the light trousers were painted: "Chat should have sent through approved Rabbi." So `originals/rabbi-poses-2.png` is the Rabbi from now on.
+- Then, once the light trousers were painted: "Chat should have sent through approved Rabbi." So `originals/rabbi-poses-2.png` was the Rabbi. **Replaced later the same day** by `originals/rabbi-new-sheet.png`: search "The Rabbi's new sheet".
 
 ## The wedding, played by Sam · 31 December
 Sam played the wedding and said:
@@ -612,3 +612,17 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 ## A games console at home · 31 December 2026, night
 - Sam: "a games console linked to the TV at home where we can play the Brachot game and whatever else is a straight up Jewish knowledge tester game", like the chicken arcade game in Space Quest.
 - Asked whether it may keep a high score, on the console only: "Yes".
+
+## Don't stop for questions · 1 January 2027
+- Sam, after Editor waited overnight for two answers: "This is annoying, there's so much you could have done that I previously gave you, but you decided to stop until I resolve new questions you have". Questions go in the pull request, and the approved work goes on.
+
+## The review of 31 December · 1 January 2027
+- Whether the morning messages (Gran, the nephew's tooth, the mountain, Dad and the car) may all go: "Yes, but keep them archived in case I want to bring them back".
+- Which of the review's seven proposals to build, and in what order: "Do all but keep that text archived in case I want to bring them back. Order is irrelevant and you certainly shouldn't stop working because of such a question".
+
+## Who does what · 1 January 2027
+- Painter has its usage back and paints everything; no more pictures are commissioned from Artist.
+- On Painter's halachic questions: they "come to you and from you to me if you can't resolve".
+- "Builder also can take a break after finishing current tasks."
+- On Painter's new pictures of the Rabbi: "painter is drawing me like an alien again and we already stopped iterating on that." So nobody paints him again: he is cut from the approved sheets.
+- "Take over the project and make sure that everyone has their briefings", said to Editor.
