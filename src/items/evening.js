@@ -56,7 +56,7 @@ async function evSky(gone){let got=0,out=0;const P=[[210,420,92],[560,330,88],[4
    out>got&&{k:'star',x:P[got][0]-70,y:P[got][1]-70,w:140,h:140,dot:0,name:'A small star',art:`<g>${star(got,.75)}<animate attributeName="opacity" values="0;1" dur="1s"/></g>`,tap:ui=>{A.tone(880+got*110,.6,.05);got++;S.t=1100+got*6;$('#clk').textContent=clock();ui.say(['','One.','Two.','Three small stars. It’s night.'][got]);ui.draw();if(got===3){ui.busy=1;A.good(3);ui.wait(1100).then(()=>ui.done())}}}]})}
 /* Ma’ariv in our shul. Everybody stands for Barchu, and bows */
 async function evShul(gone,next){const pose=c=>$$('#cong .bk,#you .bk').forEach(e=>e.setAttribute('class','bk '+c)),
-  hall=()=>{shulStand('ev');$('#shul svg').style.transition='none';$('#shul svg').insertAdjacentHTML('beforeend','<rect x="-50" y="-50" width="1124" height="1810" fill="#0c1545" opacity=".34" pointer-events="none"/>')};
+  hall=()=>{shulStand('ev');const fit=shulFit;shulFit=()=>{fit();const e=$('#shul svg');if(e)e.style.transition='none'};/* so that saying() measures the shul where it stands */$('#shul svg').insertAdjacentHTML('beforeend','<rect x="-50" y="-50" width="1124" height="1810" fill="#0c1545" opacity=".34" pointer-events="none"/>')};
  await next(1140,hall);await wait(500);if(gone())return;
  await saying('The chazan calls out “Barchu”. We bow, and we all answer him.','בָּרוּךְ ה׳ הַמְבֹרָךְ לְעוֹלָם וָעֶד','Baruch Hashem hamevorach le’olam va’ed. Blessed is Hashem, who is blessed for ever.',1,gone);if(gone())return;
  pose('po-bow');await wait(900);if(gone())return;pose('');await wait(400);if(gone())return;
