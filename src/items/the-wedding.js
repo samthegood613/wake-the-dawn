@@ -381,6 +381,7 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
  put('svt',shevaMarks(hall)+TP('past',1985,985,120,125,'The dish of pastries'));
  await pickOne('We also add something to the meal for a new face. I’ll put a dish of pastries in front of him.','Tap the pastries.',[]);if(gone())return;
  hall.on=1;A.tone(1250,.12,.04);shevaHall(hall,1907);await okay('Uncle Norman: “I came straight from the airport. That’s my suitcase, by the table.”','','Welcome');if(gone())return;hall.tags={};
+ await normAsks(gone,hall,nm);if(gone())return;
  {const say={
    rb:['“The first bracha thanks Hashem for the whole world. The next two are about people, and the fourth about Yerushalayim. The last two are for a groom and a bride.”','Then comes the bracha on the wine. Mishpacha 5:3 and 5:24'],
    noa:['“Ezra and I laid the places this afternoon. Have you had any soup?”','','“Yes, thank you”'],
@@ -413,4 +414,5 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
  await shevaMix(gone,hall);if(gone())return;shevaHall(hall,1180,[0,1120,800,1010]);await okay('The Rabbi drinks first.','','Go on');if(gone())return;
  hall.up='';hall.kcup=1443;shevaHall(hall,1370);await okay(W?'The cup comes to Daniel, and he drinks.':'The cup comes to me, and I drink.','','Go on');if(gone())return;
  hall.kcup=1297;shevaHall(hall,1370);await okay(W?'And then it comes to me.':'And then it comes to Rachel.','','L’chaim');if(gone())return;
+ await normSees(gone);if(gone())return;
  yearEnd('The wedding of Daniel and Rachel',[o.at==='hill'?'It began on the hill, at sunset.':'It began at Ezra’s gate.',W?`${FLW[o.fl][0]} on the chuppah, seven circles, and a ring on my forefinger.`:`A plain ${o.metal==='silver'?'silver':'gold'} ring, seven circles, and one broken glass.`,'We remembered Yerushalayim, and then everyone danced.'],'The wedding again',()=>wedding(1))})()}

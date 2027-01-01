@@ -131,7 +131,7 @@ Parked: matching the light to real times. Later places: Beit Midrash, butcher, J
 
 Sam, 1 January 2027: he plays when the building, the text, the pictures and the chapter list are done. Then a few sample playthroughs, and the wider testers. Nobody asks him to play before that.
 
-1. **Building.** In work: a friend who converts; our first Shabbat, the twins; the hall for sheva brachot and the brit meal; taps in place of text buttons. Still to start: Uncle Norman's own part. (The shiur on lashon hara is offered in the story, and my shopping is part of the trip for Noa.)
+1. **Building.** In work: a friend who converts; our first Shabbat, the twins; the hall for sheva brachot and the brit meal; taps in place of text buttons. Done on 1 January: payday, the eruv, the Torah school, the food bank, Uncle Norman and the mountain, and the shiur on lashon hara in the story.
 2. **The read-through.** Every chapter played from start to end by Editor or a helper, against his notes on Shabbat and `team/voice.md`: shown and not told, chosen by tapping, a wrong line cut, a scene that ends too soon given time, every conversation resolved. Each one is ticked off in `team/reviews/checked.md`.
 3. **The chapter list.** Regrouped once the chapters are settled, in the story's order, and shown to Sam on his page before it goes in.
 4. **The pictures.** Painter's queue, in order, and the new Rabbi in every scene.

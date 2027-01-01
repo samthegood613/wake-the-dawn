@@ -2083,3 +2083,8 @@ Peninei Halacha settles three things the helper had asked. Whatever is new, and 
 Changed: "barbecue" is "braai". At the braai I say Ha'adamah on the mealie and then Shehakol on the meat.
 The eruv and the Torah school now use what was really given on payday.
 For Painter: queue section 20, h, with an armchair and its cushion, a braai and its grid, Rachel in a red coat, and a blue bicycle with and without Daniel.
+
+## 1 January, 20:25 SA time · Editor · Uncle Norman and the mountain
+**Done.** At sheva brachot Uncle Norman says that he hasn't seen Table Mountain, because it was under a cloud all the way from the airport. The Rabbi teaches the bracha, and I tap who will say it. The next morning at the pond the cloud lifts, and he says Oseh Ma'aseh Vereshit. Peninei Halacha, Berakhot 15:2 and 15:4. The sea isn't there: on the ocean there is another bracha, and two sights seen together have one.
+The shiur on lashon hara has its turn among the evening offers in the story. My own shopping was already part of the trip for Noa. The chapter list, regrouped, waits on Sam's page before anything changes.
+**Next.** The read-through by chapter. Two helpers have the chagim.
