@@ -39,6 +39,7 @@ RULER={
  ,ketu:{w:900,eye:575,up:165}
  ,se_mine:{w:1024,eye:560,up:150,tops:[[30,850,860,1540,1229,2379]]},se_table:{w:1024,eye:560,up:150},se_lean:{w:1024,eye:560,up:150},se_story:{w:1024,eye:560,up:150,tops:[[30,850,860,1540,1229,2379]]},se_meal:{w:1024,eye:560,up:150},se_door:{w:1024,eye:560,up:150}
  ,tw_wall:{skip:1},tw_wall1:{skip:1},near:{cm:10},tw_book:{mark:"id=\"tw_book\"",cm:17},tw_bedside:{mark:"id=\"tw_bedside\"",cm:9}
+ ,er_map:{skip:1},er_box:{skip:1},er_sea:{mark:"id=\"er_sea\"",cm:2.6},er_road:{mark:"id=\"er_road\"",cm:2.3},er_tel:{mark:"id=\"er_tel\"",cm:1.4},er_bank:{mark:"id=\"er_bank\"",cm:2.6}/* the eruv */
  ,sv_room:{w:2740,eye:560,up:252,tops:[[0,1060,2740,1135,1272,1379],[680,1180,2000,1290,1449,1559]]},mikveh:{w:800,eye:250,up:240,tops:[[490,545,800,640,613,730]]}};
 for(const r of['living','kit','bed','bath'])RULER[r+'_n']=RULER[r];/* the same rooms at night */
 /* how tall each picture is, from its lowest ink to its highest, in centimetres. Where a picture has air round it (an apple, a glass), the air is counted. A name that ends in * is for all the pictures that begin that way */
