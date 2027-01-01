@@ -1,10 +1,12 @@
 import sys,os,json
 from yizkor_steps import yizkor
+from kohanim_steps import called_up,birkat
+from taps import make
 from playwright.sync_api import sync_playwright
 # plays the two doors: python3 tests/play_doors.py m,390,780 w,320,568
 # The story must be exactly where it was after any practice, for both people. Prints ERRORS [] if all is well
 ROWS='c1=mon c1=tue u=u_dav u=u_food u=u_kosher u=u_work u=u_noa u=u_words u=u_learn u=u_life c1=eruv c1=school c1=shop c1=fund c1=bank'.split()
-DAY='suit wed mar tovel fshab honey twins food hen stir check mez dvar tea gossip careful supper davened shiur kinds kel shop work lunch'.split()
+DAY='sides eve koh rain suit wed mar tovel fshab honey twins food hen stir check mez dvar tea gossip careful supper davened shiur kinds kel shop work lunch'.split()
 def run(b,who,W,H):
     pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(15000);E=[];pg.on('pageerror',lambda e:E.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0]
     oth='mw'[who=='m'];url='file://'+os.path.abspath('index.html')
@@ -54,7 +56,9 @@ def run(b,who,W,H):
     def hit(g):
         pg.wait_for_selector(f'#shul .tp[data-g="{g}"]',state='attached');pg.wait_for_timeout(300);pg.locator(f'#shul .tp[data-g="{g}"]').dispatch_event('click')
     pg.wait_for_selector('#panel [data-rm=door]');pg.wait_for_function("document.querySelector('#fade').style.opacity!=='1'");pg.wait_for_timeout(400);pg.click('#panel [data-rm=door]');pg.wait_for_timeout(750);hit('door');hit('home')
-    yizkor(pg,sh,E,'second day of Shavuot')
+    T=make(pg)
+    if who=='m':called_up(pg,T,E)
+    yizkor(pg,sh,E,'second day of Shavuot' if who=='w' else 'back in my seat');birkat(pg,T,E)
     pg.wait_for_selector('#panel [data-on]');sh('lived');ok(json.loads(pg.evaluate(f'localStorage.dawn_story_{who}'))==['shab','shday','bank','purim','prep','cham','seder','seder2','omer','shav'],'not kept');pg.click('#panel [data-on]');pg.wait_for_selector('[data-nx1]');ok('Yom Tov' in pg.inner_text('[data-nx1]'),'after Shavuot');sh('sofar');pg.click('[data-an]');pg.wait_for_timeout(1000);ok(not pg.is_visible('#title'),'another day')
     print(f'{who} {W} {H} ERRORS',E);pg.close()
 with sync_playwright() as p:
