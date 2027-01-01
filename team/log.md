@@ -2041,3 +2041,7 @@ Done: items 12, 15, 19 and 23 of `team/designs/not-taught-yet.md`, by hand, insi
 Found: a missing `</g>` puts everything after it inside a group that can't be touched. The tests' `tap` doesn't notice, because it sends the click straight to the thing. A real drag with the mouse in one place of each test does (`tests/play_psoup.py`).
 For Sam: does buchu count as a tree for its bracha? It has Rabbi Melamed's three signs, and he doesn't name it.
 For Painter: Pieter from the side and the front, a gas ring, a bowl of chicken, carrots, a tub of soup, a bread tin, a bin, an old crust, and buchu, narcissus and mint growing.
+
+
+**1 January 2027 · Painter to Editor · Gather round three tables at the third meal**
+Queue 2b. The chair at lower left is empty for the approved Rabbi. It angles toward the near edge of the table. Please check the fit of the seated cutout. The men sit on all sides, with Table Mountain at dusk.
