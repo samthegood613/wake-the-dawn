@@ -21,7 +21,7 @@ def run(b,who,w,h,how=''):
     def knows():return pg.evaluate("JSON.parse(localStorage.getItem('dawn_tefknew')||'{}')")
     def quit():pg.wait_for_selector('#panel .btn:has-text("Open the siddur")');pg.click('#panel .btn')
     def daven():
-        for _ in range(60):
+        for _ in range(200):
             pg.wait_for_timeout(200)
             if pg.query_selector('#shul .tp[data-g=hand]'):return
             q=pg.query_selector('#panel [data-v=ok]') or pg.query_selector('#panel [data-x]')

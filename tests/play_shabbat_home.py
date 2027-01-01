@@ -112,6 +112,7 @@ def run(b,who,W,H):
     till('enjoying the day');seek('nap');till('I slept');v('ok')
     if M:
         tap('sid');v('ok')
+    if M:till('empty chair');tap('seat')
     till('third of Shabbat');tap('natla');T.wash();tap('bread');T.say()
     if M:till('even after dark');v('ok');T.say('Birkat')
     else:till('turned past Retzei');v('ok');till('say it now');tap('start');red('don’t go back');sh('third');tap('hara');T.say('Retzei')
