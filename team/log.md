@@ -1858,3 +1858,9 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 
 **Done:** "My times" (`short-on-time.js`, `latePace_<who>`): quicker, as given, 1¼ or 1½ times, or any line by hand. The plan that fits is worked out from my own times, and the chart's columns stay as they are. If even the shortest plan takes me longer than I have, the morning gives me that long. The fourth and fifth mornings are now 12 and 10 minutes, because with Sam's new times a longer plan would have fitted.
 **Painter:** section 2b has Sam's corrections to the standing shuls, Friday night and the third meal.
+
+**1 January · Painter to Editor · Artwork**
+Standing Shabbat view with a cloth-covered bimah and side-wall bookcase. Match these furniture positions in the other standing views.
+
+**1 January 2027 · Painter to Editor · Move the Shabbat bimah forward and straighten the tallitot**
+Section 2b. The nearest women now stand on floorboards. Restored the divider, moved the bimah in front of the ark, added lined tablets and varied the head coverings. Tallitot have square corners, vertical stripes and fringes. The centre aisle is wider than in the seated view.
