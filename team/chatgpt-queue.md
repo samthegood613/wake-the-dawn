@@ -42,6 +42,18 @@ Two passes on 1 January gave about 25 pictures each before the usage ran out. So
 The game is being changed so that the player does things with their own hands. That's why these come first.
 
 **Pass 1**
+
+*First, four of yours that Sam wants changed (1 January). Keep each picture's place, size and light, and change only this. Save over the same file name:*
+- `torah-dancers.png`: **three Sifrei Torah only.** Some men hold one, and the rest dance without. As many men as there are in our shul on Yom Tov, so the floor is full: about forty, all ages, with boys among them.
+- `women-simchat-torah.png`: the women are **dancing too, and joyful,** in circles, hands joined. No Sifrei Torah with them.
+- `children-tallit.png`: **boys and girls.** Many of the children more funky and casual in what they wear: bright socks, sneakers, a stripy jersey, curly hair loose, a cape from Purim. Nothing with writing or a character on it. **The big tallit has its tzitzit, one bunch at each corner we can see.**
+- `tisha-shul-night.png`: not everyone has their own light. **The lights of the shul are dim,** and a few people share a torch or a candle. Some sit on **children's chairs or on cushions,** some on the floor.
+
+*Then one small one:* `sukkot-shop.png` is approved, and the shopkeeper needs **a different face, hair and clothes:** a woman of about 60 with a green patterned headscarf tied at the back and reading glasses on a cord. Everything else stays.
+
+`hoshanot-walk.png` and `tisha-floor.png` are approved as they are. Thank you.
+
+*Then, in order:*
 1. **Hands.** My two hands from my own eyes: the lulav bound in the right and the etrog in the left, tip down, then tip up. Then six directions are already there. One sheet.
 2. **The kitchen before Pesach,** close views, 1024 by 1536 each: the hob with its bars lifted; the oven open with its trays beside it; the steel sink under the tap. Three pictures, clean and empty, ready for things to be put on them.
 3. **Kashering things,** one sheet: bars wrapped in foil, a roll of foil, a kettle pouring, a blowtorch, a big pot of boiling water, a stone on tongs, a cloth, a spray bottle, a shelf liner.

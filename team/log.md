@@ -1897,3 +1897,7 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 **Painter:** new in the queue, spectacles, a toy rabbit, a purse, an apple on a string, and Daniel on the bicycle with a helmet. Hoshanot has no tefillin.
 **Not right yet:** the lost glasses are hard to recognise at phone size. Being redrawn now, with more text buttons turned into taps.
 **Also in this batch:** Ezra's Sephardi seder is finished (Kiddush, Ha Lachma, korech dipped in charoset, the zimun and its answer); hot glass for Pesach means a separate dish; Tu Bishvat has fruit that is in the shops in January, with Ha'adamah on watermelon and banana. No bracha on tefillin on Chol Hamoed. Eliyahu's cup stays after the third cup, as in Peninei Halacha (Pesach 16:35 and 16:36).
+
+## 1 January, 10:47 SA time · Editor · The audit: play it, don't read it
+Done: `team/play-not-read.md`, Sam's priority. Every chapter counted, with what each one becomes. `src/items/by-hand.js`: one way of picking things up and putting them down, for every chapter. First scene built with it: supper in the Nine Days, out of the fridge and onto the table. `play_threeweeks.py` prints `ERRORS []` for both. Sam's eight answers on Painter's pictures are in `decisions.md` and the queue.
+Next: the chapters, worst first, one owner each.
