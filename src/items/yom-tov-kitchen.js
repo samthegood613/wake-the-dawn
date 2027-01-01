@@ -5,7 +5,7 @@
    Halachah: only Peninei Halakha, Festivals (book 12), English, ph.yhb.org.il/en/12-CC-SS. Section numbers are beside each rule below, as CC-SS.
    The candles on Friday night as on any Shabbat (12-02-02 says the order, and Sam: Daniel says the bracha first).
    Kiddush and the meals (02-05, 02-06): at night the bracha on the wine, then the bracha on the day, then Shehecheyanu; by day the bracha on the wine with a
-   verse before it (Vayikra 23:44); bread at the meal by night and by day; Ya'aleh veYavo in bentshing. Each meal is the shared meal (meal.js).
+   verse before it (Vayikra 23:4, Sam's choice); bread at the meal by night and by day; Ya'aleh veYavo in bentshing. Each meal is the shared meal (meal.js).
    The cheesecake is Shehakol with Borei Nefashot after it, and the tea is Shehakol with nothing after it (Berakhot 8:3, 10:4, 10:10, and tea-at-noas.js; Sam, 31 December).
    The words of Kiddush are the siddur's: its middle is the same as the Amidah's (Sefaria, Siddur Ashkenaz, Shalosh Regalim, Sanctity of the Day).
    The Hebrew is Sefaria's: the eruv bracha as in Kitzur Shulchan Arukh 102, the Yom Tov candles as in Siddur Sefard (the words are the same) */
@@ -21,7 +21,7 @@ Object.assign(SAY,{
   ['אֶת יוֹם חַג הַשָּׁבֻעוֹת הַזֶּה, זְמַן מַתַּן תּוֹרָתֵנוּ','et yom Chag haShavuot hazeh, zman matan Torateinu','this day of the festival of Shavuot, the time our Torah was given …'],
   ['בָּרוּךְ אַתָּה ה׳, מְקַדֵּשׁ יִשְׂרָאֵל וְהַזְּמַנִּים','Baruch atah Hashem, mekadesh Yisrael vehazmanim','Blessed are You, Hashem, who makes Israel and the festive seasons holy.'],
   B1,['שֶׁהֶחֱיָנוּ וְקִיְּמָנוּ וְהִגִּיעָנוּ לַזְּמַן הַזֶּה','shehecheyanu vekiyemanu vehigi’anu lazman hazeh','who kept us alive, looked after us, and brought us to this time.']]},
- ytKidDay:{n:'Kiddush by day',he:'קידושא רבא',en:'Over a full cup',ph:[['וַיְדַבֵּר מֹשֶׁה אֶת מֹעֲדֵי ה׳ אֶל בְּנֵי יִשְׂרָאֵל','Vayedaber Moshe et mo’adei Hashem el benei Yisrael','Moshe told the children of Israel the appointed times of Hashem.'],B1,['בּוֹרֵא פְּרִי הַגָּפֶן','borei pri hagafen','who creates the fruit of the vine.']]},
+ ytKidDay:{n:'Kiddush by day',he:'קידושא רבא',en:'Over a full cup',ph:[['אֵלֶּה מוֹעֲדֵי ה׳ מִקְרָאֵי קֹדֶשׁ אֲשֶׁר תִּקְרְאוּ אֹתָם בְּמוֹעֲדָם','Eleh mo’adei Hashem, mikra’ei kodesh, asher tikre’u otam bemo’adam','These are the appointed times of Hashem, holy gatherings, which you shall call at their set time.'],B1,['בּוֹרֵא פְּרִי הַגָּפֶן','borei pri hagafen','who creates the fruit of the vine.']]},
  ytSheh:{n:'Shehecheyanu',he:'שהחיינו',en:'For reaching this day',ph:[B1,['שֶׁהֶחֱיָנוּ וְקִיְּמָנוּ וְהִגִּיעָנוּ לַזְּמַן הַזֶּה','shehecheyanu vekiyemanu vehigi’anu lazman hazeh','who kept us alive, looked after us, and brought us to this time.']]}});
 /* a woman who said Shehecheyanu as she lit doesn't say it again at Kiddush */
 SAY.ytKid0={...SAY.ytKid,part:SAY.ytKid.part.slice(0,2),ph:SAY.ytKid.ph.slice(0,7)};Object.assign(PAGES,{ytKid:[2,5,2],ytKid0:[2,5]});
