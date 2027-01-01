@@ -65,14 +65,14 @@ def run(b,who,w,h):
     sh('bookcase');v('b')
     v('home');pg.wait_for_timeout(600);ok('home from shul' in cap(),'visit: '+cap())
     # the yad
-    def daven():
+    def daven(by='car'):
         begin(1,2300,davened=0);pg.click('.hs[data-h=door]');
         for _ in range(12):
             pg.wait_for_timeout(500)
             q=pg.query_selector('#panel .btn:has-text("Go to shul")')
             if q:q.click()
             if pg.query_selector('#shul [data-g=car]'):break
-        sh('street');g('car');pg.wait_for_timeout(1300);sh('off');g('shul');pg.wait_for_timeout(900);ok(not pan().strip(),'a button stays while driving');ok(not pg.is_visible('#phb'),'phone button in shul');g('door')
+        sh('street');ok((pg.query_selector('#shul [data-g=bike]') is not None)==(who=='m'),'whose bicycle');g(by);pg.wait_for_timeout(350);sh('mount');ok(by=='car' or 'rect' in pg.inner_html('#shul') and pg.evaluate("()=>document.querySelectorAll('#bk image').length")==1,'not on the bicycle');pg.wait_for_timeout(950);sh('off');g('shul');pg.wait_for_timeout(900);ok(not pan().strip(),'a button stays while driving');ok(not pg.is_visible('#phb'),'phone button in shul');g('door')
         if who=='m':  # tefillin first
             pg.wait_for_selector('#panel .btn:has-text("Put on my tefillin")',timeout=20000);pg.click('#panel [data-x]')
             for _ in range(60):
@@ -105,8 +105,8 @@ def run(b,who,w,h):
     g('ark');pg.wait_for_timeout(700);big('curtain');sh('r_curtain');g('in');pg.wait_for_timeout(300);ok('Torah scrolls' in cap(),'inside: '+cap());sh('r_ark');v('b');pg.wait_for_timeout(250);ok('ark' not in dots() and len(dots())==3,'ark dot: '+str(dots()))
     v('case');g('sh0');pg.wait_for_selector('.page.opening');pg.wait_for_timeout(400);sh('r_book');pg.click('#panel [data-n]');pg.wait_for_timeout(300);g('sh0');pg.wait_for_timeout(300);v('b');pg.wait_for_timeout(250);sh('r_back')
     v('home');pg.wait_for_function("()=>document.querySelector('#cap').innerText.trim()",timeout=40000);sh('r_home');ok('home from shul' in cap(),'home after looking: '+cap())
-    # another morning: I daven, glance round and leave at once. Nothing is said about it
-    daven()
+    # another morning: I daven, glance round and leave at once. Nothing is said about it. Daniel goes by bicycle
+    daven('bike' if who=='m' else 'car')
     sh('after');ok(all(q in pan() for q in('Stay and listen','Go home for breakfast','Look round the shul')),'the offer: '+pan());ok(pg.evaluate("()=>innerHeight-document.querySelector('#panel').getBoundingClientRect().bottom")>=80,'the offer reaches the badge')
     pg.click('#panel [data-lk]');pg.wait_for_selector('#shul [data-g=ark]',timeout=20000);pg.wait_for_timeout(300);v('home');pg.wait_for_function("()=>document.querySelector('#cap').innerText.trim()",timeout=40000);sh('left');ok(cap().strip().startswith('I’m home from shul.'),'left at once: '+cap())
     print(t,'ERRORS',er);c.close()

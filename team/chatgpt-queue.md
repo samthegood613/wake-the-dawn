@@ -179,3 +179,8 @@ Each on green, unless it says otherwise.
 - **The shul, standing: four paintings** from exactly the viewpoint and size of the seated ones. Everybody stands in the pews facing the ark, seen from behind, feet hidden by the pew. A weekday: 10 to 15 men in tallit and tefillin. Shabbat: about 60% full. Yom Tov: about 90%. Rosh Hashanah and Yom Kippur: every place taken. No tefillin on the last three. Women on their side of the mechitza. One place clear at the right of the last men's row, and one in the women's last row.
 - **Hoshanot.** The standing Shabbat picture with about half the men in tefillin. Four men walking with lulav and etrog, front and back in the same clothes, two of them in tefillin on head and arm. Daniel in the same pose, with tefillin.
 
+**Lost in the street, and the bicycle** (props on green; now drawn by hand, and the glasses are hard to recognise):
+- A pair of spectacles lying folded, with no case. A soft grey toy rabbit, sitting. A brown leather purse, open, with a few coins beside it.
+- Daniel riding the bicycle we have, now with a helmet over his kippah, from the side, and the same from the front and from the back. Ordinary weekday clothes. This one goes to Sam first.
+- A red apple hanging on a short string, for the sukkah.
+
