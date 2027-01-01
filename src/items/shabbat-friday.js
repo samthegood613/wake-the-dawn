@@ -57,6 +57,13 @@ const POCKET={key:'My house key',tissue:'A tissue',coins:'Some coins',phone:'My 
    (a picture needs a <g id="blt">), and the question of how the key comes with me */
 const atDoor=(x='',n='')=>{const Wd=ROOMS.living[1];easel(Wd,800,Wd/2,roomPic('living',n)+`<path d="M944 372h86l-5 8h-76z" fill="#b8874f" ${INKF}/><path d="M953 380l4 13M1020 380l-4 13" fill="none" ${INKF}/>`+x);Z=[985,420,430];shulFit();$('#clk').textContent=clock()},
  beltArt=on=>`<g transform="translate(975 290)"><rect x="-130" y="-66" width="260" height="132" rx="18" fill="#fbf3df" stroke="#6b5326" stroke-width="3"/>${pic(on?'sh_belt':'sh_belt0',-112,-52,224,103.800)}</g>`;
+/* money or a phone found in a pocket is muktzeh: it's shaken out, not lifted out (Shabbat 23:5). A tissue may be taken out by hand */
+const MUKF=a=>a.filter(k=>k==='coins'||k==='phone'),
+ onFloor=a=>a.map((k,i)=>`<g transform="translate(${990+i*30} 622) scale(1.5)" stroke="#3a3530" stroke-width="1.200">${THINGF[k]()}</g>`).join('');
+async function shakeOut(gone,a,show){const m=MUKF(a);if(!m.length)return;
+ const one=m.length===1&&m[0]==='phone',w=m.map(k=>k==='coins'?'coins':'my phone').join(' and ');
+ await until('shab',`How ${one?'does my phone':'do '+w} come out?`,'',[['lift',`I take ${one?'it':'them'} out with my hand`],['shake',`I shake ${one?'it':'them'} out`]],'shake',{lift:`${w[0].toUpperCase()+w.slice(1)} ${one?'is':'are'} muktzeh, set aside on Shabbat, so I don’t pick ${one?'it':'them'} up.`});if(gone())return;
+ A.click();show(m);await okay(`${one?'It stays':'They stay'} by the door until after Shabbat.`,'Peninei Halacha, Shabbat 23:5','Good')}
 async function shabKey(gone,lead){put('blt',beltArt(0));
  await until('shab',lead,'How does my house key come with me?',[['pocket','In my pocket'],['hang','Hanging from my belt'],['clasp','As the belt’s buckle']],'clasp',KEYWHY);if(gone())return;
  await pickOne('','',[['ok','Clip the key in',1]]);if(gone())return;
@@ -82,7 +89,7 @@ function shabbatF(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
    if(h('salt'))t+=prop('sh_salt',SALTF[0],SALTF[1],SALTF[2]);
    return dim(n,s)+(h('cloth')?pic('sh_vase'+n,578,448,44,32):'')+dim(n,t)},
   /* beside the front door: the shelf my Shabbat belt lies on, and the dish my pockets are emptied into */
-  doorIn=n=>{const D=o.dish||[],k=o.bk||0;return dim(n,`<path d="M944 372h86l-5 8h-76z" fill="#b8874f" ${INKF}/><path d="M953 380l4 13M1020 380l-4 13" fill="none" ${INKF}/>${k<2?pic(k?'sh_belt':'sh_belt0',951,341,72,33.4):''}<ellipse cx="968" cy="497" rx="30" ry="5.500" fill="#cfd6dc" ${INKF}/>${D.filter(q=>q!=='key'||!k).map((q,i)=>`<g transform="translate(${949+i*13} 496)" stroke="#3a3530" stroke-width="1.200">${THINGF[q]()}</g>`).join('')}<path d="M938 497q30 10 60 0" fill="none" ${INKF}/>`)},
+  doorIn=n=>{const D=o.dish||[],k=o.bk||0;return dim(n,`<path d="M944 372h86l-5 8h-76z" fill="#b8874f" ${INKF}/><path d="M953 380l4 13M1020 380l-4 13" fill="none" ${INKF}/>${k<2?pic(k?'sh_belt':'sh_belt0',951,341,72,33.4):''}<ellipse cx="968" cy="497" rx="30" ry="5.500" fill="#cfd6dc" ${INKF}/>${D.filter(q=>q!=='key'||!k).map((q,i)=>`<g transform="translate(${949+i*13} 496)" stroke="#3a3530" stroke-width="1.200">${THINGF[q]()}</g>`).join('')}<path d="M938 497q30 10 60 0" fill="none" ${INKF}/>${onFloor(o.flr||[])}`)},
   living=n=>(o.clr?pic('sh_tab'+n,620,412,82,80):'')+tableOn(n)+`<g id="drs">${doorIn(n)}</g>`+(o.cand!=null?`<rect width="1200" height="800" fill="#141a45" opacity="${o.cand?.34:.2}"/>`:'')+(o.tv?'':TVON)
    +(o.cand!=null?(o.cand?'<circle class="gl7" cx="672" cy="385" r="230" fill="#ffc75e" opacity=".5"/>':'')+pic('sh_candles'+o.cand,622,490-(o.cand?134.4:127),100,o.cand?134.4:127):'')+(o.salad===2?dim(n,prop('sh_salad',SALADF[0],SALADF[1],SALADF[2])):''),
   /* the bathroom: the switch, the paper or the tissues, the drawer under the basin, and the mirror after a shower. Unlit, it is dark */
@@ -197,7 +204,7 @@ function shabbatF(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
  o.shul=W?await pickOne('Shul begins soon. Where shall I welcome Shabbat?','',[['shul','In shul, with everyone'],['home','At home, beside my candles']]):'shul';if(gone())return;
  /* at the front door: my key, and anything I left in a pocket */
  if(o.shul==='shul'&&(!o.door||o.pock.length)){await next(()=>{S.t=LIGHTF+15;doorSc('_n')});if(gone())return;
-  if(o.pock.length){await until('shab',`At the front door my hand finds ${inPocket(o.pock)} in my pocket.`,'There’s no eruv. What now?',[['take','Take it, it’s small'],['hand','Hold it in my hand'],['home','Leave it at home']],'home',{take:'However small it is, in my pocket it’s carried. It stays at home.',hand:'In my hand it’s carried just the same. It stays at home.'});if(gone())return;o.found=o.pock;o.dish=[...(o.dish||[]),...o.pock];o.pock=[];doorSc('_n')}
+  if(o.pock.length){await until('shab',`At the front door my hand finds ${inPocket(o.pock)} in my pocket.`,'There’s no eruv. What now?',[['take','Take it, it’s small'],['hand','Hold it in my hand'],['home','Leave it at home']],'home',{take:'However small it is, in my pocket it’s carried. It stays at home.',hand:'In my hand it’s carried just the same. It stays at home.'});if(gone())return;const P=o.pock;o.found=P;o.pock=[];o.dish=[...(o.dish||[]),...P.filter(k=>!MUKF(P).includes(k))];doorSc('_n');await shakeOut(gone,P,m=>{o.flr=m;doorSc('_n')});if(gone())return}
   if(!o.door){await beltOn('My key isn’t on my Shabbat belt yet.','_n');if(gone())return}}
  /* kept for Shabbat day: what was left in a pocket, the belt, and whether the urn is on (dawn_shab_door_<who>, urn 1 or 0) */
  LS.set('shab_door_'+S.who,{left:o.pock,found:o.found||[],belt:o.door||o.shul==='shul'?1:0,urn:o.urn?1:0});

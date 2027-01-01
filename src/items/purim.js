@@ -37,7 +37,7 @@ const PU_DAWN=337,  /* when the fast begins: 05:37 on the Fast of Esther in Cape
  PU_USUAL=360;     /* where my alarm stands on a weekday: after daybreak */
 YEAR.purim={n:'Purim',s:'The four mitzvot',b:'Shulchan Aruch',src:'Orach Chaim 687 to 695',c:'#2c4a7c',p:[
   {h:'The Megillah',t:['I hear Megillat Esther read from a kosher scroll, at night and again by day.','I need to hear every word. Men and women are equally obligated.']},
-  {h:'Two kinds of giving',t:['I send at least two kinds of ready-to-eat food to at least one friend.','I give at least one gift to each of at least two poor people, enough for a meal.']},
+  {h:'Two kinds of giving',qt:[['חייב לשלוח לחבירו שתי מנות בשר או של מיני אוכלים','“A person must send a friend two portions of meat, or of other kinds of food.”','Orach Chaim 695:4'],['חייב כל אדם ליתן לפחות שתי מתנות לשני עניים','“Every person must give at least two gifts, to two poor people.”','Orach Chaim 694:1']],t:['I send at least two kinds of ready-to-eat food to at least one friend.','I give at least one gift to each of at least two poor people, enough for a meal.']},
   {h:'The meal',t:['We eat a festive meal with bread, meat and wine. It usually starts in the afternoon.','The giving and the meal are on Purim day, not at night.']}],go:purim};
 function purim(){const my=++run,gone=()=>my!==run;(async()=>{let q;const read=async ks=>{for(const k of ks){await megLine(k,gone);if(gone())return}};
  /* the night before the Fast of Esther, and the early morning (fast-alarm.js). The bedroom is lit for it, and then the evening light comes back */
