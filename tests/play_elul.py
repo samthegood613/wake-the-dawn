@@ -69,7 +69,7 @@ def play(b,who,W,H,E):
     def talk(night=0):
         at('other');sh('other');tap('other');say('word for word','would only hurt');say('How are you','doesn’t undo it');say('spoke about you');has('I forgive you');go()
         w=who=='w';at('dad');sh('lunch');tap('gran' if w else 'chaz');has('didn’t hear it');tap('sis' if w else 'dad');tap('cous' if w else 'josh');has('what’s good about');sh('lunch_told');go('Sit down')
-    HAND=dict(m=(700,700),w=(600,1000),n=(730,600))
+    HAND=dict(m=(690,760),w=(620,950),n=(690,660))
 
     # 1 the shofar
     at('page');sh('shofar')

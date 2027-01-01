@@ -14,7 +14,7 @@ const EL_GROUND={out:'#b9a584',street:'#918d8b',map:'#a9b58a'},
  el_he=(x,y,t,sz=40,c='#2a1c22')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${sz}" fill="${c}" direction="rtl" font-family="Frank Ruhl Libre,serif" pointer-events="none">${t}</text>`,
 
  /* a painting whose ground is drawn on downwards from its last few lines, and on past its sides */
- el_land=(n,w,h)=>tw_wide(pic(n,0,0,w,h)+`<svg x="0" y="${h-3}" width="${w}" height="900" viewBox="0 ${h-9} ${w} 7" preserveAspectRatio="none" overflow="hidden">${pic(n,0,0,w,h)}</svg><linearGradient id="elg_${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${EL_GROUND[n]}" stop-opacity=".25"/><stop offset=".16" stop-color="${EL_GROUND[n]}"/></linearGradient><rect x="0" y="${h-3}" width="${w+2}" height="2400" fill="url(#elg_${n})"/>`,w),
+ el_land=(n,w,h)=>tw_wide(pic(n,0,0,w,h)+`<svg x="0" y="${h-3}" width="${w}" height="900" viewBox="0 ${h-9} ${w} 7" preserveAspectRatio="none" overflow="hidden"><g transform="translate(0 ${2*h-11}) scale(1 -1)">${pic(n,0,0,w,h)}</g></svg><linearGradient id="elg_${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${EL_GROUND[n]}" stop-opacity=".25"/><stop offset=".16" stop-color="${EL_GROUND[n]}"/></linearGradient><rect x="0" y="${h-3}" width="${w+2}" height="2400" fill="url(#elg_${n})"/>`,w),
  /* a note of money: plain, with only its number. x, y: its top corner */
  el_note=(n,x,y,w=150)=>`<g transform="translate(${x} ${y}) scale(${w/150})"><rect width="150" height="84" rx="9" fill="${{10:'#a9c79a',20:'#d9b08a',50:'#d99aa0',100:'#9ab6d9'}[n]}" ${TW_INK}/><circle cx="34" cy="42" r="19" fill="#ffffff66"/>${tw_words(94,56,'R'+n,40)}</g>`,
  /* my notebook, open on the table. rows: [name, what I did, how it stands] */
@@ -24,7 +24,7 @@ const EL_GROUND={out:'#b9a584',street:'#918d8b',map:'#a9b58a'},
  el_phone=(rows,y=40)=>`<rect x="196" y="${y}" width="408" height="700" rx="48" fill="#1d1a24" ${TW_INK}/><rect x="212" y="${y+16}" width="376" height="668" rx="34" fill="#f7f3ea"/>${tw_words(400,y+84,'Contacts',36)}${rows.map(([k,n,a],i)=>`<path d="M232 ${y+120+i*150}h336" stroke="#1d214022" stroke-width="3"/>${a?`<clipPath id="elc${i}"><circle cx="288" cy="${y+193+i*150}" r="46"/></clipPath><image href="${IMG[a]}" x="240" y="${y+145+i*150}" width="96" height="96" clip-path="url(#elc${i})"/>`:`<circle cx="288" cy="${y+193+i*150}" r="46" fill="${k==='all'?'#7a8a4a':'#8c5a7a'}"/>${tw_words(288,y+207+i*150,n[0],42,'#fff')}`}<text x="358" y="${y+206+i*150}" font-size="36" font-weight="700" fill="#1d2140">${n}</text>`).join('')}`,
  /* the sea with the mountain behind it */
  el_wave=(y,a,c,d)=>`<path d="M-420 ${y}${' q45 -16 90 0 t90 0'.repeat(10)}V1500H-420z" fill="${c}"><animateTransform attributeName="transform" type="translate" from="0 0" to="${a*180} 0" dur="${d}s" repeatCount="indefinite"/></path>`,
- el_sea=()=>`<rect x="-900" y="-900" width="2700" height="2600" fill="#bfe0ee"/><circle cx="720" cy="190" r="60" fill="#fff0b8"/><path d="M-500 520L60 420L150 300H560L640 410L760 370L1400 520z" fill="#7d8aa0"/>${el_wave(520,1,'#4d93b5',7)}${el_wave(640,-1,'#3f7fa6',5)}${el_wave(770,1,'#33709a',4)}<path d="M-900 920q300 -50 920 0t1180 -20V2400H-900z" fill="#e8d2a0"/>`,
+ el_sea=()=>`<g id="el_sea"/><rect x="-900" y="-900" width="2700" height="2600" fill="#bfe0ee"/><circle cx="720" cy="190" r="60" fill="#fff0b8"/><path d="M-500 520L60 420L150 300H560L640 410L760 370L1400 520z" fill="#7d8aa0"/>${el_wave(520,1,'#4d93b5',7)}${el_wave(640,-1,'#3f7fa6',5)}${el_wave(770,1,'#33709a',4)}<path d="M-900 920q300 -50 920 0t1180 -20V2400H-900z" fill="#e8d2a0"/>${[...Array(34)].map((_,i)=>`<ellipse cx="${(i*277)%1500-280}" cy="${1000+(i*167)%620}" rx="${7+i%4*3}" ry="${4+i%3*2}" fill="${['#c9ae7a','#b9a58c','#f6ecd2'][i%3]}" stroke="#3a241766" stroke-width="2"/>`).join('')}`,
  /* a white hen in a crate with a soft floor. Its foot is at y */
  el_hen=(x,y,s=1,crate=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${crate?tw_shade(0,-2,112):''}${crate?`<path d="M-104 -36h208v34h-208z" fill="#c9a66b" ${TW_INK}/>`:''}<g ${TW_INK}><path d="M-70 -84q-34 -44 -22 -66q34 4 46 34q40 16 62 -14q2 -56 34 -56q30 2 28 40q0 50 -30 84q-24 22 -60 20q-44 -4 -58 -42z" fill="#fffdf6"/><path d="M36 -184q4 -18 14 -8q8 -14 16 0q12 -4 8 14z" fill="#c8453d"/><path d="M78 -152l22 8l-22 8z" fill="#e6a83a"/><path d="M66 -134q10 14 0 22q-10 -8 0 -22z" fill="#c8453d"/><path d="M-36 -82q30 26 62 -6" fill="none"/></g><circle cx="60" cy="-154" r="5" fill="#2a1c22"/>${crate?`<path d="M-104 -2v-60M104 -2v-60M-104 -36h208" ${TW_INK} fill="none"/>`:''}</g>`,
  /* a tzedakah box, its foot at y */
@@ -38,11 +38,13 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
   ask=(c,sub,b,right,why)=>until('elul',c,sub,b,right,why),
   /* a thing: where its foot is, how wide and high my finger's place is, and its picture */
   thing=(k,x,foot,w,h,art,name,tap,more)=>({k,x:x-w/2,y:foot-h,w,h,art,name,tap,...more}),
-  man=(k,x,floor,H,flip)=>`<ellipse cx="${x}" cy="${floor}" rx="${H*.17}" ry="${H*.024}" fill="#0a0f2a55"/>${figW(k,x,floor,H,flip)}`,
-  me=(x,floor,H,flip,k=S.who+'_stand')=>man(k,x,floor,H,flip),
+  /* somebody in a room, as tall as the ruler says (sizes.js) */
+  tallIn=(room,k,y)=>tallAt(room,k,0,y,1),
+  man=(room,k,x,floor,flip,H=tallIn(room,k,floor))=>`<ellipse cx="${x}" cy="${floor}" rx="${H*.17}" ry="${H*.024}" fill="#0a0f2a55"/>${figW(k,x,floor,H,flip)}`,
+  me=(room,x,floor,flip,k=S.who+'_stand')=>man(room,k,x,floor,flip),
   dim=(a,c='#0c1545')=>a?`<rect x="-3000" y="-3000" width="9000" height="9000" fill="${c}" opacity="${a}" pointer-events="none"/>`:'',
   /* in shul, with my siddur open in front of me. The book is 760 wide, from y 200 to 650 */
-  inShul=(x='',d=.45)=>(d==='sea'?`<g transform="translate(-60 -260)">${el_sea()}</g>`:d==='pond'?`<g transform="translate(-250 -60) scale(1.2)">${tw_deep('pond',1100,733,40)}</g>`:`<g opacity=".9">${pic('shul3',-112,-560,1024,1536)}</g><rect x="-900" y="-900" width="2600" height="3000" fill="#2b1a10" opacity="${d}"/><path d="M-900 640h2600v900h-2600z" fill="#8a5c34" ${L}/>`)+`${tw_siddur(200)}${x}`,
+  inShul=(x='',d=.45,e=880)=>(d==='sea'?`<g transform="translate(-60 -260)">${el_sea()}</g>`:d==='pond'?`<g transform="translate(-250 -60) scale(1.2)">${tw_deep('pond',1100,733,40)}</g>`:`<g opacity=".9">${pic('shul3',-112,-560,1024,1536)}</g><rect x="-900" y="-900" width="2600" height="3000" fill="#2b1a10" opacity="${d}"/><path d="M-900 640h2600v1200h-2600z" fill="#8a5c34" ${L}/>${tw_front(e)}`)+`${tw_siddur(200)}${x}`,
   BOOK={W:800,H:860,box:[20,210,760,640],bg:'#7a5533'},
   /* a verse on the right page. I read it a piece at a time, by touching it, and what it says comes up on the left page */
   verse=(t,a,V,src)=>{let i=0;const Y=k=>V.length>3?300+k*80:330+k*96;return(t===null?byHand:x=>scene(t,x))({...BOOK,...a,
@@ -51,8 +53,8 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
   /* the picture stays as it is behind my phone */
   hold=()=>{const e=$('#shul svg'),c=e.style.cssText;shulFit=()=>{e.style.cssText=c}},
   /* my phone rings on the table in my living room, and I pick it up */
-  rings=async t=>{const a={W:ROOMS.living[1],H:800,box:[250,250,640,540],bg:'#3a2417',back:()=>tw_deep('living'+(t>1120?'_n':''),1200,800,60)+me(420,760,410),
-    things:()=>[thing('phone',600,505,150,110,`<g transform="translate(600 452)">${tw_shade(2,26,40)}<g>${pic('phone',-46,-36,92,68)}<animateTransform attributeName="transform" type="rotate" values="-4;4;-4;4;0;0;0" dur="1.1s" repeatCount="indefinite"/></g><path d="M-62 -34q-16 22 -4 44M62 -40q18 22 8 48" fill="none" stroke="#ffc75e" stroke-width="6" stroke-linecap="round"/></g>`,'My phone, ringing',ui=>{A.tick();ui.done(1)})]};A.buzz();const v=await scene(t,a);hold();return v};
+  rings=async t=>{const a={W:ROOMS.living[1],H:800,box:[270,230,560,560],bg:'#3a2417',back:()=>tw_deep('living'+(t>1120?'_n':''),1200,800,60)+me('living',420,760),
+    things:()=>[thing('phone',600,505,150,110,`<g transform="translate(600 462)">${tw_shade(2,26,40)}<g>${pic('phone',-27,-20,54,40)}<animateTransform attributeName="transform" type="rotate" values="-4;4;-4;4;0;0;0" dur="1.1s" repeatCount="indefinite"/></g><path d="M-62 -34q-16 22 -4 44M62 -40q18 22 8 48" fill="none" stroke="#ffc75e" stroke-width="6" stroke-linecap="round"/></g>`,'My phone, ringing',ui=>{A.tick();ui.done(1)})]};A.buzz();const v=await scene(t,a);hold();return v};
 
  /* ======== 1. The first morning of Elul (2:1): four blasts at the end of Shacharit, tekiah, shevarim, teruah, tekiah. A custom, and not an obligation; someone who
     didn't hear it needn't go looking. I listen to each, and touch in my siddur the one I heard ======== */
@@ -61,10 +63,10 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
    SEQ=['tek','shev','ter','tek'],Y={tek:330,shev:440,ter:550},bars=(k,x,y,c,z=1)=>M[k].map(([a,l])=>`<rect x="${x+a*z}" y="${y}" width="${l*z}" height="${22*z}" rx="${6*z}" fill="${c}"/>`).join('');
   let n=0,on1=0;
   const play=async ui=>{on1=1;ui.say('I stand still, and listen.');ui.draw();await pause(350);if(gone())return;if(!rewinding())sound1(SEQ[n]);await pause(endOf(SHO[SEQ[n]])*1000+500);if(gone()||!ui.ok)return;on1=2;ui.say('Which sound was that?');ui.draw()};
-  q=await scene(450,{...BOOK,say:'The first morning of Elul. At the end of Shacharit, somebody takes out a shofar.',sub:'We blow it on the weekday mornings of Elul. It’s a custom, and not an obligation.',start:ui=>ui.ok=1,
+  q=await scene(450,{...BOOK,box:[20,210,760,820],say:'The first morning of Elul. At the end of Shacharit, somebody takes out a shofar.',sub:'We blow it on the weekday mornings of Elul. It’s a custom, and not an obligation.',start:ui=>ui.ok=1,
    back:()=>inShul(`${on1===1?[0,1,2].map(i=>`<circle cx="400" cy="130" r="20" fill="none" stroke="#ffc75e" stroke-width="7" opacity="0"><animate attributeName="r" values="20;200" dur="2.1s" begin="${i*.7}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".85;0" dur="2.1s" begin="${i*.7}s" repeatCount="indefinite"/></circle>`).join(''):''}${Object.keys(M).map(k=>bars(k,500,Y[k]-34,'#3a2417')+tw_words(578,Y[k]+26,NM[k],28,'#6a5540',500)).join('')}
-     ${HE(214,300,'לְדָוִד ה׳ אוֹרִי',34,'#8a7a68')}${SEQ.slice(0,n).map((k,i)=>bars(k,138,360+i*60,'#8a3f4a')).join('')}`),
-   things:()=>n===4?[]:!on1?[thing('page',578,610,320,360,'','My siddur. I stay, and follow',ui=>{A.cloth();play(ui)}),thing('bag',150,830,190,150,tw_shade(150,826,90)+tw_foot('o_bag',150,830,180),'My bag. I go to work',ui=>{o.heard=0;A.door();ui.done('go')})]
+     ${HE(214,300,'לְדָוִד ה׳ אוֹרִי',34,'#8a7a68')}${SEQ.slice(0,n).map((k,i)=>bars(k,138,360+i*60,'#8a3f4a')).join('')}`,.45,1180),
+   things:()=>n===4?[]:!on1?[thing('page',578,610,320,360,'','My siddur. I stay, and follow',ui=>{A.cloth();play(ui)}),thing('bag',290,1150,500,390,tw_shade(290,1142,230)+tw_foot('o_bag',290,1150,560),'My bag. I go to work',ui=>{o.heard=0;A.door();ui.done('go')})]
      :on1===2?Object.keys(M).map(k=>thing(k,578,Y[k]+44,320,104,'',NM[k],ui=>{if(k!==SEQ[n])return no(ui,WHAT[SEQ[n]]);A.tone(392,.2,.07,0,'triangle');n++;if(n<4)return play(ui);on1=3;A.good(3);ui.say('Four sounds, the Ashkenazi way. They’re there to wake us, and to turn us back.');ui.draw()})):[],
    bar:()=>n===4?['Turn the page',ui=>{A.page();ui.done(1)}]:null});if(gone())return}
 
@@ -96,10 +98,11 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
 
  /* ---- where I meet the friend: at the door by day, or outside shul after Selichot. w: who has come with me ---- */
  const AT=(mood,w=[],night)=>{const P=w.map(k=>PEOPLE.find(p=>p[0]===k)[2]),out=()=>`<rect x="-900" y="-900" width="3000" height="1300" fill="${night||!W?'#dbe6e4':'#efe3cb'}"/>`;
-  if(night)return{W:1200,H:800,box:[P.length?130:330,350,P.length?740:540,450],bg:'#dbe6e4',at:[520,730,775,330],back:()=>out()+el_land('out',1200,800)+dim(.34)+P.map((k,i)=>man(k,190+i*105,745,305)).join('')+me(520,775,330)+man((W?'noa':'ez')+mood,730,775,330)};
-  if(W)return{W:900,H:1600,box:[20,600,860,830],bg:'#efe3cb',at:[390,600,1400,620],back:()=>out()+tw_deep('noadoor',900,1600,60)+man('noa'+mood,600,1300,640)+P.map((k,i)=>man(k,[95,800,225][i],[1370,1390,1340][i],[520,520,500][i],i===1)).join('')+me(390,1400,620)};
-  return{W:1190,H:898,box:[P.length?170:330,450,P.length?670:540,450],bg:'#cfdfe7',at:[520,700,880,320],back:()=>`<rect x="-900" y="-900" width="3000" height="1300" fill="#cfdfe7"/>`+el_land('street',1190,898)+P.map((k,i)=>man(k,230+i*88,[850,830,865][i],285)).join('')+me(520,880,320)+man('ez'+mood,700,880,320)}},
-  palAt=(a,tap,name)=>{const[,x,f,h]=a.at;return thing('pal',x,W&&a.W===900?1300:f,h*.42,h,'',name||pal,tap)};
+  const up=(room,x,px,f,pf,pk)=>[x,px,f,pf,tallIn(room,S.who+'_stand',f),tallIn(room,pk,pf)],pk=(W?'noa':'ez')+mood;
+  if(night)return{W:1200,H:800,box:P.length?[180,190,620,600]:[430,370,370,420],bg:'#dbe6e4',at:up('out',540,690,775,775,pk),back:()=>out()+el_land('out',1200,800)+dim(.34)+P.map((k,i)=>man('out',k,240+i*95,750)).join('')+me('out',540,775)+man('out',pk,690,775)};
+  if(W)return{W:900,H:1600,box:P.length?[10,480,880,970]:[130,480,700,960],bg:'#efe3cb',at:up('noadoor',330,620,1400,1300,pk),back:()=>out()+tw_deep('noadoor',900,1600,60)+man('noadoor',pk,620,1300)+P.map((k,i)=>man('noadoor',k,[70,850,205][i],[1385,1400,1350][i],i===1)).join('')+me('noadoor',330,1400)};
+  return{W:1190,H:898,box:P.length?[200,350,580,550]:[440,490,350,410],bg:'#cfdfe7',at:up('street',540,690,880,880,pk),back:()=>`<rect x="-900" y="-900" width="3000" height="1300" fill="#cfdfe7"/>`+el_land('street',1190,898)+P.map((k,i)=>man('street',k,250+i*88,[850,838,862][i])).join('')+me('street',540,880)+man('street',pk,690,880)}},
+  palAt=(a,tap,name)=>{const[,x,,f,,h]=a.at;return thing('pal',x,f,h*.42,h,'',name||pal,tap)};
 
  /* ---- the friend: the money first (5:4), then the words (5:5) ---- */
  const NOTES=[['a',100],['b',50],['c',50],['d',20],['e',20],['f',10],['g',100],['h',50]];
@@ -109,11 +112,11 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
     front:()=>`<path d="M120 530l240 -54h80l240 54v108h-560z" fill="#f4ead2" ${L}/>${tw_words(400,600,'For '+pal,44,'#4a3a2c')}`,
     things:()=>NOTES.map(([k,n],i)=>{const g=put.has(k),j=[...put].indexOf(k),d=Math.min(130,430/put.size),x=g?134+j*d:56+i%4*176,y=g?392:60+(i/4|0)*112;return{k,x,y,w:g?Math.max(d,80):156,h:g?100:112,art:el_note(n,x,y+(g?4:14),150),name:`R${n}${g?', in the envelope':''}`,dot:0,tap:ui=>{g?put.delete(k):put.add(k);A.cloth();ui.say('');ui.draw()}}}),
     bar:()=>put.size?['Close the envelope',ui=>{const s=sum();if(s!==200)return no(ui,s<200?`That’s R${s}, and I owe R200.`:`That’s R${s}. I only owe R200.`);A.cloth();A.good(2);ui.done(1)}]:null});if(gone())return}
-  let a=AT(night?2:1,[],night),env=1;const[mx,px,f,h]=a.at,ey=f-h*.47,es=h/330,E=(x,y)=>`<g transform="translate(${x} ${y}) scale(${es})"><path d="M-38 -24h76v48h-76z" fill="#f4ead2" ${L}/><path d="M-38 -24l38 26l38 -26" fill="none" ${L}/></g>`;
+  let a=AT(night?2:1,[],night),env=1;const[mx,px,f,pf,h,ph]=a.at,ey=f-h*.47,es=h/400,E=(x,y)=>`<g transform="translate(${x} ${y}) scale(${es})"><path d="M-38 -24h76v48h-76z" fill="#f4ead2" ${L}/><path d="M-38 -24l38 26l38 -26" fill="none" ${L}/></g>`;
   if(!night)A.latch();
   await scene(night?null:1020,{...a,say:night?`${pal} is outside shul too.`:`${pal} opens the door. “Oh! Hello.”`,
    things:()=>env?[palAt(a,ui=>no(ui,'Money I owe is paid back first. Then I ask to be forgiven.'),`${pal}. I say sorry`),{...thing('env',mx+h*.17,ey+h*.09,h*.3,h*.18,E(mx+h*.17,ey),'The envelope with R200'),tap:0}]:[],
-   places:k=>k==='env'?{hand:[px-h*.2,f-h,h*.4,h,`Into ${pal}’s hand`]}:{},front:()=>env?'':E(px-h*.12,ey-(W&&!night?100:0)),
+   places:k=>k==='env'?{hand:[px-ph*.2,pf-ph,ph*.4,ph,`Into ${pal}’s hand`]}:{},front:()=>env?'':E(px-ph*.14,pf-ph*.5),
    drop:(k,p,ui)=>{env=0;o.paid=1;A.cloth();ui.say('');ui.wait(900).then(()=>ui.done(1));return true}});if(gone())return;
   await ask(`R200, in ${pal}’s hand. Now what do I say?`,'',shuffle([['gen','“Sorry for anything I did.”'],['name','“I’m sorry I kept you waiting for your money, and never spoke about it.”']]),'name',{gen:`That doesn’t tell ${pal} what I’m sorry for. I name it.`});if(gone())return;
   await ask(`${pal}: “Thank you for the money. I’m not ready to say it’s all right. You kept telling me next week.”`,'',shuffle([['argue','“But I’ve paid you!”'],['again','“I understand. I’ll come again.”']]),'again',{argue:`The money is paid, but ${pal} is still hurt.`});if(gone())return;
@@ -122,9 +125,9 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
  /* ---- and if not yet: I come back with three people, up to three times. After the third I have done my part (5:5) ---- */
  const comeBack=async night=>{
   const set=new Set(o.with||[]),second=o.visits>0;
-  await scene(1040,{W:1200,H:800,box:[60,390,1080,410],bg:'#dbe6e4',say:second?'The next week. I ask three people to come with me again.':`A few days later. I go back to ${pal} with three people, and ask in front of them.`,sub:second?'':'Who comes with me?',
-   back:()=>`<rect x="-900" y="-900" width="3000" height="1300" fill="#dbe6e4"/>`+el_land('out',1200,800)+me(150,770,330),
-   things:()=>PEOPLE.map(([k,n,f],i)=>{const g=[...set].indexOf(k),x=g<0?640+i*140:280+g*108;return thing(k,x,g<0?770:750,g<0?138:108,330,man(f,x,g<0?770:750,318,g<0),n+(g<0?'':', with me'),ui=>{g<0?set.add(k):set.delete(k);A.step();ui.say('');ui.draw()})}),
+  await scene(1040,{W:1200,H:800,box:[150,110,830,685],bg:'#dbe6e4',say:second?'The next week. I ask three people to come with me again.':`A few days later. I go back to ${pal} with three people, and ask in front of them.`,sub:second?'':'Who comes with me?',
+   back:()=>`<rect x="-900" y="-900" width="3000" height="1300" fill="#dbe6e4"/>`+el_land('out',1200,800)+me('out',205,770),
+   things:()=>PEOPLE.map(([k,n,f],i)=>{const g=[...set].indexOf(k),x=g<0?620+i*100:300+g*96,y=g<0?770:755;return thing(k,x,y,g<0?100:96,290,man('out',f,x,y,g<0),n+(g<0?'':', with me'),ui=>{g<0?set.add(k):set.delete(k);A.step();ui.say('');ui.draw()})}),
    bar:()=>set.size?['We go together',ui=>{if(set.size!==3)return no(ui,set.size<3?'I ask three people to come with me.':'Three people come with me. One can stay.');A.step();ui.done(1)}]:null});if(gone())return;
   o.with=[...set];o.visits++;const yes=o.visits>1,a=AT(2,o.with),b=AT(yes?3:2,o.with);let said=0;A.latch();
   await scene(1070,{...a,back:()=>(said?b:a).back(),say:second?'The four of us are at the door again.':`The four of us are at ${pal}’s door.`,
@@ -134,13 +137,13 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
 
  /* ---- what I said about someone: I ask without saying what would hurt (5:5), and speak well of them to those who heard (5:4 and 5:5) ---- */
  const goTalk=async night=>{const oth=W?'leah_sh':'ari_sh';
-  await scene(night?null:540,night?{W:1200,H:800,box:[330,350,540,450],bg:'#dbe6e4',say:`${other} doesn’t know what I said.`,back:()=>`<rect x="-900" y="-900" width="3000" height="1300" fill="#dbe6e4"/>`+el_land('out',1200,800)+dim(.34)+me(500,775,330)+man(oth,720,775,335),things:()=>[thing('other',720,775,150,335,'',other,ui=>{A.step();ui.done(1)})]}
-   :{W:1024,H:1700,box:[170,880,700,690],bg:'#6b452a',say:`${other} is in shul. ${W?'She':'He'} doesn’t know what I said.`,back:()=>pic('shul3',0,0,1024,1536)+shulFloor('shul3')+`<svg x="-512" y="1700" width="2048" height="700" viewBox="0 160 1024 6" preserveAspectRatio="none">${pic('fl_shul3',0,0,1024,170)}</svg>`+me(390,1518,620)+man(oth,650,1518,630),things:()=>[thing('other',650,1518,260,630,'',other,ui=>{A.step();ui.done(1)})]});if(gone())return;
+  await scene(night?null:540,night?{W:1200,H:800,box:[430,370,370,420],bg:'#dbe6e4',say:`${other} doesn’t know what I said.`,back:()=>`<rect x="-900" y="-900" width="3000" height="1300" fill="#dbe6e4"/>`+el_land('out',1200,800)+dim(.34)+me('out',540,775)+man('out',oth,690,775),things:()=>[thing('other',690,775,130,285,'',other,ui=>{A.step();ui.done(1)})]}
+   :{W:1024,H:1700,box:[310,1060,440,490],bg:'#6b452a',say:`${other} is in shul. ${W?'She':'He'} doesn’t know what I said.`,back:()=>pic('shul3',0,0,1024,1536)+shulFloor('shul3')+`<svg x="-512" y="1700" width="2048" height="700" viewBox="0 160 1024 6" preserveAspectRatio="none">${pic('fl_shul3',0,0,1024,170)}</svg>`+me('shul3',430,1518)+man('shul3',oth,630,1518),things:()=>[thing('other',630,1518,180,440,'',other,ui=>{A.step();ui.done(1)})]});if(gone())return;
   await ask(`What do I say to ${other}?`,'',shuffle([['all','I tell '+him+' exactly what I said, word for word'],['some','“I spoke about you in a way I shouldn’t have. Please forgive me.”'],['none','“Hello! How are you?”']]),'some',{all:`Hearing it would only hurt ${him}. When the details would cause pain, it’s better to leave them out.`,none:`Not knowing doesn’t undo it. I still ask ${him} to forgive me.`});if(gone())return;
   await okay(`${other}: “I don’t know what it was. Thank you for coming to me. I forgive you.”`,'','“Thank you.”');if(gone())return;
   const told=new Set();
-  await scene(780,{W:1200,H:800,box:[130,330,940,470],bg:'#c98a5c',say:`At lunch. I go to the people who heard me speak badly of ${other}.`,sub:`I told ${nm(HEARD[0])} and ${nm(HEARD[1])}.`,back:()=>tw_deep('home2',1200,800,40)+me(210,775,345),
-   things:()=>PEOPLE.map(([k,n,f],i)=>thing(k,430+i*180,770,170,340,man(f,430+i*180,770,335,1),n,ui=>{if(!HEARD.includes(k))return no(ui,`${n} didn’t hear it. I go to the people who did.`);if(told.has(k))return ui.say('');told.add(k);A.glug();ui.say(told.size===1?`I tell ${nm(k)} that I was wrong.`:`And I tell ${nm(k)} too, and say what’s good about ${other}.`);ui.draw()},{dot:told.has(k)?0:1})),
+  await scene(780,{W:1200,H:800,box:[60,90,980,710],bg:'#c98a5c',say:`At lunch. I go to the people who heard me speak badly of ${other}.`,sub:`I told ${nm(HEARD[0])} and ${nm(HEARD[1])}.`,back:()=>tw_deep('home2',1200,800,40)+me('home2',150,775),
+   things:()=>PEOPLE.map(([k,n,f],i)=>thing(k,400+i*178,772,170,520,man('home2',f,400+i*178,772,1),n,ui=>{if(!HEARD.includes(k))return no(ui,`${n} didn’t hear it. I go to the people who did.`);if(told.has(k))return ui.say('');told.add(k);A.glug();ui.say(told.size===1?`I tell ${nm(k)} that I was wrong.`:`And I tell ${nm(k)} too, and say what’s good about ${other}.`);ui.draw()},{dot:told.has(k)?0:1})),
    bar:()=>told.size===2?['Sit down to lunch',ui=>ui.done(1)]:null});if(gone())return;
   A.good(3);o.asked.talk=1};
 
@@ -159,14 +162,14 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
  if(o.thandi!=='yes'){await okay('I may ask her to come again, to help her take care. But I let go of the anger now, in my heart.','','Put the lamp out');if(gone())return}
 
  /* ======== 5. Selichot: which night (2:5), what time (2:6), standing (2:7), what is said (2:4) ======== */
- {const D=['Su','Mo','Tu','We','Th','Fr','Sa'],X=c=>26+c*107,Y=r=>146+r*240,moon=(x,y)=>`<path d="M${x+8} ${y-24}a24 24 0 1 0 14 38a20 20 0 0 1 -14 -38z" fill="#f6dc8c" stroke="#3a2417" stroke-width="2.500"/>`;
-  await scene(1170,{W:800,H:640,box:[16,20,768,610],bg:'#8c7a9c',say:'Ashkenazim begin Selichot on a Saturday night, with at least four days of them before Rosh Hashanah.',sub:'Which night do we begin?',
-   back:()=>`<rect x="20" y="24" width="760" height="602" rx="10" fill="#fbf4e2" ${L}/><path d="M20 34q0 -10 10 -10h740q10 0 10 10v44h-760z" fill="#4a3f6b" ${L}/>${tw_words(400,64,'The end of Elul',36,'#fff6e2')}${D.map((d,c)=>tw_words(X(c)+53,124,d,30,'#6a5540')).join('')}${[0,1].map(r=>D.map((d,c)=>{const rh=r&&(c===4||c===5);return`<rect x="${X(c)+1}" y="${Y(r)}" width="105" height="234" rx="8" fill="${rh?'#e2b04a':c===6?'#cfc6e6':'#4a5580'}" stroke="#3a241788" stroke-width="2"/>${rh?tw_words(X(c)+53,Y(r)+116,'Rosh',27)+tw_words(X(c)+53,Y(r)+148,'Hash.',27):`<g transform="translate(${X(c)+44} ${Y(r)+150}) scale(1.5)">${moon(0,0)}</g>`}${tw_words(X(c)+53,Y(r)+46,r?c<4?26+c:c-3:19+c,34,rh||c===6?'#3a2f5a':'#dfe4f6')}`}).join('')).join('')}`,
-   things:()=>[0,1].flatMap(r=>D.map((d,c)=>({k:`d${r}${c}`,x:X(c),y:Y(r),w:107,h:238,name:`${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][c]} night, ${r?'the week of Rosh Hashanah':'the week before'}`,dot:0,tap:ui=>{if(!r&&c===6)return ui.done(1);no(ui,!r?'Ashkenazim begin on a Saturday night.':c<4?'That leaves fewer than four days of Selichot before Rosh Hashanah.':'By then Rosh Hashanah has come.')}})))});if(gone())return;
+ {const D=['Su','Mo','Tu','We','Th','Fr','Sa'],X=c=>26+c*107,Y=r=>146+r*330,moon=(x,y)=>`<path d="M${x+8} ${y-24}a24 24 0 1 0 14 38a20 20 0 0 1 -14 -38z" fill="#f6dc8c" stroke="#3a2417" stroke-width="2.500"/>`;
+  await scene(1170,{W:800,H:820,box:[16,20,768,900],bg:'#8c7a9c',say:'Ashkenazim begin Selichot on a Saturday night, with at least four days of them before Rosh Hashanah.',sub:'Which night do we begin?',
+   back:()=>`<path d="M-900 860h2600v1300h-2600z" fill="#a9743f" ${L}/><path d="M-900 860h2600v40h-2600z" fill="#c99a63" ${L}/>${tw_front(900,1)}<rect x="20" y="24" width="760" height="782" rx="10" fill="#fbf4e2" ${L}/><path d="M20 34q0 -10 10 -10h740q10 0 10 10v44h-760z" fill="#4a3f6b" ${L}/>${tw_words(400,64,'The end of Elul',36,'#fff6e2')}${D.map((d,c)=>tw_words(X(c)+53,124,d,30,'#6a5540')).join('')}${[0,1].map(r=>D.map((d,c)=>{const rh=r&&(c===4||c===5);return`<rect x="${X(c)+1}" y="${Y(r)}" width="105" height="324" rx="8" fill="${rh?'#e2b04a':c===6?'#cfc6e6':'#4a5580'}" stroke="#3a241788" stroke-width="2"/>${rh?tw_words(X(c)+53,Y(r)+176,'Rosh',27)+tw_words(X(c)+53,Y(r)+208,'Hash.',27):`<g transform="translate(${X(c)+44} ${Y(r)+200}) scale(1.7)">${moon(0,0)}</g>`}${tw_words(X(c)+53,Y(r)+46,r?c<4?26+c:c-3:19+c,34,rh||c===6?'#3a2f5a':'#dfe4f6')}`}).join('')).join('')}`,
+   things:()=>[0,1].flatMap(r=>D.map((d,c)=>({k:`d${r}${c}`,x:X(c),y:Y(r),w:107,h:328,name:`${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][c]} night, ${r?'the week of Rosh Hashanah':'the week before'}`,dot:0,tap:ui=>{if(!r&&c===6)return ui.done(1);no(ui,!r?'Ashkenazim begin on a Saturday night.':c<4?'That leaves fewer than four days of Selichot before Rosh Hashanah.':'By then Rosh Hashanah has come.')}})))});if(gone())return;
   A.good(4)}
  /* the alarm. Any time after the middle of the night; the last part of the night is best; many say them before Shacharit, and after midnight is better when I can */
- const CLOCK=[400,690,210],LEAF=`<g transform="rotate(-1 590 250)"><rect x="452" y="118" width="276" height="250" rx="6" fill="#fbf4e2" ${L}/><path d="M452 118h276v58h-276z" fill="#4a3f6b" ${L}/>${tw_words(590,159,'Tonight',36,'#fff6e2')}${tw_words(590,234,'Selichot',40)}${tw_words(590,290,'Rosh Hashanah',29)}${tw_words(590,326,'is on Thursday',29)}</g>`,
-  bedside=()=>`${TW_GLOW}<rect x="-900" y="-900" width="2600" height="1500" fill="#e9dcc2"/>${tw_window(90,110,250,300)}${LEAF}${tw_table(520,1100,-150)}`,dark=l=>`<rect x="-3000" y="-3000" width="7000" height="7000" fill="#101848" opacity="${l?.3:.58}" pointer-events="none"/>`;
+ const CLOCK=[400,690,128],LEAF=`<g transform="rotate(-1 590 250)"><rect x="452" y="118" width="276" height="250" rx="6" fill="#fbf4e2" ${L}/><path d="M452 118h276v58h-276z" fill="#4a3f6b" ${L}/>${tw_words(590,159,'Tonight',36,'#fff6e2')}${tw_words(590,234,'Selichot',40)}${tw_words(590,290,'Rosh Hashanah',29)}${tw_words(590,326,'is on Thursday',29)}</g>`,
+  bedside=()=>`<g id="tw_bedside"/>${TW_GLOW}<rect x="-900" y="-900" width="2600" height="1500" fill="#e9dcc2"/>${tw_window(90,110,250,300)}${LEAF}${tw_table(520,1100,-150)}`,dark=l=>`<rect x="-3000" y="-3000" width="7000" height="7000" fill="#101848" opacity="${l?.3:.58}" pointer-events="none"/>`;
  {const T=[1320,1380,0,60,120,180,240,300,360];let i=1;
   q=await scene(1320,{W:800,H:800,bg:'#e9dcc2',say:'Saturday night, and the first Selichot. I set my alarm.',sub:'We say them after midnight. The last part of the night is the best time, but I mustn’t be too tired for my day.',
    back:()=>bedside()+dark(1)+tw_lamp(655,640,1)+tw_clock(...CLOCK,T[i])+tw_words(400,758,tw_hour(T[i]),44,'#fff6e2'),
@@ -179,16 +182,16 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
  {const st={off:0,lamp:0};await scene(wake,{W:800,H:800,bg:'#e9dcc2',start:()=>{A.buzz();bz=setInterval(()=>{if(gone()||st.off)return clearInterval(bz);A.buzz()},1600)},
    back:()=>bedside()+dark(st.lamp)+tw_lamp(655,640,st.lamp)+(st.off?tw_clock(...CLOCK,wake):'')+tw_words(400,758,tw_hour(wake),44,'#fff6e2'),
    things:()=>!st.off?[thing('clock',400,690,220,320,tw_clock(...CLOCK,wake,1),'The alarm clock, ringing',ui=>{st.off=1;clearInterval(bz);A.tick();ui.say(o.when===360?'Many people say Selichot early, before Shacharit. After midnight is better, when I can manage it.':o.when<180?'After midnight is a good time for Selichot.':'The last part of the night, before dawn. The best time for Selichot.');ui.draw()})]:st.lamp?[]:[thing('lamp',655,610,130,210,'','My lamp. I switch it on',ui=>{st.lamp=1;A.tick();ui.draw();ui.wait(1500).then(()=>ui.done(1))})]});if(gone())return;
-  const on1={c:0,s:0};await scene(null,{W:800,H:800,box:[60,150,740,650],bg:'#3a3f63',say:'I get dressed.',back:()=>tw_bed('_n')+me(560,785,430,0,on1.c?undefined:S.who+(on1.s?'_pstand':'_pstand')),
+  const on1={c:0,s:0};await scene(null,{W:800,H:800,box:[60,190,740,610],bg:'#3a3f63',say:'I get dressed.',back:()=>tw_bed('_n')+me('bed',560,785,0,on1.c?undefined:S.who+'_pstand'),
    things:()=>[!on1.c&&thing('clothes',300,560,200,170,W?`<g transform="translate(300 480) scale(.8)"><path d="M-34 -96q34 22 68 0l30 24-18 46-14 -8 v40l56 104h-176l56 -104v-40l-14 8-18 -46z" fill="#2f5a8a" ${L}/></g>`:tw_shirt(300,476,.78,'#f4f0e6',0),'My clothes'),
      !on1.s&&thing('shoes',250,760,170,120,tw_shade(250,754,64)+tw_foot(W?'o_flats':'o_shoes',250,760,W?84:96),'My shoes')].filter(Boolean),
-   places:()=>({me:[470,340,190,450,'Put it on']}),drop:(k,p,ui)=>{if(k==='shoes'&&!on1.c)return no(ui,'My clothes first.');on1[k[0]]=1;k==='shoes'?A.step():A.cloth();ui.say('');return true},
+   places:()=>({me:[440,210,240,580,'Put it on']}),drop:(k,p,ui)=>{if(k==='shoes'&&!on1.c)return no(ui,'My clothes first.');on1[k[0]]=1;k==='shoes'?A.step():A.cloth();ui.say('');return true},
    bar:()=>on1.c&&on1.s?['Out into the street',ui=>{A.door();ui.done(1)}]:null});if(gone())return}
  /* the walk, a few steps at a time */
  const morning=o.when===360;
- {let n=0;const X=i=>300+i*200,foot=(x,y)=>`<g fill="#fff6d8" opacity=".85"><ellipse cx="${x-22}" cy="${y}" rx="17" ry="7"/><ellipse cx="${x+18}" cy="${y-14}" rx="17" ry="7"/></g>`;
-  await scene(o.when,{W:1190,H:898,box:[150,420,830,480],bg:'#1a2450',back:()=>`<rect x="-900" y="-900" width="3000" height="1300" fill="#cfdfe7"/>${el_land('street',1190,898)}${morning?dim(.16,'#c8641e'):dim(.52)}${morning?'':[...Array(18)].map((_,i)=>`<circle cx="${(i*173)%1150+20}" cy="${(i*61)%250+20}" r="${2+i%2}" fill="#fff" opacity=".85"/>`).join('')}${me(X(n),862,310,0,S.who+(n===0||n===3?'_stand':n===1?'_a1':'_a4'))}`,
-   things:()=>n<3?[thing('on',X(n+1),890,170,170,foot(X(n+1),862),'Walk on',ui=>{n++;A.step();ui.draw();if(n===3)ui.wait(700).then(()=>{A.door();ui.done(1)})})]:[]});if(gone())return}
+ {let n=0;const X=i=>300+i*130,foot=(x,y)=>`<g fill="#fff6d8" opacity=".85"><ellipse cx="${x-22}" cy="${y}" rx="17" ry="7"/><ellipse cx="${x+18}" cy="${y-14}" rx="17" ry="7"/></g>`;
+  await scene(o.when,{W:1190,H:898,box:[220,300,560,600],bg:'#1a2450',back:()=>`<rect x="-900" y="-900" width="3000" height="1300" fill="#cfdfe7"/>${el_land('street',1190,898)}${morning?dim(.16,'#c8641e'):dim(.52)}${morning?'':[...Array(18)].map((_,i)=>`<circle cx="${(i*173)%1150+20}" cy="${(i*61)%250+20}" r="${2+i%2}" fill="#fff" opacity=".85"/>`).join('')}${me('street',X(n),862,0,S.who+(n===0||n===3?'_stand':n===1?'_a1':'_a4'))}`,
+   things:()=>n<3?[thing('on',X(n+1),890,130,200,foot(X(n+1),862),'Walk on',ui=>{n++;A.step();ui.draw();if(n===3)ui.wait(700).then(()=>{A.door();ui.done(1)})})]:[]});if(gone())return}
 
  /* in shul. Ashrei, verses, the Thirteen Attributes with a minyan, and the confession (2:4, 2:7) */
  const sd=morning?.4:.6;
@@ -201,9 +204,9 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
  /* whoever I didn't get to is outside afterwards */
  {const F={mum:'fw1',pal:W?'noa2':'ez2',talk:W?'leah_sh':'ari_sh'};
   const seen=new Set();for(let first=1;;first=0){const L1=waiting().filter(k=>!seen.has(k));if(!L1.length)break;
-   q=await scene(first?S.t+50:null,{W:1200,H:800,box:[130,390,800,410],bg:'#dbe6e4',say:first?'After Selichot, outside.':'',sub:first?L1.map(k=>k==='pal'&&o.asked.pal?`${pal}: I asked once with three people.`:`${WHO[k][0]}: ${WHO[k][1]}`).join(' '):'',
-    back:()=>`<rect x="-900" y="-900" width="3000" height="1300" fill="#dbe6e4"/>`+el_land('out',1200,800)+dim(morning?.1:.34)+me(210,775,330),
-    things:()=>L1.map((k,i)=>thing(k,440+i*190,770,170,335,man(F[k],440+i*190,770,325,k==='mum'),WHO[k][0],ui=>{A.step();ui.done(k)})),bar:()=>['Walk home',ui=>ui.done('home')]});if(gone())return;
+   q=await scene(first?S.t+50:null,{W:1200,H:800,box:[250,190,620,600],bg:'#dbe6e4',say:first?'After Selichot, outside.':'',sub:first?L1.map(k=>k==='pal'&&o.asked.pal?`${pal}: I asked once with three people.`:`${WHO[k][0]}: ${WHO[k][1]}`).join(' '):'',
+    back:()=>`<rect x="-900" y="-900" width="3000" height="1300" fill="#dbe6e4"/>`+el_land('out',1200,800)+dim(morning?.1:.34)+me('out',330,775),
+    things:()=>L1.map((k,i)=>thing(k,490+i*140,770,140,290,man('out',F[k],490+i*140,770,k==='mum'),WHO[k][0],ui=>{A.step();ui.done(k)})),bar:()=>['Walk home',ui=>ui.done('home')]});if(gone())return;
    if(q==='home')break;seen.add(q);
    if(q==='pal'&&o.asked.pal)await comeBack(0);else await{mum:goMum,pal:goPal,talk:goTalk}[q](1);if(gone())return}}
 
@@ -212,13 +215,13 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
  q=await scene(990,{W:900,H:1600,box:[0,210,900,1330],bg:'#e9dcc2',say:'The first afternoon of Rosh Hashanah. Many people go to water, and say Tashlich.',sub:W?'Most women didn’t say it in the past. Those who wish to may.':'',back:()=>pic('map',0,0,900,1600)+`<rect x="-3" y="-3" width="906" height="1606" fill="none" ${L}/>`,
   things:()=>[['sea',150,420,290,230,'The sea'],['pond',400,630,230,160,'The pond in the park'],['tap',684,1440,270,210,'My house, with its tap']].map(([k,x,f,w,h,n])=>thing(k,x,f,w,h,'',n,ui=>{if(k==='tap')return no(ui,'That’s my house. The custom is to go to water outside, like a sea or a river.');A.step();ui.done(k)}))});if(gone())return;
  o.water=q;
- {const sea=q==='sea',P=sea?{W:900,H:1250,box:[130,450,640,750],f:1150,h:430,x:450,ps:[[200,1040,300],[715,1050,300]]}:{W:1100,H:733,box:[330,210,520,520],f:715,h:330,x:620,ps:[[460,640,250],[800,640,250]]},bk=shabMe()+'_back',who=W?['bw1','bw2']:['bm0','bm2'];let shook=0,read=0;
-  const base=()=>(sea?el_sea():`<rect x="-900" y="-900" width="3000" height="1300" fill="#f3d9a8"/>${tw_deep('pond',1100,733,40)}`)+P.ps.map(([x,y,h],i)=>man(who[i],x,y,h)).join(''),
+ {const sea=q==='sea',P=sea?{W:900,H:1250,box:[130,450,640,750],f:1150,r:'el_sea',x:450,ps:[[215,1040],[700,1050]]}:{W:1100,H:733,box:[345,140,560,590],f:715,r:'pond',x:620,ps:[[430,640],[830,640]]},bk=shabMe()+'_back';P.h=tallIn(P.r,bk,P.f);const who=W?['bw1','bw2']:['bm0','bm2'];let shook=0,read=0;
+  const base=()=>(sea?el_sea():`<rect x="-900" y="-900" width="3000" height="1300" fill="#f3d9a8"/>${tw_deep('pond',1100,733,40)}`)+P.ps.map(([x,y],i)=>man(P.r,who[i],x,y)).join(''),
    shore=()=>({W:P.W,H:P.H,box:P.box,bg:sea?'#e8d2a0':'#c98a5c',back:base,
     say:read?'Some people shake out their clothes, to show what they’re shaking off.':'I stand by the water.',
     things:()=>[!read&&!o.watched&&thing('book',P.x+P.h*.22,P.f-P.h*.36,P.h*.34,P.h*.26,'','My machzor. I say Tashlich',ui=>{A.page();ui.done('book')}),
       read&&thing('hem',P.x,P.f-P.h*.1,P.h*.6,P.h*.5,'','My pockets and my hem. I shake them out',ui=>{shook++;A.cloth();ui.say(shook===1?'':'');ui.draw();$$('#shul .dr animate').forEach(e=>e.beginElement&&e.beginElement())},{dot:shook>2?0:1})].filter(Boolean),
-    front:()=>me(P.x,P.f,P.h,0,bk)+(read?'':tw_foot('o_siddur',P.x+P.h*.175,P.f-P.h*.4,P.h*.15))+(shook?`<g class="dr" pointer-events="none">${[...Array(16)].map((_,i)=>`<circle cx="${P.x-50+(i*37)%100}" cy="${P.f-P.h*.45+(i*29)%60}" r="${4+i%3}" fill="#6b5a7a" opacity="0"><animate attributeName="cy" to="${P.f-P.h*.9-(i*13)%60}" dur="1.8s" fill="freeze" begin="indefinite"/><animate attributeName="cx" to="${P.x-170+(i*89)%340}" dur="1.8s" fill="freeze" begin="indefinite"/><animate attributeName="opacity" values="1;1;0" dur="1.8s" fill="freeze" begin="indefinite"/></circle>`).join('')}</g>`:''),
+    front:()=>me(P.r,P.x,P.f,0,bk)+(read?'':tw_foot('o_siddur',P.x+P.h*.175,P.f-P.h*.4,P.h*.126))+(shook?`<g class="dr" pointer-events="none">${[...Array(16)].map((_,i)=>`<circle cx="${P.x-50+(i*37)%100}" cy="${P.f-P.h*.45+(i*29)%60}" r="${4+i%3}" fill="#6b5a7a" opacity="0"><animate attributeName="cy" to="${P.f-P.h*.9-(i*13)%60}" dur="1.8s" fill="freeze" begin="indefinite"/><animate attributeName="cx" to="${P.x-170+(i*89)%340}" dur="1.8s" fill="freeze" begin="indefinite"/><animate attributeName="opacity" values="1;1;0" dur="1.8s" fill="freeze" begin="indefinite"/></circle>`).join('')}</g>`:''),
     bar:()=>['Walk home',ui=>{A.step();ui.done('home')}]});
   q=await scene(1000,shore());if(gone())return;
   if(q==='book'){await(async()=>{const V=[['יָשׁוּב יְרַחֲמֵנוּ','yashuv yerachamenu','He will have compassion on us again,'],['יִכְבֹּשׁ עֲוֺנֹתֵינוּ','yichbosh avonoteinu','and tread down our wrongs.'],['וְתַשְׁלִיךְ בִּמְצֻלוֹת יָם','vetashlich bimtzulot yam','You will throw into the depths of the sea'],['כָּל־חַטֹּאותָם','kol chatotam','all their sins.']];await verse(null,{say:'I read it slowly.',turn:'Close the machzor',dim:o.water},V,'Michah 7:19')})();if(gone())return;read=1;o.say=1;
@@ -238,8 +241,8 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
   const AM=[['av','אָבוֹת','Avot'],['gev','גְּבוּרוֹת','Gevurot'],['ked','קְדֻשַּׁת ה׳','Kedushat Hashem']],amidah=()=>AM.map((r,i)=>HE(578,308+i*106,r[1],44)+tw_words(578,342+i*106,r[2],25,'#6a5540',500)).join(''),am3=f=>AM.map((r,i)=>thing(r[0],578,356+i*106,320,104,'',r[2],ui=>f(r[0],ui)));
   if(q==='quick'){A.good(3);o.caught=1;await byHand({...BOOK,say:'“HaMelech HaKadosh.” I put it right straight away, and carry on.',back:()=>inShul(line(0,tile('mel',578,438))),things:()=>[],bar:()=>['Finish the Amidah',ui=>ui.done(1)]})}
   else{helped('elul');await byHand({...BOOK,start:ui=>ui.say('Too long has gone by. I go back.','Where do I begin again? The first three brachot go together.',1),back:()=>inShul(amidah()),things:()=>am3((k,ui)=>{if(k!=='av')return no(ui,'The first three brachot go together, so a mistake in one of them takes me back to the first.');A.page();ui.done(1)})})}if(gone())return;
-  await scene(470,{...BOOK,say:'Another day I finish, and I can’t remember which words I said.',sub:'Habit is strong. If I’m not sure, I take it that I said the old ones.',back:()=>inShul(amidah()),
-   things:()=>[...am3((k,ui)=>{if(k!=='av')return no(ui,'I go back to the beginning of the Amidah.');A.page();ui.done(1)}),thing('bag',150,830,190,150,tw_shade(150,826,90)+tw_foot('o_bag',150,830,180),'My bag. I go to work',ui=>no(ui,'I don’t go yet. If I’m not sure, I daven the Amidah again.'))]});if(gone())return;
+  await scene(470,{...BOOK,box:[20,210,760,820],say:'Another day I finish, and I can’t remember which words I said.',sub:'Habit is strong. If I’m not sure, I take it that I said the old ones.',back:()=>inShul(amidah(),.45,1180),
+   things:()=>[...am3((k,ui)=>{if(k!=='av')return no(ui,'I go back to the beginning of the Amidah.');A.page();ui.done(1)}),thing('bag',290,1150,500,390,tw_shade(290,1142,230)+tw_foot('o_bag',290,1150,560),'My bag. I go to work',ui=>no(ui,'I don’t go yet. If I’m not sure, I daven the Amidah again.'))]});if(gone())return;
   A.good(2)}
  if(o.thandi==='later'){await rings(1080);if(gone())return;cap('');
   await chatWith('Thandi',['T','#4b6f8c','thandi'],'I’ve thought about how I spoke to you. Will you forgive me?',[{th:'What do I answer?',o:[['Yes. I forgive you.','Thank you.']]}],'Put my phone down');if(gone())return}
@@ -247,11 +250,11 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
  /* ======== 8. kapparot (5:8). Sam's ruling is that I choose a chicken or money ======== */
  {const st={};const TAB=`<ellipse cx="560" cy="792" rx="270" ry="14" fill="#3a2417" opacity=".25"/><g ${L}><path d="M350 560h26v226h-26zM744 560h26v226h-26z" fill="#8a5c34"/><path d="M320 530h480v34h-480z" fill="#a9743f"/></g>`,
    cash=(x,y)=>[100,50].map((n,i)=>el_note(n,x-52+i*8,y-66-i*14,104)).join('');
-  await scene(400,{W:800,H:800,box:[20,290,790,510],bg:'#e9dcc2',say:'Early on the morning before Yom Kippur. Kapparot is done with a chicken, or today by many with money.',sub:'Its words are “Let this be my exchange, let this be my substitute, let this be my atonement.”',
-   back:()=>`<g transform="translate(-250 0)">${tw_deep('living',1200,800,60)}</g>`+TAB+me(190,785,440),
-   things:()=>st.v?st.v==='money'&&!st.given?[thing('money',190,345,130,110,cash(190,345),'The money, for tzedakah')]:[]:[thing('chick',450,532,210,190,el_hen(450,532,.85),'A chicken'),thing('money',610,532,120,130,cash(610,530),'Money, the price of a chicken')],
-   places:k=>st.v?{box:[640,380,150,170,'The tzedakah box']}:{head:[100,290,190,330,'Over my head']},
-   front:()=>el_box(720,532)+(st.v==='chick'?el_hen(190,366,.62,0):''),
+  await scene(400,{W:800,H:800,box:[20,190,780,610],bg:'#e9dcc2',say:'Early on the morning before Yom Kippur. Kapparot is done with a chicken, or today by many with money.',sub:'Its words are “Let this be my exchange, let this be my substitute, let this be my atonement.”',
+   back:()=>`<g transform="translate(-250 0)">${tw_deep('living',1200,800,60)}</g>`+TAB+me('living',190,785),
+   things:()=>st.v?st.v==='money'&&!st.given?[thing('money',190,262,130,120,cash(190,262),'The money, for tzedakah')]:[]:[thing('chick',450,532,210,190,el_hen(450,532,.7),'A chicken'),thing('money',610,532,120,130,cash(610,530),'Money, the price of a chicken')],
+   places:k=>st.v?{box:[640,380,150,170,'The tzedakah box']}:{head:[90,200,200,420,'Over my head']},
+   front:()=>el_box(720,532)+(st.v==='chick'?el_hen(190,W?300:262,.62,0):''),
    drop:(k,p,ui)=>{if(p==='box'){st.given=1;A.tone(1175,.16,.07);A.good(3);ui.say('I give it to people who need a proper meal before the fast and after it.');return true}
     st.v=o.kap=k;A.cloth();k==='chick'?ui.say('“Let this be my exchange, let this be my substitute, let this be my atonement.”','Then it is slaughtered, and its meat goes to people who need a proper meal before the fast and after it.'):ui.say('“Let this be my exchange, let this be my substitute, let this be my atonement.”','I give it to tzedakah.');return true},
    bar:()=>st.v==='chick'||st.given?['Towards Yom Kippur',ui=>ui.done(1)]:null});if(gone())return}
