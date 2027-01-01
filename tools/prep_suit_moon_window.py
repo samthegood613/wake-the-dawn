@@ -79,5 +79,5 @@ def mix(y,x,t,fx=40,fy=40,e='lrtb'):
 wall=np.hstack([pl,m(pl),pl])[:,:1230];wall=np.vstack([wall,wall[::-1]]*5)[:1700];o[:1700]=wall
 g=a[1330:];o[Y+1330:,X:X+900]=g;o[Y+1330:,:X]=m(g[:,:X])
 mix(Y+700,X,a[700:1350,:118],30,160,'rt');mix(Y+700,X-118,m(a[700:1350,:118]),30,160,'lt');mix(Y+700,X+782,m(a[700:1350,:118]),30,160,'lt')
-s=img(o).convert('RGBA');d=img(p).resize((656,round(656*p.shape[0]/p.shape[1])),Image.LANCZOS);print('door',d.size);s.alpha_composite(d,(X+122,Y+1348-d.height));s=s.convert('RGB').crop((0,100,1230,1825));v=np.asarray(s).astype(float);v=np.vstack([v,v[-2:-177:-1]]);s=img(np.hstack([m(v[:,1:201]),v,m(v[:,-111:-1])]));s.save('art/nb_door.webp',quality=82,method=6);M['nb_door']=list(s.size)
+s=img(o).convert('RGBA');d=img(p).resize((656,round(656*p.shape[0]/p.shape[1])),Image.LANCZOS);print('door',d.size);s.alpha_composite(d,(X+122,Y+1348-d.height));s=s.convert('RGB').crop((0,100,1230,1825));v=np.asarray(s).astype(float);v=np.vstack([v,v[-2:-177:-1]]);s=img(np.hstack([v[:,1:201],m(v[:,1:201]),v,m(v[:,-111:-1]),v[:,-111:-1]]));s.save('art/nb_door.webp',quality=82,method=6);M['nb_door']=list(s.size)
 json.dump(M,open('art/meta.json','w'))

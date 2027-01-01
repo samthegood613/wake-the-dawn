@@ -263,7 +263,7 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
   /* at her door. My candle hangs from my hand in its jar, by a wire, and she holds hers out */
   const H1=tallAt('nb_door',shabMe(),185,1600,1),HAND=W?[212,1600-H1*.56]:[185+H1*META.m_shab[0]/META.m_shab[1]*.4,1600-H1*.43],
    hung=(x,y,k,lit)=>`<g transform="translate(${x} ${y}) scale(${k})" pointer-events="none"><path d="M-33 46Q0 -44 33 46" fill="none" stroke="#3a2417" stroke-width="3"/></g><g transform="translate(${x} ${y+122*k}) scale(${k})">${jar(0,0,lit)}</g>`,
-   door9=`${pic('nb_door',-200,0,1540,1900)}${whoAt('nb_door',shabMe(),185,1600)}`;
+   door9=`${pic('nb_door',-400,0,1850,1900)}${whoAt('nb_door',shabMe(),185,1600)}`;
   await byHand({W:1230,H:1725,box:[0,90,1130,1560],say:'My neighbour left a candle burning before Yom Tov. “Of course! Take a light from mine.”',back:()=>door9,
    things:()=>[{k:'jar',x:HAND[0]-95,y:HAND[1]+20,w:190,h:240,name:'My candle',art:hung(...HAND,2)}],places:()=>({hers:[700,450,200,240,'Her candle']}),drop:(k,to,ui)=>{ui.done();return true}});if(gone())return;
   A.noise(2600,.2,.1,0,.7);scene(1230,1725,door9+hung(...HAND,2,1),[0,90,1130,1560]);cap('');await pause(1300);if(gone())return;
@@ -358,7 +358,7 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
  /* the sky: the sun goes down, the light goes, and I find three stars. Then I light */
  {let n=0,t0=0;const ST=[[195,184],[454,116],[706,169]],seen=new Set(),T=[1055,1085,1120],PIC=['win_sun','win_dusk','win_star'];S.t=T[0];clk();
   /* the same window three times over. One fades into the next, and a tap in the meantime doesn't start the fading again */
-  const skyB=()=>{const gone_=rewinding()?9e3:performance.now()-t0;return[-1100,-300,500,1300].map(x=>pic('cs_wood',x,897,801,400,'style="filter:brightness(.72)"')).join('')+(n&&gone_<2400?pic(PIC[n-1],0,0,900,900):'')+pic(PIC[n],0,0,900,900,n&&gone_<2400?`style="animation:ytfade 2.2s ${-gone_|0}ms both"`:'')},
+  const skyB=()=>{const gone_=rewinding()?9e3:performance.now()-t0;return[-1100,-300,500,1300].map(x=>pic('cs_wood',x,897,801,400,'style="filter:brightness(.72)"')+pic('cs_wood',x,-397,801,400,'style="filter:brightness(.84)"')).join('')+(n&&gone_<2400?pic(PIC[n-1],0,0,900,900):'')+pic(PIC[n],0,0,900,900,n&&gone_<2400?`style="animation:ytfade 2.2s ${-gone_|0}ms both"`:'')},
    glow=i=>{const[x,y]=ST[i],r=seen.has(i)?58:0;return r?pic('star'+i,x-r,y-r,r*2,r*2):''};
   await byHand({W:900,H:900,box:[110,20,680,880],say:'The candles for the second night. When do I light them?',back:skyB,
    things:()=>[...(n<2?[{k:'sky',x:120,y:40,w:660,h:560,name:'The sky. I wait, and watch it',art:'',tap:ui=>{n++;t0=performance.now();S.t=T[n];clk();A.tick();ui.say(n===1?'The sun is down. The sky hasn’t finished.':'It’s dark. I look for three stars.');ui.draw()}}]:ST.map(([x,y],i)=>({k:'star'+i,x:x-60,y:y-60,w:120,h:120,name:'A star',dot:0,still:1,art:glow(i),tap:ui=>{if(seen.has(i))return;seen.add(i);A.tone(700+seen.size*120,.5,.06);if(seen.size===3)ui.say('Three stars. Now it’s the second day, and I light.');ui.draw()}}))),

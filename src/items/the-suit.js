@@ -46,8 +46,8 @@ const CUT7={
   poly:{n:'The green coat',l:['Cotton 100%'],r:'R1 300'}}},
  /* what each one is called in art/: su_ and co_ on a hanger, li_ open, cl_ on the checking table. Two of them share an open jacket */
  art7=(k,coat)=>(coat?'co_':'su_')+k,lin7=(k,coat)=>coat&&k==='mix'?'li_su_mix':'li_'+art7(k,coat),
- /* on its hanger: the hook's top at x,y, H high */
- hang7=(n,x,y,H)=>{const w=H*META[n][0]/META[n][1];return pic(n,x-w*.5,y,w,H)},
+ /* on its hanger: the hook's top at x,y, H high. It hangs, so nobody measures it from the floor under it (data-near) */
+ hang7=(n,x,y,H)=>{const w=H*META[n][0]/META[n][1];return`<g data-near>${pic(n,x-w/2,y,w,H)}</g>`},
  /* wood, seen from above: a counter or a table */
  plank7=(y,h)=>[-1600,-800,0,800,1600].map(x=>pic('cs_wood',x,y,801,h,'preserveAspectRatio="none"')).join(''),
  /* our street, with its sky and its road going on to the edges of a tall screen */
@@ -66,7 +66,7 @@ function theSuit(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==='
   /* inside the jacket, close to. turned: whether the label shows its words */
   inside=(k,turned)=>{const g=K[k],lab=turned?`<rect x="250" y="190" width="300" height="200" rx="8" fill="#fbf6ea" ${INK7}/><path d="M262 202H538V378H262Z" fill="none" stroke="#b9ad98" stroke-width="3" stroke-dasharray="9 7"/>${g.l.map((t,i)=>`<text x="400" y="${g.l.length>1?275+i*62:305}" text-anchor="middle" font-size="38" font-weight="700" fill="#2a1c22">${t}</text>`).join('')}`
     :'';
-   box7(800,920,`<g transform="translate(-365 -623) scale(1.7)">${pic('cs_shop',0,0,900,1600)}</g>`+pic(lin7(k,W),49,26,703,766)+thing7('label','The label',250,135,300,185,turned?'':dot7(395,250))+(turned?`<g pointer-events="none">${lab}</g>`:'')
+   box7(800,920,`<g transform="translate(-365 -623) scale(1.7)">${pic('cs_shop',0,0,900,1600)}</g>`+`<g data-near>${pic(lin7(k,W),49,26,703,766)}</g>`+thing7('label','The label',250,135,300,185,turned?'':dot7(395,250))+(turned?`<g pointer-events="none">${lab}</g>`:'')
    +`<g transform="translate(660 330) rotate(7)"><path d="M0 -70V-22" stroke="#3a2417" stroke-width="3"/><path d="M-66 -22H66V46H-66Z" fill="#fff6e2" ${INK7}/><text y="24" text-anchor="middle" font-size="30" font-weight="700" fill="#2a1c22">${g.r}</text></g>`
    +plank7(700,400)+plank7(1099,400)+`<path d="M-2000 700H2800" ${INK7}/>`
    +thing7('back','Back on the rail',20,690,350,225,`<path d="M50 724H340" stroke="#3a2417" stroke-width="15" stroke-linecap="round"/><path d="M50 723H340" stroke="#d3a244" stroke-width="9" stroke-linecap="round"/>${hang7(art7(k,W),195,714,134)}${tag7(195,880,'Back on the rail')}`)

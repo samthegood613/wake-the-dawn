@@ -33,7 +33,8 @@ RULER={
  work:{eye:620,up:157,tops:[[0,880,900,1080,75]]},bed_m1:{eye:620,up:105,tops:[[80,800,300,870,900,980]]},bed_m1s:{eye:620,up:105,tops:[[80,800,300,870,900,980]]},bed_m2:{eye:480,up:170},/* their bedroom: the bedside table is 60 and the bench 45 */
  dlight:{eye:420,up:136,tops:[[150,600,520,690,900,915]]},purt:{eye:-190,up:213,tops:[[0,560,900,1130,75]]},/* the man at the candles, and the wine bottle */
  cs_shop:{eye:551,up:171},/* the clothes shop: the counter is 95, and its front corner and its back corner meet the eye line at 551 */
- rc_porch:{eye:766,up:140},/* the shul porch at night: the door is 205 and its step 40, and the roof and the kerb meet at 766 */
+ rc_porch:{eye:766,up:140,tops:[[200,860,380,890,49]]},/* the shul porch at night: the door is 205 and its step 40, and the roof and the kerb meet at 766. Its top step is where I stand in the doorway */
+ cs_lab:{skip:1},cs_wood:{skip:1},win_sun:{skip:1},win_dusk:{skip:1},win_star:{skip:1},/* looked at from above, and through my window */
  nb_door:{eye:356,up:150},/* our neighbour's door: she is 165, on her doorstep at 1457 */
  town:{skip:1},map:{skip:1},theatre:{skip:1},sky3:{skip:1},hanuk:{skip:1},rabbi6:{skip:1},hv_hands:{skip:1},
  /* drawn in code */
@@ -71,7 +72,7 @@ const CM={'w_*':165,'w_pstretch':173,'m_*':177,'m_pstretch':185,m_bike:195,'fm_*
  ,yt_hob:58.5,yt_pot0:22,yt_soup0:22,yt_soup1:22,yt_stew:22,yt_sauce:27,yt_kettle:18,yt_candle:24,yt_eggs:12,yt_fish:12,yt_rice:12,yt_noodles:12,yt_bread:11,se_m:128,se_w:128,se_cup0:15,se_cup1:15,se_salt:10,se_matzot:14.7,se_matza:11.5,se_cover:12,se_big:12.2,se_small:9,se_spud:6,se_potato:10.4,se_dish:10.4,se_korech:11.5,se_afik:10.5,se_leaf:7,se_plate:37,se_cush:19,se_sauc:5.8,se_book:8.6,se_chick:18,se_salad:13.5,se_beans:13.5
  ,bf_bread:12,bf_slice:8,bf_bisc:7,bf_rusk:6,bf_crumbs:3,bf_pasta:24,bf_beer:24,bf_bottle:24,bf_flakes:10,bf_flour:18,bf_rice:10,bf_lentils:10,bf_tin:13,bf_matza:18,bf_eggs:9,bf_potato:10,bf_sack:28,bk_foil:12,bk_kettle:24,bk_pot:22,bk_cloth:9,bk_spray:26,bp_trays:42
  ,sid_open:24,tw_jersey:85,tw_socks:42,tw_rail0:160
- ,'su_*':130,'co_*':130/* on a hanger, from the hook to the hem */,rc_dance:184
+ ,'su_*':130,'co_*':130/* on a hanger, from the hook to the hem */,rc_dance:184,rc_moon1:0,rc_moon2:0,rc_cloud1:0,rc_cloud2:0,cs_ceil:0,cs_till:0
  ,'gm_*':177,gm0:177,gm1:177,gm2:177,gm3:177,'bm_*':177,'bw_*':177,'bs_*':177,s2_cloth:0,s2_egg:0,s2_zeroa:0,s2_maror:0,s2_charoset:0,s2_chaz:0,kd5:118,kd0:116,kd2:118,kd3:122,kd4:118};
 const cmOf=n=>{if(n in CM)return CM[n];const k=Object.keys(CM).find(k=>/[*?]/.test(k)&&new RegExp('^'+k.replace('?','.').replace('*','.*')+'$').test(n));return k?CM[k]:0},
  /* pixels to a centimetre, for something that stands at x,y in that room: on a table if that's where x,y is, and if not on the floor */
