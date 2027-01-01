@@ -41,7 +41,7 @@ async function visit(g0,after){const my=g0?0:++run,gone=g0||(()=>my!==run),k='sh
    lamp:['The light above the ark','This is the ner tamid, the light that always burns.',[512,700,330],[437,650,150,150]],
    mec:['The mechitza',m?'The women sit on the other side of it, and the men sit here.':'The men sit on the other side of it, and the women sit here.',[m?480:544,1130,760],[m?400:454,1010,170,440]],
    seat:['The seats',`I sit in the back row, on the ${m?'men':'women'}’s side.`,[m?800:224,1230,620],[m?640:24,1020,360,300]],
-   loose:['','',[],[m?688:206,1190,130,96]]};
+   loose:['','',[],[m?683:201,1160,140,126]]};
  let c=g0?'Nobody is davening now.':'Davening has finished.',s='';
  const said=await lostNotice(gone);if(gone())return;if(said){c=said;s=''}
  for(;;){view(k,512,Object.entries(P).map(([id,q])=>TP(id,...q[3],q[0]||'A siddur on the floor')).join(''));if(!m)$('#shul svg image').setAttribute('transform','translate(1024 0) scale(-1 1)');if(!seen.has('loose'))$('#shul .tp').insertAdjacentHTML('beforebegin',thingAt('shul3','o_siddur',m?748:276,1262));roam();

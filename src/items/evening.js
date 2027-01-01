@@ -96,7 +96,7 @@ async function evening(after){const my=++run,gone=()=>my!==run,w=S.who,m=M(),t0=
   things:()=>off?[]:[sat?null:{k:'bed',x:340,y:440,w:210,h:120,name:'My bed',tap:ui=>{sat=1;A.cloth();ui.say('I sit up in bed.','My siddur is beside me.');ui.draw()}},
    {k:'lamp',x:236,y:352,w:66,h:92,name:'My lamp',dot:said>1?1:0,tap:async ui=>{if(!sat)return ui.say('I get into bed first.');if(said<2)return ui.say(said?'I say Hamapil first. I need the light to read it.':'I say Shema first. I need the light to read it.','',1);
      off=1;ui.busy=1;A.tick();ui.say('I put out the lamp.',`The first thing I say tomorrow is ${MA()}.`);ui.draw();await ui.wait(2400);ui.done('dark')}},
-   {k:'sid',x:190,y:424,w:60,h:66,name:'My siddur',dot:said>1?0:1,art:low('o_siddur',222,474,1.2),tap:ui=>!sat?ui.say('I get into bed first.'):said>1?ui.say('I’ve said Hamapil. Now I go to sleep.'):ui.done('sid')},
+   {k:'sid',x:190,y:424,w:60,h:66,name:'My siddur',dot:said>1?0:1,art:low('o_siddur',222,474,1),tap:ui=>!sat?ui.say('I get into bed first.'):said>1?ui.say('I’ve said Hamapil. Now I go to sleep.'):ui.done('sid')},
    o.phone?null:{k:'phone',x:250,y:446,w:60,h:50,name:'My phone',dot:buzz?1:0,art:low('phone',282,482,1.5),tap:ui=>{if(!buzz)return ui.say('My phone is beside my bed tonight.');buzz=0;A.tick();ui.say('It’s Megan, about tomorrow. It can wait until the morning.');ui.draw()}}],
   bar:()=>off||said>1||!sat?null:['Just go to sleep',ui=>{said=2;ui.say('It’s late. I put out my lamp.');ui.draw()}]});if(gone())return;
   if(q!=='sid')break;
