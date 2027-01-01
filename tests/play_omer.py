@@ -121,7 +121,7 @@ def run(b,who,w,h,way):
         day(33);tap('josh');v('sorry');see('ok','sorry');v('ok');day(12);tap('sal')
         for z in('cand','album','turn','turn','turn','pass'):tap(z)
         v('ok');v('ok')
-    hand();pg.wait_for_selector('#panel [data-b]');sh('end');ok(('talked properly' in pan()),'Josh at the end: '+pan()[:200]);ok('ten people' in pan() if way!='together' else 'whole community' in pan(),'where I was: '+pan()[:200])
+    hand();pg.wait_for_selector('#panel [data-b]');sh('end');ok(('talked by the fire' in pan()),'Josh at the end: '+pan()[:200]);ok('ten people' in pan() if way!='together' else 'whole community' in pan(),'where I was: '+pan()[:200])
     pg.click('#panel [data-b]');pg.wait_for_selector('#who [data-yr]');c.close();return er
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);E=[]

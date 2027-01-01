@@ -29,7 +29,7 @@ def run(b,who,W,H,only):
         if who=='m':pg.click('#panel [data-x]');put_on(pg,E,lambda k:None,first=1,careless=0);pg.wait_for_selector('#you',state='attached');pg.wait_for_timeout(500)
         pg.click('#panel [data-x]')
         for _ in range(14):
-            pg.wait_for_selector('#panel [data-v]');he=pg.inner_text('#cap .he').strip();k=next(v for q,v in VERB.items() if he.startswith(q));last=he.startswith('וַאֲנַחְנוּ');pg.click(f'#panel [data-v={k}]');pg.wait_for_selector('#panel [data-x]');pg.wait_for_timeout(150);pg.click('#panel [data-x]');pg.wait_for_timeout(300)
+            pg.wait_for_selector('#panel [data-v]');he=pg.inner_text('#cap .he,.sdr .he').strip();k=next(v for q,v in VERB.items() if he.startswith(q));last=he.startswith('וַאֲנַחְנוּ');pg.click(f'#panel [data-v={k}]');pg.wait_for_selector('#panel [data-x]');pg.wait_for_timeout(150);pg.click('#panel [data-x]');pg.wait_for_timeout(300)
             if last:break
             if he.startswith('קְרִיאַת') or he.startswith('וְזֹאת'):
                 z=pg.query_selector('#panel [data-v=ok]')

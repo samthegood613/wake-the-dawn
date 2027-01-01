@@ -1,6 +1,7 @@
 """Shopping for Noa and for me: her message, two packets and the book, the shop, and her door. Leaving halfway keeps the errand.
 python3 tests/play_supermarket.py m,390,780 w,320,568. Prints ERRORS [] if all is well"""
 import sys,os
+from door_map import door_map,go,AT,END
 from playwright.sync_api import sync_playwright
 from shop_steps import shopping
 def run(b,who,W,H,E):
@@ -14,7 +15,7 @@ def run(b,who,W,H,E):
         pg.evaluate("""([w,d,x])=>localStorage.setItem('dawn_save5',JSON.stringify({who:w,day:d,cup:false,f:{modeh:1,washed:1,netilat:1,wc:1,rinsed:1,asher:1,kippah:1,corners:1,tz:1,dressed:1,shoes:1,boker:1,torah:1,davened:1,made:1,chat:{},...x},x:1700,pose:'up',log:{},help:[],got:[],L:1,t:480}))""",[who,day,f]);pg.reload();pg.wait_for_timeout(900);click('#who [data-go]');pg.wait_for_timeout(700)
     def messages():
         if not pg.query_selector('.hs[data-h=door]'):pg.locator('.hs[data-h=x_living2],.hs[data-h=x_living]').first.dispatch_event('click');pg.wait_for_selector('.hs[data-h=door]',state='attached');pg.wait_for_timeout(1200)
-        pg.locator('.hs[data-h=door]').dispatch_event('click');pg.wait_for_selector('#panel [data-a]');pg.wait_for_timeout(300);click('[data-ph]');click('[data-ms]')
+        door_map(pg);go(pg,'home');click('[data-ms]')
     begin(2);messages();click('.ln[data-c=shop]');click('#panel [data-r="0"]');sh('message');click('#panel [data-ms2=shop]')
     pg.wait_for_selector('#panel [data-a]');click('#panel [data-k="0"]');t0=pg.inner_text('#wt');click('#panel [data-k="1"]');sh('puzzle')
     if t0==pg.inner_text('#wt'):E.append('both packets say the same')

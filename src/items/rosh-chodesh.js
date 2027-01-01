@@ -105,8 +105,9 @@ function roshChodesh(a){const my=++run,gone=()=>my!==run;(async()=>{const o={bre
  S.L=S.Ls=1;NO=0;
  await next(630,()=>atShul(0,'sh'));if(gone())return;
  await rise('Shabbat morning. The chazan takes the Torah scroll in his arms to announce the new month.','We stand for this, as people once stood before the court that declared it.');if(gone())return;
+ /* first when it is, and then the blessing (Zemanim 1:8) */
+ await okay('He gives the molad, the moment the new moon appears. “Rosh Chodesh Shevat will be on Tuesday.”','It’s said on Shabbat, when everyone is here to hear it.');if(gone())return;
  await read('He asks for a good month, and we all join in.',page('יְחַדְּשֵׁהוּ הַקָּדוֹשׁ בָּרוּךְ הוּא עָלֵינוּ וְעַל כָּל עַמּוֹ בֵּית יִשְׂרָאֵל… לְטוֹבָה וְלִבְרָכָה','May the Holy One, blessed be He, renew it for us and for all His people Israel, for good and for blessing.'),'Amen');if(gone())return;
- await okay('He gives the molad, the moment the new moon appears. “Rosh Chodesh Shevat will be on Tuesday.”','It’s said on Shabbat, when everyone is here to hear it.','Go home');if(gone())return;
  /* the calendar on my wall: I ring the day myself, once Shabbat is out */
  {const C=[['s21',21],['s22',22],['s23',23],['s24',24],['s25',25],['s26',26],['s27',27],['s28',28],['s29',29],['tue',1],['we',2],['th',3],['fr',4],['sa',5]],
    no={s27:'That’s the Shabbat that’s just ending. He told us about a day that’s still coming.',s29:'The 29th of Tevet is the last day of the old month. He said Tuesday.'};let ring='';
@@ -261,7 +262,7 @@ function roshChodesh(a){const my=++run,gone=()=>my!==run;(async()=>{const o={bre
  /* Painter's yard of the shul at night. In the doorway I'm farther away, so I'm smaller */
  const yard9=()=>`${rc_nightS(1)}<g transform="translate(110 361) scale(.9)">${pic('rc_yard',0,0,1024,1536)}<g transform="translate(2046 0) scale(-1 1)">${pic('rc_yard',0,0,1024,1536)}</g><g transform="scale(-1 1)">${pic('rc_yard',0,0,1024,1536)}</g></g>`;
  /* the clouds go past by themselves. What the moon looks like now is in data-seen: 0 covered, 1 through a veil, 2 clear */
- const yard=(st,who=1,x='')=>`${yard9()}${rc_moonS(560,440,62,st.full)}<g id="rcl" data-seen="${st.thick?0:2}">${st.thick?rc_cloudS(545,462,1)+rc_cloudS(590,428,1)+rc_cloudS(690,465,.95):st.drift?`<g id="rc0">${rc_cloudS(0,0,1)}</g><g id="rc1">${rc_cloudS(0,0,.42,'#aab4cf')}</g>`:''}</g>${st.men?[['fm0',640],['fm1',735]].map(([k,z])=>man(k,z,1225,330,1)).join(''):''}${who?st.at==='door'?shab(192,1042,200):shab(AT[st.at],1240,360):''}${x}`,
+ const yard=(st,who=1,x='')=>`${yard9()}${rc_moonS(560,440,62,st.full)}<g id="rcl" data-seen="${st.thick?0:2}">${st.thick?rc_cloudS(545,462,1)+rc_cloudS(590,428,1)+rc_cloudS(690,465,.95):st.drift?`<g id="rc0">${rc_cloudS(0,0,1)}</g><g id="rc1">${rc_cloudS(0,0,.42,'#aab4cf')}</g>`:''}</g>${st.men?[['fm0',640],['fm1',735]].map(([k,z])=>man(k,z,1225,330,1)).join(''):''}${st.at==='out'?[['fm2',330,298],['ari_sh',428,262],['bm_dadd',545,298],['bm_ezra',690,300]].map(([k,z,h])=>man(k,z,1180,h,z>500)).join(''):''}${who?st.at==='door'?shab(192,1042,200):shab(AT[st.at],1240,360):''}${x}`,
   outside=(thick,full,men)=>{const st={at:'door',thick,full,men,drift:!thick},t0=performance.now();let looked=0;
    const drift=()=>{if(gone()||!$('#rc0'))return;const t=((performance.now()-t0)/1000)%14,a0=510+t*62,b0=a0-520,g=$('#rcl');$('#rc0').setAttribute('transform',`translate(${a0} 440)`);$('#rc1').setAttribute('transform',`translate(${b0} 440)`);g.dataset.seen=a0<750?0:Math.abs(b0-560)<170?1:2;requestAnimationFrame(drift)};
    return byHand({W:900,H:1350,bg:'#1c2752',box:[150,320,640,980],say:full?'I go out again. There are clouds, and they’re moving.':'I’m in the shul doorway. I go out to find the moon.',back:()=>yard(st),start:()=>{if(!thick)requestAnimationFrame(drift)},

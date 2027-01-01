@@ -35,11 +35,11 @@ const lostLying=(k,x,y,s)=>`<g class="lying" data-k="${k}" transform="translate(
 
 /* what it's called, and who it belongs to */
 const L_THINGS={
- passport:{n:'A passport',my:'the passport',h:'A passport by the road',who:'Yoni',col:'#46708f',m:w=>`Hi, I saw your notice on the board at shul. I think that’s my passport. I dropped it ${w}, and I fly to see my family next week.`,c:'I’ll come round this evening. Thank you.',d:'Now I can go and see my family. Thank you.'},
- toy:{n:'A soft toy',my:'the rabbit',h:'A soft toy rabbit by the road',who:'Nomsa',col:'#8a5a94',m:w=>`Hello! I think the rabbit on your notice is my daughter’s. He’s grey, with long ears. We lost him ${w}, and she’s been asking for him.`,c:'We’ll be there after supper. Thank you.',d:'Thank you.'},
- keys:{n:'A bunch of keys',my:'the keys',h:'A bunch of keys by the road',who:'Gary',col:'#6b5a8e',m:w=>`Hi, your notice at shul says you found keys. I lost mine ${w}. There’s a little wooden giraffe on the ring.`,c:'I’ll come past at five. Thank you.',d:'I’ve been locked out of my shed all week. Thank you.'},
- glasses:{n:'Some glasses',my:'the glasses',h:'Glasses by the road',who:'Bernice',col:'#5f7a4a',m:w=>`Good afternoon, it’s Bernice. I saw your notice at shul. I think those are my reading glasses, with the brown frames. I lost them ${w}.`,c:'I’ll fetch them this afternoon. Thank you.',d:'Thank you.'},
- purse:{n:'A purse',my:'the purse',h:'A purse by the road',who:'Ayesha',col:'#a0526b',m:w=>`Hi, I’m Ayesha. Someone told me about your notice at shul. I think that’s my brown purse, with the gold clasp. I lost it ${w}.`,c:'Thank you, I’ll come by after work.',d:'Thank you.'}};
+ passport:{n:'A passport',my:'the passport',h:'A passport by the road',who:'Yoni',col:'#46708f',m:w=>`Hi, I saw your notice on the board at shul. I think that’s my passport. I dropped it ${w}, and I fly to see my family next week.`,c:'I’m round the corner. I’ll come now. Thank you.',d:'Thank you. I’m at home now.',t:'Now I can go and see my family. Thank you.'},
+ toy:{n:'A soft toy',my:'the rabbit',h:'A soft toy rabbit by the road',who:'Nomsa',col:'#8a5a94',m:w=>`Hello! I think the rabbit on your notice is my daughter’s. He’s grey, with long ears. We lost him ${w}, and she’s been asking for him.`,c:'We’re in the car, so we’ll come now. Thank you.',d:'Thank you. We’re at home now.',t:'She’s been asking for him at every bedtime. Thank you.',dark:1},
+ keys:{n:'A bunch of keys',my:'the keys',h:'A bunch of keys by the road',who:'Gary',col:'#6b5a8e',m:w=>`Hi, your notice at shul says you found keys. I lost mine ${w}. There’s a little wooden giraffe on the ring.`,c:'I’m just up the road. I’ll come now. Thank you.',d:'Thank you. I’m at home now.',t:'I’ve been locked out of my shed all week. Thank you.'},
+ glasses:{n:'Some glasses',my:'the glasses',h:'Glasses by the road',who:'Bernice',col:'#5f7a4a',m:w=>`Good afternoon, it’s Bernice. I saw your notice at shul. I think those are my reading glasses, with the brown frames. I lost them ${w}.`,c:'I’m out walking. I’ll come past now. Thank you.',d:'Thank you. I’m at home now.',t:'I’ve been reading with my old pair. Thank you.'},
+ purse:{n:'A purse',my:'the purse',h:'A purse by the road',who:'Ayesha',col:'#a0526b',m:w=>`Hi, I’m Ayesha. Someone told me about your notice at shul. I think that’s my brown purse, with the gold clasp. I lost it ${w}.`,c:'Thank you. I’m close by, so I’ll come now.',d:'Thank you. I’m at home now.',t:'My bank card is in it. Thank you.',dark:1}};
 const L_WHERE={shops:'near the shops',work:'on the way into work',noa:'on the road up the hill',shul:'on the road near the shul',mik:'on the road near the shul',home:'on my walk past the flats'};
 
 /* what I've found, if anything, and where it has got to */
@@ -94,7 +94,22 @@ const lostShown=()=>lostOn()&&['called','done'].includes(lostU().st),lostNew=()=
 const lostLast=()=>{const u=lostU();return u.st==='done'?L_THINGS[u.k][u.how]:lostChat()[1]};
 function lostThread({show,wire,av,bub,typing}){const u=lostU(),q=L_THINGS[u.k],W=lostWords(u.k),done=u.st==='done';
  show(`<div class="app th"><div class="phd"><button data-bk aria-label="Back to messages">‹</button>${av('lost')}<b>${q.who}</b></div><div class="ms1"><small class="dy">Today</small>${bub(lostChat()[1])}${done?bub(W.find(w=>w[1]===u.how)[0],1)+`<div id="rp">${bub(q[u.how])}</div>${pinNow('aveidah')}`:''}</div>${done?'':`<div class="rs"><small>How shall I get ${/s$/.test(q.my)?'them':'it'} back to ${q.who}?</small>${W.map(w=>`<button data-l="${w[1]}">${w[0]}</button>`).join('')}</div>`}</div>`,1);wire();const m=$('#panel .ms1');m.scrollTop=9999;
- on('[data-l]',b=>{const how=b.dataset.l;lostPut({...u,st:'done',how});S.t+=1;save();A.tone(880,.12,.08);lostThread({show,wire,av,bub,typing});typing($('#rp'),q[how])})}
+ on('[data-l]',b=>{const how=b.dataset.l;lostPut({...u,st:'done',how,ret:0});S.t+=1;save();A.tone(880,.12,.08);lostThread({show,wire,av,bub,typing});typing($('#rp'),q[how])})}
+
+/* ----- the return, by hand: at my door, or at the owner's. Only hands show until Painter has done the owners (queue 26f) ----- */
+async function lostReturn(u){const my=++run,gone=()=>my!==run,q=L_THINGS[u.k],mine=u.how==='c',many=/s$/.test(q.my);lostPut({...u,ret:1});clearHint();
+ S.t+=mine?15:20;
+ /* from above, across the doorstep: my hands hold it out, and the owner's close on it. R: whose hand is at which side, the finger tips, the turn */
+ const H=(k,x,y,r,dark)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(.8)"><g style="filter:${dark?'brightness(.58) saturate(1.25)':'none'}">${pic(k,-144,0,289,460)}</g></g>`,it=(y)=>`<g transform="translate(400 ${y}) scale(1.35)">${lostArt(u.k).replace(/<ellipse[^>]*\/>/,'')}</g>`,
+  floor=()=>{let o='<rect x="-900" y="-900" width="2600" height="1330" fill="#b98a63"/>';for(let r=0;r<22;r++)for(let c=0;c<18;c++)o+=`<rect x="${-900+c*150+(r%2)*75}" y="${-890+r*60}" width="142" height="52" rx="4" fill="${['#b5694a','#a95f43','#bd7452'][(r*7+c*5)%3]}"/>`;
+   o+='<rect x="-900" y="520" width="2600" height="1400" fill="#b9824f"/>';for(let r=0;r<20;r++)o+=`<path d="M-900 ${590+r*70}H1700" stroke="#8a5a30" stroke-width="3"/>`;
+   return o+'<rect x="-900" y="430" width="2600" height="92" fill="#8a5a30" stroke="#43290f" stroke-width="6"/><path d="M-900 462H1700" stroke="#a9713f" stroke-width="6"/><rect x="130" y="96" width="540" height="270" rx="10" fill="#8f7a4e" stroke="#43290f" stroke-width="5"/><rect x="152" y="118" width="496" height="226" rx="6" fill="none" stroke="#6d5b36" stroke-width="5" stroke-dasharray="14 9"/>'};
+ let given=0;if(mine)A.door();
+ await byHand({W:800,H:1000,box:[70,60,660,860],bg:'#b9824f',say:mine?`There’s a knock. It’s ${q.who}.`:`I walk to ${q.who}’s house, and knock.`,sub:`I give ${many?'them':'it'} back.`,
+  back:()=>(mine?floor():`<g transform="translate(0 952) scale(1 -1)">${floor()}</g>`)+(given?it(308)+H('hR',312,330,148,q.dark)+H('hL',488,330,212,q.dark):H('hR',270,215,160,q.dark)+H('hL',530,215,200,q.dark)),
+  things:()=>given?[]:[{k:'it',x:270,y:560,w:260,h:240,name:q.n,art:it(690)+H('hL',308,680,32)+H('hR',492,680,-32)}],places:()=>({hands:[170,60,460,370,`${q.who}’s hands`]}),
+  drop:(k,p,ui)=>{given=1;A.cloth();A.good(3);ui.busy=1;ui.say(`${q.who}: “${q.t}”`);ui.wait(3000).then(()=>ui.done('ok'));return true}});if(gone())return;
+ save();indoors(`I gave ${q.my} back. That’s the mitzvah of hashavat aveidah.`)}
 
 /* ----- the gentle notes: take it to shul, or read what's arrived ----- */
 function lostNext(){const u=lostU(),f=F();if(!lostOn()||!f.davened)return'';const k=u.st==='bag'?'~go-'+u.k:u.st==='called'?'~msg-'+u.k:'';return(f.nx||[]).includes(k)?'':k}
@@ -103,7 +118,7 @@ function lostNote(e,k){const msg=k[1]==='m';e.innerHTML=`<button data-go1><small
  e.querySelector('[data-no1]').onclick=()=>{A.tick();const f=F();f.nx=[...(f.nx||[]),k];save();ahead();cap(msg?'I’ll answer later.':'I’ll leave it for now. It’s safe in my bag.')}}
 const lostTodo=()=>{if(!lostOn())return[];const u=lostU(),q=L_THINGS[u.k];return u.st==='bag'?[['Put up a notice at shul',`About ${q.my}`]]:u.st==='called'?[[`Answer ${q.who}`,`About ${q.my}`]]:[]};
 /* a little while after the notice goes up, and only when I'm at home with nothing on the screen */
-setInterval(()=>{if(mode!=='play'||!lostOn()||document.hidden)return;const u=lostU();if(u.st!=='pinned'||Date.now()-u.at<8000||busy||S.pose!=='up'||!F().davened||document.body.classList.contains('pan')||document.body.classList.contains('titl'))return;lostPut({...u,st:'called'});A.buzz()},500);
+setInterval(()=>{if(mode!=='play'||!lostOn()||document.hidden)return;const u=lostU();if(!(u.st==='pinned'&&Date.now()-u.at>=8000||u.st==='done'&&u.ret===0)||busy||S.pose!=='up'||!F().davened||document.body.classList.contains('pan')||document.body.classList.contains('titl'))return;if(u.st==='done')return lostReturn(u);lostPut({...u,st:'called'});A.buzz()},500);
 
 
 /* ===== A WALK ON SHABBAT OR YOM TOV, from Wander =====

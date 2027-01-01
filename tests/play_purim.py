@@ -63,7 +63,9 @@ def run(b,who,w,h):# the puppet show has its own test, play_television.py
     if full:
         K.tap('snack');K.tap('me');ok('dark' in cap(),'eats on the fast: '+cap());sh('not_yet');drag('snack','bag');K.tap('crown');sh('crown');K.tap('book');K.tap('grag');K.tap('pasta');ok('loud enough' in cap(),'pasta: '+cap());sh('bag');ok(pg.locator('#shul .hnd[data-g=grag] rect').count()>0,'the gragger is not back on the table')
         K.tap('tv');v('no');pg.wait_for_timeout(500);ok('another time' in cap(),'tv: '+cap());ok(pg.locator('#shul .hnd[data-g=tv],#shul .hnd[data-g=crown],#shul .hnd[data-g=book],#shul .hnd[data-g=snack]').count()==0,'something is offered twice');sh('ready')
-    hb();K.tap('me','my_place');v('ok');pg.wait_for_selector('#shul .tp[data-g=book]',state='attached');sh('beside_me');ok('without a book' in cap() if full else 'from the shelf in shul' in cap(),'the book: '+cap());K.tap('book');pg.wait_for_selector('.grg');sh('megillah');ok('Lavery' in pan() and not pg.query_selector('[data-sl]'),'the reader: '+pan());ok(('box of pasta' if full else 'gragger from shul') in cap(),'what I shake: '+cap())
+    hb();K.tap('me','my_place')
+    for i in range(3):pg.wait_for_function("t=>document.querySelector('#cap').innerText.includes(t)",arg=['first','second','third'][i]);sh(f'bracha{i}') if i<2 else None;pg.click('#panel [data-n]')
+    pg.wait_for_selector('#shul .tp[data-g=book]',state='attached');sh('beside_me');ok('without a book' in cap() if full else 'from the shelf in shul' in cap(),'the book: '+cap());K.tap('book');pg.wait_for_selector('.grg');sh('megillah');ok('Lavery' in pan() and not pg.query_selector('[data-sl]'),'the reader: '+pan());ok(('box of pasta' if full else 'gragger from shul') in cap(),'what I shake: '+cap())
     def read(ls,early=False):
         for k,hs in enumerate(ls):
             pg.wait_for_selector('#panel .grg',state='visible');

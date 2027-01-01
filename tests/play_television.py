@@ -1,5 +1,6 @@
 """The puppet shows before Purim and Pesach (Chanukah’s is in play_chanukahshow.py): python3 tests/play_television.py m,390,780 w,320,568"""
 import sys,os
+from taps import make
 from playwright.sync_api import sync_playwright
 def run(b,who,W,H):
     pg=b.new_page(viewport={'width':W,'height':H});E=[];n=[0];pg.set_default_timeout(12000);pg.on('pageerror',lambda e:E.append(str(e)[:300]));pg.route('**/fonts.*/**',lambda r:r.abort())
@@ -11,7 +12,9 @@ def run(b,who,W,H):
         x=(max(r[0],0)+min(r[1],W))/2;y=(max(r[2],r[4])+r[3])/2;ok(y<H-80 and r[3]>r[4]+30 and 0<x<W,f'{k} is out of reach {r}');pg.mouse.click(x,y)
     def opened(watch,chag='purim'):
         pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('[data-yr]');pg.evaluate("w=>localStorage.setItem('dawn_learnt_'+w,'[\"purim\",\"chan\",\"cham\"]')",who);pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');pg.click(f'[data-y={chag}]')
-        if chag=='purim':v('ok');v('no');v('ok');v('ok')  # the night before the Fast of Esther (play_chagim.py plays it properly)
+        if chag=='purim':  # Zachor, the night before the Fast of Esther, and the half shekel (play_purim.py plays them properly)
+            K=make(pg,E,sh);K.tap('chum');[K.tap(f'z{i}') for i in range(4)];pg.wait_for_function("()=>document.querySelector('#cap').innerText.includes('Haman came from Amalek')",timeout=20000);pg.click('#panel [data-hb]')
+            v('ok');v('no');v('ok');v('ok');K.tap('r5','half');[K.tap(k) for k in('h2','h1','h4')];pg.click('#panel [data-hb]')
         if chag=='purim':
             if watch<0:pg.wait_for_selector('#panel [data-hb]');pg.click('#panel [data-hb]');return
             pg.wait_for_selector('#shul .hnd[data-g=tv]',state='attached');pg.wait_for_timeout(300);pg.locator('#shul .hnd[data-g=tv]').dispatch_event('click')
@@ -24,7 +27,7 @@ def run(b,who,W,H):
         if not i:sh('closed')
         T('cord');pg.wait_for_selector('#shul .tp[data-g=est]',state='attached')
         if not i:sh('open')
-        T('est');v('ok');T('haman');pg.wait_for_timeout(200);ok('Mordechai' in cap(),'the wrong puppet went on')
+        T('est');v('ok');T('haman');pg.wait_for_timeout(200);ok('so angry' not in cap(),'the wrong puppet went on')
         if not i:sh('bow')
         T('mord');sh('angry') if not i else None;v('ok')
         pg.wait_for_selector(f'#panel [data-v={pick}]')

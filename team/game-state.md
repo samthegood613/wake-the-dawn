@@ -240,3 +240,6 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 - `EDGE[k]` holds the top and bottom colours of each large painting, and `edges()` in `game.js` colours what's left of the screen with them.
 - In a test browser, a picture that doesn't load throws "A picture is missing".
 - `tefOff(gone,{keep:1,c,s})` takes the tefillin off and leaves the packing away to the chapter (`rosh-chodesh.js`).
+- **The front door after davening** is `doorMap()` (`out-and-about.js`): `DM_AT` the places, `DM_WHY` the slips, `dmOf(k)` which errand is where. `MAPGO` tells `drive()` that I've tapped the place already. Before davening the door still asks, with words. Tests use `tests/door_map.py`.
+- **Postures in shul**: `posePic(v)` (`game.js`) draws me from behind in each of the six, and `.sdr` is the open siddur that turns the page.
+- **Lost property's return** is `lostReturn()`; `u.ret` is 0 when it still has to happen.

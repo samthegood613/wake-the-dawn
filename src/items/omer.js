@@ -175,10 +175,10 @@ function omer(a){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who=
   easel(...META.bonf,310,scene()+left6(3));Z=[310,1180,640];shulFit();
   o.met=q==='josh';if(!o.met){if(o.josh==='ask')$('#shul svg').insertAdjacentHTML('beforeend',TP('dad',320,990,145,430,'Josh’s father'));q=await under({cross:'Josh looks at me once. He doesn’t say anything.',ask:'Josh’s father has come too.',fine:'The boxes are still in my hall.'}[o.josh],'',[['ok','Stay until the fire is low',o.josh!=='ask']]);if(gone())return;if(q!=='dad')return;o.met=true}
   if(o.josh==='ask'){await under('Josh: “This is my father. He came home on Sunday.”','“You were the only one who asked.”',[['ok','“Shalom aleichem”',1]]);return}
-  if(o.josh==='cross'){q=await under('We both look at the fire. “Hi,” says Josh.','',[['sorry','“I was sharp with you. I’m sorry.”'],['nice','“Good fire.”']]);if(gone())return;o.made=q==='sorry';
-   await under(q==='sorry'?'Josh: “My father was in hospital. I didn’t know how to say it.”':'“Yes,” he says. After a while he goes to find his coat.','',[['ok',q==='sorry'?'Stay with him':'Go home',1]]);return}
+  if(o.josh==='cross'){q=await under('We both look at the fire. “Hi,” says Josh.','',[['sorry','“I was sharp with you. I’m sorry.”'],['nice','“It’s good to see you.”']]);if(gone())return;o.made=q==='sorry';
+   await under(q==='sorry'?'Josh: “My father was in hospital. I didn’t know how to say it.”':'Josh: “You too. I’ll come on Sunday for those boxes.”','',[['ok',q==='sorry'?'Stay with him':'Go home',1]]);return}
   q=await under('Josh: “You said it was no problem. Was it?”','',[['true','“It was, a bit.”'],['no','“No, really.”']]);if(gone())return;o.made=q==='true';
-  await under(q==='true'?'Josh: “Thank you for telling me. My father was in hospital. I’ll come on Sunday, with the bakkie.”':'“Good,” he says, and looks away. The boxes are still in my hall.','',[['ok','Go on',1]])};
+  await under(q==='true'?'Josh: “Thank you for telling me. My father was in hospital. I’ll come on Sunday, with the bakkie.”':'Josh: “Then I’ll come on Sunday for those boxes.”','',[['ok','Go on',1]])};
 
  a=await pickUp('omer','I was in the middle of the Omer.',a,5);if(gone())return;
  /* the first night. It's still Yom Tov, so no phone */
@@ -233,7 +233,7 @@ function omer(a){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who=
   if(!n)break;await again[n]();if(gone())return}
  yearEnd('Forty-nine days',[{c:'I counted every night.',h:'I forgot one night, and counted in the day.',g:'I missed a whole day, and I carried on to the end.'}[o.nine],
   o.sho==='com'?'On Yom HaShoah I stood with the whole community, and we remembered.':'On Yom HaShoah I sat with ten people and one candle.',
-  o.met&&(o.josh==='ask'||o.made)?'On Lag BaOmer, Josh and I talked properly.':'Josh and I still have something to talk about.','Tomorrow night is Shavuot, when we received the Torah.'],'Live it again',()=>omer(1))})()}
+  o.met&&(o.josh==='ask'||o.made)?'On Lag BaOmer, Josh and I talked by the fire.':'On Lag BaOmer I saw Josh at the fire.','Tomorrow night is Shavuot, when we received the Torah.'],'Live it again',()=>omer(1))})()}
 /* the community's ceremony on Yom HaShoah, outside at the memorial. Everyone stands together, seen from the back */
 const memorial=()=>{S.t=1155;const men=LOOKS.m.map((q,i)=>q[0]%2?-1:i).filter(i=>i>=0),row=(y,h,n,off,c)=>[...Array(n)].map((_,i)=>{const w=(i+off)%2?'w':'m',v=w==='m'?men[(i*5+off*3)%men.length]:(i*7+off*5)%26,k='k'+w+LOOKS[w][v][0]+c,W=h*.36,x=500+(i-(n-1)/2)*(1060/n)+((i*37+off*11)%17-8);return`<image data-cr="${w}|${v}|${c}" href="${IMG[k+'_x']||IMG[k]}" x="${x-W/2}" y="${y-h-((i*29)%5)*h*.014}" width="${W}" height="${h}"/>`}).join('');
  easel(1000,1500,500,`<image href="${IMG.view_n}" x="-500" y="-90" width="1600" height="1067" preserveAspectRatio="xMidYMid slice"/><path d="M-10 800Q500 740 1010 800V1510H-10z" fill="#27382f" stroke="#141f1c" stroke-width="5"/><path d="M400 1510L470 800H530L600 1510z" fill="#4b4a4c"/>

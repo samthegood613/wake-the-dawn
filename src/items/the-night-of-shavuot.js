@@ -182,7 +182,7 @@ function shavuot(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='
    await next();if(gone())return;await teaShav(gone);if(gone())return;const met=mins()>=100;tea=1;rested=mins()>=100?1:0;pass(25);
    if(met){await next(()=>{draw();hx=MID.tea+(w?40:40);shulFit=()=>{const s=Math.max((vh*.62)/760,vw/620);$('#shul svg').style.cssText=`width:${(PNTW+WALLW)*s}px;height:${1350*s}px;left:${vw/2-(WX+640)*s}px;top:${-680*s+vh*.235}px`};shulFit()});if(gone())return;const sv=$('#shul svg');sv.insertAdjacentHTML('beforeend',`<g transform="translate(${WX} 0)"><g data-cm="${cmAt('shav',0,1144,1)}">${whoAt('shav',okey,706,1144)}</g></g>`);
     const r=await pickOne(`${O} is at the tea table. “Naomi told Ruth to go home, and she stayed. Why do you think she stayed?”`,isMarried(S.who)?'':`I met ${O} at Ezra’s seder.`,[['k','She couldn’t leave Naomi alone'],['h','She had found her home'],['d','I don’t know yet']]);if(gone())return;
-    await okay({k:'“That’s what I thought. The kindness came first.”',h:'“I like that. I hadn’t seen it that way.”',d:'“Nor do I. Let’s ask the Rabbi tomorrow.”'}[r],`${C} is waving from our table.`,'Go back');if(gone())return;did.push(`I talked about Ruth with ${O} over tea.`)}
+    await okay({k:'“That’s what I thought. The kindness came first.”',h:'“I like that. I hadn’t seen it that way.”',d:'“Boaz says it was her kindness to Naomi.”'}[r],`${C} is waving from our table.`,'Go back');if(gone())return;did.push(`I talked about Ruth with ${O} over tea.`)}
    hx=MID.tea;await next();if(gone())return;continue}
   /* our table */
   if(dawn()){note=['We close the books. It’s time to go out.',''];continue}

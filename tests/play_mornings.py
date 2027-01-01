@@ -1,5 +1,6 @@
 import sys
 from kaddish_steps import kaddish
+from door_map import door_map,go,AT,END
 from playwright.sync_api import sync_playwright
 from tef import put_on,take_off
 
@@ -124,11 +125,11 @@ def run(p,who,vp=(390,780),messy=False,cup=False):
         if day==2:pg.click('#panel [data-v="hamotzi"]');pg.wait_for_timeout(200);cap('wrong bracha');pg.click('#panel [data-v="shehakol"]')
         pg.wait_for_selector('#panel .lines');pg.wait_for_timeout(200);sh('foodbr');pg.click('#panel [data-n]');tp(k,300);sh('bite');tp(k,1300);(pg.click('#panel [data-v=bentch]'),sh('afterq'),pg.click('#panel [data-v=nefashot]')) if day==2 else None;pg.wait_for_timeout(200);RD();pg.wait_for_function("document.querySelector('#shul').style.display==='none'");pg.wait_for_timeout(600);cap('ate');sh('ate')
         if messy:
-            hs('fruit',600);hs('kcup',2500);pg.click('#panel [data-a]');pg.wait_for_timeout(1800);[(pg.click(f'#panel [data-h={q}]'),pg.wait_for_timeout(2700)) for q in 'RRLL'];sh('bnet');RD();pg.click('#panel [data-t]');pg.wait_for_timeout(2000);sh('hamotzi');RD();pg.click('#panel [data-bt]');pg.wait_for_timeout(200);sh('bread');pg.click('#panel [data-bt]');pg.wait_for_timeout(1500);sh('bentch');RD();sh('breaddone');pg.click('#panel [data-b]');hs('x_living2',5500);hs('door',3500);print(pg.inner_text('#panel'))
+            hs('fruit',600);hs('kcup',2500);pg.click('#panel [data-a]');pg.wait_for_timeout(1800);[(pg.click(f'#panel [data-h={q}]'),pg.wait_for_timeout(2700)) for q in 'RRLL'];sh('bnet');RD();pg.click('#panel [data-t]');pg.wait_for_timeout(2000);sh('hamotzi');RD();pg.click('#panel [data-bt]');pg.wait_for_timeout(200);sh('bread');pg.click('#panel [data-bt]');pg.wait_for_timeout(1500);sh('bentch');RD();sh('breaddone');pg.click('#panel [data-b]');hs('x_living2',5500);hs('door',3500);pg.wait_for_selector(END);go(pg,'home');pg.wait_for_timeout(900)
         if day==1:
             pg.wait_for_timeout(300);pg.keyboard.press('Escape');hs('x_living2',5500) if pg.query_selector('.hs[data-h=x_living2]') else None;hs('x_bed2',4500);hs('x_bath',4000);hs('mirror',1200);sh('mirror');pg.click('#panel [data-x]');hs('x_bed1',2600);hs('phone',1500);sh('phone');pg.click('#panel [data-ck]');sh('clockapp');pg.click('#panel [data-hm]');pg.click('#panel [data-td]');sh('todo');pg.click('#panel [data-hm]');pg.click('#panel [data-ms]');sh('list');pg.click('#panel [data-c="friend"]');sh('thread');pg.click('#panel [data-r="0"]');pg.wait_for_timeout(300);sh('typing');pg.wait_for_timeout(1300);pg.click('#panel [data-bk]');pg.click('#panel [data-c="shul"]');pg.click('#panel [data-r="0"]');pg.wait_for_timeout(300);sh('chat');pg.click('#panel [data-bk]');pg.click('#panel [data-x]');hs('x_living',4500);hs('door',3500)
         if day==2 and not messy:hs('x_living2',5500);hs('door',3500)
-        pg.wait_for_selector('#panel .rooms [data-vs]');sh(f'd{day}door');print(pg.inner_text('#panel'));pg.click('#panel [data-a]');pg.wait_for_timeout(400)
+        pg.wait_for_selector(END);pg.wait_for_timeout(500);sh(f'd{day}door');print(pg.inner_text('#cap'));pg.click(END);pg.wait_for_timeout(400)
         pg.wait_for_selector('#panel [data-g]',timeout=25000);pg.wait_for_timeout(400);sh(f'd{day}review');print(pg.inner_text('#panel'))
     pg.wait_for_timeout(200)
     if flip:pg.evaluate(f"localStorage.setItem('dawn_cup_{who}','{str(cup).lower()}')")

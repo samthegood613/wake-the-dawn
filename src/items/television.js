@@ -25,14 +25,14 @@ async function tapPuppet(k,x,c,s,gone){const wide=q=>{const[w,h]=META[PUPPET[q][
 async function estherShow(gone){let q;theatre();
  $('#cord').innerHTML=`<g class="crd1"><path d="M756 470V716" stroke="#d9a441" stroke-width="7"/><path d="M742 716h28l8 60h-44z" fill="#d9a441" stroke="#5a3a24" stroke-width="3"/></g>`+TP('cord',690,600,140,200,'The curtain cord');
  cast([['est',300],['throne',600,1]]);await pickOne('“Esther Goes to the King.”','Pull the cord.',[]);if(gone())return;$('#cord').innerHTML='';curtain(true);await wait(1100);if(gone())return;
- await tapPuppet('est',300,'The king is looking for a new queen.','Tap Esther.',gone);if(gone())return;cast([['queen',300],['throne',600,1]]);wobble('queen');A.good(4);
+ await tapPuppet('est',300,'The king is looking for a new queen.','Whom does he choose?',gone);if(gone())return;cast([['queen',300],['throne',600,1]]);wobble('queen');A.good(4);
  await okay('He chooses Esther. She doesn’t tell anyone that she’s Jewish.');if(gone())return;
- cast([['haman',310],['mord',590,1]]);await tapPuppet('mord',590,'The king orders everyone at the gate to bow to Haman.','Tap Mordechai.',gone);if(gone())return;wobble('haman','cross');
+ cast([['haman',310],['mord',590,1]]);await tapPuppet('mord',590,'The king orders everyone at the gate to bow to Haman.','Who won’t bow?',gone);if(gone())return;wobble('haman','cross');
  await okay('Mordechai won’t bow. Haman is so angry that he plans to destroy all the Jews.');if(gone())return;
  cast([['queen',300],['mord',590,1]]);wobble('mord');q=await pickOne('Mordechai sends word to Esther: “Who knows? Perhaps you became queen for a time like this.”','What should she do?',shuffle([['go','Go to the king'],['wait','Wait until he calls her']]));if(gone())return;
  wobble('queen');await okay(q==='go'?'It’s dangerous. Nobody may go in without being called, unless the king holds out his sceptre.':'He hasn’t called her for thirty days, and nobody may go in without being called. But the Jews can’t wait.');if(gone())return;
  await okay('Esther answers: “Gather all the Jews, and fast for me for three days. Then I’ll go to the king.”');if(gone())return;
- $('#shul #card').innerHTML=card(1);cast([['queen',215],['king',620,1]]);move('king',760);await tapPuppet('king',760,'On the third day she stands in the courtyard. Will he hold out his sceptre?','Tap the king.',gone);if(gone())return;
+ $('#shul #card').innerHTML=card(1);cast([['queen',215],['king',620,1]]);move('king',760);await tapPuppet('king',760,'On the third day she stands in the courtyard. Will he hold out his sceptre?','It’s in his hand.',gone);if(gone())return;
  move('king',590);await wait(700);if(gone())return;move('queen',335);A.good(5);await okay('He does, and Esther touches the tip of it.');if(gone())return;
  $('#shul #card').innerHTML=card();cast([['queen',250],['haman',450],['king',655,1]]);await tapPuppet('haman',450,'At her second dinner, the king asks, “Who has done this?”','Whom does Esther point to?',gone);if(gone())return;
  wobble('haman','cross');await wait(500);if(gone())return;move('haman',450,420);A.noise(300,.3,.2);await okay('“This wicked Haman!”');if(gone())return;
@@ -43,13 +43,13 @@ async function estherShow(gone){let q;theatre();
 async function basketShow(gone){let q;theatre();const cord=async t=>{$('#cord').innerHTML=`<g class="crd1"><path d="M756 470V716" stroke="#d9a441" stroke-width="7"/><path d="M742 716h28l8 60h-44z" fill="#d9a441" stroke="#5a3a24" stroke-width="3"/></g>`+TP('cord',690,600,140,200,'The curtain cord');await pickOne(t,'Pull the cord.',[]);if(gone())return;$('#cord').innerHTML='';curtain(true);await wait(1100)};
  cast([['phar',300]]);await cord('“A Basket in the Reeds.”');if(gone())return;
  await tapPuppet('phar',300,'Pharaoh, the king of Egypt, makes the children of Israel his slaves.','Tap Pharaoh.',gone);if(gone())return;move('phar',-260);await wait(700);if(gone())return;
- cast([['mir',250],['bas',590]]);await tapPuppet('bas',590,'One mother hides her baby boy in a basket by the river. His sister Miriam watches.','Tap the basket.',gone);if(gone())return;
+ cast([['mir',250],['bas',590]]);await tapPuppet('bas',590,'One mother hides her baby boy in a basket by the river. His sister Miriam watches.','Where is the baby?',gone);if(gone())return;
  q=await pickOne('Pharaoh’s daughter has found him!','If I were Miriam, what would I do?',shuffle([['stay','Stay hidden and watch'],['help','Go and speak to her']]));if(gone())return;
  if(q==='stay'){wobble('mir');await okay('I’d want to be sure that he’s safe.');if(gone())return}move('mir',380);A.good(4);await okay('Miriam steps out. “Shall I find someone to feed him?” And she fetches his own mother.');if(gone())return;
- cast([['mosh',300],['phar',600,1]]);await tapPuppet('mosh',300,'Pharaoh’s daughter names the baby Moshe. He grows up, and Hashem sends him to Pharaoh.','Tap Moshe.',gone);if(gone())return;await okay('“Let My people go!”');if(gone())return;wobble('phar','cross');await wait(500);if(gone())return;await okay('Pharaoh says no.');if(gone())return;
- cast([['frog',210],['phar',640,1]]);await tapPuppet('frog',210,'So Hashem sends plagues on Egypt. One of them hops.','Tap the frog.',gone);if(gone())return;
+ cast([['mosh',300],['phar',600,1]]);await tapPuppet('mosh',300,'Pharaoh’s daughter names the baby Moshe. He grows up, and Hashem sends him to Pharaoh.','Who is speaking for Hashem?',gone);if(gone())return;await okay('“Let My people go!”');if(gone())return;wobble('phar','cross');await wait(500);if(gone())return;await okay('Pharaoh says no.');if(gone())return;
+ cast([['frog',210],['phar',640,1]]);await tapPuppet('frog',210,'So Hashem sends plagues on Egypt. One of them hops.','Which one?',gone);if(gone())return;
  for(const x of[300,390,480,430]){move('frog',x,-90);A.tone(150+x/4,.09,.08,0,'triangle');await wait(260);if(gone())return;move('frog',x);await wait(260);if(gone())return}await okay('There are frogs in the houses, and even in Pharaoh’s bed.');if(gone())return;
- cast([['mosh',300],['dough',610]]);await tapPuppet('dough',610,'At last he tells them to go. They leave so fast that their dough has no time to rise.','Tap the dough.',gone);if(gone())return;move('dough',1080);await wait(350);if(gone())return;move('mosh',1080);A.good(5);await okay('They bake it on the way, and it’s matzah.');if(gone())return;
+ cast([['mosh',300],['dough',610]]);await tapPuppet('dough',610,'At last he tells them to go. They leave so fast that their dough has no time to rise.','What do they take with them?',gone);if(gone())return;move('dough',1080);await wait(350);if(gone())return;move('mosh',1080);A.good(5);await okay('They bake it on the way, and it’s matzah.');if(gone())return;
  curtain(false);await wait(900);if(gone())return;await okay('Tonight I’ll search for chametz.','','Switch it off');if(gone())return;A.tick();S.tv=1}
 /* which shows I've already answered yes or no to since the game was opened. Practice and the story, and each person, are kept apart */
 const seenShow=new Set(),showKey=n=>`${LS.pr?'p':'s'}_${S.who}_${n}`;
