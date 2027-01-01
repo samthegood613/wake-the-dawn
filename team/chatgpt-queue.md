@@ -106,3 +106,13 @@ These two chapters are in the game with drawn pictures. No brands, no crosses an
 - h. The cottage kitchen, 900 by 1000, straight on: a gas hob with an oven under it, a sink, a counter, two empty shelves, a closed cupboard, a window to the sea, the edge of a table along the bottom. Again with the hob lit and the oven glowing.
 - i. A plain metal saucepan; a china plate with a blue rim; a glass; a kettle standing and steaming, and tipped to pour; soap and a cloth; a box of matches with one lit; a roll of table covering; a big pot of boiling water, seen from the side.
 
+### 12. Meals and the seder
+- a. Two round challot for Rosh Hashanah, whole, and one cut; a small dish of honey with a wooden dipper; a plate of apple slices. On green.
+- b. The table at home laid for Yom Tov at night, 900 by 1350, from my own seat: white cloth, candles lit, empty space in the middle for the food.
+- c. In the sukkah at night from my own seat, 900 by 1350: Ezra sitting across the table, hands resting on it, not waving. The same with Noa. Empty space on the table for the food.
+- d. The seder table from my own seat, 900 by 1350, with Ezra, his parents and his sister round it, and the middle of the table clear. Once with Noa beside them.
+- e. Ezra's front door from inside at night, shut, and open.
+- f. The ketubah table, 900 by 1350: the chazan, Ezra in his suit, Rachel's brother and Dad standing behind it, a pen on the table. Dad's face as he is in `wedding-parents`.
+- g. The yichud room: a small table with fish balls, sushi, little pies and two glasses of juice, two chairs. Nobody in it.
+- h. Sheva brachot at home: ten men and some women round a long table, Daniel and Rachel at the head, one empty place. Rachel's hair covered.
+
