@@ -51,7 +51,7 @@ function theTwins(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==
   learn=async()=>{A.page();await pages7('#7c6bb0',[{b:'Peninei Halacha, Berakhot 17:3',h:'Good news, and its bracha',t:'<p><b>Good news that is mine alone:</b> Shehecheyanu.</p><p><b>Good news that we share:</b> Hatov Vehametiv, “who is good and does good”. It’s good to me, and to somebody else as well.</p><p>One of us says it, and the other answers Amen.</p>'},
    {b:'Peninei Halacha, Berakhot 17:13',h:'A new baby',t:'<p><b>A boy:</b> his parents say Hatov Vehametiv.</p><p><b>A girl:</b> they say Shehecheyanu when they first see her.</p>'},
    {b:'A note in my siddur',h:'What our Rabbi told us',t:'<p>We asked our Rabbi about twins, a boy and a girl.</p><p>“One of each, so Hatov for the pair.”</p>'}],'Close my siddur')};
- a=await pickUp('twins','I was in the middle of the twins’ first days.',a,2);/* 2: the names and Shabbat are new questions */if(gone())return;
+ a=await pickUp('twins','I was in the middle of the twins’ first days.',a,3);/* 3: the names that I write, and everything in the-twins-days.js, are new questions */if(gone())return;
  S.t=840;S.L=S.Ls=1;NO=0;
  await next(ward);if(gone())return;
  await tap7(K,'Our twins were born this morning, a boy and a girl.','While the nurses weigh them, I open my siddur.',['siddur'],{door:'The nurses will phone us when they’re ready.',phone:'The nurses will phone us when they’re ready.'});if(gone())return;await learn();if(gone())return;
@@ -68,6 +68,10 @@ function theTwins(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==
  ask=1;nursery();
  await until(K,c,s+' Now the bracha. Which one do we say?',[['sheh','Shehecheyanu'],['hatov','Hatov Vehametiv']],'hatov',{sheh:'For a girl born by herself, yes. Our Rabbi told us: “One of each, so Hatov for the pair.”'});if(gone())return;
  await says('hatov8','',nursery);if(gone())return;
+ /* what Rachel asked for on our first Shabbat (the-first-shabbat.js), if that was played. Sam, 1 January 2027: "when the twins are born we put in that her prayer was answered with extra bracha".
+    Said once, and plainly: other people who play this are still waiting. It's kept in the trail, so that carrying on from here never meets a different chapter */
+ const asked=await kept(async()=>{const q=LS.get('ask8_'+S.who,'');return q==='b'||q==='g'?q:''});if(gone())return;
+ if(asked){ask=1;nursery();await okay(`On our first Shabbat ${W?'I':'Rachel'} asked Hashem for a ${asked==='b'?'boy':'girl'}.`,`Hashem has given us a ${asked==='b'?'boy, and a girl':'girl, and a boy'} as well.`,'Go on');if(gone())return}
 
  /* ================= 3. a bigger car ================= */
  const street=(x='')=>box7(1190,898,street7()+x,[90,360,820,520],1);
@@ -94,5 +98,6 @@ function theTwins(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==
  ours();await tap7(K,c,'Everything fits.',['car'],{});if(gone())return;if(!rewinding())motor(2);
  S.t=690;await next(()=>street(car8(car,300,842,440,1)+stand7('m_stand',180,842,262)+stand7('w_stand',810,846,242)));if(gone())return;
  await okay('Tomorrow we fetch the twins in it.','','Go inside');if(gone())return;
+ if(!await twinsHome8(gone,next,wall,car)||gone())return;
  if(!await twinsNamed(gone,next,us)||gone())return;
  yearEnd('The twins, and a bigger car',['We said Hatov Vehametiv for the twins, one bracha for the pair.',`We said ${SAY[CAR8.b].n} for ${CARS8[car].n.replace('The','the')} too.`,`${GIRL8[1]} got her name in shul, and ${BOY8[1]} at his brit.`],'Meet the twins again',()=>openYear(S.who,'twins'))})()}
