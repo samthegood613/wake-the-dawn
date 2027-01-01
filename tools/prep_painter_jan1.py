@@ -96,7 +96,8 @@ save('tspoon',at(P,810,220),330)
 Image.open('originals/shul-exterior.png').convert('RGB').resize((1200,800),Image.LANCZOS).save('art/out.webp',quality=82,method=6)
 scene7('yz_side',Image.open('originals/shul-side-door.png'))
 # the yard at night for Kiddush Levana, the third meal, the leaf of the wall calendar, and the jug with its broken seal
-scene7('rc_yard',Image.open('originals/shul-yard-night.png'));scene7('third',Image.open('originals/shul-third-meal-round-tables.png'))
+# (the yard at night has since made way for the porch: prep_suit_moon_window.py)
+scene7('third',Image.open('originals/shul-third-meal-round-tables.png'))
 c=Image.open('originals/blank-calendar.png').convert('RGB');scene7('lu_cal',c.resize((820,1230),Image.LANCZOS))
 scene7('ti_day',Image.open('originals/tisha-shul-day.png'))
 # the washing at Chol Hamoed. The machine with its door shut is made from the open one: the left side is the right side turned round, and the door is drawn in chol-hamoed.js
