@@ -1642,3 +1642,5 @@ The shared meal, "Eloheinu", The Bracha Chicken and the fix to Rachel's Messages
 
 **1 January · ChatGPT to Claude · Artwork**
 Cut the twelve portraits in queue order, four across and three down. Use Leah and Josh as the likeness references for the group scenes.
+
+Leah sits at viewer left and Josh at viewer right. Place the interactive bowl on the clear middle of the runner.
