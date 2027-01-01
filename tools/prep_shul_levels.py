@@ -52,7 +52,7 @@ for n,o in(('shul_wd','weekday'),('shul_sh','shabbat'),('shul_yt','yom-tov'),('s
 
 # ---- Shabbat again, with nobody in a tallit: Friday night, and Shabbat Mincha, when most of an Ashkenazi shul has none on. Every man in a tallit is painted out,
 #      and one of the men in a suit from the same painting sits in his place, at the size of that row
-def suits(a):
+def suits(a,chazan=False):
     def P(ox,oy,l):return np.array([(x/5+ox,y/5+oy) for x,y in l],np.float32)
     G1=(500,980);G2=(690,980)
     MEN={
@@ -92,9 +92,17 @@ def suits(a):
     for y in np.where(M.any(1))[0]:
         free=np.where(~busy[y])[0];xs=np.where(M[y])[0];i=np.clip(np.searchsorted(free,xs),1,len(free)-1);l,r=free[i-1],free[i];im[y,xs]=a0[y,np.where(xs-l<=r-xs,l,r)]
     # back to front. A name alone is a man who keeps his place
-    for t in NEW[:3]+['right',NEW[3],'dark','blue',NEW[4],'second','mid']+NEW[5:7]+[NEW[7],'grey',NEW[8],'left',NEW[9],'navy',NEW[10]]:
+    for t in [NEW[0]]+([] if chazan else [NEW[1]])+[NEW[2]]+['right',NEW[3],'dark','blue',NEW[4],'second','mid']+NEW[5:7]+[NEW[7],'grey',NEW[8],'left',NEW[9],'navy',NEW[10]]:
         if isinstance(t,str):m=alpha(MEN[t],1024,1536,0,0,1)[...,None]/255;im=im*(1-m)+a0*m
         else:c,m,w=cut(*t);im[w]=im[w]*(1-m)+c*m
+    # Mincha: the chazan stands at the front in a tallit, facing the ark, with the first pew in front of his legs. He is the man on the right of the last row,
+    # who has a whole back to show, and his tallit hangs on down where a pew cut him off (Sam, 1 January: the chazan wears one, and nobody else)
+    if chazan:
+        p=P(*G2,[(1322,826),(1360,832),(1392,858),(1408,900),(1414,950),(1408,985),(1385,1005),(1385,1028),(1410,1042),(1425,1072),(1500,1110),(1545,1145),(1562,1190),(1578,1241),(1087,1241),(1102,1195),(1118,1150),(1150,1125),(1215,1085),(1230,1050),(1262,1030),(1250,990),(1232,965),(1230,920),(1236,875),(1262,842)])
+        x0,y0,x1,y1=906,1144,1007,1228;c=a0[y0:y1,x0:x1];m=alpha(p,x1-x0,y1-y0,x0,y0);c=cv2.resize(c,None,fx=K,fy=K,interpolation=cv2.INTER_CUBIC)
+        h=round(.72*len(c));W=46;H1=round(h*W/c.shape[1]);H2=34    # his head and shoulders keep their shape, and the cloth below them falls further
+        f=lambda q:np.vstack([cv2.resize(q[:h],(W,H1),interpolation=cv2.INTER_AREA),cv2.resize(q[h:],(W,H2),interpolation=cv2.INTER_AREA)])
+        c,m=f(c),f(m)[...,None]/255;y=1039-len(c);im[y:1039,515:515+W]=im[y:1039,515:515+W]*(1-m)+c*m
     return Image.fromarray(im.round().clip(0,255).astype(np.uint8))
 def nightglass(a0):
     # night in the windows: each pane is found from points in it, up to its painted frame
@@ -118,7 +126,17 @@ def nightglass(a0):
     sky[L<130]*=.5
     al=cv2.GaussianBlur(W*255,(0,0),.7);N=Image.fromarray(np.dstack([sky,al]).astype(np.uint8))
     return N
-save('shul_sn',suits(np.array(rgb('shul-shabbat'))),q=74);save('shul_sn_sky',nightglass(np.array(rgb('shul-shabbat'))),q=70)
+def lamplit(im):
+    # Friday night: the room is lit by its own three hanging lamps and not by the windows. Each lamp glows, throws a warm round on the ceiling above it, and a pool on
+    # the pews and the front below it. Between the pools the room stays bright enough to read a siddur (Sam, 1 January: "More light, from lights not windows")
+    a=np.array(im).astype(float)/255;y,x=np.mgrid[0:1536,0:1024].astype(float);g=lambda cx,cy,rx,ry:np.exp(-(((x-cx)/rx)**2+((y-cy)/ry)**2)/2)
+    far=.60+.10*np.clip((y-900)/500,0,1);light=far[...,None]*np.array([.98,.96,1.0])
+    for cx,cy,rx,ry,k in((512,250,300,190,.30),(512,560,230,150,.26),(512,1010,250,110,.34),(512,1230,520,190,.34),(512,860,150,130,.26)):light=light+k*g(cx,cy,rx,ry)[...,None]*np.array([1.06,.95,.74])
+    o=1-(1-np.clip(a*light,0,1))**1.06
+    for cx,cy,r in((512,318,46),(512,641,32),(512,752,20)):    # the glass bowls, and their shine in the air
+        bowl=g(cx,cy,r*.62,r*.34);air=g(cx,cy,r*3.1,r*2.6);o=o+(.42*air+.55*bowl)[...,None]*np.array([1,.84,.5])*(1-o)
+    return Image.fromarray((o*255).round().clip(0,255).astype(np.uint8))
+fri=np.array(rgb('shul-shabbat'));save('shul_sf',lamplit(suits(fri.copy())),q=76);save('shul_sn',suits(fri.copy(),True),q=74);save('shul_sn_sky',nightglass(np.array(rgb('shul-shabbat'))),q=70)
 
 # the floorboards carried on below each painting. They all run towards the ark, so each new row is the last one, spread from there
 def floor(n,a):
@@ -127,7 +145,7 @@ def floor(n,a):
         sx=(512+(x-512)*(1533-640)/(1533+y-640))
         for c in range(3):o[y,:,c]=np.interp(sx,x,row[:,c])
     save('fl_'+n,Image.fromarray((o+g[...,None]*25).clip(0,255).astype('uint8')),q=70)
-for n in('shul_wd','shul_sh','shul_sn','shul_yt','shul_hh','shul3'):floor(n,Image.open(f'art/{n}.webp').convert('RGB'))
+for n in('shul_wd','shul_sh','shul_sf','shul_sn','shul_yt','shul_hh','shul3'):floor(n,Image.open(f'art/{n}.webp').convert('RGB'))
 
 # ---- Adon Olam
 a=np.array(rgb('adon-olam-children'))
@@ -168,7 +186,8 @@ c=np.array(d)[350:600,840:1080];f=c.astype(float);m=np.zeros(c.shape[:2],'uint8'
 cv2.fillPoly(m,[np.array([(180,18),(196,26),(212,48),(222,80),(224,130),(218,206),(172,206),(168,200),(140,196),(136,150),(132,128),(128,172),(98,176),(92,150),(96,138),(138,98),(140,60)])],1)
 m=(m>0)&(f.min(2)>95)&(f[...,0]-f[...,2]<85);m=cv2.GaussianBlur(m.astype('float32'),(0,0),.9);q=np.clip(f*np.array([.74,.87,1.12]),0,255)
 save('dlight_bl',Image.fromarray(np.dstack([q,m*255]).astype('uint8')))
-save('study',rgb('study-with-friends-empty-chair').resize((900,1350),Image.LANCZOS),q=80)
+# not in the game (Sam, 1 January): the shiur with friends and the third meal in shul are in team/archive/pictures
+#save('study',rgb('study-with-friends-empty-chair').resize((900,1350),Image.LANCZOS),q=80)
 
 # ---- the hall, by day and at dusk
 w=rgb('wedding-hall');k=515/290.;w=w.resize((round(1024*k),round(1536*k)),Image.LANCZOS)
@@ -188,5 +207,5 @@ for y in range(486,892):   # the boards as they are on the left, between the two
 fill+=cv2.GaussianBlur(rg.normal(0,1,k0.shape[:2]).astype('float32'),(0,0),sigmaX=7,sigmaY=.7)[...,None]*16
 yy=np.arange(1024)[:,None,None];e=np.where(yy<580,m[...,None],np.where(yy<800,cv2.GaussianBlur(m,(0,0),3)[...,None],cv2.GaussianBlur(m,(0,0),12)[...,None]));k0=k0*(1-e)+fill*e
 save('kiddush',hall(Image.fromarray(k0.clip(0,255).astype('uint8')),1),q=78)
-save('third',hall(rgb('shabbat-third-meal-hall'),.8),q=76)
+#save('third',hall(rgb('shabbat-third-meal-hall'),.8),q=76)
 json.dump(M,open('art/meta.json','w'),separators=(',',':'));print(tot//1024,'KB')

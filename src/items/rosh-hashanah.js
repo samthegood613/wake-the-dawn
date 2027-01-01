@@ -28,7 +28,8 @@ const threeSounds=()=>new Promise(f=>{const heard=new Set();cap('I’ll learn th
  on('[data-n]',()=>{A.tick();$('#panel').innerHTML='';f()})});
 const SHB=[B1,K1,['לִשְׁמֹעַ קוֹל שׁוֹפָר','lishmo’a kol shofar','to hear the sound of the shofar.']],SHH=[B1,['שֶׁהֶחֱיָנוּ וְקִיְּמָנוּ וְהִגִּיעָנוּ לַזְּמַן הַזֶּה','shehecheyanu vekiyemanu vehigi’anu lazman hazeh','who kept us alive, looked after us, and brought us to this time.']];
 const heardBracha=(h,ph)=>new Promise(f=>{cap(h,'');panel(`<div class="page" style="--c:#2c4a7c"><p class="he">${ph.map(q=>q[0]).join(' ')}</p><p class="tr">${ph.map(q=>q[2]).join(' ')}</p></div><div class="list" style="margin-top:10px"><button class="btn" data-n>Amen</button></div>`,0);document.body.className='pan sh';shulFit();on('[data-n]',()=>{A.good(2);$('#panel').innerHTML='';f()})});
-const standUp=()=>$$('#shul .bk').forEach(e=>e.setAttribute('class','bk'));
+/* everybody stands. In a painted shul they all sit, so the drawn crowd takes its place (crowd.js) */
+const standUp=()=>{const e=$('#shul #lvl');if(e){e.outerHTML=shulUp(S.who,F().out||'',e.dataset.was);shulFit&&shulFit()}$$('#shul .bk').forEach(e=>e.setAttribute('class','bk'))};
 function rosh(){const my=++run,gone=()=>my!==run;(async()=>{
  S.t=1020;S.L=S.Ls=.8;easel(1200,800,330,roomPic('living','')+'<g id="hush"/>');await threeSounds();if(gone())return;
  $('#fade').style.opacity=1;await wait(700);if(gone())return;await roshNight(gone);if(gone())return;

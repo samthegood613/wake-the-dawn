@@ -252,7 +252,7 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
     b.disabled=true;n++;busy6=0;$('#panel .und').innerHTML=n<6?`${DIR[n-1][1]}. Three times.<small>Which way next?</small>`:'All six.<small>Some go another way round. Customs differ.</small>';if(n===6){A.good(4);await wait(900);f('ok')}})});if(gone())return;
   put_(held({bunch:1,etrog:1}));
  }
- await next(()=>shulView(0,'yt'));if(gone())return;
+ await next(()=>shulStand('yt'));if(gone())return;
  await okay(have?'Then Hallel, sung in full every day of Sukkot. We wave again at “Hodu” and at “Ana Hashem hoshia na”.':'Then Hallel, sung in full every day of Sukkot. All the lulavim move together at “Hodu”.','',o.lent?'Give it back':'Sing');if(gone())return;
  if(o.lent){await okay('I give her set back. “Thank you,” I say.','','Go home');if(gone())return}
 

@@ -213,7 +213,7 @@ function shabbatF(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
   if(!o.door){await beltOn('My key isn’t on my Shabbat belt yet.','_n');if(gone())return}}
  /* kept for Shabbat day: what was left in a pocket, the belt, and whether the urn is on (dawn_shab_door_<who>, urn 1 or 0) */
  LS.set('shab_door_'+S.who,{left:o.pock,found:o.found||[],belt:o.door||o.shul==='shul'?1:0,urn:o.urn?1:0});
- if(o.shul==='shul'){await next(()=>{S.t=LIGHTF+25;shulView(1,'sn')});if(gone())return;
+ if(o.shul==='shul'){await next(()=>{S.t=LIGHTF+25;shulView(0,'sf')});if(gone())return;
   await okay('We sing six psalms, and then Lecha Dodi, to welcome Shabbat like a bride.','','Sing with them');if(gone())return}
  else{await next(()=>{S.t=LIGHTF+25;near('living','_n',CZ)});if(gone())return;
   await okay('I sing six psalms, and then Lecha Dodi, to welcome Shabbat like a bride.','','Sing it quietly');if(gone())return}

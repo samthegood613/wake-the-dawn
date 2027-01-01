@@ -33,7 +33,13 @@ def run(b,who,W,H):
         for i in range(6):pg.click('[data-up]')
         ok('no more today' in pan(),'an eighth: '+pan());sh(where);pg.click('[data-dn]')
     pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');pg.click('[data-y=simt]')
-    till('middle days');sh('shul');v('ok')
+    if who=='m':
+        # his tefillin: put on in the big window, left at home in the small one. Both are right
+        till('middle days');sh('tefillin');v('ok');till('Both are right');sh('tefillin_why')
+        if W>350:tap('tef')
+        else:v('leave')
+        till('Half the men');ok(('I have mine on' in cap()+pan())==(W>350),'his tefillin: '+cap())
+    till('whole of Hallel');ok(pg.query_selector('#shul [data-stand=hm]') is not None,'nobody stands for Hoshanot');sh('shul');v('ok')
     if who=='m':
         till('without a lulav');sh('asks');v('join');ok('Without a lulav' in cap(),'join: '+cap());v('stay');v('ok')
         v('cw');ok('anticlockwise' in cap(),'clockwise: '+cap());v('acw')

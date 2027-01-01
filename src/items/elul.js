@@ -45,7 +45,7 @@ function elulMonth(){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:
  /* a custom, not an obligation, and someone who didn't hear it needn't go looking (2:1) */
  q=await pickOne('What do I do while it’s blown?','Blowing it in Elul is a custom, and not an obligation.',[['stay','Stand still and listen'],['pack','Listen while I pack my bag'],['go','Slip out and go to work']]);if(gone())return;
  if(q==='go'){o.heard=0;A.door();await okay('I slip out. I don’t have to go looking for somebody to blow it for me.','','Walk on');if(gone())return}
- else{if(q==='stay')standUp();A.cloth();
+ else{standUp();A.cloth();
   put('rings',[0,1,2].map(i=>`<circle cx="512" cy="930" r="20" fill="none" stroke="#ffc75e" stroke-width="7" opacity="0"><animate attributeName="r" values="20;230" dur="2.1s" begin="${i*.7}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".85;0" dur="2.1s" begin="${i*.7}s" repeatCount="indefinite"/></circle>`).join(''));
   cap(q==='stay'?'I stand still.':'I listen, with one hand in my bag.','Four blasts, the Ashkenazi way.');
   for(const k of['tek','shev','ter','tek'])if(!await blow(k,gone,1))return;
