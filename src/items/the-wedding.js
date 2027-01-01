@@ -407,7 +407,8 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
    cam=shevaX;hall.up=q;hall.tap=[];hall.tags={};A.step();shevaHall(hall,1180,[0,1120,800,1010]);await okay(`${nm(q)} comes to us with the cup.`,'','Listen');if(gone())return;await shevaSay(nm(q),done.length);if(gone())return;done.push(q);s='';c=done.length===5?'And the last one before the wine?':'And the next one?'}}
  hall.up='rb';hall.kcup=0;hall.tap=[];hall.tags={};shevaHall(hall,1180,[0,1120,800,1010]);
  await okay('Now the Rabbi lifts the cup of bentshing again.','The seventh bracha is the one on the wine.','Listen');if(gone())return;await shevaSay('The Rabbi',6);if(gone())return;
- /* the groom drinks, and gives it to the bride: Mishpacha 5:3, of the cup under the chuppah */
+ /* the two cups are mixed, and then whoever led drinks (Sam, 1 January 2027: "Yes, mix them", "At the meal"). The groom drinks, and gives it to the bride: Mishpacha 5:3, of the cup under the chuppah */
+ await shevaMix(gone,hall);if(gone())return;shevaHall(hall,1180,[0,1120,800,1010]);await okay('The Rabbi drinks first.','','Go on');if(gone())return;
  hall.up='';hall.kcup=1443;shevaHall(hall,1370);await okay(W?'The cup comes to Daniel, and he drinks.':'The cup comes to me, and I drink.','','Go on');if(gone())return;
  hall.kcup=1297;shevaHall(hall,1370);await okay(W?'And then it comes to me.':'And then it comes to Rachel.','','L’chaim');if(gone())return;
  yearEnd('The wedding of Daniel and Rachel',[o.at==='hill'?'It began on the hill, at sunset.':'It began at Ezra’s gate.',W?`${FLW[o.fl][0]} on the chuppah, seven circles, and a ring on my forefinger.`:`A plain ${o.metal==='silver'?'silver':'gold'} ring, seven circles, and one broken glass.`,'We remembered Yerushalayim, and then everyone danced.'],'The wedding again',()=>wedding(1))})()}
