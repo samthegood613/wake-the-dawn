@@ -8,16 +8,26 @@
      bg:'#e9d9bd',              the colour around the picture
      back:()=>svg,              what is behind (also what has already been put down)
      things:()=>[{k:'fish',x,y,w,h,art:svg,name:'The fish',tap:ui=>…}],   art is drawn where it stands. tap: what happens if I tap it
-     places:k=>({table:[x,y,w,h,'The table']}),   where thing k can go
+     places:k=>({table:[x,y,w,h,'The table']}),   where thing k can go. A 1 after the name: the place lies over the things, when a thing is a place too
      drop:(k,place,ui)=>…,      I put a thing in a place. Return true if it stays there
      front:()=>svg,             optional: in front of everything
      say:'…',sub:'…',           the first words, if any
+     over:(k,held)=>'table',    optional: a tap on thing k while I hold something else means I put it in this place
      bar:()=>['The table is laid',ui=>…]   optional: a button for when I think I'm done
    });
    ui.say(words,source,wrong)  ui.draw()  ui.done(value)  ui.wait(ms)  ui.busy
    A thing with no tap: one tap picks it up, and a tap on a place puts it down. If there is only one place, one tap takes it there. It can always be dragged.
    byHand() is remembered as one answer (where-i-stopped.js), so draw the result again from the value it gives back, and keep that value a short string.
    In the tests: taps.py T.tap('fish'), then T.tap('table'). */
+/* A tap that comes just after a drag. The browser takes the end of a quick drag for a fling, and the next tap only stops the fling: my finger goes down and up on the
+   thing, but no click is ever sent. In tests/play_taps.py about four taps in ten were lost that way, up to half a second after a drag. So, for every chapter: if a finger
+   goes down and up in one place on something that can be tapped, and no click has followed, the click is made here. If the browser's own comes after all, it is dropped */
+{let D=null,late=0,drop=null;const at=v=>v.target.closest&&v.target.closest('button,a,[role=button],.tp');
+ addEventListener('pointerdown',v=>{drop=null;D=v.isPrimary&&v.pointerType==='touch'&&at(v)?{e:v.target,x:v.clientX,y:v.clientY,t:Date.now()}:null},true);
+ addEventListener('pointercancel',()=>D=null,true);
+ addEventListener('pointerup',v=>{const d=D;D=null;if(!d||Math.hypot(v.clientX-d.x,v.clientY-d.y)>10||Date.now()-d.t>700)return;clearTimeout(late);
+  late=setTimeout(()=>{late=0;if(!d.e.isConnected)return;drop=d;d.e.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window,clientX:d.x,clientY:d.y}))},90)},true);
+ addEventListener('click',v=>{if(!v.isTrusted)return;clearTimeout(late);late=0;if(drop&&v.detail&&Math.hypot(v.clientX-drop.x,v.clientY-drop.y)<12){drop=null;v.stopPropagation();v.preventDefault()}},true)}
 function byHand(o){return kept(()=>new Promise(res=>{const my=run,W=o.W||800,H=o.H||600;let up=null,end=false,top=0,low=0;
  const list=()=>(o.things?o.things():[]).filter(Boolean),spots=k=>o.places?o.places(k):{},
   ui={busy:0,say:(c,s='',no)=>{if(end||my!==run)return;if(no){A.no();wrongCap()}cap(c,s);requestAnimationFrame(()=>my===run&&!end&&shulFit&&shulFit())},
@@ -25,10 +35,10 @@ function byHand(o){return kept(()=>new Promise(res=>{const my=run,W=o.W||800,H=o
   dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="${Math.max(7,W/90)}" fill="#fff" stroke="#ffffff66" stroke-width="${Math.max(6,W/100)}" pointer-events="none"/>`,
   hit=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#0000"/>`,
   put=(k,p)=>{up=null;const ok=o.drop&&o.drop(k,p,ui);if(ok)A.tick();if(!end)draw();return ok},
-  tap=q=>{if(ui.busy||end)return;if(q.tap){up=null;q.tap(ui);return}const S0=Object.keys(spots(q.k));if(S0.length===1)return put(q.k,S0[0]);up=up===q.k?null:q.k;A.tick();draw()};
- function draw(){const T=list(),P=up?spots(up):{},was=$('#shul svg')&&$('#shul').dataset.hands===String(my)?$('#shul svg').style.cssText:'';
-  easel(W,H,W/2,(o.bg?`<rect x="${-3*W}" y="${-3*H}" width="${7*W}" height="${7*H}" fill="${o.bg}"/>`:'')+(o.back?o.back():'')+Object.entries(P).map(([k,[x,y,w,h,n]])=>up?`<g class="tp" data-g="${k}" tabindex="0" role="button" aria-label="${n}">${hit(x,y,w,h)}${dot(x+w/2,y+h/2)}</g>`:'').join('')
-   +T.map(q=>`<g class="tp hnd${up===q.k?' up':''}" data-g="${q.k}" tabindex="0" role="button" aria-label="${q.name}"${up===q.k?' aria-pressed="true"':''}>${q.art||''}${hit(q.x,q.y,q.w,q.h)}${q.dot===0||up?'':dot(q.x+q.w/2,q.y+q.h/2)}</g>`).join('')+(o.front?o.front():''));
+  tap=q=>{if(ui.busy||end)return;if(up&&up!==q.k&&o.over){const p=o.over(q.k,up);if(p&&spots(up)[p])return put(up,p)}if(q.tap){up=null;q.tap(ui);return}const S0=Object.keys(spots(q.k));if(S0.length===1)return put(q.k,S0[0]);up=up===q.k?null:q.k;A.tick();draw()};
+ function draw(){const T=list(),P=up?spots(up):{},spot=v=>Object.entries(P).filter(([,z])=>!!z[5]==!!v).map(([k,[x,y,w,h,n]])=>`<g class="tp" data-g="${k}" tabindex="0" role="button" aria-label="${n}">${hit(x,y,w,h)}${dot(x+w/2,y+h/2)}</g>`).join(''),was=$('#shul svg')&&$('#shul').dataset.hands===String(my)?$('#shul svg').style.cssText:'';
+  easel(W,H,W/2,(o.bg?`<rect x="${-3*W}" y="${-3*H}" width="${7*W}" height="${7*H}" fill="${o.bg}"/>`:'')+(o.back?o.back():'')+spot(0)
+   +T.map(q=>`<g class="tp hnd${up===q.k?' up':''}" data-g="${q.k}" tabindex="0" role="button" aria-label="${q.name}"${up===q.k?' aria-pressed="true"':''}>${q.art||''}${hit(q.x,q.y,q.w,q.h)}${q.dot===0||up?'':dot(q.x+q.w/2,q.y+q.h/2)}</g>`).join('')+spot(1)+(o.front?o.front():''));
   $('#shul').dataset.hands=my;const sv=$('#shul svg'),[bx,by,bw,bh]=o.box||[0,0,W,H];if(was)sv.style.cssText=was;
   const b=o.bar&&o.bar(),pn=$('#panel');if(b){pn.innerHTML=`<button class="btn" data-hb>${b[0]}</button>`;on('[data-hb]',()=>{if(!ui.busy){A.tick();b[1](ui)}})}else pn.innerHTML='';pn.classList.remove('no','tall');document.body.className='pan sh';
   /* the picture doesn't jump when the words above it change */

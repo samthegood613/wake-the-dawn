@@ -117,10 +117,10 @@ const walkFig=(k,x,y,H)=>{const[w,h]=META[k];return`<ellipse cx="${x}" cy="${y-3
  /* what's in my hand, at the end of my arm */
  walkHeld=(k,x,y,H)=>`<g transform="translate(${x+H*.15} ${y-H*.4}) scale(${H/430*.5})">${lostArt(k).replace(/<ellipse[^>]*\/>/,'')}</g>`,
  /* the street outside. lying: {toy:[x,y]}; held: what I've picked up */
- walkStreet=(lying={},held='',late=0)=>{easel(1190,898,595,`<image href="${IMG.street}" width="1190" height="898"/>`+(late?walkDusk(1190,898):'')+walkFig(S.who+'_stand',468,862,410)+(held?walkHeld(held,468,862,410):'')
-  +Object.entries(lying).map(([k,[x,y]])=>lostLying(k,x,y,.64)+TP(k,x-66,y-76,132,140,L_THINGS[k].n).replace(/<circle[^>]*>/,'')).join(''));Z=[600,690,640];shulFit()},
+ walkStreet=(lying={},held='',late=0)=>{easel(1190,898,595,`<image href="${IMG.street}" width="1190" height="898"/>`+(late?walkDusk(1190,898):'')+walkFig(S.who+'_stand',468,862,tallAt('street',S.who+'_stand',468,862,1))+(held?walkHeld(held,468,862,tallAt('street',S.who+'_stand',468,862,1)):'')
+  +Object.entries(lying).map(([k,[x,y]])=>lostLying(k,x,y,.5)+TP(k,x-66,y-76,132,140,L_THINGS[k].n).replace(/<circle[^>]*>/,'')).join(''));Z=[600,690,640];shulFit()},
  /* outside the shul, where the Rabbi is standing */
- walkShul=held=>{easel(1200,800,600,`<image href="${IMG.out}" width="1200" height="800"/>`+walkFig('rb_show',690,770,400)+TP('rab',600,370,180,400,'The Rabbi').replace(/<circle[^>]*>/,'')+walkFig(S.who+'_stand',500,778,385)+(held?walkHeld(held,500,778,385):''));Z=[595,560,480];shulFit()},
+ walkShul=held=>{easel(1200,800,600,`<image href="${IMG.out}" width="1200" height="800"/>`+walkFig('rb_show',690,770,tallAt('out','rb_show',690,770,1))+TP('rab',620,480,140,290,'The Rabbi').replace(/<circle[^>]*>/,'')+walkFig(S.who+'_stand',540,778,tallAt('out',S.who+'_stand',540,778,1))+(held?walkHeld(held,540,778,tallAt('out',S.who+'_stand',540,778,1)):''));Z=[615,620,400];shulFit()},
  walkNext=async f=>{$('#panel').innerHTML='';cap('');$('#fade').style.opacity=1;await wait(450);f();$('#fade').style.opacity=0};
 function walkEnd(who,day,h,t){A.good(4);cap('');panel(`<h2>${h}</h2>${t.map(q=>`<p>${q}</p>`).join('')}<div class="list"><button class="btn" data-a>${day==='shab'?'A walk on Yom Tov':'A walk on Shabbat'}</button><button class="btn alt" data-b>Back to the start</button></div>`,0);document.body.className='pan sh';on('[data-a]',()=>lostWalk(who,day==='shab'?'yt':'shab'));on('[data-b]',title)}
 const walkAsk=(...q)=>until('lost',...q);

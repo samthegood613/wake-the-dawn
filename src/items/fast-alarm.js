@@ -15,7 +15,8 @@ const fa_hm=t=>String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0'),
 
 function fastPerson(k,x,y,H){const[w,h]=META[k];return`<ellipse cx="${x}" cy="${y}" rx="${H*.17}" ry="${H*.024}" fill="#0a0f2a55"/>${pic(k,x-H*w/h/2,y-H,H*w/h,H)}`}
 /* a room that fills the screen, keeping a part of itself (w wide, h high, around cx,cy) between the words and the buttons */
-function fastRoom(k,n,x,cx,cy=520,w=640,h=520){easel(ROOMS[k][1],800,cx,roomPic(k,n)+(x||''));const base=shulFit;shulFit=()=>{const c=$('#cap').getBoundingClientRect(),p=$('#panel').innerHTML?$('#panel').getBoundingClientRect():null,t=c.height?c.bottom+6:62,b=p&&p.height?p.top-6:vh-90;Z=[cx,cy,Math.max(h,(b-t)*w/vw)];base()};Z=[cx,cy,h];shulFit();$('#clk').textContent=clock()}
+/* head: how high up my head is, if somebody stands there. It stays below the words */
+function fastRoom(k,n,x,cx,cy=520,w=640,h=520,head){easel(ROOMS[k][1],800,cx,roomPic(k,n)+(x||''));const base=shulFit;shulFit=()=>{const c=$('#cap').getBoundingClientRect(),p=$('#panel').innerHTML?$('#panel').getBoundingClientRect():null,t=c.height?c.bottom+6:62,b=p&&p.height?p.top-6:vh-90;Z=[cx,cy,Math.max(h,(b-t)*w/vw)];base();if(head){const e=$('#shul svg').style,z=parseFloat(e.height)/800;e.top=Math.max(parseFloat(e.top),t-head*z)+'px'}};Z=[cx,cy,h];shulFit();$('#clk').textContent=clock()}
 /* fade out, move the clock on, draw the next place, fade in */
 async function fastNext(gone,t,fn){const pause=ms=>wait(rewinding()?0:ms);$('#panel').innerHTML='';cap('');$('#fade').style.opacity=1;await pause(600);if(gone())return;S.t=t;fn();$('#clk').textContent=clock();$('#fade').style.opacity=0;await pause(250)}
 
@@ -27,8 +28,8 @@ async function fastNight(o){const{gone,key,from,usual}=o,r={};let q;
   byBed=(k,x,art,cy,hand)=>`<g${hand?` class="twh" data-thing="${k}" tabindex="0" role="button" aria-label="${k==='glass'?'The glass of water':'The rusk'}"`:''}><g transform="translate(${x} 660) scale(.66)">${art}</g>${hand?`<rect x="${x-(k==='glass'?28:55)}" y="590" width="${k==='glass'?56:110}" height="80" fill="#0000"/>${tw_dot(x,cy)}`:''}</g>`,
   things=(x,hand)=>byBed('glass',x-33,fa_glass(0,0,'#7fc1e8'),626,hand)+byBed('rusk',x+30,fa_rusk(0,-24),640,hand),
   bedside=(set,x='',hand)=>fastRoom('bed','_n',(set?bedTable()+(hand?fa_trayS()+things(290,1):things(530)):'')+x,440,540,500,500),
-  me=()=>fastPerson(S.who+'_stand',330,760,400);
- await fastNext(gone,1290,()=>bedside(0,me()));if(gone())return r;
+  me=()=>whoAt('bed',S.who+'_stand',330,760);
+ await fastNext(gone,1290,()=>fastRoom('bed','_n',me(),440,430,500,720,760-tallAt('bed',S.who+'_stand',330,760)-16));if(gone())return r;
  await okay(...(o.intro||[`It’s the night before ${o.name}. Tomorrow is a fast.`,'']),'Get ready for bed');if(gone())return r;
  if(o.first){await o.first();if(gone())return r}
  /* the alarm: earlier or later by a quarter of an hour, and then I set it. At daybreak or after is too late, and I set it again */
@@ -52,6 +53,6 @@ async function fastNight(o){const{gone,key,from,usual}=o,r={};let q;
  if(r.stip){await fastNext(gone,r.al,()=>bedside(1));if(gone())return r;A.buzz();
   await until(key,`My alarm wakes me at ${fa_hm(r.al)}, while it’s still dark. I’m thirsty and hungry. What may I have?`,'',[['both','Water and a rusk'],['water','Only water'],['none','Nothing at all']],'both',{water:'I made up my mind last night that I might eat, so the rusk is allowed too, until daybreak.',none:'It isn’t daybreak yet, and I decided last night that I may.'});if(gone())return r;
   A.glug();await okay(`I drink my water and eat the rusk before ${fa_hm(from)}, and lie down again.`,'','Morning')}
- else{await fastNext(gone,usual,()=>fastRoom('bed','',me(),440,540,500,500));if(gone())return r;
+ else{await fastNext(gone,usual,()=>fastRoom('bed','',me(),440,430,500,720,760-tallAt('bed',S.who+'_stand',330,760)-16));if(gone())return r;
   await okay(`It’s ${fa_hm(usual)}. The fast began at ${fa_hm(from)}, while I was asleep, so I don’t eat or drink now.`,'To eat before it, I had to decide last night. Without that, if I woke thirsty in the dark, I could still drink.','Get up')}
  return r}

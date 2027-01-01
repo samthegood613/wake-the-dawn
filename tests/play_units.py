@@ -6,7 +6,7 @@ import sys,os,shutil
 from playwright.sync_api import sync_playwright
 from taps import make
 WAYS=[('what',dict(steal='not',matz='do',shm='do'),['steal','matz','shm']),('whom',dict(steal='ppl',matz='hash'),['steal','matz']),('when',dict(steal='all',matz='set',shm='set'),['matz','steal','shm']),
-      ('where',dict(steal='every',matz='every',shm='land'),['shm','matz','steal']),('why',dict(steal='mish',matz='eid'),['steal','matz'])]
+      ('where',dict(steal='every',matz='every',shm='land'),['shm','matz','steal']),('why',dict(steal='mish',matz='eid',shm='eid'),['steal','matz','shm'])]
 def run(p,who,W,H):
     b=p.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'));pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=1);pg.set_default_timeout(20000);E=[];n=[0]
     pg.on('pageerror',lambda e:E.append(str(e)[:300]));pg.route('**/fonts.*/**',lambda r:r.abort());m=who=='m'
@@ -38,33 +38,44 @@ def run(p,who,W,H):
     # ---- A day at work: the meeting
     pg.locator('[data-u=u_work]').scroll_into_view_if_needed();pg.click('[data-u=u_work]');pg.wait_for_selector('#panel [data-r]');pg.click('#panel [data-r="0"]');pg.wait_for_selector('#panel [data-wk]');pg.click('#panel [data-wk]')
     pg.wait_for_selector('#shul .tp[aria-label="Work"]',state='attached',timeout=30000);pg.wait_for_timeout(600);pg.locator('#shul .tp[aria-label="Work"]').dispatch_event('click')
-    for q in('ok','ok','help','fact','ok'):v(q)
-    sh('meeting_end');v('ok')
+    pg.wait_for_selector('#shul .tp[data-g=board]',state='attached',timeout=60000);T.tap('board');T.tap('diary')
+    for k,s in(('shab','14p'),('erev','stock'),('yt1','my'),('yt2','24a'),('clients','13a'),('move','20a'),('stock','11a')):
+        if s=='my':s='23a'
+        T.tap(k);T.tap(s)
+    pg.click('#panel [data-hb]');T.tap('card')
+    if pg.query_selector('#shul .tp[data-g=board]:not(.hnd)'):T.tap('board')
+    T.tap('adam');v('fact');sh('meeting_end');T.tap('card');v('ok')
     # the lunch follows by itself, with no review in between
-    pg.wait_for_selector('#panel [data-lu=drink]',timeout=30000);pg.wait_for_timeout(400);between('work');sh('join_lunch')
+    pg.wait_for_selector('#shul .hnd[data-g=drink]',state='attached',timeout=30000);pg.wait_for_timeout(400);between('work');sh('join_lunch')
     u=ls('dawn_p_unit_'+who);ok(u and u['k']=='u_work' and u['i']==1 and u['l'][0][0]=='A meeting at work','kept: '+str(u));ok('u_work' not in (ls('dawn_played_'+who) or []),'ticked halfway')
     # leave halfway, and come back to the lunch
     leave();ok(tick('u_work')==0,'a tick for half a unit');pg.click('[data-u=u_work]');pg.wait_for_selector('#who [data-on]');x=pg.inner_text('#who');ok('A work lunch' in x and 'Start again' in x,'carry on: '+x);sh('carry_on');pg.click('#who [data-on]')
-    pg.wait_for_selector('#panel [data-lu=drink]',timeout=30000);pg.wait_for_timeout(300);pg.click('#panel [data-lu=drink]');pg.wait_for_selector('#panel [data-yes]');pg.click('#panel [data-yes]')
-    pg.wait_for_selector('#shul .tp[aria-label="Work"]',state='attached',timeout=30000);pg.wait_for_timeout(600);pg.locator('#shul .tp[aria-label="Work"]').dispatch_event('click');pg.wait_for_selector('#panel [data-v=ok]',timeout=60000)
-    v('ok');v('cola');v('ok');pg.wait_for_function("document.querySelector('#cap').innerText.includes('Only a drink')",timeout=60000);v('ok');v('ok');T.snack([('cola','Shehakol')],['Nefashot']);pg.wait_for_function("document.querySelector('#cap').innerText.trim()==''");v('ok')
+    pg.wait_for_selector('#shul .hnd[data-g=drink]',state='attached',timeout=30000);pg.wait_for_timeout(300);T.tap('drink');pg.click('#panel [data-hb]')
+    pg.wait_for_selector('#shul .tp[aria-label="Work"]',state='attached',timeout=30000);pg.wait_for_timeout(600);pg.locator('#shul .tp[aria-label="Work"]').dispatch_event('click');pg.wait_for_selector('#shul .hnd[data-g=cola]',state='attached',timeout=60000)
+    T.tap('cola');T.tap('tray') if pg.query_selector('#shul .tp[data-g=tray]:not(.hnd)') else None;pg.click('#panel [data-hb]')
+    pg.wait_for_function("document.querySelector('#cap').innerText.includes('Only a drink')",timeout=60000);v('k' if m else 'h');T.snack([('cola','Shehakol')],['Nefashot']);pg.wait_for_function("document.querySelector('#cap').innerText.trim()==''");v('ok')
     review('u_work','A day at work',['A meeting at work','A work lunch'],['only what they needed to know','only a cold drink'])
     # start again is offered too: a unit left at its second part can be begun from the first
     pg.evaluate("w=>localStorage.setItem('dawn_p_unit_'+w,JSON.stringify({k:'u_work',i:1,l:[['A meeting at work',['x']]]}))",who);pg.click('[data-u=u_work]');pg.wait_for_selector('#who [data-new]');pg.click('#who [data-new]');pg.wait_for_selector('#panel [data-r]');ok(ls('dawn_p_unit_'+who)['i']==0,'did not start again');leave()
     # ---- Learning with the Rabbi: the shiur
-    pg.locator('[data-u=u_learn]').scroll_into_view_if_needed();pg.click('[data-u=u_learn]');T.tap('tea');T.say('Shehakol');v('ok');v('ok')
-    for i in range(1,6):
-        if i<5:v(str(i))
-        v('ok')
-        if i==1:pg.wait_for_function("document.querySelector('#cap').innerText.includes('asks that too')");v('ok')
-    v('urn');v('ok');v('me');sh('shiur_end');v('ok')
+    pg.locator('[data-u=u_learn]').scroll_into_view_if_needed();pg.click('[data-u=u_learn]');T.tap('tea');T.say('Shehakol');v('ok')
+    def put(a,x,y):
+        q=f'#shul .tp[data-g="{a}"]';pg.wait_for_selector(q,state='attached');pg.wait_for_timeout(300);r=pg.evaluate("q=>{const r=document.querySelector(q).getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]}",q);t=pg.evaluate("([x,y])=>{const m=document.querySelector('#shul svg').getScreenCTM();return[m.a*x+m.e,m.d*y+m.f]}",[x,y])
+        pg.mouse.move(*r);pg.mouse.down();pg.mouse.move(r[0]+14,r[1]+4);pg.mouse.move(*t,steps=5);pg.mouse.up();pg.wait_for_timeout(260)
+    put('bk1',300,830)
+    for g in('m10','cold','hot','warm'):T.tap(g)
+    v('ok');put('bk2',400,830);put('loaf',450,1180);T.tap('stew');T.tap('ket');v('ok')
+    for g in('bk3','jug','far'):T.tap(g)
+    v('ok')
+    for g in('bk4','glass','glass'):T.tap(g)
+    v('ok');T.tap('bk5');put('jug',452,1080);T.tap('urn');T.tap('cand');v('ok');v('dis');sh('shiur_end');v('ok')
     # the second shiur follows
     pg.wait_for_function("document.querySelector('#cap').innerText.includes('so we group them')",timeout=30000);between('shiur');sh('join_kinds')
     u=ls('dawn_p_unit_'+who);ok(u and u['k']=='u_learn' and u['i']==1 and 'six books' in ' '.join(u['l'][0][1]),'kept: '+str(u))
     leave();ok(tick('u_learn')==0,'a tick for half a unit');pg.click('[data-u=u_learn]');pg.wait_for_selector('#who [data-on]');ok('What kind of mitzvah is it?' in pg.inner_text('#who'),'carry on: '+pg.inner_text('#who'));pg.click('#who [data-on]')
     pg.wait_for_function("document.querySelector('#cap').innerText.includes('so we group them')",timeout=30000);v('ok');pg.wait_for_selector('.k5t .k5c');v('ok')
     for w,r,mine in WAYS:
-        for j in range(2 if w=='why' else 1):v('ok')
+        for j in range(3 if w=='why' else 1):v('ok')
         v('ok')
         for c in mine:
             pg.wait_for_selector(f'.k5r.on .k5h.tp[data-w={w}]');pg.wait_for_timeout(200);pg.click(f'.k5r.on .k5h[data-g={r[c]}]');pg.wait_for_timeout(250)

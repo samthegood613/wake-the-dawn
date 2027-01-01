@@ -1,0 +1,120 @@
+# Sukkot: lines taken out on 1 January 2027
+
+The chapter was rebuilt so that I do it and don’t read it. These lines stood in the old one, in this order. Nothing of the halachah in them was overruled: each is now either something I do, or said in fewer words.
+
+
+## SUKKOT, part one: building the sukkah, choosing an etrog, the first night, and the lulav in shul
+- Under the washing line
+- Sukkot is five days after Yom Kippur. I’m going to build a sukkah in my back yard, and eat in it for the festival.
+- Look at the yard
+- Where shall I build it?
+- I tap a place in the yard.
+- Not under the tree. A sukkah has to be under the open sky, and here the branches would be over my head.
+- Not under the roof’s edge. A sukkah has to be under the open sky, and here the house is over it.
+- Try somewhere else
+- The wall next door shades this corner. That’s fine. It stands beside the sukkah, and nothing is over it.
+- A washing line overhead is fine. The sky is still open above me.
+- Open lawn, with nothing but sky above it. That’s good.
+- The boards for the walls are on one side, and a pile of branches for the roof on the other.
+- What do I put up first?
+- Walls first, then the sechach. The sechach is the roof of branches. I leave the pile where it is for now.
+- Two, and a bit of a third
+- Four, with a door
+- How many walls?
+- Two walls aren’t enough. I need at least two, and a little of a third.
+- What are the walls made of?
+- Each one stands at least about 80 cm high, and starts close to the ground.
+- A loose bedsheet
+- The wind takes the sheet, and it flaps about. A wall has to stand in a normal wind.
+- Canvas is light. How do I fasten it?
+- Tie it along the top
+- Tie it top and bottom
+- Up it goes, and the bottom swings out in the wind. Cloth has to be fastened well.
+- Go to the pile
+- The vine on the wall
+- An old wooden door
+- Not the plastic sheet. Plastic didn’t grow from the ground, and sechach has to.
+- Not the iron sheet. Metal never grew, and sechach has to have grown from the ground.
+- Not the vine. It’s still growing. Sechach has to be cut off from the ground.
+- Not the door. Somebody made it into a thing to use, and even an old one can’t be sechach.
+- Not the cardboard. It’s been made into something else, like paper, and it can’t be sechach.
+- What goes on the roof? I choose from what’s lying about.
+- There has to be something on top. What grew from the ground, and has been cut?
+- More sun than shade.
+- More shade than sun.
+- Hardly any light gets through.
+- One at a time. How much is enough?
+- Still more sun than shade. It isn’t a sukkah yet.
+- Leave it, and ask my Rabbi
+- Best is more shade than sun, with the stars showing.
+- Fruit on strings
+- Decorating the sukkah is a mitzvah too. What shall I hang?
+- I hang it all close under the roof, and step back to look.
+- I leave it plain.
+- Decorations hang within about 30 cm of the sechach.
+- It stands beside the neighbours’ wall. Shade from the side is fine.
+- Open lawn, open sky. Good.
+- Two walls and a little of a third is enough. Four with a door would be better still.
+- Three walls, good.
+- Four walls and a door. That’s the nicest way.
+- The wooden walls will stand up to the wind.
+- Canvas tied top and bottom. It won’t flap.
+- But that roof is very thick. If rain can’t get through, some say it isn’t valid. Take some off before tonight.
+- The roof is good and shady. Look up tonight, and see that a star or two shows.
+- The roof is right: more shade than sun, and you’ll still see the stars.
+- My sukkah. Does it look all right to you?
+- The Rabbi says it’s too thick.
+- It’s still very thick. A few more off.
+- That’s it. More shade than sun, and room for the rain. It’s a kosher sukkah.
+- At the Judaica shop, the etrogim are laid out on the counter. Noa has come to look with me.
+- At the Judaica shop, the etrogim are laid out on the counter. I need one for myself.
+- Women aren’t obliged to take the four species, and I’m not buying a set. I want to learn to choose.
+- With it come a lulav, hadassim and aravot.
+- Noa: “Pick them up. Which would you choose?”
+- “Pick them up. Take your time,” says the lady at the counter.
+- I tap an etrog to look at it closely.
+- “I’d choose this one”
+- We leave it on the counter for somebody else.
+- She wraps it up, and lays the lulav beside it.
+- Go out to the sukkah
+- The stars show through the roof.
+- Tonight Kiddush has two more brachot: Leishev basukkah, for sitting in the sukkah, and Shehecheyanu, for reaching this day. Which comes first?
+- Later in the week there’s no Kiddush. With bread in my hands, when will I say “leishev basukkah”?
+- Before Hamotzi
+- After Hamotzi, then eat
+- When we’ve finished
+- The food’s bracha comes first. Ashkenazim say Leishev when eating, after that bracha.
+- It goes with the eating. Ashkenazim say Leishev when eating, after the food’s bracha.
+- On the first night, how much bread do I have in the sukkah?
+- At least an olive’s size
+- “Help yourself.”
+- “Just one bite, then.”
+- “Leave that one. There are apples inside.”
+- Decorations aren’t eaten during the festival. It stays on its string.
+- Not even a bite. What’s hung to decorate isn’t eaten during the festival.
+- The first morning of Sukkot. All round me people are holding a lulav and an etrog.
+- The woman beside me holds out her set. “It’s yours,” she says, “on condition that you give it back to me.”
+- Women aren’t obliged. Ashkenazi women who take it say the bracha.
+- Women aren’t obliged to take it.
+- Stay for Hallel
+- The first morning of Sukkot. I’ve brought my etrog and lulav to shul. It’s the moment before Hallel.
+- The bound lulav, with its hadassim and aravot. Which hand takes it?
+- The bundle goes in my right hand, and the etrog in my left.
+- And which way round does it face?
+- Its spine towards me
+- Its spine away from me
+- I turn the spine of the lulav towards me.
+- The etrog is in my left hand. How do I hold it while I say the bracha?
+- The way it grew
+- Not yet. For the bracha it’s upside down, and I turn it over after.
+- I stand, with the etrog upside down.
+- It’s the first day, so Shehecheyanu comes too.
+- Say the bracha
+- Now I bring the two together.
+- Turn the etrog over
+- I face north. Now I wave, three times in each of six directions.
+- Then Hallel, sung in full every day of Sukkot. We wave again at “Hodu” and at “Ana Hashem hoshia na”.
+- Then Hallel, sung in full every day of Sukkot. All the lulavim move together at “Hodu”.
+- I give her set back. “Thank you,” I say.
+- In shul I borrowed a set, and gave it back.
+- In shul I waved my lulav.

@@ -60,7 +60,7 @@ function tf_fit(box,low=0){const sv=$('#shul svg'),[bx,by,bw,bh]=box,[,,W,H]=sv.
 /* ---- pulling a real strap. o.step(i) gives the next stretch: {p,w,name, draw:t=>svg, more:[{k,at,name}] places that are wrong}, or nothing when it's finished.
    The strap follows my finger. I can keep my finger down from one turn to the next, or lift it; a tap on the white dot does it too. o.under(i): what is already there.
    o.quick: once the first stretch is down, I pull down my arm and the rest follow. Resolves 'done', or the key of a wrong place when o.stop says so, or 'bar' */
-function strapGo(o){return new Promise(res=>{const my=run,f=TFP[o.pic];let i=0,t=0,q,from=null,moved=0,end=0,auto=0;
+function strapGo(o){return kept(()=>new Promise(res=>{const my=run,f=TFP[o.pic];let i=0,t=0,q,from=null,moved=0,end=0,auto=0;
  easel(f.W,f.H,f.W/2,tf_back(o.pic)+(o.back||'')+tf_g(f,'<g id="tf0"></g><g id="tf1"></g><g id="tf2"></g>')+`<rect class="hold" id="tfp" x="-1300" y="-700" width="3200" height="3200" fill="#0000" style="cursor:grab;touch-action:none"/>`);
  const pn=$('#panel'),sv=$('#shul svg'),pad=$('#shul #tfp'),over=()=>end||my!==run,fin=v=>{if(end)return;end=1;res(v)};
  pn.classList.remove('no','tall');pn.innerHTML=o.panel||(o.bar?`<button class="btn" data-hb>${o.bar}</button>`:'');on('[data-hb]',()=>{if(!over()){A.tick();fin('bar')}});
@@ -83,7 +83,7 @@ function strapGo(o){return new Promise(res=>{const my=run,f=TFP[o.pic];let i=0,t
  pad.onpointerup=pad.onpointercancel=v=>{if(!from||over())return;const tap=!moved&&v.type==='pointerup',p=pt(v);from=null;
   if(tap&&!auto){let b=null,d=26;$$('#shul #tf2 .tp').forEach(e=>{const c=e.querySelector('circle'),z=far(p,[+c.getAttribute('cx'),+c.getAttribute('cy')]);if(z<d){d=z;b=e.dataset.g}});if(b)hit(b)}
   else if(!auto&&t<1){t=0;live()}};
- next()})}
+ next()}))}
 
 /* ---- the book, with a picture for each step. The first time I go through it; after that it's at hand, and looking in it is no mistake, only not "by myself" ---- */
 const tf_arw=p=>`<path d="${tf_ln(p)}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="${tf_ln(p)}" fill="none" stroke="#c0392b" stroke-width="4" stroke-linecap="round"/>${(([a,b])=>{const r=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;return`<path transform="translate(${b}) rotate(${r})" d="M11 0L-4 -8L-4 8z" fill="#c0392b" stroke="#fff" stroke-width="1.6"/>`})(p.slice(-2))}`,
@@ -123,17 +123,19 @@ const tf_lieA=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="6" cy="-4
  tf_seat='<rect x="-1300" y="-900" width="3200" height="3200" fill="#b5834c"/><path d="M-1300 60H1900M-1300 300H1900M-1300 540H1900M-1300 -180H1900M-1300 780H1900" stroke="#94683a" stroke-width="5"/>',
  TFA=[75,120,425,810],TFH=[0,330,600,870],TFHD=[255,1090,330,520],TFVIEW=[75,250,470,960];
 
-/* Daniel, standing on the men's side */
-const inShul=(k,y,h)=>{const[w,H]=META[k];view('shul3',512,`<ellipse cx="792" cy="${y-6}" rx="${h*.17}" ry="${h*.024}" fill="#2a1830" opacity=".35"/>`+pic(k,792-h*w/H/2,y-h,h*w/H,h));lookAt(780,y-h*.62,h*.95)},
+/* Daniel, standing on the clear floor behind the last pew, as tall as the ruler says. tf_wear draws what he has on over his clothes, for a married man's tallit */
+let tf_wear=null;
+const inShul=(k,y=1504)=>{const[w,H]=META[k],h=tallAt('shul3','m_stand',650,y,1)*(k==='t_carry'?1.05:1);view('shul3',512,`<ellipse cx="650" cy="${y-6}" rx="${h*.17}" ry="${h*.024}" fill="#2a1830" opacity=".35"/>`+pic(k,650-h*w/H/2,y-h,h*w/H,h)+(tf_wear?tf_wear(650,y,h):''));lookAt(650,y-h*.5,h*1.12)},
  near=k=>{view(k,300,'');lookAt(300,480,900)};
 /* the picture makes room for the question's buttons */
 const tf_q=q=>{if(shulFit)shulFit();return q},tf_no=(c,s='')=>{A.no();helped('tef');wrongCap();cap(c,s)};
 
-async function tefillin(gone){const K=tf_k(),first=!K.shown,slips=new Set(),miss=k=>slips.add(k),tip=t=>first?t:'',book=(p,k)=>tf_reach(p,()=>{miss(k);helped('tef')});let q,V;
- inShul('m_stand'+(F().out||''),1430,760);
+/* o.first: whether the book comes first, when a chapter that can be picked up again has kept it. o.wear: see tf_wear */
+async function tefillin(gone,o={}){const K=tf_k(),first=o.first??!K.shown,slips=new Set(),miss=k=>slips.add(k),tip=t=>first?t:'',book=(p,k)=>tf_reach(p,()=>{miss(k);helped('tef')});let q,V;tf_wear=o.wear||null;
+ inShul('m_stand'+(F().out||''));
  await wait(rewinding()?0:900);if(gone())return;
  /* the first time, somebody stands beside me */
- if(first){const h=772,w=h*META.ez2[0]/META.ez2[1],x=505;$('#shul svg').insertAdjacentHTML('beforeend',`<ellipse cx="${x}" cy="1424" rx="128" ry="18" fill="#2a1830" opacity=".35"/>`+pic('ez2',x-w/2,1430-h,w,h)+TP('ezra',x-w/2,1430-h,w,h,'Ezra'));lookAt(645,960,760);
+ if(first){const dh=tallAt('shul3','m_stand',650,1504,1),h=tallAt('shul3','ez2',650,1504,1),w=h*META.ez2[0]/META.ez2[1],x=650-dh*.38;$('#shul svg').insertAdjacentHTML('beforeend',`<ellipse cx="${x}" cy="1498" rx="${h*.17}" ry="${h*.024}" fill="#2a1830" opacity=".35"/>`+pic('ez2',x-w/2,1504-h,w,h)+TP('ezra',x-w/2,1504-h,w,h,'Ezra'));lookAt(650-dh*.19,1504-dh*.5,dh*1.12);
   await pickOne('Ezra is here early too.','',[]);if(gone())return;A.pop&&A.pop();await tf_q(okay('“Your first time? I’ll stand next to you.”','','“Please do!”'));if(gone())return}
  /* the bag. The first time, there's a book in it */
  V=0;await byHand({W:600,H:700,box:[0,20,600,660],bg:'#b5834c',say:'There’s time before we begin, so I put on my tefillin.',sub:'We wear tefillin on weekdays, and I put them on standing up.',back:()=>tf_seat+`<ellipse cx="300" cy="${V?226:398}" rx="${V?140:190}" ry="16" fill="#3a201055"/>`+(V?tf_lieH(180,500)+tf_lieA(440,500)+pic('o_tefillin',170,40,260,186):''),
@@ -142,7 +144,8 @@ async function tefillin(gone){const K=tf_k(),first=!K.shown,slips=new Set(),miss
  /* which first, and which arm */
  book(0,'first');await byHand({W:600,H:700,box:[0,20,600,660],bg:'#b5834c',say:'Which do I put on first?',back:()=>tf_seat+`<ellipse cx="300" cy="226" rx="140" ry="16" fill="#3a201055"/>`+pic('o_tefillin',170,40,260,186),
   things:()=>[{k:'head',x:20,y:340,w:270,h:230,name:'The head tefillin',art:tf_lieH(180,500),tap:ui=>{miss('first');helped('tef');ui.say('The arm comes first, and then the head.','',1)}},{k:'arm',x:310,y:340,w:270,h:230,name:'The arm tefillin',art:tf_lieA(440,500),tap:ui=>{A.cloth();ui.done('arm')}}]});if(gone())return;
- if(first){const arm=()=>{inShul('m_stand'+(F().out||''),1430,760);$('#shul svg').insertAdjacentHTML('beforeend',TP('right',668,870,66,230,'My right arm')+TP('left',848,860,66,230,'My left arm'));lookAt(792,935,560)};arm();
+ /* the same places on him, whatever his height: they were measured at 760 tall, with his feet at 792,1430 */
+ if(first){const z=tallAt('shul3','m_stand',650,1504,1)/760,on=(x,y)=>[650+(x-792)*z,1504+(y-1430)*z],arm=()=>{inShul('m_stand'+(F().out||''));$('#shul svg').insertAdjacentHTML('beforeend',TP('right',...on(668,870),66*z,230*z,'My right arm')+TP('left',...on(848,860),66*z,230*z,'My left arm'));lookAt(...on(792,935),560*z)};arm();
   await until('tef','I’m right-handed. Which arm do I put it on?','Tap my arm.',[],'left',{right:'My right arm is the stronger one. It goes on the weaker arm, so for me that’s the left.'});if(gone())return}
  /* the box */
  book(0,'place');await byHand({W:630,H:1620,box:TFA,back:()=>tf_back('arm')+tf_ledge(880),say:first?'I roll up my sleeve. Where does the box go?':'Where does the box go?',sub:tip('I can look in the book.'),
@@ -184,14 +187,14 @@ async function tefillin(gone){const K=tf_k(),first=!K.shown,slips=new Set(),miss
   laid:i=>{cap(['','Now my fingers. Which does it go round?','Once more, a little higher.','Now round my middle and ring fingers together.','Back across my knuckles.','The rest goes round my palm.',''][i]);show(i-1);shulFit()},
   step:i=>i<6?{...STRAP.hand[i],name:['In from my wrist','Round my middle finger','Round my middle finger, higher','My middle and ring fingers together','Back across my knuckles','Round my palm'][i],tail:i&&i<4?22:34,draw:i===4?t=>tf_clip(tf_st(STRAP.hand[4].p,9,t)):null,more:i===1?fing:[]}:null,
   wrong:k=>{miss('hand');tf_no('It goes round my middle finger.','')}});if(gone())return;
- tf_away();A.good(5);tf_see('arm',{box:1,n:8,h:6,pm:3},TFHD);$('#panel').innerHTML='';
+ tf_away();tf_wear=null;A.good(5);tf_see('arm',{box:1,n:8,h:6,pm:3},TFHD);$('#panel').innerHTML='';
  /* what I knew, on a later day */
- if(!first){K.last=TFSTEPS.filter(k=>!slips.has(k));K.days++;K.best=Math.max(K.best,K.last.length);if(K.last.length===TFSTEPS.length)K.all++;LS.set('tefknew',K)}
+ if(!first&&!rewinding()){K.last=TFSTEPS.filter(k=>!slips.has(k));K.days++;K.best=Math.max(K.best,K.last.length);if(K.last.length===TFSTEPS.length)K.all++;LS.set('tefknew',K)}
  await tf_q(okay('I wind until it’s used up, and tuck in the end.','Now I turn round. “Good morning!”','I’m ready to daven'));if(gone())return;
  F().tef=1;did('tef');save()}
 
 /* after hagbah, on a Monday */
-async function carryTorah(gone){inShul('t_carry',1430,800);await okay('I’m asked to carry the Torah back to the ark. I hold it close, and everyone stands.','','Walk to the ark');if(gone())return;A.good(4)}
+async function carryTorah(gone){inShul('t_carry');await okay('I’m asked to carry the Torah back to the ark. I hold it close, and everyone stands.','','Walk to the ark');if(gone())return;A.good(4)}
 
 /* after davening, in the opposite order, and into the bag */
 async function tefOff(gone){const on={hand:1,head:1,arm:1},box=()=>{/* my head, and my arm beside it */

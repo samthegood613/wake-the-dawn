@@ -1,7 +1,9 @@
 import sys,os
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from playwright.sync_api import sync_playwright
+from taps import make
 # plays the wedding, from either side: python3 tests/play_wedding.py m,390,780 w,320,568
-# As Daniel it leaves halfway and comes back. Prints ERRORS [] if all is well
+# As Daniel it leaves halfway and comes back. It makes the mistakes too: the wrong ring, taking it before I've paid, a witness who is family, the wrong finger, leaving the room too soon. Prints ERRORS [] if all is well
 er=[]
 def run(b,who,w,h):
     t=f'wd_{who}{w}';n=[0];er.clear()
@@ -29,83 +31,122 @@ def run(b,who,w,h):
         k=f'#panel [data-v="{q}"]:not([data-hit])';pg.wait_for_selector(k,timeout=25000);pg.wait_for_timeout(120)
         if shot:sh(shot)
         pg.eval_on_selector(k,'e=>e.dataset.hit=1');pg.click(f'#panel [data-v="{q}"]')
-    def tp(q):pg.wait_for_selector(f'#shul [data-g="{q}"]');pg.wait_for_timeout(700);pg.dispatch_event(f'#shul [data-g="{q}"]','click');pg.wait_for_timeout(150)
+    def tp(q,shot=''):T.tap(q,shot)
+    def drag(g,to,shot=''):
+        # picked up with a finger and carried
+        pg.wait_for_selector(f'#shul .tp[data-g="{g}"]',state='attached');pg.wait_for_function("()=>document.querySelector('#fade').style.opacity!=='1'");pg.wait_for_timeout(350);C="q=>{const r=document.querySelector(q).getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]}"
+        x0,y0=pg.evaluate(C,f'#shul .tp[data-g="{g}"]');m=pg.evaluate("p=>{const m=document.querySelector('#shul svg').getScreenCTM(),q=new DOMPoint(...p).matrixTransform(m);return[q.x,q.y]}",to)
+        fin('down',x0,y0)
+        for i in range(1,11):fin('move',x0+(m[0]-x0)*i/10,y0+(m[1]-y0)*i/10);pg.wait_for_timeout(16)
+        if shot:sh(shot,60)
+        fin('up');pg.wait_for_timeout(280)
+    def has(x,k):
+        try:pg.wait_for_function("x=>(document.querySelector('#cap').innerText+document.querySelector('#panel').innerText).includes(x)",arg=x,timeout=9000)
+        except Exception:er.append(f'{k}: {cap()[:200]}')
+    def hb(k=''):
+        pg.wait_for_selector('#panel [data-hb]')
+        if k:sh(k)
+        pg.click('#panel [data-hb]')
+    # the evening after is the shared meal, which scrolls its own panels
+    def tp2(q):pg.wait_for_selector(f'#shul [data-g="{q}"]');pg.wait_for_timeout(700);pg.dispatch_event(f'#shul [data-g="{q}"]','click');pg.wait_for_timeout(150)
     def pan():return pg.inner_text('#panel')
     def say():
-        pg.wait_for_selector('#panel [data-n]');sh('say')
+        pg.wait_for_selector('#panel [data-n]');x=pan().split(chr(10))[0];sh('say')
         for _ in range(24):
             q=pg.query_selector('#panel [data-n]')
             if not q:return
             q.dispatch_event('click');pg.wait_for_timeout(180)
     def begin():
         pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=day]');pg.click('[data-c1=wed]')
-    W=who=='w';begin();v('gate' if W else 'hill','where')
-    v('noa' if W else 'r','ask');v('ok','yes')
-    if W:v('p','flowers');v('ok');v('u','tallit');v('ok')
-    else:
-        tp('stone');v('take','stone');tp('plain');sh('plain');v('take');v('silver');v('late');pg.wait_for_timeout(200);ok('already mine' in cap(),'pay first: '+cap());v('now')
-    v('eyes' if W else 'car','hide');v('ok','hidden')
-    if W:pg.wait_for_selector('#panel [data-v=ok]:not([data-hit])');ok('fasting' in cap(),'the fast: '+cap());v('ok','fast');pg.wait_for_selector('#shul [data-g=gran]');sh('guests');tp('gran');v('ok');ok(pg.locator('#shul [data-g=gran]').count()==0,'Gran twice');tp('noa');v('ok','noa');v('tie','groom');v('ok')
-    else:
-        v('ok','ketubah');ok('fasting' in cap(),'the fast: '+cap());v('ok','fast');tp('dad');pg.wait_for_timeout(200);ok('be family' in cap(),'dad: '+cap());sh('witness_no');tp('bro');ok('related' in cap(),'brother: '+cap());tp('ezra');sh('witness1');tp('chaz');v('ok','signed')
-        pg.wait_for_timeout(300);pg.click('#menu');pg.wait_for_selector('[data-c1=wed]');pg.click('[data-c1=wed]');v('on','resume');v('ok','bride')
-    # the veil: as Daniel with a finger
-    pg.wait_for_selector('#vlc',state='attached');see='#panel [data-v=v]';pg.wait_for_selector(see);sh('veil0')
-    if W:pg.click(see)
-    else:
-        x=w/2;y=h*.3;fin("move",x,y);fin("down")
-        for i in range(12):fin("move",x,y+i*18);pg.wait_for_timeout(16)
-        fin("up")
-    v('ok','veil1');v('ok','walk0');pg.wait_for_timeout(1500);sh('walk1',0);v('ok','walk2')
-    # seven circles
-    pg.wait_for_selector('#brw',state='attached',timeout=20000)
+    T=make(pg,er,sh);W=who=='w';begin();tp('gate' if W else 'hill','where')
+    # the question, and the ring
+    if W:tp('box','kneels');v('y','asks');tp('ring','puts_on');pg.wait_for_timeout(900);sh('ring_on',0)
+    else:tp('box','box_shut');pg.wait_for_timeout(300);sh('box_open',0);v('r','asks');tp('box')
+    tp('bag','phone');pg.wait_for_timeout(600);sh('parents',0)
     if W:
-        pg.wait_for_selector('[data-ci]');sh('circle0')
+        # seven bunches on the chuppah, then the tallit
+        drag('p',(450,520),'bunch')
+        for i in range(6):tp('p','flowers' if i==3 else '')
+        tp('u','tallit');sh('tallit_in');tp('bag')
+    else:
+        tp('stone');tp('case');has('Rachel must know','the wrong ring');sh('ring_no');drag('leaf',(695,1110));has('no guessing','the leaf ring');tp('silver');has('Smooth silver','silver');drag('silver',(695,1110),'ring_box')
+        tp('box');has('already mine','pay first');sh('pay_first');tp('pay');has('It’s yours','paid');sh('paid');tp('box')
+    tp('eyes' if W else 'car','hide');pg.wait_for_timeout(1500);sh('hidden',0);tp('me')
+    if W:
+        pg.wait_for_selector('#shul [data-g=gran]',state='attached');has('We both fast','the fast');sh('guests');tp('gran');has('lace','Gran');tp('noa');has('left food','Noa');hb('ready')
+    else:
+        # the ketubah, a line at a time, and the two witnesses
+        for k in('day','place','him','her','vow'):tp(k,'ketubah' if k=='him' else '')
+        has('honour you','the promise');hb('ketubah_read');tp('dad','witnesses');has('can’t be family','dad');sh('witness_no');tp('bro');has('related','the brother');tp('ezra');sh('witness1');tp('chaz');pg.wait_for_timeout(700);sh('signed',0)
+        pg.wait_for_selector('#shul [data-g=door]',state='attached');pg.click('#menu');pg.wait_for_selector('[data-c1=wed]');pg.click('[data-c1=wed]');v('on','resume');has('forefinger','told about the finger');tp('door','door')
+    if W:v('tie','groom');tp('him')
+    else:tp('her','bride')
+    # the veil: as Daniel with a finger
+    pg.wait_for_selector('#vlc',state='attached');has('over','the veil');sh('veil0',300)
+    if not W:
+        r=pg.evaluate("()=>{const r=document.querySelector('#shul [data-g=veil]').getBoundingClientRect();return[r.left+r.width/2,r.top+8]}");fin('move',*r);fin('down',*r)
+        for i in range(14):
+            fin('move',r[0],r[1]+i*18);pg.wait_for_timeout(16)
+            if i==5:sh('veil_half',0)
+        fin('up')
+    tp('rf' if W else 'df','fathers');has('bless you and keep you','the first bracha');tp('df' if W else 'rf');has('give you peace','the second bracha')
+    for i,k in enumerate(('p0','p1','p2','p3')):
+        if i==0:drag(k,(205,800),'poles')
+        else:
+            tp(k)
+    tp('go','walk_groom');pg.wait_for_timeout(2300);sh('walking_groom',0);pg.wait_for_timeout(1500);tp('go','walk_bride');pg.wait_for_timeout(2000);sh('walking_bride',0)
+    # seven circles
+    pg.wait_for_selector('#brw',state='attached',timeout=25000);pg.wait_for_timeout(700)
+    if W:
+        pg.wait_for_selector('[data-ci]',state='attached');sh('circle0')
         import math
         P=lambda t:pg.evaluate("t=>{const m=document.querySelector('#shul svg').getScreenCTM(),q=new DOMPoint(450+150*Math.cos(t),840+75*Math.sin(t)).matrixTransform(m);return[q.x,q.y]}",t)
         x,y=P(math.pi);fin("move",x,y);fin("down")
-        for i in range(1,7*24+8):
-            if pg.query_selector('#panel [data-v=ok]'):break
+        for i in range(1,7*24+30):
+            if pg.locator('#lmw .on').count()==7:break
             x,y=P(math.pi+i*math.pi/12);fin("move",x,y);pg.wait_for_timeout(110)
             if i==30:sh('circle_path',0)
         fin("up")
-    else:pg.wait_for_selector('[data-sm]');pg.click('[data-sm]');pg.wait_for_timeout(4200)
-    sh('circle1',0);pg.wait_for_selector('#panel [data-v=ok]',timeout=70000);ok(pg.locator('#lmw .on').count()==7,'seven bunches of flowers');v('ok','together')
+    else:pg.wait_for_timeout(1500);sh('circle0',0);pg.dispatch_event('#brw','click');pg.click('[data-dv="0"]');has('kindness and peace','a tefillah');pg.wait_for_timeout(4200)
+    pg.wait_for_function("()=>document.querySelectorAll('#lmw .on').length===7",timeout=70000);sh('circle7',0)
+    tp('side','his_right');tp('cup','rabbi_cup')
     for i in range(2):pg.wait_for_selector('[data-am]');sh(f'cup1_{i}');ok(('hagafen','kiddushin')[i] in pan(),'first cup: '+pan());pg.click('[data-am]');pg.wait_for_timeout(200)
-    v('ok','sip')
-    if W:tp('ring');ok('forefinger' in cap(),'the wrong finger: '+cap());sh('finger');tp('index');v('ok','words')
+    tp('cup','mothers')
+    if W:tp('ring','fingers');has('forefinger','the wrong finger');sh('finger');tp('index');tp('index','words')
     else:
         say();pg.wait_for_selector('#rgd image',state='attached');pg.wait_for_timeout(700)
         H=lambda x,y:pg.evaluate("p=>{const m=document.querySelector('#hnw').getScreenCTM(),q=new DOMPoint(p[0],p[1]).matrixTransform(m);return[q.x,q.y]}",[x,y])
-        def drag(pts):
+        def carry(pts):
             fin("move",*H(*pts[0]));fin("down")
             for a,b in zip(pts,pts[1:]):
                 for i in range(1,19):fin("move",*H(a[0]+(b[0]-a[0])*i/18,a[1]+(b[1]-a[1])*i/18));pg.wait_for_timeout(20)
-        sh('ring_start',0);drag([(262,268),(170,30)]);fin("up");pg.wait_for_timeout(200);ok('forefinger' in pan(),'the wrong finger: '+pan()[:160]);sh('finger',0)
-        drag([(262,268),(66,32)]);pg.wait_for_timeout(150);ok('slide' in pan(),'on the tip: '+pan()[:160]);sh('ring_tip',0);drag([(66,32),(84,152)]);fin("up")
-    pg.wait_for_selector('.rdw',state='attached');v('ok','ring')
-    if W:v('take','reading');pg.wait_for_timeout(900);v('noa','ketubah');v('ok')
-    else:v('ok','give');sh('given',0)
-    v('ok')
+        sh('ring_start',0);carry([(262,268),(170,30)]);fin("up");pg.wait_for_timeout(200);ok('forefinger' in cap(),'the wrong finger: '+cap()[:160]);sh('finger',0)
+        carry([(262,268),(66,32)]);pg.wait_for_timeout(150);ok('slide' in cap(),'on the tip: '+cap()[:160]);sh('ring_tip',0);carry([(66,32),(84,152)]);fin("up")
+    pg.wait_for_selector('.rdw',state='attached');sh('ring',300)
+    tp('e','they_saw');has('I saw it','Ezra');tp('c');has('chazan: “I saw','the chazan');tp('read','reading')
+    if W:pg.wait_for_timeout(700);sh('given',0);tp('noa','keep');pg.wait_for_timeout(500);sh('kept',0)
+    else:tp('her','give')
+    tp('cup')
     for i in range(7):
-        pg.wait_for_selector('[data-am]')
-        if i in(0,6):sh(f'bracha{i}')
+        if i>1:tp('who',f'next{i}')
+        pg.wait_for_selector('[data-am]');sh(f'bracha{i}') if i in(1,2,4) else 0
         pg.click('[data-am]');pg.wait_for_timeout(150)
-    v('ok','cup')
-    if W:v('ok','remember')
-    else:say()
-    v('ok','stamp');v('ok','mazaltov');pg.wait_for_selector('#panel [data-v=ok]:not([data-hit])');ok('witnesses' in cap(),'yichud: '+cap());v('ok','yichud_in');pg.wait_for_selector('#shul [data-g=rusk]');sh('yichud_food');tp('rusk');say();ok(pg.locator('#shul [data-g=rusk]').count()==0,'the rusk is still there');sh('yichud_ate');tp('juice');say();ok('I knew' in cap(),'yichud: '+cap());v('ok','quiet')
-    pg.wait_for_selector('#panel [data-v=ok]:not([data-hit])');ok('Al Hamichyah for the rusk, and Borei Nefashot for the juice' in cap(),'after the food: '+cap());v('ok','yichud_after');said=''
+    tp('cup','fathers_cup')
+    if W:tp('him','glass')
+    else:tp('glass','glass');say();tp('glass','foot')
+    pg.wait_for_selector('#panel [data-v=ok]');v('ok','mazaltov')
+    # the room: it can't be left before we eat, nor before the bracha
+    tp('door','yichud_in');pg.wait_for_selector('#shul [data-g=bur]',state='attached');tp('door');has('I eat something first','out too soon');tp('sid');has('after we’ve eaten','the siddur too soon');tp('bur','yichud_food');ok('Mezonot' in pan(),'the burekas: '+pan()[:60]);say();tp('bur');tp('juice');say();has('I knew','we talk');tp('juice');sh('yichud_ate');tp('door');has('a bracha to say','out without a bracha');sh('yichud_no');tp('sid');pg.wait_for_selector('#panel [data-n]');said=''
     while True:
-        pg.wait_for_selector('#panel [data-n],#panel [data-v=spin],#panel [data-v=ok]:not([data-hit])')
-        if not pg.query_selector('#panel [data-n]'):break
-        x=pan().split(chr(10))[0]
-        if x not in said:said+=x+', ';sh('yichud_bracha')
-        q=pg.query_selector('#panel [data-n]');q and q.dispatch_event('click');pg.wait_for_timeout(200)
-    if W:ok('walked round Daniel seven times' in cap(),'Leah: '+cap());v('ok','leah')
-    ok('Al Hamichyah' in said and 'Borei Nefashot' in said,'the brachot after the food: '+said)
-    v('spin','dance');v('chair','spin');v('jump','chair');v('ok','jump')
-    v('ok','gift');v('ok','rabbi');ok('new face' in cap(),'the rule: '+cap());v('ok','newface')
+        pg.wait_for_timeout(250);q=pg.query_selector('#panel [data-n]')
+        if not q:break
+        said+=pan().split(chr(10))[0]+', ';q.dispatch_event('click')
+    ok('Hamichyah' in said and 'Nefashot' in said,'the brachot after the food: '+said);has('calling us','the door');tp('door')
+    if W:pg.wait_for_selector('#panel [data-v=ok]:not([data-hit])');ok('walked round Daniel seven times' in cap(),'Leah: '+cap());v('ok','leah')
+    tp('spin','dance');sh('spin');tp('jump');sh('jump');tp('chair');sh('chair');tp('wave');has('waves back','the wave');sh('wave',0)
+    if W:tp('bag','gift');tp('him','gift2');pg.wait_for_timeout(800);sh('gift3',0)
+    else:tp('bag','gift');v('ok','gift2')
+    v('ok','rabbi');ok('new face' in cap(),'the rule: '+cap());v('ok','newface')
     # the hall. Nobody is tapped by a shortcut: I drag along the table until they are in sight, and then a finger taps them
     def find(k):
         pg.wait_for_selector(f'#shul [data-g="{k}"]',state='attached');pg.wait_for_function("()=>getComputedStyle(document.querySelector('#fade')).opacity<.05");pg.wait_for_timeout(600)

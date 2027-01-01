@@ -1,43 +1,99 @@
-/* the supermarket. Sam's book, 6.12. ChatGPT's design, aisle and products. Every name and mark here is made up, except the UOS's.
-   Sam, 31 December: "I asked the UOS and they said I can use their mark for this game." It is redrawn from the one in his own kashrut guide (art/uos.webp).
-   Nobody else has given permission, so the other marks are made up */
+/* ===== SHOPPING: one chapter, for Noa and for me =====
+   Rebuilt with my hands, 2 January 2027. Sam, 31 December: "I really don't love the blue kite and sun story and really think we should be using real hechshers", and
+   "I also don't think we need to do two sequential chapters on shopping". So there is one trip: I walk along the shop, pick a packet up, turn it round, and put it in
+   my trolley or back on the shelf. What I buy for myself is on my own counter afterwards (my-own-shopping.js).
+   Sam's book, 6.12. The only kosher mark here is the UOS's: "I asked the UOS and they said I can use their mark for this game" (art/uos.webp, from his kashrut guide).
+   No other kosher organisation's mark is drawn or made up. The names on the packets are made up. A plain K and the word Vegan aren't anybody's mark.
+   Peninei Halacha, Kashrut (book 17): 38:7 a sealed packet with a hechsher is trusted. 29:1 wine and grape juice. Bread and cheese: Sam's book, 6.12 */
 const shopMessage=['Noa · Shopping','I’m having friends for supper. Could you pick up crackers, grape juice, cheese and sweets? Please check that they’re kosher.',[['I’ll go this morning','Thank you! That’s a big help.'],['Can it wait a bit?','Of course. Any time before supper.']]];
 BOOKS.find(b=>b.id==='sa').l.push({id:'shop',t:'Buying kosher food',src:'Yoreh De’ah',p:[
  {h:'Looking for a hechsher',t:['Reading the ingredients isn’t enough. Flavourings, gelatine and colourings can come from non-kosher sources, and the equipment matters too.','I look for the Beth Din’s stamp, or a certification it approves. A plain K isn’t reliable.']},
  {h:'What always needs supervision',t:['Wine and grape juice, bread and cheese always need supervision.','I can look up a mark in the Beth Din’s kosher guide.']}]});
 OPENS.shop={w:'I’m not sure how to tell which food is kosher.',go:'Go to the shops',f:()=>mission(going('shop')?'shop':'mine'),if:()=>F().davened&&(going('shop')||going('mine'))};
-const MARK={kite:['A blue kite','<path d="M20 3L33 17L20 37L7 17z" fill="#2f6fa8"/><path d="M20 3V37M7 17H33" stroke="#fff" stroke-width="2"/>'],sun:['An orange sun','<g stroke="#d9782a" stroke-width="3.4" stroke-linecap="round"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5L32 32M32 8l-3.5 3.5M8 32l3.5 -3.5"/></g><circle cx="20" cy="20" r="8" fill="#d9782a"/>'],K:['A plain K','<path d="M12 6V34M29 6L13 21M18 17L30 34" stroke="#4a3a55" stroke-width="5" stroke-linecap="round" fill="none"/>'],leaf:['A green leaf','<path d="M6 34Q4 8 34 6Q36 34 12 32" fill="#4f8b4a"/><path d="M6 36Q14 20 27 13" stroke="#fff" stroke-width="2.4" fill="none"/>'],'':['No mark','']},
+const MARK={kite:['The UOS mark',`<svg x="0" y="0" width="40" height="40" viewBox="0 0 ${META.uos.join(' ')}"><image href="${IMG.uos}" width="${META.uos[0]}" height="${META.uos[1]}"/></svg>`],K:['A plain K','<path d="M12 6V34M29 6L13 21M18 17L30 34" stroke="#4a3a55" stroke-width="5" stroke-linecap="round" fill="none"/>'],veg:['The word Vegan','<rect x="0" y="11" width="40" height="18" rx="9" fill="#4f8b4a"/><text x="20" y="24.500" text-anchor="middle" font-size="11.500" font-weight="700" fill="#fff">Vegan</text>'],'':['No mark','']},
  mark=(m,s)=>m?`<svg viewBox="0 0 40 40" width="${s||24}" height="${s||24}" role="img" aria-label="${MARK[m][0]}">${MARK[m][1]}</svg>`:'';
 /* product: picture, where its blank label is (left, top, width, height in %), and three packets: name, ingredients, mark, and why not */
 const SHOP=[
  {n:'crackers',g:'p_crack',l:[7,21.3,77.6,66.7],p:[['Bay Mill','Flour, sunflower oil, salt.','kite'],['Hillside','Flour, sunflower oil, salt.','','The ingredients look fine, but they don’t tell me about the equipment. I need a hechsher.'],['Crispwell','Flour, sunflower oil, salt.','K','A plain K isn’t reliable.']]},
- {n:'grape juice',g:'p_juice',l:[12.2,42.8,69.1,41.8],p:[['Vineyard','Pure grape juice.','kite'],['Old Barrel','Pure grape juice. Nothing added.','','It’s only grapes, but grape juice always needs supervision.'],['Sunny','Pure grape juice.','leaf','I can’t find a leaf in the guide. Grape juice always needs supervision.']]},
- {n:'cheese',g:'p_chee',l:[16.6,32.5,65.9,46.3],p:[['Meadow','Milk, salt, rennet.','sun'],['Farmhouse','Milk, salt, vegetarian rennet.','','Even with vegetarian rennet, cheese always needs supervision.'],['Creamery','Milk, salt, rennet.','K','A plain K isn’t reliable, and cheese always needs supervision.']]},
- {n:'sweets',g:'p_sweet',l:[14.6,31.3,70.8,40.8],p:[['Rainbow','Sugar, glucose, fish gelatine, colouring.','kite'],['Fizz','Sugar, glucose, gelatine, colouring.','','Gelatine and colourings can come from non-kosher sources. I need a hechsher.'],['Jolly','Sugar, glucose, colouring, flavouring.','leaf','I can’t find a leaf in the guide, so I don’t know who checked these.']]}];
-/* the UOS's own mark, once its picture is here */
-const UOS=IMG.uos?{n:'The UOS mark',i:`<svg x="0" y="0" width="40" height="40" viewBox="0 0 ${META.uos.join(' ')}"><image href="${IMG.uos}" width="${META.uos[0]}" height="${META.uos[1]}"/></svg>`}:null;
-if(UOS)MARK.kite=[UOS.n,UOS.i];
+ {n:'grape juice',g:'p_juice',l:[12.2,42.8,69.1,41.8],p:[['Vineyard','Pure grape juice.','kite'],['Old Barrel','Pure grape juice. Nothing added.','','It’s only grapes, but grape juice always needs supervision.'],['Sunny','Pure grape juice.','veg','Vegan isn’t a hechsher, and grape juice always needs supervision.']]},
+ {n:'cheese',g:'p_chee',l:[16.6,32.5,65.9,46.3],p:[['Meadow','Milk, salt, rennet.','kite'],['Farmhouse','Milk, salt, vegetarian rennet.','','Even with vegetarian rennet, cheese always needs supervision.'],['Creamery','Milk, salt, rennet.','K','A plain K isn’t reliable, and cheese always needs supervision.']]},
+ {n:'sweets',g:'p_sweet',l:[14.6,31.3,70.8,40.8],p:[['Rainbow','Sugar, glucose, fish gelatine, colouring.','kite'],['Fizz','Sugar, glucose, gelatine, colouring.','','Gelatine and colourings can come from non-kosher sources. I need a hechsher.'],['Jolly','Sugar, glucose, colouring, flavouring.','veg','Vegan isn’t a hechsher. It means there’s nothing in it from an animal, and it doesn’t tell me about the equipment.']]}];
 const pack=(d,q,h,most)=>{const[w,H]=META[d.g];h=Math.min(h,most*H/w);return `<span class="pk" style="width:${h*w/H}px;height:${h}px"><img src="${IMG[d.g]}" alt=""><span style="left:${d.l[0]}%;top:${d.l[1]}%;width:${d.l[2]}%;height:${d.l[3]}%"><b style="font-size:${Math.min(h*w/H*d.l[2]/100/(q[0].length*.62),h*.1).toFixed(1)}px">${q[0]}</b>${mark(q[2],h*(q[2]==='kite'?.25:.17))}</span></span>`};
 /* the problem comes before the book: two packets with the same ingredients */
 function twoPackets(){const d=SHOP[0],P=shuffle([d.p[0],d.p[1]]),SEE={kite:'There’s a small mark on this one. What does it mean?','':'Nothing in here sounds wrong. Is that enough?'};
  panel(`<h2>A photo from Noa</h2><p>“I saw these at the shops yesterday. Which one should we buy?”</p><div class="two2 duo">${P.map((q,i)=>`<button data-k="${i}" aria-label="${q[0]}. ${MARK[q[2]][0]}">${pack(d,q,innerHeight<620?92:160,120)}<small>${q[1]}</small></button>`).join('')}</div><p class="soft" id="wt" role="status">They have the same ingredients.</p><button class="btn" data-a>I’m not sure. I’ll look it up</button>`,null,1);
  on('[data-k]',b=>{A.tick();document.querySelectorAll('#panel [data-k]').forEach(q=>q.setAttribute('aria-pressed',q===b));$('#wt').textContent=SEE[P[+b.dataset.k][2]];$('#panel [data-a]').textContent='I’d guess this one. I’ll look it up'});on('[data-a]',()=>{shut();walk(1740,()=>openBook('shop'))})}
-/* turn a packet round, read it, and look in the guide. Both shopping trips use this */
-function packets(gone){
- const small=()=>innerHeight<620;
- const guide=()=>new Promise(f=>{panel(`<h2>The Beth Din’s kosher guide</h2><div class="gd"><p>${mark('kite',44)}<span><b>${UOS?UOS.n:'Blue kite'}</b><br>The Beth Din’s own stamp</span></p><p>${mark('sun',44)}<span><b>Orange sun</b><br>A certification the Beth Din approves</span></p></div><p class="soft">${UOS?'The UOS gave permission for its mark. The other marks are made up for the game.':'These marks are made up for the game.'} In a real shop, I use my own Beth Din’s guide.</p><button class="btn" data-ok>Close the guide</button>`,0);document.body.className='pan sh';on('[data-ok]',f)});
- const choose=d=>new Promise(f=>{const P=shuffle(d.p),ps=h=>P.map((q,i)=>`<button data-k="${i}" aria-label="${q[0]}. ${MARK[q[2]][0]}">${pack(d,q,h,(Math.min(innerWidth,560)-84)/3)}</button>`).join('');
-  const shelf=()=>{panel(`<h2>${d.n[0].toUpperCase()+d.n.slice(1)}</h2><p class="soft">Which packet shall I look at?</p><div class="shf">${ps(small()?104:132)}</div>`,0);document.body.className='pan sh';on('[data-k]',b=>{A.tick();look(P[+b.dataset.k])})};
-  const look=(q,why)=>{panel(`<div class="lk1">${pack(d,q,small()?128:176,Math.min(innerWidth,560)*.4)}<div><h2>${q[0]}</h2><p><b>Ingredients</b><br>${q[1]}</p><p class="mk"><b>Mark</b><br>${q[2]?mark(q[2],30):''} ${MARK[q[2]][0]}</p></div></div><p class="soft why1" role="status">${why||''}</p><div class="list"><button class="btn" data-b>Put it in the trolley</button><div class="two"><button class="btn alt" data-s>Put it back</button><button class="btn alt" data-g>Open the guide</button></div></div>`,0);document.body.className='pan sh';
-   on('[data-s]',()=>{A.tick();shelf()});on('[data-g]',async()=>{A.page?A.page():A.tick();await guide();if(!gone())look(q)});on('[data-b]',()=>{if(q[3]){A.no();helped('shop');return look(q,q[3])}A.good(3);f(q)})};shelf()});
- return choose}
-async function atShop(gone){
- const IN=[],trolley=()=>IN.map((d,i)=>{const[w,h]=META[d.g],H=[190,190,104,130][SHOP.indexOf(d)],W=H*w/h;return pic(d.g,[378,548,398,488][i]-W/2,[968,955,1008,1000][i]-H,W,H)}).join('')+(IN.length?pic('trol',250,790,...META.trol):''),
-  scene1=()=>view('aisle',450,`<g>${trolley()}</g>`);
- const choose=packets(gone);
- scene1();await okay('Noa needs crackers, grape juice, cheese and sweets.','','Take a trolley');if(gone())return;
- for(const d of SHOP){cap(IN.length?`${IN.length} of 4 in the trolley.`:'');const q=await choose(d);if(gone())return;IN.push(d);scene1();lookAt(450,820,1000);
-  await okay(q[2]==='sun'?'The orange sun is in the guide. The Beth Din approves it.':`I found the Beth Din’s stamp on the ${d.n}.`,`${IN.length} of 4 in the trolley.`,IN.length<4?`Find the ${SHOP[IN.length].n}`:'Pay and go');if(gone())return}
- A.tone(988,.1,.08);A.tone(1319,.2,.07,.12);
- view('noadoor',450,`<g id="noa">${noaPic(1)}</g>`);lookAt(450,860,1000);await okay('Noa: “You found everything! Thank you. Now I can start cooking.”',S.who==='m'?'Leah and Josh are here already. Leah: “We’ll help her unpack.”':'','You’re welcome');
-}
+/* a packet, drawn from its painting: the brand in front, and what's in it behind */
+const wrap9=(t,n)=>t.split(' ').reduce((a,w)=>{const l=a[a.length-1];if((l+' '+w).trim().length>n)a.push(w);else a[a.length-1]=(l+' '+w).trim();return a},['']),
+ pack9=(d,q,x,y,h,back)=>{const[w0,h0]=META[d.g],w=h*w0/h0,L=x-w/2+w*d.l[0]/100,T=y-h+h*d.l[1]/100,lw=w*d.l[2]/100,lh=h*d.l[3]/100,cx=L+lw/2,/* behind, the packets have a bigger label */big=back&&d.g!=='p_crack',tx=(a,b,z,o='')=>`<text x="${a}" y="${b}" text-anchor="middle" font-size="${z}" font-weight="700" fill="#2a1c22" ${o}>`;
+  let t='';if(back===0){const z=Math.min(lw/(q[0].length*.58),lh*.3);t=tx(cx,T+lh*.5+z*.3,z)+q[0]+'</text>'}
+  else if(back){const bw=big?w*(d.g==='p_juice'?.9:.76):lw,bh=big?h*(d.g==='p_juice'?.6:.62):lh,bx=big?x:cx,by=big?y-h*(d.g==='p_juice'?.66:.81):T,m=q[2]?Math.min(bw*.7,bh*.42):0,fit=z=>{const W=wrap9('Ingredients: '+q[1].replace(/^./,c=>c.toLowerCase()),Math.max(11,Math.floor(bw/(z*.58))));return W.length*z*1.2+z*.6+m>bh*.97||Math.max(...W.map(l=>l.length))*z*.56>bw?fit(z*.95):[z,W]},[z,W]=fit(Math.min(bw/7.200,h*.075));
+   t=(big?`<rect x="${bx-bw/2}" y="${by}" width="${bw}" height="${bh}" rx="8" fill="#fffaf0" ${INK7s}/>`:'')+W.map((l,i)=>tx(bx,by+z*1.35+i*z*1.2,z,'style="font-weight:600"')+l+'</text>').join('')+(q[2]?`<g transform="translate(${bx-m/2} ${by+bh-m-bh*.04}) scale(${m/40})">${MARK[q[2]][1]}</g>`:'')}
+  return pic(d.g,x-w/2,y-h,w,h)+t};
+/* the shop, as a strip that I walk along. mine: I'm only shopping for myself (src/items/wander.js) */
+async function shopTrip(gone,mine){
+ const NEED=mine?[]:[0,1,2,3],IN=[],ME=[],KEY=['crack','juice','chee','sweet'],orders=SHOP.map(d=>shuffle(d.p)),W=3560,F9=590;let at=230,trol=0,cert=0,c=mine?'Today I’m shopping for myself.':'Noa needs crackers, grape juice, cheese and sweets.',s='I take a trolley first.',q;
+ const short=()=>NEED.filter(i=>!IN.includes(i)),
+  board=(x,y,w,d=26)=>`<path d="M${x} ${y}H${x+w}V${y+d}H${x}Z" fill="#c99a68" ${INK7s}/><path d="M${x} ${y+d}H${x+w}v8H${x}Z" fill="#00000030"/>`,
+  sign9=(x,t,w=250)=>`<path d="M${x-w/2+30} -20V238M${x+w/2-30} -20V238" stroke="#3a2417" stroke-width="3"/><path d="M${x-w/2} 236H${x+w/2}V292H${x-w/2}Z" fill="#4e6a5a" ${INK7s}/><text x="${x}" y="276" text-anchor="middle" font-size="34" font-weight="700" fill="#fff6e2">${t}</text>`,
+  unit=(x,w,n,col='#a5764a')=>`<path d="M${x} 150H${x+w}V${F9+40}H${x}Z" fill="${col}" ${INK7}/><path d="M${x+14} 164H${x+w-14}V${F9+20}H${x+14}Z" fill="#00000026"/>`,
+  tin=(x,y,f)=>`<path d="M${x-20} ${y}v-52q20 -9 40 0v52q-20 8 -40 0z" fill="${f}" ${INK7s}/><path d="M${x-20} ${y-36}q20 7 40 0v22q-20 7 -40 0z" fill="#fff6e2"/>`,
+  box=(x,y,f,h=74)=>`<path d="M${x-26} ${y}v-${h}h52v${h}z" fill="${f}" ${INK7s}/><path d="M${x-26} ${y-h*.66}h52v${h*.3}h-52z" fill="#fff6e2"/>`,
+  row=(x0,x1,y,C,f)=>{let t='';for(let x=x0,i=0;x<=x1;x+=f===box?60:50,i++)t+=f(x,y,C[i%C.length]);return t},
+  /* crackers and sweets share a shelf; grape juice has its own; cheese is in the fridge */
+  AT={0:[1420,352,150,118],3:[1420,560,140,128],1:[1960,470,170,112],2:[2456,470,104,124]},
+  facing=i=>orders[i].map((z,j)=>({i,j,z,x:AT[i][0]+j*AT[i][3],y:AT[i][1],h:AT[i][2]})),
+  back=()=>`<rect x="-600" y="-700" width="${W+1200}" height="1400" fill="#f0e3c8"/><path d="M-600 ${F9}H${W+600}V1600H-600Z" fill="#d8b98a" ${INK7}/>${[...Array(30)].map((_,i)=>`<path d="M${-300+i*150} ${F9}L${-420+i*158} 1600" stroke="#3a2417" stroke-width="2" opacity=".14"/>`).join('')}<path d="M-600 680H${W+600}" stroke="#3a2417" stroke-width="2" opacity=".14"/>
+   <path d="M60 120H330V${F9}H60Z" fill="#bfe0ee" ${INK7}/><path d="M195 120V${F9}M182 330v60M208 330v60" ${INK7} fill="none"/>
+   ${sign9(640,'Fruit')}<path d="M450 ${F9+40}L480 440H810L840 ${F9+40}Z" fill="#a5764a" ${INK7}/>${[[492,800,436],[474,818,520]].map(([a,b,y])=>`<path d="M${a} ${y}H${b}V${y+46}H${a}Z" fill="#8a5d38" ${INK7s}/>`).join('')}
+   ${sign9(1050,'Bakery')}<path d="M850 450H1260V${F9+44}H850Z" fill="#8a5d38" ${INK7}/><path d="M850 450H1260V478H850Z" fill="#fff6e2" ${INK7s}/><path d="M874 ${F9+20}V500H1236V${F9+20}Z" fill="#a5764a" ${INK7s}/>
+   ${unit(1330,420,3)}${board(1344,352,392)}${board(1344,560,392)}${row(1380,1710,216,['#d9a441','#7a9a5f','#b5563f'],(x,y,f)=>box(x,y+0,f,46))}<path d="M1344 214H1736v10H1344z" fill="#c99a68" ${INK7s}/>
+   ${unit(1880,384,2)}${board(1894,470,356)}${board(1894,288,356)}${row(1926,2230,288,['#7a9a5f','#d9782a','#d9a441'],tin)}${row(1930,2230,F9+18,['#b5563f','#4b6f8c'],box)}
+   <path d="M2370 140H2790V${F9+44}H2370Z" fill="#e6ecf0" ${INK7}/><path d="M2390 170H2770V${F9+10}H2390Z" fill="#c4dbe6" ${INK7s}/>${board(2390,300,380,14)}${board(2390,470,380,14)}${row(2420,2750,300,['#fffaf0','#bfe0ee'],tin)}${row(2420,2750,F9+8,['#fffaf0','#f6dc8a'],tin)}<path d="M2560 180L2470 460M2740 180L2700 320" stroke="#fff" stroke-width="12" opacity=".4" stroke-linecap="round"/>
+   ${sign9(3180,'Pay here')}<path d="M2920 440H3440V${F9+44}H2920Z" fill="#6b7f8c" ${INK7}/><path d="M2920 440H3440V466H2920Z" fill="#3a3f4a" ${INK7s}/><path d="M3290 440V392H3400V440ZM3300 392L3310 318H3396L3390 392Z" fill="#c9ced6" ${INK7s}/><path d="M3318 330H3384L3380 378H3314Z" fill="#274a86"/>
+   ${trol?tr9(at<2900?at+20:3060):''}`,
+  tr9=x=>{const X=ME.slice(-3).map(k=>MINE[k][1]).concat(IN.slice(-4).map(i=>SHOP[i].g)).slice(-5);return`<g pointer-events="none"><ellipse cx="${x+6}" cy="740" rx="98" ry="11" fill="#3a2010" opacity=".28"/>${X.map((n,i)=>{const[w,h]=META[n],H=Math.min(64,92*h/w);return pic(n,x-62+i*30-H*w/h/2,636-H+i%2*8,H*w/h,H)}).join('')}${pic('trol',x-130,578,260,260*280/380)}</g>`},
+  fruit=(k,x,y)=>[0,1,2].map(i=>pic(MINE[k][1],x-76+i*46,y-52-i%2*10,62,44)).join('');
+ /* one packet in my hand. I turn it round, and put it in the trolley or back */
+ const hold=f=>{const d=SHOP[f.i],[w0,h0]=META[d.g],h=Math.min(430,430*h0/w0*(w0>h0?1.050:1)),w=h*w0/h0;let side=0,seen=0,gd=0;
+  return byHand({W:700,H:980,box:[20,30,660,900],bg:'#f0e3c8',say:f.z[0],sub:'I can turn it round.',
+   back:()=>`<path d="M-1500 150H2200V186H-1500Z" fill="#c99a68" ${INK7}/><path d="M-1500 186H2200v10H-1500z" fill="#00000030"/>${[40,150,560,670].map((x,i)=>i<4?`<g opacity=".8">${pack9(d,orders[f.i][(f.j+1+i%2)%3],x,150,d.g==='p_chee'?84:120,0)}</g>`:'').join('')}<path d="M-1500 640H2200V2600H-1500Z" fill="#d8b98a" ${INK7s}/><ellipse cx="478" cy="910" rx="140" ry="12" fill="#3a2010" opacity=".28"/>`,
+   places:()=>({p_trol:[300,690,360,250,'My trolley'],p_shelf:[240,20,230,140,'Its place on the shelf']}),
+   drop:(k,p,ui)=>{if(p==='p_shelf'){A.click();ui.done('back');return true}
+    if(!seen){ui.say('I haven’t looked for the hechsher yet. I turn it round.');return false}
+    if(f.z[3]){helped('shop');ui.say(f.z[3],'',1);return false}
+    A.good(3);ui.done('in');return true},
+   things:()=>gd?[{k:'gd',x:40,y:200,w:620,h:520,name:'Close the guide',still:1,dot:0,art:`<path d="M40 220Q200 190 350 226Q500 190 660 220V700Q500 672 350 706Q200 672 40 700Z" fill="#fffaf0" ${INK7}/><path d="M350 226V706" stroke="#3a2417" stroke-width="3" opacity=".4"/><text x="194" y="290" text-anchor="middle" font-size="31" font-weight="700" fill="#2a1c22">The Beth Din’s</text><text x="194" y="326" text-anchor="middle" font-size="31" font-weight="700" fill="#2a1c22">kosher guide</text>${pic('uos',90,360,210,210*315/360)}<text x="194" y="606" text-anchor="middle" font-size="25" fill="#2a1c22">The Beth Din’s</text><text x="194" y="638" text-anchor="middle" font-size="25" fill="#2a1c22">own mark</text>${['Another mark? I look','it up in here, or ask','the Beth Din.','','A plain K can be','printed by anybody.','','Vegan isn’t a','hechsher.'].map((t,i)=>`<text x="388" y="${292+i*40}" font-size="25" fill="#2a1c22">${t}</text>`).join('')}`,tap:ui=>{gd=0;A.page();ui.draw()}}]
+    :[{k:'shelf',x:240,y:20,w:230,h:150,name:'Put it back on the shelf',still:1,tap:ui=>{A.click();ui.done('back')}},
+     {k:'guide',x:30,y:730,w:190,h:180,name:'The kosher guide',still:1,art:`<ellipse cx="124" cy="898" rx="80" ry="10" fill="#3a2010" opacity=".28"/><path d="M52 752H190V894H52Z" fill="#274a86" ${INK7}/><path d="M68 752V894" stroke="#3a2417" stroke-width="3"/><text x="129" y="806" text-anchor="middle" font-size="27" font-weight="700" fill="#fff6e2">Kosher</text><text x="129" y="840" text-anchor="middle" font-size="27" font-weight="700" fill="#fff6e2">guide</text>`,tap:ui=>{gd=1;A.page();ui.draw()}},
+     {k:'trol',x:300,y:690,w:360,h:250,name:'Put it in my trolley',still:1,art:pic('trol',300,690,350,258),tap:ui=>{if(!seen)return ui.say('I haven’t looked for the hechsher yet. I turn it round.');if(f.z[3]){helped('shop');return ui.say(f.z[3],'',1)}A.good(3);ui.done('in')}},
+     {k:'pack',x:350-w/2,y:662-h,w,h,name:`${f.z[0]}. ${side?`Ingredients: ${f.z[1]} ${MARK[f.z[2]][0]}`:'I turn it round'}`,dot:side?0:1,art:`<ellipse cx="350" cy="664" rx="${w*.5}" ry="12" fill="#3a2010" opacity=".2"/>${pack9(d,f.z,350,662,h,side)}`,tap:ui=>{side=1-side;if(side)seen=1;A.cloth();ui.draw();ui.say(f.z[0],side?f.z[1]+' Is there a hechsher on it?':'')}}]})};
+ for(;;){const nd=short();
+  q=await stroll({W,at,say:c,sub:s,see:1400,back,
+   tray:()=>mine||!trol?[]:NEED.map(i=>{const g=SHOP[i].g,[w,h]=META[g],k=Math.min(74/w,66/h);return{k:'l'+i,name:`Noa’s list: ${SHOP[i].n}${IN.includes(i)?', in the trolley':''}`,box:'0 0 100 76',svg:`<g ${IN.includes(i)?'opacity=".4"':''}>${pic(g,50-w*k/2,38-h*k/2,w*k,h*k)}</g>${IN.includes(i)?tick7(76,54):''}`}}),
+   pick:(k,ui)=>{const i=+k.slice(1);ui.hold(null);ui.go(AT[i][0]+AT[i][3])},
+   things:()=>!trol?[{k:'take',x:280,y:590,w:200,h:170,name:'The trolleys',art:`<ellipse cx="380" cy="752" rx="104" ry="10" fill="#3a2010" opacity=".28"/>${pic('trol',310,570,240,177)}${pic('trol',270,578,240,177)}`}]:[
+    {k:'apple',x:490,y:380,w:150,h:80,name:'Apples',art:fruit('apple',566,440)},{k:'banana',x:650,y:380,w:150,h:80,name:'Bananas',art:fruit('banana',726,440)},
+    {k:'cert',x:984,y:482,w:142,h:128,name:'The bakery’s certificate',art:`<path d="M988 486H1122V604H988Z" fill="#d9a441" ${INK7s}/><path d="M997 495H1113V595H997Z" fill="#fffaf0"/>${pic('uos',1030,499,50,44)}<path d="M1012 554H1098M1012 567H1098M1028 580H1082" stroke="#8a7a66" stroke-width="4"/>`},
+    {k:'bagel',x:866,y:376,w:170,h:90,name:'Bagels',art:[0,1,2].map(i=>prop7('bagel',900+i*50,456-i%2*4,58)).join('')},{k:'dnut',x:1076,y:376,w:170,h:90,name:'Doughnuts',art:[0,1,2].map(i=>prop7('dnut',1110+i*50,456-i%2*4,56)).join('')},
+    ...[0,3,1,2].flatMap(i=>facing(i).map(f=>({k:`${i}_${f.j}`,x:f.x-46,y:f.y-Math.max(f.h,100),w:AT[i][3]-8>100?92:AT[i][3]-8,h:Math.max(f.h,100),dot:0,name:`${f.z[0]} ${SHOP[i].n}`,art:pack9(SHOP[i],f.z,f.x,f.y,Math.min(f.h,(AT[i][3]-12)*META[SHOP[i].g][1]/META[SHOP[i].g][0]),0)}))),
+    {k:'pay',x:2950,y:300,w:470,h:170,name:'The till'}],
+   tap:(k,h,ui)=>{
+    if((k==='bagel'||k==='dnut')&&!cert)return ui.say('Bread and cakes need supervision. I look for the bakery’s certificate first.','',1);
+    if(k==='pay'&&nd.length){const L=nd.map(i=>SHOP[i].n);return ui.say(`Noa still needs ${L.length>1?L.slice(0,-1).join(', ')+' and ':''}${L[L.length-1]}.`)}
+    if(k==='pay'&&!IN.length&&!ME.length)return ui.say('There’s nothing in my trolley yet.');
+    ui.done(k)}});if(gone())return 0;s='';
+  if(q==='pay')break;
+  if(q==='take'){trol=1;A.clink();at=560;c='I walk along the shelves.';s=mine?'I take what I like.':'Noa’s list is at the bottom. I may buy something for myself too.';continue}
+  if(q==='cert'){cert=1;at=1050;A.page();box7(700,760,`<rect x="-2000" y="-2000" width="5000" height="5000" fill="#f0e3c8"/><path d="M70 50H630V700H70Z" fill="#8a5d38" ${INK7}/><path d="M104 84H596V666H104Z" fill="#fffaf0" ${INK7s}/><text x="350" y="160" text-anchor="middle" font-size="46" font-weight="700" fill="#2a1c22">Kosher certificate</text>${pic('uos',235,190,230,201)}<text x="350" y="452" text-anchor="middle" font-size="31" fill="#2a1c22">Everything baked here</text><text x="350" y="492" text-anchor="middle" font-size="31" fill="#2a1c22">is under the supervision</text><text x="350" y="532" text-anchor="middle" font-size="31" fill="#2a1c22">of the Beth Din.</text><text x="350" y="610" text-anchor="middle" font-size="31" font-weight="700" fill="#2a1c22">This year</text>`,[50,40,600,680]);await okay('It’s the Beth Din’s certificate, and it’s for this year.','The bread and the cakes here have a hechsher.');if(gone())return 0;c='Now I can buy bread here.';continue}
+  if(MINE[q]){at={apple:566,banana:726,bagel:940,dnut:1150}[q];if(ME.includes(q)){c='I have some of those already.';continue}ME.push(q);A.cloth();c=`${MINE[q][0]} for me.`;s=q==='apple'||q==='banana'?'Fresh fruit has no hechsher on it, and needs none.':'';continue}
+  const i=+q[0],f=facing(i)[+q[2]];at=f.x;
+  /* a second one of what I've already checked is for me */
+  if(IN.includes(i)&&!f.z[3]){if(ME.includes(KEY[i]))c=`I have ${SHOP[i].n} already.`;else{ME.push(KEY[i]);A.cloth();c=`The same again, for me.`}continue}
+  const z=await hold(f);if(gone())return 0;
+  if(z==='in'){if(NEED.includes(i)){IN.push(i);const n=short().length;c=n?`The ${SHOP[i].n} ${i===0||i===3?'are':'is'} in my trolley.`:'I have everything for Noa.';s=n?'':'I may buy something for myself too, or pay.'}else{if(!ME.includes(KEY[i]))ME.push(KEY[i]);c=`${MINE[KEY[i]][0]} for me.`}}else c='I put it back.'}
+ at=3060;A.tone(988,.1,.08);A.tone(1319,.2,.07,.12);LS.set('bought_'+S.who,[...new Set([...(mine?[]:bought()),...ME])]);return 1}
+async function atShop(gone){if(!await shopTrip(gone)||gone())return;
+ /* I give Noa her bag */
+ const bag9=x=>`<ellipse cx="${x}" cy="1352" rx="92" ry="10" fill="#3a2010" opacity=".3"/>${[0,1,2,3].map(i=>{const g=SHOP[i].g,[w,h]=META[g],H=[120,120,70,84][i];return pic(g,x-62+i*40-H*w/h/2,1246-H+[30,20,20,26][i],H*w/h,H)}).join('')}<path d="M${x-88} 1220H${x+88}L${x+74} 1350H${x-74}Z" fill="#c9a66b" ${INK7}/><path d="M${x-36} 1222q36 -56 72 0" fill="none" stroke="#3a2417" stroke-width="7"/>`,door=(g,t)=>{view('noadoor',450,(g?'':bag9(300))+`<g id="noa">${noaPic(1)}</g>`+(g?bag9(250)+TP('give',150,1110,210,250,'Noa’s bag'):''));lookAt(450,960,1000)};
+ door(1);await pickOne('Noa is at her door.','I give her the bag.',[]);if(gone())return;A.cloth();door(0);await okay('Noa: “You found everything! Thank you. Now I can start cooking.”',S.who==='m'?'Leah and Josh are here already. Leah: “We’ll help her unpack.”':'','You’re welcome')}
