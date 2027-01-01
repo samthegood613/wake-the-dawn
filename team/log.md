@@ -1669,3 +1669,5 @@ Rachel covers her eyes in left-side and rear views. Cut the poses and place them
 White shirt front and back, then blue shirt front and back. Keep the same shoe baseline.
 
 Landscape daytime kiddush hall. Scale to 1200 by 800 when integrating.
+
+Full-length raised-cup pose for the kiddush hall.
