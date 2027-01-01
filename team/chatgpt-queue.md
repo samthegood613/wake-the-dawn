@@ -48,6 +48,10 @@ Already settled, so there's no need to ask:
 - c. The park and Pretzel: painted. Thank you.
 - d. The table at home after Shabbat, for Melaveh Malkah: night, one plate, the end of a challah, a pot of tea.
 
+### 3b. Breakfast, props on green
+- a. My coffee mug, plain and blue-grey, like the mugs on the kitchen shelf: black coffee, coffee with milk, and empty. Seen from the side, a little from above.
+- b. A wedge of yellow cheese on a small plate, the same one as in the painted fridge, for the table.
+
 ### 4. Sukkot
 - a. A back yard in Cape Town, seen from the kitchen door: the house wall with the roof's edge on the left, a big tree on the right, a tall neighbour's wall at the back, a washing line across one corner, open lawn in the middle. Day, then night. 1200 by 800.
 - b. The sukkah to stand in that yard, on green: a wooden frame; walls of wooden panels, of canvas tied down, and of a loose flapping sheet; then the roof of palm branches and bamboo in five steps, from bare to very thick.

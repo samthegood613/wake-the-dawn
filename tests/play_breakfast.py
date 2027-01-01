@@ -91,8 +91,14 @@ def run(p,who,W,H,part):
         begin(1,{'davened':0});tap('fridge');pg.wait_for_selector('#panel [data-a]');t=pg.inner_text('#panel')
         if ('Shema and the Amidah' if who=='w' else 'I daven first') not in t:E.append('not yet: '+t[:90])
         sh('notyet');pg.click('#panel [data-cl]')
-        tap('water');pg.wait_for_timeout(3500)
-        if 'coffee later' not in cap() or pg.query_selector('#objs .stw'):E.append('kettle before davening: '+cap())
+        # coffee before davening is allowed, and black
+        tap('water');pg.wait_for_selector('#objs .stw',state='attached');pg.wait_for_timeout(1200);tap('mug');pg.wait_for_selector('.hs[data-h=coffee]',state='attached')
+        tap('fridge');pg.wait_for_timeout(2500)
+        if 'black' not in cap():E.append('milk before davening: '+cap())
+        sh('black');tap('coffee');pg.wait_for_selector('#shul .tp[data-g=coffee]',state='attached',timeout=20000);pg.wait_for_timeout(500)
+        G('coffee');say('Shehakol');G('coffee',300);G('coffee',1000);home();pg.wait_for_timeout(300)
+        if 'coffee before davening' not in cap():E.append('after coffee before davening: '+cap())
+        sh('coffee_before')
         # after davening: the kettle, a mug, milk from the fridge, Shehakol, and I drink. Then black, without the fridge
         for milk in(1,0):
             begin(2);tap('water');pg.wait_for_selector('#objs .stw',state='attached');pg.wait_for_timeout(1200);sh('steam')

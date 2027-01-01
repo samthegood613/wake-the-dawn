@@ -8,7 +8,7 @@ Finished when all of this is in `next`, a full play-through as Daniel and as Rac
 | 1 | Short on time: a late morning, using the book's chart (6.8) | ChatGPT | Done, in `next` |
 | 2 | Phone dilemmas: lashon hara, tzedakah, supper with a friend who doesn't keep kosher (6.13, 6.15, 6.16) | Claude | Done, in `next` |
 | 3 | Ask the Rabbi: the milk spoon in the meat pot. An open question is a good ending | Claude | Done, in `next` |
-| 4 | More breakfasts, and what to say first when there are two foods (`team/data/food-brachot.md`) | Claude | Done, in `next`. The banana, rusk and juice appear once I've learnt the order of brachot |
+| 4 | More breakfasts, and what to say first when there are two foods (`team/data/food-brachot.md`) | Claude | Done, in `next`. Since 1 January it is played from the open fridge and on my table, with coffee. The banana, rusk and juice appear once I've learnt the order of brachot |
 | 5 | A luach on the wall at home, with today's Hebrew date | ChatGPT | Done, in `next` |
 | 6 | Tefillin: Daniel puts them on in shul, with a friend beside him. Windings are not taught | Claude | Done, in `next` |
 | 7a | Rachel and the women in shul: the approved pictures, cut out and used | Claude | Done, in `next` |

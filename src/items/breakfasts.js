@@ -51,12 +51,13 @@ async function atTable(ks){const my=++run,gone=()=>my!==run,T=MTAB.home,P=ks.len
   if(right!=='x'){cap('');await sayIt(right);if(gone())return}
   F().ate=1;did('eat');if(ks.length>1)played('food')}
  else{F().cof=3;S.t+=5}
- kitchenAgain()}
+ kitchenAgain();if(cof&&!F().davened)cap('I may drink coffee before davening.','Peninei Halacha, Tefillah 12:7')}
 function eat(k){const q=FOOD[k];if(had(k))return cap('I’ve had enough '+q.f+' for now.');if(!clean())return needWash('eat');atTable([k])}
 /* two foods at once, straight to the table: the chapter and the book both come here. Sam: Ha'etz comes before Shehakol */
 function twoFoods(){if(!knows('order'))return learnFirst('order');if(!clean())return needWash('eat');atTable(['apple','yoghurt'])}
-/* coffee, after davening: the kettle, then a mug from the shelf. Milk is in the fridge */
-async function boil(){const f=F();if(f.boil||busy)return;busy=true;A.water();await wait(1000);f.boil=1;for(let i=0;i<4;i++)A.noise(2600+i*500,.6,.03+i*.012,i*.4,.6);objects();hots();save();await wait(700);busy=false}
+/* coffee: the kettle, then a mug from the shelf. Milk is in the fridge.
+   Before davening it is allowed, and black. Peninei Halacha, Tefillah 12:7: "הרגיל לשתות תה או קפה בבוקר... מותר לו לשתותם לפני התפילה... אבל לא יוסיף חלב בקפה. ומי שבלא חלב אינו יכול לשתות... מותר לו" */
+async function boil(){const f=F();if(f.boil||busy)return;if(!f.modeh)return nudge('I’d like to say '+MA()+' first.');if(!clean())return needWash('have some coffee');busy=true;A.water();await wait(1000);f.boil=1;for(let i=0;i<4;i++)A.noise(2600+i*500,.6,.03+i*.012,i*.4,.6);objects();hots();save();await wait(700);busy=false}
 function pour(){const f=F();if(f.cof)return;f.cof=1;A.water();objects();hots();save()}
 /* steam, over the kettle or the cup, in the room */
 const STEAMK=()=>`<g fill="none" stroke-linecap="round">${[['M12 46c-6-9 6-15 0-26',0],['M22 44c-6-10 6-17 0-30',-1.1],['M31 46c-6-9 6-15 0-26',-2.2]].map(([d,t])=>`<g class="stk" style="animation-delay:${t}s"><path d="${d}" stroke="#8c7a66" stroke-width="5" opacity=".45"/><path d="${d}" stroke="#fff" stroke-width="3"/></g>`).join('')}</g>`,
