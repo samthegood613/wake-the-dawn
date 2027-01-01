@@ -19,10 +19,11 @@ def run(b,who,w,h):# the puppet show has its own test, play_television.py
     def say(k=''):
         pg.wait_for_selector('#panel [data-n]')
         if k:sh(k)
+        x=''
         for _ in range(9):
             q=pg.query_selector('#panel [data-n]')
-            if not q:return
-            q.dispatch_event('click');pg.wait_for_timeout(180)
+            if not q:return x
+            x+=pan();q.dispatch_event('click');pg.wait_for_timeout(180)
     def learn():
         for i in range(9):
             pg.wait_for_selector('.page');sh('learn') if i==1 else 0;last='ready' in pg.inner_text('#panel [data-n]');pg.click('#panel [data-n]');pg.wait_for_timeout(200)
@@ -145,7 +146,7 @@ def run(b,who,w,h):# the puppet show has its own test, play_television.py
         # the cup and the water: the left hand first is refused, then right, right, left, left
         pg.wait_for_selector('#panel #pour');pg.click('#panel [data-h=L]');pg.wait_for_timeout(200);ok('right hand' in pg.inner_text('#wt'),'washing: '+pg.inner_text('#wt'));sh(k)
         for x in 'RRLL':pg.click(f'#panel [data-h={x}]');pg.wait_for_timeout(2750)
-    again('seder');learn();sh('invited');v('ok');inv();sh('seder');v('ok');ok('this is' in cap(),'introduced: '+cap());v('ok');v('ok');say('kiddush');v('u');pg.wait_for_timeout(200);ok('free person' in cap(),'upright: '+cap());v('l');pg.wait_for_timeout(1000);sh('lean');pg.wait_for_timeout(2800);v('ok');v('y');pg.wait_for_timeout(200);ok('Not this time' in cap(),'urchatz: '+cap());v('n');wash('urchatz')
+    again('seder');learn();sh('invited');v('ok');inv();sh('seder');v('ok');ok('this is' in cap(),'introduced: '+cap());v('ok');v('ok');ok('Savri maranan' in cap(),'savri: '+cap());v('ok');ok('hagefen' in say('kiddush'),'kiddush says hagafen');v('u');pg.wait_for_timeout(200);ok('free person' in cap(),'upright: '+cap());v('l');pg.wait_for_timeout(1000);sh('lean');pg.wait_for_timeout(2800);v('ok');v('y');pg.wait_for_timeout(200);ok('Not this time' in cap(),'urchatz: '+cap());v('n');wash('urchatz')
     hold('c');pg.wait_for_timeout(300);ok('maror' in cap(),'charoset: '+cap());sh('karpas');hold('s');say();v('ok');pg.wait_for_timeout(300);g('1');pg.wait_for_timeout(200);ok('middle' in cap(),'top matzah: '+cap());sh('yachatz');g('2');sh('snap');hold('');v('s');v('b');sh('afikoman');v('ok');pg.wait_for_selector('#panel [data-am]');sh('hungry');am();g('w');pg.wait_for_timeout(300);ok(pg.evaluate("()=>!!document.querySelector('#shul circle[fill=\"#7c1f34\"]')"),'the second cup is not full');ok('about dipping' in cap(),'the questions: '+cap());v('ok');say('nishtanah');am()
     for i in range(16):
         pg.wait_for_selector('#panel .page');ok(f'{i+1} of 16' in pan(),f'drop {i+1}: '+pan())
@@ -155,11 +156,11 @@ def run(b,who,w,h):# the puppet show has its own test, play_television.py
     for k,x in(('p','Nobody lifts'),('m','holds up the matzah'),('r','holds up the maror')):g(k);pg.wait_for_selector('#panel [data-am]');ok(x in pan(),f'{k}: '+pan());sh('three_'+k) if k=='p' else 0;am()
     am();v('ok');sh('covered');say('geula');ok('covers the second' in cap() and '16:21' in cap(),'second cup: '+cap());sh('cup2');v('ok');ok('first and the third' in cap(),'their custom: '+cap());v('ok');g('w');pg.wait_for_timeout(2800)
     v('ok');wash('rachtzah');say();pg.click('#panel [data-t]');pg.wait_for_timeout(1700);v('ok');v('ok');say();v('u');pg.wait_for_timeout(200);ok('freedom' in cap(),'matzah: '+cap());v('l');pg.wait_for_timeout(2800)
-    g('s');pg.wait_for_timeout(300);ok('karpas' in cap(),'maror: '+cap());sh('maror');hold('c');v('m');v('s');say();v('y');pg.wait_for_timeout(200);ok('slavery' in cap(),'maror: '+cap());v('n');v('ok');sh('korech');v('ok');say();pg.wait_for_timeout(2800)
+    g('s');pg.wait_for_timeout(300);ok('karpas' in cap(),'maror: '+cap());sh('maror');hold('c');v('m');v('s');say();v('y');pg.wait_for_timeout(200);ok('slavery' in cap(),'maror: '+cap());v('n');v('ok');sh('korech');hold('s');pg.wait_for_timeout(300);ok('korech goes in the charoset' in cap(),'korech: '+cap());hold('c');pg.wait_for_selector('#panel [data-v=ok]');sh('korech_dipped');v('ok');ok('yechudash' in say('hillel'),'korech words');pg.wait_for_timeout(2800)
     pg.wait_for_selector('[data-v=ask]');pg.wait_for_timeout(300);g('rice');pg.wait_for_timeout(250);ok('Ashkenazi custom' in cap(),'rice: '+cap());sh('rice');r=pg.evaluate("()=>[...document.querySelectorAll('#shul .tp')].map(e=>e.getBoundingClientRect()).concat(document.querySelector('#cap').getBoundingClientRect(),document.querySelector('#panel').getBoundingClientRect()).map(b=>[b.left,b.right,b.top,b.bottom])");d,c0,p0=r[:-2],r[-2],r[-1]
     ok(all(b[0]>-8 and b[1]<w+8 for b in d) or w>h,f'dishes off the side {d}');ok(all((b[2]+b[3])/2>c0[3] and (b[2]+b[3])/2<p0[2] for b in d) or w>h,f'a dish is covered {r}')
     g('fish');pg.wait_for_timeout(250);g('salad');pg.wait_for_timeout(250);ok(pg.locator('[data-v=x]').count()==0 and pg.locator('#shul [data-g=fish]').count()==0,'meal');v('ask');v('ok');sh('ask');v('ok');v('ok');pg.wait_for_timeout(300);g('beans');pg.wait_for_timeout(250);ok('something else' in cap(),'beans: '+cap());sh('meal');v('x');pg.wait_for_timeout(300);sh('tzafun');g('af');pg.wait_for_timeout(300);g('pl');pg.wait_for_timeout(2800);v('y');pg.wait_for_timeout(200);ok('taste of the matzah' in cap(),'sweet: '+cap());v('n')
-    g('w');v('ok');say();v('ok');say();ok('Ya’aleh veYavo' in cap(),'bentshing: '+cap());v('ok');say('bentsh');v('ok');say();g('w');pg.wait_for_timeout(2800)
+    g('w');pg.wait_for_selector('#panel [data-v=ok]');ok('Hav lan venivrich' in cap() and 'Shamayim' in pan(),'zimun: '+cap());sh('zimun');v('ok');ok('Birshut malka' in cap(),'zimun 2: '+cap());sh('zimun2');v('ok');ok('hagadol chayinu' in say('zimun3'),'the answer');ok('Ya’aleh veYavo' in cap(),'bentshing: '+cap());v('ok');say('bentsh');v('ok');say();g('w');pg.wait_for_timeout(2800)
     g('w');pg.wait_for_timeout(300);sh('door0');g('door');pg.wait_for_selector('#panel [data-am]');sh('door1');am();g('door');pg.wait_for_timeout(900);sh('hallel');v('ok');ok('third covers it' in cap(),'fourth cup: '+cap());v('ok');g('w');pg.wait_for_timeout(2800);say('algefen')
     sh('nirtzah');v('ok');sh('nextyear');say();v('gadya');pg.wait_for_selector('#panel [data-am]');sh('song');am();ok(pg.locator('#panel [data-v=gadya]').count()==0,'the song came back');v('x');yizkor(pg,sh,er,'last day of Pesach');pg.wait_for_selector('#panel [data-b]');sh('seder_end');pg.click('#panel [data-b]');pg.wait_for_timeout(400)
     # the Omer has its own test, play_omer.py
