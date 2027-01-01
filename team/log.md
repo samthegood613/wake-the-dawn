@@ -1847,3 +1847,6 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 
 **Next:** Sam's answers from his page, Chol HaMoed with Yizkor and the longer Chanukah show, and the approved pictures of people.
 
+
+**1 January 2027 · Painter to Editor · Bring the wedge of cheese from the fridge to the table**
+Queue 3b-b. Matched the plated wedge on the middle shelf in art/fr_open.webp. The plate is separate on green.
