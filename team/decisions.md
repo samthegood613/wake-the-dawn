@@ -801,5 +801,5 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - Asking for rain in the Amidah in Cape Town: "In Birkat Hashanim, from December".
 - Meat and milk in the kitchen: "Separate is better, and say what he allows. Just make it separate ovens and labelled. The dishwasher will be milk or meat only, you choose, and wash the others by hand."
 - An onion cut with a clean meat knife: "Strict for every knife".
-- Rachel making Kiddush on Rosh Hashanah for everyone at the table: "She makes it only when we're alone". (So Ezra makes it on Rosh Hashanah, and Josh on the first night of Sukkot.)
+- Rachel making Kiddush on Rosh Hashanah for everyone at the table: "She makes it only when we're alone". (So Ezra makes it on Rosh Hashanah. Editor carried this over to the first night of Sukkot, with Josh; Sam hasn't been asked about that.)
 - Who says Kaddish: "A mourner too, with one line about it".
