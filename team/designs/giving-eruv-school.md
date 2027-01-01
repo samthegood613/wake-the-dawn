@@ -22,6 +22,35 @@ Which envelope comes first (6:5, 6:11): food comes before clothes, and clothes b
 | A tenth | The month works as it is. |
 | More, up to a fifth | The month doesn't add up until something goes. I choose what, by taking it out of the month. |
 
+### Savings (Sam's rule; the prices and the number of paydays are Editor's, for Sam to change)
+
+There are fifteen parts in a hundred that I can give or keep. What I don't give goes into the envelope marked "For later", and it stays there from month to month.
+
+| I give | I save | |
+|---|---|---|
+| Nothing | 3 shares | Three times quicker than at a tenth |
+| 5% | 2 shares | Twice as quick |
+| 10% | 1 share | |
+| 15% | Nothing | And nothing has to go |
+| 20% | One share short | Something has to go: coffee, or a thing from home |
+
+Prices in shares: phone 1, coffee machine 2, guitar 2, this year's model of the car 6. There are six paydays in the story, so at nothing the car comes on the second, and at a tenth it comes on the sixth. A payday after the first can be done in one tap: "The same as last month."
+I can buy whenever there's enough, whatever I give that month. Everybody can have nice things, and a tenth means waiting for them.
+
+### Things to buy when I give less (the coffee machine is Sam's; the rest is Editor's, for Sam to change)
+
+Each thing I buy is seen every day afterwards, and brings one mitzvah or one question with it. None of them is better than what giving does, and nobody remarks on either.
+
+| I buy | I see | What comes with it |
+|---|---|---|
+| **The coffee machine.** Building now | On the counter every morning. I put in the cup, press, and it pours. Shehakol as before | It has a screen, so the mikveh would probably spoil it. Rabbi Melamed (Kashrut 31:10): whoever is lenient with an electric machine may be, and where it can be done it's right to toivel without a bracha. The metal milk jug comes off and is toivelled by itself with a bracha, as he writes of blender blades. On Shabbat the machine stays off and I make it from the urn. It becomes a milk thing |
+| A good armchair | In the living room, and I sit in it with a book | Checked for wool and linen, like the suit |
+| A barbecue for the balcony | Friends on a Sunday | Meat only; the grid is toivelled |
+| A weekend away | The bag in the hall, and a room by the sea | Tefillat HaDerech; what I take to eat |
+| A better bicycle (Daniel), a new coat (Rachel) | In the street | Shehecheyanu on something new that I'm glad of |
+
+If I later give more than a tenth, the machine is one of the things I can sell, and the place on the counter stays empty.
+
 ### What I give up (Mine, for Sam to change)
 
 It should be a comfort of my own: never a need, never a mitzvah, never a gift from someone, never something that belongs to my husband or wife, and never a debt. Money I owe is paid before anything (6:12).
@@ -138,6 +167,8 @@ Mrs Levin asks for help on a Thursday. What's taught is the Rambam's eight rungs
 3. **Taking it.** A box goes to a door. I can ring and wait, or leave it on the step, ring and go. Each is a rung, and the second is higher. I walk round the corner before the door opens.
 4. **How I speak.** An old man does open his door. What I say matters: a kind word is part of the mitzvah, and a sour face takes away from it.
 5. **The top rung.** One of the boxes comes back, with a note: this family doesn't need it any more, because someone found the father work. The highest way to give is a job, a loan or a partnership, so that a person doesn't need to ask. I know of a job at my work, and I send Mrs Levin the notice.
+
+**As built:** the numbers above are the order of the plan, and not the Rambam's. His are: 1 work, a loan or a partnership (10:7); 2 neither knows (10:8); 3 only the giver knows (10:9); 4 only the one who takes knows (10:10), which is my crate of oranges with my name on it while my back is turned; 5 into his hand before he asks (10:11); 6 after he asks (10:12), at the hatch; 7 less than is needed, with a pleasant face (10:13), at the hatch; 8 with sadness (10:14), which has its card already. The sour face is 10:4.
 
 The ladder hangs in the food bank afterwards, and I can tap a rung to see what I did there.
 

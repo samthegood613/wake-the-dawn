@@ -1,4 +1,5 @@
 import sys,os
+from kaddish_steps import kaddish
 from playwright.sync_api import sync_playwright
 from tef import put_on,take_off
 # plays what Sam's testers asked for: the phone, all the breakfast foods, Noa's door, the car, the yad, and looking round the shul.
@@ -55,9 +56,9 @@ def run(b,who,w,h):
     def big(k):  # each thing is big enough for a finger, and clear of the badge
         for r in pg.evaluate("()=>[...document.querySelectorAll('#shul .tp rect')].map(e=>{const r=e.getBoundingClientRect();return[e.parentNode.dataset.g,Math.round(Math.min(r.right,innerWidth)-Math.max(r.left,0)),Math.round(r.height)]})"):ok(min(r[1:])>=40,f'{k}: too small to tap {r}')
         ok(pg.evaluate("()=>innerHeight-document.querySelector('#panel').getBoundingClientRect().bottom")>=80,k+': the buttons reach the badge')
-    pg.locator('.hs[data-h=door]').dispatch_event('click');pg.wait_for_selector('#panel [data-vs]');sh('door');pg.click('#panel [data-vs]');g('to');pg.wait_for_selector('#shul [data-g=ark]',timeout=20000);sh('visit');big('visit');ok(dots()==['ark','lamp','mec','seat'],'dots: '+str(dots()));ok('Leave' in pan(),'no way to leave: '+pan())
+    pg.locator('.hs[data-h=door]').dispatch_event('click');pg.wait_for_selector('#panel [data-vs]');sh('door');pg.click('#panel [data-vs]');g('to');pg.wait_for_selector('#shul [data-g=ark]',timeout=20000);sh('visit');big('visit');ok(dots()==['ark','lamp','loose','mec','seat'],'dots: '+str(dots()));ok('Leave' in pan(),'no way to leave: '+pan())
     for q in('seat','mec','lamp'):g(q);pg.wait_for_selector('#panel [data-v=b]');sh('v_'+q);v('b');pg.wait_for_timeout(250)
-    ok(dots()==['ark'],'tapped things still glow: '+str(dots()));ok(pg.locator('#shul .tp').count()==4,'a tapped thing has gone');ok(not cap().strip(),'words about looking: '+cap());ok(not any(q in cap()+pan() for q in'0123456789'),'something is counted: '+cap())
+    ok(dots()==['ark','loose'],'tapped things still glow: '+str(dots()));ok(pg.locator('#shul .tp').count()==5,'a tapped thing has gone');ok(not cap().strip(),'words about looking: '+cap());ok(not any(q in cap()+pan() for q in'0123456789'),'something is counted: '+cap())
     v('case')
     for i,wrong in((0,2),(1,0),(2,1)):
         g(f'sh{i}');pg.wait_for_selector('.page.opening');pg.wait_for_timeout(400);sh(f'shulbook{i}');pg.click('#panel [data-n]');pg.wait_for_timeout(300)
@@ -87,6 +88,7 @@ def run(b,who,w,h):
         # the rest of davening, and the drasha
         pg.click('#panel [data-x]')
         for _ in range(30):
+            if pg.query_selector('#panel .kdh'):kaddish(pg,er)
             if pg.query_selector('#panel [data-ds]'):break
             if pg.query_selector('#shul .tp[data-g=hand]'):take_off(pg,er,drag=0);continue
             z=pg.query_selector('#panel [data-v=ok]')
@@ -95,12 +97,12 @@ def run(b,who,w,h):
                 if pg.query_selector('#panel [data-x]') or pg.query_selector('#panel [data-ds]'):break
                 pg.click(f'#panel [data-v={k}]');pg.wait_for_timeout(1000)
             q=pg.query_selector('#panel [data-x]')
-            if q:q.click();pg.wait_for_timeout(200)
+            if q:q.click();pg.wait_for_timeout(300)
     daven()
     pg.click('#panel [data-ds]');pg.wait_for_timeout(500);sh('rabbi');pg.click('#panel [data-ls]');pg.wait_for_timeout(500);sh('drasha');ok('Rambam' in pan(),'no drasha')
     # after the drasha I look round: the ark, behind its curtain, the bookcase, one book, and I leave
     pg.click('#panel [data-lk]');pg.wait_for_selector('#shul [data-g=ark]',timeout=20000);sh('round');big('round');ok(cap().strip()=='Davening has finished.','round: '+cap())
-    g('ark');pg.wait_for_timeout(700);big('curtain');sh('r_curtain');g('in');pg.wait_for_timeout(300);ok('Torah scrolls' in cap(),'inside: '+cap());sh('r_ark');v('b');pg.wait_for_timeout(250);ok('ark' not in dots() and len(dots())==3,'ark dot: '+str(dots()))
+    g('ark');pg.wait_for_timeout(700);big('curtain');sh('r_curtain');g('in');pg.wait_for_timeout(300);ok('Torah scrolls' in cap(),'inside: '+cap());sh('r_ark');v('b');pg.wait_for_timeout(250);ok('ark' not in dots() and len(dots())==4,'ark dot: '+str(dots()))
     v('case');g('sh0');pg.wait_for_selector('.page.opening');pg.wait_for_timeout(400);sh('r_book');pg.click('#panel [data-n]');pg.wait_for_timeout(300);g('sh0');pg.wait_for_timeout(300);v('b');pg.wait_for_timeout(250);sh('r_back')
     v('home');pg.wait_for_function("()=>document.querySelector('#cap').innerText.trim()",timeout=40000);sh('r_home');ok('home from shul' in cap(),'home after looking: '+cap())
     # another morning: I daven, glance round and leave at once. Nothing is said about it. Daniel goes by bicycle

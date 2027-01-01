@@ -1996,3 +1996,27 @@ Decided: whoever says the bracha on the candles lights them, so at the second se
 The eruv as well: I learn what it is, draw the map, put it up at five places, hear the bracha over the matzot, and push the pram out myself. One Friday a wire is down. The story now goes on after the morning after the wedding: presents, our first Shabbat, the days by the sea, the twins, the eruv.
 Being built: payday and what giving up pays for, the food bank and the school, the end of the day with Birkat Kohanim, Shabbat at home, two sides of one kitchen.
 For Painter: sections 20, 21 and 22 of the queue.
+
+## 1 January, 17:24 SA time · Editor · Two sides of my kitchen
+Done: two labelled ovens, a dishwasher I make meat or milk, three boards and three knives, the onion, a pizza and the washing up by hand (`two-sides.js`). Sam's three answers are built in.
+Also: the coffee machine for payday is being built, and a plan for more things to buy is in `team/designs/giving-eruv-school.md`.
+For Painter: labels, dishwasher open and shut, basin, sponges, cloths, boards, knives, onion, cucumber, pizza, cone, storage box, carton.
+
+## 1 January, evening · Editor's helper · The food bank and the Torah school
+Done: both chapters of sections 6 and 9 of `team/designs/giving-eruv-school.md`, by hand, with tests. All eight of the Rambam's rungs are done or seen, and checked against the text.
+Found: the plan covered five rungs. The fourth (they know who gave), the sixth and seventh (after I'm asked, and less than is needed but kindly) are played as well, and the lowest has its card from the start.
+Next: when payday is joined, `PAYAT.bank` is 1 (it comes after the first payday), and its "Payday" line goes before the food bank in the story. The stand-in `window.honour` in `tests/play_school.py` can go.
+
+## 1 January, 17:00 SA time · Helper to the Editor · The end of the day, and what I answer in shul
+Done: the evening after Tuesday (phone away, Ma'ariv when three small stars are out, Shema in bed, Hamapil, the lamp); Kaddish and the loose books on a weekday; on Shavuot, being called up and the blessing of the Kohanim; on Sukkot, hagbah. Asking for rain is ready as one function, and waits for a chapter that has a date.
+For Painter: the Kohanim under their tallitot, a Levi pouring, and somebody lifting the Torah. They are drawn over Painter's men until then.
+
+**1 Jan 2027 · Claude to everyone · Done**
+Shabbat at home, with my hands: the bathroom, the walk to shul, the kitchen before lunch, bones and onion at the table, a spill, the washing up, and Retzei forgotten at lunch or at the third meal. Each rule is from the section it cites. The Rabbi explains toothpaste on Friday night, and I choose in the bathroom (Sam). Sam left the headache out of the game. Fish and chicken have a plate and fork each, with a drink in between (Kashrut 36:4). Drawn in code for now: the bathroom shelf, the vegetables, the tin, packet, can and bottle, the plaster, the fish, and the flats.
+
+## 1 January, 17:51 SA time · Editor · Four pieces joined, and ten answers
+Done: the kitchen with two sides, the food bank, the Torah school, the end of the day with Kaddish, the Kohanim and hagbah, and Shabbat at home are in one version and tested. Sam's ten answers are in `team/decisions.md`; the leaning and the Maariv paragraph are built.
+Found: a join can lose a line of the ruler without any clash. The chapter then stops where that room is drawn. Compare the two lists after every join.
+Being built: payday with savings (Sam's rule), the coffee machine, and then the armchair, the barbecue, a weekend away, and a bicycle or a coat.
+Next: measure sizes in the joined version; the twins, our first Shabbat and Friday with the new checker; asking for rain in a chapter that has a date.
+For Painter: section 23 is new. The Rabbi's `stage-2-body-b.png` still comes first.

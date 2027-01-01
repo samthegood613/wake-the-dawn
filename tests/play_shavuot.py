@@ -1,6 +1,7 @@
 import sys,os
 from yizkor_steps import yizkor
 from taps import make
+from kohanim_steps import called_up,birkat
 from playwright.sync_api import sync_playwright
 # plays the night of Shavuot with real taps and drags: python3 tests/play_shavuot.py m,390,780 w,320,568
 # m: the three books, the shiur, tea and cheesecake, and the dawn. w: the shiur missed, a nap, and the dawn. Then both go home to bed. Prints ERRORS [] if all is well
@@ -78,9 +79,12 @@ def run(b,who,W,H):
     else:
         till('on Yom Tov I may make tea');hit('cup');hit('urn');pg.wait_for_timeout(1500);hit('bag');hit('cup');T.say('Shehakol');room();go('tea');room();ok('had my tea' in cap(),'tea twice: '+cap())
         ruth();ten();room();go('hall');room();ok('chairs are stacked' in cap(),'missed: '+cap());sh('hall_late');chain();room();go('table');till('same line');sh('tired');hit('nap');till('half past five');sh('woke');ask('sinai');till('Bartenura');v('ok');v('n');v('ok');dawn()
-    yizkor(pg,sh,E,'second day of Shavuot');pg.wait_for_selector('#panel [data-b]');sh('end');t=pan();ok('Megillat Ruth' in t and ('over tea' in t and 'until the morning' in t and 'went to the Rabbi’s shiur' in t if who=='m' else 'missed the Rabbi’s shiur' in t and 'slept for a while' in t and 'begins at Sinai' in t),'end: '+t)
+    def second():
+        if who=='m':called_up(pg,T,E)
+        yizkor(pg,sh,E,'second day of Shavuot' if who=='w' else 'back in my seat');birkat(pg,T,E)
+    second();pg.wait_for_selector('#panel [data-b]');sh('end');t=pan();ok('Megillat Ruth' in t and ('over tea' in t and 'until the morning' in t and 'went to the Rabbi’s shiur' in t if who=='m' else 'missed the Rabbi’s shiur' in t and 'slept for a while' in t and 'begins at Sinai' in t),'end: '+t)
     # again: out of the door, and home to bed
-    pg.click('#panel [data-a]');room();go('door');till('walk home to bed');hit('home');yizkor(pg,sh,E,'second day of Shavuot');pg.wait_for_selector('#panel [data-b]');sh('bed');ok('home to bed' in pan(),'bed end');pg.click('#panel [data-b]');pg.wait_for_timeout(500);pg.close();return E
+    pg.click('#panel [data-a]');room();go('door');till('walk home to bed');hit('home');second();pg.wait_for_selector('#panel [data-b]');sh('bed');ok('home to bed' in pan(),'bed end');pg.click('#panel [data-b]');pg.wait_for_timeout(500);pg.close();return E
 if __name__=='__main__':
     with sync_playwright() as p:
         b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);E=[]

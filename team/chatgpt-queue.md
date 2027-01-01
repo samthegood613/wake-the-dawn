@@ -326,3 +326,18 @@ After section 21. The names and the order of the boxes are in `src/items/shabbat
 - c) `game-boxes.png`, on green: twelve boxes of games seen from the front, with a picture on each and **no writing** (the game writes the names): a fish with a crown, a starfish, a mountain with a flag, a seashell, a bowl of kugel, a lighthouse, wooden bricks, a string of beads, a heap of mixed cards, a tub of play dough, a toy xylophone, a game with lights and a battery. None may look like a real game that’s sold.
 - d) `shabbat-children.png`, on green: Ella, 8, dark curly hair and a turquoise dress, and Micah, 6, blue kippah and a white shirt, each sitting at a table seen from the front, and each standing.
 - e) `park-play.png`, on green: a girl in a red dress sitting on a swing, and the same girl with the swing forward; two children running; a frame with two swings that hang by themselves, empty; a football; a small soft ball.
+
+### 23. Kitchen, shul and home, all drawn in code until you paint them
+After section 22. Everything is on green unless it says so, seen from the front, and told apart at the size of a thumbnail. No writing, no brands: the game writes the labels.
+- a) `kitchen-two.png`: a dishwasher shut, and the same one open with its racks empty; a washing-up basin; three sponges and three folded cloths, red, blue and green; three cutting boards with a red, a blue and a green edge; three knives with a red, a blue and a green handle; three small blank labels in the same colours.
+- b) `kitchen-food.png`: a whole onion, two halves, and chopped; a cucumber whole and sliced; a pizza on its tray with no onion, with onion, and baked; an ice cream cone; a storage box with a lid; a carton of milk.
+- c) `coffee-machine.png`: a plain coffee machine with a small dark screen, a cup under it, and its metal milk jug by itself.
+- d) `kohanim.png`: three men in socks, side by side, with their tallitot over their heads and their hands stretched out underneath, so that no face and no hand shows: once facing us, once from behind. The tallit from behind is a rectangle.
+- e) `levi.png`: a man in a tallit pouring water from a silver jug over another man's hands, up to the wrist, into a basin.
+- f) `hagbah.png`: a man in a tallit holding an open Sefer Torah high by its two lower handles, three columns of writing showing: once from the front, and once from behind. Our shul's Torah is Ashkenazi, with two wooden rollers.
+- g) `shul-books.png`: a wooden box with a slot for worn-out holy books, a bin, a siddur lying open face down, and a torn page.
+- h) `shul-night.png`, 1024 by 1536: our shul on a weekday night, lamps on, dark windows, the same seats and the same ark as `shul`. No people.
+- i) `bathroom-shelf.png`, 1024 by 1536, not on green: a bathroom wall with green tiles, an empty wooden shelf, a mirror with nothing in it, and a basin with one tap. Then, on green: a toothbrush in a glass, a tube of toothpaste, liquid soap, a bar of soap in a dish, a comb with wide teeth, a hairbrush.
+- j) `shabbat-kitchen.png`: an avocado cut in half, a lemon, a tomato, a grater, a tin shut and open, a packet, a can, a bottle with its cap, a plaster, a roll of bandage, a piece of cooked fish on a plate, a jug lying on its side, a towel, a bucket, a scourer.
+- k) `foodbank.png`, 1024 by 1536, not on green: a hall with empty shelves, a table, a hatch with a bell, and a wooden ladder against the wall with eight rungs. No people. Then, on green: a cardboard box open, full and taped shut; tins, rice, oil, carrots, potatoes, a bag of oranges, a bowl of lemons, nappies.
+- l) `kaplan.png`: Mr Kaplan, about eighty, in a wheelchair in his Shabbat suit, with Mrs Kaplan standing behind and holding the handles.

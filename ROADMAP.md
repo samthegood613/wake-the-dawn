@@ -32,10 +32,12 @@ The audit and its order are in `team/play-not-read.md`. State in the afternoon o
 | Shabbat day and Rosh Hashanah by hand | Done, in `next`, with the second round: seven cards for the gabbai, dinner with friends, Tashlich at the sea |
 | The second night's seder in full, `second-seder.js`; the first night is shorter | Done. Pictures: queue 21 |
 | Games for Shabbat afternoon, the park, and the first pins: `shabbat-games.js`, `badges.js` | Done. Pictures: queue 22 |
-| Shabbat at home, the end of the day and Birkat Kohanim | Being built |
+| The end of the day (`evening.js`), Kaddish, Birkat Kohanim and hagbah | Done. Asking for rain is ready, and no chapter has a date for it yet |
+| Shabbat at home: numbers 2, 4, 5, 6, 9, 13 and 21 of `team/designs/not-taught-yet.md` | Done. Open: Retzei remembered before the fourth bracha, a big pickled cucumber, the rotten part of a fruit, and the avocado and drinks on the table too |
 | The eruv: `eruv.js`, `eruv-days.js` | Done. Pictures: queue 20 |
-| Payday and giving, the food bank, the Torah school: `team/designs/giving-eruv-school.md` | Being built |
-| Two sides of one kitchen, and the onion: `two-sides.js` | Being built |
+| The food bank (`food-bank.js`) and the Torah school (`torah-school.js`) | Done. Pictures: queue 20 |
+| Payday and giving, and the coffee machine: `team/designs/giving-eruv-school.md` | Being built |
+| Two sides of one kitchen, and the onion: `two-sides.js` | Done. Drawn until Painter paints it |
 | A true size for every room | Done, in `next`: `src/items/sizes.js` |
 | The wedding presents at the mikveh, the sandek, the big Friday night of sheva brachot | Done. Pictures: queue 19, l to q |
 | The read-through against `team/voice.md`, the regrouped chapter list, a smaller download | Last, before Sam plays |
