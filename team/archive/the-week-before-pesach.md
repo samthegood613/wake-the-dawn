@@ -30,3 +30,10 @@ Sam asked for doing in place of reading and choosing. What each line taught is n
 
 - Have breakfast / Burn the chametz / Let an hour pass (now the toast, the bag and the sun)
 - What’s for breakfast? A piece of matza / Toast
+
+## Changed to fit Painter’s pictures
+
+- Under the cushions on the window seat. I sit there with tea and cake. / A piece of cake, bigger than an olive. (now by the cushions, a sandwich, and a piece of bread)
+- Cake, in the food cupboard (now biscuits)
+- A sponge and soap / A dry towel (now a spray of soapy water, and a dry cloth)
+- I burn my chametz in the street (now in a garden; no words changed)

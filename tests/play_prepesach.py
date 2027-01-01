@@ -50,7 +50,7 @@ def run(b,who,W,H):
     # 1. looking round
     pg.wait_for_selector('#shul .tp[data-g=seat]',state='attached');sh('living')
     tap('gaps');has('too dirty to eat','floor gaps');v('ok')
-    tap('seat');wipe('cushions',True);has('piece of cake','cake');sh('cushions_done');v('ok')
+    tap('seat');wipe('cushions',True);has('piece of bread','bread');sh('cushions_done');v('ok')
     tap('bag');wipe();v('ok')
     v('bed');pg.wait_for_selector('#shul .tp[data-g=coat]',state='attached');sh('bedroom')
     tap('robe');has('can leave it','clothes cupboard');v('ok');tap('jeans');has('emptied the pockets','jeans');v('ok')
@@ -79,19 +79,19 @@ def run(b,who,W,H):
     tap('any');has('exactly where','somewhere');tap('pots');has('Nobody buys','pots');sh('form_pots');tap('cup');sh('form_filled');tap('sign');has('Signed','signed');sh('form_signed');v('ok');has('My Rabbi takes the form','the Rabbi');sh('form_rabbi');v('ok')
     pg.wait_for_selector('#shul .tp[data-g=rice]',state='attached');sh('closed_cupboard')
     drag('pasta',400,300);tap('rice');has('may stay in the house','rice in');tap('beer');tap('matza');has('stays out','matza in');tap('door');has('medicine','no medicine');tap('med');sh('packed');tap('door');sh('shut')
-    drag('tape',560,290);till('stick on it');sh('taped');tap('food');has('open it by mistake','label');drag('sold',400,160);pg.wait_for_selector('#panel [data-v=ok]');sh('labelled');v('ok')
+    drag('tape',400,320);till('stick on it');sh('taped');tap('food');has('open it by mistake','label');drag('sold',400,160);pg.wait_for_selector('#panel [data-v=ok]');sh('labelled');v('ok')
     # 4. the kitchen
     v('ok');pg.wait_for_selector('#shul .tp[data-g=hob]',state='attached');sh('kitchen')
     tap('hob');sh('hob_first');tap('water');has('has to be clean','dirty hob');drag('clean',400,300);wipe('hob_dirty');tap('water');has('Not water','water on hob');bar();has('more than cleaning','only clean');sh('hob_ways')
     drag('cover' if who=='w' else 'heat',400,300);hold('grates',True);hold('flames');sh('hob_done');v('ok')
-    tap('oven');tap('clean');wipe();tap('cover');has('run hot','cover oven');tap('heat');hold('oven');tap('tray');tap('oven');has('likely ruin them','tray heat');sh('trays');drag('tray',650,400);v('ok')
+    tap('oven');tap('clean');wipe();tap('cover');has('run hot','cover oven');tap('heat');hold('oven');tap('tray');tap('oven');has('likely ruin them','tray heat');sh('trays');drag('tray',650,500);v('ok')
     tap('sink');tap('clean');wipe('sink_dirty');tap('heat');has('can’t put these in a fire','sink heat')
     if who=='m':
-        tap('water');tap('water');has('cool the boiling water','wet sink');sh('wet');tap('towel');sh('sink_order');drag('water',125,300);has('sink first','order')
-        tap('water');sh('pour');tap('bottom');till('Where next');drag('water',400,80);till('Where next');sh('pour2');tap('water');tap('near');till('Where next');tap('water')
+        tap('water');tap('water');has('cool the boiling water','wet sink');sh('wet');tap('towel');sh('sink_order');drag('water',60,300);has('sink first','order')
+        tap('water');sh('pour');tap('bottom');till('Where next');drag('water',520,200);till('Where next');sh('pour2');tap('water');tap('near');till('Where next');tap('water')
         pg.wait_for_selector('#panel [data-v=ok]');sh('poured');v('ok')
     else:
-        tap('cover');sh('cover_sink');drag('cover',170,300);tap('insert');tap('s');pg.wait_for_selector('#panel [data-v=ok]');sh('covered');v('ok')
+        tap('cover');sh('cover_sink');drag('cover',120,300);tap('insert');tap('s');pg.wait_for_selector('#panel [data-v=ok]');sh('covered');v('ok')
     tap('fridge');tap('clean');wipe('fridge');tap('water');has('Cleaning is enough','fridge water');bar();v('ok')
     tap('things');pg.wait_for_selector('#shul .tp[data-g=t_pan]',state='attached');sh('things')
     drag('t_pan',110,90);has('can’t be kashered','pan');drag('t_pan',500,100);has('goes away','pan away')
