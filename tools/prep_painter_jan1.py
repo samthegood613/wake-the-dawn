@@ -64,4 +64,9 @@ for c,to in(('pl',None),('te',(36,110,100)),('co',(206,106,66))):
 # the candles on their table by the window at dusk, and the box of wedding presents
 for n,o in(('dusk','candles-dusk'),('wd_box','wedding-presents')):
     i=Image.open(f'originals/{o}.png').convert('RGB');i.save(f'art/{n}.webp',quality=80,method=6);M[n]=list(i.size)
+# enamel pins: green for both of them, blue for Daniel, pink for Rachel. And an empty green one, for a picture that isn't painted yet
+P=parts('enamel-pins.png',1);pin=lambda c,r:at(P,133+c*249,138+r*246)
+for n,c,r in(('sukkah',0,0),('orchim',1,0),('tefillin',2,1),('prayer',3,2),('torah',4,0),('honest',5,0),('aveidah',6,0),('lulav',7,0)):save('pn_'+n,pin(c,r).crop(pin(c,r).getbbox()),220)
+p=pin(5,0);p=p.crop(p.getbbox()).resize((220,220),Image.LANCZOS);a=np.array(p).astype(float);y,x=np.mgrid[0:220,0:220];R=np.hypot(x-110,y-110);ring=(R>88)&(R<96)&(a[...,0]<70);mid=R<93
+g=cv2.GaussianBlur(np.random.default_rng(2).normal(0,1,(220,220)),(0,0),1.2);a[mid,:3]=(a[ring][:,:3].mean(0)+g[...,None]*[9,14,9])[mid];save('pn_none',Image.fromarray(a.clip(0,255).astype('uint8')))
 json.dump(M,open('art/meta.json','w'))
