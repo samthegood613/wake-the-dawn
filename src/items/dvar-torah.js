@@ -11,7 +11,7 @@ const DV={
  thanks:{q:'What are the first words of my day?',me:'I used to pick up my phone before I was properly awake.',say:'Rabbi Sacks writes that “we begin each day by giving thanks.” It’s in our very first words.',get take(){return['I’d like to say '+MA()+' slowly, and think of one thing I’m thankful for.','I’d like to thank one person today, and tell them what for.']},noa:'Then I’ll start now. Thank you for coming.'}};
 const dvarOpen=()=>S.day===2&&!F().dv&&(F().mz||F().mz0&&(F().chat||{}).friend===0);
 /* nothing learnt yet: the shelf is open */
-function needTorah(){panel(`<h2>I’d like to learn something first</h2><p>Then I’ll have something to share with ${S.who==='m'?'Ezra':'Noa'}.</p><div class="list"><button class="btn" data-a>Go to my bookshelf</button><button class="btn alt" data-b>Not now</button></div>`,null,1);on('[data-a]',()=>{shut();walk(1740,shelf)});on('[data-b]',()=>{shut();cap('')})}
+function needTorah(){cap('I’d like to learn something first.',`Then I’ll have something to share with ${S.who==='m'?'Ezra':'Noa'}.`);walk(1740,()=>shelf())}
 /* Daniel shares it with Ezra, just the two of us, at my own table: Ezra's own words where Noa's only fit her */
 const DVEZ={kel:'I’ve got a new pot I haven’t used yet. Will you come with me when I take it?',say:'I’ve got a whole cupboard to sort out. I’ll do one shelf today.',thanks:'Then I’ll start now. Thank you for the tea.'};
 /* my table, with Ezra on the other side of it. mugs: 0 empty, 1 poured, for his and mine. n: which painting of Ezra */

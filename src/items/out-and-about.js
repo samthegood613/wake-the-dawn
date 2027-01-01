@@ -54,7 +54,7 @@ async function visit(g0,after){const my=g0?0:++run,gone=g0||(()=>my!==run),k='sh
    mec:['The mechitza',m?'The women sit on the other side of it, and the men sit here.':'The men sit on the other side of it, and the women sit here.',[m?480:544,1130,760],[m?400:454,1010,170,440]],
    seat:['The seats',`I sit in the back row, on the ${m?'men':'women'}’s side.`,[m?800:224,1230,620],[m?640:24,1020,360,300]],
    loose:['','',[],[m?683:201,1146,140,142]]};
- let c=g0?'Nobody is davening now.':'Davening has finished.',s='';
+ let c=g0?jud().sid?`One ${m?'man':'woman'} is still davening.`:'Nobody is davening now.':'Davening has finished.',s='';
  const said=await lostNotice(gone);if(gone())return;if(said){c=said;s=''}
  /* behind me: the bookcase, and the doors out */
  const behind=async()=>{for(;;){box7(3440,1536,shulBack(-1400)+'<ellipse cx="1990" cy="1146" rx="210" ry="16" fill="#2a1408" opacity=".3"/>'+pic('shcase',1800,486,381,660)+TP('case',1800,500,381,640,'The bookcase')+TP('out',1290,470,440,660,'The doors. I leave'),[1240,300,960,960]);turnBtn('Turn to the ark');

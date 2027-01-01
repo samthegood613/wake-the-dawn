@@ -26,7 +26,7 @@ def run(p,who,W,H):
         t=pg.evaluate("g=>{const s=document.querySelector('#shul svg').getScreenCTM(),b=window.__sp&&window.__sp[g];return b?[s.a*b[0]+s.e,s.d*b[1]+s.f]:null}",g)
         pg.mouse.move(*t,steps=6);pg.mouse.up();pg.wait_for_timeout(260)
     SP={'m':lambda x,y:[310+x*.97,668+y*.97],'w':lambda x,y:[138+x*1.03,800+y*1.03]}[who]
-    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();begin([]);door();go(pg,('dvar' if pg.query_selector(AT('dvar')) else 'home') if who=='m' else 'noa');pg.wait_for_selector('#panel [data-a]');sh('nothing');pg.click('#panel [data-a]');pg.wait_for_selector('#panel .case',timeout=15000)
+    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();begin([]);door();go(pg,('dvar' if pg.query_selector(AT('dvar')) else 'home') if who=='m' else 'noa');pg.wait_for_function("document.querySelector('#cap').innerText.includes('learn something first')");sh('nothing');pg.wait_for_selector('#panel .case',timeout=15000)
     begin(T);pg.evaluate("s=>{window.__sp=s}",{'in':SP(300,255),'me':SP(300,255),'good':SP(400,190),'sink':SP(450,210)});door();go(pg,('dvar' if pg.query_selector(AT('dvar')) else 'home') if who=='m' else 'noa')
     if who=='m':K.tap('kettle','ezra');K.tap('in0');K.tap('mug1');pg.wait_for_timeout(1300)
     else:pg.wait_for_selector('#panel [data-v=ok]');sh('noa');v('ok');pg.wait_for_timeout(700);sh('pour')
