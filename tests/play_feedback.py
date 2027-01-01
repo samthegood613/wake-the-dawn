@@ -41,7 +41,7 @@ with sync_playwright() as p:
         begin();clear('at home');sh('home')
         begin(1,davened=0,boker=0,torah=0,dressed=0,shoes=0);clear('before dressing');sh('early')
         pg.evaluate("panel('<h2>A panel</h2><p>'+'Words. '.repeat(400)+'</p>')");pg.wait_for_timeout(600);clear('tall panel');sh('panel');pg.evaluate('shut()')
-        begin();pg.click('#go');pg.click('#panel [data-r=shul]');pg.wait_for_selector('#shul',state='visible',timeout=30000);pg.wait_for_timeout(2500);clear('at shul');sh('shul')
+        begin();pg.locator('.hs[data-h=door]').dispatch_event('click');pg.wait_for_selector('#panel [data-vs]');pg.click('#panel [data-vs]');pg.wait_for_selector('#shul',state='visible',timeout=30000);pg.wait_for_timeout(2500);clear('at shul');sh('shul')
         # in the middle of a chapter step: open, type, close, and nothing underneath has moved
         pg.evaluate("w=>openYear(w,'shav')",who);pg.wait_for_timeout(2000);clear('in a chapter');sh('chapter')
         state=lambda:pg.evaluate("()=>[document.querySelector('#panel').innerHTML,document.querySelector('#cap').innerHTML,document.body.className,document.querySelector('#stage').style.transform,document.querySelector('#shul').style.display]")
