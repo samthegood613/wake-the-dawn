@@ -199,7 +199,7 @@ def run(b,who,W,H,mode=''):
     tap('cup');nx();pg.wait_for_selector('[data-hp]');tap('candle');ok('come the spices' in cap(),'order 2: '+cap());tap('cinn');nx();pg.wait_for_selector('[data-hp]')
     tap('candle');sh('hands',0);nx();ok('nails' in cap(),'nails: '+cap());sh('nails');tap('cinn');ok('Hamavdil comes last' in cap(),'order 4: '+cap());tap('cup');sh('hamavdil',0);nx()
     till('Shavua tov');sh('shavua_tov');v('ok')
-    till('Shabbat has gone');sh('gone');T.tap('tv');ok('like a queen' in cap(),'tv: '+cap());red('tv');T.tap('table');till('once more');sh('lay');drag('bread','table');ok('cloth goes on first' in cap(),'no cloth: '+cap());red('cloth')
+    pg.wait_for_selector('#shul [data-g=table]',state='attached');pg.wait_for_timeout(700);sh('gone');T.tap('tv');ok('like a queen' in cap(),'tv: '+cap());red('tv');T.tap('table');pg.wait_for_selector('#shul [data-g=cloth]',state='attached');pg.wait_for_timeout(500);sh('lay');drag('bread','table');ok('cloth goes on first' in cap(),'no cloth: '+cap());red('cloth')
     for k in('cloth','bread','apple'):drag(k,'table')
     till('fruit would do');sh('melaveh')
     if who=='m':T.tap('apple');nx();nx()
