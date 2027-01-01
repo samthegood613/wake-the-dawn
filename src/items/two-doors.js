@@ -14,6 +14,7 @@ const TALE=[
  {k:'omer',t:'The Omer',s:'From the second night of Pesach, I count.',go:k=>openYear(k,'omer',1)},
  {k:'shav',t:'The night of Shavuot',s:'Shul is open all night, and I’d like to learn.',go:k=>openYear(k,'shav',1)},
  {k:'yomtov',t:'Yom Tov in my kitchen',s:'Shavuot is two days, and then it’s Shabbat.',go:k=>openYear(k,'yomtov',1)},
+ {k:'friend',t:'A friend’s big day',s:k=>k==='m'?'Josh has something to tell me.':'Leah has something to tell me.',go:k=>openYear(k,'friend',1)},
  {k:'weeks',t:'The Three Weeks',s:'From 17 Tammuz to Tisha B’Av',go:k=>openYear(k,'weeks',1)},
  {k:'av',t:'Tisha B’Av',s:'The day we remember the Temple is coming.',go:k=>openYear(k,'av',1)},
  {k:'elul',t:'Elul',s:'The month before Rosh Hashanah.',go:k=>openYear(k,'elul',1)},
@@ -30,7 +31,7 @@ const TALE=[
 /* the story is one Jewish year, from Monday morning to the wedding. A chapter opens for playing again once either of them has lived it,
    or all at once for somebody who says they've played before (Sam, 31 December) */
 const openAll=()=>!!LS.get('all',false),begunAny=()=>['m','w'].some(k=>begun(k)),livedAny=q=>['m','w'].some(k=>lived(k,q)),
- shut1=q=>!openAll()&&TALE.some(t=>t.k===q)&&!livedAny(q);
+ shut1=q=>q==='cards'?shut1('friend'):!openAll()&&TALE.some(t=>t.k===q)&&!livedAny(q);
 function askAll(back){$('#whoq').textContent='Open every chapter?';$('#who').className='who one';
  $('#who').innerHTML='<p class="far">The story is made to be played from the beginning, one chapter after another. If you’ve played before, you can open them all now.</p><button class="btn" data-ya>Yes, open every chapter</button><button class="btn alt" data-na>No, keep to the story</button>';
  $('#who [data-ya]').onclick=()=>{A.on();A.good(2);LS.set('all',true);chapters()};$('#who [data-na]').onclick=()=>{A.on();A.tick();back()}}
@@ -47,7 +48,7 @@ function switchTo(k){LS.pr=false;const s=LS.get('save5',null);if(s&&s.who!==k){L
 function carryOn(k){const s=stopped(k),n=nextIn(k);switchTo(k);
  if(s){LS.set('kept_'+k,null);LS.set('save5',s);return resume(s)}
  if(n&&(n.k==='d1'||n.k==='d2'))return n.go(k);
- $('#title').classList.add('on');document.body.className='titl';$('#whoq').textContent=n?n.s:'The story has come this far.';$('#who').className='who one';
+ $('#title').classList.add('on');document.body.className='titl';$('#whoq').textContent=n?(n.s.call?n.s(k):n.s):'The story has come this far.';$('#who').className='who one';
  $('#who').innerHTML=pickWho.fig(k)+(n?`<button class="btn" data-nx1>${n.t}</button>`:'<p class="far">That’s the whole story so far. Every chapter is open to play again.</p>')+(lived(k,'d2')&&!lived(k,'tea')?'<button class="btn alt" data-tea>Noa has asked me for tea</button>':lived(k,'d2')&&!lived(k,'shiur')?'<button class="btn alt" data-shi>The Rabbi’s shiur this evening</button>':lived(k,'d2')&&!lived(k,'kinds')?'<button class="btn alt" data-kin>The Rabbi’s next shiur</button>':'')+`<button class="btn alt" data-an>Another day at home</button><button class="btn alt" data-bk>Back</button>`;
  if(n)$('#who [data-nx1]').onclick=()=>{A.on();A.tick();n.go(k)};{const t=$('#who [data-tea]');if(t)t.onclick=()=>{A.on();A.tick();teaAt(k,1)};const r=$('#who [data-shi]');if(r)r.onclick=()=>{A.on();A.tick();shiurAt(k,1)};const i=$('#who [data-kin]');if(i)i.onclick=()=>{A.on();A.tick();kindsAt(k,1)}}$('#who [data-an]').onclick=()=>{A.on();A.tick();start(k,2)};$('#who [data-bk]').onclick=pickWho}
 /* a chapter of the story ends here */
