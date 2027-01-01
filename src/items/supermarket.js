@@ -32,7 +32,7 @@ function packets(gone){
    on('[data-s]',()=>{A.tick();shelf()});on('[data-g]',async()=>{A.page?A.page():A.tick();await guide();if(!gone())look(q)});on('[data-b]',()=>{if(q[3]){A.no();helped('shop');return look(q,q[3])}A.good(3);f(q)})};shelf()});
  return choose}
 async function atShop(gone){
- const IN=[],trolley=()=>IN.map((d,i)=>{const[w,h]=META[d.g],H=[190,190,104,130][SHOP.indexOf(d)],W=H*w/h;return pic(d.g,[378,548,398,488][i]-W/2,[968,955,1008,1000][i]-H,W,H)}).join('')+(IN.length?pic('trol',250,790,...META.trol):''),
+ const IN=[],trolley=()=>IN.map((d,i)=>{const[w,h]=META[d.g],x=[372,536,404,490][i],y=[960,955,1000,1000][i],H=tallAt('aisle',d.g,x,y),W=H*w/h;return pic(d.g,x-W/2,y-H,W,H)}).join('')+(IN.length?pic('trol',250,790,...META.trol):''),
   scene1=()=>view('aisle',450,`<g>${trolley()}</g>`);
  const choose=packets(gone);
  scene1();await okay('Noa needs crackers, grape juice, cheese and sweets.','','Take a trolley');if(gone())return;

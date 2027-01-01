@@ -17,12 +17,12 @@ async function moreMez(gone){const X=696,Y=500,at=q=>`<g transform="translate(${
    7:9  most of the Rishonim obligate a doorway without a door. In practice the mezuzah goes up without a bracha, because some (the Rambam) exempt it.
    6:7  inner rooms are like the front door: on the right of whoever comes in. Where people plainly reach one room first and go from it into the next,
         it is on the right going from the first into the second.
-   The Rabbi and Noa stand on the hall floor, in front of the opening */
-async function archVisit(gone){const X=740,Y=467,sd=(x,y,r)=>`<ellipse cx="${x}" cy="${y-4}" rx="${r}" ry="${r*.16}" fill="#3a2010" opacity=".3"/>`,fig=(n,x,y,h)=>{const[w,H]=META[n],W=w*h/H;return sd(x,y,W*.42)+pic(n,x-W/2,y-h,W,h)},
+   The Rabbi and Noa stand in the opening, so that I see how high it is */
+async function archVisit(gone){const X=740,Y=467,
   GLOW={l:'M120 222V1096',r:'M742 222V1096',t:'M112 196H786'},lit=new Set(),show=()=>put('gl',[...lit].map(k=>`<path d="${GLOW[k]}" stroke="#ffc75e" stroke-width="34" stroke-linecap="round" opacity=".6"/>`).join('')),
   posts=()=>TP('l',75,300,95,700,'The left doorpost')+TP('r',695,300,100,700,'The right doorpost');let q,c,s;
  $('#fade').style.opacity=1;await wait(500);if(gone())return;
- view('nr_open',450,`<g id="gl"></g><g id="sz"></g><g id="mz"></g><g id="ppl">${fig('rb_show',290,1322,560)}${fig('noa2',560,1326,500)}</g><g id="tp"></g><g id="hm"></g>`);lookAt(450,720,1250);$('#fade').style.opacity=0;A.latch();
+ view('nr_open',450,`<g id="gl"></g><g id="sz"></g><g id="mz"></g><g id="ppl">${whoAt('nr_open','rb_show',245,1106)}${whoAt('nr_open','noa2',628,1112)}</g><g id="tp"></g><g id="hm"></g>`);lookAt(450,720,1250);$('#fade').style.opacity=0;A.latch();
  await okay('The Rabbi has come. “A doorway needs a mezuzah. So I ask first: is this a doorway?”','','Look at it with him');if(gone())return;
  /* the words go under the picture while I tap the parts of the doorway, so that the lintel is clear of the box at the top */
  const low=(c,s,bad)=>kept(()=>new Promise(f=>{document.body.className='pan sh';cap('');if(bad){A.no();helped('mez');wrongCap()}panel(`<p class="und" role="status">${bad?'<b style="float:right;color:#ff9a9a;margin-left:8px">✕</b>':''}${c}${s?`<small>${s}</small>`:''}</p>`,0);if(shulFit)shulFit();
@@ -43,7 +43,7 @@ async function archVisit(gone){const X=740,Y=467,sd=(x,y,r)=>`<ellipse cx="${x}"
  put('tp','');put('ppl','');put('mz',`<g transform="translate(${X} ${Y}) rotate(-22)">${pic('mez',-8.5,-46,17,92)}</g>`);lookAt(X-60,Y+40,520);await wait(500);if(gone())return;
  const ham=(i,a)=>put('hm',`<g class="ham${a?' hit':''}" style="transform-origin:${X+150}px ${Y+330}px">${pic('h_ham',X-20,Y-(i?-30:70),250,250*META.h_ham[1]/META.h_ham[0])}</g>`);
  for(let i=0;i<2;i++){ham(i,0);put('tp',TP('ok',X-75,Y+(i?-25:-125),150,130,'Tap here with the hammer'));await okay(i?'And the bottom.':'At the bottom of the top third, with no bracha. First the top.','','Tap with the hammer');if(gone())return;put('tp','');ham(i,1);await wait(170);A.noise(900,.07,.5,0,1.2);A.tone(190,.09,.18,0,'triangle');await wait(260);if(gone())return}
- put('hm','');put('ppl',fig('rb_show',290,1322,560)+fig('noa2',560,1326,500));lookAt(450,720,1250);A.good(5);
+ put('hm','');put('ppl',whoAt('nr_open','rb_show',245,1106)+whoAt('nr_open','noa2',628,1112));lookAt(450,720,1250);A.good(5);
  await okay('The Rabbi: “Now you know what to look for: two doorposts, a lintel, the size, and whether there’s a door.”','','Thank you, Rabbi')}
 /* Noa's home, from the front door to the Rabbi's visit. It is all here, and nowhere else */
 async function atNoa(gone){const D=S.day===1,noa=n=>put('noa',n?pic('noa'+n,...{1:[385,640],2:[345,640],3:[420,640]}[n],...(w=>[600*w[0]/w[1],600])(META['noa'+n])):''),MZ=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})">${pic('mez',-9.5,-52,19,104)}</g>`,L=240,Rr=666,Y=630;
