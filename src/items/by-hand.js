@@ -44,6 +44,8 @@ function byHand(o){return kept(()=>new Promise(res=>{const my=run,W=o.W||800,H=o
   const b=o.bar&&o.bar(),pn=$('#panel');if(b){pn.innerHTML=`<button class="btn" data-hb>${b[0]}</button>`;on('[data-hb]',()=>{if(!ui.busy){A.tick();b[1](ui)}})}else pn.innerHTML='';pn.classList.remove('no','tall');document.body.className='pan sh';
   /* the picture doesn't jump when the words above it change */
   shulFit=()=>{const c=$('#cap').getBoundingClientRect(),t0=$('#cap').innerText&&c.height?c.bottom+6:62,ph=pn.innerHTML?pn.offsetHeight+(parseFloat(getComputedStyle(pn).bottom)||88)+6:90;top=Math.max(top,Math.min(t0,vh*.34));low=Math.max(low,ph);
+   /* full: a painting that covers the whole screen, with the middle of the box in the middle of it */
+   if(o.full){const s=Math.max(vh/H,vw/W),x=Math.min(0,Math.max(vw-W*s,vw/2-(bx+bw/2)*s));sv.style.cssText=`width:${W*s}px;height:${H*s}px;left:${x}px;top:${(vh-H*s)/2}px;overflow:visible`;return}
    const a=Math.max(top,t0),z=vh-low,s=Math.max(.1,Math.min(vw/bw,(z-a)/bh,2.2));sv.style.cssText=`width:${W*s}px;height:${H*s}px;left:${vw/2-(bx+bw/2)*s}px;top:${(a+z)/2-(by+bh/2)*s}px;overflow:visible`};shulFit();$('#clk').textContent=clock();
   const pt=v=>new DOMPoint(v.clientX,v.clientY).matrixTransform(sv.getScreenCTM().inverse());
   T.forEach(q=>{const e=sv.querySelector(`.hnd[data-g="${q.k}"]`);let s0=null,mv=0,gh=null;const back=()=>{if(gh)gh.remove();gh=null;e.style.opacity=''};e.onkeydown=v=>{if(v.key==='Enter'||v.key===' ')tap(q)};e.onclick=()=>{if(!mv)tap(q);mv=0};

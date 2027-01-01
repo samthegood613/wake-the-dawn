@@ -80,12 +80,12 @@ def run(b,who,W,H):
     till('every scroll');tap('ark','night_ark');sh('three')
     if who=='m':
         drag('b',592,365);has('right shoulder','the left shoulder');drag('b',705,365);has('Upright','on my shoulder');sh('mine');drag('r',500,330);tap('g')
-        till('dance round');sh('pan');home();sh('dance');tap('bwd');has('hakafot go anticlockwise','the wrong way')
+        till('circles open');sh('hall');tap('in');till('dance round');sh('pan');home();sh('dance');tap('bwd');has('hakafot go anticlockwise','the wrong way')
         round_(-1,1.2);sh('dancing');turns('Two hakafot','ari');tap('ari');has('right shoulder','Ari');sh('ari_in');tap('flags');sh('flags');turns('Four hakafot','boy');tap('kid');sh('kid')
         turns('Six hakafot')
     else:
         for c in 'rbg':tap(c)
-        till('Come!');sh('pan');home();sh('women');tap('look');home(1);sh('look');tap('look');home()
+        till('circles open');sh('hall');tap('in');till('Come!');sh('pan');home();sh('women');tap('look');home(1);sh('look');tap('look');home()
         turns('One hakafah','scroll');tap('sef');has('kiss my fingers','the scroll');round_(-1,.8,(-335,640,255,135));turns('Two hakafot','tali');tap('tali');has('lift her up','Tali');sh('tali_up');turns('Three hakafot');tap('sef');turns('Six hakafot')
     i=0
     while 'called up' not in cap() and i<30:

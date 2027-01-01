@@ -176,7 +176,7 @@ def run(b,who,W,H,mode):
     else:but('go')
     s=wait();ok('Tuesday at nine' in s['cap'] and ('bris' in s['cap'])==m,s['cap']);fits('diary');no('d4',f'{N} said Tuesday');tap('d2');wait();sh('diary');go('in my diary');s=wait();sh('happened')
     ok(('bris' in s['cap'])==m and ('Yehoshua ben Avraham Avinu' if m else 'Leah bat Avraham Avinu') in s['cap'],s['cap']);go('happened')
-    go('has sponsored it');wait();sh('savri');go('Savri');wait();sh('announced');go('Today’s Kiddush is from '+N);wait();sh('thanks');go('a chair for me')
+    s=wait();ok('There’s a Kiddush today' in s['cap'],s['cap']);sh('kiddush_card');tap('card');wait();sh('savri');go('Savri');wait();sh('announced');go('Today’s Kiddush is from '+N);wait();sh('thanks');go('a chair for me')
     wait();fits('kiddush');sh('kiddush')
     def yes(g,t):wait();tap(g);s=wait();ok(t in s['cap'],f'{g}: '+s['cap']);plain(s);fits('kiddush '+g)
     yes('card','Thank you, everybody');sh('card');yes('rab','Thirty-six');sh('rabbi');yes('rab','almond cake');yes('wom',N+' showed me');yes('wom','Adon Olam');yes('pal','one of the six');yes('pal','next Friday');yes('fri','kept one of the cards');yes('fri','chose the almond cake')

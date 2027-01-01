@@ -2026,6 +2026,16 @@ Done: in the twins my siddur, my phone, the book of names, the candles, the tabl
 Done by hand, where there were text buttons: a candle for each twin; the whisky, the light, the bag, the bathroom and the fire on the night before Pesach (`chametz-by-hand.js`); the parchment and the slant at Noa's; the spices for the besamim box.
 The Judaica shop: what I look at stands on the counter, and goes into my bag or back on the shelf. A bell asks the lady, and the dreidel spins when I tap it (`shop-counter.js`).
 Left: what I write inside a siddur for the shul is still chosen from a list, since it's words.
+
+## 1 January, 18:29 SA time · Editor · Asking for rain has a date, and sizes measured
+Done: at Ma'ariv on Tuesday evening I ask for rain or don't, by the nearest Tuesday in the real calendar (`evTue`, `evRain` in `evening.js`); on Yom Tov the page is left out. Both evenings pass.
+Measured in the joined version: the evening, the food bank, the Kohanim, the school, the eruv, the games and the second seder have nothing off. The washing cup in the kitchen and the crumbs in the search for chametz are smaller now.
+
+## 1 January, 18:50 SA time · Editor · Painter's first pictures of the evening
+Done: on Simchat Torah I find my circle in Painter's full shul and step in. At Selichot I take a book and find a place in the shul before dawn. The peach, plum, mango and watermelon of Tu Bishvat are painted.
+Not in yet: the man with the shofar needs a tallit and tefillin on a weekday morning (asked again in the queue). The Rabbi waits for Sam.
+Note: the old bimah and floor stay under the hakafot, because we dance round the bimah and in the new painting it stands right in front of the ark.
+
 ## 1 January · Helper · Payday
 Done: three paydays by hand. Under a tenth there's a catalogue, at a tenth the month works, and over a tenth I choose what goes: coffee, the console, the bicycle, the television, or my car for the little green one. What goes is gone in every later scene, and pays for its number of months.
 Not asked for: Uncle Norman's loan, Mrs Levin's two families, the guitar and the phone in the catalogue, telling the buyer about a fault, the puppet shows on my phone when there's no television.

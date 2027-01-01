@@ -11,8 +11,8 @@
    Vayikra 19:33, and the example from Bava Metzia 58b, "אם היה גר ובא ללמוד תורה, אל יאמר לו…". Thirty-six times in the Torah: Bava Metzia 59b.
    The name: "פלוני בן אברהם אבינו", Shulchan Aruch, Even HaEzer 129:20. The leftovers back in the fridge: Shabbat 22:16, "וכן מותר להחזיר את המאכלים שנותרו מהסעודה למקרר".
    The pictures are cut by tools/prep_friend.py. The three dayanim have no names, and are nobody we know */
-const NM9=()=>M()?{n:'Josh',he:'he',He:'He',him:'him',his:'his',f:'josh_f',b:'josh_b',sh:'josh_f',due:'the bris and the mikveh',full:'Yehoshua ben Avraham Avinu'}
-  :{n:'Leah',he:'she',He:'She',him:'her',his:'her',f:'leah_f',b:'leah_b',sh:'leah_sh',due:'the mikveh',full:'Leah bat Avraham Avinu'};
+const NM9=()=>M()?{n:'Josh',he:'he',He:'He',him:'him',his:'his',f:'josh_f',b:'josh_b',sb:'josh_sb',sh:'josh_f',due:'the bris and the mikveh',full:'Yehoshua ben Avraham Avinu'}
+  :{n:'Leah',he:'she',He:'She',him:'her',his:'her',f:'leah_f',b:'leah_b',sb:'leah_sb',sh:'leah_sh',due:'the mikveh',full:'Leah bat Avraham Avinu'};
 YEAR.friend={n:'A friend’s big day',s:w=>w==='m'?'Josh has something to tell me':'Leah has something to tell me',b:'Peninei Halacha',src:'Converts 1; Shabbat',c:'#8a4f6d',own:1,p:[],go:()=>friend9()};
 YEAR.cards={n:'Practising with a friend',s:'Questions on cards',b:'Peninei Halacha',src:'Shabbat; Kashrut; Berakhot',c:'#8a4f6d',own:1,p:[],go:()=>friend9(1)};
 THUMB.friend=()=>`<img src="${IMG.ml_home}" alt="" style="object-position:50% 80%"><svg viewBox="-60 -60 120 120"><g transform="rotate(-9)"><rect x="-38" y="-30" width="50" height="66" rx="5" fill="#8a4f6d" stroke="#3a2417" stroke-width="4"/></g><g transform="rotate(7)"><rect x="-14" y="-32" width="50" height="66" rx="5" fill="#fff6e2" stroke="#3a2417" stroke-width="4"/><path d="M-4 -14h30M-4 0h30M-4 14h18" stroke="#8a4f6d" stroke-width="5" stroke-linecap="round"/></g></svg>`;
@@ -111,23 +111,23 @@ function friend9(only){const my=++run,gone=()=>my!==run,W=S.who==='w',N=NM9(),n=
    if(q==='sub'){KB(bk9(0),talkBox);sub=await pickOne('What shall we talk about?','',SB9.map(x=>[x[0],x[1]]));if(gone())return;if(!SB9.some(x=>x[0]===sub))sub=s}}}
 
  /* ---------- three dayanim at a table, and the two of us across from them ---------- */
- const DY=[['dy1','The dayan with the bow tie',142,350],['dy0','The dayan in the middle',398,350],['dy2','The dayan with the glasses',664,340]],BD={cups:0,t:0,who:-1,away:0,seat:0,q:0},
-  wood9=(y,h)=>[-2300,-500,1300].map(x=>`<svg x="${x}" y="${y}" width="1801" height="${h}" viewBox="0 930 900 230" preserveAspectRatio="none"><image href="${IMG.ml_home}" width="900" height="1342"/></svg>`).join(''),
+ const DY=[['dy0','The youngest dayan',185],['dy1','The dayan in the middle',398],['dy2','The dayan with the glasses',611]],BD={cups:0,t:0,who:-1,away:0,seat:0,q:0},
   say9=(x,y)=>`<g pointer-events="none"><path d="M${x-34} ${y-46}h68q12 0 12 12v24q0 12 -12 12h-26l-14 16l-2 -16h-26q-12 0 -12 -12v-24q0 -12 12 -12z" fill="#fff" ${INK7s}/>${[-18,0,18].map(i=>`<circle cx="${x+i}" cy="${y-22}" r="5" fill="#8a4f6d"/>`).join('')}</g>`,
-  lerp=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)),
   back9=(img,x,top,h)=>{const[w0,h0]=META[img],w=w0*h/h0;return`<g pointer-events="none">${pic(img,x-w/2,top,w,h)}</g>`},
-  chair9=x=>`<g pointer-events="none"><path d="M${x-98} 905Q${x} 880 ${x+98} 905V950Q${x} 928 ${x-98} 950Z" fill="#b98957" ${INK7}/><path d="M${x-84} 945V1300M${x+84} 945V1300" stroke="#3a2417" stroke-width="24"/><path d="M${x-84} 945V1300M${x+84} 945V1300" stroke="#a5764a" stroke-width="17"/><path d="M${x-112} 1000H${x+112}L${x+122} 1040H${x-122}Z" fill="#b98957" ${INK7}/></g>`,
   myBack=W?'w_shab_pl_back':'m_shab_back',
-  DIN=(items=[],live=0,done=[],extra='')=>{const t=BD.t,sky=lerp([190,222,240],[250,214,160],t),xs=mix9(Math.max(items.length,3),30,770).slice(0,items.length).map(x=>items.length<3?x+(3-items.length)*123:x);
-   box7(800,1000,`<rect x="-4000" y="-4000" width="8800" height="4500" fill="#efe2c8"/><rect x="-4000" y="-4000" width="8800" height="4500" fill="#f4b65e" opacity="${.03+t*.12}"/>
-    ${[-560,1000].map(x=>`<image href="${IMG.case}" x="${x}" y="-60" width="440" height="600"/>`).join('')}<image href="${IMG.case}" x="560" y="-40" width="400" height="546"/>${[0,1,2,3].map(r=>`<g>${[...Array(13)].map((_,i)=>`<rect x="${592+i*25}" y="${[0,1,2,3][r]*116+20+(i*7%3)*6}" width="22" height="${82-(i*7%3)*6}" rx="2" fill="${['#7a2f36','#2f4f6a','#5f6f3f','#8a6a3a','#5a3f6a'][(i+r*2)%5]}" stroke="#3a2417" stroke-width="1.500"/>`).join('')}</g>`).join('')}
-    <path d="M30 -30H330V330H30Z" fill="rgb(${sky})" ${INK7}/><clipPath id="wn9"><path d="M36 -24H324V324H36Z"/></clipPath><g clip-path="url(#wn9)"><image href="${IMG.view}" x="-60" y="-30" width="520" height="370" preserveAspectRatio="none" opacity="${.9-t*.2}"/><rect x="36" y="-24" width="290" height="350" fill="#f2a04e" opacity="${t*.28}"/></g><path d="M180 -30V330M30 150H330M30 -30H330V330H30Z" fill="none" stroke="#b98957" stroke-width="14"/>
-    <path d="M${60+t*150} 500L${150+t*210} 500L330 330L60 -20Z" fill="#fff3c4" opacity=".16"/>
-    ${DY.map(([im,,x,h],i)=>{const[w0,h0]=META[im],up=BD.away&&i===2?64:0,X=BD.away&&i===2?x+26:x;return`<g>${[-76,76].map(s=>`<path d="M${X+s} ${360-0}V520" stroke="#7a4a22" stroke-width="15"/>`).join('')}${BD.away&&i===2?'':`<path d="M${x-84} 352Q${x} 326 ${x+84} 352V392Q${x} 370 ${x-84} 392Z" fill="#a06c38" ${INK7s}/>`}${pic(im,X-h*w0/h0/2,190-up+(350-h),h*w0/h0,h)}${BD.who===i?(up?say9(X-132,300):say9(X+(i===2?-70:84),188)):''}</g>`}).join('')}
-    <rect x="-4000" y="496" width="8800" height="4000" fill="#7a5230"/>${wood9(482,178)}<path d="M-4000 482H4800M-4000 660H4800M-4000 690H4800" stroke="#3a2417" stroke-width="4" opacity=".75"/>
-    <g pointer-events="none">${[250,520].map(x=>prop7(BD.cups===2?'tea_cup1':'gl1',x,BD.cups===2?546:556,BD.cups===2?58:104)).slice(0,BD.cups?2:0).join('')}${items.length?'':prop7('bk6_2',720,600,92)}</g>
-    ${row9(items,xs,650,live?176:150,live,done)}<rect x="-4000" y="960" width="8800" height="3000" fill="#9a6e48"/>
-    ${extra||back9(N.b,262,676,900)+back9(myBack,540,686,900)+(BD.who===3?say9(262+(W?110:96),716):'')+`<rect x="-4000" y="1010" width="8800" height="3000" fill="#9a6e48"/>`+chair9(262)+chair9(540)+(BD.seat===1?tag7(262,872,n,34):'')}${BD.q&&vh<620?`<g pointer-events="none">${tag7(104,BD.q>1?506:682,n,34)}</g>`:''}`,BD.q&&vh<620?[14,178,772,BD.q>1?345:510]:[14,150,772,850])},
+  h9=k=>204*META[k][0]/META[k][1],
+  /* Painter's room: 0.85 of its size, with the far edge of the table at 482. Its edges are drawn out to both sides for a wide screen */
+  rm9=`<rect x="-4000" y="1050" width="8800" height="3000" fill="#c68f58"/>${[[-4039,0],[831,1023]].map(([x,u])=>`<svg x="${x}" y="-314" width="4001" height="1374" viewBox="${u} 0 1 1616" preserveAspectRatio="none">${pic('bd_room',0,0,1024,1616)}</svg>`).join('')}${pic('bd_room',-39,-314,870.4,1373.6)}`,
+  /* somebody in one of the two chairs, from behind: the back of the chair is in front of them */
+  me9=(k,x,top,h)=>{const[w0,h0]=META[k],w=h*w0/h0,L=x<400;return`<g pointer-events="none"><clipPath id="sit${L?1:2}"><path d="M-400 0H1200V1040H-400Z"/></clipPath><g clip-path="url(#sit${L?1:2})">${pic(k,k.endsWith('s')?x-w*.37:x-w/2,top,w,h)}</g><clipPath id="chb${L?1:2}"><path d="${L?'M4 1274L20 1260L285 1270L305 1282L332 1535L318 1553H45L28 1535Z':'M1020 1274L1004 1260L739 1270L719 1282L692 1535L706 1553H979L996 1535Z'}"/></clipPath><g transform="translate(-39 -313.6) scale(.85)"><g clip-path="url(#chb${L?1:2})">${pic('bd_room',0,0,1024,1616)}</g></g></g>`},
+  DIN=(items=[],live=0,done=[],extra='')=>{const t=BD.t,xs=mix9(Math.max(items.length,3),30,770).slice(0,items.length).map(x=>items.length<3?x+(3-items.length)*123:x);
+   box7(800,1000,rm9+`<rect x="-4000" y="-4000" width="8800" height="8000" fill="#f2a04e" opacity="${t*.1}"/>
+    ${BD.away?pic('dy2',664-h9('dy2')/2,236,h9('dy2'),204)+(BD.who===2?say9(548,300):''):''}<svg x="-39" y="482" width="870.4" height="200" viewBox="0 936 1024 235.3">${pic('bd_room',0,0,1024,1616)}</svg>
+    ${/* their arms lie on the table: listening, speaking, or smiling when it's our turn */DY.map(([im,,x],i)=>{if(BD.away&&i===2)return'';const k=im+(BD.who===i?'s':BD.who===3||BD.who<0?'j':''),w=h9(k);return`<ellipse cx="${x}" cy="522" rx="${w*.46}" ry="6" fill="#2a1408" opacity=".35"/>${pic(k,x-w/2,524-204*META[k][1]/330,w,204)}${BD.who===i?say9(x+(i===2?-86:94),306):''}`}).join('')}
+    <clipPath id="jg9"><path d="M30 893L63 876H128L124 938H206V994H220V1014H30V988L48 965Z"/></clipPath><g transform="translate(-39 -313.6) scale(.85)" pointer-events="none"><g clip-path="url(#jg9)">${pic('bd_room',0,0,1024,1616)}</g></g>
+    <g pointer-events="none">${[292,505].map(x=>prop7(BD.cups===2?'tea_cup1':'gl1',x,BD.cups===2?552:562,BD.cups===2?50:84)).slice(0,BD.cups?2:0).join('')}${items.length?'':prop7('bk6_2',610,632,92)}</g>
+    ${row9(items,xs,656,live?160:140,live,done)}
+    ${extra||me9(N.sb+(BD.who===3?'s':''),100,594,468)+me9(myBack,694,592,880)+(BD.who===3?say9(236,662):'')+(BD.seat===1?tag7(100,872,n,34):'')}${BD.q&&vh<620?`<g pointer-events="none">${tag7(104,BD.q>1?506:706,n,34)}</g>`:''}`,BD.q&&vh<620?[14,178,772,BD.q>1?345:530]:[14,150,772,850])},
   speak=i=>{BD.q=0;BD.who=i;DIN()};
  async function beth(way){BD.seat=way;BD.who=-1;BD.cups=0;BD.t=0;BD.away=0;S.t=600;const play=way===1,K1='friend';
   const say=async(i,t,b)=>{speak(i);await okay(t,DY[i][1],b||'Go on')},ans=async(t,l=[],s='')=>{BD.q=0;BD.who=3;DIN(l);await okay(`${n}: “${t}”`,s,'Go on')},
@@ -168,7 +168,7 @@ function friend9(only){const my=++run,gone=()=>my!==run,W=S.who==='w',N=NM9(),n=
   await say(0,'“At Havdalah, when do you hold your fingers to the flame? Before the bracha, or after it?”');if(gone())return;await ans('After it. I learnt it that way at the table.');if(gone())return;
   await say(0,'“We did it before, in my father’s house. First I see by its light, and then I make the bracha. That’s how the Mishnah Berurah has it.”');if(gone())return;
   await say(2,'“And we did it after. First the bracha, and then I use the light. That’s how the Kitzur has it.”');if(gone())return;
-  await say(0,'“He and I have been doing Havdalah together for thirty years, and we still don’t agree.”');if(gone())return;await say(1,'“Rav Moshe Feinstein writes about both ways. Keep to your table’s.”');if(gone())return;
+  await say(0,'“He and I have been doing Havdalah together for ten years, and we still don’t agree.”');if(gone())return;await say(1,'“Rav Moshe Feinstein writes about both ways. Keep to your table’s.”');if(gone())return;
   await cardB(0,pick.ni[1],'back');if(gone())return;
   await cardB(2,pick.bk);if(gone())return;
   await step(.45,9);if(pick.ni[2]){await cardB(1,pick.ni[2]);if(gone())return}
@@ -193,8 +193,8 @@ function friend9(only){const my=++run,gone=()=>my!==run,W=S.who==='w',N=NM9(),n=
   await say(2,`“We’ll schedule ${N.due}, and phone you with the date${W?'':'s'}.”`);if(gone())return;await ans('Thank you. Thank you, all three of you.');if(gone())return;o.way+=play?'1':'2'}
  /* who do I play? I tap the one I want */
  const choose=async c=>{BD.q=0;BD.seat=0;BD.who=-1;BD.cups=0;BD.t=0;
-  const st=(g,im,x,l,nm)=>thing7(g,nm,x-160,662,320,330,back9(im,x,676,900)+tag7(x,960,l,31));
-  DIN([],0,[],`<g>${st('as',N.b,214,'Answer as '+n,'Answer as '+n)}${st('by',myBack,588,'Sit beside '+n,'Sit beside '+n)}</g>`);let q;while(!['as','by'].includes(q=await pickOne(c,'Tap one of us.',[])))if(gone())return;return q==='as'?1:2};
+  const st=(g,im,x,l,nm)=>thing7(g,nm,x<400?14:520,600,266,395,(x<400?me9(im,x,594,468):me9(im,x,592,880))+tag7(x<400?150:650,940,l,31));
+  DIN([],0,[],`<g>${st('as',N.sb,100,'Answer as '+n,'Answer as '+n)}${st('by',myBack,694,'Sit beside '+n,'Sit beside '+n)}</g>`);let q;while(!['as','by'].includes(q=await pickOne(c,'Tap one of us.',[])))if(gone())return;return q==='as'?1:2};
 
  (async()=>{let q;
   if(only){await pickUp(K,'We stopped with cards on the table.',0);if(gone())return;S.t=1170;await next(()=>KB(bk9(0),talkBox));if(gone())return;
@@ -250,8 +250,9 @@ function friend9(only){const my=++run,gone=()=>my!==run,W=S.who==='w',N=NM9(),n=
      +`<g transform="translate(408 872)"><path d="M-66 0L-58 -74H58L66 0Z" fill="#fff" ${INK7s}/><text y="-44" text-anchor="middle" font-size="20" font-weight="700" fill="#8a4f6d">Thank you</text><text y="-18" text-anchor="middle" font-size="20" fill="#2a1c22">from ${n}</text></g>`+x);
     shulFit=()=>{sides();const sv=$('#shul svg'),p=$('#panel').innerHTML?$('#panel').getBoundingClientRect():null,b=p&&p.height?p.top-6:vh-90,cc=$('#cap').getBoundingClientRect(),t=cc.height&&$('#cap').innerText?cc.bottom:62,z=vw>vh?b/1264:Math.max(vw/712,(b-60)/1264);sv.style.cssText=`width:${1300*z}px;height:${1264*z}px;left:${1300*z<vw?(vw-1300*z)/2:Math.min(0,Math.max(vw-1300*z,vw/2-496*z))}px;top:${Math.max(b-1264*z,t+8-640*z)}px`};Z=[1];shulFit()},
    room=(r,all)=>hall(T('man',440,660,102,112,'A man in a grey suit')+T('rab',562,660,102,112,'The Rabbi')+T('wom',692,660,102,112,'A woman from shul')+T('fri',498,784,102,250,n)+T('pal',750,784,102,250,pal)+T('her',206,892,104,102,'The herring')+T('cake',250,786,102,102,'The almond cake')+T('juice',140,786,102,104,'My grape juice')+T('card',358,784,104,104,'The card on the table'),r);
-  await next(()=>{hall('')});if(gone())return;
-  await okay(`Shabbat, after davening. There’s a Kiddush today, and ${n} has sponsored it.`,'','Go in');if(gone())return;
+  await next(()=>{});if(gone())return;
+  /* Painter's table, and what the card on it says */
+  await byHand({W:1024,H:1536,full:1,box:[0,0,1024,1536],say:`Shabbat, after davening. There’s a Kiddush today.`,back:()=>pic('kid_sp',0,0,1024,1536)+`<g transform="rotate(-2 512 1110)" pointer-events="none" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="600"><text x="520" y="1095" font-size="40" fill="#8a4f6d">Thank you</text><text x="520" y="1150" font-size="40" fill="#3a2417">from ${n}</text></g>`,things:()=>[{k:'card',x:332,y:1010,w:345,h:200,name:`A card on the table: Thank you, from ${n}`,tap:ui=>{A.page();ui.done(1)}}]});if(gone())return;hall('');
   await okay('The Rabbi: “Savri!”','Kiddush by day is a few verses, and the bracha on the wine.','Amen');if(gone())return;A.good(2);hall('','rb_show');
   await okay(`The Rabbi: “Today’s Kiddush is from ${n}.” Everybody: “Mazal tov!”`,'','Mazal tov!');if(gone())return;
   await okay(`${n}: “Thank you for every table that had a chair for me.”`,'','Shabbat shalom');if(gone())return;
