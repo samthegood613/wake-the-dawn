@@ -37,7 +37,7 @@ Already settled, so there's no need to ask:
 - An item is done if its file is already in `originals/`. Look there first, and skip it.
 
 ## First of all: the Rabbi's character
-Sam, 1 January: "I want painter to prioritise my character page." **Open `team/rabbi/brief.md` and do that before anything on this page.** The brief, the references and Sam's answers are all in that folder. Paint stages 1 and 2, open the pull request, and go straight on with the list below.
+Sam, 1 January: "I want painter to prioritise my character page." **Open `team/rabbi/brief.md` and do that before anything on this page.** The brief, the references and Sam's answers are all in that folder. Stage 1, the head, is settled. Paint stage 2 again (`stage-2-body-b.png`, 6¾ heads), push it to the same pull request, and go straight on with the list below.
 
 ## Start here: the next two passes
 **Received on 1 January, checked and in, thank you:** `torah-dancers`, `children-tallit`, `tisha-shul-night`, `sukkot-shop`, `yard-places`, `yard-above`, `sechach-above`, `shul-lulav`; `chametz-coat`, `-desk`, `-window-seat`, `-work-bag`, `-foods`, `-fire`; `pesach-foods`, `-hob`, `-oven`, `-sink`, `-cupboard-open`, `-cupboard-taped`, `kashering-things`; `yom-tov-hob`, `yom-tov-plates`; `tisha-objects`; `elul-shore`. Don’t paint these again.
@@ -273,3 +273,9 @@ Sam asked for these on 1 January. They replace the drawn fruit, and the fruit li
 - c. **The other fruit,** whole and then bitten once: a peach, a plum, a mango, a slice of watermelon, a banana, an orange, an apple.
 - d. **`dad-free-parking`,** 1024 by 1024, with a background: a dad in his forties, in a kippah and weekday clothes, standing beside his small parked car with both arms in the air, overjoyed, because the parking was free. A Cape Town street, daylight. A plain blue sign with a white P is allowed, and no other writing, number plate or brand. He isn't the Rabbi or anyone else in the game.
 - e. **The fig tree in an orchard,** the same tree four times, same size and place: bare in winter, in first leaf, in full leaf, and in full leaf with ripe figs.
+
+### 18. Shabbat day and Rosh Hashanah
+Both play by hand now, with these things drawn. No writing anywhere.
+- a. **The simanim,** on green, nine white plates of one size, seen from the same height, two rows: black-eyed beans; dates; leeks, sliced; beetroot, sliced; apple slices; a bowl of honey with a wooden dipper; cubes of pumpkin; a pomegranate cut open with its seeds clear; the cooked head of a fish with a slice of lemon, neat and not frightening. And one empty plate. Each must be told from the others at 60 pixels wide.
+- b. **On green:** seven plain wooden cards, each on a cord, and the small board with hooks they hang from; a linen pocket turned inside out; three coins; a folded white tissue; a small china dish; a white cotton handkerchief; a simple gold crown without a cross or any top ornament; a child's soft toy rabbit in grey.
+- c. **The listeners at the Rabbi's shiur,** on green, seen from behind, for the front of a picture: four men in kippot and two women, mixed ages, two with open books. They sit on ordinary chairs.

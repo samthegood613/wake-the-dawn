@@ -29,7 +29,8 @@ The audit and its order are in `team/play-not-read.md`. State at midday on 1 Jan
 |---|---|
 | The new month, the Omer, sheva brachot, their first Shabbat, tefillin, Friday, the night of Shavuot | Done, in `next` |
 | The Three Weeks, Elul, Yom Tov in the kitchen, the seder, Simchat Torah, Tisha B’Av, Sukkot, the wedding, the morning after, tea at Noa’s, work, Tu Bishvat, Purim, the dvar Torah, the shiurim, the bookshelf, Yom Kippur, the week before Pesach | Being built |
-| Shabbat day and Rosh Hashanah (being built), Chanukah, Chol Hamoed, the supermarket and my own shopping | Next |
+| Shabbat day and Rosh Hashanah by hand | Done, in `next`. A second round is being built: Rosh Hashanah dinner with friends, people at the Rabbi’s shiur, Tashlich at the sea |
+| Chanukah, Chol Hamoed, the supermarket and my own shopping | Next |
 | The wedding presents at the mikveh, the sandek, a true size for every room | Being built |
 | Badges, and the board in the passage | After the chapters. Painter paints the pins |
 | The read-through against `team/voice.md`, the regrouped chapter list, a smaller download | Last, before Sam plays |

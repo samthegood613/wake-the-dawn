@@ -173,3 +173,4 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 - **Havdalah by itself:** `#havdalah` at the end of the address (`onlyHav` in `shabbat-day.js`, `tests/play_havdalah.py`). The song's times are `HAVCUE` and `HAVEND`.
 - **A newer version** (`newer.js`): an old page left open offers to load the new one. About shows when this version was made.
 - **Badges** are designed (`team/designs/badges.md`), and the first pins are being built with the sukkah. They are kept as `dawn_badge_<name>_<who>`.
+- **Shabbat day and Rosh Hashanah by hand** (1 January). Both use Friday’s rooms, pouring, washing and table. Shabbat: the urn and its cups, my pockets and belt, the seven brachot laid in order, the call-up cards, the shiur’s questions, lunch fetched from the kitchen. Rosh Hashanah: the three sounds by ear, the two-day calendar, nine simanim eaten in any order after the date, the rows of the machzor. Lines taken out are in `team/archive/`.

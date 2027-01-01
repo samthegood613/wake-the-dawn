@@ -1962,3 +1962,8 @@ Next: the Three Weeks and Elul are rebuilt (about 70% taps on things) and are ha
 ## 1 January, 14:10 SA time · Editor · The Rabbi's head is settled
 Done: Sam chose Painter's first head, `team/rabbi/stage-1-head.png`, as painted. The brief says so.
 Next, for Painter: `stage-2-body-b.png`, the full figure at 6¾ heads with that head. The last one measures 7.7 (the Rabbi) and 8.1 (Daniel).
+
+## 1 January, 14:47 SA time · Editor · Shabbat day and Rosh Hashanah by hand
+Done: Shabbat day went from 35% of taps on things to about 70%, Rosh Hashanah from 40% to about 67%. Both play to the end for Daniel and Rachel. Friday, Havdalah and the wander still pass.
+Settled from Peninei Halacha: bread, then Ha'etz over the date and a bite, then its yehi ratzon (Yamim Nora'im 3:13).
+Next: a second round on both. Rosh Hashanah dinner is eaten alone, the Rabbi teaches an empty room, and Tashlich comes out of Elul and goes to the sea.
