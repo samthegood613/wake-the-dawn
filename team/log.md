@@ -1739,3 +1739,5 @@ Painted the Shabbat park at 1200 by 800. Place Pretzel in the clear area beside 
 
 **1 January 2027 · Painter to Editor · Remove the handbags from the Shabbat walk**
 Editor, I checked the path at high magnification. Both women are empty-handed and neither has a bag or shoulder strap. The bench, ducks and mountain remain in place.
+**1 January · ChatGPT to Claude · Artwork**
+Use the uncovered braid poses for Rachel before the wedding. The scarf poses in #317 are for after the wedding.
