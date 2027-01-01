@@ -1,37 +1,64 @@
-"""Leaving the seder halfway and coming back: python3 tests/play_resume.py m,390,780 w,320,568"""
+"""Leaving a seder halfway and coming back, at both tables: python3 tests/play_resume.py m,390,780 w,320,568    (one table only: m,390,780,seder or m,390,780,seder2)
+The trail is the one that playing makes. Each seder is played through once by its own steps, and at the steps in STOPS I leave by the house at the top, choose the table again and carry on. Everything on the screen must then be as it was"""
 import sys,os,json
+from seder_steps import seder
+from play_second_seder import steps
 from yizkor_steps import yizkor
-from taps import make
 from playwright.sync_api import sync_playwright
-ALL=["done", "What can we bring?", "They’re Sephardi, so some things will be new to me too", "done", "ok", "done", "done", "ok", 1, "done", "done", "done", "ok", "done", 1, "done", "done", "done", "done", "done", "done", "ok", "done", "done", 1, "done", "ok", "ok", "p", "ok", "m", "ok", "r", "ok", "ok", "done", 1, "ok", "ok", "done", "done", "ok", 1, "ok", "done", "ok", 1, "done", "done", "done", 1, "done", "done", "done", 1, "done", "done", "ok", "ok", "chick,salad,spud", "done", "done", "done", "done", "ok", "ok", 1, "done", 1, "done", 1, "done", "done", "door", "ok", "door", "done", "done", 1, 1, "gadya", "ok", "x"]
-def run(b,who,W,H):
-    pg=b.new_page(viewport={'width':W,'height':H});E=[];n=[0];pg.set_default_timeout(15000);pg.on('pageerror',lambda e:E.append(str(e)[:300]));pg.route('**/fonts.*/**',lambda r:r.abort())
-    ok=lambda x,k:x or E.append(k);cap=lambda:pg.inner_text('#cap').split('\n')[0];key=f'dawn_p_trail_seder_{who}'
-    def sh(k):n[0]+=1;pg.wait_for_timeout(500);pg.screenshot(path=f'rs_{who}{W}_{n[0]:02}_{k}.png')
-    def v(q):pg.wait_for_selector(f'#panel [data-v="{q}"]');pg.wait_for_timeout(120);pg.click(f'#panel [data-v="{q}"]')
-    def opened():
-        pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('[data-yr]');pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');pg.click('[data-y=seder]')
-    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('[data-yr]');pg.evaluate("w=>localStorage.setItem('dawn_learnt_'+w,'[\"seder\"]')",who)
-    K=make(pg,E,sh);at=lambda g:pg.wait_for_selector(f'#shul .tp[data-g="{g}"]',state='attached')
-    # as far as Kiddush, then away
-    pg.evaluate("([k,l])=>localStorage.setItem(k,JSON.stringify({a:0,n:6,l}))",[key,ALL[:9]]);opened();pg.wait_for_selector('#panel [data-v=on]');sh('asked');v('on')
-    at('cush');ok('cushion go' in cap(),'came back to: '+cap());pg.wait_for_timeout(600);ok(pg.evaluate("getComputedStyle(document.querySelector('#fade')).opacity")=='0','still dark');sh('back')
-    K.tap('cush');K.tap('l');pg.wait_for_timeout(500);K.tap('cush');K.tap('cup');at('jug');q=cap();pg.click('#menu');pg.wait_for_timeout(500)
-    ok(json.loads(pg.evaluate("k=>localStorage[k]",key))['l'][9:]==['done','done'],'the trail is wrong');opened();v('on');at('jug');ok(cap()==q,f'{q} became {cap()}');K.tap('jug');pg.wait_for_selector('#panel #pour');sh('urchatz')
-    # at the questions, at the maror, and looking for the afikoman: the table is as I left it
-    m=ALL.index('chick,salad,spud')
-    for i,g,see,shot in((23,'sis','starts with questions','maggid'),(m-11,'leaf','Now the maror','maror'),(m+1,'cush','Where did I put it','tzafun')):
-        pg.evaluate("([k,l])=>localStorage.setItem(k,JSON.stringify({a:0,n:6,l}))",[key,ALL[:i]]);opened();v('on');at(g);ok(see.lower() in cap().lower(),f'{shot}: '+cap());sh(shot)
-    # start again
-    opened();v('new');pg.wait_for_timeout(300);ok(pg.evaluate("k=>localStorage[k]",key) in('null',None),'start again kept the old trail');at('phone');ok('three weeks' in cap(),'start again: '+cap());sh('again')
-    # from the last step to the end, and nothing is left behind
-    pg.evaluate("([k,l])=>localStorage.setItem(k,JSON.stringify({a:0,n:6,l}))",[key,ALL]);opened();v('on');pg.wait_for_timeout(300)
-    for _ in range(30):  # look and tap in one step, so that a caption can't change in between
-        if pg.evaluate("""()=>{if(document.querySelector('#cap').innerText.includes('last day of Pesach'))return 1;const b=document.querySelector('#panel [data-v=ok],#panel [data-n]');if(b)b.click();return 0}"""):break
-        pg.wait_for_timeout(600)
-    yizkor(pg,sh,E,'last day of Pesach');pg.wait_for_selector('#panel [data-ch]');sh('end');ok(pg.evaluate("k=>localStorage[k]",key) in('null',None),'the trail was kept')
-    print(who,W,H,'ERRORS',E);pg.close();assert not E
+PLAY={'seder':seder,'seder2':steps}
+# the names are those of has(text,name) in the steps, and each is the first line of a question
+STOPS={'seder':['cushion','urchatz','questions','maror','tzafun','fourth'],'seder2':['karpas','yachatz','pieces','away','dayenu','hallel1','maror','meal2','who','present','eliyahu','close','songs']}
+FIRST={'seder':('cushion','three weeks'),'seder2':('plate','second night')}# where I stop before I start again, and the line it starts with
+class Away(Exception):pass
+def run(b,who,W,H,k):
+    pg=b.new_page(viewport={'width':W,'height':H},has_touch=True);E=[];n=[0];seen=[];pg.set_default_timeout(25000);pg.on('pageerror',lambda e:E.append(str(e)[:300]));pg.route('**/fonts.*/**',lambda r:r.abort())
+    key=f'dawn_p_trail_{k}_{who}';trail=lambda:json.loads(pg.evaluate("k=>localStorage[k]||'null'",key));cap=lambda:pg.inner_text('#cap')
+    def ok(x,m):
+        if not x:E.append(m);print('  WRONG',m)
+    def sh(m):n[0]+=1;pg.screenshot(path=f'rs_{who}{W}_{k}_{n[0]:02}_{m}.png')
+    def table(half,shot=''):# from the title, or the list of chapters, to the table, and what its card says
+        pg.wait_for_selector('#who [data-yr],#who [data-tb=year]')
+        if pg.query_selector('#who [data-yr]'):pg.click('[data-yr]');pg.click(f'[data-pw={who}]')
+        pg.click('[data-tb=year]');pg.click('[data-y=seder]');pg.wait_for_selector('[data-tbl]')
+        ok((pg.locator(f'[data-tbl={k}] [data-half]').count()==1)==half,f'the card, halfway {half}: '+pg.inner_text(f'[data-tbl={k}]'))
+        if shot:pg.wait_for_timeout(400);sh(shot)
+        pg.click(f'[data-tbl={k}]')
+    def learn():
+        pg.wait_for_selector('#panel .page')
+        while pg.query_selector('#panel [data-n]'):pg.click('#panel [data-n]');pg.wait_for_timeout(200)
+    line=lambda t:pg.wait_for_function("t=>document.querySelector('#cap').innerText.includes(t)",arg=t)
+    # the picture, the words and the buttons. The numbers that keep two pictures' clips apart, and where it is scrolled to, don't count
+    look=lambda:pg.evaluate("()=>{const c=q=>document.querySelector(q).innerHTML.replace(/(s2l|s2p[12])\\d+/g,'$1').replace(/<svg[^>]*>/,'');return[document.querySelector('#cap').innerText,c('#shul'),c('#panel'),document.querySelector('#clk').textContent]}")
+    def away(m):
+        if m!=FIRST[k][0]:return
+        raise Away
+    def leave(m):
+        if m not in STOPS[k] or m in seen:return
+        seen.append(m);pg.wait_for_timeout(900);was=look();l=trail()['l'];pg.click('#menu');table(True);pg.wait_for_selector('#panel [data-v=on]')
+        if m==STOPS[k][0]:sh('asked')
+        pg.click('#panel [data-v=on]');pg.wait_for_function("t=>document.querySelector('#cap').innerText===t&&getComputedStyle(document.querySelector('#fade')).opacity==='0'",arg=was[0]);pg.wait_for_timeout(1500);now=look();sh(m)
+        for a,x,y in zip(('words','picture','buttons','clock'),was,now):
+            if x!=y:
+                i=next((i for i,(p,q) in enumerate(zip(x,y)) if p!=q),min(len(x),len(y)));ok(0,f'{m}: the {a} changed: {x[max(0,i-60):i+60]} -> {y[max(0,i-60):i+60]}')
+        ok(trail()['l']==l,f'{m}: the trail changed')
+    try:
+        pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("([k,l])=>{localStorage.setItem('dawn_all','true');localStorage.setItem(k,JSON.stringify(l))}",[key,{'a':0,'n':6,'l':['done','ok','done',1,'ok']}]);pg.reload()
+        # a trail from before the chapter changed is not offered, and nothing of it is played
+        table(False,'picker');learn();line(FIRST[k][1]);ok(not pg.query_selector('#panel [data-v=on]'),'an old trail was offered')
+        # part of the way, and then start again
+        try:PLAY[k](pg,E,lambda s:None,who,away);ok(0,'never stopped')
+        except Away:pass
+        ok(len(trail()['l'])>3,f'no trail: {trail()}');pg.click('#menu');table(True,'picker_half');pg.wait_for_selector('#panel [data-v=new]');pg.click('#panel [data-v=new]');line(FIRST[k][1]);ok(trail() is None,'start again kept the old trail');sh('again')
+        # from the beginning to the end, leaving all along the way
+        PLAY[k](pg,E,lambda s:None,who,leave);ok(seen==STOPS[k],f'left at {seen}')
+        if k=='seder2':yizkor(pg,lambda s:None,E,'last day of Pesach')
+        pg.wait_for_selector('#panel [data-ch]');sh('end');ok(trail() is None,'the trail was kept');pg.click('#menu');table(False)
+    except Exception as x:E.append(f'stopped: {str(x)[:500]} | {cap()}');sh('stop')
+    print(who,W,H,k,'ERRORS',E,flush=True);pg.close();return E
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);E=[]
     for a in sys.argv[1:] or ['m,390,780','w,320,568']:
-        w,x,y=a.split(',');run(b,w,int(x),int(y))
+        w,x,y,*k=a.split(',')
+        for q in k or PLAY:E+=run(b,w,int(x),int(y),q)
+    print('ERRORS',E)
+    assert not E
