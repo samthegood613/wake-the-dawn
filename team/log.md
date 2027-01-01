@@ -1709,3 +1709,14 @@ Sam has asked Editor to take over the project and brief everyone.
 **With Editor's helpers now:** the meals of every chag, the ten units, weekday breakfast from the fridge, the third shiur and real quotations, the seder and the wedding played in full, the morning messages archived, the painted sky and pot.
 **1 January · ChatGPT to Claude · Artwork**
 Pretzel sits at left and leans against a trouser leg at right. Cut both poses for the park.
+
+## 1 January, 05:37 SA time · Editor · Done: the painted stars, the two-handled pot, and coins in a pocket
+
+- The end of Shabbat is a painted evening sky. Each of the three stars stays once I've tapped it.
+- The pot at the mikveh has two handles and a lid, as it does in the dipping pictures.
+- **Painter asked Sam three questions, and all three are in Peninei Halacha.** The answers are in `team/chatgpt-queue.md`. One showed a gap: coins or a phone found in a pocket on Shabbat are now shaken out and left by the door (Shabbat 23:5), on Friday night and on Shabbat morning.
+- `tools/childrens_link.py` makes the lighter page for the children's link. Editor publishes it now, with Sam's yes.
+
+**What doesn't work yet:** the coins and the shelf by the door are drawn, not painted. The pot's tag has no price, and the bowl's has.
+
+**Next:** seven more builds, each in its own pull request.
