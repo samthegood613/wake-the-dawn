@@ -56,7 +56,7 @@ def run(b,who,W,H):
     def hit(g):
         pg.wait_for_selector(f'#shul .tp[data-g="{g}"]',state='attached');pg.wait_for_timeout(300);pg.locator(f'#shul .tp[data-g="{g}"]').dispatch_event('click')
     pg.wait_for_selector('#panel [data-rm=door]');pg.wait_for_function("document.querySelector('#fade').style.opacity!=='1'");pg.wait_for_timeout(400);pg.click('#panel [data-rm=door]');pg.wait_for_timeout(750);hit('door');hit('home')
-    T=make(pg)
+    T=make(pg,E)
     if who=='m':called_up(pg,T,E)
     yizkor(pg,sh,E,'second day of Shavuot' if who=='w' else 'back in my seat');birkat(pg,T,E)
     pg.wait_for_selector('#panel [data-on]');sh('lived');ok(json.loads(pg.evaluate(f'localStorage.dawn_story_{who}'))==['shab','shday','bank','purim','prep','cham','seder','seder2','omer','shav'],'not kept');pg.click('#panel [data-on]');pg.wait_for_selector('[data-nx1]');ok('Yom Tov' in pg.inner_text('[data-nx1]'),'after Shavuot');sh('sofar');pg.click('[data-an]');pg.wait_for_timeout(1000);ok(not pg.is_visible('#title'),'another day')
