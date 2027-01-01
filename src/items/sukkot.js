@@ -72,7 +72,7 @@ function yardArt(o,x={}){const n=!!x.night,Q=SPOTS[o.spot],at=Q&&(n?SPOTN[o.spot
 /* ----- an etrog, about its own middle, 150 high ----- */
 const ETR={broken:1,never:1,scab:1,spot:1,small:.52,fine:1};
 const etrog=(k,x,y,z=1,flip)=>{const[w,h]=META['et_'+k],H=150*h/498*(k==='small'?498/251:1),W=H*w/h;return`<g transform="translate(${x} ${y}) scale(${z*ETR[k]})"><ellipse cx="4" cy="${75-3}" rx="46" ry="9" fill="#3a2417" opacity=".3"/><g${flip?' transform="rotate(180)"':''}>${pic('et_'+k,-W/2,75-H,W,H)}</g></g>`};
-const ESEE={broken:'The woody tip at the top has snapped right off. There’s only a rough stump.',never:'No woody tip at all, and no break either. The top is smooth, as if it simply grew that way.',scab:'A brown, scabbed mark, low down on one side. The rest is clean.',spot:'A dark spot up on the sloping top. I saw it as soon as I picked it up.',small:'A neat little thing. I hold an egg beside it, and the egg is bigger.',fine:'Fresh, clean and well shaped, with its tip standing up.'},
+const ESEE={broken:'The woody tip at the top has snapped right off. There’s only a rough stump.',never:'No woody tip at all, and no break either. The top is smooth.',scab:'A brown, scabbed mark, low down on one side. The rest is clean.',spot:'A dark spot up on the sloping top. I saw it as soon as I picked it up.',small:'A neat little thing. I hold an egg beside it, and the egg is bigger.',fine:'Fresh, clean and well shaped, with its tip standing up.'},
  EBAD={broken:'“Not that one, my dear. When the woody tip has gone completely, it isn’t kosher.”',spot:'“Not that one. A dark stain on the sloping top, that shows at a glance, spoils it.”',small:'“Not that one. An etrog has to be at least as big as an egg.”'},
  EEND={never:'that grew without a tip',scab:'with the brown mark',fine:'with no marks'};
 
@@ -319,7 +319,7 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
    if(q==='back'){A.tick();shop();continue}
    if(EBAD[k]){close(k,1,0,1);A.no();helped('suk');wrongCap();q=await pickOne(EBAD[k],'I put it back.',[]);if(gone())return;A.tick();shop();continue}
    o.etrog=k;o.own=1;A.good(3);break}
-  const PRAISE={never:'“That one grew without a tip. It’s fully kosher. People are often surprised.”',scab:'“That’s a kosher one. A brown mark like that is common. It’s less beautiful, so I ask less for it.”',fine:'“A beautiful one. It costs a third more, and up to a third more is a good thing to spend on a nicer set.”'};
+  const PRAISE={never:'“That one grew without a tip. It’s fully kosher.”',scab:'“That’s a kosher one. A brown mark like that is common. It’s less beautiful, so I ask less for it.”',fine:'“A beautiful one. It costs a third more, and up to a third more is a good thing to spend on a nicer set.”'};
   if(o.own){shop(o.etrog);say(PRAISE[o.etrog],'She lays it in a box, and the lulav, hadassim and aravot beside it.');await pause(4200);if(gone())return}}
 
  /* binding the lulav: three hadassim on the right and two aravot on the left, and the spine of the lulav a tefach above them. The etrog isn't tied in.
@@ -346,7 +346,7 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
   await pickOne(`It’s dark, and the first night of Sukkot. ${pal} is here: “Chag sameach! Show me!”`,W?'As a woman I’m not obliged to sit in the sukkah. When I do, it’s a mitzvah.':'',[]);if(gone())return;A.step();
   /* Painter's table with the friends (Sam, 1 January 2027: "Yes, use it", both) */
   await next(0,friends);if(gone())return;await pickOne('Leah and Josh have come too.','I look up through the roof.',[]);if(gone())return}
- say('The night sky.');A.good(2);await pause(1500);if(gone())return;
+ cap('');$$('#shul .tp').forEach(e=>e.remove());lookAt(500,330,620);A.good(2);await pause(2200);if(gone())return;
  /* the table inside, from my seat: Kiddush, and then the whole meal. Leishev is added to Kiddush (Festivals 2:5).
     The order is Sam's ruling: Leishev first on the first night, Shehecheyanu first on the second */
  await seatTable('suk',sukInside(o),W?'noa2':'ez2');if(gone())return;
@@ -441,13 +441,13 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
    boxed(900,1350,kit({plate:pl,door:jb('josh_f',612,1046,690)}),atDoor,.5);
    q=await pickOne('It’s Josh, at the back door. “Chag sameach! Can I still eat in your sukkah?”','',[['no','“Not today, sorry.”'],['join','“Yes! I’ll come and join you.”'],['stay','“Yes. I’m eating in here.”']]);if(gone())return;o.josh=q;cap('');$('#panel').innerHTML='';
    if(q==='no'){say('“That’s all right. I’ll go round to the Abrahams.”');await pause(1500);for(let i=0;i<=12&&!rewinding();i++){boxed(900,1350,kit({plate:pl,door:jb('josh_b',612-i*27,1040-i*12,670-i*32)}),atDoor,.5);if(i%3===1)A.step();await wait(190);if(gone())return}boxed(900,1350,kit({plate:pl}),frame);await pause(700);if(gone())return}
-   else if(q==='stay'){say('“Thank you!”');await pause(1100);if(gone())return;boxed(900,1350,kit({plate:pl,sit:jo(236,372,140)}),frame);say('Josh eats in my sukkah, and I eat at my table.');await pause(2800);if(gone())return}
+   else if(q==='stay'){say('“Thank you!”');await pause(1100);if(gone())return;boxed(900,1350,kit({plate:pl,sit:jo(236,372,140)}),frame);cap('');await pause(2800);if(gone())return}
    else{o.eat='out';
     /* open to the garden, with people going past: they aren't alone together */
     await next(0,()=>boxed(1370,2064,yardArt(o,{table:1,sit:ra(172,372,142)+jo(296,372,142),people:who('fw0',262,92,318)+who('fm1',180,120,340)}),near(-300,-540,640,720),1));if(gone())return;
-    say('I take my plate out and sit down with Josh.','The sukkah is open to the garden, and the neighbours come past.');await pause(3400);if(gone())return;
+    say('The sukkah is open to the garden, and the neighbours come past.');await pause(3400);if(gone())return;
     badge('orchim');A.good(5);cap('');panel(PIN);shulFit();await pause(3200);if(gone())return;$('#panel').innerHTML=''}}}
- {const inn=o.eat==='in',tb=x=>boxed(900,1350,inn?pic('ml_home',0,0,900,1350)+x:pic('ml_suk',0,0,900,1350)+(o.josh==='join'?`<clipPath id="jcl"><path d="M0 0H900V690H0z"/></clipPath><g clip-path="url(#jcl)">${jo(640,694,250)}</g>`:'')+(o.own?boxE(180,905,.62,etrog(o.etrog,180,892,.5)):'')+x,[60,560,780,660]),br=mThing('bread','br0','The bread',450,1040,230),cup=mThing('cup','o_natla','The washing cup',190,1040,130),
+ {const inn=o.eat==='in',tb=x=>boxed(900,1350,inn?pic('ml_home',0,0,900,1350)+x:pic('ml_suk',0,0,900,1350)+(o.josh==='join'?`<clipPath id="jcl"><path d="M0 0H900V690H0z"/></clipPath><g clip-path="url(#jcl)">${jo(640,694,250)}</g>`:'')+(o.own?boxE(262,836,.56,etrog(o.etrog,262,824,.45)):'')+x,[60,560,780,660]),br=mThing('bread','br0','The bread',450,1040,230),cup=mThing('cup','o_natla','The washing cup',190,1040,130),
    card=inn?'':thingS('card','The card with Leishev',620,900,210,170,'<ellipse cx="725" cy="1054" rx="96" ry="9" fill="#3a2010" opacity=".25"/><path d="M640 1052L654 920H804L818 1052z" fill="#fbf3dc" stroke="#3a2417" stroke-width="4" stroke-linejoin="round"/><text x="729" y="974" text-anchor="middle" direction="rtl" font-size="30" fill="#2f4a78" font-family="\'Frank Ruhl Libre\',serif">לֵישֵׁב בַּסֻּכָּה</text><text x="729" y="1010" text-anchor="middle" font-size="18" fill="#3a2a18" font-family="Lexend,sans-serif">Leishev basukkah</text>',[729,1036]);
   await next(770,()=>tb(cup+br+card));if(gone())return;
   await tapFor('suk',W&&!o.gave?'There’s bread, so I wash first.':`Lunch in ${o.gave?pal+'’s':'the'} sukkah, on one of the middle days. No Kiddush today.`,W&&!o.gave?'No Kiddush today.':'There’s bread, so I wash first.',['cup'],{bread:'I wash my hands before Hamotzi.',card:'First I wash, and say Hamotzi.'});if(gone())return;

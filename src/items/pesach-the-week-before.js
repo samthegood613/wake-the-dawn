@@ -76,13 +76,14 @@ function beforePesach(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.wh
  /* chametz: 02-03. None of it mine at home: 03-02 */
  await okay('It’s the week before Pesach. Soon there must be no chametz of mine at home.','Chametz is wheat, barley, oats, rye or spelt that has risen, like bread and cake.','Look round my home');if(gone())return;
 
- const coat=`<g ${L}><path d="M668 262q22 -16 44 0l22 34 -10 14 -10 -8 6 150H652l6 -150 -10 8 -10 -14z" fill="#3f5f93"/><path d="M690 262v188M662 400h20M698 400h20" fill="none"/></g>`,
-  jeans=`<g ${L}><path d="M430 470h110l-8 66h-38l-9 -46 -9 46h-38z" fill="#5b7fb0"/><path d="M432 484h106" fill="none"/></g>`,
+ const /* Painter's coat, cut out of his close picture. It hangs on a hook on the cupboard door */
+  coat=`<clipPath id="ppcoat"><path d="M308 0L289 44L245 140L196 367L170 469L172 525L219 546L201 744L271 779L315 802L437 796L569 770L551 595L612 574L604 507L569 332L546 140L525 70L441 14L420 0z"/></clipPath><path d="M691 232v24" stroke="#3a2417" stroke-width="6" stroke-linecap="round"/><g transform="translate(612 250) scale(.212)"><g clip-path="url(#ppcoat)">${pic('bp_coat',0,0,840,840)}</g></g>`,
+  jeans=`<g ${L}><path d="M436 462L508 458L516 486L522 602L487 606L478 512L470 608L434 606L430 490z" fill="#5b7fb0"/><path d="M433 476L512 472" fill="none" stroke-width="3"/><path d="M472 474L477 512M440 478q4 18 18 18M505 474q-2 18 -16 19M434 592l37 2M487 592l35 -3" fill="none" stroke="#2f4a74" stroke-width="2.5"/></g>`,
   desk=`<g ${L}><path d="M60 640h220v22H60z" fill="#b98552"/><path d="M76 662v96M264 662v96" fill="none" stroke-width="12"/><rect x="100" y="662" width="140" height="40" fill="#c99a63"/><circle cx="170" cy="682" r="6" fill="#3a2417"/></g>`,
   /* each is set so that the place to clean is in the middle of 800 by 600 */
   seatBg=behind('bp_seat',-130,-380,1000,'#f2e3cb','#e6d3b6'),bagBg=behind('bp_bag',-165,-293,1037,'#c9975c','#c9975c'),
   coatBg=behind('bp_coat',-264,-436,1276,'#f3e4cc','#d9a66c'),drawBg=behind('bp_desk',-150,-283,1100,'#f2e3cb','#d8b088'),
-  carBg=`<rect x="0" y="0" width="800" height="600" fill="#4a4d5c"/><path d="M180 40h320q50 0 50 60l-10 280H160L130 100q0 -60 50 -60z" fill="#6f7484" ${L}/><path d="M120 400h480l30 100H90z" fill="#7c8192" ${L}/><path d="M40 560h720" stroke="#2a2d38" stroke-width="14"/><circle cx="710" cy="150" r="90" fill="none" stroke="#2a2d38" stroke-width="30"/>`;
+  carBg=`<rect x="-2000" y="-2000" width="5000" height="5000" fill="#4a4d5c"/><path d="M180 40h320q50 0 50 60l-10 280H160L130 100q0 -60 50 -60z" fill="#6f7484" ${L}/><path d="M120 400h480l30 100H90z" fill="#7c8192" ${L}/><path d="M40 560h720" stroke="#2a2d38" stroke-width="14"/><circle cx="710" cy="150" r="90" fill="none" stroke="#2a2d38" stroke-width="30"/>`;
  /* places: room, the tap box, its name, what I think, the close-up, what is in it, what I say after. None of the last three: it can be left */
  const PL={
   seat:['living',[70,420,210,150],'The window seat','By the cushions on the window seat. I sit there with tea and a sandwich.',seatBg,[[225,350,'slice',130],[380,295,'crumb'],[520,245,'crumb'],[660,195,'crumb']],'A piece of bread, bigger than an olive. That’s the sort of piece I’m really hunting.'], /* 04-04, 04-06 */
@@ -156,8 +157,14 @@ function beforePesach(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.wh
    else if(q==='pots'){wrong();c='Nobody buys what’s stuck to a pot, and it isn’t put on the form.'}
    else if(q==='sign'){if(!f.name){wrong();c='The buyer needs to know who is selling. My name and address go in first.'}else if(!f.num){wrong();c='If the buyer wants to come for what’s his, he has to be able to reach me. My number goes in first.'}else if(!f.where){wrong();c='The form has to say where the chametz is.'}else{f.sign=1;A.page();break}}}
   show();$$('#shul .tp').forEach(e=>e.remove());await okay('Signed. Name, address, number and the upper left cupboard: all my chametz.','','Take it to my Rabbi');if(gone())return;
-  draw(`<g transform="translate(40 150) scale(.5)">${form()}</g><ellipse cx="590" cy="588" rx="95" ry="16" fill="#3a2010" opacity=".3"/>${pic('rb_show',495,70,178,530)}`,'#d9c3a0',[40,40,720,580]);$$('#shul .tp').forEach(e=>e.remove());A.good(3);
-  await okay('My Rabbi takes the form. “I’ll sell it with everyone else’s. Shut it away, and label the door. Chag sameach.”','','Chag sameach');if(gone())return}
+  {/* in front of the shul, over the low wall. I give him the form, and then it's in his hand */
+   let his=0;const paper=(x,y,z,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${z}) translate(-400 -380)" pointer-events="none">${form().split('class="tp"').join('').replace(/<circle [^>]*>/g,'')}</g>`,[rw,rh]=META.rb_show,H=430;
+   await next(790,()=>{$('#shul').innerHTML=''});if(gone())return;
+   await byHand({W:1200,H:1100,box:[420,270,560,790],bg:'#a89c84',say:'I give the form to my Rabbi.',
+    back:()=>pic('out',-300,-418,1800,1200)+`<ellipse cx="842" cy="742" rx="70" ry="10" fill="#3a2417" opacity=".28"/>`+pic('rb_show',842-H*rw/rh/2,744-H,H*rw/rh,H)+(his?paper(914,478,.17,6):'')+`<path d="M-900 782H2100V1080H-900z" fill="#d8cdb4" ${L}/><path d="M-900 1080H2100V2800H-900z" fill="#a89c84" ${L}/>${stones8(1110,'#b9ae97','#857a64')}`,
+    things:()=>his?[]:[{k:'form',x:560,y:790,w:220,h:280,dot:0,name:'The form',art:`<path d="M556 802L790 786L806 1066L570 1082z" fill="#3a2417" opacity=".22"/>`+paper(670,930,.36,-4)}],
+    places:()=>({rabbi:[730,300,230,450,'My Rabbi']}),drop:(k,p,ui)=>{his=1;A.page();A.good(3);ui.say('“I’ll sell it with everyone else’s. Shut it away, and label the door. Chag sameach.”');return true},
+    bar:()=>his?['Chag sameach',ui=>ui.done('ok')]:null});if(gone())return}}
 
  /* the cupboard: 06-03 (pasta, flavoured medicine), 06-04 (label and close), 09-05 (kitniyot may stay) */
  const inn=new Set();
@@ -174,7 +181,7 @@ function beforePesach(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.wh
  await handsOn({W:800,H:820,box:[20,14,760,800],bg:'#ecd8b8',say:'What goes in the closed cupboard?',sub:'It’s what I’m selling.',back:()=>cupArt(taped,lab,shut)+`<path d="M-2000 640H3000V760H-2000z" fill="#a8703f" ${L}/><path d="M-2000 760H3000V3000H-2000z" fill="#8a5a32"/>`,
   things:()=>!shut?[...OUT.filter(([k])=>!inn.has(k)).map(([k,n])=>{const x=92+OUT.findIndex(q=>q[0]===k)*154;return{k,x:x-76,y:560,w:152,h:170,name:n,art:inCup(k,x,716)}}),
     {k:'door',x:655,y:30,w:115,h:560,name:'The cupboard doors, to close them',art:'',tap:ui=>{const m=['pasta','beer','med'].find(k=>!inn.has(k));if(m){helped('prep');return ui.say({pasta:'The pasta is still on the side. It’s chametz.',beer:'The beer is still out. It’s chametz too.',med:'The medicine may have a little chametz in it. It goes in too.'}[m],'',1)}shut=1;A.latch();ui.say('Now the tape.');ui.draw()}}]
-   :taped<1?[{k:'tape',x:84,y:650,w:180,h:130,name:'The roll of tape',art:roll}]:lab?[]:Object.entries(LAB).map(([k,[n,t,x]])=>({k,x:x-150,y:650,w:300,h:100,name:'A label, '+n,art:`<rect x="${x-146}" y="656" width="292" height="86" fill="#fff" ${L}/>${words(x,712,t,38)}`})),
+   :taped<1?[{k:'tape',x:84,y:650,w:180,h:130,name:'The roll of tape',art:roll}]:lab?[]:Object.entries(LAB).map(([k,[n,t,x]])=>({k,x:x-150,y:650,w:300,h:100,dot:0,name:'A label, '+n,art:`<rect x="${x-146}" y="656" width="292" height="86" fill="#fff" ${L}/>${words(x,712,t,38)}`})),
   places:k=>k==='tape'?{across:[240,200,320,250,'Across both doors']}:LAB[k]?{front:[170,90,460,440,'The front of the doors']}:{in:[150,90,490,480,'The cupboard']},
   drop:(k,p,ui)=>{if(k==='tape'){ui.busy=1;ui.say('');(async()=>{for(let i=1;i<=12;i++){taped=i/12;ui.draw();A.noise(2600,.05,.05,0,.8);await wait(45);if(gone())return}ui.busy=0;ui.say('What do I stick on it?');ui.draw()})();return true}
    if(k==='food'){helped('prep');ui.say('It’s best to say what it is, so I don’t open it by mistake on Pesach.','',1);return false}
@@ -372,7 +379,7 @@ function beforePesach(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.wh
  /* what I left uncleaned comes back now, while there's still time */
  const FOUND={seat:['slice','a piece of bread by the cushions'],bag:['rusk','a rusk in my bag'],coat:['bisc','a biscuit in my coat pocket'],drawer:['crack','crackers in my desk drawer'],car:['bagel','a bagel in the car']};
  const burn=[...(o.late?['toast']:[]),...o.missed.map(k=>FOUND[k][0]),'bread','crack'];
- if(o.missed.length){draw(o.missed.map((k,i)=>`<g transform="translate(${400+(i-(o.missed.length-1)/2)*150} 300)">${bit([0,0,FOUND[k][0],130])}</g>`).join(''),'#e9dcc2');
+ if(o.missed.length){const M=o.missed,m3=M.length>3;draw(`<path d="M-2000 330H3000V3000H-2000z" fill="#b98552" ${L}/><path d="M-2000 620H3000" stroke="#9a6a3c" stroke-width="4"/>${bd_sh(400,386,105)}${pic('bf_sack',311,190,178,197)}${words(400,332,'Chametz',32)}`+M.map((k,i)=>{const up=m3&&i<2,n=up?2:m3?M.length-2:M.length,j=up||!m3?i:i-2;return bit([up?[165,635][i]:400+(j-(n-1)/2)*190,up?400:510,FOUND[k][0],120])}).join(''),'#e9dcc2');
   const l=o.missed.map(k=>FOUND[k][1]);A.tone(392,.3,.08);await okay(`On my way out I find ${l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l[0]}.`,'I left that for later. There’s still time, so it goes on the fire.','Add it to the bag');if(gone())return}
  await next(TIMES(),()=>scene(900,900,behind('bp_fire',0,0,900,'#8fb9dd','#d9ad7c')+'<g id="drop"></g><g id="blaze"></g>',[60,210,780,670]));if(gone())return;
  {const left=new Set(burn.map((k,i)=>i)),spot=i=>[[150,740],[760,740],[300,845],[620,845],[460,845],[140,600],[760,600],[150,845]][i],

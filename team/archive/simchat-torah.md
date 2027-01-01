@@ -124,3 +124,11 @@ The chapter was rebuilt so that I do it and don’t read it. These lines stood i
 - Then all the children shout “Amen!”
 - I answered “Hoshana!” from the women’s section.
 - I circled the bimah, and beat the willows.
+
+## The read-through (1 January 2027)
+- When I push a pew to the wall: “It slides across the floor.”
+- Before “Tonight every scroll comes out.”: “The shul is full.”
+- When the second scroll is out: “Somebody starts to sing.”
+- On the women’s side, before “Noa holds out her hands.”: “The men dance on their side, and the women’s side is packed too.”
+- When I lift Tali up: “She waves her flag over everybody’s heads.”
+- “I give him my hand, and he dances a round with us.” Now “he dances with us”, because he stays.

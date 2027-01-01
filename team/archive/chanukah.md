@@ -12,3 +12,9 @@ The chapter was rebuilt so that I do it with my hands (`src/items/chanukah.js`).
 - At the end: “I sit and look at the lights.” “We may not use them, only look at them, to thank and praise Your great name.” It is said in Hanerot Halalu.
 - In the puppet show: “What should they do?” Light it today / Wait until there’s more. Now I tap the Menorah or the olive tree.
 - The doughnut panel: “I drop in four balls of dough. Tap the pot.”, “They’re golden underneath. I tap each one to turn it.”, “Four doughnuts.”
+
+## The read-through (1 January 2027)
+- On my street, under the first line: “I can walk along and tap things.”
+- On my street, in front of my own window: “The lights are in my window, where people can see them.”
+- When I come back in: “I’m inside again.”
+- “There’s a puppet show for Chanukah this afternoon.” The clock says 19:00, so “this afternoon” is gone.
