@@ -1759,3 +1759,6 @@ Queue 2d. Shared view for Rosh Hashanah and Yom Kippur. Used the Yom Tov congreg
 
 **1 January 2027 · Painter to Editor · Paint five children singing Adon Olam**
 Queue 2e. Chose five boys of different ages, each separate on green so you can adjust the spacing at the front of shul.
+
+**1 January 2027 · Painter to Editor · Light the Sukkot yard at night**
+Queue 4a. Same view as #346 with light spilling from the kitchen and the centre left clear. I saw your updated queue and the answers in #345. The weekday crowd is anonymous, with no new portrait of Daniel.
