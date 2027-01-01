@@ -122,8 +122,7 @@ def run(b,who,W,H,how):
     else:tap('bowl');has('muktzeh','bowl')
     snap('given')
     def crowd(k):
-        r=pg.evaluate("()=>{const c=w=>[document.querySelectorAll(`#cong [data-lul=${w}]`).length,document.querySelectorAll(`#cong [data-man=${w}]`).length];return[c('m'),c('w')]}");print('  lulavim: men %d of %d, women %d of %d'%(*r[0],*r[1]))
-        ok(r[0][1]>20 and .85<=r[0][0]/r[0][1]<=.95,f'men with a lulav {r[0]}');ok(r[1][1]>8 and .05<=r[1][0]/r[1][1]<=.16,f'women with a lulav {r[1]}');sh(k)
+        ok(pg.locator('#shul #lul5 image').count()==1,'Painter’s shul with its lulavim');sh(k)
     if who=='w' and 'buy' not in how:till('on condition');crowd('offer');v('take')
     till('just before Hallel');sh('hands');tap('sid');has('one in each hand','siddur first');tap('bun');tap('lh');has('right hand','lulav in the left');drag('bun',390,260);drag('etr',110,260);tap('sid');has('isn’t towards me','spine');tap('bun');has('towards me','turned');tap('sid');has('upside down','etrog');tap('etr');sh('ready');tap('sid')
     t=K.say('lulav');ok('al netilat lulav' in t and 'shehecheyanu' in t,'the brachot: '+t)

@@ -4,7 +4,7 @@
    Rebuilt on 1 January 2027, so that I do it and don't read it (team/play-not-read.md). I carry the Torah to the bimah, walk round it, put the lulav down after the
    seventh time, beat the willows, lay the sukkah table, take the three scrolls out, dance, hand the scroll on, and bring the children under the tallit.
    Painter's pictures (tools/prep_play5.py): the floor of the shul, the men with a lulav, the scrolls. Our shul has three Sifrei Torah (Sam).
-   Still standing in: the dancers, the women's side and the children under the tallit. See REPAINT below.
+   Still standing in: the men with the scrolls, and the women's side and the mechitza, which are made from our shul's own painting until Painter's wide one comes.
    Halachah: team/sources/sukkot.md, "In shul" and "Shemini Atzeret and Simchat Torah, outside Israel" (Peninei Halacha, Sukkot 5:10, 6:1, 6:3, 6:5, 7:1,
    7:4 to 7:8).
    Sam's rulings: the hakafot go anticlockwise. Women aren't in shul on Hoshana Rabbah (Peninei Halacha 6:3 doesn't say what a woman does at home, so
@@ -39,7 +39,7 @@ function pageS(y,lines,title=''){const H=pageH(lines.length);
   return on?`<g class="tp" data-g="${k}" tabindex="0" role="button" aria-label="${tr}">${g}</g>`:g}).join('')}
 
 /* ---- the floor of the shul, 1000 by 1000: night or day, and the ark open or closed. Painter's, with the wall and the pews carried on ---- */
-const floor5=(night,open)=>`<rect x="-3000" y="-3000" width="7000" height="3010" fill="${night?'#d8b995':'#ead2ae'}"/><rect x="-3000" y="0" width="7000" height="5000" fill="${night?'#a86430':'#c48040'}"/>${pic(night?'bimn':'bimf',0,0,1000,1000)}${[1,2,3].map(i=>`<svg x="0" y="${890+i*109}" width="1000" height="111" viewBox="0 888 1000 111">${pic(night?'bimn':'bimf',0,0,1000,1000)}</svg>`).join('')}${open?pic('bimo',376,30,256,226,night?'style="filter:brightness(.88)"':''):''}`,
+const floor5=(night,open)=>`<rect x="-3000" y="-3000" width="7000" height="3010" fill="${night?'#d8b995':'#ead2ae'}"/><rect x="-3000" y="0" width="7000" height="5000" fill="${night?'#a86430':'#c48040'}"/><svg x="0" y="-900" width="1001" height="902" viewBox="0 1 1000 3" preserveAspectRatio="none">${pic(night?'bimn':'bimf',0,0,1000,1000)}</svg>${pic(night?'bimn':'bimf',0,0,1000,1000)}${[1,2,3,4,5,6].map(i=>`<svg x="0" y="${890+i*109}" width="1000" height="111" viewBox="0 888 1000 111">${pic(night?'bimn':'bimf',0,0,1000,1000)}</svg>`).join('')}${open?pic('bimo',376,30,256,226,night?'style="filter:brightness(.88)"':''):''}`,
  ARK5=[['r',461],['b',500],['g',539]],
  /* the bimah drawn again, over somebody who stands behind it */
  bim5=night=>`<svg x="410" y="436" width="178" height="140" viewBox="410 436 178 140">${pic(night?'bimn':'bimf',0,0,1000,1000)}</svg>`,
@@ -48,7 +48,7 @@ const floor5=(night,open)=>`<rect x="-3000" y="-3000" width="7000" height="3010"
 /* our shul is side by side (Sam): the women on the left, the men on the right, and the mechitza between them runs from the front to the ark. The men's floor is x 0 to 1000, the women's
    goes on to the left of it, in the same perspective (tools/prep_play5b.py). Painter is asked for one wide painting of it: it goes in under the names bimf and bimw, and nothing here changes.
    SIDE5: the women's floor, over floor5(). MECH5: the mechitza, over whoever stands on the women's side */
-const SIDE5=n=>{const b=pic(n?'bimwn':'bimw',-1000,0,1155,1000);return b+[1,2,3].map(i=>`<svg x="-1000" y="${890+i*109}" width="1002" height="111" viewBox="0 888 1002 111">${pic(n?'bimwn':'bimw',0,0,1155,1000)}</svg>`).join('')},
+const SIDE5=n=>{const b=pic(n?'bimwn':'bimw',-1000,0,1155,1000);return`<svg x="-1000" y="-900" width="1001" height="902" viewBox="0 1 1000 3" preserveAspectRatio="none">${b.replace('x="-1000"','x="0"')}</svg>`+b+[1,2,3,4,5,6].map(i=>`<svg x="-1000" y="${890+i*109}" width="1002" height="111" viewBox="0 888 1002 111">${pic(n?'bimwn':'bimw',0,0,1155,1000)}</svg>`).join('')},
  MECH5=n=>pic(n?'mechn':'mech',0,81,165,671)+`<path d="M-11 430H11V756H-11z" fill="${n?'#a8672c':'#b9732f'}" stroke="#5a3214" stroke-width="3"/><path d="M-15 740H15V768H-15zM-14 428H14V440H-14z" fill="${n?'#b87a3a':'#c98a42'}" stroke="#5a3214" stroke-width="3"/><circle cy="414" r="15" fill="${n?'#b87a3a':'#c98a42'}" stroke="#5a3214" stroke-width="3"/>`,
  /* women in their places, seen from behind, facing the ark. Daniel doesn't see them from his side */
  WOM5=()=>[['bw3',-420,470,150],['gw1',-310,452,148],['bw0',-190,470,150],['bw2',-70,455,148],['gw3',-500,610,170],['bw1',-350,620,172],['gw2',-110,612,170],['bw3',-590,790,196],['gw0',-420,800,198],['bw0',-30,800,198]],
@@ -117,7 +117,7 @@ function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kis
   /* one page of a siddur over the shul. I tap the line that is meant */
   page=async(c,sub,lines,ok,why,title,back)=>{const shut=lines.length,draw=l=>boxed(700,pageH(shut)+60,(back||`<svg x="-900" y="-700" width="2500" height="2500" viewBox="0 0 1000 1000">${pic(S.t>1100?'bimn':'bimf',0,0,1000,1000)}</svg><rect x="-3000" y="-3000" width="7000" height="7000" fill="#1b140c" opacity=".35"/>`)+pageS(30,lines.map(L=>[...L.slice(0,4),l===L[0],!l]),title),[0,0,700,pageH(shut)+60]);
    draw();for(;;){q=await pickOne(c,sub,[]);if(gone())return;if(q===ok)break;A.no();helped('simt');wrongCap();c=why[q]||why.x;sub=''}A.good(3);draw(q);return q},
-  /* the men's ring at the bimah, and the women's side below it, behind a screen */
+  /* the men's ring at the bimah, and the women's side beside it */
   RG=[498,566,282,150],
   meB=()=>shabMe()+'_back';
  S.L=S.Ls=1;NO=0;
@@ -241,12 +241,12 @@ function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kis
  else{/* the women's side, on the left of the mechitza. The women dance too, without a scroll (Sam) */
   const RW=[-335,640,255,135],wf=(i,ph)=>{const b=ph==='b',n=i===0?(b?meB():shabMe()):i===1?(b?'gw0':'noa2'):i===8?(b?'bw2':'leah_sh'):b?['bw0','bw1','gw3','bw3'][i%4]:['fw0','fw1','fw2','fw3'][i%4];return figW(n,0,0,176,i===1&&!b?1:0)},
    mf=(i,ph)=>i===0?holder(2,'r',ph):i===3?holder(1,'b',ph):i===6?holder(3,'g',ph):dancer5(i,ph);let joined=0,tali=0,near='',kiss=0,flags=0;
-  const clapW=()=>[['fw1',-500,300,126,0],['fw3',-410,306,128,0],['fw0',-250,300,126,1],['fw2',-160,306,128,1],['fw3',-655,560,150,0]].map(([n,x,y,h,f],i)=>`<g class="bob5" style="animation-delay:${-(i*137%600)}ms">${manS(n,x,y,h,f)}</g>`).join('')+kidS(2,-590,420,92)+kidS(4,-60,330,82),
+  const clapW=()=>[['fw1',-500,300,126,0],['fw3',-410,306,128,0],['fw0',-250,300,126,1],['fw2',-160,306,128,1],['fw3',-655,560,150,0]].map(([n,x,y,h,f],i)=>`<g class="bob5" style="animation-delay:${-(i*137%600)}ms">${manS(n,x,y,h,f)}</g>`).join('')+kidS(2,-590,420,92)+kidS(4,-330,318,82),
    rowW=()=>[['bw1',-640],['gw2',-545],['bw3',-250],['gw1',-150],['bw0',-50]].map(([n,x],i)=>`<g class="bob5" style="animation-delay:${-(i*211%600)}ms">${manS(n,x,900,186)}</g>`).join(''),
    tal=()=>tali<2?thingS('tali','Tali, with her paper flag',-490,740,160,150,kidS(0,-420,886,118)+flagS(-378,832,.55),tali===1?[-420,752]:0):kidS(0,-36,545,112)+flagS(-64,488,.6);
   A.hora();await next(1190);if(gone())return;
-  await ring5(gone,{W:1000,H:1000,box:[95,210,720,690].slice(),home:[-700,210,720,690],away:[95,210,720,690],ring:RW,n:9,me:0,turns:7,auto:1,step:Math.PI,speed:.07,hop:1,either:1,faces:1,back:()=>floor5(1,1)+walls5()+SIDE5(1)+clapW(),other:{ring:RG,n:9,fig:mf},between:()=>rows5()+MECH5(1),front:rowW,fig:wf,say:'The men dance on their side, and the women’s side is packed too. Noa holds out her hands. “Come!”',sub:'I drag myself round the circle, or tap the floor ahead.',
-   things:()=>tal()+(near?thingS('sef','The Torah scroll',-20,420,130,180,seferS(48,590,150,near),[48,440]):''),
+  await ring5(gone,{W:1000,H:1000,box:[95,210,720,690],home:[-660,210,720,690],away:[95,210,720,690],ring:RW,n:9,me:0,turns:7,auto:1,step:Math.PI,speed:.07,hop:1,either:1,faces:1,back:()=>floor5(1,1)+walls5()+SIDE5(1)+clapW(),other:{ring:RG,n:9,fig:mf},between:()=>rows5()+MECH5(1),front:rowW,fig:wf,say:'The men dance on their side, and the women’s side is packed too. Noa holds out her hands. “Come!”',sub:'I drag myself round the circle, or tap the floor ahead.',
+   things:()=>tal()+(near?thingS('sef','The Torah scroll',-72,420,128,180,seferS(-6,590,150,near),[-6,500]):''),
    on:(n,ui)=>{A.tone(NT[n],.7,.09);if(n===3||n===5)A.hora();near=n===1||n===5?'r':n===3?'b':'';if(n===2)tali=1;ui.draw();ui.say(NH[n]+'.',n===2&&tali===1?'Tali pulls at my sleeve. “I can’t see!”':near?'A man holds his scroll close to the mechitza.':n===7?'':'')},
    tap:(g,ui)=>{ui.ease();if(g==='sef'){near='';kiss++;A.good(2);ui.say('I touch the velvet and kiss my fingers.');ui.draw()}else if(g==='tali'){if(tali!==1)return ui.say('Tali waves her flag.');tali=2;A.good(4);ui.say('I lift her up to see over the mechitza, and hold on to her.','She waves her flag over everybody’s heads.');ui.draw()}},
    move:()=>{}}).then(()=>{o.kiss=kiss;o.tali=tali});if(gone())return}

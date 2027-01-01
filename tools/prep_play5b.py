@@ -1,14 +1,16 @@
-"""Painter's second pictures of 1 January 2027 for Sukkot, Simchat Torah and Tisha B'Av. Run from the repository root: python3 tools/prep_play5b.py [yard above sechach wide kids night]
+"""Painter's second pictures of 1 January 2027 for Sukkot, Simchat Torah and Tisha B'Av. Run from the repository root: python3 tools/prep_play5b.py [yard above sechach wide kids night hallel tisha]
 yd, ytr   originals/yard-places.png: the yard by day, with more sky and more lawn for a phone, and the tree by itself, which lies over a sukkah under it
 ya, yat, yar   yard-above.png: the same yard from above, and from it the tree and the roof, which lie over the sukkah
 ab_*      sechach-above.png: what can go on the roof, from above
 bimw, bimwn, mech, mechn, pewb   the women's side of the shul, to the left of shul-bimah.png in the same perspective, the mechitza that runs from the front to the ark, and one pew.
           Painter is asked for one wide painting of it (simchat-torah-shul); it goes in as bimf and bimw
 kd0-5, kht   children-tallit.png: the six children in front, one by one, and everybody under the tallit
-tbn       tisha-shul-night.png, with more floor in front for me"""
+tbn       tisha-shul-night.png, with more floor in front for me
+sll, sllv shul-lulav.png: our shul on Sukkot, with more floor in front, and its lulavim by themselves, which shake on top of it
+tb_*      tisha-objects.png"""
 import sys,json,os,numpy as np,cv2
 from PIL import Image
-M=json.load(open('art/meta.json'));WANT=sys.argv[1:] or ['yard','above','sechach','wide','kids','night']
+M=json.load(open('art/meta.json'));WANT=sys.argv[1:] or ['yard','above','sechach','wide','kids','night','hallel','tisha']
 load=lambda f:np.array(Image.open(f'originals/{f}.png').convert('RGB'))
 def save(a,n,q=82,w=0):
     i=a if isinstance(a,Image.Image) else Image.fromarray(a.clip(0,255).astype('uint8'))
@@ -115,16 +117,42 @@ if 'kids' in WANT:
         w=cv2.morphologyEx(w,cv2.MORPH_OPEN,np.ones((5,5)));m=m&(1-cv2.dilate(w,np.ones((3,3))) if i!=2 else 1);y7=round(280+(800 if i==1 else 706)*z);m[y7:]=cv2.morphologyEx(m[y7:],cv2.MORPH_OPEN,np.ones((8,8)) if i!=2 else np.ones((3,3)));_,l,st,_=cv2.connectedComponentsWithStats(m);m=(st[l,4]>300)&(m>0);c,_,_=crop(np.dstack([a,soft(m,.6)]));save(c,f'kd{i}',84)
     c,x,y=crop(k);print('kht at',x,y,c.shape);save(c,'kht',78,1100)
 
-if 'night' in WANT:
-    a=load('tisha-shul-night').astype(float);EX=330;o=np.zeros((1536+EX,1024,3));o[:1536]=a
-    # the floor in front of the last row: the boards between the people, drawn out towards me
-    row=np.median(a[1526:1536],0);bad=np.zeros(1024,bool);bad[415:482]=1;x=np.arange(1024);lum=row.sum(1);med=np.median(row[~bad],0);g=np.repeat(med[None],1024,0)
+def front(f,EX,base=(415,482),dark=.18,near=46):
+    """EX more dots of floor in front of the last row: the boards between the people, drawn out towards me"""
+    a=(load(f) if isinstance(f,str) else f).astype(float);o=np.zeros((1536+EX,1024,3));o[:1536]=a
+    row=np.median(a[1526:1536],0);bad=np.zeros(1024,bool);bad[base[0]:base[1]]=1;x=np.arange(1024);lum=row.sum(1);med=np.median(row[~bad],0);g=np.repeat(med[None],1024,0)
     rng=np.random.default_rng(5);bo=np.cumsum(rng.integers(26,34,60))-300;yy=np.arange(EX)[:,None]
-    f=np.repeat(g[None],EX,0)*(1-.18*yy[...,None]/EX);VX=512;n=rng.normal(size=(EX,1024));n=cv2.GaussianBlur(n,(0,0),sigmaX=1.2,sigmaY=9);f+=(n/n.std()*2.4)[...,None]
+    f=np.repeat(g[None],EX,0)*(1-dark*yy[...,None]/EX);VX=512;n=rng.normal(size=(EX,1024));n=cv2.GaussianBlur(n,(0,0),sigmaX=1.2,sigmaY=9);f+=(n/n.std()*2.4)[...,None]
     for b in bo:
         for y in range(EX):
             xx=VX+(b+y*0-VX)*(1+(y/1000));i=int(round(xx))
             if 0<=i<1023:f[y,i]*=.72;f[y,i+1]*=.86
-    o[1536:]=f;t=np.linspace(0,1,26)[:,None,None];p=o[1510:1536].copy();dark=(np.abs(p-med).sum(2)<46)[...,None];o[1510:1536]=np.where(dark,p*(1-t)+f[:26]*t,p)
-    save(o,'tbn',74)
+    o[1536:]=f;t=np.linspace(0,1,26)[:,None,None];p=o[1510:1536].copy();dark=(np.abs(p-med).sum(2)<near)[...,None];o[1510:1536]=np.where(dark,p*(1-t)+f[:26]*t,p)
+    return o
+if 'night' in WANT:save(front('tisha-shul-night',330),'tbn',74)
+if 'hallel' in WANT:
+    a=load('shul-lulav');h=cv2.cvtColor(a,cv2.COLOR_RGB2HSV).astype(int);H,Sa,V=h[...,0],h[...,1],h[...,2]
+    # leaves are yellow-green; the coats and scarves are bluer, the windows yellower
+    R,G,B=[a[...,i].astype(int) for i in range(3)];leaf=((G>R-2)&(G>B+34)&(H>25)&(H<52)&(Sa>70)).astype('uint8');leaf[:870]=0
+    near=cv2.dilate(cv2.morphologyEx(leaf,cv2.MORPH_OPEN,np.ones((3,2))),np.ones((9,13)));leaf|=(near&(G>B+28)&(G>R-22)&(V>90)).astype('uint8')
+    leaf=cv2.morphologyEx(leaf,cv2.MORPH_CLOSE,np.ones((9,7)));c,l,st,_=cv2.connectedComponentsWithStats(leaf);m=np.zeros_like(leaf)
+    for i in range(1,c):
+        if st[i][4]>60:m[l==i]=1
+    m=cv2.dilate(m,np.ones((5,5)));y0=870;save(np.dstack([a,soft(m,.8)])[y0:1260],'sllv',78);print('sllv at 0',y0)
+    # the floor in front of the last row: its boards, drawn out towards me from where they meet
+    EX=430;HZ=1010;o=np.zeros((1536+EX,1024,3));o[:1536]=a;r=a[1534].astype(float);r[404:476]=np.linspace(r[398],r[482],72);r=cv2.GaussianBlur(r[None],(0,0),.8)[0];x=np.arange(1024)
+    rng=np.random.default_rng(5);n=cv2.GaussianBlur(rng.normal(size=(EX,1024)),(0,0),sigmaX=1.2,sigmaY=7);n/=n.std()
+    for d in range(EX):
+        k=(1535-HZ)/(1536+d-HZ)
+        for q in range(3):o[1536+d,:,q]=np.interp(512+(x-512)*k,x,r[:,q])*(1-.16*d/EX)+n[d]*2
+    o[1536:1542,410:468]=[70,38,16];save(o,'sll',72)
+if 'tisha' in WANT:
+    a=load('tisha-objects');G=[['plate','egg','lentils','bread'],['apple','cushion','book','torch'],['leather','canvas','rubber']]
+    for r,row in enumerate(G):
+        y0,y1=[(40,345),(345,655),(655,1000)][r]
+        for i,k in enumerate(row):
+            x0,x1=([(30,425),(460,700),(755,1105),(1105,1500)],[(60,355),(395,740),(745,1125),(1130,1510)],[(30,490),(515,970),(1005,1500)])[r][i];c=key(a[y0:y1,x0:x1])
+            if k=='lentils': # glass: the green behind it is the table
+                R,Gr,B=c[...,0],c[...,1],c[...,2];g=Gr-np.maximum(R,B)>10;v=np.minimum(R,B)+18;c[...,:3]=np.where(g[...,None],np.stack([v,v+4,v+2],-1),c[...,:3]);c[...,3]=np.where(g&(c[...,3]>0),np.maximum(150,c[...,3]*.6),c[...,3])
+            q,_,_=crop(c);save(q,'tb_'+k,82,min(230,q.shape[1]) if k not in('plate','cushion') else 330)
 json.dump(M,open('art/meta.json','w'),separators=(',',':'))

@@ -4,7 +4,8 @@
    the option of taking someone else's". His rule: do, then show, then tell, and what I choose comes back later.
    Rebuilt on 1 January 2027, so that I do it and don't read it (team/play-not-read.md): I carry the walls and the branches, hang things up, pick up the etrogim,
    bind the lulav, turn it round in my hands and wave it, and say Leishev over my bread.
-   The yard, the sukkah, the etrogim and the lulav are Painter's, cut into layers by tools/prep_sukkot_yard.py. The table in the yard at night is still drawn.
+   The sukkah, the etrogim, the lulav and the yard at night are Painter's, cut into layers by tools/prep_sukkot_yard.py; the yard by day, from the front and from above, the sechach from
+   above and the shul at Hallel are his too, by tools/prep_play5b.py. Cardboard and the growing vine from above are still drawn.
    The counter of the shop is Painter's sukkot-shop.png, with its boxes emptied (tools/prep_play5.py).
    Halachah: only what is in team/sources/sukkot.md (Peninei Halacha, Sukkot). Showing the Rabbi a photo is Sam's idea for the game, not a rule.
    The first night's Kiddush and meal are played: kiddushAt() (rosh-hashanah.js) and then the shared meal (meal.js), at a table seen from my seat.
@@ -110,10 +111,9 @@ const hadasS=(x,y,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r})" stroke
  aravahS=(x,y,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r})" stroke="#4a5f2a" stroke-width="2" stroke-linejoin="round"><path d="M0 0V-226" stroke="#a04a38" stroke-width="6" stroke-linecap="round"/>${[...Array(8)].map((_,i)=>`<path transform="translate(0 ${-40-i*24}) rotate(${i%2?-28:28})" d="M0 0Q-9 -30 0 -66Q9 -30 0 0z" fill="${i%2?'#9dbb62':'#8aac52'}"/>`).join('')}</g>`,
  palmS=(x,y,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r})" stroke="#4f6328" stroke-linejoin="round"><path d="M-15 0L-22 -250Q-16 -400 0 -478Q16 -400 22 -250L15 0z" fill="#b6c766" stroke-width="4"/><path d="M0 0V-470" stroke-width="5"/><path d="M-9 -6L-12 -250Q-9 -360 -3 -440M9 -6L12 -250Q9 -360 3 -440" stroke="#8aa04a" stroke-width="3" fill="none"/></g>`;
 
-/* a lulav and etrog in people's hands, in the standing shul: nine men in ten, and one woman in ten. They're seen from behind, so the lulav is in front of the right shoulder
-   and its top shows over it: 50cm with its hadassim and aravot. The etrog, in the left hand, is hidden */
-function lulavS(){const n={m:0,w:0};$$('#cong > g > g > g, #cong > g > g > g > g').forEach(g=>{if(g.parentNode.getAttribute('style')==null||!g.getAttribute('transform'))return;const e=g.querySelector('[data-cr]');if(!e)return;const w=e.dataset.cr[0],i=n[w]++,m=w==='m';g.dataset.man=w;if(m?i%10===9:i%10!==4)return;
- const H=m?314:273,t=document.createElementNS('http://www.w3.org/2000/svg','g');t.innerHTML=`<g data-lul="${w}"><g transform="translate(${m?176:132} ${m?-330:-270}) rotate(9)">${pic('lv_b',-H*164/480/2,-H,H*164/480,H)}</g></g>`;g.insertBefore(t.firstChild,g.firstChild)})}
+/* Painter's shul on Sukkot: the women on the left and the men on the right, and nearly every man and a few of the women have a lulav and etrog (Sam, 1 January 2027).
+   lul5 is the lulavim by themselves: they lie on their own places, and shake when we wave */
+const SLL=()=>pic('sll',0,0,1024,1966)+`<g id="lul5">${pic('sllv',0,870,1024,390)}</g>`;
 /* the etrog's own box, open, 190 wide at z 1, with what lies in it */
 const boxE=(x,y,z,inner='')=>`<g transform="translate(${x} ${y}) scale(${z})"><ellipse cy="74" rx="98" ry="12" fill="#3a2417" opacity=".3"/><path d="M-84 -66H84L90 66H-90z" fill="#c9a36a" stroke="#3a2417" stroke-width="4" stroke-linejoin="round"/><path d="M-70 -52H70L74 44H-74z" fill="#f6ecd2" stroke="#8a6a3a" stroke-width="2.5"/></g>${inner}<g transform="translate(${x} ${y}) scale(${z})"><path d="M-92 40H92L88 74H-88z" fill="#d8b47a" stroke="#3a2417" stroke-width="4" stroke-linejoin="round"/></g>`;
 
@@ -376,7 +376,7 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
   if(!st.told){say(...TELL);await pause(3600)}else{say(`${pal}: “Thank you.”`);await pause(1900)}if(gone())return}
 
  /* ---- the next morning in shul: the lulav ---- */
- await next(560,()=>{shulStand('yt');lulavS()});if(gone())return;
+ await next(560,()=>boxed(1024,1966,SLL(),[W?0:384,850,640,760],1));if(gone())return;
  let have=o.own,mine=o.etrog||'fine';
  if(W&&!o.own){q=await pickOne('The first morning of Sukkot. The woman beside me holds out her set. “It’s yours, on condition that you give it back to me.”','On the first day the set I take has to be my own. Women aren’t obliged, and Ashkenazi women who take it say the bracha.',[['take','“Thank you. It’s mine, and then it’s yours again.”'],['no','“Not today, thank you.”']]);if(gone())return;
   if(q==='take'){have=1;mine='fine';o.lent=1;A.good(2)}}
@@ -407,8 +407,8 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
  {/* Hallel: we wave at Hodu, and at Ana Hashem hoshia na, and not at hatzlicha na (5:5) */
   const L=[['hodu','הוֹדוּ לַה׳ כִּי טוֹב','Hodu laHashem ki tov','Thank Hashem, for He is good'],['hosh','אָנָּא ה׳ הוֹשִׁיעָה נָּא','Ana Hashem hoshia na','Please, Hashem, save us'],['hatz','אָנָּא ה׳ הַצְלִיחָה נָּא','Ana Hashem hatzlicha na','Please, Hashem, help us succeed']],got=[];
   /* the whole shul stands for Hallel. Sam, 1 January 2027: "Almost all the men and around 10% of the women" have a lulav and etrog */
-  const hal=(lit=[])=>{boxed(1024,1536,`<g transform="translate(0 3070) scale(1 -1)">${pic('shul_yt',0,0,1024,1536)}</g>`+shulUp(S.who,F().out||'','yt')+`<g transform="translate(${W?68:452} 1130) scale(.72)">${pageS(0,L.map(l=>[...l,lit.includes(l[0]),!lit.includes(l[0])]),'Hallel')}</g>`,[W?0:384,780,640,770],1);lulavS()},
-   wave=async()=>{for(let i=0;i<3&&!rewinding();i++){$$('#cong [data-lul]').forEach(e=>e.setAttribute('transform','translate(26 -46) rotate(5)'));await wait(190);if(gone())return;$$('#cong [data-lul]').forEach(e=>e.removeAttribute('transform'));await wait(150);if(gone())return}};
+  const hal=(lit=[])=>boxed(1024,1966,SLL()+`<g transform="translate(${W?68:452} 1545) scale(.72)">${pageS(0,L.map(l=>[...l,lit.includes(l[0]),!lit.includes(l[0])]),'Hallel')}</g>`,[W?0:384,870,640,1060],1),
+   wave=async()=>{const e=$('#shul #lul5');for(let i=0;i<3&&e&&!rewinding();i++){e.setAttribute('transform','translate(7 -16)');await wait(190);if(gone())return;e.removeAttribute('transform');await wait(150);if(gone())return}};
   await next(590,()=>hal());if(gone())return;
   let c='We sing all of Hallel, every day of Sukkot. The lulavim move at two of these lines.',s='Which two?';
   while(got.length<2){q=await pickOne(c,s,[]);if(gone())return;s='';if(q==='hatz'){A.no();helped('suk');wrongCap();c='Not at that one. We sing it standing still.';continue}got.push(q);for(let i=0;i<3;i++)A.noise(2600,.16,.06,i*.22,.7);A.tone(q==='hodu'?392:523,.8,.06,0,'triangle');hal(got);wave();c=got.length<2?(have?'I wave, and so does everyone round me.':'All round me the lulavim move.'):''}

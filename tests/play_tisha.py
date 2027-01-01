@@ -36,7 +36,7 @@ def run(b,who,W,H):
     till('five things wait');sh('five');drag('eichah',400,540);has('isn’t one of the five','Eichah');tap('cushion');has('low seat is fine','cushion')
     for k in('water','cream','soap'):tap(k);pg.wait_for_timeout(300)
     sh('away');drag('leather',400,540);has('The fifth is for married people','the fifth')
-    till('in my socks');sh('shoes');tap('suede');has('leather too','suede');tap('canvas');till('No leather in them');sh('canvas')
+    till('in my socks');sh('shoes');tap('leather');has('leather too','leather');tap('canvas' if who=='m' else 'rubber');till('No leather in them');sh('canvas')
     till('turn down the lights');sh('lamps');tap('l1');tap('l4','lamp_one');tap('l2')
     if who=='m':till('curtain comes off');sh('curtain');tap('cur');till('doors are bare')
     till('Where do I sit');sh('seats');tap('pew');has('We sit low','pew');tap('chair' if who=='m' else 'cushion')
@@ -64,7 +64,7 @@ def run(b,who,W,H):
     has('The fast is over','stars');sh('stars');tap('chick');has('no meat','chicken after');tap('wine');has('drink no wine','wine after');tap('water');K.snack([('water','Shehakol')],[],'water');K.snack([('apple','etz')],['Nefashot'],'apple')
     if who=='m':till('write to them');sh('phone');tap('send')
     pg.wait_for_selector('#panel [data-b]');sh('end');t=pan()
-    ok('bread and a hard-boiled egg' in t,'meal: '+t);ok('canvas' in t,'shoes: '+t);ok(('wrote to someone' if who=='m' else 'still thinking') in t,'kind: '+t)
+    ok('bread and a hard-boiled egg' in t,'meal: '+t);ok(('canvas' if who=='m' else 'rubber') in t,'shoes: '+t);ok(('wrote to someone' if who=='m' else 'still thinking') in t,'kind: '+t)
     pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);E=[]
