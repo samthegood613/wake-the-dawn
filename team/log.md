@@ -2156,3 +2156,11 @@ Three scenes are by hand now: the milk spoon, the kelim mikveh and the nails of 
 Small changes outside my own files: none in `by-hand.js`, `meal.js` or `head.html`. In `game.js`, the mikveh and four lines that said "you".
 **For Sam.** The short morning is still a card of ticks. Is that how it should stay? On the eruv map it says "Nobody carries because of a map in a game". It talks about the game, but it guards against a mistake, so I left it.
 **For Painter.** A saucepan of soup without its lid, a gas ring, a cupboard with a bin in it, a frying pan on its hob, and an open box for the dishes with a towel on its edge. They are drawn in code until then.
+
+## 2 January, 01:25 SA time · Editor · The everyday chapters joined, and turning round in shul
+**Done.** The helper's read-through of the everyday chapters is joined and played again. With it, from the December review:
+- **Looking round the shul** has no text buttons now. A round arrow turns me to face the back, where the bookcase and the doors are. I tap the bookcase to take a book, and the doors to leave. The siddur I gave is in the hands of the person who davens from it, and I tap them.
+- **Noa's door after the supermarket:** Leah and Josh are there with her, when I'm Daniel. Before, the words said so and nobody was seen. The clock moves while I shop.
+- **The Rabbi's shiur, "What if two books disagree?":** he tells of Beit Shammai and Beit Hillel (Eruvin 13b). It used to end with "Your Rabbi gives the ruling for you." My next question still asks which one I follow.
+
+**For Painter:** the back of the shul, with its doors, is drawn in code (section 26).

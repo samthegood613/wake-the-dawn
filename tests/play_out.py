@@ -60,16 +60,16 @@ def run(b,who,w,h):
     def big(k):  # each thing is big enough for a finger, and clear of the badge
         for r in pg.evaluate("()=>[...document.querySelectorAll('#shul .tp rect')].map(e=>{const r=e.getBoundingClientRect();return[e.parentNode.dataset.g,Math.round(Math.min(r.right,innerWidth)-Math.max(r.left,0)),Math.round(r.height)]})"):ok(min(r[1:])>=40,f'{k}: too small to tap {r}')
         ok(pg.evaluate("()=>innerHeight-document.querySelector('#panel').getBoundingClientRect().bottom")>=80,k+': the buttons reach the badge')
-    door_map(pg);sh('door');go(pg,'shul');pg.wait_for_selector('#shul [data-g=ark]',timeout=20000);sh('visit');big('visit');ok(dots()==['ark','lamp','loose','mec','seat'],'dots: '+str(dots()));ok('Leave' in pan(),'no way to leave: '+pan())
+    door_map(pg);sh('door');go(pg,'shul');pg.wait_for_selector('#shul [data-g=ark]',timeout=20000);sh('visit');big('visit');ok(dots()==['ark','lamp','loose','mec','seat'],'dots: '+str(dots()));ok(pg.query_selector('#shul [data-g=turn]'),'no way to turn round')
     for q in('seat','mec','lamp'):g(q);pg.wait_for_selector('#panel [data-v=b]');sh('v_'+q);v('b');pg.wait_for_timeout(250)
-    ok(dots()==['ark','loose'],'tapped things still glow: '+str(dots()));ok(pg.locator('#shul .tp').count()==5,'a tapped thing has gone');ok(not cap().strip(),'words about looking: '+cap());ok(not any(q in cap()+pan() for q in'0123456789'),'something is counted: '+cap())
-    v('case')
+    ok(dots()==['ark','loose'],'tapped things still glow: '+str(dots()));ok(pg.locator('#shul .tp').count()==6,'a tapped thing has gone');ok(not cap().strip(),'words about looking: '+cap());ok(not any(q in cap()+pan() for q in'0123456789'),'something is counted: '+cap())
+    g('turn');pg.wait_for_selector('#shul [data-g=out]');sh('behind');big('behind');g('case')
     for i,wrong in((0,2),(1,0),(2,1)):
         g(f'sh{i}');pg.wait_for_selector('.page.opening');pg.wait_for_timeout(400);sh(f'shulbook{i}');pg.click('#panel [data-n]');pg.wait_for_timeout(300)
         if i==1:sh('putback')
         g(f'sh{wrong}');pg.wait_for_timeout(200);ok('That shelf is for' in cap(),'wrong shelf: '+cap());g(f'sh{i}');pg.wait_for_timeout(300);ok('another one' in cap(),'put back: '+cap())
     sh('bookcase');v('b')
-    v('home');pg.wait_for_timeout(600);ok('home from shul' in cap(),'visit: '+cap())
+    g('out');pg.wait_for_timeout(600);ok('home from shul' in cap(),'visit: '+cap())
     # the yad
     def daven(by='car'):
         begin(1,2300,davened=0);pg.click('.hs[data-h=door]');
@@ -107,12 +107,12 @@ def run(b,who,w,h):
     # after the drasha I look round: the ark, behind its curtain, the bookcase, one book, and I leave
     pg.click('#panel [data-lk]');pg.wait_for_selector('#shul [data-g=ark]',timeout=20000);sh('round');big('round');ok(cap().strip()=='Davening has finished.','round: '+cap())
     g('ark');pg.wait_for_timeout(700);big('curtain');sh('r_curtain');g('in');pg.wait_for_timeout(300);ok('Torah scrolls' in cap(),'inside: '+cap());sh('r_ark');v('b');pg.wait_for_timeout(250);ok('ark' not in dots() and len(dots())==4,'ark dot: '+str(dots()))
-    v('case');g('sh0');pg.wait_for_selector('.page.opening');pg.wait_for_timeout(400);sh('r_book');pg.click('#panel [data-n]');pg.wait_for_timeout(300);g('sh0');pg.wait_for_timeout(300);v('b');pg.wait_for_timeout(250);sh('r_back')
-    v('home');pg.wait_for_function("()=>document.querySelector('#cap').innerText.trim()",timeout=40000);sh('r_home');ok('home from shul' in cap(),'home after looking: '+cap())
+    g('turn');g('case');g('sh0');pg.wait_for_selector('.page.opening');pg.wait_for_timeout(400);sh('r_book');pg.click('#panel [data-n]');pg.wait_for_timeout(300);g('sh0');pg.wait_for_timeout(300);v('b');pg.wait_for_timeout(250);sh('r_back')
+    g('out');pg.wait_for_function("()=>document.querySelector('#cap').innerText.trim()",timeout=40000);sh('r_home');ok('home from shul' in cap(),'home after looking: '+cap())
     # another morning: I daven, glance round and leave at once. Nothing is said about it. Daniel goes by bicycle
     daven('bike' if who=='m' else 'car')
     sh('after');ok(all(q in pan() for q in('Stay and listen','Go home for breakfast','Look round the shul')),'the offer: '+pan());ok(pg.evaluate("()=>innerHeight-document.querySelector('#panel').getBoundingClientRect().bottom")>=80,'the offer reaches the badge')
-    pg.click('#panel [data-lk]');pg.wait_for_selector('#shul [data-g=ark]',timeout=20000);pg.wait_for_timeout(300);v('home');pg.wait_for_function("()=>document.querySelector('#cap').innerText.trim()",timeout=40000);sh('left');ok(cap().strip().startswith('I’m home from shul.'),'left at once: '+cap())
+    pg.click('#panel [data-lk]');pg.wait_for_selector('#shul [data-g=ark]',timeout=20000);pg.wait_for_timeout(300);g('turn');g('out');pg.wait_for_function("()=>document.querySelector('#cap').innerText.trim()",timeout=40000);sh('left');ok(cap().strip().startswith('I’m home from shul.'),'left at once: '+cap())
     print(t,'ERRORS',er);c.close()
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome')

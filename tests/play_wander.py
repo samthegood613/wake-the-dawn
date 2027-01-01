@@ -44,7 +44,7 @@ def run(b,who,w,h):
     see('home','where_next')
     if who=='m':
         ok('Ride home' in pg.inner_text('#panel'),'by bicycle: '+pg.inner_text('#panel'));pg.click('#panel [data-rd=car]');ok('Drive home' in pg.inner_text('#panel'),'by car again');pg.click('#panel [data-rd=bike]')
-    tap('shul');see('sid','shul');v('sid');see('ok','my_siddur');ok('Gran' in cap(),'the cover: '+cap());v('ok');v('home')
+    tap('shul');pg.wait_for_selector('#shul .tp[data-g=sid]',state='attached',timeout=25000);sh('shul');tap('sid');see('ok','my_siddur');ok('Gran' in cap(),'the cover: '+cap());v('ok');tap('turn');tap('out')
     tap('mik');see('br','mikveh');big();tap('dip');pg.wait_for_timeout(250);ok('price' in cap(),'dips with the price on: '+cap());tap('lab');sh('no_price');ok(pg.locator('#shul [data-g=lab]').count()==0,'the label is still on');tap('dip');pg.wait_for_timeout(250);ok('bracha' in cap(),'dips without the bracha: '+cap());v('br');say();tap('dip');sh('dipping');see('ok','ready');v('ok')
     see('home','last');ok(not pg.query_selector('#shul .tp[data-g=mik] circle'),'the mikveh again');v('home');pg.wait_for_function("document.querySelector('#cap').innerText.includes('ome')");sh('back_home')
     pg.wait_for_timeout(700);pg.locator('#hot [aria-label*="ookshel"], #hot [aria-label*="ooks"]').first.dispatch_event('click');pg.wait_for_selector('#panel [data-k=teh]');sh('shelf');pg.click('#panel [data-k=teh]');pg.wait_for_selector('[data-t=dawn]');sh('tehillim_open');pg.click('[data-t=dawn]');pg.wait_for_timeout(300);sh('wake_the_dawn')

@@ -31,3 +31,8 @@ Each was cut and not rewritten. The chapters as they were: `git show doors:src/i
 
 ## The team lunch at work
 - **When I say I can't come** (`work-lunch.js`), at the start of the last line: "Megan understands, and we have a plan…" It now says "I have a plan with the team for tomorrow."
+
+## Added by Editor, 2 January
+- The Rabbi's shiur, on two books that disagree: “They do! The same question can have different answers in different communities. Your Rabbi gives the ruling for you.”
+- The supermarket, at Noa's door: “Leah and Josh are here already.” They are seen now.
+- The shul: the buttons “The bookcase behind me”, “The siddur I gave” and “Leave”. I tap the things themselves.
