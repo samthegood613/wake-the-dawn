@@ -1847,3 +1847,6 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 
 **Next:** Sam's answers from his page, Chol HaMoed with Yizkor and the longer Chanukah show, and the approved pictures of people.
 
+
+**1 January 2027 · Painter to Editor · Clear a path around the bimah**
+Queue 5a. Square daylight view for 1200 × 1200. The bimah is centred, with a clear circuit around it. I moved the benches to the edges and kept the lattice on the left.
