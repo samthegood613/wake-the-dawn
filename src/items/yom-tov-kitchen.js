@@ -105,8 +105,10 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
   person=(x,y,coat,name)=>`<g ${L}><path d="M${x-50} ${y}l8 -150h84l8 150z" fill="#3a3a4a"/><path d="M${x-72} ${y-140}q4 -130 72 -130t72 130z" fill="${coat}"/><circle cx="${x}" cy="${y-312}" r="46" fill="#e8b890"/><path d="M${x-48} ${y-330}q48 -54 96 0z" fill="#2a2d38"/></g>${tag(x,y-390,name,34)}`,
   /* Shehecheyanu at Kiddush is best, and many women say it as they light (02-02) */
   /* the table for Kiddush: the candles, and once it is laid the covered challot, the wine and the full cup. The paintings are Shabbat's (shabbat-day.js, shabbat-friday.js) */
-  kidTab=(night,laid,tp)=>draw(candles(night?new Set(['c0','c1']):new Set(),(laid?`<ellipse cx="133" cy="430" rx="62" ry="7" fill="#3a2a1a" opacity=".22"/>${pic('sh_challot_cover',68,351,130,81)}${sdHv('wine',618,432,{s:1.1})}${sdHv('cup',512,432,{full:1,s:1.2})}`:'')+(tp==='cup'?TP('cup',452,312,120,124,'The Kiddush cup'):tp==='tab'?TP('tab',60,392,600,80,'My table'):'')),night?'#2b2f55':'#e9cfa6',CBOX),
-  kid=async(id,c,night=1)=>{kidTab(night,1,'cup');await tapFor('yomtov',c,'',['cup']);if(gone())return;cap('');await sayIt(id);if(gone())return;sipIt();kidTab(night,1)},
+  /* the painted table, as on Rosh Hashanah (kiddushAt, rosh-hashanah.js). By night my two candles burn on it */
+  kidBack=night=>()=>{if(!night)return'';const[w,h]=META.sh_candles1,cw=250*w/h;return`<rect width="900" height="1350" fill="#101a4a" opacity=".26" pointer-events="none"/><ellipse cx="450" cy="958" rx="100" ry="14" fill="#3a2010" opacity=".3" pointer-events="none"/>`+pic('sh_candles1',450-cw/2,965-250,cw,250)},
+  layTab=()=>{const[w,h]=META.ml_home;easel(w,h,450,pic('ml_home',0,0,w,h)+kidBack(1)()+TP('tab',200,930,500,230,'My table'));Z=[450,880,760];shulFit()},
+  kid=(id,c,night=1)=>kiddushAt({at:'home',id,k:'yomtov',c,back:kidBack(night)},gone),
   sheh=()=>kid(o.sheh==='light'?'ytKid0':'ytKid','Kiddush for Yom Tov is said over a full cup of wine.'),
   supper=async m=>{const r=await meal({at:'home',teach:1,k:'yomtov',...m});return!r||r.left},
   whenSheh=async()=>{for(;;){q=await pickOne('Shehecheyanu. Do I say it now with my candles, or at Kiddush?','',[['light','Now, as I light'],['kid','At Kiddush'],...(o.askedS?[]:[['ask','Message my Rabbi']])]);if(gone())return;if(q==='ask'){await askS();if(gone())return;continue}o.sheh=q;return}},
@@ -279,7 +281,7 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
  await okay('I set the taper down and let it burn out.','I don’t put it out.','Good');if(gone())return;
  if(W){await whenSheh();if(gone())return;if(o.sheh==='light'){await sayIt('ytSheh');if(gone())return}}
  /* now it is the second day, and the table may be laid. Then Kiddush and the meal */
- kidTab(1,0,'tab');await tapFor('yomtov','Now I lay the table.','',['tab']);if(gone())return;A.cloth();
+ layTab();await tapFor('yomtov','Now I lay the table.','',['tab']);if(gone())return;A.cloth();
  await sheh();if(gone())return;
  if(await supper({bread:'challot',food:['chick','salad'],day:['yt'],yt:'shavuot'}))return;
 

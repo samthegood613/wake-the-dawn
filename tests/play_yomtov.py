@@ -64,7 +64,7 @@ def run(b,who,W,H):
         v('ask');v('ok');pg.wait_for_selector('#panel [data-v=light]');v('light');nx();v('ok')
     else:v('ok')
     # Kiddush, by tapping the cup. Shehecheyanu is in it unless it was said at the candles
-    K.tap('cup','kiddush');x=K.say('Kiddush','kiddush_words');ok('mekadesh Yisrael vehazmanim' in x and ('shehecheyanu' in x)==(who=='m'),'kiddush: '+x)
+    K.tap('wine');K.tap('cup','kiddush');x=K.say('Kiddush','kiddush_words');ok('mekadesh Yisrael vehazmanim' in x and ('shehecheyanu' in x)==(who=='m'),'kiddush: '+x)
     # 3. Thursday
     pg.wait_for_selector('#panel [data-v=ok]');sh('thursday');v('ok')
     if who=='w':
@@ -79,7 +79,7 @@ def run(b,who,W,H):
     pg.wait_for_selector('#panel [data-v=ok]');sh('moved');v('ok')
     pg.wait_for_selector('#panel [data-v=leave]');sh('sauce');v('leave');has('may turn it down','leave it');v('down');hold()
     pg.wait_for_selector('#panel [data-v=off]');sh('after_cooking');v('off');has('stays on','off');v('leave');v('ok')
-    K.tap('cup','kiddush_day');x=K.say('Kiddush by day');ok('Moshe' in x,'day kiddush: '+x);K.meal(1,['soup'],add=['Ya’aleh veYavo'],shot='lunch')
+    K.tap('wine');K.tap('cup','kiddush_day');x=K.say('Kiddush by day');ok('Moshe' in x,'day kiddush: '+x);K.meal(1,['soup'],add=['Ya’aleh veYavo'],shot='lunch')
     # 4. carrying
     pg.wait_for_selector('#panel [data-v=ok]');sh('door');v('ok');pg.wait_for_selector('#panel [data-it=coins]')
     pick('coins');go();has('coins have no use','coins');pick('work');go();has('weekday','work');pick('phone');go();has('won’t use my phone','phone')
@@ -96,7 +96,7 @@ def run(b,who,W,H):
     taper();sh('second_taper');drag((400,540),(720,300),CANDLES[0],CANDLES[1])
     v('ok')
     if who=='w':v('kid')
-    K.tap('tab','lay_now');K.tap('cup','kiddush2');x=K.say('Kiddush');ok('shehecheyanu' in x,'second kiddush: '+x);K.meal(1,['chick','salad'],add=['Ya’aleh veYavo'],shot='supper')
+    K.tap('tab','lay_now');K.tap('wine');K.tap('cup','kiddush2');x=K.say('Kiddush');ok('shehecheyanu' in x,'second kiddush: '+x);K.meal(1,['chick','salad'],add=['Ya’aleh veYavo'],shot='supper')
     # 6. Friday
     if who=='m':pg.wait_for_selector('#panel [data-v=ok]');has('eruv is on the shelf','eruv there');sh('friday');v('ok')
     else:
@@ -110,7 +110,7 @@ def run(b,who,W,H):
         v('ok');nx();taper();tap('src');tap('c0');tap('c1');v('ok')
     pg.wait_for_selector('#panel [data-v=ok]');sh('shabbat_in');v('ok')
     # 7. Shabbat lunch and Havdalah
-    pg.wait_for_selector('#panel [data-v=ok]');sh('lunch');v('ok');K.tap('cup','shabbat_kiddush');K.say('Kiddush by day');K.meal(1,['yt_stew'],add=['Retzei'],shot='shabbat_lunch')
+    pg.wait_for_selector('#panel [data-v=ok]');sh('lunch');v('ok');K.tap('wine');K.tap('cup','shabbat_kiddush');K.say('Kiddush by day');K.meal(1,['yt_stew'],add=['Retzei'],shot='shabbat_lunch')
     pg.wait_for_selector('#panel [data-it=wine]');pick('wine');go();has('smell spices','no spices');pick('spice');go();has('bracha on a flame','no flame');pick('fire');sh('tray');go()
     nx();pg.wait_for_selector('#panel [data-v=ok]');sh('shavua_tov');v('ok')
     # after Shabbat: back for the purse, and both notices

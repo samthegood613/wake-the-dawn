@@ -115,4 +115,12 @@ These two chapters are in the game with drawn pictures. No brands, no crosses an
 - f. The ketubah table, 900 by 1350: the chazan, Ezra in his suit, Rachel's brother and Dad standing behind it, a pen on the table. Dad's face as he is in `wedding-parents`.
 - g. The yichud room: a small table with fish balls, sushi, little pies and two glasses of juice, two chairs. Nobody in it.
 - h. Sheva brachot at home: ten men and some women round a long table, Daniel and Rachel at the head, one empty place. Rachel's hair covered.
+### 13. Food for the rest of the year
+Each on green, unless it says otherwise.
+- a. A plate of falafel balls. A cheesecake with one slice cut. A bowl of litchis, two of them peeled. A chocolate pudding in a glass dish. A whole baked fish on a plate. A pot of stew with a ladle.
+- b. A plain plate with one boiled egg, halved, and a round roll, seen from above as it stands on a wooden floor. No green: paint the floor, 900 by 1350.
+- c. Ezra's supper table from my own seat, 900 by 1350, evening: Ezra sitting across from me, hands resting on the table, the middle of the table clear. He isn't waving.
+- d. Noa's table as it is in `ntab`, with night in the window.
+- e. A restaurant meal in a foil tray, its double wrapping opened: potatoes, a piece of chicken, green vegetables. Disposable knife and fork beside it.
+- f. Dried fruit for Tu Bishvat on one plate: olives, dates, grapes, figs, pomegranate seeds, and an orange. Each must be told apart at phone size.
 
