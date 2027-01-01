@@ -86,7 +86,8 @@ const sdUrn=(x,y,k,on)=>`<ellipse cx="${x}" cy="${y-2*k}" rx="${84*k}" ry="${9*k
  sdHv=(k,x,y,o={})=>{let[n,w,h]=sdHvP[k];const s=o.s||1;if(k==='cup'&&o.full)n='hv_cup1';if(k==='candle'&&o.lit){n='hv_candle1';h=161}w*=s;h*=s;
   return(o.rot?'':`<ellipse cx="${x}" cy="${y-2}" rx="${w*.5}" ry="${4.5*s}" fill="#3a2a1a" opacity=".22"/>`)+pic(n,x-w/2,y-h,w,h,o.rot?`transform="rotate(${o.rot} ${x} ${y-h/2})"`:'')};
 
-function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who==='w',pal=W?'Noa':'Ezra',hs=W?'her':'him',newN=W?'Leah':'Ari';let q,c,s;
+/* hav: only the Havdalah, for another chapter (three-weeks.js). Call shabbatD({done}) with the lights down, and done is called after Hamavdil */
+function shabbatD(hav){const my=hav?run:++run,gone=()=>my!==run;(async()=>{const o={},W=S.who==='w',pal=W?'Noa':'Ezra',hs=W?'her':'him',newN=W?'Leah':'Ari';let q,c,s;
  const next=async fn=>{$('#fade').style.opacity=1;await wait(rewinding()?0:600);if(gone())return;fn();$('#panel').innerHTML='';cap('');$('#fade').style.opacity=0;await wait(rewinding()?0:250)},
   me=(x,y,H,k=shabMe())=>{const [w,h]=META[k];return`<ellipse cx="${x}" cy="${y}" rx="${H*.17}" ry="${H*.024}" fill="#0a0f2a55"/>${pic(k,x-H*w/h/2,y-H,H*w/h,H)}`},
   them=(k,x,y,H)=>{const[w,h]=META[k];return`<ellipse cx="${x}" cy="${y}" rx="${H*.17}" ry="${H*.024}" fill="#0a0f2a55"/>`+pic(k,x-H*w/h/2,y-H,H*w/h,H)},
@@ -110,6 +111,8 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
 
  /* ---- the morning: the urn, if I want it ---- */
  const door=LS.get('shab_door_'+S.who,null)||{left:[],found:[],belt:0},urnOn=!('urn' in door)||!!door.urn,tal=!W&&isMarried('m');
+ let noaH=false;
+ if(!hav){
  const kitchen=()=>room('kit','',sdUrn(508,474,.4,urnOn)+pic(o.water?'gl0':'gl1',655,424,84,51)+me(606,728,400)+(o.drink?'':TP('urn',462,335,96,145,'The urn'))+(o.water||o.drink?'':TP('glass',662,395,70,85,'A glass of water'))+TP('kettle',738,395,74,85,'The kettle')+TP('fruit',812,395,76,85,'The fruit bowl'),[670,440,470]);
  /* the urn is the kli rishon, the cup filled from it the kli sheni, and the cup filled from that the kli shlishi (10:7). A tea bag goes into the kli shlishi, after the
     water (10:8; Sam, 1 January: "After the water. Use the terminology of kli shlishi"). Instant coffee is cooked already: "some do it straight but my Rabbi said use
@@ -282,12 +285,13 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
   const add=()=>{if(gone())return;const i=n,[x,y,d]=P[i],at=k=>`x="${x-d*k/2}" y="${y-d*k/2}" width="${d*k}" height="${d*k}"`;$('#shul #stars').insertAdjacentHTML('beforeend',`<g data-s="${i}" tabindex="0" role="button" aria-label="A star" style="cursor:pointer;outline:none;opacity:0;transition:opacity 1.8s"><circle cx="${x}" cy="${y}" r="62" fill="#0000"/><image href="${IMG['star'+i]}" ${at(.7)}/></g>`);
    const e=$(`#shul [data-s="${i}"]`),hit=()=>{if(e.dataset.got)return;e.dataset.got=1;e.style.transition='opacity .3s';e.style.opacity=1;const m=e.querySelector('image'),k=d/2;m.setAttribute('x',x-k);m.setAttribute('y',y-k);m.setAttribute('width',d);m.setAttribute('height',d);A.tone(880+n*110,.6,.05);n++;$('#panel .und').textContent=['','One.','Two.','Three.'][n];if(n===3){A.good(3);setTimeout(()=>f('ok'),rewinding()?0:900)}else setTimeout(add,rewinding()?0:1100)};
    e.onclick=hit;e.onkeydown=k=>k.key==='Enter'&&hit();setTimeout(()=>{e.style.opacity=.6},rewinding()?0:60)};setTimeout(add,rewinding()?0:900)}));if(gone())return;
- const noaH=W&&o.saw,SWITCH=`<g ${INK7s}><rect x="984" y="372" width="32" height="44" rx="4" fill="#f3ead6"/><rect x="993" y="382" width="14" height="22" rx="2" fill="#d8ccb0"/></g>`;
+ noaH=W&&o.saw;const SWITCH=`<g ${INK7s}><rect x="984" y="372" width="32" height="44" rx="4" fill="#f3ead6"/><rect x="993" y="382" width="14" height="22" rx="2" fill="#d8ccb0"/></g>`;
  await next(()=>{S.t=1158;room('living','_n',SWITCH+TP('on',944,330,112,124,'The light switch')+me(856,744,410)+(noaH?them('noa1',680,744,420):''),[860,470,640])});if(gone())return;
  await until('shab','The light switch is by the door.','',[['say','Say “Baruch hamavdil bein kodesh lechol” first']],'say',{on:'Until I’ve parted from Shabbat in words, I don’t do any work. I say “Blessed is He who separates the holy from the ordinary,” and then I may.'});if(gone())return;
  A.tick();room('living','',SWITCH+me(856,744,410)+(noaH?them('noa1',680,744,420):''),[860,470,640]);
  if(noaH){await okay('A woman makes Havdalah for herself when there’s no man to hear it from.','','Open the drawer');if(gone())return}
 
+ }
  /* ---- Havdalah: the drawer, the table, and each bracha by tapping its thing, in the order the Rabbi taught.
     Cantor Ivor Joffe sings while I say them. Sam asked for his music here: the game's own music stops for it (a <g id="hush"> does that) ---- */
  let hv=null,hvT=0;const hush=()=>{clearInterval(hvT);if(!hv)return;const a=hv,t=setInterval(()=>{a.volume=Math.max(0,a.volume-.08);if(a.volume<=0||gone()){a.pause();clearInterval(t)}},120)};
@@ -331,6 +335,7 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
     if(n===2&&!rewinding()){panel('',0);$('#panel').innerHTML='';shulFit();setTimeout(()=>{if(!gone())words()},1800)}else words()};
   draw();bar();cap('')}));if(gone()){hv&&hv.pause();clearInterval(hvT);return}
  o.spice={clove:'cloves',cinn:'cinnamon',box:'the spice box',mint:'mint'}[q];
+ if(hav){hush();return hav.done(q)}
  A.good(4);await okay('“Shavua tov.” A good week.','','Shavua tov');hush();if(gone())return;
 
  /* ---- Melaveh Malkah, and the week begins ---- */
