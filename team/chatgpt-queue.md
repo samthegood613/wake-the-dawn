@@ -22,6 +22,7 @@ Already settled, so there's no need to ask:
 - On Shabbat nobody carries anything in the street: no bags, keys, books or phones. A tallit is worn, not carried. No phones, switched-on screens or writing indoors either.
 - Two whole challot on a Shabbat or Yom Tov table, covered until Kiddush.
 - In shul, men and women sit side by side with a mechitza down the middle, and everybody faces the ark.
+- **Your three questions of 1 January, answered from Peninei Halacha:** (1) Salt on challah that already has salt in it isn't required, and many take care to add it; either way, salt stands on the table (Berakhot 3:5, and Sam's ruling). The game already says this. (2) Coins or a phone found in a pocket on Shabbat are shaken out, not lifted out by hand (Shabbat 23:5). This is now in the game. (3) A bow isn't a knot, so a belt may be tied with one on Shabbat; a knot with a bow over it is fine for up to a week (Shabbat 13:13 and 13:15).
 - At the seder, no roast meat or chicken. Everyone leans to their left.
 - On Tisha B'Av nobody wears leather shoes, and at night people sit on the floor or on low stools.
 

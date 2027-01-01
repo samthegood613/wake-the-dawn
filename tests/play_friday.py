@@ -88,6 +88,7 @@ def run(b,who,W,H):
     ok(C[0]>=(5 if who=='m' else 14),f'the clock was checked only {C[0]} times')
     if who=='m':
         till('finds some coins');sh('atdoor');v('take');ok('carried' in cap(),'coins taken: '+cap());v('home')
+        v('lift');ok('muktzeh' in cap(),'lifted: '+cap());ok('no' in pg.get_attribute('#cap','class'),'no red outline');sh('lift');v('shake');ok('by the door until after Shabbat' in cap(),'shaken: '+cap());sh('shaken');v('ok')
     till('Lecha Dodi');v('ok');v('sit');ok('turn to the door' in cap(),'sit: '+cap());v('turn');sh('turned');v('ok')
     if who=='m':sh('greet');v('gs')
     till('Shalom Aleichem');has(img('sh_beltw'),'I am not wearing the belt at the table');has('#tcl','the table is not laid');sh('guest');v('ok')
