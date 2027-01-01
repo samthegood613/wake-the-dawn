@@ -195,3 +195,7 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 ## The eruv (1 January)
 `src/items/eruv.js`: the page on my shelf and the Rabbi's drasha on Shabbat (the same board, `BD.eruv`), and the map. `ERMAP` is the whole map in numbers, so Painter's map (20a) can take the place of the drawing in `mapEr8()`. `drawEruv()` gives back the stretches I drew. Seven poles, and up to three more from `gave('eruv')`.
 `src/items/eruv-days.js`: the walk to five places, the matzot, the Friday message, the pram, and a Friday with a wire down. `honour('eruv')` asks me to lift the matzot. `pullEr8()` is something I guide with a finger all the way, with a tap that does the same.
+
+## The food bank and the Torah school (Editor's helper, 1 January)
+- `bank`, after Shabbat day in the story, and under "Before Shabbat" on the chapter page. One room behind the shul, in any order: pack number seven, leave oranges and turn away, the hatch, two front doors, a box that comes back with a note. Each puts a card on the Rambam's ladder (Gifts to the Poor 10:7 to 10:14), and the ladder can be read at any time.
+- `school`, after the morning after the wedding, with a row of its own. Three rooms to look into, the mezuzah of a new classroom (`honour('school')` asks me to put it up, and I may say no), and then twelve lessons, `SCL`. A lesson is on the table only if `SCW` finds it in what was learnt, lived or played; with none, I read a page with the class first. The last lesson's drawing hangs on the fridge: `dawn_schoolpic_<who>`, drawn by `fridgeArt()`.

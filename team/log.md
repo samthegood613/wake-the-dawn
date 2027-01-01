@@ -2001,3 +2001,8 @@ For Painter: sections 20, 21 and 22 of the queue.
 Done: two labelled ovens, a dishwasher I make meat or milk, three boards and three knives, the onion, a pizza and the washing up by hand (`two-sides.js`). Sam's three answers are built in.
 Also: the coffee machine for payday is being built, and a plan for more things to buy is in `team/designs/giving-eruv-school.md`.
 For Painter: labels, dishwasher open and shut, basin, sponges, cloths, boards, knives, onion, cucumber, pizza, cone, storage box, carton.
+
+## 1 January, evening · Editor's helper · The food bank and the Torah school
+Done: both chapters of sections 6 and 9 of `team/designs/giving-eruv-school.md`, by hand, with tests. All eight of the Rambam's rungs are done or seen, and checked against the text.
+Found: the plan covered five rungs. The fourth (they know who gave), the sixth and seventh (after I'm asked, and less than is needed but kindly) are played as well, and the lowest has its card from the start.
+Next: when payday is joined, `PAYAT.bank` is 1 (it comes after the first payday), and its "Payday" line goes before the food bank in the story. The stand-in `window.honour` in `tests/play_school.py` can go.
