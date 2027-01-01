@@ -383,8 +383,11 @@ const view=(k,cx,inner)=>easel(...META[k],cx,`<image href="${IMG[k]}" width="${M
 const bigScreen=()=>vw>=700&&vh>=700;
 /* on a wide screen, a soft copy of the painting fills what the painting doesn't reach */
 function sides(){const h=$('#shul'),i=h.querySelector('svg image'),b=h.querySelector('.bdp');if(b)b.remove();if(vw<=vh||!i||(+i.getAttribute('width')||0)<600)return;h.insertAdjacentHTML('afterbegin',`<img class="bdp" alt="" src="${i.getAttribute('href')}">`)}
+/* above and below a painting, on a tall phone: the colours of its own edges (tools/edges.py), and not a dark strip */
+const edges=sv=>{const m=edges.m||(edges.m=new Map(Object.keys(EDGE).map(k=>[IMG[k],k]))),e=[...sv.querySelectorAll('image')].find(i=>m.has(i.getAttribute('href'))&&+i.getAttribute('width')>=500),[a,b]=e?EDGE[m.get(e.getAttribute('href'))]:[0,0];
+ $('#shul').style.background=a||b?`linear-gradient(${a||b} 0 50%,${b||a} 50%)`:''};
 function easel(W,H0,cx,inner){Z=null;mode='shul';busy=false;tx=null;document.body.className='pan sh';$('#shul').style.display='block';$('#stage').style.visibility='hidden';
- $('#shul').innerHTML=`<svg viewBox="0 0 ${W} ${H0}">${inner}</svg>`;const sv=$('#shul svg');
+ $('#shul').innerHTML=`<svg viewBox="0 0 ${W} ${H0}">${inner}</svg>`;const sv=$('#shul svg');edges(sv);
  shulFit=()=>{sides();if(Z)return closer(W,H0,sv);const room=vh-(bigScreen()?210:vw>vh||$('#panel').innerHTML?165:88),s=H0>W&&vw>vh?room/H0:Math.max(room/H0,vw/W),x=W*s<vw?(vw-W*s)/2:Math.min(0,Math.max(vw-W*s,vw/2-cx*s));sv.style.cssText=`width:${W*s}px;height:${H0*s}px;left:${x}px;top:${Math.min(0,room-H0*s)}px`};shulFit();$('#clk').textContent=clock();sunPill()}
 function scene(k,cx,inner,c,sub,skip){view(k,cx,inner);cap(c,S.day===1?sub:'');
  return new Promise(f=>{$$('#shul .tp').forEach(e=>{e.onclick=()=>f(e.dataset.g);e.onkeydown=q=>q.key==='Enter'&&f(e.dataset.g)});$('#panel').innerHTML=`<button class="btn alt" data-g2>${skip}</button>`;on('[data-g2]',()=>f('skip'))})}

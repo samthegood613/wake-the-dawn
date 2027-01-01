@@ -26,7 +26,7 @@ RULER={
  yd:{eye:830,up:159},yn:{eye:830,up:159},sukday:{eye:661,up:140,tops:[[190,755,620,812,75]]},
  chup:{eye:409,up:257},/* the poles and the little table, which is where people stand. The chairs in front are painted smaller */
  /* in shul, from the pews (95): .96 at 1181 and 2.3 at 1480. The steps of the ark are painted bigger than the pews beside them, so they are measured from the ark */
- shul3:SHULR,shul_dawn:SHULR,shul_wd:SHULR,shul_sh:SHULR,shul_yt:SHULR,shul_hh:SHULR,shul_sn:SHULR,shul_sf:SHULR,
+ shul_door:{eye:728,up:140},/* the doors behind us on Friday night */shul3:SHULR,shul_dawn:SHULR,shul_wd:SHULR,shul_sh:SHULR,shul_yt:SHULR,shul_hh:SHULR,shul_sn:SHULR,shul_sf:SHULR,
  shul_aisle:{eye:453,up:227},shav:{eye:827,up:175},
  /* halls and shops */
  hall:{eye:496,up:312},kiddush:{eye:640,up:215,tops:[[60,800,480,930,75],[870,800,1300,930,75]]},aisle:{eye:595,up:145,tops:[[270,830,650,1075,1204,1204]]},nr_bed:{eye:567,up:125},nr_kit:{eye:567,up:125},nr_open:{eye:567,up:125},hshop:{eye:400,up:165},

@@ -33,11 +33,11 @@ YEAR.shday={n:'Shabbat day, and Havdalah',s:'Shul, Kiddush, lunch, the afternoon
   B1,[SHW.hav[3],'borei peri hagafen','who creates the fruit of the vine.'],
   B1,[SHW.hav[4],'borei minei vesamim','who creates the many kinds of spices.'],
   B1,[SHW.hav[5],'borei me’orei ha’esh','who creates the lights of fire.'],
-  B1,[SHW.hav[6],'hamavdil bein kodesh lechol','who separates the holy from the ordinary,'],
+  B1,[SHW.hav[6],'hamavdil bein kodesh lechol','who separates the holy from the everyday,'],
   [SHW.hav[7],'bein or lechoshech','light from darkness,'],
   [SHW.hav[8],'bein Yisrael la’amim','Israel from the other peoples,'],
   [SHW.hav[9],'bein yom hashevi’i lesheshet yemei hama’aseh','the seventh day from the six days of work.'],
-  [SHW.hav[10]+', '+SHW.hav[11],'Baruch atah Hashem, hamavdil bein kodesh lechol','Blessed are You, Hashem, who separates the holy from the ordinary.']];
+  [SHW.hav[10]+', '+SHW.hav[11],'Baruch atah Hashem, hamavdil bein kodesh lechol','Blessed are You, Hashem, who separates the holy from the everyday.']];
  Object.assign(SAY,{
   kidday:{n:'Kiddush by day',he:'קידושא רבא',en:'Over a full cup',ph:[B1,[SHW.hav[3],'borei peri hagafen','who creates the fruit of the vine.']]},
   havdalah:{n:'Havdalah',he:'הבדלה',en:'Wine, spices, fire and Hamavdil',part:['A verse to begin.','Over the wine.','Over the spices.','Over the flame.','Hamavdil.'],ph:H},
@@ -248,17 +248,17 @@ function shabbatD(only){const my=only&&only.done?run:++run,gone=()=>my!==run;(as
     if(k==='req')return bad('Those are for a weekday. On Shabbat I don’t ask. I keep my friend in mind, and ask tomorrow.');
     if(k!==['first','shab','last'][+p[1]])return bad({first:'Every Amidah opens with its three brachot of praise.',shab:'The bracha about Shabbat is in the middle, where the requests are on a weekday.',last:'Every Amidah closes with its three brachot of thanks.'}[k]);
     in9[p[1]]=k;A.page();if(Object.keys(in9).length===3){ui.busy=1;ui.draw();A.good(3);ui.say('Three, one and three. The thirteen requests wait for tomorrow.','Peninei Halacha, Shabbat 5:11');ui.wait(2600).then(()=>ui.done('ok'))}return true}});if(gone())return}
- await next(()=>shulView(0,'sh'));if(gone())return;await okay('We sit for the Torah. A whole portion is read every week, and each of the seven people who are called up has a part of it.','Peninei Halacha, Shabbat 5:6','Go on');if(gone())return;await eruvDrasha(gone,next);if(gone())return;
+ await next(()=>{S.t=600;shulView(0,'sh')});if(gone())return;await okay('We sit for the Torah. A whole portion is read every week, and each of the seven people who are called up has a part of it.','Peninei Halacha, Shabbat 5:6','Go on');if(gone())return;await eruvDrasha(gone,next);if(gone())return;
  /* Musaf: my siddur, or the way out */
  const inShul=(lv,sid,out)=>{shulView(0,lv);$('#shul svg').insertAdjacentHTML('beforeend','<g id="tp7"></g>');const sx=W?-1:1;
   shulFit=()=>{const k=Math.max((vh-86)/1536,vw/1024),b=vh-86,hw=Math.min(vw/2/k,500);$('#shul svg').style.cssText=`width:${1024*k}px;height:${1536*k}px;left:${vw/2-512*k}px;top:${b-1536*k}px;overflow:visible`;
    put('tp7',`<g class="tp" data-g="sid" tabindex="0" role="button" aria-label="${sid}"><ellipse cx="${512+sx*64}" cy="1420" rx="100" ry="16" fill="#2a1408" opacity=".3"/><g data-near="1">${pic('o_siddur',512+sx*64-96,1236,192,185)}</g><circle cx="${512+sx*64}" cy="1330" r="13" fill="#fff" stroke="#3a2417" stroke-width="3"/></g>`
     +(out?(x=>`<g class="tp" data-g="out" tabindex="0" role="button" aria-label="${out}"><circle cx="${x}" cy="1010" r="52" fill="#fff6e2" ${INK7}/><path d="M${x-26} 982v56h26M${x-10} 1010h38M${x+14} 994l16 16l-16 16" fill="none" stroke="#3a2417" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="${x-60}" y="950" width="120" height="120" fill="#0000"/></g>`)(512-hw+62):''))};shulFit()};
- await next(()=>inShul('sh','My siddur, for Musaf','The way out, and home'));if(gone())return;
+ await next(()=>{S.t=655;inShul('sh','My siddur, for Musaf','The way out, and home')});if(gone())return;
  await until('shab','The Torah is back in the ark.','',[],'sid',{out:'There’s one more Amidah on Shabbat, called Musaf, for the extra offering that was brought today. It’s in my siddur.'});if(gone())return;A.page();
  /* Adon Olam: the children come up to the front */
  /* five children on the top step, facing us. The man in the front row sits nearer to us than they stand, so his head is in front of a shoe */
- await next(()=>{shulView(0,'sh');$('#shul svg').insertAdjacentHTML('beforeend',`<defs><clipPath id="fr1"><circle cx="538" cy="1008" r="11"/></clipPath></defs><g>${[520.5,540.5,560.5,593,612.5].map((x,i)=>{const[w,h]=META['adon'+i],H=64*h/308;return`<ellipse cx="${x}" cy="1006.5" rx="9" ry="1.6" fill="#3a2a1a" opacity=".35"/>`+pic('adon'+i,x-H*w/h/2,1007-H,H*w/h,H)}).join('')}</g><image href="${IMG.shul_sh}" width="1024" height="1536" clip-path="url(#fr1)"/>`+TP('kids',505,938,124,76,'The children at the front. Sing with them'));shulFit=()=>closer(1024,1536,$('#shul svg'));Z=[566,975,220];shulFit()});if(gone())return;
+ await next(()=>{S.t=685;shulView(0,'sh');$('#shul svg').insertAdjacentHTML('beforeend',`<defs><clipPath id="fr1"><circle cx="538" cy="1008" r="11"/></clipPath></defs><g>${[520.5,540.5,560.5,593,612.5].map((x,i)=>{const[w,h]=META['adon'+i],H=64*h/308;return`<ellipse cx="${x}" cy="1006.5" rx="9" ry="1.6" fill="#3a2a1a" opacity=".35"/>`+pic('adon'+i,x-H*w/h/2,1007-H,H*w/h,H)}).join('')}</g><image href="${IMG.shul_sh}" width="1024" height="1536" clip-path="url(#fr1)"/>`+TP('kids',505,938,124,76,'The children at the front. Sing with them'));shulFit=()=>closer(1024,1536,$('#shul svg'));Z=[566,975,220];shulFit()});if(gone())return;
  await pickOne('After Musaf the children sing Adon Olam, and we sing with them.','',[]);if(gone())return;hum9([392,523,523,587,659,587,523]);cap('');await wait(rewinding()?0:2300);if(gone())return;
 
  /* ---- the kiddush: I look round the tables and the people. Kiddush counts where I eat (6:10) ---- */
@@ -422,10 +422,10 @@ function shabbatD(only){const my=only&&only.done?run:++run,gone=()=>my!==run;(as
  A.good(4);await okay('“Shavua tov.” A good week.','','Shavua tov');hush();if(gone())return;
 
  /* ---- Melaveh Malkah, and the week begins ---- */
- room('living','',me(856,744,'living')+(noaH?them('noa1',770,750,'living'):'')+(sold('tv')?'':TP('tv',792,392,104,104,'The television'))+TP('table',456,380,270,250,'The table'),[690,470,640]);
- await until('shab','Shabbat has gone.','',[],'table',{tv:'There’s one more thing. Shabbat is seen out like a queen, with a small meal at a laid table, soon after she leaves.'});if(gone())return;
+ S.t=1180;room('living','',me(856,744,'living')+(noaH?them('noa1',770,750,'living'):'')+(sold('tv')?'':TP('tv',792,392,104,104,'The television'))+TP('table',456,380,270,250,'The table'),[690,470,640]);
+ await until('shab','','',[],'table',{tv:'There’s one more thing. Shabbat is seen out like a queen, with a small meal at a laid table, soon after she leaves.'});if(gone())return;
  {const on=new Set(),V9={apple:['An apple',474,720],bread:['What’s left of the challah',576,720],cloth:['A white cloth',686,712]};h.tab=[];h.guest=0;
-  await byHand({W:1200,H:800,box:[414,392,346,370],say:'I lay the table once more.',
+  await byHand({W:1200,H:800,box:[414,392,346,370],
    back:()=>H.DEFSF+roomPic('living','')+H.living('')+(on.has('apple')?thingAt('living','ap0',650,500):'')+ledge9(618)+front9(728,1),
    things:()=>Object.entries(V9).filter(([k])=>!on.has(k)).map(([k,[n,x,y]])=>({k,x:x-46,y:y-64,w:92,h:70,name:n,dot:0,art:k==='cloth'?foldArt(x,y-6,74):`<g data-cm="2.7">${nearAt(2.7,k==='bread'?'sh_challot_cut':'ap0',x,y-4)}</g>`})),
    places:()=>({table:[456,360,282,200,'The table']}),
