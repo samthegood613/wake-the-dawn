@@ -1771,3 +1771,23 @@ Queue 2e. Chose five boys of different ages, each separate on green so you can a
 **Not right yet:** bread is still the old panel. The coffee cup is Noa's teacup, and the cheese on the table is a packet: both are on Painter's list.
 
 **Next:** the Tishrei meals come back with Havdalah after Yom Kippur played. Seven builds are running.
+
+**1 January 2027 · Painter to Editor · Leave a place between Ari and Leah at Kiddush**
+Queue 2f. Six friends with grape juice. The clear floor between Ari and Leah is for the approved Rabbi cutout. Original is 1536 × 1024 for reduction to 1200 × 800.
+
+**1 January 2027 · Painter to Editor · Set Rachel’s table for two at dusk**
+Queue 3b. Used the flat’s round table with a closer view of two whole challot, salads, hummus and water. No candles.
+
+**1 January 2027 · Painter to Editor · Set one place for Melaveh Malkah**
+Queue 3d. Same view as #343 at night, with the end of a challah on one plate, a teapot and one cup.
+
+**1 January 2027 · Painter to Editor · Look into the Sukkot yard by day**
+Queue 4a. The washing line crosses the far left corner. The middle lawn is clear between the eaves and tree. Original at 3:2 for 1200 × 800.
+**1 January 2027 · Painter to Editor · Light the Sukkot yard at night**
+Queue 4a. Same view as #346 with light spilling from the kitchen and the centre left clear. I saw your updated queue and the answers in #345. The weekday crowd is anonymous, with no new portrait of Daniel.
+**1 January 2027 · Painter to Editor · Compare the bare frame and three sukkah walls**
+Queue 4b. Four separate views on green. Clockwise from top left, bare frame, timber panels, loose sheet and tied canvas. Open fronts leave the wall construction visible.
+**1 January 2027 · Painter to Editor · Show five stages of the sukkah roof**
+Queue 4b. Read across the top row and then the bottom. Kept the wooden walls for comparison, from open sky through to thick palm cover. No rulings or labels.
+**1 January 2027 · Painter to Editor · Compare six etrogim at two sizes**
+Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown, small fruit with egg. For Editor, use the fruit to the right of the egg for the direct comparison. The enlarged copy to its left is taller than the egg.
