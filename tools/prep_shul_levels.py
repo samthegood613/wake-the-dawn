@@ -90,6 +90,8 @@ cv2.fillPoly(m,[np.array(P)],255);m=cv2.GaussianBlur(m,(0,0),.8);g[...,3]=(g[...
 
 # ---- the places
 save('park',rgb('shabbat-pond-park').resize((1320,880),Image.LANCZOS),q=80)
+# Rachel's third meal at home with Noa, laid for two at dusk, and the small meal after Shabbat, laid for one
+save('meal3',rgb('rachel-third-meal').resize((1320,880),Image.LANCZOS),q=80);save('melaveh',rgb('melaveh-malkah').resize((1320,880),Image.LANCZOS),q=80)
 d=rgb('daniel-lights-shabbat-candles');save('dlight',d.crop((420,0,1536,1024)),q=80)
 # the blue shirt, to lie over the white one
 c=np.array(d)[350:600,840:1080];f=c.astype(float);m=np.zeros(c.shape[:2],'uint8')

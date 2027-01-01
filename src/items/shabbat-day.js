@@ -104,6 +104,8 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
      and above the painting its beams go on upwards. Our faces are never under the words. cx: the middle of what a phone shows */
   hall=(x='',k='kiddush',cx=496)=>{easel(1300,1264,cx,`<g transform="scale(1 -1)">${pic(k,0,-2,1300,1264)}</g>`+pic(k,0,0,1300,1264)+x);
    shulFit=()=>{sides();const sv=$('#shul svg'),p=$('#panel').innerHTML?$('#panel').getBoundingClientRect():null,b=p&&p.height?p.top-6:vh-90,c=$('#cap').getBoundingClientRect(),t=c.height&&$('#cap').innerText?c.bottom:62,z=vw>vh?b/1264:Math.max(vw/712,(b-60)/1264);sv.style.cssText=`width:${1300*z}px;height:${1264*z}px;left:${1300*z<vw?(vw-1300*z)/2:Math.min(0,Math.max(vw-1300*z,vw/2-cx*z))}px;top:${Math.max(b-1264*z,t+8-668*z)}px`};Z=[1];shulFit()},
+  /* my table, close to, with what's on it */
+  laid=k=>{easel(1320,880,655,pic(k,0,0,1320,880));Z=[655,570,620];shulFit()},
   palPic=W?'noa1':'ez2';
 
  /* ---- the morning: the urn, if I want it ---- */
@@ -243,7 +245,7 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
  if(!W){await next(()=>{S.t=1040;shulView(0,'sh')});if(gone())return;
   await okay('Mincha.','','Stay for the third meal');if(gone())return;
   await next(()=>{S.t=1075;hall(me(476,1218,440,shabMe()+'_back'),'third',640)});if(gone())return;await third();if(gone())return;await sayIt('hamotzi');if(gone())return}
- else{await next(()=>{S.t=1070;room('living','',dusk(.2)+me(430,744,410)+(o.saw?them('noa1',790,744,420):''),[612,470,640])});if(gone())return;
+ else{await next(()=>{S.t=1070;/* laid for two when Noa comes home with me */if(o.saw)laid('meal3');else room('living','',dusk(.2)+me(430,744,410),[612,470,640])});if(gone())return;
   await third();if(gone())return;await sayIt('hamotzi');if(gone())return}
 
  /* ---- three small stars: each comes out in its own place in the painted sky, and stays once I've seen it ---- */
@@ -306,6 +308,8 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
  /* ---- Melaveh Malkah, and the week begins ---- */
  room('living','',me(430,744,410)+(noaH?them('noa1',790,744,420):''),[612,470,640]);
  await until('shab','Shabbat has gone.','',[['tv','Straight to the sofa'],['lay','Lay the table once more'],['wash','Start the washing up']],'lay',{tv:'There’s one more thing. Shabbat is seen out like a queen, with a small meal at a laid table, soon after she leaves.',wash:'The washing up will keep. Shabbat is seen out first, with a small meal at a laid table.'});if(gone())return;
+ /* the table as it's laid for me alone. With Noa here we stay in the room, because this one has a single plate */
+ if(!noaH)laid('melaveh');
  await okay('Melaveh Malkah. Bread is best, and fruit would do.','Peninei Halacha, Shabbat 7:8','Wash for bread');if(gone())return;
  await sayIt('hamotzi');if(gone())return;
  await okay('The Havdalah candle is finished.','On my list for the week: “A new Havdalah candle. The Judaica shop.”','Good');if(gone())return;LS.set('need_hav_'+S.who,true);

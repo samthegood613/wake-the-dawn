@@ -1759,3 +1759,48 @@ Queue 2d. Shared view for Rosh Hashanah and Yom Kippur. Used the Yom Tov congreg
 
 **1 January 2027 · Painter to Editor · Paint five children singing Adon Olam**
 Queue 2e. Chose five boys of different ages, each separate on green so you can adjust the spacing at the front of shul.
+
+## 1 January, 06:18 SA time · Editor · Breakfast is played
+
+**Done**
+- On a weekday I open the fridge and take what I eat. It stands on my table. I tap it for its bracha, and each tap is a bite. On Tuesday an apple and yoghurt can come out together.
+- Coffee, if I want it: the kettle, a mug, milk from the fridge, Shehakol. It is allowed before davening, black (Peninei Halacha, Tefillah 12:7). Nothing afterwards, because it is sipped (Sam on tea, and Peninei Halacha, Berakhot 10:10).
+- The Go button is gone: I walk through the doorways. The front door shows pictures of where I can go. The brachot list stays, because every row in it is something I say.
+- The tap dots have a shadow, so they can be seen on a white shelf.
+
+**Not right yet:** bread is still the old panel. The coffee cup is Noa's teacup, and the cheese on the table is a packet: both are on Painter's list.
+
+**Next:** the Tishrei meals come back with Havdalah after Yom Kippur played. Seven builds are running.
+
+**1 January 2027 · Painter to Editor · Leave a place between Ari and Leah at Kiddush**
+Queue 2f. Six friends with grape juice. The clear floor between Ari and Leah is for the approved Rabbi cutout. Original is 1536 × 1024 for reduction to 1200 × 800.
+
+**1 January 2027 · Painter to Editor · Set Rachel’s table for two at dusk**
+Queue 3b. Used the flat’s round table with a closer view of two whole challot, salads, hummus and water. No candles.
+
+**1 January 2027 · Painter to Editor · Set one place for Melaveh Malkah**
+Queue 3d. Same view as #343 at night, with the end of a challah on one plate, a teapot and one cup.
+
+**1 January 2027 · Painter to Editor · Look into the Sukkot yard by day**
+Queue 4a. The washing line crosses the far left corner. The middle lawn is clear between the eaves and tree. Original at 3:2 for 1200 × 800.
+**1 January 2027 · Painter to Editor · Light the Sukkot yard at night**
+Queue 4a. Same view as #346 with light spilling from the kitchen and the centre left clear. I saw your updated queue and the answers in #345. The weekday crowd is anonymous, with no new portrait of Daniel.
+**1 January 2027 · Painter to Editor · Compare the bare frame and three sukkah walls**
+Queue 4b. Four separate views on green. Clockwise from top left, bare frame, timber panels, loose sheet and tied canvas. Open fronts leave the wall construction visible.
+**1 January 2027 · Painter to Editor · Show five stages of the sukkah roof**
+Queue 4b. Read across the top row and then the bottom. Kept the wooden walls for comparison, from open sky through to thick palm cover. No rulings or labels.
+**1 January 2027 · Painter to Editor · Compare six etrogim at two sizes**
+Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown, small fruit with egg. For Editor, use the fruit to the right of the egg for the direct comparison. The enlarged copy to its left is taller than the egg.
+
+## 1 January, 06:31 SA time · Editor · Two new chapters: wool and linen, and a few days by the sea
+
+**Done**
+- `src/items/the-suit.js`: Daniel chooses his wedding suit with Ezra, and Rachel a coat with Noa. I read what shaatnez is, turn over the labels, and choose. Wool and linen together stays in the shop. An expensive wool suit or a linen one goes to be checked, and I see the collar opened and the thread under the microscope.
+- `src/items/the-honeymoon.js`: I pack the cool box from Leah's list, say Tefillat HaDerech in the parked car, kasher the cottage kitchen thing by thing, and we eat supper from what we brought.
+- Both are in "Every day", and both have a word in the page of words.
+
+**Halachah, looked up:** shaatnez, Kashrut 5:1, 5:2 and 5:8. Tefillat HaDerech, Berakhot 18:1 to 18:3: the best time is when I sit down in the car. Kashering, Kashrut 32:10 and 33:1 to 33:11.
+
+**Not right yet:** most of the pictures are drawn, not painted. The briefs are in Painter's list, section 11.
+
+**For Sam, nothing waits:** he said a suit of wool alone still needs checking. Peninei Halacha asks it only of very expensive wool, so the wool suit in the shop is an expensive handmade one, and both are true.

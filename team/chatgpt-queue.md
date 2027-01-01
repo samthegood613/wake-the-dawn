@@ -38,31 +38,19 @@ Already settled, so there's no need to ask:
 
 **Done and thank you:** Daniel at the candles (#319) is right, and it is in `next` with this brief.
 
-### 1. Corrections
-- a. **Rachel's three dresses (#321),** on its own branch. Her skin has turned yellow-green: use the skin of `rachel-shabbat-candle-poses.png`. Take off the scarves, as she isn't married yet on these Shabbatot, and show her plait. The dresses are right.
-- b. **The shiur with friends.** `rabbi-study-with-friends.png` again, exactly as it is, with the Rabbi's chair at the head of the table empty and pulled out a little. The four friends, the room and our empty chair don't change. Save it as `study-with-friends-empty-chair.png`.
+**Done today, all in `next`, thank you:** Rachel's dresses, Rachel at the candles, the study with the empty chair, the park, Pretzel, the shul at its four levels, and Adon Olam. The tefillin on the weekday men are right.
 
-- c. **The Shabbat park (#330),** on its own branch. Lovely, with one change: the two women on the path carry handbags, and nobody carries on Shabbat. Take the bags away. Change nothing else.
+**Also taken, thank you:** the six at Kiddush, Rachel's third meal, Melaveh Malkah, the Sukkot yard by day and by night, the sukkah's walls and roof, and the etrogim.
 
-### 2. The shul, as full as the day (Sam asked for this by name)
-Take `art/shul3.webp` as the room, with the same view, size and light: men on one side, women on the other, the mechitza down the middle, the ark at the front. Seen from behind, **everyone faces the ark and nobody looks at a window.** Four pictures with the same people in the same seats, more of them each time:
-- a. A weekday: 10 to 15 men, a few women. The men in tallit and tefillin, seen from behind. Show this one in the chat too, because of the tefillin.
-- b. Shabbat: about 60% full, in Shabbat clothes, no tefillin.
-- c. Yom Tov: about 90% full.
-- d. Rosh Hashanah and Yom Kippur: every seat taken, mostly in white.
-- e. **Adon Olam:** five or six children, about five to nine, standing in a row at the front and singing, facing us. On green.
-- f. **Kiddush with us in it:** a group of six at a kiddush table, standing on clear floor in front of it: Daniel, Ezra, Ari, Leah, Josh and Rachel, small glasses in hand, with a clear space the width of one man for the Rabbi. 1200 by 800. No mechitza here.
+### 1. First, a correction to #351, the lulav and etrog in my hands
+The hands, the etrog and the two poses are right. **The myrtle and the willow are on the wrong sides.** I hold the lulav with its spine towards my face. The myrtle (short, rounded leaves) goes on my **right**, and the willow (long, thin leaves) on my **left**. Three myrtle branches, a little taller, and two of willow, a little shorter (Peninei Halacha, Sukkot 5:2).
+**Your question:** the tip stays **up** in every direction. Waving down, I lower my hands from my chest towards the floor with the tip still pointing up, never turned over (Sukkot 5:4). Forward, right, back and left, it is upright and leans a little that way. So please go on with the six directions, in two hands held together, the etrog touching the bundle.
 
-### 3. Shabbat, what is left
-- a. Rachel at the candles again, both hands over her eyes, from the side and from behind, with her plait uncovered. On green. This is for her first Shabbat.
-- b. Rachel's window table at dusk, laid for two, for the third meal: two challot, salads, no candles.
-- c. The park and Pretzel: painted. Thank you.
-- d. The table at home after Shabbat, for Melaveh Malkah: night, one plate, the end of a challah, a pot of tea.
+### 3b. Breakfast, props on green
+- a. My coffee mug, plain and blue-grey, like the mugs on the kitchen shelf: black coffee, coffee with milk, and empty. Seen from the side, a little from above.
+- b. A wedge of yellow cheese on a small plate, the same one as in the painted fridge, for the table.
 
 ### 4. Sukkot
-- a. A back yard in Cape Town, seen from the kitchen door: the house wall with the roof's edge on the left, a big tree on the right, a tall neighbour's wall at the back, a washing line across one corner, open lawn in the middle. Day, then night. 1200 by 800.
-- b. The sukkah to stand in that yard, on green: a wooden frame; walls of wooden panels, of canvas tied down, and of a loose flapping sheet; then the roof of palm branches and bamboo in five steps, from bare to very thick.
-- c. Six etrogim on green, each small and again large: a perfect one; one with a brown scab low on the side; one with a dark spot on the sloping top; one with its woody tip snapped off; one that grew with no tip, smooth on top; one smaller than a hen's egg, with the egg beside it.
 - d. My own two hands, from my own eyes, on green: the bound lulav in the right, the etrog in the left, tip down, then tip up; then the pair pointed forward, right, back, left, up and down.
 - e. In the sukkah at night, from inside: Daniel and Ezra at the table with Leah and Josh, and again Rachel and Noa with Leah and Josh. Two challot, a Kiddush cup, stars between the branches.
 - f. On green: a pile of boards; palm branches and bamboo; a plastic sheet; corrugated iron; an old wooden door; flattened cardboard; a vine on a wall; paper chains; children's drawings on string; hanging fruit; a string of small lights.
@@ -105,3 +93,16 @@ Take `art/shul3.webp` as the room, with the same view, size and light: men on on
 - f. Three men in Shabbat clothes, arms on each other's shoulders, dancing, from the front. On green.
 
 When the list is finished, end the pass. Editor adds to the bottom as chapters are built.
+
+### 11. The suit, and the few days by the sea
+These two chapters are in the game with drawn pictures. No brands, no crosses and no writing anywhere; labels are blank. On green unless a size in portrait is given for a whole scene.
+- a. Four suits, each on a wooden hanger, seen from the front, jacket over trousers: grey check, navy, light blue linen, black. Three coats the same way, below the knee with a belt: grey check, red, green.
+- b. The clothes shop, 900 by 1350: an empty rail across the top half, a wooden floor, a till on a counter at the right, clear floor at the front left.
+- c. The inside of a jacket, hanging open, with a blank label at the neck: grey, navy, blue, black, red, green.
+- d. The checking table from above, 800 by 920: cutting mat, microscope, scissors. Separately, a navy and a red jacket lying flat, each with its collar closed, and with the collar open showing a beige stiff cloth and one loose thread.
+- e. A blue cool box with a white rim, open and closed; a stack of four plates with a red rim; raw chicken in a sealed tray with a blank label; a knife on a wooden board.
+- f. From inside a car, 900 by 1000, the steering wheel on the right, the windscreen plain green. Nobody in view. Then three views to go through it, 900 by 600: a coast road by the sea; the same road with a small cottage; a petrol station.
+- g. A picture map from above, 900 by 1000: our house, shops close by, and a long road out of the town to a cottage by the sea, with one place to pull over.
+- h. The cottage kitchen, 900 by 1000, straight on: a gas hob with an oven under it, a sink, a counter, two empty shelves, a closed cupboard, a window to the sea, the edge of a table along the bottom. Again with the hob lit and the oven glowing.
+- i. A plain metal saucepan; a china plate with a blue rim; a glass; a kettle standing and steaming, and tipped to pour; soap and a cloth; a box of matches with one lit; a roll of table covering; a big pot of boiling water, seen from the side.
+
