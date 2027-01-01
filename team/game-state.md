@@ -201,3 +201,11 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 ## The food bank and the Torah school (Editor's helper, 1 January)
 - `bank`, after Shabbat day in the story, and under "Before Shabbat" on the chapter page. One room behind the shul, in any order: pack number seven, leave oranges and turn away, the hatch, two front doors, a box that comes back with a note. Each puts a card on the Rambam's ladder (Gifts to the Poor 10:7 to 10:14), and the ladder can be read at any time.
 - `school`, after the morning after the wedding, with a row of its own. Three rooms to look into, the mezuzah of a new classroom (`honour('school')` asks me to put it up, and I may say no), and then twelve lessons, `SCL`. A lesson is on the table only if `SCW` finds it in what was learnt, lived or played; with none, I read a page with the class first. The last lesson's drawing hangs on the fridge: `dawn_schoolpic_<who>`, drawn by `fridgeArt()`.
+
+## Shabbat at home, with my hands (1 January)
+- `src/items/shabbat-at-home.js`, called from Shabbat day in one line each; the gestures (chop, mash, squeeze, pull, turn, pour, wipe) are `rubIt()` in `src/items/rub-and-pull.js`, for any chapter.
+- Morning: the basin opens the bathroom shelf. The walk: a glass door that slides, a camera, a lamp. Friday has a thirteenth job, the light outside my door.
+- Lunch at home: everything in the kitchen is free, and the button goes to the table. Then fish bones, the onion, a spill, and the washing up.
+- Retzei is forgotten sometimes, never the first time (`dawn_shab_bent`). For a test, `dawn_forget` is `"lunch"` or `"third"`.
+- `shRabbi()`: the Rabbi at my door on Friday night explains brushing, toothpaste and soap. Shabbat day opens with it when Friday hasn't been played (`dawn_shab_paste`). In the bathroom the toothpaste is there to take or leave.
+- Married Rachel has her hair covered in the bathroom mirror. Between the fish and the chicken I change my plate and fork and drink something (Kashrut 36:4).

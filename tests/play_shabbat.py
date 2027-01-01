@@ -10,7 +10,7 @@ from taps import make
 # Prints ERRORS [] if all is well
 def run(b,who,W,H,mode=''):
     pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(15000);E=[];pg.on('pageerror',lambda e:(E.append(str(e)),print('PAGE',e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0]
-    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_timeout(700);cap=lambda:pg.inner_text('#cap');pan=lambda:pg.inner_text('#panel')
+    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true');localStorage.setItem('dawn_forget','\"none\"')");pg.reload();pg.wait_for_timeout(700);cap=lambda:pg.inner_text('#cap');pan=lambda:pg.inner_text('#panel')
     def sh(k,fit=1):
         pg.wait_for_timeout(350);n[0]+=1;pg.screenshot(path=f'sd_{who}{W}{mode}_{n[0]:02d}_{k}.png')
         if not fit:return  # a page of a bracha may scroll on the smallest phone, as everywhere in the game
@@ -55,6 +55,18 @@ def run(b,who,W,H,mode=''):
             if 24<x<W-24:break
             d=max(-W*.6,min(W*.6,W/2-x));a=W/2-d/2;pg.mouse.move(a,H*.17);pg.mouse.down();pg.mouse.move(a+d/2,H*.17,steps=3);pg.mouse.move(a+d,H*.17,steps=3);pg.wait_for_timeout(120);pg.mouse.move(a+d,H*.17);pg.mouse.up();pg.wait_for_timeout(450)
         T.tap(g)
+    # what my hands do at home (shabbat-at-home.js), the short way. All of it is in play_shabbat_home.py. One Enter on a thing is one stroke of my finger
+    def work(g,n):
+        q=f'#shul .tp[data-g="{g}"]';pg.wait_for_selector(q,state='attached');pg.wait_for_function("document.querySelector('#fade').style.opacity!=='1'");pg.wait_for_timeout(300)
+        for _ in range(n):pg.evaluate("q=>document.querySelector(q).dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))",q);pg.wait_for_timeout(120)
+    def fish():
+        till('Fish first')
+        for k in('b0','b1','b2'):work('fish',3);T.tap(k)
+        work('fish',3);till('Chicken is next');T.tap('clear');T.tap('drink')
+    def tidy():
+        till('knocked a glass');work('wet',4);till('all over the floor')
+        for k in('t0','t1','t2','w0','w1','w2'):T.tap(k)
+        till('plates and glasses again');pg.click('[data-hb]')
     red=lambda m:ok('no' in pg.get_attribute('#cap','class').split(),'no red outline: '+m)
     def pour():
         x,y,_,_=box('wine');pg.mouse.move(x,y);pg.mouse.down();pg.wait_for_timeout(700);pg.mouse.up();pg.wait_for_timeout(250);ok('filled right up' in cap(),'half a cup passed: '+cap());pg.mouse.down();pg.wait_for_timeout(2700);pg.mouse.up();pg.wait_for_timeout(300)
@@ -67,6 +79,7 @@ def run(b,who,W,H,mode=''):
     else:pg.evaluate(f"localStorage.setItem('dawn_shab_door_{who}',JSON.stringify({{left:[],found:[],belt:1}}))")
     pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');pg.click('[data-y=shday]')
     # ---- my home, as Friday left it, and the urn in the kitchen
+    for t in('Shabbat shalom','a bristle breaks','Many don’t use it','Liquid soap is fine'):till(t);v('k') # the Rabbi, on Friday night
     till('Shabbat morning');sh('bedroom')
     if who=='m' and not mode:seek('phone');ok('until tonight' in cap() and 'muktzeh' in cap(),'phone: '+cap());red('phone');sh('phone')
     if mode=='cold':room('living');ok(pg.query_selector('#tvon') is not None,'the television went off');seek('tv');ok('until tonight' in cap(),'tv: '+cap());sh('tv')
@@ -98,6 +111,7 @@ def run(b,who,W,H,mode=''):
         till('Where does it go');drag('key','hang');ok('has to be the buckle' in cap(),'hang: '+cap());sh('hang');drag('key','clasp');T.tap('belt')
     till('isn’t carried');sh('door');ok(('my tallit' in cap())==(who=='m' and not mode),'tallit: '+cap());T.tap('book');ok('in my hand would be carried' in cap(),'book: '+cap());red('book');T.tap('tissue');ok('Even a tissue' in cap(),'tissue: '+cap());T.tap('out')
     till('soft toy');sh('toy');ok(pg.query_selector('#shul .lying[data-k=toy]') is not None,'no toy');T.tap('carry');ok('don’t carry it in the street' in cap(),'carry: '+cap());red('carry');sh('toy_why');T.tap('on')
+    till('these flats');T.tap('side');till('lamp that comes on');T.tap('far');v('ok')
     till('Seven people are called');sh('gabbai');v('ok');till('off the board');sh('board');drag('y0','gab');ok('Kohen is called up first' in cap(),'not a Kohen: '+cap());red('Kohen');drag('koh','gab');drag('y1','gab');ok('comes a Levi' in cap(),'Levi: '+cap());drag('lev','gab')
     pg.click('#panel [data-hb]');pg.wait_for_timeout(300);ok('it’s seven' in cap(),'two only: '+cap());red('two')
     for i in range(5):drag(f'y{i}','gab')
@@ -135,15 +149,15 @@ def run(b,who,W,H,mode=''):
     for a,p_ in(('wine','taste'),('spice','smell'),('ham','mind'),('candle','sight')):drag(a,p_)
     ok('and then Hamavdil' in cap(),'order: '+cap());sh('order_done')
     if who=='m' and not mode:
-        till('haven’t heard Kiddush');sh('guest');T.tap('bread');ok('stay covered' in cap(),'uncover: '+cap());pour();T.tap('cup');nx();T.tap('cup');till('so I wash');sh('natla');T.tap('natla');bread()
-        pg.wait_for_selector('#panel .pln');pg.wait_for_timeout(600);ok('Lunch is in the kitchen' in pan(),'lunch: '+pan());sh('lunch_rooms');seek('table');ok('still in the kitchen' in cap(),'no food: '+cap());room('kit');seek('hot');ok('It’s hot' in cap(),'pot: '+cap());sh('carry');room('living');seek('table');sh('brought');room('kit');seek('fridge');T.tap('f_salad');room('living');seek('table');seek('table')
-        till('three meals');sh('lunch');T.tap('chick');T.tap('salad');till('zimun');ok('two of us' in cap(),'why there is no zimun: '+cap());sh('no_zimun');v('ok');t=T.say('Birkat','bentsh');ok('Retzei' in t,'bentshing')
+        till('close to the meal');v('go');till('haven’t heard Kiddush');sh('guest');T.tap('bread');ok('stay covered' in cap(),'uncover: '+cap());pour();T.tap('cup');nx();T.tap('cup');till('so I wash');sh('natla');T.tap('natla');bread()
+        pg.wait_for_selector('#panel .pln');pg.wait_for_timeout(600);ok('Lunch is in the kitchen' in pan(),'lunch: '+pan());sh('lunch_rooms');seek('table');ok('still in the kitchen' in cap(),'no food: '+cap());room('kit');seek('hot');ok('It’s hot' in cap(),'pot: '+cap());sh('carry');room('living');seek('table');sh('brought');room('kit');seek('fridge');T.tap('f_salad');room('living');seek('table');seek('table');fish()
+        till('three meals');sh('lunch');T.tap('chick');T.tap('salad');till('zimun');ok('two of us' in cap(),'why there is no zimun: '+cap());sh('no_zimun');v('ok');t=T.say('Birkat','bentsh');ok('Retzei' in t,'bentshing');tidy()
     else:
         # Ezra's long table: three men in the picture, so there is a zimun
         # Ezra asks me outside shul, and I choose by the house
         home=mode in('home','coffee');pg.wait_for_selector('#shul .tp[data-g=ez]',state='attached');pg.wait_for_timeout(900);sh('outside');T.tap('ez');till('Come and eat with us');sh('invited');v('ok');till('or at home');pg.wait_for_timeout(700);sh('which');T.tap('home' if home else 'ezra')
         if home:
-            till('wash for bread');sh('at_home');T.tap('bread');ok('wash my hands' in cap(),'bread: '+cap());T.tap('natla');bread();pg.wait_for_selector('#panel .pln');room('kit');seek('hot');room('living');seek('table');seek('table');till('three meals');sh('lunch');T.tap('chick');till('ate alone');v('ok');T.say('Birkat')
+            till('close to the meal');v('go');till('wash for bread');sh('at_home');T.tap('bread');ok('wash my hands' in cap(),'bread: '+cap());T.tap('natla');bread();pg.wait_for_selector('#panel .pln');room('kit');seek('hot');room('living');seek('table');seek('table');fish();till('three meals');sh('lunch');T.tap('chick');till('ate alone');v('ok');T.say('Birkat');tidy()
         else:
             till('ate there');sh('ezras_table');v('ok');till('I cut the lower one');sz('challot');sh('challot');tap('low');ok('upper one' in cap(),'low: '+cap());red('low');tap('up')
             M=Table(pg,E,lambda k:sh(k,0),lambda k:sh(k,0));M.meal(dict(bread='challot',food=['chick','salad'],day=['shab'],men=3,motzi='Ezra',mayim='Ezra'),who,'lunch');ok(M.said.count('I answer')==2,'the zimun: '+str(M.said))

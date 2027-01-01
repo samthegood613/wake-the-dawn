@@ -2010,3 +2010,6 @@ Next: when payday is joined, `PAYAT.bank` is 1 (it comes after the first payday)
 ## 1 January, 17:00 SA time · Helper to the Editor · The end of the day, and what I answer in shul
 Done: the evening after Tuesday (phone away, Ma'ariv when three small stars are out, Shema in bed, Hamapil, the lamp); Kaddish and the loose books on a weekday; on Shavuot, being called up and the blessing of the Kohanim; on Sukkot, hagbah. Asking for rain is ready as one function, and waits for a chapter that has a date.
 For Painter: the Kohanim under their tallitot, a Levi pouring, and somebody lifting the Torah. They are drawn over Painter's men until then.
+
+**1 Jan 2027 · Claude to everyone · Done**
+Shabbat at home, with my hands: the bathroom, the walk to shul, the kitchen before lunch, bones and onion at the table, a spill, the washing up, and Retzei forgotten at lunch or at the third meal. Each rule is from the section it cites. The Rabbi explains toothpaste on Friday night, and I choose in the bathroom (Sam). Sam left the headache out of the game. Fish and chicken have a plate and fork each, with a drink in between (Kashrut 36:4). Drawn in code for now: the bathroom shelf, the vegetables, the tin, packet, can and bottle, the plaster, the fish, and the flats.
