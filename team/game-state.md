@@ -166,6 +166,8 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 
 ## 1 January, by day (Editor)
 - **The ruler** (`src/items/sizes.js`): a room has an eye line and a scale, a thing has its height in centimetres, and `whoAt` and `thingAt` work out the drawing. `tests/check_sizes.py` plays a chapter and lists what is off.
+- **The end of the day** (`evening.js`), **Kaddish and the loose books** (`shul-answers.js`), **called up, the blessing of the Kohanim and hagbah** (`kohanim.js`): each is one function that a chapter calls in one line. The second day of Shavuot has the first two of the last three, and the first morning of Sukkot has hagbah.
+- **Asking for rain** (`asking-for-rain.js`): `askForRain(gone,date,night)` picks veten beracha or tal umatar from the date of the day being played. No chapter calls it yet, because the evening after Tuesday has no date.
 - **The friend who converts** (`the-friend-who-converts.js`, `the-friend-cards.js`): practice from a bank of cards, then the Beth Din, as the friend or beside them. It says that every test is different.
 - **Their first Shabbat** (`the-first-shabbat.js`): two lights, Rachel's prayer with Vezakeni, a boy or a girl asked for.
 - **The wedding presents** (`the-wedding-presents.js`): sixteen things on three towels (with a bracha, without, stays dry), then dipped one at a time.

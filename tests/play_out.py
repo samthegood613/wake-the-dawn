@@ -88,6 +88,7 @@ def run(b,who,w,h):
         # the rest of davening, and the drasha
         pg.click('#panel [data-x]')
         for _ in range(30):
+            if pg.query_selector('#panel .kdh'):kaddish(pg,er)
             if pg.query_selector('#panel [data-ds]'):break
             if pg.query_selector('#shul .tp[data-g=hand]'):take_off(pg,er,drag=0);continue
             z=pg.query_selector('#panel [data-v=ok]')
@@ -97,7 +98,6 @@ def run(b,who,w,h):
                 pg.click(f'#panel [data-v={k}]');pg.wait_for_timeout(1000)
             q=pg.query_selector('#panel [data-x]')
             if q:q.click();pg.wait_for_timeout(300)
-            if pg.query_selector('#panel .kdh'):kaddish(pg,er)
     daven()
     pg.click('#panel [data-ds]');pg.wait_for_timeout(500);sh('rabbi');pg.click('#panel [data-ls]');pg.wait_for_timeout(500);sh('drasha');ok('Rambam' in pan(),'no drasha')
     # after the drasha I look round: the ark, behind its curtain, the bookcase, one book, and I leave

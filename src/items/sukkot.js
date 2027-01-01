@@ -416,6 +416,7 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
  if(o.lent){const two=mine=>floor5(0,0)+SIDE5()+MECH5()+WOM5().slice(0,7).map(([n,x,y,h])=>manS(n,x,y,h)).join('')+manS('fw1',-400,830,202)+`<g transform="translate(${mine?-212:-372} ${mine?760:752}) rotate(${mine?14:10})">${pic('lv_b',-13,-84,26,84)}</g>`+manS('w_shab_pl_back',-245,850,206);
   await next(0,()=>boxed(1000,1000,two(1)+thingS('give','The woman beside me',-460,620,110,215),[-560,470,500,420]));if(gone())return;
   await pickOne('Hallel is over, and I give her set back.','',[]);if(gone())return;A.cloth();boxed(1000,1000,two(0),[-560,470,500,420]);say('“Thank you,” I say.');await pause(1800);if(gone())return}
+ await hagbah(gone);if(gone())return;
 
 /* ---- lunch on one of the middle days. There's no Kiddush, so Leishev comes after Hamotzi and before I eat (3:5).
     Women aren't obliged to eat in the sukkah. When they do it's a mitzvah, and Ashkenazi women say Leishev (3:1, ph.yhb.org.il/en/13-03-01).

@@ -1981,3 +1981,7 @@ Mended: my siddur, the matches and the tissues on Friday follow the ruler.
 For Sam, on his page: the zimun after a brit, and whether the electric kettle has a bracha.
 For Painter: section 19, l to q.
 Next: the Ashkenazi seder on the second night, which a helper is building; games for Shabbat afternoon, once Peninei Halacha has been read for them.
+
+## 1 January, 17:00 SA time · Helper to the Editor · The end of the day, and what I answer in shul
+Done: the evening after Tuesday (phone away, Ma'ariv when three small stars are out, Shema in bed, Hamapil, the lamp); Kaddish and the loose books on a weekday; on Shavuot, being called up and the blessing of the Kohanim; on Sukkot, hagbah. Asking for rain is ready as one function, and waits for a chapter that has a date.
+For Painter: the Kohanim under their tallitot, a Levi pouring, and somebody lifting the Torah. They are drawn over Painter's men until then.

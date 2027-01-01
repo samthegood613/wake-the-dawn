@@ -111,8 +111,8 @@ def run(p,who,vp=(390,780),messy=False,cup=False):
                     if not q:break
                     q.click();pg.wait_for_timeout(960)
                 pg.wait_for_timeout(900 if z in(7,8) and day==1 else 0);sh(f'z{z}') if day==1 and z in(0,1,2,7,8) else None;pg.click('#panel [data-x]');pg.wait_for_timeout(300)
-                if pg.query_selector('#panel .kdh'):kaddish(pg,errs,sh if day==1 else lambda k:None,early=day==1)
                 if pg.query_selector('#shul image[href]') and pg.query_selector('#panel [data-v=ok]') and not pg.query_selector('#you'):pg.wait_for_timeout(500);sh('carry');pg.click('#panel [data-v=ok]');pg.wait_for_timeout(350)
+                if pg.query_selector('#panel .kdh'):kaddish(pg,errs,sh if day==1 else lambda k:None,early=day==1)
             if who=='m':
                 take_off(pg,errs,sh,careless=messy);pg.wait_for_timeout(500)
             cap('shul end');pg.click('#panel [data-a]')
