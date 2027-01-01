@@ -27,22 +27,35 @@ def run(b,who,W,H):
         bad=pg.evaluate("()=>[...document.querySelectorAll('.yr button i')].filter(i=>{const m=i.querySelector('img');if(!m)return false;return Math.abs(i.offsetHeight-m.offsetHeight)>1||Math.abs(i.offsetWidth-m.offsetWidth)>1||!m.naturalWidth}).map(i=>i.parentNode.innerText.split('\\n')[0])")
         ok(not bad,f'{tb} pictures do not fill their tiles: {bad}')
     # a chapter played to its end gets a quiet tick on its row, for the one who played it. Nothing is counted. Starting again takes it away
-    other='w' if who=='m' else 'm';mark=lambda k:pg.locator(f'#who [data-c1={k}] .pld').count()
-    pg.click('[data-tb=day]');pg.wait_for_selector('#who [data-c1=gossip]');ok(not pg.locator('#who .pld').count(),'a tick before anything was played')
-    pg.click('#who [data-c1=supper]');pg.wait_for_selector('#panel [data-r]');pg.evaluate("document.querySelector('#menu').click()");pg.wait_for_selector('#who [data-c1=supper]');ok(not mark('supper'),'a tick for a chapter that was only opened')
-    pg.click('#who [data-c1=gossip]')
+    other='w' if who=='m' else 'm';mark=lambda k:pg.locator(f'#who [data-u={k}] .pld').count()
+    pg.evaluate("w=>localStorage.setItem('dawn_learnt_'+w,'[\"desk\"]')",who)
+    pg.click('[data-tb=day]');pg.wait_for_selector('#who [data-u=u_words]');ok(not pg.locator('#who .pld').count(),'a tick before anything was played')
+    pg.click('#who [data-u=u_kosher]');pg.wait_for_timeout(1500);pg.evaluate("document.querySelector('#menu').click()");pg.wait_for_selector('#who [data-u=u_kosher]');ok(not mark('u_kosher'),'a tick for a chapter that was only opened')
+    pg.locator('#who [data-u=u_words]').scroll_into_view_if_needed();pg.click('#who [data-u=u_words]')
     for _ in range(6):
         pg.wait_for_timeout(500);q=pg.query_selector('#panel [data-r]:not([disabled])')
         if not q:break
         q.click()
     ok(not pg.query_selector('#panel [data-r]'),'the message about Leah did not end');pg.wait_for_timeout(1500)
-    pg.evaluate("document.querySelector('#menu').click()");pg.wait_for_selector('#who [data-c1=gossip]');pg.wait_for_timeout(300)
-    ok(mark('gossip')==1,'no tick on the chapter I finished');ok(not mark('supper') and pg.locator('#who .pld').count()==1,'a tick on a chapter I did not finish')
-    ok(pg.get_attribute('#who [data-c1=gossip] .pld','aria-label')=='Played','the tick has no words');ok(not any(c.isdigit() or c=='%' for c in pg.inner_text('#who')),'something is counted on the chapter page')
-    fit=pg.evaluate("()=>{const b=document.querySelector('#who [data-c1=gossip]'),m=b.querySelector('.pld').getBoundingClientRect(),i=b.querySelector('i').getBoundingClientRect(),t=b.querySelector('span').getBoundingClientRect();return m.width>=18&&m.left>=i.left&&m.right<=i.right&&m.right<=t.left&&m.top>=i.top&&m.bottom<=i.bottom}");ok(fit,'the tick crowds the row')
-    pg.evaluate("document.querySelector('#who [data-c1=gossip]').scrollIntoView({block:'center'})");sh('played')
+    # the unit is not over until the buyer of my desk is answered too: leaving now leaves no tick
+    pg.evaluate("document.querySelector('#menu').click()");pg.wait_for_selector('#who [data-u=u_words]');ok(not pg.locator('#who .pld').count(),'a tick for half a unit');pg.click('#who [data-u=u_words]')
+    for k in('gossip','desk'):
+        pg.wait_for_selector('#panel [data-r]') if k=='gossip' else (pg.click('#panel [data-bk]'),pg.click('.ln[data-c=desk]'))
+        for _ in range(6):
+            pg.wait_for_timeout(500);q=pg.query_selector('#panel [data-r]:not([disabled])')
+            if not q:break
+            q.click()
+        pg.wait_for_timeout(1800)
+    pg.click('#panel [data-x]');pg.wait_for_function("Object.keys(localStorage).some(k=>/^dawn_p_unit_/.test(k)&&(JSON.parse(localStorage[k])||{}).i===1)");pg.wait_for_timeout(900)
+    x=pg.inner_text('#panel');ok('Another chapter' not in x,'a review before the shiur: '+x);l=pg.evaluate("JSON.parse(localStorage[Object.keys(localStorage).find(k=>/^dawn_p_unit_/.test(k)&&localStorage[k]!=='null')]).l.flat(2).join(' ')");ok('A message about Leah' in l and 'drawer' in l,'kept for the review: '+l);sh('shiur_follows')
+    # the shiur is played in play_careful.py, and a unit's review in play_units.py. Here the unit is noted as finished
+    pg.evaluate("w=>{{const k='dawn_played_'+w,a=JSON.parse(localStorage[k]||'[]');localStorage[k]=JSON.stringify([...a,'u_words']);localStorage['dawn_p_unit_'+w]='null'}}",who);pg.evaluate("document.querySelector('#menu').click()");pg.wait_for_selector('#who [data-u=u_words]');pg.wait_for_timeout(300)
+    ok(mark('u_words')==1,'no tick on the chapter I finished');ok(not mark('u_kosher') and pg.locator('#who .pld').count()==1,'a tick on a chapter I did not finish')
+    ok(pg.get_attribute('#who [data-u=u_words] .pld','aria-label')=='Played','the tick has no words');ok(not any(c.isdigit() or c=='%' for c in pg.inner_text('#who')),'something is counted on the chapter page')
+    fit=pg.evaluate("()=>{const b=document.querySelector('#who [data-u=u_words]'),m=b.querySelector('.pld').getBoundingClientRect(),i=b.querySelector('i').getBoundingClientRect(),t=b.querySelector('span').getBoundingClientRect();return m.width>=18&&m.left>=i.left&&m.right<=i.right&&m.right<=t.left&&m.top>=i.top&&m.bottom<=i.bottom}");ok(fit,'the tick crowds the row')
+    pg.evaluate("document.querySelector('#who [data-u=u_words]').scrollIntoView({block:'center'})");sh('played')
     pg.click(f'[data-pw={other}]');pg.wait_for_timeout(300);ok(not pg.locator('#who .pld').count(),'the tick shows for the other person');pg.click(f'[data-pw={who}]')
-    ok(ls('dawn_played_'+who)=='["gossip"]','what is kept: '+str(ls('dawn_played_'+who)))
+    ok(ls('dawn_played_'+who)=='["u_words"]','what is kept: '+str(ls('dawn_played_'+who)))
     pg.click('#who [data-bk]');pg.wait_for_selector('#tosettings');pg.click('#tosettings');pg.click('[data-re]');pg.click('[data-yes]');pg.wait_for_timeout(1500);pg.wait_for_load_state('load');pg.wait_for_selector('#tosettings')
     ok(ls('dawn_played_'+who) is None,'starting again kept the ticks');pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('[data-yr]');pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=day]');pg.wait_for_timeout(300)
     ok(not pg.locator('#who .pld').count(),'a tick after starting again');sh('played_gone')

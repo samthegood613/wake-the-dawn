@@ -28,7 +28,7 @@ def run(b,who,W,H):
     cap=lambda:pg.inner_text('#cap');red=lambda:'no' in (pg.get_attribute('#cap','class') or '').split()
     got=lambda c:pg.get_attribute(f'.k5c[data-c={c}] .k5m','data-a')
     st=lambda k:pg.evaluate('k=>JSON.parse(localStorage.getItem(k)||"null")',k)
-    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('[data-yr]')
+    pg.goto('file://'+os.path.abspath('index.html')+'#parts');pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('[data-yr]')
     pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=day]');pg.wait_for_selector('#who [data-c1=careful]')
     ok(pg.evaluate("()=>{const r=[...document.querySelectorAll('#who [data-c1]')].map(b=>b.dataset.c1);return r[r.indexOf('gossip')+1]}")=='careful','the shiur does not follow the message about Leah')
     pg.evaluate("document.querySelector('#who [data-c1=careful]').scrollIntoView({block:'center'})");sh('row');pg.click('#who [data-c1=careful]')
