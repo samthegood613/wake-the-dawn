@@ -45,7 +45,9 @@ def run(b,who,w,h,way):
         pg.wait_for_selector('.omc');sh(f'count{k}');pg.click('#panel [data-ct]')
     def day(k):pg.wait_for_selector(f'[data-n6="{k}"]');pg.wait_for_timeout(150);pg.click(f'[data-n6="{k}"]');pg.wait_for_timeout(200)
     pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');pg.click('[data-y=omer]')
-    for i in range(3):pg.wait_for_selector('.page');pg.click('#panel [data-n]');pg.wait_for_timeout(200)
+    for i in range(9):   # a small phone has more pages: each quotation has its own
+        pg.wait_for_selector('.page');last='ready' in pg.inner_text('#panel [data-n]');pg.click('#panel [data-n]');pg.wait_for_timeout(200)
+        if last:break
     miss,byday=way=='miss',way=='day'
     see('ok','first');v('ok');say();cnt(1,0);see('alarm','remember');v({'miss':'noa','day':'alarm'}.get(way,'card'))
     chat(1 if miss else 0 if byday else 2)
