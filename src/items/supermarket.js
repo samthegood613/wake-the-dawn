@@ -1,6 +1,6 @@
-/* the supermarket. Sam's book, 6.12. ChatGPT's design, aisle and products. Every name and mark here is made up, until the UOS's own mark arrives.
-   Sam, 31 December: "I asked the UOS and they said I can use their mark for this game." There is no picture of it in the repository yet, and it is never drawn from memory.
-   Its place is ready: put the UOS's own file in as art/uos.webp, with its size in art/meta.json, and it takes the blue kite's place on the packets and in the guide */
+/* the supermarket. Sam's book, 6.12. ChatGPT's design, aisle and products. Every name and mark here is made up, except the UOS's.
+   Sam, 31 December: "I asked the UOS and they said I can use their mark for this game." It is redrawn from the one in his own kashrut guide (art/uos.webp).
+   Nobody else has given permission, so the other marks are made up */
 const shopMessage=['Noa · Shopping','I’m having friends for supper. Could you pick up crackers, grape juice, cheese and sweets? Please check that they’re kosher.',[['I’ll go this morning','Thank you! That’s a big help.'],['Can it wait a bit?','Of course. Any time before supper.']]];
 BOOKS.find(b=>b.id==='sa').l.push({id:'shop',t:'Buying kosher food',src:'Yoreh De’ah',p:[
  {h:'Looking for a hechsher',t:['Reading the ingredients isn’t enough. Flavourings, gelatine and colourings can come from non-kosher sources, and the equipment matters too.','I look for the Beth Din’s stamp, or a certification it approves. A plain K isn’t reliable.']},
@@ -17,9 +17,9 @@ const SHOP=[
 /* the UOS's own mark, once its picture is here */
 const UOS=IMG.uos?{n:'The UOS mark',i:`<svg x="0" y="0" width="40" height="40" viewBox="0 0 ${META.uos.join(' ')}"><image href="${IMG.uos}" width="${META.uos[0]}" height="${META.uos[1]}"/></svg>`}:null;
 if(UOS)MARK.kite=[UOS.n,UOS.i];
-const pack=(d,q,h,most)=>{const[w,H]=META[d.g];h=Math.min(h,most*H/w);return `<span class="pk" style="width:${h*w/H}px;height:${h}px"><img src="${IMG[d.g]}" alt=""><span style="left:${d.l[0]}%;top:${d.l[1]}%;width:${d.l[2]}%;height:${d.l[3]}%"><b style="font-size:${Math.min(h*w/H*d.l[2]/100/(q[0].length*.62),h*.1).toFixed(1)}px">${q[0]}</b>${mark(q[2],h*.17)}</span></span>`};
+const pack=(d,q,h,most)=>{const[w,H]=META[d.g];h=Math.min(h,most*H/w);return `<span class="pk" style="width:${h*w/H}px;height:${h}px"><img src="${IMG[d.g]}" alt=""><span style="left:${d.l[0]}%;top:${d.l[1]}%;width:${d.l[2]}%;height:${d.l[3]}%"><b style="font-size:${Math.min(h*w/H*d.l[2]/100/(q[0].length*.62),h*.1).toFixed(1)}px">${q[0]}</b>${mark(q[2],h*(q[2]==='kite'?.25:.17))}</span></span>`};
 /* the problem comes before the book: two packets with the same ingredients */
-function twoPackets(){const d=SHOP[0],P=shuffle([d.p[0],d.p[1]]),SEE={kite:'There’s a small blue mark on this one. What does it mean?','':'Nothing in here sounds wrong. Is that enough?'};
+function twoPackets(){const d=SHOP[0],P=shuffle([d.p[0],d.p[1]]),SEE={kite:'There’s a small mark on this one. What does it mean?','':'Nothing in here sounds wrong. Is that enough?'};
  panel(`<h2>A photo from Noa</h2><p>“I saw these at the shops yesterday. Which one should we buy?”</p><div class="two2 duo">${P.map((q,i)=>`<button data-k="${i}" aria-label="${q[0]}. ${MARK[q[2]][0]}">${pack(d,q,innerHeight<620?92:160,120)}<small>${q[1]}</small></button>`).join('')}</div><p class="soft" id="wt" role="status">They have the same ingredients.</p><button class="btn" data-a>I’m not sure. I’ll look it up</button>`,null,1);
  on('[data-k]',b=>{A.tick();document.querySelectorAll('#panel [data-k]').forEach(q=>q.setAttribute('aria-pressed',q===b));$('#wt').textContent=SEE[P[+b.dataset.k][2]];$('#panel [data-a]').textContent='I’d guess this one. I’ll look it up'});on('[data-a]',()=>{shut();walk(1740,()=>openBook('shop'))})}
 /* turn a packet round, read it, and look in the guide. Both shopping trips use this */

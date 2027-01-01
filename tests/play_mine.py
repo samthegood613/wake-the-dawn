@@ -15,7 +15,7 @@ def run(p,who,W,H):
         if k in('crack','sweet','juice'):
             pg.click('.shf [aria-label$="No mark"]');pg.click('#panel [data-b]')
             if not pg.inner_text('.why1'):E.append('no reason for '+k)
-            pg.click('#panel [data-s]');pg.click('.shf [aria-label$="A blue kite"]');pg.click('#panel [data-b]')
+            pg.click('#panel [data-s]');pg.click('.shf [aria-label$="The UOS mark"]');pg.click('#panel [data-b]')
         if k=='sweet':sh('three')
     pg.wait_for_selector('#panel [data-v=ok]');sh('full');pg.click('#panel [data-v=ok]');pg.wait_for_function("document.querySelector('#cap').innerText.includes('unpacked')");pg.wait_for_timeout(900);sh('home')
     if pg.evaluate(f"JSON.parse(localStorage.dawn_p_bought_{who}).length")!=5 or pg.evaluate(f"localStorage.dawn_bought_{who}"):E.append('practice reached the story')

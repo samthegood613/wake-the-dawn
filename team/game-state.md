@@ -160,3 +160,6 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 - **Chol Hamoed** (`chol-hamoed.js`, `openYear(k,'chm')`) uses `meal({at:'suk'})`; **Yizkor** is `yizkor…` in `yom-kippur.js`, played from four chapters, and `tests/yizkor_steps.py` plays it in every test.
 - **The sukkah:** `suk_fm` and `suk_fw` are made by `tools/prep_sukkah_friends.py`, `sm_*` by `tools/prep_sukkah_materials.py`.
 - **The brit** (`the-twins-names.js`) follows the twins' birth in A life together. `SHE8` there turns Shehecheyanu on or off.
+- **Lost property on a walk** (`lostWalk` in `lost-property.js`): in Wander I choose the week, Shabbat or Yom Tov. **The bicycle** (`cars.js`) is Daniel's choice on a weekday, and the save remembers it.
+- **The UOS mark:** `art/uos.webp`. Only the UOS gave permission, so no other real mark goes in.
+- **Chol Hamoed in shul:** `shulStand('hm')` is the Amidah, with half the men in tefillin; `shulStand('hl')` is Hallel and after, with none.
