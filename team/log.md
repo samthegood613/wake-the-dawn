@@ -1939,3 +1939,26 @@ Later: the first time, somebody in shul stands beside Daniel and shows him, as w
 ## 1 January, 12:27 SA time · Editor · Photographs for the Rabbi's new design
 Done: seven of Sam's photographs are in `team/rabbi/`, cleaned, with a line in the brief on what each is for. Painter now has the front, the sides, the back and full length. Nothing else is needed from Sam before stage 1.
 Next: Painter paints stages 1 and 2 first, and then the queue.
+
+## 1 January, 12:55 SA time · Editor · Friday and the night of Shavuot by hand
+Done: Friday is now 79% taps on things (it was 14%). I walk through my home and do what's on the list, then light, go to shul, and lay, pour, wash and fetch supper myself. Rachel covers her eyes at the candles and asks for what she wants, in her own words if she likes; they stay on the phone. Shavuot is 70% (it was 9%): the chain from Sinai, Ruth's field with its corner and fallen ears, the tablets, tea, and dawn. What was cut is in `team/archive/`.
+From Peninei Halacha: an electric hot plate (Shabbat 10:16), and hearing the brachot on Torah from someone who slept (Prayer 10:7).
+For Sam: may Rachel ask for weekday things, such as work, once she has lit?
+For Painter: section 16 of the queue.
+Not done: Daniel's own request at the candles is still chosen from text buttons.
+
+## 1 January, 13:46 SA time · Editor · The order of the tefillin on the hand, and Painter's new pictures
+Done: Sam sent a film of the Ashkenazi custom, and the hand now follows it: in from the wrist, twice round the middle finger, once round the middle and ring fingers together, back across the knuckles, and the rest round the palm. Each finger turn has one line from Hoshea (Sam: "Yes, one with each loop"). The finished hand looks the same as in the picture he approved. The first time, Ezra stands beside Daniel. `play_tefillin.py` prints `ERRORS []` at both widths, and `OFF 0`.
+Done: Painter's pull requests 400, 401 and 402 are checked and in: the dancers with three Sifrei Torah, the children under the tallit, the women dancing, the night of Tisha B'Av, the shop, and the yard from the front and from above.
+For Painter: the Rabbi's stage 2 again, shorter for his head (`team/rabbi/proportions.jpg`), and the Tu Bishvat fruit in section 17 of the queue.
+For Sam: does the new head look like him?
+Next: his notes on Tu Bishvat, and "Our Dad Got Free Parking" for the order of the fruit.
+
+## 1 January, 13:59 SA time · Editor · Painter's Pesach pictures, and Sukkot in shul
+Done: pull requests 402 to 405 are checked and in: seventeen pictures for the week before Pesach, the Yom Tov kitchen, Tisha B'Av and Sukkot. The helpers rebuilding those chapters have been told.
+Done: the test link has the tefillin in the order of the film.
+Next: the Three Weeks and Elul are rebuilt (about 70% taps on things) and are having their last fixes.
+
+## 1 January, 14:10 SA time · Editor · The Rabbi's head is settled
+Done: Sam chose Painter's first head, `team/rabbi/stage-1-head.png`, as painted. The brief says so.
+Next, for Painter: `stage-2-body-b.png`, the full figure at 6¾ heads with that head. The last one measures 7.7 (the Rabbi) and 8.1 (Daniel).
