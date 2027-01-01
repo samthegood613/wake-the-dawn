@@ -716,3 +716,4 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - Devai haser at the sheva brachot: "Add it".
 - A glass dish from the oven: "Keep a separate dish for Pesach".
 - Fruit for Tu Bishvat: "Take out naartjies and pomegranates. Look it up and more suggestions".
+- The twins' first Shabbat: "When the twins are born and we have Shabbat we bless them on Friday night and have help to push the pram the shul".

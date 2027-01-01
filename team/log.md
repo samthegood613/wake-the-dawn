@@ -1879,3 +1879,11 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 
 **Also in this batch, from Sam's answers this morning:** whoever wants to may stay in for Yizkor and read it in the siddur, and nobody asks why; Shir Hama'alot before bentshing on Chol Hamoed; `team/book-changes.md`, a list of changes for his book.
 **And from the Pesach helper:** my glasses soak for three days; Daniel goes to the siyum; Mah Nishtanah and the cups follow Ezra's Sephardi custom; a drink comes first after Yom Kippur; fresh figs, opened and checked, at Tu Bishvat.
+
+## 1 January, 09:46 SA time · Editor · Friday night by lamplight, the shul standing, and lunch alone
+
+**Done:** Friday night in shul is lit by its lamps. When the words say we stand, the shul stands (`shulStand` in `crowd.js`). At Shabbat Mincha one chazan wears a tallit. The kiddush hall, the people in their Shabbat clothes and the park are Painter's. Kli rishon, sheni and shlishi are taught as I make tea. I can eat lunch at Ezra's or alone. On Chol Hamoed half the men wear tefillin and Daniel chooses, in Hoshanot and in the Chol Hamoed chapter (`cmTef` in `simchat-torah.js`).
+**Checked in the Hebrew Peninei Halacha:** milk before davening (Shabbat 6:9) and instant coffee in a kli sheni (10:8).
+**Not right yet:** the standing crowd is put together from single figures. The queue has an exact brief for four standing paintings, the third meal and Hoshanot. Adon Olam is still seated.
+**With Sam:** whether the tea bag may be in the cup first (Peninei Halacha says so, his ruling was after), and three points about tefillin on Chol Hamoed.
+**Running:** the twins' names chosen by the player and a naming on Shabbat; the rest of Ezra's Sephardi seder and fruit in season; the painted yard and lulav; lost property on Shabbat and Yom Tov, the bicycle and the UOS mark.
