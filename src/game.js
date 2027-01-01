@@ -79,13 +79,13 @@ const im=(n,x,y,w,h,c='',st='')=>`<img decoding="sync" class="${c}" src="${IMG[n
 const VIEW={bed:[-300,120,570,380],living:[-300,60,690,460],kit:[214,176,570,380]},FEET={bed:705,bath:700,living:738,kit:728},TALL={bed:330,bath:318,living:378,kit:400};
 let shown='';
 function build(){const k=room(),[x,w]=ROOMS[k],v=VIEW[k];shown=k;
- $('#rooms').innerHTML=`<div class="rm" style="left:${px(x)};width:${px(w)};height:${px(H)}">${v?im('view',...v)+im('view_n',...v,'nite'):''}${im(k,0,0,w,H)}${im(k+'_n',0,0,w,H,'nite')}${k==='living'||k==='kit'?`<i id="lamp2" style="left:${px(k==='kit'?808:599)};top:${px(k==='kit'?290:300)}"></i>`:''}</div>`;
+ $('#rooms').innerHTML=`<div class="rm" style="left:${px(x)};width:${px(w)};height:${px(H)}">${v?im('view',...v)+im('view_n',...v,'nite'):''}${k==='living'?bbqFlat():''}${im(k,0,0,w,H)}${im(k+'_n',0,0,w,H,'nite')}${k==='living'||k==='kit'?`<i id="lamp2" style="left:${px(k==='kit'?808:599)};top:${px(k==='kit'?290:300)}"></i>`:''}</div>`;
  $('#backd').style.backgroundImage=`url('${IMG[k]}')`;objects();people();hots();glow();lastL=-1}
 /* things you can pick up sit on top of the painting */
 function objects(){const f=F(),k=room();let s='';
  if(k==='bed')s=(S.pose==='up'&&!f.made?(b=>im('unm',b[0],b[1],b[2]-b[0],b[3]-b[1])+im('unm_n',b[0],b[1],b[2]-b[0],b[3]-b[1],'nite'))(META.unm_box):'')+(S.cup?(f.washed?'':im('o_natla',107,436,50,44))+im('o_basin',86,462,88,62):'')+(M()&&!f.kippah?im('o_kippah',236,488,34,22,'','filter:drop-shadow(0 0 5px #fff0c0)'):'')+(f.ph?'':im('phone',266,440,34,24,'','filter:drop-shadow(0 0 5px #b9d0ff)'));
  if(k==='bath')s=im('o_natla',800+302,404,60,53);
- if(k==='kit')s=homeKit()+im('o_natla',2533+425,424,56,49)+(f.kel?im('k_bowl',2533+(treat('coffee')?640:676),434,60,43):'')+(have('rusk')?im('rjar',2533+960,433,30,41):'')+aside()+unpacked()+brew()+(jud().cup===2?im('jcup',2533+628,428,28,48):'');
+ if(k==='kit')s=homeKit()+im('o_natla',2533+429,431,48,42)+(f.kel?im('k_bowl',2533+(treat('coffee')?640:676),434,60,43):'')+(have('rusk')?im('rjar',2533+960,433,30,41):'')+aside()+unpacked()+brew()+(jud().cup===2?im('jcup',2533+628,428,28,48):'');
  if(k==='living')s=(f.siddur?reading?'':im('o_siddur',1333+150,484,50,48):im('o_siddur',1333+376,392,42,40))+(f.bag?'':im('o_bag',1333+852,452,64,48))+`<div class="wcal" style="left:${px(2010)};top:${px(254)};width:${px(82)};height:${px(98)}"><span>${wallPage()}</span></div>`+pinWall()+homePd();/* the calendar hangs on the wall, behind whoever walks past */
  if(objects.s!==s||$('#fd')){objects.s=s;$('#objs').innerHTML=s}}
 let frames=[],reading=false,act=null,quick=false;
