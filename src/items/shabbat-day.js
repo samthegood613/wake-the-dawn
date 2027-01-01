@@ -137,7 +137,7 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
      if(st.c2){draw();return say('The second cup is full.')}
      st.c1=0;st.c2=1;if(st.dry===2){st.dry=0;st.cof=2;A.good(2)}go('pour',1600);return say(st.cof===2?'From the kli sheni on to the coffee. Instant coffee was cooked when it was made.':'Poured again, the water is in a kli shlishi, the third vessel. Nothing cooks there.','Peninei Halacha, Shabbat '+(st.cof===2?'10:8':'10:7'))}
     if(k==='c2'){if(st.lift){draw();return say('I don’t hold the bag over the cup to drip. The bag keeps the leaves back like a strainer, and straining is selecting.','Peninei Halacha, Shabbat 11:14',1)}
-     if(sel==='tea'){if(!st.c2){draw();return say('The water goes in first, and the tea bag after it.','Peninei Halacha, Shabbat 10:8',1)}st.bag=2;A.good(2);draw();return say('A tea bag may go into a kli shlishi.','Peninei Halacha, Shabbat 10:8')}
+     if(sel==='tea'){if(!st.c2){draw();return say('Some put the bag in first, as Rabbi Melamed writes. My rabbi taught me to put the water in first.','Peninei Halacha, Shabbat 10:8')}st.bag=2;A.good(2);draw();return say('A tea bag may go into a kli shlishi.','Peninei Halacha, Shabbat 10:8')}
      if(sel==='cof'){if(!st.c2){st.dry=2;draw();return say('')}st.cof=2;A.good(2);draw();return say('Instant coffee was cooked when it was made. Either cup will do.','Peninei Halacha, Shabbat 10:8')}
      if(made()&&st.c2)return done(st.cof?'coffee':'tea');
      draw();return say(st.c2?'':'Its water comes from the first cup.')}

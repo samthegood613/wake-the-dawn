@@ -717,3 +717,7 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - A glass dish from the oven: "Keep a separate dish for Pesach".
 - Fruit for Tu Bishvat: "Take out naartjies and pomegranates. Look it up and more suggestions".
 - The twins' first Shabbat: "When the twins are born and we have Shabbat we bless them on Friday night and have help to push the pram the shul".
+- The tea bag: "Keep: after the water. That there are those who do like Rabbi Melamed but this is how my rabbi taught me".
+- Tefillin on Chol Hamoed, both customs in one shul: "Add a line about it. Rabbi Moshe feinstein says it's fine to have mixed in a shul". They come off "Before Hallel".
+- A friend who converts: "My thinking was that you go with them so that people learn a little more about the Beth Din process". Who checks it: "Show the Beth Din first". So nothing of it goes into the game until the Beth Din has read it.
+- The rehearsal: "I think it's nice that they can have some sort of rehearsal. We'd make a bank of questions of practical stuff around kashrut, Shabbat, Tefillah Brachot and more, it won't be claimed to be the Beth Din test and the dyaanim would be pleasant and friendly and explain that every test is different. I think it's actually nice to have josh or Leah be discovered to be converting, that they're well accepted". Leah, because Josh is counted in a zimun.

@@ -50,8 +50,8 @@ const shulFloor=k=>`<image href="${IMG['fl_'+k]}" y="1533" width="1024" height="
 let SHABC='';/* pl, te or co for her, bl for his blue shirt */
 const shabMe=()=>S.who==='w'?(isMarried('w')?'w_shabs_':'w_shab_')+(SHABC||'pl'):'m_shab'+(SHABC==='bl'?'_bl':'');
 /* the standing shul. f: how many of the seats are taken. t: how many of the men wear a tallit. tef: how many wear tefillin. hm is a middle day of Sukkot: half
-   the men have tefillin on and half don't, by each one's custom (Peninei Halacha, Moadim 10:2; Sam, 1 January), and S.cmt is whether I do */
-const LVC={wd:{f:1,t:1,tef:1,rows:1},sh:{f:.6,t:.5},yt:{f:.9,t:.75},hh:{f:1,t:.9},hm:{f:.6,t:.6,tef:.5}},
+   the men have tefillin on and half don't, by each one's custom (Peninei Halacha, Moadim 10:2; Sam, 1 January), and S.cmt is whether I do. hl is the same shul from Hallel on, when the tefillin are off (Sam, 1 January) */
+const LVC={wd:{f:1,t:1,tef:1,rows:1},sh:{f:.6,t:.5},yt:{f:.9,t:.75},hh:{f:1,t:.9},hm:{f:.6,t:.6,tef:.5},hl:{f:.6,t:.6}},
  /* an even scatter between 0 and 1 */
  scat=n=>n*.618034%1,
  MLOOK=LOOKS.m.reduce((a,q,i)=>(a[q[0]%2].push(i),a),[[],[]]),

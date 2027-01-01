@@ -31,6 +31,7 @@ def run(b,who,W,H):
     till('first day of Chol');no('shelf','one on the table');sh('book');T('book');pages(2,'page')
     if who=='m':till('middle days');v('ok');till('Both are right');sh('tefillin');T('tef')
     till('standing for the Amidah');sh('amidah');v('ok');till('three days');no('rc','Rosh Chodesh');no('pes','Pesach');sh('siddur');T('suk');say()
+    till('take them off');sh('tefillin_off');v('ok')
     if who=='m':till('lulav and etrog again');sh('lulav');T('lulav');say()
     till('whole of Hallel');sh('hallel');v('ok')
     till('Lunch is');sh('sukkah');T('tab')
