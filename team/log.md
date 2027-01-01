@@ -1847,3 +1847,6 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 
 **Next:** Sam's answers from his page, Chol HaMoed with Yizkor and the longer Chanukah show, and the approved pictures of people.
 
+
+**1 January 2027 · Painter to Editor · Separate the sukkah materials and decorations**
+Queue 4f. Three rows of four objects on green. Palm branches and bamboo are separate so each can be placed independently.
