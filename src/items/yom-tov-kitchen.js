@@ -239,7 +239,7 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
   else await step_(bub('Only chag sameach!',1)+bub('Chag sameach!'),[['ok','Put the phone away']])};
 
  await next(930,()=>kitchen(counter));if(gone())return;
- {let c='Wednesday afternoon. Shavuot is Thursday and Friday, and Shabbat comes straight after.',s='On Yom Tov I may cook for that day. What do I get ready before it begins?',warned=0;const DO={eruv,flame:fire,phone:rabbi};
+ {let c='Wednesday afternoon. This year Shavuot is Thursday and Friday, and Shabbat comes straight after.',s='On Yom Tov I may cook for that day. What do I get ready before it begins?',warned=0;const DO={eruv,flame:fire,phone:rabbi};
   for(;;){wed();q=await pickOne(c,s,[]);if(gone())return;s='';
    if(q==='light'){if(!(o.d_eruv&&o.d_flame)&&!warned){warned=1;A.tick();c='Is there anything else I want ready before Yom Tov?';s='Once I light the candles it begins, and some things can’t be done.';continue}break}
    if(!DO[q])continue;if(o['d_'+q]){c='That’s done.';continue}A.tick();const k=q;await DO[k]();if(gone())return;if(k!=='phone')o['d_'+k]=1;c=o.d_eruv&&o.d_flame?'Now my candles.':'What else?'}}

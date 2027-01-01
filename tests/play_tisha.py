@@ -62,7 +62,7 @@ def run(b,who,W,H):
     till('add Nachem');sh('nachem');tap('shom');has('Aneinu','the wrong bracha');tap('yer')
     till('I’m thirsty');sh('dusk');tap('water');has('three stars','too soon')
     for i in range(3):tap('win');pg.wait_for_timeout(250)
-    has('The fast is over','stars');sh('stars');tap('chick');has('no meat','chicken after');tap('wine');has('drink no wine','wine after');tap('water');K.snack([('water','Shehakol')],[],'water');K.snack([('apple','etz')],['Nefashot'],'apple')
+    has('The fast is over','stars');sh('stars');tap('chick');has('no meat','chicken after');tap('wine');has('drink no wine','wine after');tap('water');K.snack([('water','Shehakol')],[],'water');K.snack([('apple','etz')],['Nefashot'],'apple');tap('pair');sh('shoes_on')
     if who=='m':till('write to them');sh('phone');tap('send')
     pg.wait_for_selector('#panel [data-b]');sh('end');t=pan()
     ok('bread and a hard-boiled egg' in t,'meal: '+t);ok(('canvas' if who=='m' else 'rubber') in t,'shoes: '+t);ok(('wrote to someone' if who=='m' else 'still thinking') in t,'kind: '+t)

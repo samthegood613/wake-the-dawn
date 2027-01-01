@@ -175,10 +175,10 @@ function omer(a){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who=
   easel(...META.bonf,310,scene()+left6(3));Z=[310,1180,640];shulFit();
   o.met=q==='josh';if(!o.met){if(o.josh==='ask')$('#shul svg').insertAdjacentHTML('beforeend',TP('dad',320,990,145,430,'Josh’s father'));q=await under({cross:'Josh looks at me once. He doesn’t say anything.',ask:'Josh’s father has come too.',fine:'The boxes are still in my hall.'}[o.josh],'',[['ok','Stay until the fire is low',o.josh!=='ask']]);if(gone())return;if(q!=='dad')return;o.met=true}
   if(o.josh==='ask'){await under('Josh: “This is my father. He came home on Sunday.”','“You were the only one who asked.”',[['ok','“Shalom aleichem”',1]]);return}
-  if(o.josh==='cross'){q=await under('We both look at the fire. “Hi,” says Josh.','',[['sorry','“I was sharp with you. I’m sorry.”'],['nice','“Good fire.”']]);if(gone())return;o.made=q==='sorry';
-   await under(q==='sorry'?'Josh: “My father was in hospital. I didn’t know how to say it.”':'“Yes,” he says. After a while he goes to find his coat.','',[['ok',q==='sorry'?'Stay with him':'Go home',1]]);return}
+  if(o.josh==='cross'){q=await under('We both look at the fire. “Hi,” says Josh.','',[['sorry','“I was sharp with you. I’m sorry.”'],['nice','“It’s good to see you.”']]);if(gone())return;o.made=q==='sorry';
+   await under(q==='sorry'?'Josh: “My father was in hospital. I didn’t know how to say it.”':'Josh: “You too. I’ll come on Sunday for those boxes.”','',[['ok',q==='sorry'?'Stay with him':'Go home',1]]);return}
   q=await under('Josh: “You said it was no problem. Was it?”','',[['true','“It was, a bit.”'],['no','“No, really.”']]);if(gone())return;o.made=q==='true';
-  await under(q==='true'?'Josh: “Thank you for telling me. My father was in hospital. I’ll come on Sunday, with the bakkie.”':'“Good,” he says, and looks away. The boxes are still in my hall.','',[['ok','Go on',1]])};
+  await under(q==='true'?'Josh: “Thank you for telling me. My father was in hospital. I’ll come on Sunday, with the bakkie.”':'Josh: “Then I’ll come on Sunday for those boxes.”','',[['ok','Go on',1]])};
 
  a=await pickUp('omer','I was in the middle of the Omer.',a,5);if(gone())return;
  /* the first night. It's still Yom Tov, so no phone */
