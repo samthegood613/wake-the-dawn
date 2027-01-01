@@ -19,6 +19,7 @@ A third-person, tap-to-play game about ordinary Jewish life in Cape Town. Sam Th
 - A mistake gets a reason and another try. The reason's box has a red outline and a small cross (`A.no()` marks the next caption; elsewhere use the class `no`); a right answer never does.
 - Read `team/voice.md` before writing any line. Say what I do. Never say what anyone feels.
 - If the text says I do something, I am shown doing it, and the picture changes: the light goes off, the tissues are out, the table is laid.
+- Do, don't show; show, don't tell. Before building or changing a scene read `team/play-not-read.md`. At least half of a chapter's taps are on things, and no question about things is asked with text buttons. `python3 tests/count_play.py play_elul m,390,780` counts them.
 - I choose by tapping the thing, not a text button: the cup, the candle, the person, the house on the map. A text button is for words I say.
 - Nothing is asked of me that I haven't been taught. What I need to know comes earlier, from a person or a book, and then I do it.
 - Things are called what people call them: Hamavdil, bentshing, Retzei.
