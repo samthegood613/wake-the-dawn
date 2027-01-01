@@ -53,7 +53,7 @@ def run(b,who,W,H,x):
         if good=='kettle':pg.wait_for_timeout(200);sh(k+'_pour',0)
         if after:till(after);sh(k+'_done');go(after)
     thing('hob','kettle','need fire','fire','quarter of an hour');thing('oven','kettle','not water','fire','half an hour');thing('sink','cloth','boiling water','kettle','pour over the bottom')
-    thing('plate','big','can’t be kashered','cup','stays in the cupboard');thing('glass','kettle','cold drinks','soap','Washed well')
+    thing('plate','big','if we can help it','cup','stays in the cupboard');thing('glass','kettle','cold drinks','soap','Washed well')
     thing('pan','kettle','Pouring is weaker','big');till('goes right under');sh('pot');tap('pan');pg.wait_for_timeout(300);sh('under',0);till('rinse it');sh('rinse');go('rinse it')
     thing('counter','fire','boiling water, or a cover','cloth' if who=='w' else 'kettle','cover stays' if who=='w' else 'starting beside');till('kitchen is ready');sh('ready');go('kitchen is ready')
     # supper

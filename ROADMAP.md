@@ -95,4 +95,5 @@ Parked: matching the light to real times. Later places: Beit Midrash, butcher, J
 | Done | The night-before alarm for Esther and Tammuz; the kashrut checklist with my Rabbi; the music player in the Three Weeks; the morning after the wedding; the time calculator | Editor and helpers |
 | Now | The mikveh; supper at Kim's; the work meeting; finished-chapter ticks; the mitzvah categories on one table; a home chapter for each message; looking round the shul; Erev Shabbat shown being done | Helpers |
 | Next | The chapter page in ten units; the UOS mark in the supermarket; shopping into Friday; lashon hara as a learning slot; the sweep against `team/voice.md` | Sam's yes is in `team/decisions.md` |
-| Next | Tefillat HaDerech on the honeymoon drive; zimun on Shabbat; shaatnez when Daniel buys his suit; Chol HaMoed; Yizkor; the Chanukah show; the twins and the family car | Sam's yes is in `team/decisions.md` |
+| 1 January | Shaatnez when Daniel buys his suit, and the honeymoon with Tefillat HaDerech and the cottage kitchen | Done, in `next`. The pictures are drawn until Painter reaches them |
+| Next | Zimun on Shabbat; Chol HaMoed; Yizkor; the Chanukah show; the twins and the family car | Sam's yes is in `team/decisions.md` |
