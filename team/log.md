@@ -1901,3 +1901,7 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 ## 1 January, 10:47 SA time · Editor · The audit: play it, don't read it
 Done: `team/play-not-read.md`, Sam's priority. Every chapter counted, with what each one becomes. `src/items/by-hand.js`: one way of picking things up and putting them down, for every chapter. First scene built with it: supper in the Nine Days, out of the fridge and onto the table. `play_threeweeks.py` prints `ERRORS []` for both. Sam's eight answers on Painter's pictures are in `decisions.md` and the queue.
 Next: the chapters, worst first, one owner each.
+
+## 1 January, 10:53 SA time · Editor · Ten choices that are now taps
+Done: the two challot, the Havdalah candles, the spice boxes, the two shops, the light switch and the cup are tapped and no longer picked from a list. The glasses and the sukkah's apple are drawn again. A candle bought while wandering no longer crosses it off the story's list. Tests: wander, Shabbat, Friday, Yom Tov, lost property, Sukkot, my own shopping and the chagim print `ERRORS []`.
+Being built: the Three Weeks and Elul; the new month and the Omer; Friday and the night of Shavuot; Yom Tov and the seder; the friend who converts; the twins' first Shabbat; the sheva brachot hall.

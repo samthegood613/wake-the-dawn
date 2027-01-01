@@ -736,3 +736,4 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - The Torah dancers: "Not everyone has a Sefer Torah. We have 3 and some people have and others don't. Put in as many men as are usually in shul for Yom Tov". The women: "Women are also dancing and joyous just without Torahs".
 - Kol hane'arim: "Boys and girls… Add Tzitzit on the Tallis. Make many of the kids more funky and casual".
 - Eichah in shul at night: "Not everyone has their own light, shul lights are dim. Some are sitting on kids chairs or pillows".
+- "Keep going over Shabbat, don't wait for me… send me a notification anytime the things waiting on me goes above 10." (Editor: counted every hour from his private page. None is sent on Shabbat or Yom Tov; it waits until after.)
