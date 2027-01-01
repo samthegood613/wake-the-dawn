@@ -1847,3 +1847,6 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 
 **Next:** Sam's answers from his page, Chol HaMoed with Yizkor and the longer Chanukah show, and the approved pictures of people.
 
+
+**1 January 2027 · Painter to Editor · Walk around the bimah with lulav and etrog**
+Queue 5b. Four walkers in white shirts with side views above and corresponding rear views below. In the rear views the etrog sits lower so it remains visible.
