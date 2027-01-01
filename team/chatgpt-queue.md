@@ -253,3 +253,12 @@ The pictures in the game now are the approved painting with its straps painted o
 - d. **Daniel standing with his tefillin on,** front, sleeve rolled, no Torah in his arms, no tallit. Green. For the moment he takes them off.
 - e. **A small book with pictures, closed.** Maroon cover, a drawing of a tefillin box on it and no writing.
 
+### 16. Friday and the night of Shavuot
+Both are drawn by hand now, so these change how the chapters look the most. No writing anywhere.
+- a. **The side wall of the shul at night,** 1536 by 1024, lit: a doorway with three steps up to a hall, a long table with a white cloth, a wooden outside door. The same wood and light as `shul-shavuot-night`.
+- b. **The front steps of the shul at night and at dawn,** 1024 by 1536 each: the open door on the left with warm light in it, Table Mountain and the houses on the right.
+- c. **Ruth's field,** 1024 by 1536: a harvested barley field in the late afternoon, low hills, one tree. Clear ground in the middle. Nobody there. And on green: a wooden cart, empty and loaded; a clump of standing barley; a tied sheaf; a few fallen ears; a wide basket, empty, half full and full.
+- d. **On green:** two blank stone tablets with rounded tops, side by side; a small Torah scroll; Mount Sinai in cloud; a tent; a stone gate with a tower; a ram's horn; a pillared hall.
+- e. **On green, for Friday:** an electric hot plate with a pot on it; an urn; a shirt on a hanger in white, in light blue and a grey jersey; the top of a trouser pocket, closed, and turned inside out; a belt open with a clip at each end, and the same belt closed with a house key as its buckle.
+- f. **The inside doors of the shul, shut,** from the middle of the aisle, 1024 by 1536, at night. Square-headed, no arch.
+

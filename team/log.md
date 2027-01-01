@@ -1939,3 +1939,10 @@ Later: the first time, somebody in shul stands beside Daniel and shows him, as w
 ## 1 January, 12:27 SA time · Editor · Photographs for the Rabbi's new design
 Done: seven of Sam's photographs are in `team/rabbi/`, cleaned, with a line in the brief on what each is for. Painter now has the front, the sides, the back and full length. Nothing else is needed from Sam before stage 1.
 Next: Painter paints stages 1 and 2 first, and then the queue.
+
+## 1 January, 12:55 SA time · Editor · Friday and the night of Shavuot by hand
+Done: Friday is now 79% taps on things (it was 14%). I walk through my home and do what's on the list, then light, go to shul, and lay, pour, wash and fetch supper myself. Rachel covers her eyes at the candles and asks for what she wants, in her own words if she likes; they stay on the phone. Shavuot is 70% (it was 9%): the chain from Sinai, Ruth's field with its corner and fallen ears, the tablets, tea, and dawn. What was cut is in `team/archive/`.
+From Peninei Halacha: an electric hot plate (Shabbat 10:16), and hearing the brachot on Torah from someone who slept (Prayer 10:7).
+For Sam: may Rachel ask for weekday things, such as work, once she has lit?
+For Painter: section 16 of the queue.
+Not done: Daniel's own request at the candles is still chosen from text buttons.
