@@ -47,8 +47,9 @@ async function kelimDip(o,gone,next){let at=0;const zj=y=>tallAt('mikveh',o.cm,4
 
 /* ----- something new, and its bracha. One page, and then I say it ----- */
 SAY.shehnew={...(SAY.shehtal||{}),en:'For something new'};
-async function newBracha(us,gone){SAY.hatnew={...SAY.hatov8,en:'For something new that we share'};A.page();
- await pages7('#7c6bb0',[{b:'Peninei Halacha, Berakhot 17:3 and 17:4',h:'Something new',t:us?'<p>On something new that we’re glad of, there’s a bracha.</p><p><b>Furniture that we share:</b> Hatov Vehametiv. It’s good to me, and to somebody else as well.</p><p>One of us says it, and the other answers Amen.</p>':'<p>On something new that I’m glad of, and that most people would be glad of, I say <b>Shehecheyanu</b>.</p><p>I can say it as soon as it’s mine and ready to use. Many people wait until they first wear it or use it.</p>'}],'Say it');if(gone())return;cap('');await sayIt(us?'hatnew':'shehnew')}
+/* the page once for each bracha, and after that the bracha by itself */
+async function newBracha(us,gone){SAY.hatnew={...SAY.hatov8,en:'For something new that we share'};const k='newbr_'+S.who+(us?2:1);if(LS.get(k,0)){cap('');return sayIt(us?'hatnew':'shehnew')}LS.set(k,1);A.page();
+ await pages7('#7c6bb0',[{b:'Peninei Halacha, Berakhot 17:3 and 17:4',h:'Something new',t:us?'<p>On something new that we’re glad of, there’s a bracha.</p><p><b>What we share:</b> Hatov Vehametiv. It’s good to me, and to somebody else as well.</p><p>One of us says it, and the other answers Amen.</p>':'<p>On something new that I’m glad of, and that most people would be glad of, I say <b>Shehecheyanu</b>.</p><p>I can say it as soon as it’s mine and ready to use. Many people wait until they first wear it or use it.</p>'}],'Say it');if(gone())return;cap('');await sayIt(us?'hatnew':'shehnew')}
 
 /* ----- each of them arrives, and I do it once. c: buy() puts it on the record, and the rest is from payday() ----- */
 const ARRIVES={
@@ -110,6 +111,7 @@ async bbq({buy,gone,next,me9,us,pal,W,K}){let st=0,q;const FL=`<image href="${IM
  /* Sunday */
  S.t=720;await next();if(gone())return;const on={},tn={},FOOD={burg:{n:'The burgers',at:[170,930]},chick:{n:'The chicken',at:[380,930]},corn:{n:'The mealies',at:[600,930]},chee:{n:'The cheese',at:[775,930]}},SPOT={burg:[330,300],chick:[560,330],corn:[440,510]};
  const fd=(k,x,y,d)=>`<g transform="translate(${x} ${y})">${k==='burg'?[[-38,-20],[40,-14],[0,34]].map(([a,b])=>`<ellipse cx="${a}" cy="${b}" rx="38" ry="30" fill="${d?'#6b3a20':'#c8746a'}" ${INK7s}/>${d?`<path d="M${a-22} ${b-8}h44M${a-22} ${b+8}h44" stroke="#3a1c0c" stroke-width="5"/>`:''}`).join(''):k==='chick'?[-26,22].map(b=>`<path d="M-70 ${b}Q-62 ${b-28} -20 ${b-22}T44 ${b-10}L74 ${b-16}Q86 ${b} 74 ${b+10}L44 ${b+6}Q-10 ${b+30} -50 ${b+20}T-70 ${b}Z" fill="${d?'#b5702c':'#f0c3a8'}" ${INK7s}/>${d?`<path d="M-40 ${b-12}l14 24M-12 ${b-14}l14 24M14 ${b-12}l10 18" stroke="#6a3a12" stroke-width="5"/>`:''}`).join(''):k==='corn'?[-22,24].map(b=>`<rect x="-76" y="${b-19}" width="152" height="38" rx="19" fill="${d?'#d99a2e':'#f3d357'}" ${INK7s}/><path d="M-58 ${b-6}H58M-58 ${b+6}H58" stroke="${d?'#7a4a12':'#c9a42c'}" stroke-width="3" stroke-dasharray="8 6"/>`).join(''):`<g data-near="1">${pic('p_chee',-74,-53,148,106)}</g>`}</g>`;
+ await newBracha(us,gone);if(gone())return;
  const fire=`<rect x="-3000" y="-3000" width="7000" height="7000" fill="#b98f6c"/>${grainPd('#7a5230',1060)}<circle cx="450" cy="400" r="356" fill="#33363f" ${INK7}/><circle cx="450" cy="400" r="326" fill="#3a2320"/>${[...Array(22)].map((_,i)=>{const a=i*2.4,r=40+i*12;return`<circle cx="${450+Math.cos(a)*r}" cy="${400+Math.sin(a)*r}" r="42" fill="${i%3?'#b5482a':'#e8813a'}" opacity=".85"/>`}).join('')}<g transform="translate(450 738) scale(6.760)">${gridPd}</g>`;
  const sizz=()=>{for(let i=0;i<4;i++)A.noise(3200,.35,.05,i*.28,1)};
  await byHand({W:900,H:1100,bg:'#b98f6c',box:[20,20,860,1020],say:'It’s Sunday, and the coals are hot. Friends are coming for lunch.',sub:'This braai is for meat. What goes on it?',back:()=>fire+`<path d="M40 830H865V1030H40Z" fill="#e9dcc2" ${INK7s}/>`,
@@ -121,7 +123,7 @@ async bbq({buy,gone,next,me9,us,pal,W,K}){let st=0,q;const FL=`<image href="${IM
  await byHand({W:1200,H:800,bg:'#c9a98a',box:deepBox([220,210,us?870:740,590],1000),say:'Lunch is ready. I bring the plates round.',back:()=>bal(G.map(g=>who(g[0],g[2])+(got[g[1]]?plate(g[2],545,.9):'')).join('')+who(mine,470)+Q(610,742,2)+TABLE),
   things:()=>left().length?[{k:'plate',x:675,y:545,w:130,h:100,name:'A plate',art:plate(740,598,.9)}]:[],places:()=>Object.fromEntries(left().map(g=>[g[1],[g[2]-75,230,150,510,g[1]]])),
   drop:(k,p,ui)=>{got[p]=1;A.clink();if(!left().length){ui.busy=1;ui.say('And one for me.');ui.wait(1400).then(()=>ui.done())}else ui.say(`${p}: “Thank you!”`);return true}});if(gone())return;
- await sayIt('shehakol');if(gone())return;A.bite&&A.bite();
+ await sayIt('haadamah');if(gone())return;cap('The mealie first, and then the meat.');await pause(1500);if(gone())return;await sayIt('shehakol');if(gone())return;A.bite&&A.bite();
  easel(1200,800,620,bal(G.map(g=>who(g[0],g[2])+plate(g[2],545,.9)).join('')+who(mine,470)+plate(470,545,.9)+Q(610,742,0)+TABLE));Z=[us?660:610,500,us?1080:980];shulFit();
  await okay('Ezra: “Next Sunday I’ll bring the meat.”','',us?'“We’d love that”':'“I’d love that”')},
 

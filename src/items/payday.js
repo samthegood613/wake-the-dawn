@@ -345,7 +345,9 @@ const pay=paysFor(N),GIV=['food','school','eruv'],ENV=[...GIV,'later',...(K==='p
     if(own)await own({buy,gone,next,me9,me,room,street,us,pal,palAt,W,K,i1,I});else if(q==='coffee')await machineComes(buy,gone,next,me9,K);else if(q==='car'){S.t=620;await street({box:deepBox([150,390,700,460],898),say:'It’s delivered in the morning.',back:()=>whoAt('street',S.who+'_stand',265,842)+(us?whoAt('street',(W?'m':'w')+'_stand',195,842):''),things:()=>[{k:'car',x:345,y:640,w:430,h:210,name:'The new car',art:thingAt('street',`car_${S.who}_s_new`,560,853),tap:ui=>{A.tone(440,.18,.07,0,'square');A.tone(554,.18,.07,0,'square');ui.busy=1;ui.say('The hooter works.');ui.wait(1400).then(()=>ui.done())}}]})}
     else if(q==='phone')await table({say:'I switch it on.',things:()=>[{k:'phone',x:225,y:240,w:450,h:350,name:'My new phone',art:prop7('phone',450,570,450),tap:ui=>{A.tone(1175,.16,.07);A.tone(1568,.2,.06,.12);ui.busy=1;ui.say('My messages are on it already.');ui.wait(1400).then(()=>ui.done())}}]});
     else await byHand({W:1200,H:800,bg:'#b99874',box:deepBox([400,250,400,510],800),say:'It has a hook of its own.',back:()=>room(me(690)),things:()=>[{k:'guit',x:480,y:285,w:90,h:170,name:'The guitar',tap:ui=>{[196,247,294,392].forEach((f,i)=>A.tone(f,.9,.06,i*.09,'triangle'));ui.busy=1;ui.say('It needs tuning.');ui.wait(1700).then(()=>ui.done())}}]});
-    if(gone())return}}}
+    if(gone())return;
+    /* something new has its bracha: my own phone or guitar, and what belongs to both of us. What comes from payday-things.js says it there */
+    if(!own){await newBracha(us&&q!=='phone'&&q!=='guit',gone);if(gone())return}}}}
 
  if(T>1)typeof badge==='function'&&badge('more');
  await next();if(gone())return;S.paid=N;

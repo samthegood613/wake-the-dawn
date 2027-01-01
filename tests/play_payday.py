@@ -17,6 +17,12 @@ def run(p,who,W,H,way):
     def row(k):
         pg.evaluate("k=>{for(const t of document.querySelectorAll('[data-tb]')){t.click();if(document.querySelector('[data-c1='+k+']'))return}}",k);pg.locator(f'[data-c1={k}]').scroll_into_view_if_needed();pg.click(f'[data-c1={k}]')
     def end(*t):
+        # a new thing has its bracha first, and the first time a page about it
+        for i in range(90):
+            if pg.query_selector('#panel [data-ch]'):break
+            if pg.query_selector('#panel .pg7,#panel [lang=he],#panel .he') and '17:3' in pg.inner_text('#panel') or 'Shehecheyanu' in pg.inner_text('#panel') or 'Hatov' in pg.inner_text('#panel'):
+                sh('new_bracha');js("()=>{const b=[...document.querySelectorAll('#panel button')].filter(b=>b.offsetHeight);b.length&&b[b.length-1].click()}")
+            pg.wait_for_timeout(400)
         pg.wait_for_selector('#panel [data-ch],#panel [data-b]',timeout=30000);pg.wait_for_timeout(500);x=pg.inner_text('#panel');sh('end');[ok(a in x,f'{a} is not in the review: {x}') for a in t];return x
     def back():pg.goto('about:blank');pg.goto('file://'+os.path.abspath('index.html')+'#parts');pg.wait_for_selector('[data-yr]');pg.click('[data-yr]');pg.click(f'[data-pw={who}]')
     op=lambda:pg.wait_for_selector('#shul .tp[data-g=p1]',state='attached',timeout=30000)
@@ -105,21 +111,26 @@ def run(p,who,W,H,way):
             P.tap(a);pg.wait_for_timeout(200)
             if pg.query_selector(f'#shul .tp[data-g="{b}"]'):P.tap(b)
         def page():pg.wait_for_selector('#panel .pg7,#panel [data-nx]',state='attached',timeout=30000);pg.wait_for_timeout(700);sh('page');pg.evaluate("()=>{const b=[...document.querySelectorAll('#panel button')].filter(b=>b.offsetHeight);b[b.length-1].click()}");pg.wait_for_timeout(500)
-        def bike():P.cap('has come');pg.wait_for_timeout(600);sh('bike');P.tap('bike');page();says();P.cap('get on');P.tap('bike');pg.wait_for_timeout(600);sh('riding');end('I ride a new bicycle')
-        def coat():P.cap('hangs by the door');pg.wait_for_timeout(600);sh('coat');one('coat','me');pg.wait_for_timeout(500);sh('coat_on');page();says();P.cap('to work');pg.wait_for_timeout(600);sh('coat_street');P.tap('car');end('I have a new coat')
+        def fresh():
+            # the bracha on something new: a page about it the first time, and then the bracha
+            pg.wait_for_selector('#panel .pg7,#panel [data-nx],#panel [lang=he],#panel .he',state='attached',timeout=30000);pg.wait_for_timeout(500)
+            if '17:3' in pg.inner_text('#panel'):page()
+            says()
+        def bike():P.cap('has come');pg.wait_for_timeout(600);sh('bike');P.tap('bike');fresh();P.cap('get on');P.tap('bike');pg.wait_for_timeout(600);sh('riding');end('I ride a new bicycle')
+        def coat():P.cap('hangs by the door');pg.wait_for_timeout(600);sh('coat');one('coat','me');pg.wait_for_timeout(500);sh('coat_on');fresh();P.cap('to work');pg.wait_for_timeout(600);sh('coat_street');P.tap('car');end('I have a new coat')
         def chair():
             P.cap('has come');pg.wait_for_timeout(600);sh('chair');one('chair','corner');page();P.cap('The label says');pg.wait_for_timeout(500);sh('chair_near');P.tap('back');P.cap('nailed tight');sh('nailed');P.tap('cush')
             P.cap('from the cushion');pg.wait_for_timeout(500);sh('lens');P.tap('linen');P.cap('joints');P.tap('wool');P.cap('from the cord');pg.wait_for_timeout(400);sh('lens_two');P.tap('linen');P.cap('stitches');pg.wait_for_timeout(400);sh('cord');one('cord','tray');pg.wait_for_timeout(500);sh('cord_off')
-            P.cap('goes back');pg.wait_for_timeout(600);sh('cushion');one('cush','seat');page();says();P.cap('a book to read');pg.wait_for_timeout(600);sh('chair_done');P.tap('seat');P.cap('until supper');pg.wait_for_timeout(500);sh('reading');P.say('Go on');end('There’s an armchair')
+            P.cap('goes back');pg.wait_for_timeout(600);sh('cushion');one('cush','seat');fresh();P.cap('a book to read');pg.wait_for_timeout(600);sh('chair_done');P.tap('seat');P.cap('until supper');pg.wait_for_timeout(500);sh('reading');P.say('Go on');end('There’s an armchair')
         def bbq():
             P.cap('has come');pg.wait_for_timeout(600);sh('balcony');P.tap('box');pg.wait_for_timeout(500);sh('stands');page();P.cap('three pieces');pg.wait_for_timeout(500);sh('pieces');one('lid','bag');P.cap('doesn’t touch');sh('lid');one('grid','bag');pg.wait_for_timeout(1700);says();P.cap('goes under');pg.wait_for_timeout(400);sh('grid_mikveh');P.tap('grid');P.cap('covering');sh('grid_under');P.tap('hands')
-            P.cap('It’s Sunday');pg.wait_for_timeout(600);sh('coals');one('chee','grid');P.cap('Meat and milk');sh('cheese')
+            fresh();P.cap('It’s Sunday');pg.wait_for_timeout(600);sh('coals');one('chee','grid');P.cap('Meat and milk');sh('cheese')
             for k in('burg','chick','corn'):one(k,'grid')
             pg.wait_for_timeout(300);sh('on_grid')
             for k in('burg','chick','corn'):P.tap(k)
             sh('turned');P.cap('Lunch is ready');pg.wait_for_timeout(600);sh('lunch')
             for g in('Ezra','Noa',*(['Daniel'] if yr in('pay2','pay3') else [])):one('plate',g)
-            pg.wait_for_timeout(1400);says();P.cap('Next Sunday');pg.wait_for_timeout(500);sh('lunch_done');P.say('love that');end('There’s a barbecue')
+            pg.wait_for_timeout(1400);says();pg.wait_for_function("document.querySelector('#panel').innerText.includes('Shehakol')",timeout=30000);says();P.cap('Next Sunday');pg.wait_for_timeout(500);sh('lunch_done');P.say('love that');end('There’s a braai')
         def away():
             P.cap('A room by the sea');pg.wait_for_timeout(500);sh('pack');one('raw','bag');P.cap('cooked');sh('raw')
             for k in('loaf','chee','app','nat'):one(k,'bag')
