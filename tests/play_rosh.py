@@ -44,7 +44,7 @@ def run(b,who,W,H,far=0):
     till('eating with me');sh('friends');v('ok')
     T.tap('wine','laid');ok('candles come first' in cap(),'wine before candles: '+cap());T.tap('cand');t=T.say('candles');ok('ner shel Yom Tov' in t,'candles: '+t)
     pg.wait_for_function("document.querySelector('#cap').innerText.includes('Kiddush comes before')",timeout=40000)
-    t=T.kiddush('kiddush');ok('Yom haZikaron' in t and 'melech al kol ha’aretz' in t,'Kiddush of the day: '+t);ok('shehecheyanu' in t and t.find('Zikaron')<t.find('shehecheyanu'),'Shehecheyanu in Kiddush')
+    t=T.kiddush('kiddush',by='Ezra' if who=='w' else None);ok('Yom haZikaron' in t and 'melech al kol ha’aretz' in t,'Kiddush of the day: '+t);ok('shehecheyanu' in t and t.find('Zikaron')<t.find('shehecheyanu'),'Shehecheyanu in Kiddush')
     T.tap('honey','after');ok('wash' in cap().lower(),'honey before washing: '+cap());T.tap('cup');T.wash('wash')
     T.tap('bread','cover');T.say();ok('Hamotzi' in T.said[-1],T.said[-1]);T.tap('bread');ok('honey' in cap(),'bread without honey: '+cap());T.tap('honey','dip')
     T.tap('bread','dipped')

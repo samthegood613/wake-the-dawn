@@ -1,5 +1,4 @@
 import sys,os
-from yizkor_steps import yizkor
 from taps import make
 from seder_steps import seder
 from playwright.sync_api import sync_playwright
@@ -74,7 +73,7 @@ def run(b,who,w,h):# the puppet show has its own test, play_television.py
     else:v('no')
     v('ok');say('chamira');pg.wait_for_timeout(1500);sh('morning');v('l');pg.wait_for_timeout(200);ok('too late' in cap(),'late: '+cap());v('n');v('ok');pg.wait_for_timeout(1050);pg.screenshot(path=f'{t}_burning.png');pg.wait_for_selector('[data-v=ok]');pg.wait_for_timeout(700);sh('fire');v('ok');say();pg.wait_for_selector('#panel [data-b]');ok('8 pieces' in pan(),'end: '+pan());sh('ready');ok(('poured' if who=='w' else 'sold') in pan(),'whisky: '+pan());pg.click('#panel [data-b]');pg.wait_for_timeout(400)
     # ---- the seder, with the hands: seder_steps.py, which play_seder.py also uses
-    again('seder');learn();seder(pg,er,sh,who);yizkor(pg,sh,er,'last day of Pesach');pg.wait_for_selector('#panel [data-b]');sh('seder_end');pg.click('#panel [data-b]');pg.wait_for_timeout(400)
+    again('seder');pg.click('[data-tbl=seder]');learn();seder(pg,er,sh,who);pg.wait_for_selector('#panel [data-b]');sh('seder_end');pg.click('#panel [data-b]');pg.wait_for_timeout(400)
     # the Omer has its own test, play_omer.py
     ok(pg.evaluate("localStorage.getItem('dawn_save5')")==old,'the morning save changed')
     c.close();return er

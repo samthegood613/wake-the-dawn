@@ -105,6 +105,12 @@ def run(b,who,W,H,mode=''):
     till('We stand for the Amidah');ok(pg.query_selector('#shul [data-stand=sh]') is not None and pg.query_selector('#shul .po-sit') is None,'the shul sits for the Amidah');sh('shul');v('ok')
     till('seven brachot');sh('amidah');drag('req','p1');ok('ask tomorrow' in cap(),'requests: '+cap());red('requests');drag('shab','p0');ok('in the middle' in cap(),'first: '+cap());sh('amidah_why');drag('shab','p1');drag('first','p0');drag('last','p2');ok('wait for tomorrow' in cap(),'done: '+cap());sh('amidah_done')
     till('sit for the Torah');ok(pg.query_selector('#shul [data-lv=sh]') is not None,'the shul stands for the reading');sh('reading');v('ok')
+    till('short drasha');sh('drasha');v('y');v('ok');till('build it out of books')
+    for a in 'a l b r str side str top door bank fence'.split():
+        if pg.query_selector(f'#shul .tp[data-g="{a}"]'):T.tap(a)
+        if a=='side':ok('isn’t a doorway' in cap(),'the ribbon: '+cap());red('the ribbon')
+        if a=='top':sh('drasha_books')
+    T.tap('bread');T.tap('in') if pg.query_selector('#shul .tp[data-g=in]') else 0;till('That’s an eruv');v('ok')
     till('back in the ark');sh('musaf');T.tap('out');ok('Musaf' in cap(),'out: '+cap());red('out');T.tap('sid');till('Adon Olam');sh('adon_olam');T.tap('kids')
     # ---- the kiddush: the tables and the people
     pg.wait_for_selector('#shul .tp[data-g=rab]',state='attached');pg.wait_for_timeout(900);sz('hall');sh('hall');
@@ -148,9 +154,14 @@ def run(b,who,W,H,mode=''):
         till('easy pace');a=clk();sh('walk');T.tap('fast');ok('big strides' in cap(),'fast: '+cap());red('fast');T.tap('slow');T.tap('slow')
     if mode=='coffee':
         room('living');seek('door');till('on foot');T.tap('home');pg.wait_for_selector('#panel .pln');seek('door');till('on foot');sh('map');T.tap('pal');walk();pg.wait_for_selector('#shul .tp[data-g=pal]',state='attached');pg.wait_for_timeout(900);ok(clk()=='15:40','ten minutes: '+clk());sh('ezra');T.tap('pal');ok('Come in' in cap(),'Ezra: '+cap());sh('ezra_says');pg.close();return E
-    if who=='m':seek('nap');till('I slept until');sh('nap');v('ok')
+    if who=='m':
+        # the games are in play_games.py: here the cupboard opens, and I come home from it again
+        room('living');seek('games');v('no');pg.wait_for_selector('#shul .tp[data-g=beep]',state='attached');pg.wait_for_timeout(700);sh('games');pg.click('[data-hb]');till('open the games cupboard');room('bed')
+        seek('nap');till('I slept until');sh('nap');v('ok')
     else:
         room('living');seek('door');till('on foot');ok('no eruv' in cap(),'hands: '+cap());sh('map');T.tap('park');walk()
+        # the swings and the pond are in play_games.py: here I walk past them
+        for g in('rope','foot'):pg.wait_for_selector(f'#shul .tp[data-g={g}]',state='attached');pg.wait_for_timeout(900);pg.click('[data-hb]')
         pg.wait_for_selector('#shul .tp[data-g=pal]',state='attached');pg.wait_for_timeout(900);sh('park');T.tap('dog');ok('isn’t muktzeh' in cap(),'dog: '+cap());sh('stroked');T.tap('pal');ok('Noa' in cap(),'no friend in the park: '+cap());v('ok')
     if who=='m':pg.wait_for_selector('#shul .tp[data-g=sid]',state='attached');pg.wait_for_timeout(900);sh('mincha');T.tap('sid');v('ok')
     till('third of Shabbat');sh('third');T.tap('apple');ok('Bread is best' in cap(),'fruit: '+cap());red('fruit');T.tap('bread');ok('wash my hands' in cap(),'bread: '+cap());T.tap('natla');T.wash();T.tap('bread');nx();till('even after dark');sh('third_bentsh');v('ok');nx()

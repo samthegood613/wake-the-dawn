@@ -35,10 +35,18 @@ class Table:
             if h=='L' and c==2 and k:pg.wait_for_timeout(900);s.snap(k)
             pg.wait_for_function("c=>{const n=document.querySelectorAll('#panel circle[fill=\"#ffc75e\"]').length;return n>c||!document.querySelector('.mlh')}",arg=c);pg.wait_for_timeout(120)
         s.say();s.ok('Netilat' in s.said[-1],'after washing: '+s.said[-1]);pg.wait_for_selector('#panel [data-t]');pg.click('#panel [data-t]');pg.wait_for_timeout(1700)
-    def kiddush(s,k='',ask=None):
+    def kiddush(s,k='',ask=None,by=None):
         """wrong things first: the challot, then the empty cup. Gives back the words that were said"""
         s.tap('bread',k);s.ok('stay covered' in s.cap(),'challot before Kiddush: '+s.cap());s.tap('cup');s.ok('empty' in s.cap(),'an empty cup: '+s.cap());s.tap('wine')
         if ask:ask()
+        if by:  # somebody else says it, and I answer
+            s.tap('cup',k and k+'_full');t=''
+            for _ in range(16):
+                s.pg.wait_for_selector('#panel .btn');s.pg.wait_for_timeout(250);q=s.pg.inner_text('#panel');b=s.pg.query_selector('#panel .btn');last='Drink' in b.inner_text()
+                if not last:s.ok(by in q,'who says Kiddush: '+q[:60]);t+=q+'\n'
+                b.click();s.pg.wait_for_timeout(350)
+                if last:break
+            s.ok('hagafen' in t,'no bracha on the wine');return t
         s.tap('cup',k and k+'_full');t=s.say(k and k+'_words');s.ok('Kiddush' in s.said[-1],'Kiddush: '+s.said[-1]);s.ok('hagafen' in t,'no bracha on the wine');return t
     def meal(s,o,who,k='meal'):
         """plays meal(o) as it teaches (teach:1), and gives back the words of bentshing, or of the brachot afterwards"""

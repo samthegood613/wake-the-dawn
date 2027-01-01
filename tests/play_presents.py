@@ -34,7 +34,7 @@ def run(b,who,W,H):
     till('I put each thing down');sh('box1')
     put('plates','w','China',1);sh('box1_no');put('plates','d','China');put('board','n','Wood',1);put('board','d');put('knife','d','the blade is metal',1);put('knife','w');put('cup','w');sh('box1_done',0)
     till('The pot is from');sh('box2');put('pot','d','only a coating',1);put('pot','w');put('grater','w');put('cork','w','for the cork',1);put('cork','d');put('foil','w','throw them away',1);put('foil','d')
-    till('grandmother’s');sh('box3');put('kettle','w','without a bracha',1);put('kettle','d','This one can',1);put('kettle','n');put('cand','w','candles and not food',1);put('cand','d');put('bottle','w')
+    till('grandmother’s');sh('box3');put('kettle','w','without a bracha',1);put('kettle','n' if who=='m' else 'd','lenient');put('cand','w','candles and not food',1);put('cand','d');put('bottle','w')
     tap('tray');tap('w')
     till('live in Yerushalayim');sh('box4');put('israel','w','Jews made it',1);put('israel','d');put('jam','w','there’s no bracha',1);put('jam','n' if m else 'd','to be strict' if m else 'as it is');put('pan','w');tap('jar');tap('w');pg.wait_for_timeout(500);sh('sorted',0)
     till('the water has to be able');sh('labels');pg.click('#panel [data-hb]');pg.wait_for_timeout(200);ok('still a price' in cap() and red(),cap())
@@ -53,9 +53,9 @@ def run(b,who,W,H):
     tap('tray');till('One end is under');sh('tray');tap('item');till('all of it is under');sh('tray2');tap('hand');go('covered from end')
     tap('jar');till('wet my hands');sh('jar');tap('water');till('My hands are wet');sh('jar2');tap('lid');go('the jar and the lid')
     tap('pan');till('handle is dry');sh('pan');tap('item');till('All of it is under');tap('hand');go('Handle and all')
-    till('without a bracha');sh('kettle0');tap('kettle');till('goes right under');sh('kettle');tap('hand');go('until Sunday')
+    if m:till('without a bracha');sh('kettle0');tap('kettle');till('goes right under');sh('kettle');tap('hand');go('until Sunday')
     if m:tap('jam');till('let go of the jar');tap('hand');go('the last one')
-    till('Everything is home');sh('back');go('Everything is home');pg.wait_for_selector('#panel [data-b]');sh('end');t=pan();ok('one bracha' in t and ('jam jar went in' in t)==m and 'undefined' not in t,t)
+    till('Everything is home');sh('back');go('Everything is home');pg.wait_for_selector('#panel [data-b]');sh('end');t=pan();ok('one bracha' in t and ('kettle and the jam jar went in' in t)==m and ('candlesticks, the kettle' in t)==(not m) and 'undefined' not in t,t)
     pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);E=[]

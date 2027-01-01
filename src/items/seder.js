@@ -1,7 +1,9 @@
-/* ===== A SEDER WITH FRIENDS: fifteen steps, as a guest at a Sephardi family's table =====
+/* ===== A SEDER WITH FRIENDS: the first night, as a guest at a Sephardi family's table =====
    From Sam's book 5.7 and 5.8, and Peninei Halacha, Pesach 9:1 and 9:2 (kitniyot) and chapter 16 (the seder); the section is beside each step below.
    The Hebrew is from Sefaria's Pesach Haggadah. The home, the family and the table are the paintings S1 to S6. The front door from inside is drawn here until it is painted.
-   Sam, 1 January 2027: do, don't show. Every step is done with the thing in front of me. The lines this replaced are in team/archive/seder.md */
+   Sam, 1 January 2027: do, don't show. The lines this replaced are in team/archive/seder.md.
+   And later that day: they meet here, but the seder I do in full is the Ashkenazi one, on the second night (second-seder.js). So here I'm a guest. I take part, and I watch,
+   and what stays in full is what Ezra's family do their own way */
 Object.assign(SAY,{
  /* the Sephardi order and words: dipping, matzah, maror, leaning. Sefaria, Pesach Haggadah Edot Hamizrah, Magid, Four Questions. Sam, 1 January 2027: "Yes" */
  nishtanah:{n:'Mah Nishtanah',he:'מה נשתנה',en:'The four questions',part:'Ezra’s sister asks, and I sing along.',ph:[['מַה נִּשְׁתַּנָּה הַלַּיְלָה הַזֶּה מִכָּל הַלֵּילוֹת','Mah nishtanah halailah hazeh mikol haleilot?','Why is this night different from all other nights?'],
@@ -24,7 +26,7 @@ Object.assign(PAGES,{nishtanah:[1,2,2],skid:[2,4,2]});
 const SEDER15=[['קַדֵּשׁ','Kadesh'],['וּרְחַץ','Urchatz'],['כַּרְפַּס','Karpas'],['יַחַץ','Yachatz'],['מַגִּיד','Maggid'],['רָחְצָה','Rachtzah'],['מוֹצִיא','Motzi'],['מַצָּה','Matzah'],['מָרוֹר','Maror'],['כּוֹרֵךְ','Korech'],['שֻׁלְחָן עוֹרֵךְ','Shulchan Orech'],['צָפוּן','Tzafun'],['בָּרֵךְ','Barech'],['הַלֵּל','Hallel'],['נִרְצָה','Nirtzah']];
 /* for the calendar, until the family's own picture is ready: matzah and a cup of wine on the white cloth */
 const sederThumb=()=>`<rect width="120" height="100" fill="#f1e7d2"/><path d="M0 84H120V100H0z" fill="#33508a"/><g stroke="#5e3a1c" stroke-width="2" stroke-linejoin="round"><path d="M12 34l50 -7l6 45l-50 7z" fill="#e9c98a"/><path d="M18 28l50 -7l6 45l-50 7z" fill="#f0d596"/><path d="M27 34l37 -5M29 44l37 -5M31 54l37 -5M33 63l37 -5" stroke-width="1.6" stroke-dasharray="1.5 5" fill="none"/><path d="M80 26h26q1 24 -13 27q-14 -3 -13 -27z" fill="#c9ced8"/><path d="M93 53v16M82 72q11 -6 22 0z" fill="#c9ced8"/><ellipse cx="93" cy="27" rx="13" ry="4" fill="#7c1f35"/></g>`;
-YEAR.seder={n:'A seder with friends',s:'Fifteen steps',b:'Shulchan Aruch',src:'Orach Chaim 453 and 472 to 481',c:'#2c4a7c',p:[
+YEAR.seder={n:'A seder with friends',s:'Fifteen steps',row:'The seder',rows:'At which table? Ashkenazi, or Sephardi',b:'Shulchan Aruch',src:'Orach Chaim 453 and 472 to 481',c:'#2c4a7c',p:[
   {h:'The seder',t:['The seder has fifteen steps, and each one has a name.','We drink four cups of wine, eat matzah and maror, and tell the story of how we left Egypt.']},
   {h:'Leaning like free people',qt:[['כשהוא מיסב לא יטה על גבו ולא על פניו ולא על ימינו אלא על שמאלו','“When he leans, he should not lean on his back, nor on his front, nor on his right, but on his left.”','Orach Chaim 472:3']],t:['I lean to the left when I drink the four cups, and when I eat the matzah, the korech and the afikoman.','I don’t lean for the maror. It reminds us of being slaves.']},
   {h:'Kitniyot',t:['Kitniyot are rice, beans, corn and foods like them. They aren’t chametz.','The Ashkenazi custom is not to eat them on Pesach. Most Sephardi communities do. Each of us keeps the custom we’ve received.']}],go:seder};
@@ -47,24 +49,26 @@ const SED=(()=>{const I='stroke="#3a2417" stroke-width="4" stroke-linejoin="roun
  rect=(n,[x,y,w],p=8)=>{w=w||wd(n,x,y);const h=hi(n,w),b=Math.max(w,96),c=Math.max(h,96);return[x-b/2-p/2,y-h/2-c/2-p/2,b+p,c+p]},
  spot=(k,n)=>{const[x,y]=bowl(k);return[x-52,y-44,104,88,n||ON[k][0]]};
  return{I,hi,wd,at,name,ON,P,bowl,W,rect,spot}})();
-/* the table as it is now. st: step, cup (full?), mz (cov, whole, out, two, gone), salt, dish, on (what's on my dish), sau (drops in the small plate), eli, cush, hid (the afikoman is behind my cushion),
+/* the table as it is now. T: whose table, SED or the one in second-seder.js. st: step, cup (full?), mz (cov, whole, two: with the broken one between, one, gone), salt, dish, on (what's on my dish), sau (drops in the small plate), eli, cush, hid (the afikoman is behind my cushion),
    tags (the names on the plate that I know), taken (the lettuce is in my hand), lean. hide: things I'm holding, drawn by byHand() */
-function sedBoard(st,hide=[]){const T=SED,A_=T.at,V=T.W,no=k=>hide.includes(k),[he,en]=SEDER15[st.step-1];
+function sedBoard(st,hide=[],T=SED){const A_=T.at,V=T.W,no=k=>hide.includes(k),[he,en]=SEDER15[st.step-1]||[''];
  const on=(k,i,n)=>{const x=V.dish[0]+(n>1?[-52,46,-4,40][i]:0),y=1306+(n>1?[-4,-8,20,20][i]:0);return k==='karpas'?A_('se_spud',x,y+28):k==='matzah'?A_('se_big',x,y+42):k==='maror'?A_('se_leaf',x,y+36):k==='mor'?A_('se_leaf',x,y+36)+sedDip(x,y):k==='korech'?A_('se_korech',x,y+44,140):k==='kordip'?A_('se_korech',x,y+44,140)+sedDip(x+34,y+22):
    k==='chick'?sedMini('se_chick',x,y,152,.5,.3,48,30,'mn1'):k==='salad'?sedMini('se_salad',x,y,142,.5,.42,48,30,'mn2'):k==='spud'?A_('se_spud',x,y+28):''};
- return`<defs><clipPath id="sgc"><path d="M560 500H1200V1536H905L850 1290L818 1170L808 1118L770 1118Z"/></clipPath></defs>${sedFloor}${pic('se_mine',0,0,1024,1536)}
- <g clip-path="url(#sgc)">${sedSeat('se_mine')}</g>${A_('se_cup1',178,1052)+A_('se_cup1',694,965)}
- ${st.meal?pic('se_plate',258,850,296,237):pic('se_plate',...T.P)}${st.taken&&!st.meal?`<ellipse cx="${T.bowl('chaz')[0]}" cy="${T.bowl('chaz')[1]}" rx="55" ry="38" fill="#ecd3ac"/>`+A_('se_leaf',T.bowl('chaz')[0]-12,T.bowl('chaz')[1]+22,42,{flat:1}):''}
+ return`${T.back(st)}
+ ${T.plate(st)}${st.taken&&!st.meal?`<ellipse cx="${T.bowl('chaz')[0]}" cy="${T.bowl('chaz')[1]}" rx="55" ry="38" fill="#ecd3ac"/>`+A_('se_leaf',T.bowl('chaz')[0]-12,T.bowl('chaz')[1]+22,42,{flat:1}):''}
  ${(st.meal?[]:st.tags||[]).map(k=>{const[x,y]=T.bowl(k);return T.name(x,y+(k==='chaz'?52:48),T.ON[k][0],22)}).join('')}
- ${no('matz')||st.mz==='gone'?'':st.mz==='cov'?A_('se_matzot',V.matz[0],V.matz[1]-6)+A_('se_cover',V.matz[0],V.matz[1]+4):st.mz==='two'?A_('se_matza',V.matz[0]+4,V.matz[1])+A_('se_small',V.matz[0]+44,V.matz[1]-16)+A_('se_matza',V.matz[0]-6,V.matz[1]-34):A_('se_matzot',...V.matz)}
+ ${no('matz')||st.mz==='gone'?'':st.mz==='cov'?A_('se_matzot',V.matz[0],V.matz[1]-6)+A_('se_cover',V.matz[0],V.matz[1]+4):st.mz==='two'?A_('se_matza',V.matz[0]+4,V.matz[1])+A_('se_small',V.matz[0]+44,V.matz[1]-16)+A_('se_matza',V.matz[0]-6,V.matz[1]-34):A_(st.mz==='one'?'se_matza':'se_matzot',...V.matz)}
  ${st.salt&&!no('salt')?A_('se_salt',...V.salt):''}${st.eli?A_(st.eli>1?'se_cup1':'se_cup0',...V.eli)+T.name(V.eli[0],V.eli[1]+22,'Eliyahu',20):''}
  ${st.sau!=null?A_('se_sauc',...V.sauc)+`<g id="drops">${[...Array(st.sau)].map((_,i)=>dropAt(i)).join('')}</g>`:''}
  ${no('book')?'':A_('se_book',...V.book)}${no('dish')?'':A_('se_dish',...V.dish)+(st.on||[]).map((k,i,a)=>on(k,i,a.length)).join('')}
  ${no('cup')?'':A_(st.cup?'se_cup1':'se_cup0',...V.cup)}
- <g ${T.I}>${[28,776].map(x=>`<path d="M${x} 1552V1522Q${x} 1494 ${x+28} 1494H${x+208}Q${x+236} 1494 ${x+236} 1522V1552Q${x+118} 1566 ${x} 1552z" fill="#33508a"/>${[0,1,2,3,4].map(i=>`<path d="M${x+30+i*44} 1534q0 -18 12 -18q12 0 12 18q-12 -8 -24 0z" fill="#d9a441" stroke="none"/>`).join('')}`).join('')}</g>
+ ${T.chairs||`<g ${T.I}>${[28,776].map(x=>`<path d="M${x} 1552V1522Q${x} 1494 ${x+28} 1494H${x+208}Q${x+236} 1494 ${x+236} 1522V1552Q${x+118} 1566 ${x} 1552z" fill="#33508a"/>${[0,1,2,3,4].map(i=>`<path d="M${x+30+i*44} 1534q0 -18 12 -18q12 0 12 18q-12 -8 -24 0z" fill="#d9a441" stroke="none"/>`).join('')}`).join('')}</g>`}
  ${st.hid?A_('se_afik',222,1500):''}${st.cush&&!no('cush')?A_('se_cush',...V.cush):''}
- <g pointer-events="none"><path d="M292 1440h456v62h-456l16 -31z" fill="#fdf8ea" ${T.I}/><text x="330" y="1481" font-size="27" font-weight="700" fill="#2a2140">${st.step} · ${en}</text><text x="728" y="1483" text-anchor="end" font-family="'Frank Ruhl Libre','David',serif" font-size="${he.length>12?27:33}" font-weight="700" fill="#2a2140" direction="ltr">${he}</text></g>
- ${st.lean?`<style>#shul svg{rotate:-5deg;animation:sdl .8s ease-in-out}@keyframes sdl{from{rotate:0deg}}@media (prefers-reduced-motion:reduce){#shul svg{animation:none}}</style>`:''}`}
+ ${en?`<g pointer-events="none"><path d="M292 1440h456v62h-456l16 -31z" fill="#fdf8ea" ${T.I}/><text x="330" y="1481" font-size="27" font-weight="700" fill="#2a2140">${st.step} · ${en}</text><text x="728" y="1483" text-anchor="end" font-family="'Frank Ruhl Libre','David',serif" font-size="${he.length>12?27:33}" font-weight="700" fill="#2a2140" direction="ltr">${he}</text></g>`:''}
+ ${st.lean?`<style>#shul svg:not(svg svg){rotate:-5deg;animation:sdl .8s ease-in-out}@keyframes sdl{from{rotate:0deg}}@media (prefers-reduced-motion:reduce){#shul svg:not(svg svg){animation:none}}</style>`:''}`}
+/* Ezra's table: the painted room with the family round it, and the painted plate. At the meal the plate moves back, to make room for the food */
+SED.back=()=>`<defs><clipPath id="sgc"><path d="M560 500H1200V1536H905L850 1290L818 1170L808 1118L770 1118Z"/></clipPath></defs>${sedFloor}${pic('se_mine',0,0,1024,1536)}<g clip-path="url(#sgc)">${sedSeat('se_mine')}</g>${SED.at('se_cup1',178,1052)+SED.at('se_cup1',694,965)}`;
+SED.plate=st=>st.meal?pic('se_plate',258,850,296,237):pic('se_plate',...SED.P);
 /* Daniel or Rachel on the chair beside Noa. They sit, so they are 128 from the head to the floor */
 const sedSeat=room=>{const n=S.who==='w'?'se_m':'se_w',h=tallAt(room,n,900,1385,1),w=h*META[n][0]/META[n][1];return pic(n,930-w/2,1385-h,w,h)};
 /* charoset on what I've just dipped */
@@ -87,8 +91,8 @@ async function invited(gone){S.t=1125;S.L=S.Ls=.35;A.buzz();
   {th:'Noa has just moved here. She may have nowhere to go.',o:[['I’ll bring Noa with me',0,'It’s their home, and they’re doing the cooking. I ask first.'],['May I invite my friend Noa too?','Of course! There’s always room. Please ask her.']]},
   {th:'I don’t want to come with empty hands.',o:[['I’ll bake a cake',0,'On Pesach the food and the kitchen need special care. I ask what would help.'],['What can we bring?','Only yourselves. But my mother loves flowers. Send them before Yom Tov!']]}],'Write to Noa');if(gone())return;
  await chatWith('Noa',['N','#5b7f56','noa'],'',[
-  {th:'How shall I invite her?',o:[['I’m going to a seder. You can come if you want',0,'I want her to know that she’s really welcome. I’ll ask her properly.'],['Would you come with me to seder at Ezra’s family? They’d love to have you.','I’d love to! I had nowhere to go this year. Thank you for thinking of me.']]},
-  {th:'Choose a reply',o:[['They’re Sephardi, so some things will be new to me too','Then we’ll learn together.']]}],'Put my phone away');if(gone())return;
+  {th:'How shall I invite her?',o:[['I’m going to a seder. You can come if you want',0,'I want her to know that she’s really welcome. I’ll ask her properly.'],['Would you come with me to seder at Ezra’s family? They’d love to have you.','I’d love to! I had nowhere to go on the first night. And will you come with me on the second? My aunt and uncle have asked me to bring a friend.']]},
+  {th:'Choose a reply',o:[['Thank you, I’d love to. Ezra’s family is Sephardi, so the first night will be new to me too','Then we’ll learn together.']]}],'Put my phone away');if(gone())return;
  $('#fade').style.opacity=1;await wait(700);if(gone())return;$('#fade').style.opacity=0}
 /* ----- the helpers of the long steps ----- */
 /* a line from the Haggadah on a page, with who says it above and one button below */
@@ -107,41 +111,57 @@ const sederDrops=()=>kept(()=>new Promise(f=>{let i=0;const my=run,tp=$('#shul [
   draw=()=>{const[g,he,tl,en]=DROPS[i];panel(`<div class="page wdp"><small>${g} · ${i+1} of 16</small><p class="he">${he}</p><p class="tl">${tl}</p><p class="tr">${en}</p></div>`,0);document.body.className='pan sh';shulFit()},
   hit=()=>{if(my!==run||i>15)return;A.tone(660-i*14,.3,.07,0,'sine');const d=$('#shul #drops');if(d)d.insertAdjacentHTML('beforeend',dropAt(i));i++;if(i<16)return draw();$('#panel').innerHTML='';setTimeout(()=>f('ok'),rewinding()?0:500)};
  cap('A drop of wine comes out of my cup at each of these.','Tap my cup.');draw();if(tp){tp.onclick=hit;tp.onkeydown=e=>e.key==='Enter'&&hit()}}));
-/* the front door of Ezra's home, from inside. Drawn until it is painted */
-const sederDoor=open=>sedSee(`<defs><filter id="wc" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></defs><g transform="translate(0 -320)">${sedFloor}</g><rect x="-1500" y="-1900" width="4000" height="2980" fill="#efe2c6"/><g filter="url(#wc)" stroke="#3a2417" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M-1500 1080H2500" stroke-width="6"/><rect x="290" y="240" width="420" height="840" fill="#8a5a36"/><rect x="312" y="262" width="376" height="818" fill="${open?'#16214a':'#a9733f'}"/>${open?[[380,360],[520,330],[610,450],[430,520],[560,610],[350,700]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${4+i%3}" fill="#fff6d0" stroke="none"/>`).join('')+'<path d="M312 940q190 -40 376 0v140h-376z" fill="#2c3a2a"/><path d="M312 262L196 318V1130L312 1080z" fill="#a9733f"/><circle cx="220" cy="720" r="13" fill="#e3bd5a"/>':'<rect x="350" y="310" width="300" height="300" rx="8" fill="#b98552"/><rect x="350" y="660" width="300" height="360" rx="8" fill="#b98552"/><circle cx="650" cy="700" r="15" fill="#e3bd5a"/>'}</g>${TP('door',290,240,420,840,'The front door')}`,[200,225,600,890],1000,1300);
-async function seder(again){const my=++run,gone=()=>my!==run,W=S.who==='w',T=SED;let q;
- const st={step:1,cup:1,mz:'cov',salt:1,on:[],tags:[],cush:0},pause=ms=>wait(rewinding()?0:ms),BG='#7a4526',TABLE=[56,690,856,850],
-  oops=(ui,t)=>{helped('seder');ui.say(t,'',1);return false},
+/* a front door from inside, drawn until it is painted. Nothing opens it on the first night now: it's the door of the second table (second-seder.js). c: its colours */
+const sederDoor=(open,c={})=>sedSee(`<defs><filter id="wc" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></defs><g transform="translate(0 -320)">${c.floor||sedFloor}</g><rect x="-1500" y="-1900" width="4000" height="2980" fill="${c.wall||'#efe2c6'}"/><g filter="url(#wc)" stroke="#3a2417" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M-1500 1080H2500" stroke-width="6"/><rect x="290" y="240" width="420" height="840" fill="#8a5a36"/><rect x="312" y="262" width="376" height="818" fill="${open?'#16214a':c.door||'#a9733f'}"/>${open?[[380,360],[520,330],[610,450],[430,520],[560,610],[350,700]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${4+i%3}" fill="#fff6d0" stroke="none"/>`).join('')+`<path d="M312 940q190 -40 376 0v140h-376z" fill="#2c3a2a"/><path d="M312 262L196 318V1130L312 1080z" fill="${c.door||'#a9733f'}"/><circle cx="220" cy="720" r="13" fill="#e3bd5a"/>`:`<rect x="350" y="310" width="300" height="300" rx="8" fill="${c.panel||'#b98552'}"/><rect x="350" y="660" width="300" height="360" rx="8" fill="${c.panel||'#b98552'}"/><circle cx="650" cy="700" r="15" fill="#e3bd5a"/>`}</g>${TP('door',290,240,420,840,'The front door')}`,[200,225,600,890],1000,1300);
+/* what my hands do at a seder, at either table. T: the table (SED, or the one in second-seder.js). st: the table as it is now (sedBoard). k: the chapter. room(n): the people, with the table in front of them.
+   Peninei Halacha, Pesach 16:10 to 16:12 and 16:27: leaning */
+function sederKit(gone,T,st,{k,bg,room,shape}){const B=[56,690,856,850],K={TABLE:B,
+  pause:ms=>wait(rewinding()?0:ms),
+  oops:(ui,t)=>{helped(k);ui.say(t,'',1);return false},
   /* the table with nothing for me to do on it, behind a page or a line of words */
-  show=(o={},box=TABLE)=>{Object.assign(st,o);sedSee(sedBoard(st),box)},room=n=>sedSee(sedRoom(n),ROOMBOX),
-  th=(k,n,name,p,o={})=>{const[x,y,w,h]=T.rect(n,p);return{k,x,y,w,h,name,art:T.at(n,p[0],p[1],p[2]||0,o),...o}},
+  show:(o={},box=B)=>{Object.assign(st,o);sedSee(sedBoard(st,[],T),box)},room,
+  th:(k,n,name,p,o={})=>{const[x,y,w,h]=T.rect(n,p);return{k,x,y,w,h,name,art:T.at(n,p[0],p[1],p[2]||0,o),...o}},
   /* something to do at my place. d.hide: what I'm handling, which isn't on the table meanwhile */
-  hand=d=>byHand({W:1024,H:1536,bg:BG,box:deepBox(d.box||TABLE,1536,d.bar),say:d.say,sub:d.sub,things:d.things,places:d.places,drop:d.drop,bar:d.bar,start:d.start,back:()=>sedBoard(st,d.hide?d.hide():[])+(d.extra?d.extra():'')}),
-  cushT=(o={})=>th('cush','se_cush','My cushion',T.W.cush,o),cupT=(o={})=>th('cup',st.cup?'se_cup1':'se_cup0','My cup',T.W.cup,o),
-  CHEW=()=>{for(let i=0;i<3;i++)A.noise(2600,.07,.16,i*.24,1.2)},
-  /* leaning is done with the cushion: a tap on it, and the room tips to the left. Peninei Halacha, Pesach 16:10 to 16:12 and 16:27 */
-  recline=(say,sub,up,thing)=>hand({say,sub,hide:()=>['cush',...(thing.hide||[])],things:()=>[cushT({tap:ui=>{st.lean=st.lean?0:1;A.cloth();ui.say(st.lean?'I lean to the left.':'I sit up.');ui.draw()}}),{...thing.t(),tap:ui=>{if(!st.lean)return oops(ui,up);ui.done()}}]}),
-  sip=async()=>{st.lean=0;if(!rewinding()){cap('');room('se_lean');A.noise(500,.25,.12,0,.7);A.noise(430,.25,.12,.35,.7);await pause(1700);if(gone())return}show({cup:0})},
-  drink=async(c,s='')=>{await recline(c,s,'I sit up straight on other nights. Tonight I lean, like a free person.',{hide:['cup'],t:()=>cupT()});if(gone())return;await sip()},
-  bite=async(c,s,up)=>{await recline(c,s,up,{hide:[],t:()=>{const[x,y,w]=T.W.dish;return{k:'dish',x:x-110,y:y-140,w:220,h:140,name:'What’s on my plate',art:''}}});if(gone())return;CHEW();await pause(900);st.lean=0;st.on=[]},
+  hand:d=>byHand({W:1024,H:1536,bg,box:deepBox(d.box||B,1536,d.bar),say:d.say,sub:d.sub,things:d.things,places:d.places,drop:d.drop,bar:d.bar,start:d.start,front:d.front,over:d.over,back:()=>sedBoard(st,d.hide?d.hide():[],T)+(d.extra?d.extra():'')}),
+  cushT:(o={})=>K.th('cush','se_cush','My cushion',T.W.cush,o),cupT:(o={})=>K.th('cup',st.cup?'se_cup1':'se_cup0','My cup',T.W.cup,o),
+  CHEW:()=>{for(let i=0;i<3;i++)A.noise(2600,.07,.16,i*.24,1.2)},
+  /* what is on my plate, to tap */
+  plateT:(name,tap)=>{const[x,y]=T.W.dish;return{k:'dish',x:x-110,y:y-140,w:220,h:140,name,art:'',tap}},
+  /* leaning is done with the cushion: a tap on it, and the room tips to the left */
+  recline:(say,sub,up,thing)=>K.hand({say,sub,hide:()=>['cush',...(thing.hide||[])],things:()=>[K.cushT({tap:ui=>{st.lean=st.lean?0:1;A.cloth();ui.say(st.lean?'I lean to the left.':'I sit up.');ui.draw()}}),{...thing.t(),tap:ui=>{if(!st.lean)return K.oops(ui,up);ui.done()}}]}),
+  sip:async()=>{st.lean=0;if(!rewinding()){cap('');room('lean');A.noise(500,.25,.12,0,.7);A.noise(430,.25,.12,.35,.7);await K.pause(1700);if(gone())return}K.show({cup:0})},
+  drink:async(c,s='')=>{await K.recline(c,s,'I sit up straight on other nights. Tonight I lean, like a free person.',{hide:['cup'],t:()=>K.cupT()});if(gone())return;await K.sip()},
+  bite:async(c,s,up)=>{await K.recline(c,s,up,{hide:[],t:()=>K.plateT('What’s on my plate')});if(gone())return;K.CHEW();await K.pause(900);st.lean=0;st.on=[]},
   /* the bottle goes to my cup, and once to Eliyahu's cup as well */
-  pour=async(c,s)=>{st.cup=0;const two=st.eli;await hand({say:c,sub:s,things:()=>[th('wine','sh_wine','The wine',T.W.wine)],places:()=>({...(st.cup?{}:{cup:[...T.rect('se_cup0',T.W.cup),'My cup']}),...(two&&st.eli<2?{eli:[708,890,128,150,'The cup of Eliyahu']}:{})}),
+  pour:async(c,s)=>{st.cup=0;const two=st.eli;await K.hand({say:c,sub:s,things:()=>[K.th('wine','sh_wine','The wine',T.W.wine)],places:()=>({...(st.cup?{}:{cup:[...T.rect('se_cup0',T.W.cup),'My cup']}),...(two&&st.eli<2?{eli:[708,890,128,150,'The cup of Eliyahu']}:{})}),
    drop:(k,to,ui)=>{A.pour();if(to==='cup')st.cup=1;else st.eli=2;if(st.cup&&(!two||st.eli>1)){ui.busy=1;ui.draw();ui.wait(700).then(()=>{A.clink(1.15);ui.done()})}return true}});st.cup=1;if(two)st.eli=2},
   /* the three places for dipping */
-  DIP=()=>({salt:[...T.rect('se_salt',T.W.salt),'The salt water'],c:T.spot('charoset','The charoset'),cup:[...T.rect('se_cup1',T.W.cup),'My wine']}),
-  dip=(say,sub,n,name,right,why)=>hand({say,sub,hide:()=>[],things:()=>[th('held',n,name,[T.W.dish[0],1350])],places:DIP,
-   drop:(k,to,ui)=>to===right?(right==='salt'?A.water():A.noise(420,.2,.14,0,.8),ui.done(),true):oops(ui,why[to])}),
-  /* a person in the painted room, to tap when it's their turn */
-  person=(n,say,sub,P,right,why)=>byHand({W:1024,H:1536,bg:BG,box:deepBox(ROOMBOX,1536),say,sub,back:()=>sedRoom(n),things:()=>P.map(([k,x,y,w,h,name])=>({k,x,y,w,h,name,tap:ui=>k===right?ui.done():oops(ui,why)}))}),
+  DIP:()=>({salt:[...T.rect('se_salt',T.W.salt),'The salt water'],c:T.spot('charoset','The charoset'),cup:[...T.rect('se_cup1',T.W.cup),'My wine']}),
+  dip:(say,sub,n,name,right,why)=>K.hand({say,sub,hide:()=>[],things:()=>[K.th('held',n,name,[T.W.dish[0],1350])],places:K.DIP,
+   drop:(k,to,ui)=>to===right?(right==='salt'?A.water():A.noise(420,.2,.14,0,.8),ui.done(),true):K.oops(ui,why[to])}),
+  /* a person at the table, to tap when it's their turn */
+  person:(n,say,sub,P,right,why)=>byHand({W:1024,H:1536,bg,box:deepBox(shape.box,1536),say,sub,back:()=>shape.draw(n),things:()=>P.map(([k,x,y,w,h,name])=>({k,x,y,w,h,name,tap:ui=>k===right?ui.done():K.oops(ui,why)}))}),
+  /* the washing cup */
+  JUG:o=>({k:'jug',x:580,y:1136,w:130,h:132,name:'The washing cup',art:T.at('o_natla',645,1262),...o})};return K}
+/* the version of each seder's questions (where-i-stopped.js). A change in what is asked, or in its order, needs a higher number, and the page where I choose the table reads it here as well.
+   seder 7: the shorter first night. seder2 1: new */
+const SEDN={seder:7,seder2:1};
+async function seder(again){const my=++run,gone=()=>my!==run,W=S.who==='w',T=SED;let q;
+ const st={step:1,cup:1,mz:'cov',salt:1,on:[],tags:[],cush:1},BG='#7a4526',SEE={lean:'se_lean'},
+  room=n=>sedSee(sedRoom(SEE[n]||n),ROOMBOX),
+  {pause,oops,show,th,hand,cushT,cupT,sip,drink,pour,DIP,dip,person,CHEW,plateT,JUG}=sederKit(gone,T,st,{k:'seder',bg:BG,room,shape:{box:ROOMBOX,draw:sedRoom}}),
+  /* I lean with the cushion for the first cup. After that the cup is enough, and everyone in the room leans with me */
+  cup=async(c,s='')=>{await hand({say:c,sub:s,hide:()=>['cup'],things:()=>[cupT({tap:ui=>{A.clink(1.1);ui.done()}})]});if(gone())return;await sip()},
+  eat=async(c,s,lean)=>{await hand({say:c,sub:s,things:()=>[plateT('What’s on my plate',ui=>{if(lean){st.lean=1;A.cloth()}ui.done()})]});if(gone())return;show();CHEW();await pause(1100);if(gone())return;st.lean=0;st.on=[];show()},
   DAD=['dad',180,640,150,240,'Ezra’s father'],SIS=['sis',520,650,120,220,'Ezra’s sister'],
   /* Peninei Halacha, Pesach 16:21 and 16:35: Ashkenazim say Hagafen over each of the four cups, Sephardim over the first and the third.
      Sam, 1 January 2027: at this table, the "Sephardi way". So nobody says it over the second and the fourth, and I am told why */
   PH21='Peninei Halacha, Pesach 16:21';
- again=await pickUp('seder','I stopped in the middle of the seder.',again,6);if(gone())return;
+ again=await pickUp('seder','I stopped in the middle of the seder.',again,SEDN.seder);if(gone())return;
  if(again!==1){await invited(gone);if(gone())return}
  S.t=1175;S.L=S.Ls=1;A.murmur();
  {let met=0;const hi=(a,b)=>ui=>{met=1;A.good(1);ui.say(a,b);ui.draw()};
- await byHand({W:1024,H:1536,bg:BG,box:deepBox([60,400,960,860],1536,1),say:'It’s seder night, and Noa and I are at Ezra’s home. His family is Sephardi, and we’re Ashkenazi.',sub:'It’s after nightfall.',back:()=>sedRoom('se_door'),
+ await byHand({W:1024,H:1536,bg:BG,box:deepBox([60,400,960,860],1536,1),say:'It’s the first night of Pesach, and Noa and I are at Ezra’s home. His family is Sephardi, and we’re Ashkenazi.',sub:'It’s after nightfall.',back:()=>sedRoom('se_door'),
   things:()=>[{k:'mum',x:760,y:500,w:250,h:560,name:'Ezra’s mother',tap:hi('Ezra’s mother: “Come in, come in! Your flowers are on the table.”','')},{k:'ezra',x:150,y:400,w:170,h:640,name:'Ezra',tap:hi('Ezra: “Come and meet everyone.”','')}],bar:()=>met&&['“Chag sameach!”',ui=>{A.door();ui.done()}]});if(gone())return}
  /* Sam, 30 December: they meet at Ezra's seder, and Noa introduces them */
  room('se_table');shulFit();cap('');sedSee(sedRoom('se_table'),[330,660,690,560]);await okay(W?'Noa: “Rachel, this is Daniel. He’s a friend of Ezra’s.”':'Noa: “Daniel, this is my friend Rachel.”','','“Chag sameach”');if(gone())return;
@@ -152,100 +172,66 @@ async function seder(again){const my=++run,gone=()=>my!==run,W=S.who==='w',T=SED
  /* 1 Kadesh: 16:5. The words, with "Savri maranan" and "Lechaim", are Sefaria's Pesach Haggadah Edot Hamizrah, Kadesh. The matzot are covered: 16:3 */
  await hand({say:'Ezra’s father says Kiddush for all of us, over the first cup.',sub:'Men and women all drink the four cups.',hide:()=>['cup'],things:()=>[cupT({tap:ui=>{A.clink(1.1);ui.done()}})]});if(gone())return;
  room('se_table');await okay('Ezra’s father: “Savri maranan.”','Everyone at the table answers “Lechaim”: to life.','“Lechaim”');if(gone())return;cap('');await sayIt('skid');if(gone())return;
- await hand({say:'I drink leaning, like a free person. Where does my cushion go?',hide:()=>['cup'],things:()=>[th('cush','se_cush','My cushion',[520,1516]),cupT({tap:ui=>oops(ui,'I sit up straight on other nights. Tonight I lean, like a free person.'),still:1})],
-  places:()=>({l:[60,1370,180,150,'On my left'],r:[800,1370,180,150,'On my right']}),drop:(k,to,ui)=>{if(k!=='cush')return false;if(to==='r')return oops(ui,'We lean to the left. It’s easier to swallow that way, and my right hand is free.');A.cloth();ui.done();return true}});if(gone())return;st.cush=1;
- await drink('My cushion is on my left. I lean on it, and drink most of the cup.');if(gone())return;
+ await drink('Ezra’s mother has put a cushion on my left. I lean on it, and drink most of the cup.','We lean like free people.');if(gone())return;
  /* 2 Urchatz: 16:14. We wash as for bread, and leave out the bracha, to keep both opinions */
- S.t+=10;st.step=2;const JUG=o=>({k:'jug',x:580,y:1136,w:130,h:132,name:'The washing cup',art:T.at('o_natla',645,1262),...o});
- await hand({say:'We wash our hands, twice on each hand. What do I need: the bracha in my Haggadah, or only the cup?',hide:()=>['book'],things:()=>[th('book','se_book','My Haggadah, for the bracha',T.W.book,{tap:ui=>oops(ui,'Not this time. We wash because the karpas is dipped, and some hold that this washing isn’t needed today. So we wash, and leave out the bracha.')}),JUG({tap:ui=>ui.done()})]});if(gone())return;
- show();await sederWash('Urchatz','Twice on the right hand, then twice on the left. No bracha.');if(gone())return;
+ S.t+=10;st.step=2;await hand({say:'We all wash our hands.',sub:'We wash because the karpas is dipped, and some hold that this washing isn’t needed today. So we wash, and leave out the bracha.',things:()=>[JUG({tap:ui=>{A.water();ui.done()}})]});if(gone())return;
  /* 3 Karpas: 16:15 */
  S.t+=3;st.step=3;await dip('What do I dip the potato in?','Ezra: “We usually have celery. My mother made potato for you.”','se_spud','My piece of potato','salt',{c:'The charoset is for the maror, later on.',cup:'The wine is for the four cups. I use the salt water.'});if(gone())return;
- show({on:['karpas']});await pause(500);if(gone())return;await sayIt('haadamah');if(gone())return;
- {let up=0;await hand({say:'I eat only a small piece, and I don’t lean.',sub:'I also had the maror in mind when I said that bracha.',hide:()=>['cush'],things:()=>[{k:'dish',x:320,y:1238,w:220,h:140,name:'The potato',art:'',tap:ui=>ui.done()},cushT({tap:ui=>{if(!up++)ui.say('There’s no need to lean for the karpas. The cushion waits.')}})]});if(gone())return;CHEW();st.on=[]}
- /* 4 Yachatz: 16:16. The bigger piece is the afikoman, and the smaller one goes back between the two whole ones */
- st.step=4;{let open=0;const M=[['1','The top matzah',1160],['2','The middle matzah',1262],['3','The bottom matzah',1364]];
- await hand({box:[56,960,600,440],say:'Ezra’s father lets me do this step. The cover comes off first.',hide:()=>['matz','book'],things:()=>open?M.slice().reverse().map(([k,n,y])=>({k,x:52,y:y-(k==='1'?136:98),w:230,h:k==='1'?134:96,name:n,art:T.at('se_matza',168,y),tap:ui=>k==='2'?ui.done():oops(ui,'The top and bottom ones stay whole. We break the one in the middle.')})):[{k:'cover',x:54,y:1060,w:236,h:160,name:'The cover',art:T.at('se_matzot',T.W.matz[0],T.W.matz[1]-6)+T.at('se_cover',T.W.matz[0],T.W.matz[1]+4),tap:ui=>{open=1;A.cloth();ui.say('Which matzah do we break?');ui.draw()}}]});if(gone())return}
- /* in two: pulled apart, or tapped. Then one piece goes in the napkin, and the other back between the whole ones */
- {const WHOLE=()=>T.at('se_matza',T.W.matz[0]+4,T.W.matz[1])+T.at('se_matza',T.W.matz[0]-6,T.W.matz[1]-34),NAP=`<path d="M650 1318L842 1300L868 1404L676 1428Z" fill="#fdf8ee" ${T.I}/><path d="M664 1330L832 1314L852 1394L686 1414Z" fill="none" stroke="#d9c6a4" stroke-width="4"/>`,got=[],BOX=[56,1010,850,440];
- await hand({box:BOX,say:'I break it in two.',hide:()=>['matz','book'],extra:()=>WHOLE()+NAP,things:()=>[{k:'snap',x:320,y:1210,w:250,h:170,name:'The middle matzah',art:T.at('se_big',400,1366)+T.at('se_small',508,1366)}],places:()=>({pull:[590,1200,300,220,'Apart']}),drop:(k,to,ui)=>{A.noise(3200,.12,.3,0,1);ui.done();return true}});if(gone())return;
- await hand({box:BOX,say:'One piece goes in the napkin, for the afikoman. The other goes back between the two whole ones.',hide:()=>['matz','book'],extra:()=>WHOLE()+NAP+(got.includes('small')?T.at('se_small',T.W.matz[0]+44,T.W.matz[1]-14):'')+(got.includes('big')?T.at('se_big',760,1400):''),
-  things:()=>[['big','The bigger piece','se_big',[380,1366]],['small','The smaller piece','se_small',[572,1366]]].filter(z=>!got.includes(z[0])).map(([k,n,a,p])=>th(k,a,n,p)),places:()=>({nap:[640,1296,236,136,'The napkin'],two:[60,1056,220,170,'Between the two whole matzot']}),
-  drop:(k,to,ui)=>{if((k==='big')!==(to==='nap'))return oops(ui,k==='small'?'The smaller piece stays here with us. We put away the bigger one.':'The bigger piece is the one we put away. The smaller one goes back here.');got.push(k);A.cloth();if(got.length>1){ui.busy=1;ui.draw();ui.wait(700).then(()=>ui.done())}return true}});if(gone())return;
- st.mz='two';await hand({say:'I wrap it, and hide it behind my cushion until the end.',sub:'Our ancestors left Egypt with their dough wrapped in their clothes.',hide:()=>['cush'],extra:()=>T.at('se_cush',...T.W.cush),things:()=>[th('af','se_afik','The afikoman, in its napkin',[700,1400])],places:()=>({cush:[70,1350,190,160,'Behind my cushion']}),drop:(k,to,ui)=>{A.cloth();ui.done();return true}});if(gone())return;st.hid=1}
- /* 5 Maggid. The order is 16:17: Ha Lachma Anya, the second cup is filled, the questions, and then the answer.
-    16:19: the matzah and the maror are held up and the zeroa is not; a little wine is taken from the cup sixteen times; the matzot are covered while the cup is lifted.
-    16:20: half of Hallel before the meal. The words are Sefaria's Pesach Haggadah Edot Hamizrah, Magid */
+ show({on:['karpas']});await pause(500);if(gone())return;await sayIt('haadamah');if(gone())return;await eat('I eat only a small piece, and I don’t lean.','I also had the maror in mind when I said that bracha.');if(gone())return;
+ /* 4 Yachatz: 16:16. At this table I watch. On the second night I do it */
+ st.step=4;await person('se_story','Ezra’s father uncovers the matzot, and takes the one in the middle.','',[DAD],'dad','');if(gone())return;A.noise(3200,.12,.3,0,1);st.mz='two';show();
+ await okay('He breaks it in two. Ezra’s sister wraps the bigger piece in a napkin, and hides it until the end.','That piece is the afikoman.','Listen to the story');if(gone())return;
+ /* 5 Maggid. The order is 16:17: Ha Lachma Anya, the second cup is filled, the questions, and then the answer. 16:19: a little wine is taken from the cup sixteen times.
+    The words are Sefaria's Pesach Haggadah Edot Hamizrah, Magid. Dayenu, the three things I point to and the covering of the matzot are in my hands on the second night */
  st.step=5;await person('se_story','Now the story. Ezra’s father holds up the matzah, and begins.','',[DAD],'dad','');if(gone())return;
  await sederLine('Ezra’s father reads, with the matzot in front of him','הָא לַחְמָא עַנְיָא דִּי אֲכָלוּ אַבְהָתָנָא בְּאַרְעָא דְמִצְרָיִם. כָּל דִכְפִין יֵיתֵי וְיֵכוּל','Ha lachma anya di achalu avhatana be’ar’a deMitzrayim. Kol dichfin yeitei veyechul.','This is the bread of poverty that our fathers ate in the land of Egypt. All who are hungry, come and eat.','Go on');if(gone())return;
  await pour('The second cup is filled now, so that the whole story is told over a cup of wine.','');if(gone())return;
  await person('se_story','The story starts with questions, and the youngest at the table asks them.','In Ezra’s family the first question is about dipping. At home we start with the matzah.',[DAD,SIS,['gran',390,640,110,230,'Ezra’s grandmother']],'sis','The youngest here is Ezra’s sister.');if(gone())return;cap('');await sayIt('nishtanah');if(gone())return;
  await person('se_story','And who answers her?','',[DAD],'dad','');if(gone())return;
  await sederLine('Ezra’s father answers her','עֲבָדִים הָיִינוּ לְפַרְעֹה בְּמִצְרָיִם, וַיּוֹצִיאֵנוּ ה׳ אֱלֹהֵינוּ מִשָּׁם','Avadim hayinu leFar’oh beMitzrayim, vayotzi’enu Hashem Eloheinu misham','We were slaves to Pharaoh in Egypt, and Hashem our God took us out of there.','Go on');if(gone())return;
- S.t+=40;Object.assign(st,{sau:0});sedSee(sedBoard(st,['book'])+TP('w',...T.rect('se_cup1',T.W.cup),'My cup'),[540,1060,330,270]);await sederDrops();if(gone())return;st.sau=16;
- {const G={p:['The zeroa','פֶּסַח … עַל שׁוּם שֶׁפָּסַח הַקָּדוֹשׁ בָּרוּךְ הוּא עַל בָּתֵּי אֲבוֹתֵינוּ בְּמִצְרַיִם','Pesach … al shum shepasach haKadosh Baruch Hu al batei avoteinu beMitzrayim','The Pesach offering: because the Holy One, blessed be He, passed over our fathers’ houses in Egypt.','Nobody lifts the zeroa. It reminds us of the Pesach offering, and isn’t one.'],
-   m:['The matzah','מַצָּה זוֹ … עַל שׁוּם שֶׁלֹּא הִסְפִּיק בְּצֵקָם שֶׁל אֲבוֹתֵינוּ לְהַחְמִיץ','Matzah zo … al shum shelo hispik betzekam shel avoteinu lehachmitz','This matzah: because our fathers’ dough had no time to rise before they were set free.','Ezra’s father holds up the matzah'],
-   r:['The maror','מָרוֹר זֶה … עַל שׁוּם שֶׁמָּרְרוּ הַמִּצְרִיִּים אֶת חַיֵּי אֲבוֹתֵינוּ בְּמִצְרַיִם','Maror zeh … al shum shemareru haMitzriyim et chayei avoteinu beMitzrayim','This maror: because the Egyptians made our fathers’ lives bitter in Egypt.','He holds up the maror']},seen=[],AT={p:T.spot('zeroa','The zeroa'),m:[64,1060,216,160,'The matzah'],r:T.spot('chaz','The maror')};
-  while(seen.length<3){q=await hand({box:[56,890,640,480],say:seen.length?'And the others.':'Rabban Gamliel: “Whoever hasn’t said these three things on Pesach hasn’t done his duty: Pesach, matzah and maror.”',sub:seen.length?'':'I point to each of them on the table.',
-    things:()=>[...Object.entries(AT).filter(([k])=>!seen.includes(k)).map(([k,[x,y,w,h,name]])=>({k,x,y,w,h,name,art:'',tap:ui=>ui.done(k)})),...[['egg','The egg isn’t one of the three.'],['charoset','The charoset isn’t one of the three.'],['karpas','The karpas isn’t one of the three.']].map(([k,w0])=>{const[x,y,w,h,name]=T.spot(k);return{k,x,y,w,h,name,art:'',dot:0,tap:ui=>oops(ui,w0)}}),(()=>{const[x,y,w,h]=T.spot('maror');return{k:'hr',x,y,w,h,name:'The horseradish',art:'',dot:0,tap:ui=>seen.includes('r')?0:ui.done('r')}})()]});if(gone())return;if(!G[q]||seen.includes(q))continue;seen.push(q);
-   if(q==='m')room('se_story');else show();await sederLine(G[q][4],G[q][1],G[q][2],G[q][3],'Go on');if(gone())return}}
+ S.t+=40;Object.assign(st,{sau:16});for(let i=0;i<3;i++)A.tone(660-i*40,.3,.07,i*.3,'sine');show({},[56,900,856,640]);await okay('Everyone takes drops of wine out of the cup for the plagues, sixteen in all.','I do it with them.','Go on');if(gone())return;
  room('se_story');await sederLine('We all say','בְּכָל דּוֹר וָדוֹר חַיָּב אָדָם לְהַרְאוֹת אֶת עַצְמוֹ כְּאִלּוּ הוּא יָצָא מִמִּצְרַיִם','Bechol dor vador chayav adam lehar’ot et atzmo ke’ilu hu yatza miMitzrayim','In every generation a person must show himself as if he came out of Egypt.','Go on');if(gone())return;
- {let cov=0;await hand({say:'We lift our cups, and sing the first part of Hallel: “When Israel came out of Egypt.”',sub:'The second part comes after the meal.',hide:()=>['cup','dish',...(cov?['matz']:[])],extra:()=>cov?T.at('se_matzot',T.W.matz[0],T.W.matz[1]-6)+T.at('se_cover',T.W.matz[0],T.W.matz[1]+4):'',
-  things:()=>[...(cov?[]:[th('cover','se_cover','The cover of the matzot',[430,1374])]),cupT({still:1,tap:ui=>cov?(A.clink(1.1),ui.done()):oops(ui,'The matzot are covered first, whenever the cup is lifted. They matter more than the wine, and the cover keeps their honour.')})],places:()=>({matz:[64,1060,216,160,'Over the matzot']}),drop:(k,to,ui)=>{cov=1;A.cloth();return true}});if(gone())return}
- st.mz='cov';room('se_table');cap('');await sayIt('sgeula');if(gone())return;st.mz='two';show();
+ st.mz='cov';await hand({say:'We cover the matzot, lift our cups, and sing the first part of Hallel: “When Israel came out of Egypt.”',sub:'The second part comes after the meal.',hide:()=>['cup'],things:()=>[cupT({tap:ui=>{A.clink(1.1);A.good(2);ui.done()}})]});if(gone())return;
+ room('se_table');cap('');await sayIt('sgeula');if(gone())return;st.mz='two';show();
  await okay('Ezra: “We don’t say Hagafen again now. The bracha on the first cup covers the second, because we’ve had the seder in mind all along.”',PH21,'“We say it over all four”');if(gone())return;
- await okay('Ezra: “That’s the Ashkenazi custom. Ours is to say it over the first and the third.”','','“Then I’ll do it your way”');if(gone())return;S.t+=35;await drink('The second cup.');if(gone())return;
+ await okay('Ezra: “That’s the Ashkenazi custom. Ours is to say it over the first and the third.”','','“Then I’ll do it your way”');if(gone())return;S.t+=35;await cup('The second cup. I lean again.');if(gone())return;
  /* 6 to 8: 16:26 */
- st.step=6;st.sau=null;await hand({say:'We wash our hands for the matzah, and this time I say the bracha.',things:()=>[JUG({tap:ui=>ui.done()})]});if(gone())return;show();await sederWash('Rachtzah','Twice on the right hand, then twice on the left.');if(gone())return;await sayIt('netilat');if(gone())return;await mealDry();if(gone())return;
+ st.step=6;st.sau=null;await hand({say:'We wash our hands for the matzah, and this time I say the bracha.',things:()=>[JUG({tap:ui=>{A.water();ui.done()}})]});if(gone())return;show();await sayIt('netilat');if(gone())return;await mealDry();if(gone())return;
  st.step=7;await person('se_story','Ezra’s father holds up all three matzot and says Hamotzi for everyone.','',[DAD],'dad','');if(gone())return;await okay('Ezra’s father: “Hamotzi lechem min ha’aretz.”','','“Amen”');if(gone())return;
- cap('He puts down the bottom one, and says the bracha for the mitzvah.');await pause(900);if(gone())return;cap('');await sayIt('smatzah');if(gone())return;st.step=8;st.on=['matzah'];await bite('Now I eat the matzah.','','Matzah is the food of freedom, so I lean.');if(gone())return;
- /* 9 Maror: 16:27. Lettuce is the choicest, and horseradish is maror too. The charoset is shaken off, and nobody leans */
+ cap('He puts down the bottom one, and says the bracha for the mitzvah.');await pause(900);if(gone())return;cap('');await sayIt('smatzah');if(gone())return;st.step=8;st.on=['matzah'];await eat('Now I lean, and eat the matzah.','Matzah is the food of freedom.',1);if(gone())return;
+ /* 9 Maror: 16:27. Lettuce is the choicest, and horseradish is maror too. Nobody leans */
  st.step=9;{const[bx,by]=T.bowl('chaz');
  await hand({say:'Now the maror. I take some, and dip it.',hide:()=>[],things:()=>[{k:'leaf',x:bx-54,y:by-46,w:108,h:92,name:'The lettuce',art:T.at('se_leaf',bx,by+44,0,{flat:1})},(()=>{const[x,y,w,h]=T.spot('maror');return{k:'hr',x,y,w,h,name:'The horseradish',art:'',still:1,tap:ui=>ui.say('Horseradish is maror too. At this table we eat the lettuce.')}})()],places:DIP,
   drop:(k,to,ui)=>to==='c'?(A.noise(420,.2,.14,0,.8),ui.done(),true):oops(ui,to==='salt'?'The salt water was for the karpas. The maror goes in the charoset.':'The wine is for the four cups. The maror goes in the charoset.')});if(gone())return;st.taken=1;
- {let n=0;const[x,y,w,h]=T.spot('charoset');await hand({say:'It’s covered in charoset. And now?',hide:()=>[],things:()=>[{k:'leaf',x:350,y:1240,w:160,h:130,name:'The maror, covered in charoset. I shake it',art:`<g${n?' transform="rotate(-9 430 1320)"':''}>${T.at('se_leaf',430,1342)}</g>`+(n?`<g transform="translate(18 -4) scale(.96)">${sedDip(430,1306).split('<path d="M').slice(0,2).join('<path d="M')}</g><path d="M372 1344q12 -9 22 0q-8 9 -22 0zM486 1350q10 -8 20 0q-8 8 -20 0z" fill="#6b3a20"/>`:sedDip(430,1306)),
-  tap:ui=>{for(let i=0;i<3;i++)A.noise(900,.06,.14,i*.13,.8);if(n++)ui.done();else ui.draw()}},{k:'c',x,y,w,h,name:'More charoset',art:'',tap:ui=>oops(ui,'It’s sweet, but I should still taste the bitterness. I shake it off.')}]});if(gone())return}
- show({on:['maror']});await sayIt('maror');if(gone())return;
- await hand({say:'And now I eat it.',hide:()=>['cush'],things:()=>[{k:'dish',x:320,y:1238,w:220,h:140,name:'The maror',art:'',tap:ui=>ui.done()},cushT({tap:ui=>oops(ui,'The maror reminds us of slavery, so I don’t lean.')})]});if(gone())return;A.noise(2200,.1,.14,0,1);A.noise(2200,.1,.14,.25,1);st.on=[]}
- /* 10 Korech: dipped in charoset first, and then the words. Pesach 16:28, and the Edot Hamizrah Haggadah, Korech. 16:28 brings both customs about shaking
-    the charoset off, and the Haggadah says nothing of it, so nobody asks me to */
- st.step=10;{let n=0;await hand({say:'It’s bitter! Next come matzah and maror together. I make a sandwich on my plate.',hide:()=>['book'],extra:()=>n&&n<3?T.at('se_matza',430,1364,0,{flat:1})+(n>1?T.at('se_leaf',436,1346,0,{flat:1}):''):'',
-  things:()=>[...(n<1?[th('m1','se_matza','A piece of matzah',[140,1290])]:[]),...(n<3?[th('m2','se_matza','Another piece of matzah',[215,1330])]:[]),...(n<2?[th('leaf','se_leaf','Lettuce, for the maror',[640,1390])]:[])],places:()=>({dish:[310,1226,240,156,'My plate']}),
-  drop:(k,to,ui)=>{if(k==='leaf'&&!n)return oops(ui,'The matzah goes underneath.');if(k!=='leaf'&&n===1)return oops(ui,'The maror goes in the middle.');n++;A.tick();if(n>2){st.on=['korech'];n=0;ui.busy=1;ui.done()}return true}});if(gone())return;st.on=[];
- await dip('Hillel used to eat them together like this. What do I dip it in?','','se_korech','The korech','c',{salt:'The salt water was for the karpas. The korech goes in the charoset.',cup:'The wine is for the four cups. The korech goes in the charoset.'});if(gone())return;
- show({on:['kordip']});await sayIt('hillel');if(gone())return;await bite('I eat it all together.','','The korech is eaten leaning, like the matzah.');if(gone())return}
+ show({on:['maror']});await sayIt('maror');if(gone())return;await eat('And now I eat it, sitting up.','The maror reminds us of slavery, so I don’t lean.');if(gone())return}
+ /* 10 Korech: dipped in charoset first, and then the words. Pesach 16:28, and the Edot Hamizrah Haggadah, Korech */
+ st.step=10;show({on:['kordip']});await okay('It’s bitter! Ezra makes me a korech: matzah and maror together, dipped in the charoset.','Hillel used to eat them together like this.','Say it with them');if(gone())return;
+ cap('');await sayIt('hillel');if(gone())return;await eat('I eat it all together, leaning.','',1);if(gone())return;
  /* 11 the meal: everything but the kitniyot. Peninei Halacha, Pesach 9:1 and 9:2 */
- S.t+=15;st.step=11;st.mz='gone';st.salt=0;{let no=0;
- await byHand({W:1024,H:1536,bg:BG,box:deepBox([140,690,760,640],1536,1),say:'The meal! Ezra’s mother offers me her rice.',back:()=>sedRoom('se_meal'),things:()=>[{k:'rice',x:510,y:985,w:190,h:130,name:'The rice',tap:ui=>{no=1;helped('seder');ui.say('Rice is kitniyot, and I keep the Ashkenazi custom. There’s plenty of other food.','',1);ui.draw()}},{k:'mum',x:615,y:695,w:140,h:200,name:'Ezra’s mother',tap:ui=>ui.done()}],
+ S.t+=15;st.step=11;st.mz='gone';st.salt=0;{
+ await byHand({W:1024,H:1536,bg:BG,box:deepBox([140,690,760,640],1536,1),say:'The meal! Ezra’s mother offers me her rice.',back:()=>sedRoom('se_meal'),things:()=>[{k:'rice',x:510,y:985,w:190,h:130,name:'The rice',tap:ui=>{helped('seder');ui.say('Rice is kitniyot, and I keep the Ashkenazi custom. There’s plenty of other food.','',1);ui.draw()}},{k:'mum',x:615,y:695,w:140,h:200,name:'Ezra’s mother',tap:ui=>ui.done()}],
   bar:()=>['“It looks lovely. What’s your custom?”',ui=>ui.done()]});if(gone())return;
  await okay('Ezra’s mother: “My family has always eaten rice on Pesach. Before Pesach I check it three times, in case a grain of wheat is hiding in it.”','','“And the others?”');if(gone())return;
  await okay('Ezra: “Some Sephardi families don’t eat rice either. My uncle’s family doesn’t.”','','“Thank you for telling me”');if(gone())return;
  st.meal=1;const ate=[],F={chick:['se_chick','The chicken in sauce',[262,1196],'chicken'],salad:['se_salad','The salad',[660,1170],'salad'],spud:['se_potato','The potatoes',[206,1350],'potatoes'],beans:['se_beans','The beans',[700,1356],'beans']};
  await hand({box:[60,870,850,610],say:'What shall I have?',hide:()=>['book','cup'],things:()=>Object.entries(F).filter(([k])=>!ate.includes(k)).map(([k,[a,n,p]])=>th(k,a,n,p)),places:()=>({dish:[310,1236,240,146,'My plate']}),
   drop:(k,to,ui)=>{if(k==='beans')return oops(ui,'Beans are kitniyot, and I keep the Ashkenazi custom.');ate.push(k);st.on=ate.slice();A.good(ate.length);ui.say(ate.length>2?'That’s plenty for me.':`I take some ${F[k][3]}. What else?`);return true},bar:()=>ate.length>1&&['I leave room for the afikoman',ui=>ui.done(ate.join())]});if(gone())return;CHEW();st.on=[];st.meal=0}
- /* 12 Tzafun: 16:33. The matzah we put away comes back, and nothing is eaten after it */
- S.t+=45;st.step=12;{let out=0;await hand({say:'We end the meal with the afikoman. Where did I put it?',hide:()=>['cush'],things:()=>[...(out?[]:[cushT({tap:ui=>{out=1;st.hid=0;A.cloth();ui.say('Still in its napkin. I unwrap it.','Everyone gets a piece.');ui.draw()}})]),...(out?[th('af','se_afik','The afikoman',[430,1366],{tap:ui=>{A.cloth();ui.done()}})]:[]),{k:'plate',x:360,y:960,w:220,h:200,name:'The seder plate',art:'',dot:0,tap:ui=>out||ui.say('It isn’t here.')}]})}if(gone())return;st.hid=0;st.on=['matzah'];
- await bite('The last thing I eat tonight.','','I lean for the afikoman, as I did for the matzah.');if(gone())return;
- {const SW=`${T.at('se_sauc',640,1356,134)}${[[606,1306,'#d2493a'],[642,1298,'#e9b43c'],[676,1308,'#7fa352'],[624,1326,'#b56aa0'],[660,1328,'#e17f2f']].map(([x,y,f])=>`<circle cx="${x}" cy="${y}" r="17" fill="${f}" ${T.I} stroke-width="3"/><path d="M${x-7} ${y-6}q5 -6 11 -4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`).join('')}`;
- await hand({box:[180,1050,700,450],say:'Ezra’s sister offers me a sweet.',things:()=>[{k:'sweet',x:560,y:1270,w:160,h:100,name:'The sweets',art:SW,tap:ui=>oops(ui,'After the afikoman I don’t eat anything else tonight, so that the taste of the matzah stays with me.')}],bar:()=>['“No, thank you”',ui=>ui.done()]});if(gone())return}
+ /* 12 Tzafun: 16:33 and 16:34. The matzah that was put away comes back, and nothing is eaten after it */
+ S.t+=45;st.step=12;await person('se_table','We end the meal with the afikoman. Who hid it?','',[DAD,SIS],'sis','Ezra’s father broke it. Somebody else hid it.');if(gone())return;st.on=['matzah'];
+ await eat('Everyone gets a piece. I lean, and it’s the last thing I eat tonight.','',1);if(gone())return;
  /* 13 Barech: three men have eaten together, so there is a zimun. Tonight is Yom Tov, so Ya'aleh veYavo is added (Peninei Halacha, Berakhot 4:7) */
  S.t+=5;st.step=13;await pour('The third cup is filled, and we bentsh over it.','');if(gone())return;room('se_table');
  await okay('Ezra’s father: “Hav lan venivrich lemalka ila’ah kadisha.”','Let us bless the high and holy King. At home, the zimun starts “Rabotai, nevarech”.','“Shamayim”');if(gone())return;
  await okay('Ezra’s father: “Birshut malka ila’ah kadisha, uvirshut yoma tava ushpiza kadisha, uvirshutchem, nevarech she’achalnu mishelo.”','By leave of the holy King, of our holy guest, Yom Tov, and of you all, let us bless Him whose food we have eaten.','Answer');if(gone())return;cap('');await sayIt('szim');if(gone())return;
- await hand({say:'Tonight is Yom Tov, so I add Ya’aleh veYavo.',sub:'I sit up straight for bentshing.',hide:()=>['book'],things:()=>[th('book','se_book','My Haggadah, for bentshing',T.W.book,{tap:ui=>{A.page();ui.done()}})]});if(gone())return;show();cap('');await mealBentsh(['yaaleh'],{day:['yt'],yt:'pesach'});if(gone())return;
- await hand({say:'Everyone says Hagafen over the third cup.',sub:'Bentshing was the bracha after the first two cups, so this one needs its own.',hide:()=>['cup'],things:()=>[cupT({tap:ui=>{A.clink(1.1);ui.done()}})]});if(gone())return;show();cap('');await sayIt('hagafen');if(gone())return;await drink('The third cup.');if(gone())return;
- /* The Edot Hamizrah Haggadah pours Eliyahu's cup and opens the door before bentshing. Peninei Halacha has both after the third cup, so they stay here until Sam decides.
-    16:35 and 16:36: the fourth cup and Eliyahu's cup are poured, and some open the door for "Shefoch chamatcha" */
- S.t+=10;st.step=14;st.eli=1;await pour('The fourth cup is filled, and one more beside the seder plate: the cup of Eliyahu.','Nobody drinks that one.');if(gone())return;
- sederDoor(0);await pickOne('Ezra’s mother asks me to open the front door. Many open it now, to show that tonight we aren’t afraid.','',[]);if(gone())return;A.door();sederDoor(1);
- await sederLine('With the door open, we say','שְׁפֹךְ חֲמָתְךָ אֶל הַגּוֹיִם אֲשֶׁר לֹא יְדָעוּךָ','Shefoch chamatcha el hagoyim asher lo yeda’ucha','Pour out Your anger on the nations that don’t know You.','Go on');if(gone())return;
- await pickOne('Then I close it again.','',[]);if(gone())return;A.latch();sederDoor(0);await pause(500);if(gone())return;
- /* 14 Hallel */
- await hand({say:'We sing the second part of Hallel, and then Nishmat.',sub:'Ezra’s family ends it with “Yehalelucha”. Ashkenazim end with “Yishtabach”.',hide:()=>['book'],things:()=>[th('book','se_book','My Haggadah, for Hallel',T.W.book,{tap:ui=>{A.page();A.good(2);ui.done()}})]});if(gone())return;S.t+=20;
- await drink('The fourth cup. There’s no Hagafen over it here: the bracha on the third covers it.',PH21);if(gone())return;cap('');await sayIt('algefen');if(gone())return;
+ await hand({say:'I bentsh from my Haggadah, with Ya’aleh veYavo for Yom Tov.',sub:'I sit up straight for bentshing.',hide:()=>['book'],things:()=>[th('book','se_book','My Haggadah, for bentshing',T.W.book,{tap:ui=>{A.page();A.good(2);ui.done()}})]});if(gone())return;S.t+=8;
+ await hand({say:'Everyone says Hagafen over the third cup.',sub:'Bentshing was the bracha after the first two cups, so this one needs its own.',hide:()=>['cup'],things:()=>[cupT({tap:ui=>{A.clink(1.1);ui.done()}})]});if(gone())return;show();cap('');await sayIt('hagafen');if(gone())return;await sip();if(gone())return;
+ /* 14 Hallel: 16:35 */
+ S.t+=10;st.step=14;st.cup=1;await hand({say:'The fourth cup is filled. We sing the second part of Hallel, and then Nishmat.',sub:'Ezra’s family ends it with “Yehalelucha”. Ashkenazim end with “Yishtabach”.',hide:()=>['book'],things:()=>[th('book','se_book','My Haggadah, for Hallel',T.W.book,{tap:ui=>{A.page();A.good(2);ui.done()}})]});if(gone())return;S.t+=20;
+ await cup('The fourth cup. There’s no Hagafen over it here: the bracha on the third covers it.',PH21);if(gone())return;cap('');await sayIt('algefen');if(gone())return;
  /* 15 Nirtzah: "Next year", and then the songs, in the order of the Haggadah */
  st.step=15;room('se_table');A.dawn();await sayIt('nextyear');if(gone())return;
- {const SONG={adir:['Adir Hu','אַדִּיר הוּא יִבְנֶה בֵיתוֹ בְּקָרוֹב','Adir Hu, yivneh veito bekarov','He is mighty. May He build His house soon.'],echad:['Echad Mi Yodea','אֶחָד מִי יוֹדֵעַ? אֶחָד אֲנִי יוֹדֵעַ: אֶחָד אֱלֹהֵינוּ שֶׁבַּשָּׁמַיִם וּבָאָרֶץ','Echad mi yodea? Echad ani yodea: echad Eloheinu shebashamayim uva’aretz','Who knows one? I know one: one is our God, in heaven and on earth.'],gadya:['Chad Gadya','חַד גַּדְיָא, חַד גַּדְיָא דְּזַבִּין אַבָּא בִּתְרֵי זוּזֵי','Chad gadya, chad gadya, dezabin aba bitrei zuzei','One little goat, one little goat, that Father bought for two zuzim.']},sung=[];
+ {const SONG=SEDSONG,sung=[];
   while(sung.length<3){q=await pickOne(sung.length?'Ezra: “Another one?”':'Ezra: “Now the songs. Which do you sing at home?”','',[...Object.entries(SONG).filter(([k])=>!sung.includes(k)).map(([k,v])=>[k,v[0]]),...(sung.length?[['x','Thank you for having us',1]]:[])]);if(gone())return;if(q==='x')break;if(!SONG[q])continue;sung.push(q);A.good(sung.length);await sederLine('We sing',...SONG[q].slice(1),sung.length<3?'Sing':'Sing, and thank them');if(gone())return}}
- await yizkorDay('seder','It’s a week later, the last day of Pesach, and I’m in shul.','',gone);if(gone())return;
- yearEnd('A seder with friends',['We did all fifteen steps. I drank four cups, ate matzah and maror, and heard how we left Egypt.','Ezra’s family ate rice and beans, and I kept the Ashkenazi custom. We sat at one table.','Noa had nowhere to go for seder, and I invited her.','On the last day I went out for Yizkor.'],'Have the seder again',()=>seder(1))}
+ yearEnd('A seder with friends',['I was a guest at Ezra’s family’s table. I drank four cups, ate matzah and maror, and heard how we left Egypt.','Ezra’s family ate rice and beans, and I kept the Ashkenazi custom. We sat at one table.','Noa had nowhere to go for the first night, and I invited her. Tomorrow night I’m going with her to her aunt and uncle.'],'Have the seder again',()=>seder(1))}
+/* the songs at the end, from the Haggadah */
+const SEDSONG={adir:['Adir Hu','אַדִּיר הוּא יִבְנֶה בֵיתוֹ בְּקָרוֹב','Adir Hu, yivneh veito bekarov','He is mighty. May He build His house soon.'],echad:['Echad Mi Yodea','אֶחָד מִי יוֹדֵעַ? אֶחָד אֲנִי יוֹדֵעַ: אֶחָד אֱלֹהֵינוּ שֶׁבַּשָּׁמַיִם וּבָאָרֶץ','Echad mi yodea? Echad ani yodea: echad Eloheinu shebashamayim uva’aretz','Who knows one? I know one: one is our God, in heaven and on earth.'],gadya:['Chad Gadya','חַד גַּדְיָא, חַד גַּדְיָא דְּזַבִּין אַבָּא בִּתְרֵי זוּזֵי','Chad gadya, chad gadya, dezabin aba bitrei zuzei','One little goat, one little goat, that Father bought for two zuzim.']};
