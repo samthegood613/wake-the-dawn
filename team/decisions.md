@@ -791,3 +791,15 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - **An honour for giving.** "Several times throughout the game you get that option, and with each one of them you get a kind of an honor if you give, a significant amount." At the eruv "you can either kind of plan and witness", "or you get given a special place of honor at the ERUV ceremony". At the school "you're just invited with a group of donors, or you're like a flagship donor, and you get a special honor".
 - **The food bank.** "Some kind of food bank tzedakah scene where you go and help out, but I need something that's educational religiously beyond that."
 - **What I give up.** "You say this is more than what I budgeted for, I'm going to have to give up on something. What should it be?" Coffee for the month: "every morning before you go to shul you can only have cold water", "and you only get the coffee back if the next month you give less than 20%. Now it's back to 10%." The games console pays for a month or two. "Television pays for a little bit more. Bicycle's a good idea." "Maybe if you downgrade your car, then you've got the option of bigger tzedakah for the whole rest of the game."
+
+## Ten answers from his page · 1 January 2027, 16:14 to 16:18 SA time
+- Bentshing after the brit, "Nodeh leshimcha betoch emunai": "Yes, keep it".
+- Toivelling the electric kettle: "Give the option, fine to leave out". (So it goes in without a bracha, or stays dry. Both are right.)
+- Games on Shabbat, may Daniel and Rachel play: "Yes, let them play".
+- Brushing teeth on Shabbat: "Toothpaste is fine. Have the Rabbi explain the opinions and that it's fine, you then have the choice in the bathroom".
+- A tablet for a headache on Shabbat: "Leave it out. Doesn't need to be in this game".
+- Asking for rain in the Amidah in Cape Town: "In Birkat Hashanim, from December".
+- Meat and milk in the kitchen: "Separate is better, and say what he allows. Just make it separate ovens and labelled. The dishwasher will be milk or meat only, you choose, and wash the others by hand."
+- An onion cut with a clean meat knife: "Strict for every knife".
+- Rachel making Kiddush on Rosh Hashanah for everyone at the table: "She makes it only when we're alone". (So Ezra makes it on Rosh Hashanah, and Josh on the first night of Sukkot.)
+- Who says Kaddish: "A mourner too, with one line about it".
