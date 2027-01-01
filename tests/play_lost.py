@@ -2,6 +2,7 @@ import sys,os,json
 from playwright.sync_api import sync_playwright
 # lost property: find something on the road, put it on the board at shul, hear from its owner and get it back to them.
 # Once on a drive from home (a soft toy) and once on a free afternoon in town (a bunch of keys); then drive past one.
+# Then the walks from Wander: on Shabbat the glasses stay where they are, and on Yom Tov the toy comes with me and the purse doesn't.
 # python3 tests/play_lost.py m,390,780 w,320,568
 def run(b,who,W,H):
     t=f'lp_{who}{W}';n=[0];E=[];pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(30000);pg.on('pageerror',lambda e:E.append(str(e)[:300]));pg.route('**/fonts.*/**',lambda r:r.abort());pg.goto('file://'+os.path.abspath('index.html'))
@@ -47,6 +48,25 @@ def run(b,who,W,H):
     begin();pg.evaluate("lostThing('passport')");visit();pg.wait_for_selector('#shul .tp[data-g=to]');tap('to');pg.wait_for_selector('#lostroad',state='attached');pg.wait_for_selector('#panel [data-v=home]');ok(not pg.query_selector('#lostroad'),'still on the road');ok(state()=={},'kept: '+str(state()));ok('lying' not in cap() and 'bag' not in cap(),'said something: '+cap());ok(not pg.query_selector('#panel [data-v=passport]'),'asked for a notice');sh('passed')
     # something still in my bag from another day: a gentle note at home, which takes me to shul
     begin();pg.evaluate("w=>localStorage.setItem('dawn_lost',JSON.stringify({[w]:{k:'glasses',st:'bag',on:'work'}}))",who);pg.wait_for_selector('#nxt.on [data-go1]');ok('notice at shul' in pg.inner_text('#nxt'),'note: '+pg.inner_text('#nxt'));sh('bag_note');pg.click('#nxt [data-go1]');pg.wait_for_selector('#shul .tp[data-g=to]');tap('to');notice('glasses','passport');v('home');message('glasses','c')
+    # the walks
+    red=lambda:pg.evaluate("()=>document.querySelector('#cap').classList.contains('no')||!!document.querySelector('#panel.no')")
+    def see(q):pg.wait_for_selector(f'#panel [data-v={q}]');pg.wait_for_timeout(700)
+    def wrong(f,say,k):f();pg.wait_for_timeout(350);ok(say in cap(),f'{k}: '+cap());ok(red(),f'{k}: no red outline');sh(k)
+    def big():
+        r=pg.evaluate("()=>[...document.querySelectorAll('#shul .tp')].map(e=>{const b=e.getBoundingClientRect();return[e.dataset.g,Math.min(b.width,b.height),b.left,b.right]})")
+        for q in r:ok(q[1]>=44 and q[2]>=-4 and q[3]<=W+4,f'hard to tap: {q}')
+    pg.evaluate("()=>{localStorage.clear();localStorage.setItem('dawn_all','true')}");pg.reload();pg.click('[data-wan]');pg.wait_for_selector('[data-wd=shab]');before=pg.evaluate("()=>JSON.stringify(localStorage)")
+    ok(pg.get_attribute('[data-wd=wk]','aria-pressed')=='true','the week comes first');pg.click('[data-wd=shab]');sh('walk_whose');pg.click(f'[data-ww={who}]')
+    see('ok');ok('no eruv' in cap() and 'Shabbat 21:4' in cap(),'taught first: '+cap());sh('shab_taught');ok(not pg.query_selector('#panel [data-rd]'),'a bicycle on Shabbat');v('ok')
+    see('leave');sh('shab_found');big();wrong(lambda:tap('glasses'),'I don’t carry them','shab_carry');v('leave');see('ok');ok('22:11' in cap(),'what I may do: '+cap());v('ok')
+    see('pin');big();wrong(lambda:v('pin'),'I don’t write on Shabbat','shab_write');tap('rab');see('ok');ok('announce' in cap(),'the Rabbi: '+cap());sh('shab_rabbi');v('ok')
+    pg.wait_for_function("document.querySelector('#cap').innerText.includes('Shabbat is over')");sh('shab_after');big();tap('glasses');see('ok');sh('shab_board');ok('some glasses' in pg.text_content('#shul'),'the notice');v('ok');pg.wait_for_selector('#panel [data-a]');sh('shab_end')
+    pg.click('#panel [data-a]');see('ok');ok('Festivals 6:1' in cap(),'carrying: '+cap());v('ok');pg.wait_for_function("document.querySelector('#cap').innerText.includes('Festivals 6:5')");sh('yt_taught');v('ok')
+    see('none');sh('yt_found');big();wrong(lambda:tap('purse'),'Money is muktzeh','yt_purse');wrong(lambda:v('none'),'isn’t muktzeh','yt_none');tap('toy');see('ok');sh('yt_toy')
+    ok(pg.query_selector('.lying[data-k=purse]') is not None and not pg.query_selector('.lying[data-k=toy]'),'what is left in the street');v('ok')
+    see('back');wrong(lambda:v('back'),'still muktzeh','yt_back');wrong(lambda:v('pin'),'I don’t write on Yom Tov','yt_write');tap('rab');see('ok');ok('22:11' in cap(),'announcing: '+cap());sh('yt_rabbi');v('ok')
+    pg.wait_for_function("document.querySelector('#cap').innerText.includes('Yom Tov is over')");sh('yt_after');tap('purse');see('ok');v('ok');pg.wait_for_selector('#panel [data-b]');sh('yt_end');pg.click('#panel [data-b]');pg.wait_for_selector('[data-wan]')
+    ok(pg.evaluate("()=>JSON.stringify(localStorage)")==before,'the walk left something behind: '+pg.evaluate("()=>JSON.stringify(localStorage)")[:200])
     print(f'{t} ERRORS',E);pg.close()
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])

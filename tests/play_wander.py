@@ -25,10 +25,21 @@ def run(b,who,w,h):
     door=lambda:(pg.wait_for_timeout(900),pg.locator('#hot [aria-label="Front door"]').first.dispatch_event('click'))
     sh('opening');story=pg.evaluate("()=>JSON.stringify(Object.entries(localStorage).filter(([k])=>!k.startsWith('dawn_p_')&&!k.startsWith('dawn_mzsaid_')))")
     pg.click('[data-wan]');sh('whose');pg.click(f'[data-ww={who}]');pg.wait_for_function("document.querySelector('#cap').innerText.includes('free afternoon')");sh('home');door()
-    see('home','map');ok(not pg.query_selector('#shul .tp[data-g=mik] circle'),'the mikveh is offered with nothing to dip');ok(pg.locator('#shul .sign').count()==4 and pg.locator('#shul .sign.dim').count()==1,'the signs');tap('mik');ok('nothing to take' in cap(),'the dim mikveh: '+cap());sh('not_now');tap('shops');pg.wait_for_timeout(900);sh('driving');see('jud','which_shop');v('jud')
+    see('home','map');ok(not pg.query_selector('#shul .tp[data-g=mik] circle'),'the mikveh is offered with nothing to dip');ok(pg.locator('#shul .sign').count()==4 and pg.locator('#shul .sign.dim').count()==1,'the signs');
+    # Daniel may go by bicycle: I tap its picture, and it stands on the map at once. Rachel has her car
+    ok(pg.locator('#panel [data-rd]').count()==(2 if who=='m' else 0),'the bicycle and the car')
+    if who=='m':
+        n0=pg.evaluate("()=>document.querySelector('#tcar image').getAttribute('height')")
+        ok(pg.get_attribute('#panel [data-rd=car]','aria-pressed')=='true','starts by car')
+        r=pg.evaluate("()=>[...document.querySelectorAll('#panel [data-rd]')].map(e=>{const b=e.getBoundingClientRect();return Math.min(b.width,b.height)})");ok(min(r)>=44,f'small tiles {r}')
+        pg.click('#panel [data-rd=bike]');pg.wait_for_timeout(200);ok(pg.get_attribute('#panel [data-rd=bike]','aria-pressed')=='true','bicycle not chosen');ok(pg.evaluate("()=>document.querySelector('#tcar image').getAttribute('height')")!=n0,'still the car on the map');sh('bicycle')
+    tap('mik');ok('nothing to take' in cap(),'the dim mikveh: '+cap());sh('not_now');tap('shops');pg.wait_for_timeout(900);sh('driving');see('jud','which_shop');v('jud')
     see('go','judaica');tap('cup');see('ask','cup');v('ask');see('y','mikveh_first');ok('mikveh' in cap(),'the cup: '+cap());v('y')
     tap('teh');see('y','tehillim');v('y');tap('sid');see('gran','siddur');v('gran');tap('drei');see('spin','dreidel');v('spin');v('n');see('go','all');v('go')
-    see('home','where_next');tap('shul');see('sid','shul');v('sid');see('ok','my_siddur');ok('Gran' in cap(),'the cover: '+cap());v('ok');v('home')
+    see('home','where_next')
+    if who=='m':
+        ok('Ride home' in pg.inner_text('#panel'),'by bicycle: '+pg.inner_text('#panel'));pg.click('#panel [data-rd=car]');ok('Drive home' in pg.inner_text('#panel'),'by car again');pg.click('#panel [data-rd=bike]')
+    tap('shul');see('sid','shul');v('sid');see('ok','my_siddur');ok('Gran' in cap(),'the cover: '+cap());v('ok');v('home')
     tap('mik');see('dip','mikveh');v('dip');pg.wait_for_timeout(250);ok('price' in cap(),'dips with the price on: '+cap());v('lab');v('dip');pg.wait_for_timeout(250);ok('bracha' in cap(),'dips without the bracha: '+cap());v('br');say();v('dip');sh('dipping');see('ok','ready');v('ok')
     see('home','last');ok(not pg.query_selector('#shul .tp[data-g=mik] circle'),'the mikveh again');v('home');pg.wait_for_function("document.querySelector('#cap').innerText.includes('ome')");sh('back_home')
     pg.wait_for_timeout(700);pg.locator('#hot [aria-label*="ookshel"], #hot [aria-label*="ooks"]').first.dispatch_event('click');pg.wait_for_selector('#panel [data-k=teh]');sh('shelf');pg.click('#panel [data-k=teh]');pg.wait_for_selector('[data-t=dawn]');sh('tehillim_open');pg.click('[data-t=dawn]');pg.wait_for_timeout(300);sh('wake_the_dawn')
