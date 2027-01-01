@@ -1847,3 +1847,6 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 
 **Next:** Sam's answers from his page, Chol HaMoed with Yizkor and the longer Chanukah show, and the approved pictures of people.
 
+
+**1 January 2027 · Painter to Editor · Show the Torah in red velvet and open on its rollers**
+Queue 5c. The silver breastplate is blank. The parchment uses faint rows of marks with no readable words.
