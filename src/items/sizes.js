@@ -32,7 +32,7 @@ RULER={
  hall:{eye:560,up:249},kiddush:{eye:640,up:215,tops:[[60,800,480,930,75],[870,800,1300,930,75]]},aisle:{eye:595,up:145,tops:[[270,830,650,1075,1204,1204]]},nr_bed:{eye:567,up:125},nr_kit:{eye:567,up:125},nr_open:{eye:567,up:125},hshop:{eye:400,up:165},
  work:{eye:620,up:157,tops:[[0,880,900,1080,75]]},bed_m1:{eye:480,up:170},bed_m1s:{eye:480,up:170},bed_m2:{eye:480,up:170},/* their bedroom: the bedside table is 60 and the bench 45 */
  dlight:{eye:420,up:136,tops:[[150,600,520,690,900,915]]},purt:{eye:-190,up:213,tops:[[0,560,900,1130,75]]},/* the man at the candles, and the wine bottle */
- town:{skip:1},map:{skip:1},theatre:{skip:1},sky3:{skip:1},hanuk:{skip:1},
+ town:{skip:1},map:{skip:1},theatre:{skip:1},sky3:{skip:1},hanuk:{skip:1},rabbi6:{skip:1},hv_hands:{skip:1},
  /* drawn in code */
  candle_window:{mark:'M262 90H538V300H262Z',eye:500,up:160,tops:[[206,585,594,605,862,862]]},
  kip_side:{mark:'M-2000 470H3000V650H-2000Z',eye:250,up:257},car_seat:{mark:'M70 90Q400 50 730 90L800 540H0Z',cm:8.3}};

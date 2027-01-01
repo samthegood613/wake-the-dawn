@@ -243,7 +243,7 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
   const r=await meal({at:'lunch8',bread:'challot',food:['chick','salad'],day:['shab'],men:3,lead:'Ezra',motzi:'Ezra',mayim:'Ezra',teach:1,k:'shab',talk:[['The second of Shabbat’s three meals.','Peninei Halacha, Shabbat 7:2','Go on']]});if(gone()||(r&&r.left))return}
 
  /* ---- the afternoon: the bed, or out on foot ---- */
- const bedroom=()=>room('bed','',me(255,742,'bed')+TP('nap',255,372,395,268,'My bed')),
+ const bedroom=()=>room('bed','',me(255,742,'bed')+TP('nap',255,372,395,268,'My bed'),[400,520,560]),
   SIGN2=W?[255,852,'Noa']:[775,560,'Ezra'],PT=W?[130,640,320,230]:[650,540,250,200],
   theMap=()=>{view('map',330,sign(...SIGN2,1)+sign(380,590,'Park',1)+sign(715,1238,'Home',1)+TP('pal',...PT,pal+'’s home')+TP('park',220,500,320,130,'The park'));lookAt(450,870,900)};
  await next(()=>{S.t=870;bedroom()});if(gone())return;c='Sleep on Shabbat afternoon is part of enjoying the day.';s='Peninei Halacha, Shabbat 5:3';

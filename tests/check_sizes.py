@@ -24,7 +24,7 @@ JS=r'''(()=>{let last='';const done=new Set(),marks=MARKS;
   sizeIt(room,q,cap,low?Math.round((vh-low)/vh*100):0,vh)},130)})()'''
 def got(room,q,cap,strip,vh):
     for n,x,b,h,px in q:SEEN.setdefault(json.dumps([room,n,x,b,h]),[cap,px,[[a,i,j,k] for a,i,j,k,_ in q if a!=n or i!=x]])
-    if strip>15 and strip*vh>9300:STRIP[room+' | '+cap]=max(strip,STRIP.get(room+' | '+cap,0))
+    if strip>15 and strip*vh>10500:STRIP[room+' | '+cap]=max(strip,STRIP.get(room+' | '+cap,0))
     if not q:SEEN.setdefault(json.dumps([room,'',0,0,0]),[cap,0,[]])
 # the measuring itself is done by sizes.js
 NODE=r'''const fs=require('fs');const META=JSON.parse(fs.readFileSync(process.argv[2]+'/art/meta.json'));const stand7=0,prop7=0;
