@@ -46,6 +46,9 @@ const floor5=(night,open)=>`<rect x="-3000" y="-3000" width="7000" height="3010"
  bim5=night=>`<svg x="410" y="436" width="178" height="140" viewBox="410 436 178 140">${pic(night?'bimn':'bimf',0,0,1000,1000)}</svg>`,
  inArk=(k,x)=>seferS(x,207,94,k);
 
+/* the women's side, below the men's, with the screen between. The men's floor goes from y 0 to 790, and the women stand from y 1000 to 1500 */
+const SCREEN=()=>`<svg x="-400" y="880" width="1800" height="1700" viewBox="150 600 700 285" preserveAspectRatio="none">${pic(S.t>1100||S.t<300?'bimn':'bimf',0,0,1000,1000)}</svg><path d="M-400 880H1400V900H-400z" fill="#3a2417" opacity=".3"/><rect x="-400" y="790" width="1800" height="96" fill="#8f5522" opacity=".5"/><path d="${[...Array(62)].map((_,i)=>`M${-400+i*30} 790l48 96M${-352+i*30} 790l-48 96`).join('')}" stroke="#c98a42" stroke-width="7" fill="none"/><path d="M-400 782H1400V800H-400zM-400 878H1400V898H-400z" fill="#b9732f" stroke="#5a3214" stroke-width="3"/>${[60,500,940].map(x=>`<rect x="${x-13}" y="766" width="26" height="140" rx="5" fill="#b9732f" stroke="#5a3214" stroke-width="3"/><circle cx="${x}" cy="756" r="15" fill="#c98a42" stroke="#5a3214" stroke-width="3"/>`).join('')}`;
+
 /* REPAINT: Painter is painting these again (team/chatgpt-queue.md). When they come, cut them under these names in tools/prep_play5.py and they are used at once:
    td_s0-4 and td_b0-4, a man dancing with a scroll, from the side and from behind (torah-dancers.png);
    wst, the women's side with everybody dancing, 1000 by 1500, which goes behind my own ring (women-simchat-torah.png);
@@ -107,7 +110,7 @@ function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kis
   page=async(c,sub,lines,ok,why,title,back)=>{const shut=lines.length,draw=l=>boxed(700,pageH(shut)+60,(back||`<svg x="-900" y="-700" width="2500" height="2500" viewBox="0 0 1000 1000">${pic(S.t>1100?'bimn':'bimf',0,0,1000,1000)}</svg><rect x="-3000" y="-3000" width="7000" height="7000" fill="#1b140c" opacity=".35"/>`)+pageS(30,lines.map(L=>[...L.slice(0,4),l===L[0],!l]),title),[0,0,700,pageH(shut)+60]);
    draw();for(;;){q=await pickOne(c,sub,[]);if(gone())return;if(q===ok)break;A.no();helped('simt');wrongCap();c=why[q]||why.x;sub=''}A.good(3);draw(q);return q},
   /* the men's ring at the bimah, and the women's side below it, behind a screen */
-  RG=[498,566,282,150],SCREEN=()=>`<svg x="-400" y="880" width="1800" height="1700" viewBox="150 600 700 285" preserveAspectRatio="none">${pic(S.t>1100||S.t<300?'bimn':'bimf',0,0,1000,1000)}</svg><path d="M-400 880H1400V900H-400z" fill="#3a2417" opacity=".3"/><rect x="-400" y="790" width="1800" height="96" fill="#8f5522" opacity=".5"/><path d="${[...Array(62)].map((_,i)=>`M${-400+i*30} 790l48 96M${-352+i*30} 790l-48 96`).join('')}" stroke="#c98a42" stroke-width="7" fill="none"/><path d="M-400 782H1400V800H-400zM-400 878H1400V898H-400z" fill="#b9732f" stroke="#5a3214" stroke-width="3"/>${[60,500,940].map(x=>`<rect x="${x-13}" y="766" width="26" height="140" rx="5" fill="#b9732f" stroke="#5a3214" stroke-width="3"/><circle cx="${x}" cy="756" r="15" fill="#c98a42" stroke="#5a3214" stroke-width="3"/>`).join('')}`,
+  RG=[498,566,282,150],
   meB=()=>shabMe()+'_back';
  S.L=S.Ls=1;NO=0;
 

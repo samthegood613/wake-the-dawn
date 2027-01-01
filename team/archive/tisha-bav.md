@@ -1,0 +1,106 @@
+# Tisha B’Av: lines taken out on 1 January 2027
+
+The chapter was rebuilt so that I do it and don’t read it. These lines stood in the old one, in this order. Nothing of the halachah in them was overruled: each is now either something I do, or said in fewer words.
+
+
+## TISHA B'AV: the last meal, a low seat, Eichah, and what was lost
+- It’s the afternoon before Tisha B’Av. The fast begins at sunset.
+- It’s early afternoon, and I’m hungry. What do I do?
+- Have a proper meal now
+- Wait, and have one big meal just before sunset
+- A normal meal is eaten earlier in the afternoon. The last meal, before the fast, is a small and plain one.
+- Later that afternoon
+- What goes on my plate for the last meal?
+- I choose a couple of things.
+- This is my meal
+- No meat at the last meal. I put the chicken back in the fridge.
+- No fish at the last meal either. I put it back.
+- No wine at the last meal. I put the glass away.
+- I’m fasting until tomorrow night. I put at least two things on my plate.
+- Soon the sun will set.
+- What do I take to shul tonight?
+- The shul will be dark, and we sit low.
+- From sunset I don’t drink until the stars come out tomorrow. The water stays here.
+- The sun is going down. There’s one thing to take off.
+- My leather shoes are off. What do I put on?
+- My smart leather pair
+- Canvas sneakers
+- Rubber sandals
+- Canvas sneakers. No leather in them.
+- Rubber sandals. No leather in them.
+- The leather pair can stay by the wall until tomorrow night.
+- Walking to shul
+- Reading Eichah
+- Being close as husband and wife
+- From sunset until the stars come out tomorrow, five things wait.
+- I tap all five.
+- I can walk to shul. Going isn’t one of the five.
+- Eichah is read tonight. It isn’t one of the five.
+- Shoes that aren’t leather are allowed.
+- A low seat is fine. It’s how we sit until midday.
+- Think of the basin.
+- Think of what I rub into my skin.
+- Think of my feet.
+- One of them is for married people.
+- Eating and drinking, washing, creams and oils, leather shoes, and being close as husband and wife.
+- The shul looks different tonight.
+- Most of the lights are off. After Ma’ariv we’ll read Eichah.
+- The curtain has been taken down from the ark.
+- In my usual seat
+- Low down, on my cushion
+- Low down, on the floor
+- I’ll stand at the back
+- Not up on the seat tonight. We sit low.
+- Tonight we don’t stand about. We sit, and we sit low.
+- I put my cushion down and sit low.
+- I didn’t bring a cushion, so I sit on the bare floor.
+- All round me people are sitting low.
+- Answer softly, with a nod
+- Look away and say nothing
+- My torch is just enough to follow the words.
+- It’s too dim to follow easily.
+- Before bed I’d like to learn a little. What shall I open?
+- First I want to know what happened on this day. Five things did.
+- The people had come out of Egypt. In the wilderness, that whole generation was told that it would not go into the Land.
+- Why did it happen?
+- Baseless hatred weakened Jerusalem. People hating each other for nothing.
+- Is there someone I’ve been cold to, for no good reason?
+- I know who it is. I won’t do it tonight. I’ll do it when the fast is over.
+- Starting with the things I say when somebody isn’t there.
+- At Shacharit we sit low again, and we say kinot.
+- Kinot are sad poems, for what was lost. I follow them page by page.
+- I daven Shacharit at home, sit on my cushion and open the kinot.
+- I daven Shacharit at home, sit on the floor and open the kinot.
+- Kinot are sad poems, for what was lost. I read them slowly.
+- It’s morning. I’ll sit low and say kinot. Where?
+- My siddur. There’s something else I’ll need.
+- The kinot. And something to daven from.
+- I’m still sitting low. Until when?
+- Until the fast is over
+- Until I’ve finished the kinot
+- The fast goes on until the stars come out, but the low seat doesn’t. We sit low until midday.
+- It goes by the time of day. We sit low until midday.
+- It’s past midday. I get up, and I can sit on a chair again.
+- Wait for Mincha
+- Mincha. What do I put on first of all?
+- This morning I reached for them. Now is their time.
+- They waited for Mincha.
+- In the Amidah at Mincha, something is added today. What is it?
+- Nachem, asking for comfort
+- Hallel, songs of praise
+- Nothing is added
+- At Mincha today the addition is Nachem.
+- At Mincha today we add one prayer, called Nachem.
+- I say Nachem. It asks Hashem to comfort Jerusalem and those who mourn for it.
+- Wait for nightfall
+- The sun has just set, and I’m very thirsty. When may I drink?
+- Now, the sun is down
+- When the stars come out
+- Not quite yet. The fast lasts until the stars come out.
+- The stars are out. What do I have first?
+- A chicken supper
+- Water and some fruit
+- A glass of wine
+- Meat and wine wait until midday tomorrow.
+- Pick up my phone
+- I write: “I’ve been distant, and there was no good reason. I’m sorry.”
