@@ -1925,3 +1925,7 @@ Done: the new month went from 8% taps on things to about 70%, and the Omer from 
 Done: the dayanim differ only about the Havdalah flame (Mishnah Berurah 296:31, Kitzur 96:9, Igrot Moshe Orach Chaim 5:9:9). The Havdalah song waits at the end of each bracha, by Sam's times. Shmitta is eidut as well.
 Done: a page left open on a phone kept an old version, and with it the old car. The opening page now offers the newer one, and About says when this version was made.
 For Painter: the Omer board, the siddur page, wall calendars, the shul yard at night, branches, and potatoes in foil.
+
+## 1 January, 12:11 SA time · Editor · Havdalah by itself
+Done: the game's address with #havdalah at the end opens on Havdalah alone, as Daniel or Rachel, from the drawer to Shavua tov. The song starts each bracha at its own place.
+Next: Sam's notes on Sukkot are with the helper who is rebuilding it.
