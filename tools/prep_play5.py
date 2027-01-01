@@ -6,7 +6,7 @@ bimf, bimo  originals/shul-bimah.png and shul-bimah-open.png: the floor of the s
 sef_r b g  originals/torah-scrolls.png: one scroll in its cover. Our shul has three, so the velvet is tinted blue and green for the other two
 scr_l, scr_r, scr_m  the open scroll: its two rollers and the writing between them
 stall  originals/sukkot-shop.png, with the painted etrogim taken out of their boxes, because the game puts its own in them
-td_*, wst, kht, tbn  not yet: the dancers, the women's side, the children under the tallit and the shul at night are being repainted. See REPAINT below"""
+The yard, the shul from both sides, the children under the tallit and the shul at night are in prep_play5b.py"""
 import json,sys,os,numpy as np,cv2
 from PIL import Image
 sys.path.insert(0,'tools')
