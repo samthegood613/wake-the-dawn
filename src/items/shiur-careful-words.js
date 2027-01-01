@@ -42,7 +42,7 @@ const CW_SRC='Peninei Halacha, Likutim II 1:11',CW_SRC3='Peninei Halacha, Likuti
   {c:'cake',a:'re',n:'Miriam, on Tali’s cake',tell:['“Rechilut comes from rochel, a pedlar. I go from one person to another and say, ‘This is what he said about you.’”',CW_SRC],
    eg:'“Miriam told me that Tali’s cake was dry. I go and tell Tali. It’s true, and I mean no harm. It’s forbidden, because words like these start quarrels.”',read:'Miriam told me that Tali’s cake was dry. I go and tell Tali.'},
   {c:'plumb',a:'ok',n:'Noa’s plumber',tell:['“Those three are forbidden by the Torah. The fourth place is for what’s allowed. To save a friend from a trap, I may warn him.”',CW_SRC3],
-   eg:'“Noa is about to pay a plumber. Last year he took my deposit and never came. I tell Noa what happened to me. I mean only to save her, and I take great care not to exaggerate.”',read:'Noa is about to pay a plumber. Last year he took my deposit and never came. I tell Noa what happened to me.'}],
+   eg:'“Noa is about to pay a plumber. Last year he took my deposit and never came. She hasn’t asked me, and I go and tell her what happened to me. I mean only to save her, and I take great care not to exaggerate.”',read:'Noa is about to pay a plumber. Last year he took my deposit and never came. She hasn’t asked me, and I go and tell her.'}],
  /* mine. q: the case. say: the Rabbi's words when it's placed, and the source. no: the reason for each wrong place */
  CW_MINE=[
   {c:'listen',a:'lh',n:'I only listen',q:'Josh says, “Have you heard why Leah left her job?” I say nothing about Leah. I listen to the story.',
@@ -53,16 +53,7 @@ const CW_SRC='Peninei Halacha, Likutim II 1:11',CW_SRC3='Peninei Halacha, Likuti
    no:{ok:'Nobody needed to know it. They laughed, and they also heard why Dan was dismissed.',sr:'What I said about Dan is true.',re:'I haven’t carried anyone’s words to Dan. I told a true story that shames him.'}},
   {c:'ezra',a:'re',n:'I tell Ezra what Ari said',q:'Ari said that Ezra’s dvar Torah was too long. I tell Ezra what Ari said, so that he knows.',
    say:['“Rechilut. Ari did say it, and I meant well. Now Ezra knows what Ari said about him, and that’s how a quarrel starts.”',CW_SRC],
-   no:{ok:'Ezra isn’t in any danger. He has only learnt what Ari said about him.',lh:'I carried Ari’s words to the person they were about. That has a name of its own.',sr:'Ari did say it.'}},
-  {c:'all',a:'sr',n:'“He cheats everybody”',q:'Noa is about to pay the plumber. I tell her, “He cheats everybody.” I know only what he did to me.',
-   say:['“Hotza’at shem ra. I know what he did to me. ‘Everybody’ is more than I know, so part of what I said is false.”','Chafetz Chaim, Lashon Hara 1:1. '+CW_SRC3],
-   no:{ok:'A warning is allowed when I take great care not to exaggerate. “Everybody” is more than I know.',lh:'Lashon hara is true. I don’t know that he cheats everybody.',re:'I’m not carrying anyone’s words. I’ve said more than I know.'}},
-  {c:'unasked',a:'ok',n:'Noa hasn’t asked me',q:'Noa is about to pay the plumber who took my deposit. She hasn’t asked me about him. I go and tell her what happened to me.',
-   say:['“Allowed. And when it’s likely that she’ll be cheated, I must go and warn her, even though she hasn’t asked.”',CW_SRC3],
-   no:{lh:'It’s true and it shames him, but Noa is about to lose her money, and I can save her from that.',sr:'What he did to me is true, and I say no more than that.',re:'I’m not carrying anyone’s words. Noa is about to lose her money, and I can save her from that.'}},
-  {c:'done',a:'lh',n:'The work is finished',q:'The plumber finished Noa’s bathroom last month, and she has paid him. Now I tell her what he did to me last year.',
-   say:['“Lashon hara. There’s nothing left to save Noa from. What remains is a true story that shames him.”',CW_SRC3],
-   no:{ok:'A warning is there to save someone from a trap. Noa has paid, and the work is done.',sr:'What he did to me is true.',re:'I’m not carrying anyone’s words. I’m telling a true story that shames him.'}}];
+   no:{ok:'Ezra isn’t in any danger. He has only learnt what Ari said about him.',lh:'I carried Ari’s words to the person they were about. That has a name of its own.',sr:'Ari did say it.'}}];
 function carefulAt(who,tale){run++;S=fresh(who,2);S.yr='careful';S.tale=tale;S.pose='up';S.t=1185;F().dressed=1;busy=false;tx=null;clearHint();$('#title').classList.remove('on');$('#lids').className='open';careful()}
 function careful(){const my=++run,gone=()=>my!==run;(async()=>{let q,cur='',taught=0,fresh7='';const slip=new Set();const d=fit6().d,M={},ALL=[...CW_HIS,...CW_MINE],P=k=>CW_PILE.find(p=>p.k===k),C=c=>ALL.find(x=>x.c===c),
  room=()=>easel(900,1350,450,`<g transform="translate(0 ${d})"><g transform="scale(1 -1)">${pic(TEACH.pic,0,-2,900,1350)}</g>${pic(TEACH.pic,0,0,900,1350)}</g>`),
@@ -87,11 +78,11 @@ function careful(){const my=++run,gone=()=>my!==run;(async()=>{let q,cur='',taug
  room();q=await pickOne(`${TEACH.n}: “Come and sit. Here’s a question. Something is true. May I say it?”`,'A few others are sitting round the table.',[['y','Yes, if it’s true'],['n','No']]);if(gone())return;
  await okay(q==='y'?'“Not always. Most lashon hara is true.”':'“Not always. Sometimes I must say it.”','','Go on');if(gone())return;
  await okay('“The Torah says, ‘Do not go about carrying tales among your people.’ The Rambam divides this into three.”','Vayikra 19:16. '+CW_SRC,'Go on');if(gone())return;
- wood();await show('“I’ve put ten cases on the table. I’ll place the first four.”','','The first');if(gone())return;
+ wood();await show('“I’ve put seven cases on the table. I’ll place the first four.”','','The first');if(gone())return;
  for(const x of CW_HIS){taught++;await show(x.tell[0],x.tell[1],'His case');if(gone())return;
   M[x.c]=x.a;fresh7=cur=x.c;A.cloth();A.tone(140,.12,.12);await show(x.eg,`${TEACH.n} places the card.`,taught<4?'The next one':'My turn');if(gone())return;cur=''}
  /* mine: any card, then its place */
- let c='“The other six are yours, in any order.”',s='I tap a card, and then the place where it goes.';
+ let c='“The other three are yours, in any order.”',s='I tap a card, and then the place where it goes.';
  while(CW_MINE.some(x=>!M[x.c])){q=await show(c,s,'','mine');if(gone())return;const[w,v]=q.split(':');
   if(w==='c'){cur=v;c=C(v).q;s='';A.tick();continue}
   const x=C(cur);if(v!==x.a){A.no();helped('careful');slip.add(cur);c='No. '+x.no[v];s=x.q;continue}
@@ -101,4 +92,4 @@ function careful(){const my=++run,gone=()=>my!==run;(async()=>{let q,cur='',taug
  room();q=await pickOne('“Now ask me something.”','',[['hear','What do I do when someone starts telling me?'],['why','Why is it so serious? They’re only words']]);if(gone())return;
  await okay(q==='hear'?'“Say that you’d rather not hear it, and talk about something else. The Rambam says not to sit with people who make a habit of lashon hara, or listen to them.”':'“The Sages say that the second Temple was destroyed because of baseless hatred and lashon hara.”',(q==='hear'?'Rambam, Hilchot De’ot 7:6':'Yoma 9b')+', in '+CW_SRC,'Thank you');if(gone())return;
  if(!knows('careful'))LS.set('learnt_'+S.who,[...learnt(),'careful']);
- yearEnd('A shiur on lashon hara',['I learnt three names: lashon hara, hotza’at shem ra and rechilut. I learnt when a warning is allowed.','I placed six cases.'+(slip.size?` ${slip.size===1?'One':slip.size} went to the wrong place first, and I heard the reason.`:''),'The page is on my bookshelf now, in the Chafetz Chaim.'],'Sit down again',()=>carefulAt(S.who))})()}
+ yearEnd('A shiur on lashon hara',['I learnt three names: lashon hara, hotza’at shem ra and rechilut. I learnt when a warning is allowed.','I placed three cases.'+(slip.size?` ${slip.size===1?'One':slip.size} went to the wrong place first, and I heard the reason.`:''),'The page is on my bookshelf now, in the Chafetz Chaim.'],'Sit down again',()=>carefulAt(S.who))})()}
