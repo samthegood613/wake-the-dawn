@@ -12,6 +12,8 @@ Sam has closed this. He approved `originals/rabbi-new-sheet.png` and `originals/
 - When a scene needs him, **leave his place empty**: an empty chair, or clear floor. Editor puts him there from the approved sheets.
 - `originals/rabbi-shiur.png` stays in the game as it is. Sam loves it.
 
+**A new design is being planned** (Sam, 1 January). He will bring you its brief himself, in your chat. Until he does, the rules above stand: don't start it, and don't put his photographs or any trial of it in this repository, which is public.
+
 ## Questions of halachah
 **Don't ask Sam, and don't stop.** Write the question in the pull request under "For Editor", paint what this page says, and go on to the next picture. Editor looks it up in Peninei Halacha and takes to Sam only what that doesn't settle. If a picture can't be painted without the answer, skip it and take the next.
 
@@ -52,8 +54,21 @@ The hands, the etrog and the two poses are right. **The myrtle and the willow ar
 - a. **The shul standing.** Sam: "If its Amida we should be standing". The same view and the same four levels as your seated ones, with everybody on their feet, feet together, facing the ark, and their books in their hands. Start with Shabbat, then the full shul, then the weekday, then Yom Tov. Each man stands in front of his seat, never through the pew. Tallitot as in the seated ones, and tefillin on the weekday only.
 - b. **The third meal in shul, a new picture.** Sam: "Layout is a little like the last supper. Have the Rabbi in it and change the picture balance". So no long table seen from the front with everyone behind it. Look in from a corner of the hall at two or three round tables, men on every side of them, some with their backs to us, singing. Bread, salads and fish in the middle. Dusk in the windows. At the nearest table, on the left, leave **one empty chair turned towards us**: the Rabbi goes there, and we place him. 1024 by 1536.
 - c. **Friday night in shul, lit by its lamps.** Sam: "More light, from lights not windows". The same Shabbat view, seated, every man in a suit or a white shirt and no tallitot, dark blue night in the windows, the hanging lamps lit, warm light on the pews. 1024 by 1536.
-- d. **A bimah and a bookcase.** Sam wants both in the shul. In the standing pictures (a), paint a wooden bimah in the men's half with a cloth on it, and a tall bookcase of plain-backed siddurim and chumashim against the side wall. The same bimah and bookcase in all four. Nobody stands through either.
 **Don't paint** friends round the Rabbi's table again. Sam's own picture of the shiur is the scene.
+
+### 2b. Received, 1 January, thank you
+The four standing shuls, Friday night lit by its lamps, the third meal at round tables, both sukkah tables (Sam said yes to both), the mugs, the cheese, the sukkah materials and the lulav's six directions. The pictures of people are with Sam. **Don't paint any of these again** unless it's listed here:
+- a. **The standing shuls, all four, again.** Sam has looked at them. Keep the room, the view and how full each one is. Change these, in every one:
+  - **The tallit from behind is a rectangle.** It hangs straight down the back from the shoulders to the thighs, with a straight lower edge, a square corner with tzitzit at each side, and its stripes running straight down near the two side edges. No triangle, no point, no V of stripes. The seated pictures have it right.
+  - **The bimah is at the front,** between the ark and the first pews, on clear floor. None at the back near us.
+  - **Over the ark, the Aseret HaDibrot:** two joined tablets with rounded tops. No letters, only plain lines where the writing would be.
+  - **Everybody's feet are on the floor,** in front of their own seat. In the Shabbat picture two women at the back stand on the pews.
+  - **Women's heads vary:** some hats, several scarves tied at the back of the neck, some sheitels, and uncovered hair for girls. At least a third of the covered heads have scarves. Never a scarf round the chin.
+  - **On the weekday every man wears tefillin,** not only the front row: the strap round the head, with its knot at the back of the neck.
+- a2. **Friday night in shul.** Sam: "Beautiful but you need to replace the bookshelf and show stars outside". Put back the bookcase from the standing pictures, in the same place, and small stars in the dark blue of the windows. Add the front bimah and the tablets over the ark, as above. Change nothing else.
+- a3. **The third meal.** Sam: "Good design but every table is the same. Make more diversity in people's clothes and even mixture of people, one is a family table with mom and dad and kids and friends so it's not men only". Keep the hall, the three round tables, the dusk and the empty chair at the front left. Make each table different. One is a family: mother, father, children and friends. One is older men and women. One is men singing. Different ages, jackets, shirts, jerseys, dresses, and no row of navy suits. Different food on each.
+- b. **The friends at Kiddush** (`kiddush-with-friends.png`), a new arrangement. Sam: "a little guys and dolls ... I'm seeing all of that flirting of young 20s here ... just not what we're going for here. Beautiful picture though". The faces, clothes, table and mountain are right. What's wrong is two rows facing each other across a gap, everyone gazing over it. Instead, small groups of mixed ages, at different distances, busy with the food and with each other: Daniel and Ezra with an older man, one of them taking cake; Rachel and Noa with an older woman, listening to her; Josh pouring juice for a child, and Leah passing him a cup. Nobody looks across the room at anyone. Hands are busy and smiles are small. Leave clear floor between the groups.
+- c. **For every picture of the friends from now on:** they look at the food, the book, the person who is speaking or the thing they're doing. No chins on hands, no gazing, no row of boys facing a row of girls. Put children, parents and older people among them.
 
 ### 3b. Breakfast, props on green
 - a. My coffee mug, plain and blue-grey, like the mugs on the kitchen shelf: black coffee, coffee with milk, and empty. Seen from the side, a little from above.
@@ -66,7 +81,7 @@ The hands, the etrog and the two poses are right. **The myrtle and the willow ar
 - g. The Judaica shop's Sukkot table: etrogim in boxes, lulavim standing in a bucket, the lady at the counter. 900 by 1350.
 
 ### 5. Hoshanot and Simchat Torah
-- a. The shul looking down at the bimah in the middle, clear floor all round it, the ark at the far end. Day, 1200 by 1200. Then the same with the ark open and empty.
+- a. The shul looking down at the bimah, which stands at the front between the ark and the first pews, with clear floor all round it for dancing. The ark behind it, with the two tablets above. Day, 1200 by 1200. Then the same with the ark open and empty.
 - b. On green, from the side and from behind: four men walking, each with a lulav and etrog. Then five men each holding a Torah scroll in a velvet cover upright against the right shoulder, dancing. Then Daniel, Ezra and Ari the same.
 - c. A Torah scroll in red velvet with a silver crown and breastplate; and one open on its rollers, with lines too small to read and no real letters.
 - d. The women's section, looking at the dancing, with Rachel from behind, three women beside her and children at the front, one with a paper flag. 900 by 1350.
