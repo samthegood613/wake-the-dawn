@@ -2115,3 +2115,8 @@ Done: the Omer, Shavuot, the Three Weeks, Tisha B'Av, Elul with the Ten Days, Ro
 Put right in the pictures: on Tisha B'Av, and in the break on Yom Kippur, people stood in leather shoes, and now they're canvas (`tools/prep_canvas.py`). At Yizkor the others are seen to go and to come back. Josh's father stands by the fire on Lag BaOmer. The two of us are on the steps at dawn on Shavuot. I'm seen in shul with my tefillin on at Mincha on Tisha B'Av. My friend is seen greeting me there. The jersey and the Shabbat clothes of the Three Weeks no longer hang in the air.
 Changed: on Lag BaOmer the button said that I shake his father's hand, also when I was Rachel. Now I tap him, and say "Shalom aleichem". In Yom Kippur it says Musaf and Mincha, as in the other chapters.
 Left: Minchah is still spelt so in Chol Hamoed and in the page of words. At the simanim the longest words cover the guests' faces on a small phone.
+
+## 1 January, 22:40 SA time · Editor · Two helpers' halves joined
+**Done.** Purim, Chanukah, the week before Pesach, Sukkot and Simchat Torah, and the Omer to Yom Kippur, are read through and joined. Painter's jug with the broken seal is in the Chanukah show. A dark room stays dark to the bottom of the phone.
+**Not done.** The sizes in Yom Kippur (food, phone, siddur), Tisha B'Av (siddur, tefillin) and Sukkot (Ezra and the table in the yard) are still off by the ruler. Josh's father wears a suit at the bonfire, and Josh has no suit for his own Kiddush.
+**Next.** The everyday chapters, when the third helper is done. Then the sizes, and the regrouped chapter list when Sam has answered.
