@@ -68,8 +68,8 @@ def run(b,who,W,H,only=''):
     def crown():
         sh('crown')
         for i in range(30):
-            pg.wait_for_function("()=>document.querySelector('#shul .tp[data-g=again]')||/crown|leave it there/.test(document.querySelector('#cap').innerText)||document.querySelector('#shul .tp[data-g^=f] circle[r]')",timeout=20000);pg.wait_for_timeout(1300)
-            if has('again') or re.search('wears|We get|leave it',cap()):break
+            pg.wait_for_function("()=>document.querySelector('#shul .tp[data-g=again]')||/across, and|We’re across|leave it there/.test(document.querySelector('#cap').innerText)||document.querySelector('#shul .tp[data-g^=f] circle[r]')",timeout=20000);pg.wait_for_timeout(1300)
+            if has('again') or re.search('across, and|We’re across|leave it',cap()):break
             L=pg.evaluate("()=>[...document.querySelectorAll('#shul .tp.hnd[data-g^=f]')].map(e=>e.dataset.g).sort()")
             for g in L:
                 a=cap();h=pg.evaluate("()=>document.querySelector('#shul svg').innerHTML.length");T.tap(g)
@@ -98,7 +98,7 @@ def run(b,who,W,H,only=''):
         shelf(k);T.tap('lid');sh('open_'+k);T.tap('in');dict(pairs=pairs,muddle=muddle,mount=mount,stack=stack,rain=rain,crown=crown)[k]()
         pg.wait_for_selector('#shul .tp[data-g=again]',state='attached',timeout=20000);pg.wait_for_timeout(300);ok('Torah now' in cap(),'offer: '+cap());sh('offer')
         if does=='learn':learn(k)
-        else:T.tap(does)
+        else:T.tap(does);pg.wait_for_timeout(300)
     if only!='park':
         pg.evaluate(f"void GAMES('{who}','shelf')");till('Ella and Micah');pg.wait_for_timeout(700);sh('door');pg.click(f"[data-v={'in' if K else 'no'}]");pg.wait_for_selector('#shul .tp[data-g=beep]',state='attached');pg.wait_for_timeout(700);sh('shelf')
         if only in('','shelf'):
@@ -120,7 +120,7 @@ def run(b,who,W,H,only=''):
         tp=lambda g:pg.evaluate(f"document.querySelector('#shul .tp[data-g={g}]').dispatchEvent(new MouseEvent('click',{{bubbles:true}}))")
         pg.wait_for_function("()=>!document.querySelector('#gsw').dataset.near");tp('girl');ok('I wait' in cap(),'too early: '+cap())
         for i in range(5):pg.wait_for_function("()=>document.querySelector('#gsw').dataset.near");tp('girl');pg.wait_for_timeout(150) if i!=3 else sh('pushed');pg.wait_for_function("()=>!document.querySelector('#gsw')||!document.querySelector('#gsw').dataset.near")
-        till('by itself');sh('fell');T.tap('ball');ok('on grass' in cap(),'fallen: '+cap());pg.click('[data-hb]');pg.wait_for_selector('#shul .tp[data-g=foot]',state='attached');pg.wait_for_timeout(700);sh('pond');T.tap('foot');ok('Football' in cap(),'football: '+cap());red('football');sh('football');pg.wait_for_selector('#panel [data-v=ok]');pg.click('#panel [data-v=ok]');till('fetch the ball')
+        till('by itself');sh('fell');T.tap('ball');ok('paved floor' in cap(),'fallen: '+cap());pg.click('[data-hb]');pg.wait_for_selector('#shul .tp[data-g=foot]',state='attached');pg.wait_for_timeout(700);sh('pond');T.tap('foot');ok('Football' in cap(),'football: '+cap());red('football');sh('football');pg.wait_for_selector('#panel [data-v=ok]');pg.click('#panel [data-v=ok]');till('fetch the ball')
         T.tap('run');pg.wait_for_selector('#shul .tp[data-g=kd3][data-near]',state='attached');sh('catch')
         for g in('kd2','kd3','kd0'):
             pg.wait_for_selector(f'#shul .tp[data-g={g}][data-near="1"]',state='attached',timeout=25000);tp(g);pg.wait_for_timeout(200);sh('caught')
