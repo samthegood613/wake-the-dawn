@@ -54,7 +54,7 @@ function shavuot(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='
  for(;;){at(45);
   let q=await pickOne('It’s a quarter to one. Two things are starting.','I can’t be at both.',[['shiur','The Rabbi’s shiur on Ruth, in the hall',1],['sit',`The next word, with ${C}`,1],['bed','Go home to bed']]);if(gone())return;
   if(q==='bed'){bed=true;break}
-  if(q==='sit'){await sitting(C,done,gone);if(gone())return;did.push('I stayed at the table, and missed the shiur.')}
+  if(q==='sit'){await sitting(C,done,gone);if(gone())return;did.push('I missed the Rabbi’s shiur.')}
   else{await okay('In the hall, men and women sit together for the shiur. The Rabbi: “Ruth has no laws in it. So why was it written?”','','Listen');if(gone())return;
    await okay('“To teach how great the reward is for acts of kindness.”','Ruth Rabbah 2:14');if(gone())return;
    await okay(`The Rabbi: “Where is the kindness?” ${O} answers from the next row. “She went out to glean, so that Naomi could eat.”`,`I met ${O} at Ezra’s seder.`,`Go back to ${C}`);if(gone())return;
@@ -84,4 +84,5 @@ function shavuot(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='
  if(!bed){$('#fade').style.opacity=1;await wait(650);if(gone())return;at(375);S.L=S.Ls=.7;easel(1500,1000,760,`<image href="${IMG.view}" width="1500" height="1000"/>`);$('#panel').innerHTML='';cap('');$('#fade').style.opacity=0;await wait(300);
   await okay('We go out onto the steps. The sky is getting light behind the mountain.','','Go in to daven');if(gone())return;
   await okay('I use the bathroom and wash my hands, and say the bracha. Then I listen to the brachot on Torah from someone who slept at home.','We’ll daven together as the sun comes up.','Finish');if(gone())return}
- yearEnd('The night of Shavuot',[`With ${C} I asked ${list}.`,...did,bed?'Then I went home to bed, so that I’d be awake for davening.':nap?'I saw the dawn from the steps.':'I stayed until the morning, and saw the dawn from the steps.',...(did.length>1?[]:['In shul we’ll hear the Ten Commandments read from the Torah.'])],'Learn again',shavuot)})()}
+ await yizkorDay('shav','It’s the second day of Shavuot, and I’m back in shul.','This morning we read Megillat Ruth.',gone);if(gone())return;
+ yearEnd('The night of Shavuot',[`With ${C} I asked ${list}.`,...did,(bed?'Then I went home to bed. ':nap?'':'I stayed until the morning. ')+'On the second day I heard Megillat Ruth.'],'Learn again',shavuot)})()}

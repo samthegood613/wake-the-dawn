@@ -5,9 +5,12 @@
    Halachah: only Peninei Halakha, Pesah (book 4), English, ph.yhb.org.il/en/04-CC-SS. Section numbers are beside each rule below, as CC-SS.
    The sale is a paper form that I fill in and give to my Rabbi (06-04: the seller reads the contract, writes name and address clearly, gives a number,
    says where the chametz is, and does not list what is stuck to his pots). Sam: I choose by tapping the thing, so I tap the lines of the form.
-   Glass (11-12): three opinions among the Rishonim. Many Ashkenazim have the custom not to kasher glass; the middle opinion, that glass is like metal and
-   is kashered in boiling water, is the main one; a family keeps its own custom. What was only used cold is rinsed (10-01, 10-02).
-   The siyum (13-05): refreshments are served afterwards, and a firstborn who shares in them no longer has to fast. The brachot are Mezonot and then Shehakol
+   Glass. Sam, 1 January 2027: "In SA we do the 3 day soak". 11-12 has the three opinions, calls boiling water the main one, and doesn't mention a soak.
+   10-13 has the soak, for things that chametz stood in cold for 24 hours, and its own example is a beer glass: a day in water, new water, a day, new water, a day.
+   What was only used cold is rinsed (10-13), and glass that held hot chametz isn't settled here, so the game's glasses held cold drinks.
+   The fast of the firstborn. Sam, 1 January 2027: no alarm; Daniel is a firstborn and goes to a siyum, Rachel isn't one.
+   13-03 what it remembers, and that it is a custom; 13-04 who; 13-05 refreshments are served afterwards, and a firstborn who shares in them no longer has to fast.
+   The brachot are Mezonot and then Shehakol
    (Peninei Halacha, Berakhot 9:8, as in meal.js).
    The text that was here before is kept: git show doors:src/items/pesach-the-week-before.js */
 YEAR.prep={n:'The week before Pesach',s:'Cleaning, selling and making the kitchen ready',b:'Peninei Halacha',src:'Pesach 4 to 13',c:'#2c4a7c',own:1,p:[],go:beforePesach};
@@ -201,7 +204,16 @@ function beforePesach(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.wh
   PAN=S_('M-70 -10h120q0 50 -60 50t-60 -50z','#2a2d38')+'<path d="M50 -4l62 -18" stroke="#3a2417" stroke-width="18" stroke-linecap="round"/>',
   FORKS='<g fill="none" stroke="#8a8f9c" stroke-width="12" stroke-linecap="round"><path d="M-34 -40v26q0 14 14 14t14 -14v-26M-20 0v48M28 -42q-18 8 -12 42h12v48"/></g>',
   MUG=S_('M-40 -36h70v66q0 16 -35 16t-35 -16z','#b0663a')+'<path d="M30 -20q36 4 0 38" fill="none" stroke="#3a2417" stroke-width="10"/>',
-  DISH=S_('M-70 -12h140q-10 52 -70 52t-70 -52z','#dff1ff99'),
+  GLASS=(x,foot,h=90)=>pic('gl0',x-h*1.118,foot-h*1.13,h*2.1875,h*1.333),GLASSES=GLASS(-34,38)+GLASS(36,44),
+  /* the glasses in a basin under the kitchen tap. lv how full it is, n how many glasses are in it, run 1 while the water runs, chip the day */
+  basin=(lv,n,run=0,chip=null,tips=0)=>`<rect x="300" y="34" width="26" height="96" rx="12" fill="#9aa0ac" ${L}/><path d="M322 62h146q34 0 34 34v44h-42v-34h-138z" fill="#b9bfc9" ${L}/>${run?'<path d="M481 140V330" stroke="#9fd2ee" stroke-width="20" stroke-linecap="round"/>':''}<ellipse cx="400" cy="524" rx="270" ry="26" fill="#3a2010" opacity=".28"/><g transform="rotate(${tips} 660 500)"><path d="M110 330L176 490Q190 524 240 524H560Q610 524 624 490L690 330z" fill="#e9eef4" ${L}/><ellipse cx="400" cy="330" rx="290" ry="140" fill="#f7fafc" ${L}/><ellipse cx="400" cy="340" rx="258" ry="116" fill="#d5dee8"/>${[[290,412],[400,436],[510,412]].slice(0,n).map(([x,y])=>`<ellipse cx="${x}" cy="${y-5}" rx="46" ry="10" fill="#3a2010" opacity=".2"/>`+GLASS(x,y,128)).join('')}<ellipse cx="400" cy="340" rx="${215+43*lv}" ry="${92+24*lv}" fill="#7fc1e8" opacity="${lv?.2+.36*lv:0}"/>${lv>.6?'<path d="M215 318q34 -14 68 0t68 0M430 278q30 -12 60 0t60 0M455 400q30 -12 60 0t50 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/>':''}</g>`
+   +(chip?`<rect x="20" y="12" width="250" height="116" rx="18" fill="#fff6e2" ${L}/>${words(145,58,chip[0],38)}${words(145,102,chip[1],30,'#5a3a1c')}`:'')+[0,1,2].slice(n).map(i=>`<ellipse cx="${220+i*180}" cy="680" rx="50" ry="10" fill="#3a2010" opacity=".25"/>`+GLASS(220+i*180,686,128)).join(''),
+  basinAt=(...a)=>{const t=a.pop();draw(`<rect x="-2000" y="-2000" width="5000" height="2190" fill="#e6ece9"/><path d="M-2000 90H3000M-2000 -10H3000M-2000 -110H3000M-2000 -210H3000${[...Array(21)].map((_,i)=>`M${-600+i*100} -2000V186`).join('')}" stroke="#c3cfcb" stroke-width="4"/><path d="M-2000 188H3000" stroke="#8a7750" stroke-width="6"/>`+basin(...a)+t,'#b8a284',[20,0,760,700])},
+  /* Nisan, from today to the seder. from and to: the days the glasses are in the water */
+  NIS=[10,11,12,13,14],cellX=d=>30+(d-10)*124,
+  nisan=(from,tap)=>draw(words(400,70,'Nisan',48)+NIS.map(d=>`<rect x="${cellX(d)}" y="110" width="118" height="150" rx="12" fill="${d===14?'#f5d98a':'#fff6e2'}" ${L}/>${words(cellX(d)+59,185,String(d),56)}${d===10?words(cellX(d)+59,235,'today',30,'#8c1f2c'):''}`).join('')+`<rect x="650" y="110" width="120" height="150" rx="12" fill="#2c3a6a" ${L}/><path d="M722 138a30 30 0 1 0 14 46a34 34 0 0 1 -14 -46z" fill="#ffe08a"/>${words(710,238,'seder',34,'#fff')}`
+   +(from?`<rect x="${cellX(from)+59}" y="290" width="372" height="58" rx="29" fill="#7fc1e8" ${L}/>${words(cellX(from)+245,331,'in the water',34)}${words(cellX(from)+59,390,'in',32)}${words(cellX(from)+431,390,'out',32)}`:'')+(tap?NIS.map(d=>TP('n'+d,cellX(d),110,118,150,d+' Nisan')).join(''):''),'#d9c3a0',[0,10,800,400]),
+  flow=async(n,fn)=>{for(let i=1;i<=n;i++){fn(i/n);await wait(65);if(gone())return}},
   TRAY=S_('M-90 -25h180l-14 58h-152z','#6f7484')+'<path d="M-66 -4h132" stroke="#3a2417" stroke-width="5"/>';
  const ST={hob:[375,445,150,50,'The hob'],oven:[385,495,140,135,'The oven'],sink:[520,440,230,80,'The sink and counters'],fridge:[90,300,115,330,'The fridge'],things:[905,210,145,165,'Pots and dishes']},
   overlay=`<g ${L}><rect x="392" y="496" width="128" height="134" fill="#9aa0ac"/><rect x="406" y="536" width="100" height="78" fill="#2a2d38"/><path d="M410 515h92" fill="none"/><rect x="396" y="462" width="120" height="20" fill="#4a4d5c"/></g>`,made=new Set();
@@ -215,6 +227,8 @@ function beforePesach(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.wh
    for(;;){draw(pic_);q=await pickOne(c,'',WAYS);if(gone())return;if(q==='clean')break;wrong();c=early||'First it has to be clean. What first?'}
    await scrub('I clean it well, with soap where I can.','',pic_,bits);if(gone())return;c='It’s clean. What now?';
    for(;;){draw(pic_);q=await pickOne(c,'',[...WAYS.slice(1),['none','Nothing more']]);if(gone())return;if(right.includes(q))return q;wrong();c=why[q]}};
+ /* I tap the kitchen tap, and the basin fills */
+ const fillUp=async(chip,c)=>{basinAt(0,3,0,chip,TP('tap',400,40,160,150,'The tap'));await pickOne(c,'I turn on the tap.',[]);if(gone())return;cap('');$('#panel').innerHTML='';A.water();await flow(16,v=>basinAt(v,3,1,chip,''));if(gone())return;basinAt(1,3,0,chip,'')};
  let way={};
  const DO={
   async hob(){const m=await method('The gas hob',hob(),[[240,300,'crumb'],[400,200,'smear'],[470,420,'crumb'],[600,300,'smear']],['heat','cover'],
@@ -244,48 +258,69 @@ function beforePesach(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.wh
   async fridge(){const why='Only cold food goes in here, so crumbs are the worry. Cleaning is enough.';
    await method('The fridge',fridge,[[300,190,'crumb'],[500,200,'smear'],[340,360,'crumb'],[470,520,'smear'],[260,525,'crumb']],['none'],{heat:why,water:why,cover:why});if(gone())return;
    draw(fridge+tick(400,300));await okay('Clean, and that’s all it needs. The food cupboards are the same.','')},
-  async things(){const TH={cut:['My metal cutlery',FORKS,215,200],pan:['My non-stick pan',PAN,590,200],mug:['My clay mug',MUG,215,430],dish:['My glass dish',DISH,590,430]},got={};
-   const table=()=>draw(`<rect x="10" y="40" width="780" height="540" rx="30" fill="#b98552" ${L}/>`+Object.entries(TH).map(([k,[n,a,x,y]])=>`<g transform="translate(${x} ${y}) scale(1.4)">${a}</g>${TP('t_'+k,x-140,y-100,280,180,n)}${tag(x,y+95,n.slice(3),32)}${got[k]?tick(x+120,y-70):''}`).join(''));
+  async things(){const TH={cut:['My metal cutlery',FORKS,215,200],pan:['My non-stick pan',PAN,590,200],mug:['My clay mug',MUG,215,430],glass:['My glasses',GLASSES,590,430]},got={};
+   const table=()=>draw(`<rect x="10" y="40" width="780" height="540" rx="30" fill="#b98552" ${L}/>`+Object.entries(TH).map(([k,[n,a,x,y]])=>`<g transform="translate(${x} ${y}) scale(${k==='glass'&&got[k]?.3:1.4})">${k==='glass'&&got[k]?`<g transform="translate(-400 -330)">${basin(1,3).replace(/^<rect[^>]*><path[^>]*>/,'')}</g>`:a}</g>${TP('t_'+k,x-140,y-100,280,180,n)}${tag(x,y+95,n.slice(3),32)}${got[k]?tick(x+120,y-70):''}`).join(''));
    let c='Which of these first? I tap one.';
    while(Object.keys(got).length<4){table();q=await pickOne(c,'',[]);if(gone())return;const k=q.slice(2);if(!TH[k]||got[k]){c='Which of the others?';continue}
     const[n,a]=TH[k],one=()=>draw(`<g transform="translate(400 300) scale(3)">${a}</g>`,'#d9c3a0',[150,110,500,380]);A.tick();let t=n+'. What do I do?';
-    for(;;){one();q=await pickOne(t,'',k==='dish'?[['ask','Ask my Rabbi']]:[['boil','Into boiling water'],['oven','Into a hot oven'],['away','Put it away']]);if(gone())return;
+    for(;;){one();q=await pickOne(t,'',k==='glass'?[['ask','Ask my Rabbi']]:[['boil','Into boiling water'],['oven','Into a hot oven'],['away','Put it away']]);if(gone())return;
      if(k==='cut'&&q==='oven'){wrong();t='For forks and spoons, a pot of boiling water is the way.';continue}
      if((k==='pan'||k==='mug')&&q!=='away'){wrong();t=k==='pan'?'A non-stick pan can’t be kashered. The heat it would need would ruin it.':'Clay has soaked it in, and boiling water won’t draw it all out. It can’t be kashered.';continue}
      break}
     if(q==='boil'){way.cut='boil';const pot=v=>`<path d="M220 270h360v220q0 40 -40 40h-280q-40 0 -40 -40z" fill="#9aa0ac" ${L}/><ellipse cx="400" cy="270" rx="180" ry="44" fill="#7fc1e8" ${L}/>${[...Array(9)].map((_,i)=>`<circle cx="${270+i*32}" cy="${270+((i*7)%5)*6-12}" r="${6+Math.sin(v*25+i)**2*8}" fill="#fff" opacity=".8"/>`).join('')}<g transform="translate(400 ${140+v*100}) scale(2)">${FORKS}</g>`+[...Array(6)].map((_,i)=>`<circle cx="${300+i*40}" cy="555" r="14" fill="#4a9be8"/>`).join('');
       await hold('Clean, and a day unused or with soap in the water, they go in boiling water.','','Dip them in',v=>draw(pot(v)),1300);if(gone())return;got[k]='boil';A.glug();c='A cold rinse, and they’re kashered. Which next?'}
-    else if(q==='ask'){/* 11-12, and 10-01 for what was only used cold. He asks what it held, and about my family, and rules */
-     const me1=bub('Rabbi, I have a glass dish. May I use it on Pesach?',1);
-     q=await step_(me1+bub('What has it held during the year? Hot chametz, or only cold food?'),[['hot','Hot chametz, from the oven'],['cold','Only cold food']]);if(gone())return;
-     if(q==='cold'){await step_(me1+bub('Only cold food.',1)+bub('Then wash it well, and use it. Something that was only used cold is kashered by rinsing it.'),[['ok','Thank you, Rabbi']]);if(gone())return;$('#panel').innerHTML='';
-      await hold('I wash the dish well.','','Wash it',v=>draw(`<g transform="translate(400 300) scale(3)">${a}</g>`+[...Array(7)].map((_,i)=>`<circle cx="${250+i*50}" cy="${200+((i*37)%90)+v*60}" r="${8+i%3*3}" fill="#bfe3f5" opacity="${v<1?.85:0}" ${L}/>`).join(''),'#d9c3a0',[150,110,500,380]),1000);if(gone())return;got[k]='wash';c='Washed, and ready for Pesach. Which next?'}
-     else{const three=bub('Hot chametz.',1)+bub('About glass there are three opinions. Some say that glass takes nothing in, so cleaning it well is enough. Some say it is like clay, and can’t be kashered at all. The main opinion is in between: glass is like metal, and is kashered in boiling water.')+bub('Many Ashkenazim have the custom not to kasher glass, and a family keeps its custom. What does your family do?');
-      q=await step_(me1+three,[['no','We don’t kasher glass'],['none','I don’t know of a custom']]);if(gone())return;
-      if(q==='no'){await step_(bub('We don’t kasher glass.',1)+bub('Then keep to your custom. Put the dish away until after Pesach.'),[['ok','Thank you, Rabbi']]);if(gone())return;$('#panel').innerHTML='';got[k]='away';A.cloth();await okay('The glass dish goes away until after Pesach.','');if(gone())return;c='Which next?'}
-      else{await step_(bub('I don’t know of a custom.',1)+bub('Then go by the main opinion, and treat it like your cutlery. Clean it, leave it unused for a day, and put it into boiling water.'),[['ok','Thank you, Rabbi']]);if(gone())return;$('#panel').innerHTML='';
-       const pot=v=>`<path d="M220 270h360v220q0 40 -40 40h-280q-40 0 -40 -40z" fill="#9aa0ac" ${L}/><ellipse cx="400" cy="270" rx="180" ry="44" fill="#7fc1e8" ${L}/>${[...Array(9)].map((_,i)=>`<circle cx="${270+i*32}" cy="${270+((i*7)%5)*6-12}" r="${6+Math.sin(v*25+i)**2*8}" fill="#fff" opacity=".8"/>`).join('')}<g transform="translate(400 ${140+v*100}) scale(2)">${a}</g>`+[...Array(6)].map((_,i)=>`<circle cx="${300+i*40}" cy="555" r="14" fill="#4a9be8"/>`).join('');
-       await hold('Clean, and a day unused. The glass dish goes into boiling water.','','Dip it in',v=>draw(pot(v)),1300);if(gone())return;got[k]='boil';A.glug();c='A cold rinse, and it’s kashered. Which next?'}}}
+    else if(q==='ask'){/* 11-12 and 10-13, and Sam's ruling for South Africa */
+     const me1=bub('Rabbi, may I use my glasses on Pesach? They’ve only held cold drinks. Once, beer stood in one for a whole day.',1);
+     table();await step_(me1,[['ok','Send']]);if(gone())return;
+     await step_(bub('There are three opinions about glass. Some say it takes nothing in, so washing is enough. Some say it’s like clay, and can’t be kashered.'),[['ok','And the third?']]);if(gone())return;
+     await step_(bub('And the third?',1)+bub('That glass is like metal, and is kashered in boiling water. It’s the main opinion, but many Ashkenazim don’t kasher glass at all.'),[['ok','So what do we do?']]);if(gone())return;
+     await step_(bub('So what do we do?',1)+bub('In South Africa we soak glass for three days. Put the glasses under water, and change it every 24 hours.'),[['ok','And a glass dish from the oven?']]);if(gone())return;
+     await step_(bub('And a glass dish from the oven?',1)+bub('That has held hot chametz. Ask me about it before you use it on Pesach.'),[['ok','Thank you, Rabbi']]);if(gone())return;$('#panel').innerHTML='';
+     t='Three days in the water. Which day do I start?';
+     for(let s='I tap a day.';;s=''){nisan(0,1);$$('#shul .tp circle').forEach(e=>e.remove());q=await pickOne(t,s,[]);if(gone())return;const d=+q.slice(1);if(d===10)break;
+      if(d===11){t='They’d only come out on the 14th, the morning I burn my chametz. Is there an earlier day?';continue}
+      wrong();t=`From the ${d}th, three days end on the ${d+3}th. By then it’s already Pesach.`}
+     A.good(2);nisan(10);await okay('Today. They go in on the 10th, and come out on the 13th.','Peninei Halacha, Pesach 10:13','Wash them first');if(gone())return;
+     await hold('I wash the glasses well.','','Wash them',v=>draw(`<g transform="translate(400 300) scale(3)">${a}</g>`+[...Array(9)].map((_,i)=>`<circle cx="${190+i*52}" cy="${200+((i*37)%90)+v*60}" r="${8+i%3*3}" fill="#bfe3f5" opacity="${v<1?.85:0}" ${L}/>`).join(''),'#d9c3a0',[150,110,500,380]),1000);if(gone())return;
+     const day1=['10 Nisan','Day 1 of 3'];
+     for(let i=0;i<3;i++){basinAt(0,i,0,day1,[0,1,2].slice(i).map(j=>TP('gl'+j,160+j*180,550,120,140,'A glass')).join(''));await pickOne(i?'':'They go into the basin.',i?'':'I tap each one.',[]);if(gone())return;A.tone(1500+i*150,.12,.05)}
+     await fillUp(day1,'Now the water. It has to cover them.');if(gone())return;
+     await okay('They’re under the water. Tomorrow at this time I change it.','');if(gone())return;got[k]='soak';c='The glasses are soaking. Which next?'}
     else{got[k]='away';A.cloth();await okay(n.replace('My ','The ')+' goes away until after Pesach.','');if(gone())return;c='Which next?'}
     c=Object.keys(got).length<4?c:''}
    table();await okay('The old things go in a cupboard of their own, away from my Pesach food.','')}};
  {let c='Where shall I start?',s='I tap a part of the kitchen.';
   while(made.size<5){kitchen();q=await pickOne(c,s,[]);if(gone())return;s='';const k=q;if(!DO[k]||made.has(k)){c='That’s done. What else?';continue}A.tick();await DO[k]();if(gone())return;made.add(k);c=made.size<5?'What next?':''}
-  kitchen();A.good(4);await okay('My kitchen is ready for Pesach.','','The day before Pesach');if(gone())return}
+  kitchen();A.good(4);await okay('My kitchen is ready for Pesach.','Only the glasses are still in their water.','The next day');if(gone())return}
+
+ /* ---- the soak, day by day: out with the old water, in with the new. 10-13 ---- */
+ for(const d of[11,12]){const chip=[d+' Nisan',`Day ${d-9} of 3`],two=()=>basinAt(1,3,0,chip,TP('bas',200,230,400,240,'The basin')+TP('tap',400,40,160,150,'The tap'));
+  await next(880,two);if(gone())return;let c=d===11?'The glasses have had 24 hours. I change the water.':'Another 24 hours. I change it again.',s=d===11?'I tap the basin, and pour the old water out.':'';
+  for(;;){two();q=await pickOne(c,s,[]);if(gone())return;if(q==='bas')break;wrong();c='The old water comes out first.';s=''}
+  cap('');A.water();await flow(12,v=>basinAt(1-v,3,0,chip,Math.sin(v*Math.PI)*14,''));if(gone())return;
+  await fillUp(chip,'And the new water goes in.');if(gone())return;
+  await okay(d===11?'Two more days.':'One more day.','',d===11?'The next day':'The day after');if(gone())return}
+ {const chip=['13 Nisan','3 days done'];await next(880,()=>basinAt(1,3,0,chip,''));if(gone())return;basinAt(1,3,0,chip,TP('bas',200,230,400,240,'The glasses'));
+  await pickOne('Three days in the water, and the water changed every day. They come out.','I tap the glasses.',[]);if(gone())return;A.cloth();basinAt(1,0,0,chip,'');A.good(4);
+  await okay('My glasses are ready for Pesach.','',W?'The next morning':'Go on');if(gone())return}
+
 
  /* ================= 5. the firstborn ================= */
+ /* Daniel is his parents' firstborn. He learns on the 13th what the fast is, and why a siyum frees him from it: 13-03, 13-05. Rachel isn't a firstborn */
+ if(!W){await next(900,()=>day('living'));if(gone())return;A.buzz();
+  await okay('A message from my Rabbi.','','Read it');if(gone())return;
+  const r1=bub('Tomorrow is the Fast of the Firstborn. You’re a firstborn, so come to our siyum after Shacharit.'),r2=bub('In Egypt the firstborn of the Egyptians died, and the firstborn of Israel were saved. To remember it, firstborn sons have a custom to fast on the day before Pesach.'),
+   r3=bub('Yes. A siyum is when someone finishes learning a tractate of Talmud, and we eat together to celebrate. That meal is a mitzvah. The fast is only a custom, so a firstborn who shares in the meal doesn’t have to fast.');
+  await step_(r1,[['ok','What is the fast for?']]);if(gone())return;
+  await step_(bub('What is the fast for?',1)+r2,[['ok','And at the siyum I may eat?']]);if(gone())return;
+  await step_(bub('And at the siyum I may eat?',1)+r3,[['ok','Then I’ll come']]);if(gone())return;
+  await step_(bub('Then I’ll come.',1)+bub('Good. We start as soon as Shacharit is over.'),[['ok','Put my phone away']]);if(gone())return;$('#panel').innerHTML='';o.first='siyum'}
  /* the night between: the search is its own chapter */
  await next(450,()=>day('living'));if(gone())return;
- await okay('A few days later. Last night I searched for chametz, and this is the morning before Pesach.','What I found is waiting in a bag by the door.','Good morning');if(gone())return;
- q=await pickOne('Today some firstborns have a custom to fast. Am I a firstborn?','',[['yes','Yes, I’m the firstborn'],['no','No, I’m not']]);if(gone())return;o.born=q;
- if(q==='yes'&&W){await okay('The custom is for firstborn sons. A firstborn woman needn’t fast.','') /* 13-04 */;if(gone())return}
- else if(q==='yes'){/* 13-03, 13-05 */
-  let c='It remembers that the firstborn of Israel were saved. What will I do?';
-  q=await pickOne(c,'Sharing the meal at a siyum, when learning is finished, takes the place of the fast.',[['siyum','Go to the siyum in shul'],['fast','Fast today']]);if(gone())return;
-  if(q==='fast'){q=await pickOne('Fasting is for someone it won’t weaken for the seder. How will I be?','',[['fine','I’ll be fine tonight'],['weak','I’d be worn out']]);if(gone())return;
-   if(q==='weak'){wrong();await okay('Then the siyum is better for me. Tonight needs me awake, and able to enjoy my matza.','','Go to shul');if(gone())return;o.first='siyum'}else o.first='fast'}
-  else o.first='siyum';
-  if(o.first==='siyum'){await next(470,()=>shulView());if(gone())return;
+ await okay('It’s the morning before Pesach. Last night I searched for chametz.','What I found is waiting in a bag by the door.','Good morning');if(gone())return;
+ if(W)await okay('Today is the Fast of the Firstborn. I’m not a firstborn, so I don’t fast.','','Get on with the morning');
+ else{await okay('I’m a firstborn, and today firstborns fast. I’m going to the siyum, so I won’t have to.','Peninei Halacha, Pesach 13:5','Go to shul');if(gone())return;
+  {await next(470,()=>shulView());if(gone())return;
    await okay('After Shacharit, someone finishes a tractate of Talmud. The last lines are read out.','','Join them');if(gone())return;
    {const had=[],tbl=()=>draw(`<rect x="40" y="250" width="720" height="330" rx="26" fill="#f4f0e6" ${L}/><path d="M40 300h720" stroke="#d9cfb8" stroke-width="4"/>`
       +(had.includes('cake')?`<ellipse cx="270" cy="430" rx="120" ry="52" fill="#fdf7e8" ${L}/>`+bit([250,425,'crumb']):`<ellipse cx="270" cy="430" rx="120" ry="52" fill="#fdf7e8" ${L}/><g transform="translate(270 405) scale(1.7)">${ART.cake}</g>`+TP('cake',150,330,240,160,'A slice of cake'))
@@ -295,18 +330,18 @@ function beforePesach(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.wh
      if(q==='drink'&&!had.includes('cake')){wrong();c='Mezonot comes before Shehakol. The cake is first.';continue}
      if(q!=='cake'&&q!=='drink')continue;cap('');await sayIt(q==='cake'?'mezonot':'shehakol');if(gone())return;had.push(q);A.good(2);c=q==='cake'?'And the drink.':''}
     tbl();await okay('I’ve shared the meal of the siyum, and so I don’t fast today.','','Go home')}}
-  else await okay('I’ll fast. It’s a custom, and I know tonight won’t suffer for it.','','Get on with the morning');
-  if(gone())return}
+  }
+ if(gone())return;
 
  /* ================= 6. the last chametz ================= */
  /* eaten to the end of the fourth hour of the day, gone before the sixth: 13-07, 03-06, 05-04. No matza today: 13-06 */
- let hour=3,ate=o.first==='fast';
+ let hour=3,ate=false;
  const TIMES=()=>S.t=Math.round(405+(hour-1)*59),hm=m=>`${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`,endOf=h=>hm(Math.round(405+h*59));
  const dial=()=>{const cell=i=>{const x=40+(i-1)*120;return`<rect x="${x}" y="90" width="118" height="80" fill="${i<=4?'#cfe3b0':i===5?'#f5d98a':'#e59a8a'}" ${L}/>${words(x+59,143,String(i),38)}`},sx=99+(hour-1)*120;
   draw(`${words(400,45,'The hours of the day',38)}${[1,2,3,4,5,6].map(cell).join('')}<circle cx="${sx}" cy="204" r="26" fill="#ffc75e" ${L}/>${words(280,266,'eat chametz',32)}${words(580,266,'no eating',28)}${words(280,298,'until '+endOf(4),28,'#5a3a1c')}${words(580,298,'burnt by '+endOf(5),26,'#5a3a1c')}<path d="M42 232h474M522 232h114" stroke="#3a2417" stroke-width="5"/>${words(400,340,'It’s the '+['','first','second','third','fourth','fifth','sixth'][hour]+' hour: '+endOf(hour-1)+' to '+endOf(hour)+'.',34)}<rect x="60" y="360" width="680" height="220" rx="24" fill="#b98552" ${L}/>`
    +(ate?'':`<ellipse cx="240" cy="480" rx="130" ry="70" fill="#f4f0e6" ${L}/>${food('toast',240,470,150)}`)+`<g transform="translate(560 470)"><path d="M-80 -40q80 -40 160 0l14 100q-94 30 -188 0z" fill="#c9a66b" ${L}/><path d="M-60 -48q60 -46 120 0" fill="none" ${L}/></g>`+words(560,490,'Chametz',32))};
  await next(TIMES(),dial);if(gone())return;
- {let c=ate?'I’m fasting. My bag of chametz still has to go.':'There’s still toast, and a bag to burn.',s='My shul’s calendar gives today’s times.';
+ {let c='There’s still toast, and a bag to burn.',s='My shul’s calendar gives today’s times.';
   for(;;){TIMES();clk();dial();q=await pickOne(c,s,[...(ate?[]:[['eat','Have breakfast']]),['burn','Burn the chametz'],['wait','Let an hour pass']]);if(gone())return;s='';
    if(q==='wait'){hour++;A.tick();if(hour<6){c=hour===5?'The fifth hour. No more eating chametz, but it can still go on the fire.':'';continue}
     TIMES();clk();dial();wrong();await okay('The sixth hour has begun. My chametz should have been gone before now.','','Try that morning again');if(gone())return;hour=5;c='It’s the fifth hour again. What now?';continue}
@@ -331,4 +366,4 @@ function beforePesach(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.wh
 
  yearEnd('Ready for Pesach',[o.missed.length?'What I missed turned up in time, and burnt.':'I cleaned everywhere I take food.',
   'My chametz to keep is sold and taped up.',
-  o.first==='siyum'?'I went to a siyum, and kashered my kitchen.':o.first==='fast'?'I kashered my kitchen, and I’m fasting.':'My kitchen is kashered and waiting.'],'Get ready again',()=>openYear(S.who,'prep'))})()}
+  o.first==='siyum'?'My glasses soaked for three days, and I went to a siyum.':'My kitchen is kashered, and my glasses soaked for three days.'],'Get ready again',()=>openYear(S.who,'prep'))})()}

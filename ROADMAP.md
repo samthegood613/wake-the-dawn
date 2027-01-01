@@ -89,7 +89,7 @@ Parked: matching the light to real times. Later places: Beit Midrash, butcher, J
 | Wireframe | Tisha B'Av, with the meal before it | Built by a helper, read by Editor, in #216. Pictures: queue 12 |
 | Wireframe | Tu Bishvat | Built by a helper, read by Editor, in #216. The customs aren't in the English Peninei Halacha: for Sam. Pictures: queue 11 |
 | Now | The morning after the wedding, redone to Sam's notes | A helper: Rachel asleep in the bed, the tallit put on at shul, her hair covered in the pictures, plain words, a bracha on the tea |
-| To think through | The rest of the year: the Three Weeks and the fasts, Elul and selichot, Chol HaMoed, Pesach Sheni, a bar mitzvah, a shiva visit, a brit | Editor proposes, Sam chooses |
+| To think through | The rest of the year: the Three Weeks and the fasts, Elul and selichot, Chol Hamoed, Pesach Sheni, a bar mitzvah, a shiva visit, a brit | Editor proposes, Sam chooses |
 | Done | Who meets alone: Daniel's gatherings at Noa's have Leah and Josh, some of his scenes moved to Ezra; Rachel and Ezra meet with friends | Editor, with a helper |
 | Done | The Rabbi redrawn in the game's style, cut into every scene (`tools/prep60.py`) | Editor. The two whole paintings of him (`rabbi`, `rabbi6`) still show the old Rabbi |
 | Done | The night-before alarm for Esther and Tammuz; the kashrut checklist with my Rabbi; the music player in the Three Weeks; the morning after the wedding; the time calculator | Editor and helpers |
@@ -99,4 +99,5 @@ Parked: matching the light to real times. Later places: Beit Midrash, butcher, J
 | Next | The UOS mark in the supermarket; shopping into Friday; lashon hara as a learning slot; the sweep against `team/voice.md` | Sam's yes is in `team/decisions.md` |
 | 1 January | Shaatnez when Daniel buys his suit, and the honeymoon with Tefillat HaDerech and the cottage kitchen | Done, in `next`. The pictures are drawn until Painter reaches them |
 | Done | Zimun at Shabbat lunch; the twins and the family car | In `next` |
-| Next | Chol HaMoed; Yizkor; the Chanukah show; the twins' brit and naming | Sam's yes is in `team/decisions.md` |
+| Now | Chol Hamoed; Yizkor; the Chanukah show | Done. Pictures owed are in Painter's queue, section 2 |
+| Now | The twins' brit and naming | Done. It's put together from people already painted. The pictures it needs are in Painter's queue, section 14 |

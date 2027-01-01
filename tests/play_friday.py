@@ -69,18 +69,18 @@ def run(b,who,W,H):
         pg.wait_for_selector('[data-v=ok]');has('image[data-p=challot_cover]','the challot are not under their cover');sh('table_laid');v('ok')
     if who=='m':
         tap('door');pg.wait_for_selector('[data-pk]');sh('pockets');pg.click('[data-pk=key]');pg.click('[data-pk=tissue]');pg.click('[data-pk=phone]');has(img('o_keys'),'the key is not in the dish');pg.click('[data-go]')
-        belt();tap('books');ok('twelve minutes' in cap(),'books: '+cap());t0=hm(pg.inner_text('#clk'));sh('reading');v('ok')
+        belt();tap('books');pg.wait_for_selector('#panel .pg7');ok('Shabbat 119b' in pan() and 'מַלְאֲכֵי' in pan(),'what I read: '+pan());sh('reading');pg.click('#panel [data-n]');pg.wait_for_timeout(200)
         table(1);v('r_bed');sh('bed');tap('clothes');v('_g');sh('dressed');v('light');v('go');till('What do I do first')
         v('light');ok('bracha comes first' in cap(),'man lights first: '+cap());has(img('sh_candles0'),'no candlesticks');v('bracha');nx();has(img('sh_candles1'),'the candles are not lit');sh('lit');v('thanks');v('ok')
         ok('still lying out' in cap(),'phone: '+cap());v('ok');ok('television is still on' in cap(),'the television: '+cap());has('#tvon','the television went off by itself');sh('tv_left');v('ok')
     else:
         table(0);tap('tv');hasnt('#tvon','the television is still on');ok('television goes off' in cap(),'tv: '+cap());sh('tv_off');v('ok')
         v('r_kit');sh('kitchen');big();tap('fridge');big();has('.gl7','the fridge is not lit');sh('fridge_lit');tap('bulb');hasnt('.gl7','the fridge light is still on');has('[data-dim="1"]','the fridge is not dimmer');sh('fridge_dark');tap('shut')
-        tap('urn');has('animate[attributeName="height"]','the urn is not seen filling');big();sh('urn_fill');tap('urn');tap('urn');ok('boiling water is cooking' in cap(),'urn on: '+cap());has('circle[fill="#ff3b2f"]','no red light');sh('urn_on');v('ok')
+        tap('urn');has('animate[attributeName="height"]','the urn is not seen filling');big();sh('urn_fill');tap('urn');tap('urn');ok('I can’t boil water on Shabbat. That falls under cooking' in cap(),'urn on: '+cap());has('circle[fill="#ff3b2f"]','no red light');sh('urn_on');v('ok')
         v('r_bath');has('rect[fill="#10163c"]','the bathroom is lit before I switch it on');sh('bath_dark');big();tap('lamp');hasnt('rect[fill="#10163c"]','the bathroom is still dark');sh('bath_lit');v('ok')
         tap('paper');v('box');tap('drawer');sh('drawer');big();tap('box');has(img('sh_tissues'),'no tissues');tap('roll');has(img('sh_noroll'),'the roll is still there');sh('tissues')
         tap('shower');ok('hot shower' in cap(),'shower: '+cap());v('ok');has(img('sh_tissues'),'the tissues went away');hasnt('rect[fill="#10163c"]','the light went off')
-        v('r_bed');tap('clothes');v('_t');tap('phone');v('mom');v('ok');sh('phone_off');v('ok');v('r_living');hasnt('#tvon','the television came back on')
+        v('r_bed');sh('lamp_on');big();tap('bedlamp');ok('dark when I sleep' in cap(),'my lamp: '+cap());sh('lamp_off');v('ok');tap('clothes');v('_t');tap('phone');v('mom');v('ok');sh('phone_off');v('ok');v('r_living');hasnt('#tvon','the television came back on')
         tap('door');pg.wait_for_selector('[data-pk]');ok(pg.locator('[data-pk=phone]').count()==0,'the phone is in the drawer and in my pocket')
         for k in('key','tissue','coins'):pg.click(f'[data-pk={k}]')
         sh('pockets');pg.click('[data-go]');v('clasp');tap('belt');tap('belt');sh('belt');v('ok');sh('ready');ok('alt' not in pg.get_attribute('[data-v=light]','class'),'the candles are not offered first: '+pan());v('light');till('What do I do first')
@@ -91,6 +91,7 @@ def run(b,who,W,H):
         v('lift');ok('muktzeh' in cap(),'lifted: '+cap());ok('no' in pg.get_attribute('#cap','class'),'no red outline');sh('lift');v('shake');ok('by the door until after Shabbat' in cap(),'shaken: '+cap());sh('shaken');v('ok')
     till('Lecha Dodi');v('ok');v('sit');ok('turn to the door' in cap(),'sit: '+cap());v('turn');sh('turned');v('ok')
     if who=='m':sh('greet');v('gs')
+    pg.evaluate(f'localStorage.setItem("dawn_learnt_{who}",JSON.stringify({["kinds","bless","say","shop"] if who=="w" else []}))')# what I have read on my shelf. The shop's page has no quotation
     till('Shalom Aleichem');has(img('sh_beltw'),'I am not wearing the belt at the table');has('#tcl','the table is not laid');sh('guest');v('ok')
     # the cup: a short pour is not enough
     pg.wait_for_selector('[data-pr]');bx=pg.locator('[data-pr]').bounding_box();cx,cy=bx['x']+bx['width']/2,bx['y']+bx['height']/2
@@ -107,12 +108,19 @@ def run(b,who,W,H):
         till('buzzes');v('ok');till('bathroom light is off');has('rect[fill="#10163c"]','the bathroom is lit');sh('bath_night');v('ok');till('I use tissues');tap('drawer');tap('box');has(img('sh_tissues'),'no tissues at night');sh('paper');v('ok')
     else:
         pg.wait_for_selector('#shul .tp[data-g=fridge]',state='attached');big();tap('fridge');ok('light stays off' in cap(),'fridge dim: '+cap());hasnt('.gl7','the fridge is lit on Shabbat');big();sh('fridge_shabbat');tap('f_salad');sh('salad_out');v('ok')
-        till('zemirot');has('image[data-p=salad]','the salad is not on the table');sh('salad_table')
+        till('share some Torah');has('image[data-p=salad]','the salad is not on the table');sh('salad_table')
+    till('share some Torah');sh('dvar');vs=[e.get_attribute('data-v') for e in pg.query_selector_all('#panel [data-v]')] if pg.query_selector('#panel [data-v=hear]') else []
+    if who=='m':ok(vs==['angels','hear'],'what I can share: '+str(vs));v('angels');pg.wait_for_selector('#panel .pg7');ok(('I tell it' in cap() or H<620) and '119b' in pan(),'my page: '+pan());sh('dvar_page');pg.click('#panel [data-n]')
+    else:
+        ok(vs==['kinds','bless','say','hear'],'what I can share: '+str(vs));v('say');pg.wait_for_selector('#panel .pg7');ok('Pirkei Avot 2:16' in pan() and 'finish the work' in pan(),'my page: '+pan());sh('dvar_page');pg.click('#panel [data-n]');v('"0"');sh('dvar_take');v('ok')
     till('zemirot');v('tzur' if who=='m' else 'menuchah');ok(('Tzur mishelo' if who=='m' else 'Menuchah vesimchah') in cap(),'zemer: '+cap());sh('zemer');v('ok')
     ok('zimun' in cap() and 'two of us' in cap(),'why there is no zimun: '+cap());sh('no_zimun');v('ok');pg.wait_for_timeout(200)
     ok('Retzei' in cap(),'bentching: '+cap());v('ok');pg.wait_for_selector('#panel [data-n]');sh('retzei');ok('רְצֵה' in pan(),'Retzei is not shown: '+pan()[:80]);nx()
-    pg.wait_for_selector('#panel [data-b]');sh('end');t=pan();ok(('I took care of 2 of the 10' if who=='m' else 'I took care of 10 of the 10') in t,'count: '+t)
-    s=json.loads(pg.evaluate(f'localStorage.dawn_shab_door_{who}'));ok(s['urn']==(0 if who=='m' else 1) and s['belt']==1,f'saved: {s}');pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
+    if who=='m':
+        till('bedside lamp is still on');has('.gl7','the lamp is not lit');sh('lamp_night');v('ok');till('Shabbat morning');has('rect[fill="#10163c"]','the bathroom is lit in the morning');sh('bath_morning');v('ok')
+    else:till('My room is dark');hasnt('.gl7','the lamp is lit');sh('dark_night');v('ok')
+    pg.wait_for_selector('#panel [data-b]');sh('end');t=pan();ok(('I took care of 2 of the 11' if who=='m' else 'I took care of 11 of the 11') in t,'count: '+t);ok('Shabbat 119b' in t and 'bathroom light stayed off' in t if who=='m' else 'Pirkei Avot 2:16' in t and 'bathroom' not in t,'the review: '+t)
+    s=json.loads(pg.evaluate(f'localStorage.dawn_shab_door_{who}'));ok(s['urn']==s['bath']==(0 if who=='m' else 1) and s['belt']==1,f'saved: {s}');pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);E=[]
     for a in sys.argv[1:]:

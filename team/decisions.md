@@ -704,3 +704,10 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - The third meal: "Good design but every table is the same. Make more diversity in people's clothes and even mixture of people, one is a family table with mom and dad and kids and friends so it's not men only".
 - Letters on the tablets over the ark: "I don't think text will be readable at that distance". Plain lines.
 - Short on time: "give people the option to say that they daven quicker or slower and change the times, either by a multiple or by hand."
+- The Rabbi's wardrobe: "I should have a few different outfits, similar to what we've had with some of the other characters. Something that I would wear at a wedding, something that I would wear at Shul during the week, something that I'd wear on Shabbat, maybe even a couple of other ones, something I'd wear on a Sunday when you'd meet me in the street."
+- Painter's settings are Editor's to judge: "I actually want you to judge and instruct or have me change the settings based on what's going to be most appropriate and efficient for our project."
+- What the Rabbi wears at a wedding: "Weddings is like suit and tie. Similar to shabbat and Yom Tov just more formal".
+- Washing clothes on Chol Hamoed: "Keep the exception. Change my book to match peninei halacha. Keep a log of that that we'll send to the book project". The log is `team/book-changes.md`.
+- Shaving on Chol Hamoed: "Not relevant as Daniel has a beard".
+- Before bentshing on Chol Hamoed: "Shir Hama’alot".
+- Yizkor, whether a player may stay in for it: "Let the player choose".

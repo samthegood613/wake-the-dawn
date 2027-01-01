@@ -3,10 +3,12 @@
    one with wool and linen is definitely no good, and one with wool only or linen only still needs to be checked. Polyester only probably doesn't."
    Daniel chooses a suit with Ezra, and Rachel a coat with Noa. If the one I buy needs no check, my friend's does, and I go along: so the check is always played.
    Peninei Halacha, Kashrut (book 17) chapter 5. 5:1 the verse, wool is from sheep and linen is from flax, and two separate garments may be worn together.
-   5:4 and 5:6 what joins them: weaving, sewing. 5:7 and 5:8 what is found today: a label with neither wool nor linen needs no check; a very expensive wool suit
-   or coat must be checked, because its collar, its buttonholes or its shoulders are sometimes stiffened with linen; a linen suit should be checked, in case
-   there is wool in its collar; the check is done in a laboratory, with a microscope, because each fibre has its own shape. 5:8 doesn't ask for an ordinary wool
-   suit to be checked. So the wool one here is the expensive one, made by hand, and Sam's ruling and the book say the same. 5:2, note 1: shaatnez found in a garment is taken out of it.
+   Sam, 1 January 2027: "An expensive one" must be checked, and not every wool suit.
+   5:4 and 5:6 what joins them: weaving, sewing. 5:8 what is found today. A label with neither wool nor linen needs no check. An ordinary wool suit or coat needs none:
+   "גם בחליפות ובמעילים רגילים מצמר, הסיכוי שיערבו פשתן רחוק עד שאין צריך לחשוש לו". A very expensive one must be checked, because its collar, its buttonholes or its
+   shoulders are sometimes stiffened with linen: "הקונה חליפה או מעיל יקרים מאוד מצמר ... חובה עליו לבודקם". A linen suit should be checked, in case there is wool in its collar.
+   The check is done in a laboratory, with a microscope, because each fibre has its own shape. So there are two in wool on the rail, one ordinary and one expensive, made by hand.
+   5:2, note 1: shaatnez found in a garment is taken out of it.
    Everything in this chapter is drawn, but for the people and the two places outside. The briefs for the painter are in the pull request */
 YEAR.suit={n:'Wool and linen',s:'Reading the label before I buy',b:'Peninei Halacha',src:'Kashrut 5',c:'#4a5a78',own:1,p:[],go:()=>theSuit()};
 const INK7='stroke="#3a2417" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"',INK7s='stroke="#3a2417" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"',
@@ -35,10 +37,12 @@ document.head.insertAdjacentHTML('beforeend','<style>.pg7 small.sr{display:block
 const CUT7={
  m:{mix:{n:'The grey check suit',c:'#8b8f98',d:'#63676f',pt:'chk',l:['Wool 60%','Linen 40%'],r:'R3 400'},
   wool:{n:'The navy suit',c:'#2f436e',d:'#1f2f52',pt:'tw',l:['Pure wool','Made by hand'],r:'R24 000'},
+  plain:{n:'The brown suit',c:'#7d6350',d:'#5d4838',pt:'tw',l:['Pure wool'],r:'R2 800'},
   linen:{n:'The blue suit',c:'#8fb0c9',d:'#6b8ca6',pt:'slb',l:['Pure linen'],r:'R4 200'},
   poly:{n:'The black suit',c:'#3a3a42',d:'#26262d',pt:'',l:['Polyester 100%'],r:'R1 500'}},
  w:{mix:{n:'The grey check coat',c:'#a29a94',d:'#7a726c',pt:'chk',l:['Wool 70%','Linen 30%'],r:'R2 900'},
   wool:{n:'The red coat',c:'#a8453f',d:'#7f302c',pt:'tw',l:['Pure wool','Made by hand'],r:'R19 000'},
+  plain:{n:'The brown coat',c:'#8a6f5a',d:'#68513f',pt:'tw',l:['Pure wool'],r:'R2 600'},
   poly:{n:'The green coat',c:'#5f7d5a',d:'#456043',pt:'',l:['Cotton 100%'],r:'R1 300'}}},
  DEF7='<defs><pattern id="chk" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 4h18M4 0v18" stroke="#fff" stroke-width="2" opacity=".35"/><path d="M0 13h18M13 0v18" stroke="#2a2a33" stroke-width="2" opacity=".3"/></pattern><pattern id="tw" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#fff" stroke-width="1.2" opacity=".18"/></pattern><pattern id="slb" width="26" height="9" patternUnits="userSpaceOnUse"><path d="M0 3h17M9 7h17" stroke="#fff" stroke-width="1.6" opacity=".45"/></pattern></defs>',
  fill7=(k,d)=>`<path d="${d}" fill="${k.c}" ${INK7s}/>${k.pt?`<path d="${d}" fill="url(#${k.pt})"/>`:''}`,
@@ -62,7 +66,7 @@ function theSuit(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==='
  const next=async fn=>{$('#fade').style.opacity=1;await wait(rewinding()?0:600);if(gone())return;$('#panel').innerHTML='';cap('');fn();$('#fade').style.opacity=0;await wait(rewinding()?0:250)},
   /* the rail, with a friend and me standing in front of it, clear of the clothes */
   rail=x=>box7(800,920,DEF7+WALL7+`<path d="M8 96H792" stroke="#55505a" stroke-width="12" stroke-linecap="round"/><path d="M22 90V-1500M778 90V-1500" stroke="#55505a" stroke-width="9"/>`
-   +L.map((k,i)=>{const X=800/L.length*(i+.5);return thing7(k,K[k].n,X-96,70,192,430,`<g transform="translate(${X} 100)">${hang7(K[k],W,read.has(k))}</g>`)}).join('')
+   +L.map((k,i)=>{const X=800/L.length*(i+.5);return thing7(k,K[k].n,X-Math.min(96,400/L.length),70,Math.min(192,800/L.length),430,`<g transform="translate(${X} 100) scale(${L.length>4?.86:1})">${hang7(K[k],W,read.has(k))}</g>`)}).join('')
    +`<ellipse cx="290" cy="884" rx="210" ry="22" fill="#9c3f3a" ${INK7s}/>`+stand7(W?'noa2':'ez2',205,884,360)+stand7(W?'w_stand':'m_stand',370,884,350)+till(600,892)+(x||''),[0,0,800,920]),
   till=(x,y)=>`<path d="M${x-110} ${y-175}H${x+190}V${y}H${x-110}Z" fill="#a5764a" ${INK7}/><path d="M${x-125} ${y-190}H${x+205}V${y-170}H${x-125}Z" fill="#c99a68" ${INK7}/><path d="M${x-62} ${y-192}L${x-50} ${y-250}H${x+50}L${x+62} ${y-192}Z" fill="#6f7686" ${INK7}/><rect x="${x-32}" y="${y-292}" width="64" height="40" rx="6" fill="#cfe3d6" ${INK7}/>`,
   /* inside the jacket, close to. turned: whether the label shows its words */
@@ -97,7 +101,7 @@ function theSuit(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==='
  await okay(W?'I need a new coat, and Noa has come to the shop with me.':'I need a suit for the wedding, and Ezra has come to the shop with me.',`${pal}: “Before you choose, look at this verse.”`,'“Show me”');if(gone())return;
  await pages7('#4a5a78',[
   {b:'Devarim 22:11',h:'Shaatnez',t:'<p class="he">לֹא תִלְבַּשׁ שַׁעַטְנֵז, צֶמֶר וּפִשְׁתִּים יַחְדָּו</p><p>“Don’t wear shaatnez, wool and linen together.”</p><p>Wool is from sheep, and linen is from the flax plant. When they’re woven or sewn together in one garment, I don’t wear it.</p><p>A wool jacket over a linen shirt is fine, because nothing joins them.</p><small class="sr">Peninei Halacha, Kashrut 5:1</small>'},
-  {b:'Peninei Halacha, Kashrut 5:8',h:'What the label tells me',t:`<p><b>No wool and no linen:</b> there’s nothing to check.</p><p><b>An expensive wool suit or coat:</b> I have it checked before I wear it. Sometimes the collar is stiffened with linen, and the label doesn’t say so.</p>${W?'':'<p><b>A linen suit:</b> I have it checked too, because there may be wool in the collar.</p>'}<p><b>Wool and linen:</b> that’s shaatnez, and I leave it in the shop.</p>`}],'Choose');if(gone())return;
+  {b:'Peninei Halacha, Kashrut 5:8',h:'What the label tells me',t:`<p><b>No wool and no linen:</b> there’s nothing to check.</p><p><b>An ordinary wool ${it}:</b> nothing to check.</p><p><b>A very expensive wool ${it}:</b> I have it checked before I wear it. Its collar may be stiffened with linen.</p>${W?'':'<p><b>A linen suit:</b> checked too. There may be wool in its collar.</p>'}<p><b>Wool and linen:</b> that’s shaatnez, and I leave it in the shop.</p>`}],'Choose');if(gone())return;
  /* ---- any one I like, in any order. Nothing is bought before its label is read ---- */
  let c=`Which ${it} do I look at?`,s='';
  for(;;){rail();sel=await pickOne(c,s,[]);if(gone())return;A.cloth();s='';
@@ -111,13 +115,13 @@ function theSuit(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==='
   if(mine)break;c=`Which ${it} do I look at?`}
  A.tone(988,.1,.08);A.tone(1319,.2,.07,.12);
  /* ---- what this one needs before I wear it ---- */
- const check={wool:`It’s wool, and expensive. There may be linen in the collar, so it’s checked before I wear it.`,linen:'It’s linen. There may be wool in the collar, so it’s checked before I wear it.'};
+ const check={wool:`It’s wool, and very expensive. There may be linen in the collar, so it’s checked before I wear it.`,linen:'It’s linen. There may be wool in the collar, so it’s checked before I wear it.'};
  S.t=945;await next(outside);if(gone())return;
- if(mine==='poly'){
-  await tap7('suit',`My ${it} is paid for. Where do I take it?`,'',['home'],{lab:`The label says ${W?'cotton':'polyester'}. There’s no wool and no linen, so there’s nothing to check.`});if(gone())return;
+ if(mine==='poly'||mine==='plain'){
+  await tap7('suit',`My ${it} is paid for. Where do I take it?`,'',['home'],{lab:mine==='plain'?`It’s wool, but an ordinary ${it}. Only a very expensive one has to be checked.`:`The label says ${W?'cotton':'polyester'}. There’s no wool and no linen, so there’s nothing to check.`});if(gone())return;
   await cupboard();if(gone())return;sel='wool';
   S.t=990;await next(()=>table(0));if(gone())return;
-  await okay(`${pal} bought the ${W?'red coat':'navy suit'}. It’s wool, and expensive, so it goes to the laboratory.`,`I go with ${W?'her':'him'}.`,'Watch the check');if(gone())return}
+  await okay(`${pal} bought the ${W?'red coat':'navy suit'}. It’s wool, and very expensive, so it goes to the laboratory.`,`I go with ${W?'her':'him'}.`,'Watch the check');if(gone())return}
  else{await tap7('suit',`My ${it} is paid for. Where do I take it?`,'',['lab'],{home:check[mine]});if(gone())return;S.t=990;await next(()=>table(0));if(gone())return}
  /* ---- the laboratory ---- */
  const other=sel==='wool'?'linen':'wool',own=sel===mine;
@@ -139,7 +143,7 @@ function theSuit(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==='
  await okay(`There’s no shaatnez in ${own?'it':g}, so ${own?'I':W?'she':'he'} can wear it.`,'',own?'Take it home':'Go home');if(gone())return;
  if(own){await cupboard();if(gone())return}
  const sew=sel==='wool'?'Linen was found in the collar and taken out.':'The collar was checked, and there was no wool in it.';
- yearEnd(W?'A new coat':'A suit for the wedding',[`I read ${read.size} of the ${L.length} labels.`,`I bought ${K[mine].n.replace('The','the')}. ${mine==='poly'?`It’s ${W?'cotton':'polyester'}, so there was nothing to check.`:`It’s ${mine}, so it went to the laboratory.`}`,own?sew:`${pal}’s was wool. ${sew}`],'Shop again',()=>openYear(S.who,'suit'));
+ yearEnd(W?'A new coat':'A suit for the wedding',[`I read ${read.size} of the ${L.length} labels.`,`I bought ${K[mine].n.replace('The','the')}. ${mine==='poly'?`It’s ${W?'cotton':'polyester'}, so there was nothing to check.`:mine==='plain'?`It’s an ordinary wool ${it}, so there was nothing to check.`:mine==='wool'?'It’s very expensive wool, so it went to the laboratory.':'It’s linen, so it went to the laboratory.'}`,own?sew:`${pal}’s was very expensive wool. ${sew}`],'Shop again',()=>openYear(S.who,'suit'));
  /* ---- my own cupboard ---- */
  async function cupboard(){const room=on=>box7(800,800,`<rect x="-600" y="-1400" width="2000" height="1420" fill="#e6dccd"/><rect x="-600" y="780" width="2000" height="1600" fill="#b98957"/><image href="${IMG.view}" x="${VIEW.bed[0]}" y="${VIEW.bed[1]}" width="${VIEW.bed[2]}" height="${VIEW.bed[3]}" preserveAspectRatio="none"/><image href="${IMG.bed}" width="800" height="800"/>`+DEF7+stand7(W?'w_stand':'m_stand',545,745,330)+(on?`<path d="M676 250H796V570H676Z" fill="#3a2417"/><path d="M676 268H796" stroke="#c9a66b" stroke-width="6"/><g transform="translate(736 272) scale(.62)">${hang7(K[mine],W,1)}</g>`:`<g transform="translate(${W?585:590} ${W?582:588}) scale(${W?.42:.6})">${hang7(K[mine],W,1,1)}</g>`+TP('cup',672,236,128,350,'My cupboard')),[330,190,470,590],1);
-  S.t=mine==='poly'?965:1050;await next(()=>room(0));if(gone())return;await pickOne(`I’m home with my ${it}.`,'I hang it in the cupboard.',[]);if(gone())return;A.cloth();room(1);await okay(mine==='poly'?'There was nothing to check, so it’s ready to wear.':`My ${it} has been checked, and it’s ready to wear.`,'','Go on')}})()}
+  S.t=['poly','plain'].includes(mine)?965:1050;await next(()=>room(0));if(gone())return;await pickOne(`I’m home with my ${it}.`,'I hang it in the cupboard.',[]);if(gone())return;A.cloth();room(1);await okay(['poly','plain'].includes(mine)?'There was nothing to check, so it’s ready to wear.':`My ${it} has been checked, and it’s ready to wear.`,'','Go on')}})()}

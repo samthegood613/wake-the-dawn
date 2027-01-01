@@ -138,10 +138,10 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
  A.good(3);await okay('The walls are up.','Now the roof.','Go to the pile');if(gone())return;
 
  /* ---- the sechach: what, and then how much ---- */
- const IT=[['palm','Palm branches'],['bamboo','Bamboo poles'],['plastic','A plastic sheet'],['iron','Corrugated iron'],['vine','The vine on the wall'],['door','An old wooden door'],['card','Cardboard']],
-  BAD={plastic:'Not the plastic sheet. Plastic didn’t grow from the ground, and sechach has to.',iron:'Not the corrugated iron. Metal never grew, and sechach has to have grown from the ground.',vine:'Not the vine. It’s still growing. Sechach has to be cut off from the ground.',door:'Not the door. Somebody made it into a thing to use, and even an old one can’t be sechach.',card:'Not the cardboard. It’s been made into something else, like paper, and it can’t be sechach.'};
+ const IT=[['palm','Palm branches'],['bamboo','Bamboo poles'],['plastic','A plastic sheet'],['iron','An iron sheet'],['vine','The vine on the wall'],['door','An old wooden door'],['card','Cardboard']],
+  BAD={plastic:'Not the plastic sheet. Plastic didn’t grow from the ground, and sechach has to.',iron:'Not the iron sheet. Metal never grew, and sechach has to have grown from the ground.',vine:'Not the vine. It’s still growing. Sechach has to be cut off from the ground.',door:'Not the door. Somebody made it into a thing to use, and even an old one can’t be sechach.',card:'Not the cardboard. It’s been made into something else, like paper, and it can’t be sechach.'};
  const on1=new Set;said='What goes on the roof? I choose from what’s lying about.';
- for(;;){q=await sheet(said,`<div class="list duo sm6">${IT.map(([k,t])=>`<button class="btn alt" data-it="${k}" aria-pressed="${on1.has(k)}">${t}</button>`).join('')}</div><button class="btn" data-go style="margin-top:8px">Carry them over</button>`,f=>{on('[data-it]',b=>{const k=b.dataset.it;on1.has(k)?on1.delete(k):on1.add(k);b.setAttribute('aria-pressed',on1.has(k));A.tick()});on('[data-go]',()=>f([...on1].sort().join(',')||'-'))});if(gone())return;
+ for(;;){q=await sheet(said,`<div class="mys smt">${IT.map(([k,t])=>`<button data-it="${k}" aria-pressed="${on1.has(k)}"><img src="${IMG['sm_'+k]}" alt="">${t}</button>`).join('')}</div><button class="btn" data-go style="margin-top:8px">Carry them over</button>`,f=>{on('[data-it]',b=>{const k=b.dataset.it;on1.has(k)?on1.delete(k):on1.add(k);b.setAttribute('aria-pressed',on1.has(k));A.tick()});on('[data-go]',()=>f([...on1].sort().join(',')||'-'))});if(gone())return;
   const s=q==='-'?[]:q.split(','),bad=IT.map(a=>a[0]).find(k=>BAD[k]&&s.includes(k));
   if(bad){A.no();helped('suk');said=BAD[bad];on1.delete(bad);continue}
   if(!s.length){A.no();said='There has to be something on top. What grew from the ground, and has been cut?';continue}
@@ -161,7 +161,7 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
 
  /* ---- decorating: no wrong answer ---- */
  const DC=[['chain','Paper chains'],['pics','Pictures'],['fruit','Fruit on strings'],['lights','Fairy lights']];
- q=await sheet('Decorating the sukkah is a mitzvah too. What shall I hang?',`<div class="list duo sm6">${DC.map(([k,t])=>`<button class="btn alt" data-dc="${k}" aria-pressed="false">${t}</button>`).join('')}</div><button class="btn" data-go style="margin-top:8px">That looks like mine</button>`,f=>{on('[data-dc]',b=>{const k=b.dataset.dc;o.deco.has(k)?o.deco.delete(k):o.deco.add(k);b.setAttribute('aria-pressed',o.deco.has(k));A.tick();redraw()});on('[data-go]',()=>f([...o.deco].join(',')||'-'))});if(gone())return;
+ q=await sheet('Decorating the sukkah is a mitzvah too. What shall I hang?',`<div class="mys smt">${DC.map(([k,t])=>`<button data-dc="${k}" aria-pressed="false"><img src="${IMG['sm_'+k]}" alt="">${t}</button>`).join('')}</div><button class="btn" data-go style="margin-top:8px">That looks like mine</button>`,f=>{on('[data-dc]',b=>{const k=b.dataset.dc;o.deco.has(k)?o.deco.delete(k):o.deco.add(k);b.setAttribute('aria-pressed',o.deco.has(k));A.tick();redraw()});on('[data-go]',()=>f([...o.deco].join(',')||'-'))});if(gone())return;
  o.deco=new Set(q==='-'?[]:q.split(','));yard({},1);A.good(2);
  await okay(o.deco.size?'I hang it all close under the roof, and step back to look.':'I leave it plain.',o.deco.size?'Decorations hang within about 30 cm of the sechach.':'','Take a photo');if(gone())return;
 
@@ -203,6 +203,9 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
    put_(yardArt({...o,walls:'',pile:0})+dark+stars+`<g transform="translate(${at[0]} ${at[1]}) scale(.43)">${sukArt(o,{night:1,table:1,people,...x})}</g>`)};
  await next(()=>{S.t=1150;night({people:''})});if(gone())return;
  await okay(`It’s dark, and the first night of Sukkot. ${pal} is at the door: “Chag sameach! Show me!”`,W?'As a woman I’m not obliged to sit in the sukkah. When I do, it’s a mitzvah.':'','Go out to the sukkah');if(gone())return;
+ /* Painter's table with the friends (Sam, 1 January 2027: "Yes, use it", both) */
+ await next(()=>view('suk_f'+S.who,500,''));if(gone())return;
+ await okay('Leah and Josh have come too.','The stars show through the roof.','Sit down');if(gone())return;
  /* the table inside, from my seat: Kiddush, and then the whole meal. Leishev is added to Kiddush (Festivals 2:5).
     The order is Sam's ruling: Leishev first on the first night, Shehecheyanu first on the second */
  await seatTable('suk',sukInside(o),W?'noa2':'ez2');if(gone())return;
@@ -211,7 +214,7 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
  await kiddushAt({at:'suk',id:'sukkid',k:'suk',c:'The festival Kiddush comes before the meal. I fill the cup.',ask:()=>until('suk','Tonight Kiddush has two more brachot: Leishev basukkah, for sitting in the sukkah, and Shehecheyanu, for reaching this day. Which comes first?','',[['shehe','Shehecheyanu'],['leish','Leishev basukkah']],'leish',{shehe:'On the first night Leishev comes first, and then Shehecheyanu.'})},gone);if(gone())return;
  await until('suk','Later in the week there’s no Kiddush. With bread in my hands, when will I say “leishev basukkah”?','',[['before','Before Hamotzi'],['after','After Hamotzi, then eat'],['end','When we’ve finished']],'after',{before:'The food’s bracha comes first. Ashkenazim say Leishev when eating, after that bracha.',end:'It goes with the eating. Ashkenazim say Leishev when eating, after the food’s bracha.'});if(gone())return;
  await until('suk','On the first night, how much bread do I have in the sukkah?','',[['crumb','Just a crumb'],['olive','At least an olive’s size']],'olive',{crumb:'On the first night it’s at least a piece the size of an olive.'});if(gone())return;
- {const r=await meal({at:'suk',bread:'challot',food:['soup','chick'],day:['yt'],yt:'sukkot',men:W?0:1,teach:1,k:'suk'});if(gone()||!r||r.left)return}
+ {const r=await meal({at:'suk',bread:'challot',food:['soup','chick'],day:['yt'],yt:'sukkot',men:W?1:2,lead:'Josh',teach:1,k:'suk'});if(gone()||!r||r.left)return}
  await next(()=>night());if(gone())return;
  /* one decoration is a temptation */
  const own=o.deco.has('fruit'),hung=own?{}:{apple:1};

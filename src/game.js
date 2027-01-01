@@ -17,7 +17,7 @@ const A={ctx:null,mute:LS.get('mute',false),
  page(){this.noise(2600,.16,.07,0,.7,'bandpass',4200);this.noise(1800,.1,.05,.14,.8)},
  cloth(){this.noise(3200,.3,.09,0,.5);this.noise(2200,.25,.07,.18,.5)},
  good(i=0){const s=[523,587,659,784,880,1047,1175,1319,1568,1760][i%10];this.tone(s,.7,.12);this.tone(s*1.5,.8,.06,.06)},
- no(){capNo=Date.now();this.tone(196,.28,.1,0,'triangle');this.tone(174,.36,.09,.12,'triangle')},
+ no(){wrongCap();this.tone(196,.28,.1,0,'triangle');this.tone(174,.36,.09,.12,'triangle')},
  tick(){this.tone(900,.05,.05)},buzz(){this.tone(130,.22,.09,0,'square');this.tone(130,.22,.09,.35,'square')},
  bird(){for(let i=0;i<4;i++){this.tone(2300+i*160,.12,.05,i*.16,'sine',3300);this.tone(3000,.09,.035,i*.16+.09,'sine',2400)}},
  door(){this.tone(140,.7,.06,0,'sawtooth',95);this.noise(500,.12,.25,.62)},
@@ -61,7 +61,7 @@ const STEPN={mine:'your own shopping',tef:'putting on tefillin',shop:'choosing k
 /* what a hint would point to next. Nothing in the game waits for this order except where halacha does */
 function due(){const f=F(),up=S.pose==='up';if(!f.modeh)return'modeh';if(!up)return S.cup&&!f.washed?'wash':f.washed&&!f.netilat?'netilat':'up';if(!f.wc)return'wc';if(!f.washed||!f.rinsed)return'basin';if(!f.netilat)return'netilat';if(!f.asher)return'asher';if(!f.dressed)return M()&&!f.tz?'tzitzit':'dress';if(!f.shoes)return'shoes';if(!f.boker)return'boker';if(!f.torah)return'torah';if(!f.davened)return M()?'door':'daven';if(f.siddur)return'away';if(!f.ate)return'eat';return'done'}
 /* Sam: a wrong answer's reason has a red outline, everywhere. wrongCap() marks the next caption */
-let capNo=0;const wrongCap=()=>{capNo=Date.now()};
+let capNo=0;const wrongCap=()=>{if(!rewinding())capNo=Date.now()};
 const cap=(t,s)=>{const e=$('#cap');e.classList.toggle('no',!!t&&Date.now()-capNo<900);capNo=0;e.innerHTML=t?t+(s?`<small>${s}</small>`:''):''};
 function nudge(t,s){A.tick();cap(t,s);save()}
 /* after each step: on Monday the character says what comes next; on Tuesday they wait for you */
@@ -132,7 +132,7 @@ const HS=[
  {id:'water',x:3270,y:414,w:62,h:64,sx:3240,n:'Kettle',get q(){return F().boil?1:0},if:up,go:boil},{id:'sink',x:3064,y:396,w:140,h:84,sx:3130,n:'Cold water',go:drink},
  {id:'bread',x:3520,y:452,w:112,h:60,sx:3500,n:'Bread',go:()=>F().davened?bread():notYet('Fresh bread')},{id:'kcup',x:2953,y:418,w:66,h:60,sx:3020,n:'Washing cup',go:()=>F().davened?bread():cap('I keep a washing cup here for when I eat bread.')},
  {id:'fridge',x:2624,y:250,w:112,h:510,sx:2790,n:'Fridge',go:()=>F().davened?atFridge():F().cof===1?cap('Before davening I drink it black, unless I can’t drink it without milk.','Peninei Halacha, Tefillah 12:7'):(A.door(),notYet('Yoghurt'))},
- {id:'fruit',x:3346,y:394,w:72,h:56,sx:3370,n:'Fruit',go:()=>F().davened?eat('apple'):notYet('An apple')},{id:'banana',x:3352,y:450,w:60,h:56,sx:3330,n:'Banana',if:()=>have('banana')&&!had('banana')&&!here('banana'),go:()=>F().davened?eat('banana'):notYet('A banana')},{id:'jar',x:3488,y:428,w:40,h:46,sx:3410,n:'Rusks',if:()=>have('rusk'),go:()=>F().davened?eat('rusk'):notYet('A rusk')},TRY('herb',3026,370,52,76,'Rosemary',3070,()=>A.water(),['I water the rosemary.']),
+ {id:'fruit',x:3346,y:394,w:72,h:56,sx:3370,n:'Fruit',go:()=>F().davened?eat('apple'):notYet('An apple')},{id:'banana',x:3352,y:450,w:60,h:56,sx:3330,n:'Banana',if:()=>have('banana')&&!had('banana')&&!here('banana'),go:()=>F().davened?eat('banana'):notYet('A banana')},{id:'jar',x:3488,y:428,w:40,h:46,sx:3410,n:'Rusks',if:()=>have('rusk'),go:()=>F().davened?eat('rusk'):notYet('A rusk')},{id:'cereal',x:2833,y:207,w:158,h:161,sx:2960,n:'Cupboard',if:up,go:()=>F().davened?atCereal():notYet('Cereal')},TRY('herb',3026,370,52,76,'Rosemary',3070,()=>A.water(),['I water the rosemary.']),
  TRY('cups',3440,230,136,140,'Shelves',3480,null,['Mugs and bowls, ready for breakfast.']),{id:'mug',x:3498,y:326,w:70,h:56,sx:3410,n:'A mug',if:()=>up()&&F().boil&&!F().cof,go:pour},{id:'coffee',x:3304,y:436,w:58,h:56,sx:3240,n:'My coffee',if:()=>F().cof===1||F().cof===2,go:()=>atTable(['coffee'])},TRY('cloth',3656,300,64,214,'Dishcloth',3620,()=>A.cloth(),['I hang the dishcloth up neatly.']),
  {id:'aside',x:3425,y:434,w:80,h:62,sx:3330,n:'My meat pot',if:()=>F().stir,go:()=>ASIDE()},{id:'aside2',x:2852,y:438,w:62,h:50,sx:2770,n:'The milk spoon',if:()=>F().stir,go:()=>ASIDE()},
  {id:'win3',x:3020,y:220,w:220,h:145,sx:3130,n:'Kitchen window',q:1,if:up,go:()=>cap(F().boker?'The sun is up over Lion’s Head.':'It’s getting light behind Lion’s Head.')},
@@ -402,7 +402,7 @@ async function journey(){const my=++run,gone=()=>my!==run;let g,c='I’ll drive 
 const put=(id,s)=>{const e=$('#shul #'+id);if(e)e.innerHTML=s},pic=(n,x,y,w,h,x2='')=>`<image href="${IMG[n]}" x="${x}" y="${y}" width="${w}" height="${h}" ${x2}/>`;
 /* one question at a time, under the picture. Resolves with the button or the place that was tapped */
 function pickOne(c,sub,b){return kept(()=>pickNow(c,sub,b))}
-function pickNow(c,sub,b){document.body.className='pan sh';cap(c,sub);$('#panel').innerHTML=b.length?`<div class="list${b.length>1&&b.every(q=>q[1].length<17)?' duo':''}">${b.map((q,i)=>`<button class="btn${q[2]?'':' alt'}" data-v="${q[0]}">${ICON[q[3]]||''}${q[1]}</button>`).join('')}</div>`:'';if(Z&&shulFit)shulFit();
+function pickNow(c,sub,b){document.body.className='pan sh';cap(c,sub);$('#panel').classList.remove('no');$('#panel').innerHTML=b.length?`<div class="list${b.length>1&&b.every(q=>q[1].length<17)?' duo':''}">${b.map((q,i)=>`<button class="btn${q[2]?'':' alt'}" data-v="${q[0]}">${ICON[q[3]]||''}${q[1]}</button>`).join('')}</div>`:'';if(Z&&shulFit)shulFit();
  return new Promise(f=>{on('[data-v]',q=>{A.tick();f(q.dataset.v)});$$('#shul .tp').forEach(e=>{e.onclick=()=>f(e.dataset.g);e.onkeydown=q=>q.key==='Enter'&&f(e.dataset.g)})})}
 const okay=(c,sub,t)=>pickOne(c,sub,[['ok',t||'Go on',1]]);
 /* keep asking until it is right, and say why each time */

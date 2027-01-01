@@ -95,11 +95,20 @@ def run(b,who,w,h):
     if W:v('ok','remember')
     else:say()
     v('ok','stamp');v('ok','mazaltov');pg.wait_for_selector('#panel [data-v=ok]:not([data-hit])');ok('witnesses' in cap(),'yichud: '+cap());v('ok','yichud_in');pg.wait_for_selector('#shul [data-g=rusk]');sh('yichud_food');tp('rusk');say();ok(pg.locator('#shul [data-g=rusk]').count()==0,'the rusk is still there');sh('yichud_ate');tp('juice');say();ok('I knew' in cap(),'yichud: '+cap());v('ok','quiet')
+    pg.wait_for_selector('#panel [data-v=ok]:not([data-hit])');ok('Al Hamichyah for the rusk, and Borei Nefashot for the juice' in cap(),'after the food: '+cap());v('ok','yichud_after');said=''
+    while True:
+        pg.wait_for_selector('#panel [data-n],#panel [data-v=spin],#panel [data-v=ok]:not([data-hit])')
+        if not pg.query_selector('#panel [data-n]'):break
+        x=pan().split(chr(10))[0]
+        if x not in said:said+=x+', ';sh('yichud_bracha')
+        q=pg.query_selector('#panel [data-n]');q and q.dispatch_event('click');pg.wait_for_timeout(200)
+    if W:ok('walked round Daniel seven times' in cap(),'Leah: '+cap());v('ok','leah')
+    ok('Al Hamichyah' in said and 'Borei Nefashot' in said,'the brachot after the food: '+said)
     v('spin','dance');v('chair','spin');v('jump','chair');v('ok','jump')
     v('ok','gift');v('ok','rabbi');ok('new face' in cap(),'the rule: '+cap());v('ok','newface');tp('ez');pg.wait_for_timeout(200);ok('wasn’t at the wedding' in cap(),'a new guest: '+cap());sh('newface_no');tp('un')
     tp('cup');pg.wait_for_selector('#panel [data-h=R]')
     for x in 'RRLL':pg.click(f'#panel [data-h={x}]');pg.wait_for_timeout(2900)
-    say();pg.wait_for_selector('#panel [data-t]');pg.click('#panel [data-t]');pg.wait_for_timeout(1800);tp('bread');say();tp('bread');sh('supper');tp('soup');pg.wait_for_selector('#panel [data-v=ok]:not([data-hit])');ok('suitcase' in cap(),'Norman: '+cap());v('ok','norman');tp('chick');v('ok','mayim');v('ok','zimun');say();v('ok');say()
+    say();pg.wait_for_selector('#panel [data-t]');pg.click('#panel [data-t]');pg.wait_for_timeout(1800);tp('bread');say();tp('bread');sh('supper');tp('soup');pg.wait_for_selector('#panel [data-v=ok]:not([data-hit])');ok('suitcase' in cap(),'Norman: '+cap());v('ok','norman');tp('chick');v('ok','mayim');v('ok','zimun');say();pg.wait_for_selector('#panel [data-v=ok]:not([data-hit])');ok('Eloheinu shehasimchah vim’ono' in cap(),'the wedding zimun: '+cap());v('ok','zimun_wed');pg.wait_for_selector('#panel [data-n]');ok('shehasimchah' in pan() and 'uvetuvo' in pan(),'the answer: '+pan());sh('zimun_answer');say()
     pg.wait_for_selector('#panel [data-v=ok]:not([data-hit])');ok('sheva brachot' in cap(),'after bentshing: '+cap());v('ok','cup7')
     for i in range(7):
         tp(('un','ez','bro')[i%3]);pg.wait_for_selector('[data-am]');ok(f'{i+1} of 7' in pan() and ('Uncle Norman','Ezra','Rachel’s brother')[i%3] in pan(),'sheva: '+pan())

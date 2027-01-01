@@ -3,11 +3,12 @@
    The Hebrew is from Sefaria's Pesach Haggadah. The table and the front door are drawn here until they are painted.
    The text as it was before 1 January 2027 is kept in git: git show doors:src/items/seder.js */
 Object.assign(SAY,{
+ /* the Sephardi order and words: dipping, matzah, maror, leaning. Sefaria, Pesach Haggadah Edot Hamizrah, Magid, Four Questions. Sam, 1 January 2027: "Yes" */
  nishtanah:{n:'Mah Nishtanah',he:'מה נשתנה',en:'The four questions',part:'Ezra’s sister asks, and I sing along.',ph:[['מַה נִּשְׁתַּנָּה הַלַּיְלָה הַזֶּה מִכָּל הַלֵּילוֹת','Mah nishtanah halailah hazeh mikol haleilot?','Why is this night different from all other nights?'],
-  ['שֶׁבְּכָל הַלֵּילוֹת אָנוּ אוֹכְלִין חָמֵץ וּמַצָּה, הַלַּיְלָה הַזֶּה כֻּלּוֹ מַצָּה','Shebechol haleilot anu ochlin chametz umatzah, halailah hazeh kulo matzah.','On other nights we eat chametz or matzah. Tonight, only matzah.'],
-  ['שֶׁבְּכָל הַלֵּילוֹת אָנוּ אוֹכְלִין שְׁאָר יְרָקוֹת, הַלַּיְלָה הַזֶּה מָרוֹר','Shebechol haleilot anu ochlin she’ar yerakot, halailah hazeh maror.','On other nights we eat all kinds of vegetables. Tonight, maror.'],
-  ['שֶׁבְּכָל הַלֵּילוֹת אֵין אָנוּ מַטְבִּילִין אֲפִילוּ פַּעַם אֶחָת, הַלַּיְלָה הַזֶּה שְׁתֵּי פְעָמִים','Shebechol haleilot ein anu matbilin afilu pa’am echat, halailah hazeh shtei fe’amim.','On other nights we don’t dip even once. Tonight, twice.'],
-  ['שֶׁבְּכָל הַלֵּילוֹת אָנוּ אוֹכְלִין בֵּין יוֹשְׁבִין וּבֵין מְסֻבִּין, הַלַּיְלָה הַזֶּה כֻּלָּנוּ מְסֻבִּין','Shebechol haleilot anu ochlin bein yoshvin uvein mesubin, halailah hazeh kulanu mesubin.','On other nights we eat sitting up or leaning. Tonight, we all lean.']]},
+  ['שֶׁבְּכָל הַלֵּילוֹת אֵין אֲנַחְנוּ מְטַבְּלִין אֲפִילוּ פַּעַם אַחַת, וְהַלַּיְלָה הַזֶּה שְׁתֵּי פְעָמִים','Shebechol haleilot ein anachnu metabelin afilu pa’am achat, vehalailah hazeh shtei fe’amim.','On other nights we don’t dip even once. Tonight, twice.'],
+  ['שֶׁבְּכָל הַלֵּילוֹת אֲנַחְנוּ אוֹכְלִין חָמֵץ אוֹ מַצָּה, וְהַלַּיְלָה הַזֶּה כֻּלּוֹ מַצָּה','Shebechol haleilot anachnu ochlin chametz o matzah, vehalailah hazeh kulo matzah.','On other nights we eat chametz or matzah. Tonight, only matzah.'],
+  ['שֶׁבְּכָל הַלֵּילוֹת אֲנַחְנוּ אוֹכְלִין שְׁאָר יְרָקוֹת, וְהַלַּיְלָה הַזֶּה מָרוֹר','Shebechol haleilot anachnu ochlin she’ar yerakot, vehalailah hazeh maror.','On other nights we eat all kinds of vegetables. Tonight, maror.'],
+  ['שֶׁבְּכָל הַלֵּילוֹת אֲנַחְנוּ אוֹכְלִין וְשׁוֹתִין בֵּין יוֹשְׁבִין וּבֵין מְסֻבִּין, וְהַלַּיְלָה הַזֶּה כֻּלָּנוּ מְסֻבִּין','Shebechol haleilot anachnu ochlin veshotin bein yoshvin uvein mesubin, vehalailah hazeh kulanu mesubin.','On other nights we eat and drink sitting up or leaning. Tonight, we all lean.']]},
  maror:{n:'Al Achilat Maror',he:'על אכילת מרור',en:'Before the maror',ph:[B1,K1,['עַל אֲכִילַת מָרוֹר','al achilat maror','concerning the eating of maror.']]},
  hillel:{n:'Like Hillel',he:'זכר למקדש כהלל',en:'Before the sandwich',ph:[['זֵכֶר לַמִּקְדָּשׁ כְּהִלֵּל','Zecher lamikdash keHillel','To remember the Beit Hamikdash, as Hillel did.'],['הָיָה כּוֹרֵךְ מַצָּה וּמָרוֹר וְאוֹכֵל בְּיַחַד','hayah korech matzah umaror ve’ochel beyachad','He would wrap matzah and maror and eat them together.']]},
  skid:{plain:1,n:'Kiddush for Pesach',he:'קידוש',en:'Over the first cup',part:'Ezra’s father says it, and I answer Amen.',ph:[B1,['בּוֹרֵא פְּרִי הַגָּפֶן','borei pri hagafen','who creates the fruit of the vine.'],B1,['אֲשֶׁר בָּחַר בָּנוּ מִכָּל עָם','asher bachar banu mikol am','who chose us from all the peoples …'],['אֶת יוֹם חַג הַמַּצּוֹת הַזֶּה, זְמַן חֵרוּתֵנוּ','et yom chag hamatzot hazeh, zeman cheruteinu','this festival of Matzot, the time of our freedom …'],['בָּרוּךְ אַתָּה ה׳, מְקַדֵּשׁ יִשְׂרָאֵל וְהַזְּמַנִּים','Baruch atah Hashem, mekadesh Yisrael vehazemanim','Blessed are You, Hashem, who makes Israel and the festivals holy.'],B1,['שֶׁהֶחֱיָנוּ וְקִיְּמָנוּ וְהִגִּיעָנוּ לַזְּמַן הַזֶּה','shehecheyanu vekiyemanu vehigi’anu lazman hazeh','who kept us alive, looked after us, and brought us to this time.']]},
@@ -92,9 +93,10 @@ async function seder(again){const my=++run,gone=()=>my!==run,W=S.who==='w';let q
   /* my cup is filled, and drunk, when I tap it */
   fill=async(c,s)=>{T({cup:0,tp:CUP});await pickOne(c,s,[]);if(gone())return;T({cup:1,tp:0})},
   drink=async c=>{T({tp:CUP});await pickOne(c,'Tap my cup.',[]);if(gone())return;st.tp=0;await sip()},
-  /* Peninei Halacha, Pesach 16:21: Ashkenazim say Hagafen over each of the four cups, Sephardim over the first and the third */
-  mine=async n=>{await okay(n===2?'Ezra’s family says Hagafen over the first and third cups only. That is the Sephardi custom. Noa and I are Ashkenazi, and we say it over every cup.':'Noa and I say Hagafen over the fourth cup too.','','Say Hagafen');if(gone())return;cap('');await sayIt('hagafen')};
- again=await pickUp('seder','I stopped in the middle of the seder.',again,3);if(gone())return;
+  /* Peninei Halacha, Pesach 16:21 and 16:35: Ashkenazim say Hagafen over each of the four cups, Sephardim over the first and the third.
+     Sam, 1 January 2027: at this table, the "Sephardi way". So nobody says it over the second and the fourth, and I am told why */
+  PH21='Peninei Halacha, Pesach 16:21';
+ again=await pickUp('seder','I stopped in the middle of the seder.',again,4);if(gone())return;
  if(again!==1){await invited(gone);if(gone())return}
  S.t=1175;$('#clk').textContent=clock();A.murmur();T({cup:1});/* Sam's wife: the things on the plate weren't easy to tell apart. So the plate is seen close here, with their names */Z=[1500,330,470];shulFit();await okay('It’s seder night, and Noa and I are at Ezra’s home. His family is Sephardi, and we’re Ashkenazi.','It’s after nightfall. On the seder plate are six things, each with its name.','Open the Haggadah');if(gone())return;T({});
  /* Sam, 30 December: they meet at Ezra's seder, and Noa introduces them */
@@ -116,7 +118,7 @@ async function seder(again){const my=++run,gone=()=>my!==run,W=S.who==='w';let q
     16:20: half of Hallel before the meal. The words are Sefaria's Pesach Haggadah, Magid */
  T({step:5,af:0});await sederLine('Ezra’s father reads, with the matzot in front of him','הָא לַחְמָא עַנְיָא דִּי אֲכָלוּ אַבְהָתָנָא בְּאַרְעָא דְמִצְרָיִם. כָּל דִכְפִין יֵיתֵי וְיֵיכֹל','Ha lachma anya di achalu avhatana be’ar’a deMitzrayim. Kol dichfin yeitei veyeichol.','This is the bread of poverty that our fathers ate in the land of Egypt. All who are hungry, come and eat.','Go on');if(gone())return;
  await fill('The second cup is filled now, so that the whole story is told over a cup of wine.','Tap my cup.');if(gone())return;
- await okay('The story starts with questions. Ezra’s sister is the youngest at the table, so she asks.','','Sing Mah Nishtanah');if(gone())return;cap('');await sayIt('nishtanah');if(gone())return;
+ await okay('The story starts with questions. Ezra’s sister is the youngest at the table, so she asks.','In Ezra’s family the first question is about dipping. At home we start with the matzah.','Sing Mah Nishtanah');if(gone())return;cap('');await sayIt('nishtanah');if(gone())return;
  await sederLine('Ezra’s father answers her','עֲבָדִים הָיִינוּ לְפַרְעֹה בְּמִצְרָיִם, וַיּוֹצִיאֵנוּ ה׳ אֱלֹהֵינוּ מִשָּׁם','Avadim hayinu leFar’oh beMitzrayim, vayotzi’enu Hashem Eloheinu misham','We were slaves to Pharaoh in Egypt, and Hashem our God took us out of there.','Go on');if(gone())return;
  S.t+=40;T({sau:0,tp:CUP});await sederDrops();if(gone())return;T({sau:16,tp:0});
  {const G={p:['The zeroa','פֶּסַח … עַל שׁוּם שֶׁפָּסַח הַקָּדוֹשׁ בָּרוּךְ הוּא עַל בָּתֵּי אֲבוֹתֵינוּ בְּמִצְרַיִם','Pesach … al shum shepasach haKadosh Baruch Hu al batei avoteinu beMitzrayim','The Pesach offering: because the Holy One, blessed be He, passed over our fathers’ houses in Egypt.','Nobody lifts the zeroa. It reminds us of the Pesach offering, and isn’t one.'],
@@ -127,7 +129,8 @@ async function seder(again){const my=++run,gone=()=>my!==run,W=S.who==='w';let q
   T({tp:0})}
  await sederLine('We all say','בְּכָל דּוֹר וָדוֹר חַיָּב אָדָם לִרְאוֹת אֶת עַצְמוֹ כְּאִלּוּ הוּא יָצָא מִמִּצְרַיִם','Bechol dor vador chayav adam lir’ot et atzmo ke’ilu hu yatza miMitzrayim','In every generation a person must see himself as if he came out of Egypt.','Go on');if(gone())return;
  T({cov:1});await okay('The matzot are covered, and we sing the first part of Hallel: “When Israel came out of Egypt.”','The second part comes after the meal.','Sing');if(gone())return;cap('');await sayIt('sgeula');if(gone())return;T({cov:0});
- await mine(2);if(gone())return;S.t+=35;await drink('I lean to the left and drink the second cup.');if(gone())return;
+ await okay('Ezra: “We don’t say Hagafen again now. The bracha on the first cup covers the second, because we’ve had the seder in mind all along.”',PH21,'We say it over all four');if(gone())return;
+ await okay('Ezra: “That’s the Ashkenazi custom. Ours is to say it over the first and the third.”','I’m their guest, and we do it their way.','Lift my cup');if(gone())return;S.t+=35;await drink('I lean to the left and drink the second cup.');if(gone())return;
  /* 6 to 8 */
  T({step:6,sau:null});await okay('We wash our hands for the matzah, and this time I say the bracha.','','Wash');if(gone())return;await sederWash('Rachtzah','Twice on the right hand, then twice on the left.');if(gone())return;await sayIt('netilat');if(gone())return;await mealDry();if(gone())return;
  T({step:7});await okay('Ezra’s father holds up all three matzot and says Hamotzi for everyone.','','Amen');if(gone())return;
@@ -153,7 +156,7 @@ async function seder(again){const my=++run,gone=()=>my!==run,W=S.who==='w';let q
  await okay('Ezra’s father: “Rabotai, nevarech.”','Three men have eaten together, so one of them calls on us all to bentsh.','Answer');if(gone())return;cap('');await sayIt('mzim1');if(gone())return;
  await okay('Ezra’s father: “Birshut maranan verabanan verabotai, nevarech she’achalnu mishelo.”','','Answer');if(gone())return;cap('');await sayIt('mzim2');if(gone())return;
  await okay('Tonight is Yom Tov, so I add Ya’aleh veYavo.','I sit up straight for bentshing.','Bentsh');if(gone())return;cap('');await mealBentsh(['yaaleh'],{day:['yt'],yt:'pesach'});if(gone())return;
- await okay('Everyone says Hagafen over the third cup.','','Say Hagafen');if(gone())return;cap('');await sayIt('hagafen');if(gone())return;await drink('I lean to the left and drink the third cup.');if(gone())return;
+ await okay('Everyone says Hagafen over the third cup.','Bentshing was the bracha after the first two cups, so this one needs its own.','Say Hagafen');if(gone())return;cap('');await sayIt('hagafen');if(gone())return;await drink('I lean to the left and drink the third cup.');if(gone())return;
  /* 16:35 and 16:36: the fourth cup and Eliyahu's cup are poured, and some open the door for "Shefoch chamatcha" */
  await go(10,{step:14,eli:1});await fill('The fourth cup is filled, and one more beside the seder plate: the cup of Eliyahu.','Nobody drinks that one. Tap my cup.');if(gone())return;
  sederDoor(0);await pickOne('Ezra’s mother asks me to open the front door. Many open it now, to show that tonight we aren’t afraid.','Tap the door.',[]);if(gone())return;A.door();sederDoor(1);
@@ -161,9 +164,10 @@ async function seder(again){const my=++run,gone=()=>my!==run,W=S.who==='w';let q
  await pickOne('Then I close it again.','Tap the door.',[]);if(gone())return;A.latch();sederDoor(0);await wait(500);if(gone())return;
  /* 14 Hallel */
  T({});await okay('We sing the second part of Hallel, and then Nishmat.','Ezra’s family ends it with “Yehalelucha”. Ashkenazim end with “Yishtabach”.','Sing');if(gone())return;S.t+=20;
- await mine(4);if(gone())return;await drink('I lean to the left and drink the fourth cup.');if(gone())return;cap('');await sayIt('algefen');if(gone())return;
+ await okay('There’s no Hagafen over the fourth cup here. The bracha on the third covers it.',PH21,'Lift my cup');if(gone())return;await drink('I lean to the left and drink the fourth cup.');if(gone())return;cap('');await sayIt('algefen');if(gone())return;
  /* 15 Nirtzah: "Next year", and then the songs, in the order of the Haggadah */
  T({step:15});await okay('We’ve finished the seder, and there’s one more thing to say.','','Say it together');if(gone())return;A.dawn();await sayIt('nextyear');if(gone())return;
  {const SONG={adir:['Adir Hu','אַדִּיר הוּא יִבְנֶה בֵיתוֹ בְּקָרוֹב','Adir Hu, yivneh veito bekarov','He is mighty. May He build His house soon.'],echad:['Echad Mi Yodea','אֶחָד מִי יוֹדֵעַ? אֶחָד אֲנִי יוֹדֵעַ: אֶחָד אֱלֹהֵינוּ שֶׁבַּשָּׁמַיִם וּבָאָרֶץ','Echad mi yodea? Echad ani yodea: echad Eloheinu shebashamayim uva’aretz','Who knows one? I know one: one is our God, in heaven and on earth.'],gadya:['Chad Gadya','חַד גַּדְיָא, חַד גַּדְיָא דְּזַבִּין אַבָּא בִּתְרֵי זוּזֵי','Chad gadya, chad gadya, dezabin aba bitrei zuzei','One little goat, one little goat, that Father bought for two zuzim.']},sung=[];
   while(sung.length<3){q=await pickOne(sung.length?'Ezra: “Another one?”':'Ezra: “Now the songs. Which do you sing at home?”','',[...Object.entries(SONG).filter(([k])=>!sung.includes(k)).map(([k,v])=>[k,v[0]]),...(sung.length?[['x','Thank you for having us',1]]:[])]);if(gone())return;if(q==='x')break;if(!SONG[q])continue;sung.push(q);A.good(sung.length);await sederLine('We sing',...SONG[q].slice(1),sung.length<3?'Sing':'Sing, and thank them');if(gone())return}}
- yearEnd('A seder with friends',['We did all fifteen steps. I drank four cups, ate matzah and maror, and heard how we left Egypt.','Ezra’s family ate rice and beans, and I kept the Ashkenazi custom. We sat at one table.','Noa had nowhere to go for seder, and I invited her.'],'Have the seder again',()=>seder(1))}
+ await yizkorDay('seder','It’s a week later, the last day of Pesach, and I’m in shul.','',gone);if(gone())return;
+ yearEnd('A seder with friends',['We did all fifteen steps. I drank four cups, ate matzah and maror, and heard how we left Egypt.','Ezra’s family ate rice and beans, and I kept the Ashkenazi custom. We sat at one table.','Noa had nowhere to go for seder, and I invited her.','On the last day I went out for Yizkor.'],'Have the seder again',()=>seder(1))}

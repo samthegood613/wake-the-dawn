@@ -86,6 +86,29 @@ def run(p,who,W,H,part):
             say('Hamichyah' if k=='rusk' else 'Nefashot');home()
             if not save()['f']['eaten'].get(k):E.append(k+' not eaten')
             if day==1 and k=='apple':pg.wait_for_timeout(500);sh('back');print('  ',cap())
+    # cereal: the cupboard, the box, the bowl or the pot, and the milk. Three kinds, and their brachot before and after
+    if part in('all','cer'):
+        begin(1,{'davened':0});tap('cereal');pg.wait_for_selector('#panel [data-a]')
+        for day in(1,2):
+            for k,b0,a in(('gran','mezonot','hamichyah'),('corn','shehakol','nefashot'),('rice','mezonot','nefashot')):
+                begin(day);tap('cereal');pg.wait_for_selector(f'#shul .tp[data-g={k}]',state='attached');sh('cupboard') if day==1 and k=='gran' else None;G(k,500)
+                pg.wait_for_selector('#shul .tp[data-g=box]',state='attached');sh('box_'+k) if day==1 else None
+                if len(cap())<20:E.append('the box says nothing: '+cap())
+                G('box',300);sh('poured_'+k) if day==1 else None;pg.wait_for_selector('#shul .tp[data-g=f_milk]',state='attached');sh('milk') if day==1 and k=='gran' else None;G('f_milk',300)
+                if k=='rice':
+                    pg.wait_for_selector('#shul .tp[data-g=pot]',state='attached');sh('pot') if day==1 else None;G('pot',400);sh('cooked') if day==1 else None;G('pot',400)
+                pg.wait_for_selector(f'#shul .tp[data-g={k}]',state='attached');pg.wait_for_timeout(400)
+                if day==1:
+                    if 'Peninei Halacha, Berakhot' not in cap():E.append('no source for '+k+': '+cap())
+                    sh('why_'+k);G(k)
+                else:G(k);bracha(b0,'q_'+k)
+                say({'mezonot':'Mezonot','shehakol':'Shehakol'}[b0]);bite(k,'bite_'+k if day==1 else None)
+                if day==1:pg.wait_for_selector('#panel [data-v]');sh('aft_'+k);pg.click('#panel [data-v]')
+                else:bracha(a,'a_'+k if k=='rice' else None)
+                say('Hamichyah' if a=='hamichyah' else 'Nefashot');home()
+                if not save()['f']['eaten'].get(k):E.append(k+' not eaten')
+        pg.wait_for_timeout(300);tap('cereal');pg.wait_for_timeout(2500)
+        if 'enough cereal' not in cap():E.append('a second bowl: '+cap())
     if part in('all','cof'):
         # before davening the fridge stays shut, and Rachel hears about Shema and the Amidah
         begin(1,{'davened':0});tap('fridge');pg.wait_for_selector('#panel [data-a]');t=pg.inner_text('#panel')

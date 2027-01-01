@@ -157,3 +157,6 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 - **Meals in the rest of the year:** played with `meal()` and, for a bite or a cup, `nosh()` and `sipIt()` (`src/items/dvar-torah.js`). `tests/taps.py` is shared by their tests.
 - **The everyday page is ten units** (`UNITS`, `unitOpen`, `unitNext`, `unitEnd` in `two-doors.js`). A new everyday chapter is a part in `DAILY`, and then goes into a unit's list. A part that ends at home needs a line in `UDONE` and `UDID`; one that ends with `yearEnd` needs nothing.
 - **Short on time** takes its minutes from `lateMins(who,row)`, never from `lateRows` directly: the player may have set their own.
+- **Chol Hamoed** (`chol-hamoed.js`, `openYear(k,'chm')`) uses `meal({at:'suk'})`; **Yizkor** is `yizkor…` in `yom-kippur.js`, played from four chapters, and `tests/yizkor_steps.py` plays it in every test.
+- **The sukkah:** `suk_fm` and `suk_fw` are made by `tools/prep_sukkah_friends.py`, `sm_*` by `tools/prep_sukkah_materials.py`.
+- **The brit** (`the-twins-names.js`) follows the twins' birth in A life together. `SHE8` there turns Shehecheyanu on or off.

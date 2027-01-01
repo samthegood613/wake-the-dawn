@@ -57,7 +57,7 @@ const GLOSS=[
 ['Chazeret','A second bitter leaf on the seder plate.'],
 ['Chazon','“Vision”: it names the Shabbat before Tisha B’Av.'],
 ['Cheshvan','A Hebrew month, around October or November.','חשון'],
-['Chol HaMo’ed','The in-between days of Pesach or Sukkot.'],
+['Chol Hamoed','The in-between days of Pesach or Sukkot.'],
 ['Chukim','Mitzvot that are decrees, with no reason given.'],
 ['Chumash','The Five Books of Moshe, printed as a book.','חומש'],
 ['chuppah','The wedding canopy.'],
