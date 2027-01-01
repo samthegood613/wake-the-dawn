@@ -33,7 +33,13 @@ def run(b,who,W,H):
         for i in range(6):pg.click('[data-up]')
         ok('no more today' in pan(),'an eighth: '+pan());sh(where);pg.click('[data-dn]')
     pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');pg.click('[data-y=simt]')
-    till('middle days');sh('shul');v('ok')
+    if who=='m':
+        # his tefillin: put on in the big window, left at home in the small one. Both are right
+        till('middle days');sh('tefillin');v('ok');till('Both are right');sh('tefillin_why')
+        if W>350:tap('tef')
+        else:v('leave')
+        till('Half the men');ok(('I have mine on' in cap()+pan())==(W>350),'his tefillin: '+cap())
+    till('whole of Hallel');ok(pg.query_selector('#shul [data-stand=hm]') is not None,'nobody stands for Hoshanot');sh('shul');v('ok')
     if who=='m':
         till('without a lulav');sh('asks');v('join');ok('Without a lulav' in cap(),'join: '+cap());v('stay');v('ok')
         v('cw');ok('anticlockwise' in cap(),'clockwise: '+cap());v('acw')
@@ -61,7 +67,7 @@ def run(b,who,W,H):
     v('say');ok('don’t say Leishev' in cap(),'leishev: '+cap());sh('leishev');v('eat')
     t=T.meal(dict(bread='challot',food=['soup','chick'],day=['yt'],men=0 if who=='w' else 1),who,'meal');ok('Shemini Atzeret' in t,'Ya’aleh veYavo for Shemini Atzeret: '+t[-400:])
     v('take');ok('no lulav today' in cap(),'lulav: '+cap());v('leave')
-    till('Next is Yizkor');sh('yizkor');v('ok');v('ok');till('on their way out');tap('seat');till('I go out now');sh('yizkor_why');tap('door');till('We wait outside');sh('outside');tap('door')
+    till('Next is Yizkor');sh('yizkor');v('ok');v('ok');till('on their way out');sh('yizkor_why');tap('door');till('We wait outside');sh('outside');tap('door')
     till('asking for rain');v('ok');pg.wait_for_selector('[data-ln=chai]');pg.click('[data-ln=chai]');ok('wind and the rain' in pan(),'line: '+pan());sh('rain');pg.click('[data-ln=rain]');till('hageshem');v('ok')
     till('every scroll');sh('ark');tap('s0');tap('s1');sh('two_out');tap('s2');till('ark is empty');sh('empty');v('ok')
     if who=='m':

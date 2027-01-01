@@ -37,8 +37,8 @@ def make(pg,E,sh=lambda k:None):
             tap(g,shot if not i else '')
             if b:say(b)
         for a in after:say(a)
-    def meal(bread=1,food=(),add=(),motzi=0,zimun=0,after=('Nefashot',),shot=''):
-        """The shared meal. With bread: food is what stands on the table. Without: (food, its bracha or '') in the right order."""
+    def meal(bread=1,food=(),add=(),motzi=0,zimun=0,after=('Nefashot',),shot='',mid=None):
+        """The shared meal. With bread: food is what stands on the table, and mid() is what happens after the first food (a pause between the courses). Without: (food, its bracha or '') in the right order."""
         if not bread:return snack(food,after,shot)
         tap('cup',shot and shot+'_table');wash(shot and shot+'_wash')
         if motzi:go()
@@ -48,6 +48,7 @@ def make(pg,E,sh=lambda k:None):
             pg.wait_for_function("()=>document.querySelector('#panel [data-v=ok]')||(document.querySelector('#shul .tp')&&!document.querySelector('#panel button'))")
             if pg.query_selector('#panel [data-v=ok]'):go();continue
             first=len(left)==len(food);tap(left.pop(0),shot+'_eat' if shot and first else '')
+            if first and mid:mid()
         txt='';z=0
         for _ in range(12):
             pg.wait_for_function("()=>document.querySelector('#panel .lines')||document.querySelector('#panel [data-v=ok]')",timeout=25000)

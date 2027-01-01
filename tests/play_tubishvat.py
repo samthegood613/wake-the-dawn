@@ -34,8 +34,8 @@ def run(b,who,W,H):
     till('two different years');sh('sorted');v('ok')
     # Noa and the plate
     c('#panel [data-r="0"]');c('#panel [data-r="x"]')
-    pg.wait_for_selector('[data-fr]');c('[data-go]');ok('still empty' in pan(),'empty: '+pan());sh('empty');ok(pg.locator('[data-fr=sweets],[data-fr=figs]').count()==0,'sweets or figs on my counter')
-    for k in (('apple','naartjie') if who=='m' else ('grapes','pom','dates','olives','apple','naartjie')):c(f'[data-fr={k}]')
+    pg.wait_for_selector('[data-fr]');c('[data-go]');ok('still empty' in pan(),'empty: '+pan());sh('empty');ok(pg.locator('[data-fr=sweets],[data-fr=figs],[data-fr=naartjie],[data-fr=pom]').count()==0,'sweets, figs, naartjies or pomegranates on my counter')
+    for k in (('apple','banana') if who=='m' else ('grapes','dates','olives','apple','peach','plum','mango','melon','banana')):c(f'[data-fr={k}]')
     sh('plate');c('[data-go]');till('Come in');ok(('looks lovely' if who=='m' else 'Grapes') in cap(),'noa: '+cap());sh('noa');v('ok')
     # at the table: the seven kinds first, so m, who brought none, starts with Noa's figs. Each fig is opened, and the one with an insect is left.
     # Ha'etz, then Shehecheyanu on the first figs of the summer, and Al Ha'etz after
@@ -43,14 +43,18 @@ def run(b,who,W,H):
     def figs():
         K.tap('fig','fig_whole');K.tap('me','fig_insect');pg.wait_for_timeout(300);ok('on the right' in cap(),'ate the insect: '+cap());sh('fig_no');K.tap('bin')
         K.tap('fig');K.tap('bin');pg.wait_for_timeout(300);ok('nothing in this one' in cap(),'threw a good fig away: '+cap());K.tap('me','fig_clean')
+    def ground(k,why,full=True):
+        K.tap(k)
+        if not full:return
+        till('from year to year');sh('noa_tells');v('ok');v('etz');ok('fruit of a tree' in cap() and why in cap(),'etz: '+cap());sh('which_bracha');v('cov');ok('covers fruit from trees' in cap(),'covered: '+cap());v('ad');K.say('adamah','haadamah')
     if who=='m':
-        K.tap('apple','table');pg.wait_for_timeout(300);ok('seven kinds comes first' in cap(),'apple first: '+cap());sh('apple_first')
-        K.tap('figs');v('n');figs();K.say('etz','haetz');till('first time I eat it');sh('new_fruit');v('ok');K.say('Shehecheyanu','shehecheyanu');K.tap('apple','figs_gone')
+        K.tap('banana');pg.wait_for_timeout(300);ok('before Ha’adamah' in cap(),'banana first: '+cap());K.tap('apple','table');pg.wait_for_timeout(300);ok('seven kinds comes first' in cap(),'apple first: '+cap());sh('apple_first')
+        K.tap('figs');v('n');figs();K.say('etz','haetz');till('first time I eat it');sh('new_fruit');v('ok');K.say('Shehecheyanu','shehecheyanu');K.tap('apple','figs_gone');ground('banana','dies back')
     else:
         K.tap('grapes','table');pg.wait_for_timeout(300);ok('Olives come before grapes' in cap(),'grapes first: '+cap());sh('grapes_first')
         K.tap('figs');pg.wait_for_timeout(300);ok('Olives come before figs' in cap(),'figs first: '+cap())
-        K.tap('olives');K.say('etz','haetz');K.tap('figs','covers');v('y');figs();till('no Shehecheyanu');sh('not_new');v('ok');K.tap('pom')
-    v('x');till('Al Ha’etz');sh('after');v('ok');K.say('Al Ha’etz','alhaetz');till('Noa');sh('wraps');v('ok')
+        K.tap('olives');K.say('etz','haetz');K.tap('figs','covers');v('y');figs();till('no Shehecheyanu');sh('not_new');v('ok');K.tap('dates');K.tap('date','date_whole');till('Only the stone');sh('date_open');v('ok');ground('melon','every year');ground('banana','',False);pg.wait_for_timeout(300);ok('covers this one' in cap(),'second from the ground: '+cap());K.tap('mango','six_left')
+    (v('x') if who=='w' else 0);till('Al Ha’etz');sh('after');v('ok');K.say('Al Ha’etz','alhaetz');till('Borei Nefashot');ok(('banana has' if who=='m' else 'watermelon and banana have') in cap(),'after the ground: '+cap());sh('nefashot');v('ok');K.say('efashot');till('Noa');sh('wraps');v('ok')
     # the tree
     till('planting');sh('garden');v('ok')
     pg.wait_for_selector('[data-dg]');c('[data-dg]');c('[data-en]');ok('roots stick up' in pan(),'shallow: '+pan());sh('shallow');c('[data-bk6]')
@@ -62,7 +66,7 @@ def run(b,who,W,H):
     pg.wait_for_selector('[data-wt]');bx=pg.locator('[data-wt]').bounding_box();pg.mouse.move(bx['x']+bx['width']/2,bx['y']+bx['height']/2);pg.mouse.down();pg.wait_for_timeout(300);pg.mouse.up();pg.wait_for_timeout(200);ok('Only the top' in pan(),'little water: '+pan());sh('dry')
     pg.mouse.down();pg.wait_for_timeout(2600);sh('water');pg.mouse.up()
     till('settling the Land');sh('rabbi');v('ok')
-    till('leans a little' if who=='m' else 'quite straight');v('ok');till('found my plate');sh('after');v('ok')
+    till('leans a little' if who=='m' else 'quite straight');v('ok');(till('found my plate') if who=='w' else pg.wait_for_timeout(600));sh('after');v('ok')
     pg.wait_for_selector('#panel [data-b]');sh('end');t=pan();ok(('stick to stand' if who=='m' else 'It stands straight') in t,'tree at the end: '+t);ok(('apple' if who=='m' else 'full plate') in t,'plate at the end: '+t);pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);E=[]

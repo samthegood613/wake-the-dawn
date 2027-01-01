@@ -56,7 +56,12 @@ def run(b,who,w,h,way):
     chat(0);see('stay','choose9')
     def snap(k):n[0]+=1;pg.wait_for_timeout(450);pg.screenshot(path=f'{t}_{n[0]:02}_{k}.png')   # the table with nothing in the panel: taps.py checks each thing is in sight
     K=make(pg,er,snap)
-    if way=='together':v('bag');v('ok');K.meal(1,['soup','chick'],shot='supper');see('ok','after_supper');v('ok');cnt(9,1);v('ok')
+    if way=='together':
+        # the soup, the count standing up, and then the chicken
+        def pause():
+            see('ok','between');ok('between the soup and the chicken' in cap(),'the pause: '+cap());v('ok');cnt(9,1);see('ok','fridge');ok('fridge' in cap(),'after the count: '+cap());v('ok')
+            pg.wait_for_selector('#shul .tp[data-g=chick]',state='attached',timeout=9000);ok(pg.locator('#shul .tp[data-g=soup]').count()==0,'the soup is back');pg.wait_for_timeout(500);sh('chicken')
+        v('bag');v('ok');K.meal(1,['soup','chick'],shot='supper',mid=pause);see('ok','after_supper');v('ok')
     else:
         v('late');v('ok');K.meal(1,['soup','chick'],shot='supper');see('no','prompt');v('no');see('bed','tired');v('bed');see('later','morning')
         if miss:v('later');see('ok','missed');v('ok');cnt(10,0)

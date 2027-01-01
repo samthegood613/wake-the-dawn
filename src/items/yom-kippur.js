@@ -28,7 +28,7 @@ function kippur(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='w
   /* Noa at her door, Ezra at his gate */
   door=n=>{if(w){view('noadoor',450,`<g id="noa">${noaPic(n)}</g>`);return lookAt(450,860,1000)}easel(1190,898,600,pic('street',0,0,1190,898)+'<ellipse cx="600" cy="848" rx="62" ry="9" fill="#3a2417" opacity=".25"/>'+`<g id="noa">${palPic(n)}</g>`);Z=[600,640,560];shulFit()},
   /* the light in the windows goes down through the day */
-  shul5=(dark,up)=>{shulView();if(dark)$('#shul svg').insertAdjacentHTML('beforeend',`<rect x="-3000" y="-3000" width="9000" height="9000" fill="#0c1545" opacity="${dark}" pointer-events="none"/>`);if(up)standUp()};
+  shul5=(dark,up)=>{shulView(0,'hh');if(dark)$('#shul svg').insertAdjacentHTML('beforeend',`<rect x="-3000" y="-3000" width="9000" height="9000" fill="#0c1545" opacity="${dark}" pointer-events="none"/>`);if(up)standUp()};
  S.t=930;home();
  await until('kip',`It’s the afternoon before Yom Kippur. I promised ${pal} I’d help put the chairs away after lunch on Rosh Hashanah, and I went home early.`,'What do I do about it?',shuffle([['go','Go and speak to '+them],['pray','Ask Hashem to forgive me'],['all','Send everyone a message that says sorry']]),'go',{pray:`That comes after. First I make peace with ${pal}.`,all:`That won’t tell ${pal} what I’m sorry for.`});if(gone())return;
  await fade(950,()=>door(1));if(gone())return;A.latch();
@@ -52,7 +52,7 @@ function kippur(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='w
  S.t=1090;$('#clk').textContent=clock();await machzor('I say the bracha on the candles.',...wordsOf(KIPB),'','Say it');if(gone())return;await machzor('And straight after it, Shehecheyanu.',...wordsOf(SHH),'','Say it');if(gone())return;
  cap('Yom Kippur has begun. I walk to shul.','');await wait(1500);if(gone())return;
  await fade(1105,()=>shul5(.12,1));if(gone())return;
- await okay('Everyone is standing. The chazan sings Kol Nidrei three times.','Each time a little louder.','Listen');if(gone())return;
+ await okay('I stand for Kol Nidrei. The chazan sings it three times.','Each time a little louder.','Listen');if(gone())return;
  await machzor('Then we all answer.','וְנִסְלַח לְכָל עֲדַת בְּנֵי יִשְׂרָאֵל וְלַגֵּר הַגָּר בְּתוֹכָם','Forgive the entire congregation of the Children of Israel, and the stranger amongst them.','From the machzor','Go on');if(gone())return;
  q=await pickOne(`The ${w?'woman':'man'} beside me is turning pages. I think ${she}’s lost the place.`,'',[['show',`Show ${her} the page`],['share','Hold my machzor between us']]);if(gone())return;A.cloth();
  await okay(q==='show'?`“Thank you,” ${she} whispers.`:`${she[0].toUpperCase()+she.slice(1)} moves closer, and we follow together.`,'','Stay for Ma’ariv');if(gone())return;
@@ -69,7 +69,7 @@ function kippur(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='w
  await saying('Baruch shem, three times.','בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד','baruch shem kevod malchuto le’olam va’ed',3,gone);if(gone())return;
  await saying('And seven times, everyone together.','ה׳ הוּא הָאֱלֹהִים','Hashem hu ha’Elohim',7,gone);if(gone())return;
  S.t=1147;$('#clk').textContent=clock();shul5(.42,1);cap('It’s dark outside. Tekiah gedolah.','');if(!await blow('ged',gone,1))return;
- await okay('“Leshanah haba’ah biYerushalayim!” Next year in Jerusalem.','','Go on');if(gone())return;shul5(.42);
+ await okay('“Leshanah haba’ah biYerushalayim!” Next year in Jerusalem.','','Go on');if(gone())return;
  cap('','');await wait(2600);if(gone())return;
  /* Havdalah in shul: the Rabbi makes it, I tap the cup, the candle and the cup again, and answer Amen to each */
  {const PH7='Peninei Halacha, Yamim Nora’im 7:20',
@@ -100,12 +100,18 @@ function kippur(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='w
 /* Yizkor. Sam: it's said on Yom Kippur, the second day of Shavuot, Shemini Atzeret and the last day of Pesach. In his community those whose parents
    are both living step outside. Peninei Halacha, Festivals 2:8: an Ashkenazi custom, after the Torah reading. People remember relatives who have died and pledge
    tzedakah for them, and the others go out because it is uncomfortable for some to daven while others stand silent.
-   None of the prayer's words are here, and nothing is said about my family. to(t,fn) fades to a new picture; back puts me inside again */
+   Sam, 1 January 2027: let the player choose whether to stay. Nobody asks why, and nothing is said about my family. The words: Yizkor in the
+   Metsudah Machzor for Yom Kippur, nusach Ashkenaz (Sefaria). to(t,fn) fades to a new picture; back puts me inside again */
+const YIZ=(l=>l.map(([h,he,t,en])=>({b:'Siddur · Yizkor',h,t:`<p class="he sm">${he}</p><p class="tr sm">${t}<i>${en}</i></p>`})))([
+ ['For a father','יִזְכּוֹר אֱלֹהִים נִשְׁמַת אָבִי מוֹרִי … שֶׁהָלַךְ לְעוֹלָמוֹ, בַּעֲבוּר שֶׁבְּלִי נֶדֶר אֶתֵּן צְדָקָה בַּעֲדוֹ','Yizkor Elohim nishmat avi mori … shehalach le’olamo, ba’avur shebli neder eten tzedakah ba’ado','May God remember the soul of my father, my teacher, … who has gone to his world. Without making a vow, I will give tzedakah for him.'],
+ ['For a mother','יִזְכּוֹר אֱלֹהִים נִשְׁמַת אִמִּי מוֹרָתִי … שֶׁהָלְכָה לְעוֹלָמָהּ, בַּעֲבוּר שֶׁבְּלִי נֶדֶר אֶתֵּן צְדָקָה בַּעֲדָהּ','Yizkor Elohim nishmat imi morati … shehalcha le’olamah, ba’avur shebli neder eten tzedakah ba’adah','May God remember the soul of my mother, my teacher, … who has gone to her world. Without making a vow, I will give tzedakah for her.'],
+ ['For other relatives','יִזְכּוֹר אֱלֹהִים נִשְׁמוֹת זְקֵנַי וּזְקֵנוֹתַי, דּוֹדַי וְדוֹדוֹתַי, אַחַי וְאַחְיוֹתַי, שֶׁהָלְכוּ לְעוֹלָמָם','Yizkor Elohim nishmot zekenai uzkenotai, dodai vedodotai, achai ve’achyotai, shehalchu le’olamam','May God remember the souls of my grandfathers and grandmothers, uncles and aunts, brothers and sisters, who have gone to their world.'],
+ ['How it ends, for a father','תְּהֵא נַפְשׁוֹ צְרוּרָה בִּצְרוֹר הַחַיִּים עִם נִשְׁמוֹת אַבְרָהָם יִצְחָק וְיַעֲקֹב, שָׂרָה רִבְקָה רָחֵל וְלֵאָה','tehei nafsho tzerurah bitzror hachayim im nishmot Avraham, Yitzchak veYa’akov, Sarah, Rivkah, Rachel veLeah','May his soul be bound up in the bond of life, with the souls of Avraham, Yitzchak and Ya’akov, Sarah, Rivkah, Rachel and Leah.']]);
 async function yizkor(k,to,gone,back){const w=S.who,st=w==='m'?[['km1l',520],['km3l',690]]:[['kw0l',520],['kw2l',690]],go=w==='m'?['fm2','fm3']:['fw2','fw3'],
   man=(n,x,y,h,f)=>`<ellipse cx="${x}" cy="${y}" rx="${h*.17}" ry="${h*.024}" fill="#2a1408" opacity=".3"/>${figW(n,x,y,h,f)}`,
   /* beside the last row: the side door, my empty place with my siddur on it, and the people who stay */
   inside=()=>box7(800,920,`<rect x="-2000" y="-2000" width="5000" height="2650" fill="#ead9bd"/><path d="M-2000 470H3000V650H-2000Z" fill="#a5764a" ${INK7}/>${[...Array(26)].map((_,i)=>`<path d="M${-900+i*104} 492h84v136h-84z" fill="none" stroke="#7a5030" stroke-width="4"/>`).join('')}<path d="M-2000 650H3000V3000H-2000Z" fill="#b98957"/>${[700,775,868,985].map(y=>`<path d="M-2000 ${y}H3000" stroke="#8f6237" stroke-width="3" opacity=".6"/>`).join('')}`
-   +thing7('door','The side door',40,170,220,490,`<svg x="40" y="170" width="220" height="484" viewBox="520 360 160 222" preserveAspectRatio="none"><image href="${IMG.out}" width="1200" height="800"/></svg>${dot7(150,330)}`)
+   +thing7('door','The side door',40,170,220,490,`<path d="M40 654V186H260V654Z" fill="#8a5a32" ${INK7}/><path d="M58 654V204H242V654Z" fill="#a5713f" ${INK7}/><path d="M150 204V654" stroke="#3a2417" stroke-width="4"/>${[70,164].map(x=>[[222,120],[362,120],[502,130]].map(([y,h])=>`<path d="M${x} ${y}h66v${h}h-66z" fill="#b98049" stroke="#6b4522" stroke-width="4"/><path d="M${x+7} ${y+h-7}V${y+7}H${x+59}" fill="none" stroke="#d9a567" stroke-width="3" opacity=".8"/>`).join('')).join('')}<path d="M141 400v44M159 400v44" stroke="#3a2417" stroke-width="10" stroke-linecap="round"/><path d="M141 402v40M159 402v40" stroke="#d9b25f" stroke-width="5" stroke-linecap="round"/>${dot7(150,330)}`)
    +man(go[0],130,730,330,1)+man(go[1],262,790,345,1)
    +/* a chag, so nobody has tefillin on */st.map(([n,x])=>{const h=w==='m'?375:350,W1=h*META[n][0]/META[n][1];return pic(w==='m'?n+'_x':n,x-W1/2,770-h,W1,h)}).join('')
    +`<path d="M420 640H2000V880H420Z" fill="#9a6a38" ${INK7}/><path d="M420 640H2000V664H420Z" fill="#b98957" ${INK7}/>${[...Array(5)].map((_,i)=>`<path d="M${450+i*120} 690h92v160h-92z" fill="none" stroke="#6b4522" stroke-width="5"/>`).join('')}`
@@ -114,14 +120,18 @@ async function yizkor(k,to,gone,back){const w=S.who,st=w==='m'?[['km1l',520],['k
  await okay('Next is Yizkor. People remember relatives who have died, and promise to give tzedakah for them.','It comes after the Torah reading, four times a year. Peninei Halacha, Festivals 2:8');if(gone())return;
  await okay('The custom is that those whose parents are both living go out, and the others stay.','That way nobody stands silent while the others say it.');if(gone())return;
  await to(S.t,put2);if(gone())return;
- await tap7(k,'People are on their way out, and I go with them.','Tap the door.',['door'],{seat:'Those who stay are saying Yizkor. I go out now, and come back when it’s over.'});if(gone())return;A.door();
+ const q=await tap7(k,'People are on their way out. I can go with them, or stay.','I tap the door, or my seat.',['door','seat'],{});if(gone())return;
+ if(q==='seat'){await to(S.t,()=>{inside();$('#shul .tp')?.remove()});if(gone())return;await okay('I stay in my place. The shul is quiet.','Each person says it to themselves, with the names of the people they remember.','Open my siddur');if(gone())return;
+  await pages7('#4a3a6a',YIZ,'Close the siddur');if(gone())return;
+  await okay('The others come back in.','Yizkor is said on Yom Kippur, Shemini Atzeret, the last day of Pesach and the second day of Shavuot.');if(gone())return;await to(S.t,back);return}
+ A.door();
  await to(S.t,()=>{view('out',600,man(go[0],388,752,290)+man(go[1],805,748,290,1)+man(w+'_stand',520,770,290)+TP('door',515,350,172,236,'The doors of the shul'))});if(gone())return;
  await pickOne('We wait outside for a few minutes. Then somebody opens the door for us.','Yizkor is said on Yom Kippur, Shemini Atzeret, the last day of Pesach and the second day of Shavuot.',[]);if(gone())return;A.door();
  await to(S.t,back)}
 /* The other two days come at the end of their own chapters: the second day of Shavuot, after Megillat Ruth (Sam's book 5.13), and the last day of Pesach */
 async function yizkorDay(k,c,s,gone){const to=async(t,fn)=>{$('#fade').style.opacity=1;await wait(rewinding()?0:600);if(gone())return;S.t=t;S.L=S.Ls=1;S.full=1;$('#panel').innerHTML='';cap('');fn();$('#clk').textContent=clock();$('#fade').style.opacity=0;await wait(rewinding()?0:250)};
- await to(630,()=>shulView());if(gone())return;await okay(c,s);if(gone())return;
- await yizkor(k,to,gone,()=>shulView());if(gone())return;await wait(900);S.full=0}
+ await to(630,()=>shulView(0,'yt'));if(gone())return;await okay(c,s);if(gone())return;
+ await yizkor(k,to,gone,()=>shulView(0,'yt'));if(gone())return;await wait(900);S.full=0}
 /* the whole shul says a line again and again, and each tap is one of them */
 const saying=(c,he,tr,n,gone)=>new Promise(f=>{let i=0;cap(c,'');panel(`<div class="page" style="--c:#59636f"><p class="he">${he}</p><p class="tr">${tr}</p></div><div class="dots7" aria-hidden="true">${'<i></i>'.repeat(n)}</div><button class="btn" data-n>Say it with everyone</button>`,0);document.body.className='pan sh';shulFit();
  on('[data-n]',async b=>{if(b.disabled||gone())return;b.disabled=true;$$('#panel .dots7 i')[i++].className='on';A.tone(165+i*6,.7,.09,0,'triangle');A.tone(247+i*9,.7,.05,.02,'triangle');await wait(620);if(gone())return;if(i<n){b.disabled=false;return}$('#panel').innerHTML='';f()})});

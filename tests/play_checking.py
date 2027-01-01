@@ -3,7 +3,8 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from playwright.sync_api import sync_playwright
 from meal_steps import Table
 # plays an omelette and a salad: python3 tests/play_checking.py m,390,780 w,320,568
-# A wrong tap at every step, and Pretzel is fed before I eat. Prints ERRORS [] if all is well
+# m lifts the spot out, looks at the leaves at the window and feeds Pretzel first. w throws the egg away, stops after rinsing and eats first. None of these is a mistake
+# A wrong tap at every step. Prints ERRORS [] if all is well
 def run(b,who,W,H):
     pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(15000);E=[];pg.on('pageerror',lambda e:(E.append(str(e)),print('PAGE',e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0]
     pg.goto('file://'+os.path.abspath('index.html')+'#parts');pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_timeout(700);cap=lambda:pg.inner_text('#cap');pan=lambda:pg.inner_text('#panel')
@@ -32,17 +33,26 @@ def run(b,who,W,H):
         while pg.query_selector('#panel .pg7'):i+=1;sh(f'{k}{i}');pg.click('#panel [data-nx]');pg.wait_for_timeout(250)
     pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=day]');pg.click('[data-c1=check]')
     # the eggs
-    till('an omelette and a salad');sh('counter');no('egg','First I read');tap('book');pages('book');till('I need an egg');no('bin','First I need an egg');yes('egg','Where do I break it');sh('held');no('bowl','one egg and not all');sh('into_bowl');no('bin','First into the glass')
-    yes('glass','look for blood');sh('egg1');no('bin','no blood in this one');no('egg','One at a time');yes('bowl','No blood');tap('egg');yes('glass','look for blood');sh('blood');no('bowl','spot of blood');sh('blood_no');yes('bin','whole egg goes in the bin');sh('dirty');no('egg','still blood in the glass');yes('tap','The glass is clean')
-    tap('egg');tap('glass');tap('bowl');sh('two_good');go('Two good eggs')
-    # the leaves
-    till('What do I do first');sh('lettuce');no('tub','every fold');tap('head');till('What goes in the water');sh('apart');no('head','The vinegar first');tap('vin');till('Now the leaves');no('dish','Now I put the leaves');tap('head');till('Four minutes');sh('soaking');no('dish','First I rinse');tap('tap');sh('rinsing',0)
-    till('against the light');sh('leaf1');no('rinse','nothing on this leaf');yes('dish','The next leaf');sh('insect');no('dish','There’s an insect');sh('insect_no');yes('rinse','I look again');sh('leaf_clean');tap('dish');tap('dish')
+    A1=who=='m'
+    till('an omelette and a salad');sh('counter');no('egg','First I read');tap('book');pages('book');till('I need an egg');no('bin','First I need an egg');yes('egg','Where do I break it');sh('held');no('bowl','First into the glass');sh('into_bowl')
+    yes('glass','Is there any blood');sh('egg1');no('bin','no blood in this one');no('spoon','no blood in this one');no('egg','One at a time');yes('bowl','No blood');tap('egg');yes('glass','Is there any blood');sh('blood');no('bowl','spot of blood');sh('blood_no')
+    if A1:no('glass','with the spoon');yes('spoon','lift the spot out');sh('spoon');no('bowl','spoon is in my hand');yes('glass','the egg is kosher');sh('spot_out');no('bin','I can eat this egg');yes('bowl','The next egg')
+    else:yes('bin','Many people do');sh('dirty');no('egg','still blood in the glass');yes('tap','The glass is clean')
+    tap('egg');tap('glass');tap('bowl');sh('eggs_done');go('Three eggs' if A1 else 'Two eggs')
+    # the leaves. Skipping the soak or the rinse is a mistake, and stopping after them isn't
+    till('What do I do first');sh('lettuce');no('dish','First I take');no('tub','every fold');tap('head');till('What goes in the water');sh('apart');no('dish','been washed');no('head','The vinegar first');tap('vin');till('Now the leaves');no('dish','Now I put the leaves');tap('head');till('Four minutes');sh('soaking');no('dish','First I rinse');tap('tap');sh('rinsing',0)
+    till('soaked and rinsed');sh('enough_or_look');no('tub','already')
+    if A1:
+        tap('win');till('against the light');ok(not red(),'red for looking');sh('leaf1');no('rinse','nothing on this leaf');yes('dish','The next leaf');sh('insect');no('dish','There’s an insect');sh('insect_no');yes('rinse','I look again');sh('leaf_clean');tap('dish');tap('dish')
+    else:yes('dish','is enough');sh('enough');go('Soaking and rinsing is enough')
     till('pan is hot');sh('pan');no('dish','stays cold');tap('bowl');pg.wait_for_selector('#panel [data-v]');sh('omelette');go('omelette is cooked')
-    # Pretzel first
-    till('Pretzel eats before I do');sh('pretzel');no('plate','can’t fetch his own');sh('pretzel_no');tap('food');pg.wait_for_selector('#panel [data-v]');sh('fed');go('I feed my animals before I eat')
+    # Pretzel and me, in either order
+    till('staying with me tonight');sh('pretzel');go('Supper is ready');till('Who eats first');sh('who_first')
+    if A1:tap('food');pg.wait_for_selector('#panel [data-v]');sh('fed');go('Pretzel eats first')
+    else:tap('plate');ok(not red(),'eating first has a red outline')
     T=Table(pg,E,lambda k:sh(k,0),lambda k:sh(k,0));T.tap('omel','table');ok('omelette is Shehakol' in cap(),'the wrong food: '+cap());T.tap('salad');T.say();ok('adamah' in T.said[-1],T.said[-1]);T.tap('omel');T.say();ok('Shehakol' in T.said[-1],T.said[-1]);T.say();ok('Nefashot' in T.said[-1],T.said[-1])
-    pg.wait_for_selector('#panel [data-b]');sh('end');t=pan();ok('three eggs' in t and 'Pretzel ate first' in t,'end: '+t)
+    if not A1:till('Now Pretzel');sh('pretzel_after');tap('food');pg.wait_for_selector('#panel [data-v]');sh('fed');go('Pretzel eats his supper')
+    pg.wait_for_selector('#panel [data-b]');sh('end');t=pan();ok('three eggs' in t and ('lifted it out' in t and 'one insect' in t and 'Pretzel ate first' in t if A1 else 'threw it away' in t and 'insect' not in t and 'I ate, and then Pretzel' in t),'end: '+t)
     pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);E=[]
