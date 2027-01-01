@@ -14,6 +14,7 @@ const TALE=[
  {k:'omer',t:'The Omer',s:'From the second night of Pesach, I count.',go:k=>openYear(k,'omer',1)},
  {k:'shav',t:'The night of Shavuot',s:'Shul is open all night, and I’d like to learn.',go:k=>openYear(k,'shav',1)},
  {k:'yomtov',t:'Yom Tov in my kitchen',s:'Shavuot is two days, and then it’s Shabbat.',go:k=>openYear(k,'yomtov',1)},
+ {k:'friend',t:'A friend’s big day',s:k=>k==='m'?'Josh has something to tell me.':'Leah has something to tell me.',go:k=>openYear(k,'friend',1)},
  {k:'weeks',t:'The Three Weeks',s:'From 17 Tammuz to Tisha B’Av',go:k=>openYear(k,'weeks',1)},
  {k:'av',t:'Tisha B’Av',s:'The day we remember the Temple is coming.',go:k=>openYear(k,'av',1)},
  {k:'elul',t:'Elul',s:'The month before Rosh Hashanah.',go:k=>openYear(k,'elul',1)},
@@ -30,7 +31,7 @@ const TALE=[
 /* the story is one Jewish year, from Monday morning to the wedding. A chapter opens for playing again once either of them has lived it,
    or all at once for somebody who says they've played before (Sam, 31 December) */
 const openAll=()=>!!LS.get('all',false),begunAny=()=>['m','w'].some(k=>begun(k)),livedAny=q=>['m','w'].some(k=>lived(k,q)),
- shut1=q=>!openAll()&&TALE.some(t=>t.k===q)&&!livedAny(q);
+ shut1=q=>q==='cards'?shut1('friend'):!openAll()&&TALE.some(t=>t.k===q)&&!livedAny(q);
 function askAll(back){$('#whoq').textContent='Open every chapter?';$('#who').className='who one';
  $('#who').innerHTML='<p class="far">The story is made to be played from the beginning, one chapter after another. If you’ve played before, you can open them all now.</p><button class="btn" data-ya>Yes, open every chapter</button><button class="btn alt" data-na>No, keep to the story</button>';
  $('#who [data-ya]').onclick=()=>{A.on();A.good(2);LS.set('all',true);chapters()};$('#who [data-na]').onclick=()=>{A.on();A.tick();back()}}
@@ -47,7 +48,7 @@ function switchTo(k){LS.pr=false;const s=LS.get('save5',null);if(s&&s.who!==k){L
 function carryOn(k){const s=stopped(k),n=nextIn(k);switchTo(k);
  if(s){LS.set('kept_'+k,null);LS.set('save5',s);return resume(s)}
  if(n&&(n.k==='d1'||n.k==='d2'))return n.go(k);
- $('#title').classList.add('on');document.body.className='titl';$('#whoq').textContent=n?n.s:'The story has come this far.';$('#who').className='who one';
+ $('#title').classList.add('on');document.body.className='titl';$('#whoq').textContent=n?(n.s.call?n.s(k):n.s):'The story has come this far.';$('#who').className='who one';
  $('#who').innerHTML=pickWho.fig(k)+(n?`<button class="btn" data-nx1>${n.t}</button>`:'<p class="far">That’s the whole story so far. Every chapter is open to play again.</p>')+(lived(k,'d2')&&!lived(k,'tea')?'<button class="btn alt" data-tea>Noa has asked me for tea</button>':lived(k,'d2')&&!lived(k,'shiur')?'<button class="btn alt" data-shi>The Rabbi’s shiur this evening</button>':lived(k,'d2')&&!lived(k,'kinds')?'<button class="btn alt" data-kin>The Rabbi’s next shiur</button>':'')+`<button class="btn alt" data-an>Another day at home</button><button class="btn alt" data-bk>Back</button>`;
  if(n)$('#who [data-nx1]').onclick=()=>{A.on();A.tick();n.go(k)};{const t=$('#who [data-tea]');if(t)t.onclick=()=>{A.on();A.tick();teaAt(k,1)};const r=$('#who [data-shi]');if(r)r.onclick=()=>{A.on();A.tick();shiurAt(k,1)};const i=$('#who [data-kin]');if(i)i.onclick=()=>{A.on();A.tick();kindsAt(k,1)}}$('#who [data-an]').onclick=()=>{A.on();A.tick();start(k,2)};$('#who [data-bk]').onclick=pickWho}
 /* a chapter of the story ends here */
@@ -73,7 +74,7 @@ const DAILY=[
   ['food','Two foods together','Which bracha comes first','yo0','hk',w=>atHome(w,2,{},3370,()=>twoFoods())],['hen','The Bracha Chicken','A game on my television','living','78% 62%',w=>atHome(w,2,{},2130,()=>{F().tv=1;hen=null;henTv()})],['stir','A milk spoon in the soup','What I do, and what I ask my Rabbi','k_pot','hk',out('stir',2)],['check','An omelette and a salad','Looking at eggs and leaves, and who eats first','ml_salad','hk',w=>openYear(w,'check')]]],
  ['With friends',[['mez','Noa’s mezuzot','Putting them up in her new home','noadoor','50% 60%',out('mez',1)],['dvar','A dvar Torah for Noa','Sharing something I’ve learnt','noa1','50% 12%',out('dvar',2,{mz:1})],['tea','Tea with Noa','Challah, and tea in her kitchen','nr_kit','50% 42%;transform:scale(2.1);transform-origin:52% 44%',w=>teaAt(w)],['gossip','A message about Leah','Lashon hara on my phone','phone','hk',asks('gossip')],['careful','A shiur on lashon hara','What I may say, and what I may not','rabbi6','50% 22%',w=>carefulAt(w)],['supper','Supper at Kim’s','Asking about the food','living','50% 70%;transform:scale(2);transform-origin:47% 66%',asks('supper')],['fund','The food fund','Giving tzedakah','phone','hk',asks('fund',1)]]],
  ['Out and about',[['davened','Shacharit in shul','When to stand, sit and bow','shul3','50% 86%',w=>{S=fresh(w);S.t=420;shul()}],['shiur','A shiur with the Rabbi','How a verse reaches my kettle','rabbi6','50% 22%',w=>shiurAt(w)],['kinds','What kind of mitzvah is it?','Five ways to group the mitzvot','rabbi','50% 42%',w=>kindsAt(w)],['kel','New dishes','Taking them to the kelim mikveh','mikveh','50% 60%',out('kel',2)],['shop','The supermarket','Which food is kosher?','aisle','50% 78%',out('shop',2,{chat:{shop:0}})],['mine','My own shopping','What do I feel like?','p_sweet','hk',out('mine',2,{shop:1})],['work','A meeting at work',w=>w==='m'?'Megan wants to meet during Shacharit':'What I say about the painter','work','50% 50%',w=>atHome(w,2,{davened:0},0,()=>{S.t=388;phone('work')})],['lunch','A work lunch','A restaurant that isn’t kosher','work','50% 55%;transform:scale(2.2);transform-origin:28% 58%',out('lunch',2,{chat:{lunch:0}})]]],
- ['A life together',[['suit','Wool and linen',w=>w==='m'?'Choosing my suit for the wedding':'Choosing a new coat','gm0','hk',w=>openYear(w,'suit')],['wed','The wedding','From the proposal to the dancing','chup','50% 62%',w=>openYear(w,'wed')],['mar','The morning after the wedding','A tallit in shul, and a covered head','o_tallit','hk',w=>openYear(w,'mar')],['honey','A few days by the sea','Packing, the road, and a kitchen to kasher','car_m_s','hk',w=>openYear(w,'honey')],['twins','The twins, and a bigger car','Good news and its bracha, two names and a brit','car_w_s','hk',w=>openYear(w,'twins')]]]];
+ ['A life together',[['suit','Wool and linen',w=>w==='m'?'Choosing my suit for the wedding':'Choosing a new coat','gm0','hk',w=>openYear(w,'suit')],['wed','The wedding','From the proposal to the dancing','chup','50% 62%',w=>openYear(w,'wed')],['mar','The morning after the wedding','A tallit in shul, and a covered head','o_tallit','hk',w=>openYear(w,'mar')],['fshab','Our first Shabbat','Candles, a prayer, and a table for two','sh_candles1','hk',w=>openYear(w,'fshab')],['honey','A few days by the sea','Packing, the road, and a kitchen to kasher','car_m_s','hk',w=>openYear(w,'honey')],['twins','The twins, and a bigger car','Good news and its bracha, two names and a brit','car_w_s','hk',w=>openYear(w,'twins')]]]];
 const PARTS=Object.fromEntries(DAILY.flatMap(q=>q[1]).map(r=>[r[0],r]));
 /* the ten units: key, title, what is in it, picture, and its parts in order. Monday and Tuesday are one part each, with the review they always had */
 const UNITS=[['mon'],['tue'],
@@ -84,7 +85,7 @@ const UNITS=[['mon'],['tue'],
  ['u_noa','Noa’s new home',w=>'Her mezuzot, challah and tea, and a dvar Torah'+(w==='m'?' for Ezra':''),'noadoor','50% 60%',['mez','tea','dvar']],
  ['u_words','Careful words','A message about Leah, selling my desk, and a shiur on lashon hara','phone','hk',['gossip','careful']],
  ['u_learn','Learning with the Rabbi','His shiur, and five ways to group the mitzvot','rabbi6','50% 22%',['shiur','kinds']],
- ['u_life','A life together','Wool and linen, the wedding, the morning after, a few days by the sea, and the twins','chup','50% 62%',['suit','wed','mar','honey','twins']]];
+ ['u_life','A life together','Wool and linen, the wedding, the morning after, our first Shabbat, a few days by the sea, and the twins','chup','50% 62%',['suit','wed','mar','fshab','honey','twins']]];
 const unitOf=k=>UNITS.find(u=>u[0]===k&&u[5]),partT=(p,w)=>p==='dvar'&&w==='m'?'A dvar Torah for Ezra':PARTS[p][1],unitPart=()=>LS.un?unitOf(LS.un.k)[5][LS.un.i]:'';
 /* a part that ends at home is over when this says so. The others end in a scene of their own, and say so themselves (yearEnd, the shul, the short morning) */
 const UDONE={food:()=>F().two,hen:()=>F().tv,stir:()=>answered('rabbi'),kel:()=>F().kel,shop:()=>F().shop,supper:()=>closed('supper'),work:()=>F().work,lunch:()=>F().lunch,mez:()=>F().mz,dvar:()=>F().dv,gossip:()=>closed('gossip')&&closed('desk')},
