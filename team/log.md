@@ -1967,3 +1967,10 @@ Next, for Painter: `stage-2-body-b.png`, the full figure at 6¾ heads with that 
 Done: Shabbat day went from 35% of taps on things to about 70%, Rosh Hashanah from 40% to about 67%. Both play to the end for Daniel and Rachel. Friday, Havdalah and the wander still pass.
 Settled from Peninei Halacha: bread, then Ha'etz over the date and a bite, then its yehi ratzon (Yamim Nora'im 3:13).
 Next: a second round on both. Rosh Hashanah dinner is eaten alone, the Rabbi teaches an empty room, and Tashlich comes out of Elul and goes to the sea.
+
+## 1 January, 15:23 SA time · Editor · Eight helpers' chapters joined, and played together
+Done: twelve more chapters are played by hand: Sukkot, Simchat Torah, Tisha B'Av, the week before Pesach, Purim at home, Tu Bishvat, Elul, the Three Weeks, work and the work lunch, the shiurim, the friend who converts and the shopping. Every room has a ruler. All 67 tests were played in the joined game: 60 passed at once. Of the other seven, three were faults in the game and are mended (below), and four were tests that still looked for the old buttons.
+Mended: a place that a picture draws again when it's fitted to the screen can still be tapped (the shofar on Rosh Hashanah stood still); the jug stood in front of the potatoes; at the friends' table the bread stood in front of the soup; the calendar on the wall hangs behind people.
+Settled from Peninei Halacha: Shehecheyanu on Yom Kippur, at the candles or after Kol Nidrei (Yamim Nora'im 7:9 and 7:10).
+Not asked for: The Ten Days as a short chapter of its own; cheesecake carried in a basket; chametz burnt in a garden; shopping moved to Before Shabbat.
+Next: the twins and the wedding presents; then the Ashkenazi seder on the second night, played in full, and the shelf of games for Shabbat afternoon.

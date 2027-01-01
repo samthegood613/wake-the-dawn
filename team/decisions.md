@@ -773,3 +773,9 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - The apple: "Noa and the apple you need to explain to her that Sukkah decorations are Muktzeh".
 - Josh and the sukkah: "Give the option of Rachel eating inside, but then Josh asks if he can still eat in the sukkah. You can say no and he goes elsewhere, yes and join him, or yes and don't join him. Yes and join him gives a hachnasat orchim badge."
 - Lulavim in shul: "People in shul on Sukkot need the lulav and etrog. Almost all the men and around 10% of the women."
+
+## Shabbat afternoon, and the seder · 1 January 2027
+- **Games on Shabbat afternoon.** Besides learning, a nap and a visit, "there can also be options around various activities, games": "a shelf that you can select from". "Some are muktzah, some are not." The games have invented names, because the real ones are copyrighted. In the park too, perhaps.
+- **The offer to learn.** At each game "it'll also say to you, would you like to learn Torah now?" "You're allowed to carry on playing it without learning Torah, but if you do learn Torah, then you get an achievement badge for learning Torah on Shabbos afternoon."
+- **What is not taught yet.** "Look through Rabbi Melamed's books and think about Shabbat as well as other areas that we haven't yet taught", and bring them in, perhaps with one of the Yamim Tovim.
+- **The seder.** "From a story point of view, we want Rachel and Daniel to meet at first night Seder, but from an education point of view, I'm just concerned that the main Seder that they'll be doing and playing will be the Sephardi customs."
