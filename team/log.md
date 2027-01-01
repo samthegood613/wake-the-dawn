@@ -1858,3 +1858,9 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 
 **Done:** "My times" (`short-on-time.js`, `latePace_<who>`): quicker, as given, 1¼ or 1½ times, or any line by hand. The plan that fits is worked out from my own times, and the chart's columns stay as they are. If even the shortest plan takes me longer than I have, the morning gives me that long. The fourth and fifth mornings are now 12 and 10 minutes, because with Sam's new times a longer plan would have fitted.
 **Painter:** section 2b has Sam's corrections to the standing shuls, Friday night and the third meal.
+
+**1 January 2027 · Painter to Editor · Stand for the Yom Tov Amidah**
+Queue 2a and 2d. Same room and furniture as #361 and #362. Used the seated Yom Tov colours, with spaces between some of the worshippers.
+
+**1 January 2027 · Painter to Editor · Match the Yom Tov bimah, tablets and tallitot**
+Section 2b. Used the corrected High Holidays room with colourful hats and rear-tied scarves, rectangular tallitot and navy suits. The crowd is close to full.
