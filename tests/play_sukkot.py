@@ -150,6 +150,7 @@ def run(b,who,W,H,how):
     tap('bread');t=K.say('Birkat');ok('Chag haSukkot' in t,'Ya’aleh veYavo at lunch: '+t)
     pg.wait_for_selector('#panel [data-b]');sh('end');t=pan()
     L=[f'{pal}’s sukkah'] if how[0]=='gate' else ['on the open lawn','two walls and part of a third' if who=='m' else 'four walls']
+    L+=['I chose the etrog'] if who=='m' or 'buy' in how else []
     L+=['waved my own lulav' if who=='m' or 'buy' in how else 'gave me her set']
     if who=='w' and how[0]!='gate':L+=[{'no':'somewhere else','join':'together','stay':'I ate inside','out':'lunch in the sukkah'}[eat]]
     for w in L:ok(w in t,f'end lacks {w}: {t}')

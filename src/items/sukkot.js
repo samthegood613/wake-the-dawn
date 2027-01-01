@@ -74,7 +74,7 @@ const ETR={broken:1,never:1,scab:1,spot:1,small:.52,fine:1};
 const etrog=(k,x,y,z=1,flip)=>{const[w,h]=META['et_'+k],H=150*h/498*(k==='small'?498/251:1),W=H*w/h;return`<g transform="translate(${x} ${y}) scale(${z*ETR[k]})"><ellipse cx="4" cy="${75-3}" rx="46" ry="9" fill="#3a2417" opacity=".3"/><g${flip?' transform="rotate(180)"':''}>${pic('et_'+k,-W/2,75-H,W,H)}</g></g>`};
 const ESEE={broken:'The woody tip at the top has snapped right off. There’s only a rough stump.',never:'No woody tip at all, and no break either. The top is smooth, as if it simply grew that way.',scab:'A brown, scabbed mark, low down on one side. The rest is clean.',spot:'A dark spot up on the sloping top. I saw it as soon as I picked it up.',small:'A neat little thing. I hold an egg beside it, and the egg is bigger.',fine:'Fresh, clean and well shaped, with its tip standing up.'},
  EBAD={broken:'“Not that one, my dear. When the woody tip has gone completely, it isn’t kosher.”',spot:'“Not that one. A dark stain on the sloping top, that shows at a glance, spoils it.”',small:'“Not that one. An etrog has to be at least as big as an egg.”'},
- ENAME={never:'the one that grew without a tip',scab:'the one with the brown mark',fine:'the clean, well-shaped one'};
+ EEND={never:'that grew without a tip',scab:'with the brown mark',fine:'with no marks'};
 
 /* ----- my two hands with the lulav and the etrog, 512 by 728. lv_1 to lv_6 are forward, right, towards me, left, up and down; the etrog's tip is its own piece,
    because the one I bought may have grown without it. [x, y, turn, size] of the tip, and of the brown mark ----- */
@@ -409,7 +409,7 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
  {/* Hallel: we wave at Hodu, and at Ana Hashem hoshia na, and not at hatzlicha na (5:5) */
   const L=[['hodu','הוֹדוּ לַה׳ כִּי טוֹב','Hodu laHashem ki tov','Thank Hashem, for He is good'],['hosh','אָנָּא ה׳ הוֹשִׁיעָה נָּא','Ana Hashem hoshia na','Please, Hashem, save us'],['hatz','אָנָּא ה׳ הַצְלִיחָה נָּא','Ana Hashem hatzlicha na','Please, Hashem, help us succeed']],got=[];
   /* the whole shul stands for Hallel. Sam, 1 January 2027: "Almost all the men and around 10% of the women" have a lulav and etrog */
-  const hal=(lit=[])=>{boxed(1024,1536,shulUp(S.who,F().out||'','yt')+`<g transform="translate(${W?68:452} 1130) scale(.72)">${pageS(0,L.map(l=>[...l,lit.includes(l[0]),!lit.includes(l[0])]),'Hallel')}</g>`,[W?0:384,780,640,770],1);lulavS()},
+  const hal=(lit=[])=>{boxed(1024,1536,`<g transform="translate(0 3070) scale(1 -1)">${pic('shul_yt',0,0,1024,1536)}</g>`+shulUp(S.who,F().out||'','yt')+`<g transform="translate(${W?68:452} 1130) scale(.72)">${pageS(0,L.map(l=>[...l,lit.includes(l[0]),!lit.includes(l[0])]),'Hallel')}</g>`,[W?0:384,780,640,770],1);lulavS()},
    wave=async()=>{for(let i=0;i<3&&!rewinding();i++){$$('#cong [data-lul]').forEach(e=>e.setAttribute('transform','translate(26 -46) rotate(5)'));await wait(190);if(gone())return;$$('#cong [data-lul]').forEach(e=>e.removeAttribute('transform'));await wait(150);if(gone())return}};
   await next(590,()=>hal());if(gone())return;
   let c='We sing all of Hallel, every day of Sukkot. The lulavim move at two of these lines.',s='Which two?';
@@ -459,6 +459,6 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
 
  const wv=Object.values(o.w),nf=wv.filter(x=>x==='w'||x==='c').length,WAS=nf>3?'four walls and a door':nf>2?'three walls':'two walls and part of a third';
  yearEnd('Sukkot',[...(o.gave?[]:[`My sukkah stood ${SPOTS[o.spot][2]}, with ${WAS}.${o.asked?' I put it right with my Rabbi’s help.':''}`]),
-  ...(o.own?[`I bought ${ENAME[o.etrog]}.`]:o.lent?[]:['I left the shop without a set.']),
-  (o.gave?`I ate in ${pal}’s sukkah. `:`I ate in the sukkah with ${pal}. `)+(o.own?'In shul I waved my own lulav.':o.lent?'In shul a woman gave me her set, and I gave it back.':'In shul I heard Hallel.'),
+  ...(o.own||o.lent?[]:['I left the shop without a set.']),
+  (o.gave?`I ate in ${pal}’s sukkah. `:`I ate in the sukkah with ${pal}. `)+(o.own?`In shul I waved my own lulav. I chose the etrog ${EEND[o.etrog]}.`:o.lent?'In shul a woman gave me her set, and I gave it back.':'In shul I heard Hallel.'),
   ...(W&&!o.gave?[{no:'On a middle day I ate inside, and Josh went to eat somewhere else.',join:'On a middle day Josh came, and we ate in the sukkah together.',stay:'On a middle day Josh ate in my sukkah, and I ate inside.'}[o.josh]||'On a middle day I had lunch in the sukkah.']:[])],'Build it again',()=>openYear(S.who,'suk'))})()}
