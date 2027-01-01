@@ -71,7 +71,7 @@ function beforePesach(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.wh
  /* ================= 1. where might chametz be? ================= */
  S.L=S.Ls=1;NO=0;
  const BOX={living:[60,300,1000,470],bed:[40,200,750,560],street:[150,350,900,520]};
- const day=(k,x='',box=BOX[k])=>k==='street'?scene(1190,898,past('street',898)+`<image href="${IMG.street}" width="1190" height="898"/>${pic('car2_s',330,690,380,199)}${x}`,box):scene(ROOMS[k][1],800,past(k)+roomPic(k,'')+x,box);
+ const day=(k,x='',box=BOX[k])=>k==='street'?scene(1190,898,past('street',898)+`<image href="${IMG.street}" width="1190" height="898"/>${thingAt('street','car2_s',560,889)}${x}`,box):scene(ROOMS[k][1],800,past(k)+roomPic(k,'')+x,box);
  await next(600,()=>day('living'));if(gone())return;
  /* chametz: 02-03. None of it mine at home: 03-02 */
  await okay('It’s the week before Pesach. Soon there must be no chametz of mine at home.','Chametz is wheat, barley, oats, rye or spelt that has risen, like bread and cake.','Look round my home');if(gone())return;
@@ -93,7 +93,7 @@ function beforePesach(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.wh
   drawer:['bed',[70,630,210,100],'My desk drawer','My desk drawer. There are crackers in it for late nights.',drawBg,[[260,300,'crack',150],[460,350,'crumb'],[610,280,'crumb']],'Crackers, and their crumbs. Anywhere I sometimes take food needs looking at.'], /* 04-04 */
   robe:['bed',[700,466,100,130],'My clothes cupboard','My cupboard of clean clothes. I don’t eat near it and there are no children here, so I can leave it.'], /* 04-04 */
   jeans:['bed',[415,440,140,110],'Washed jeans','These jeans were washed, and I emptied the pockets first. Nothing to do.'], /* 04-04 */
-  car:['street',[330,690,380,200],'My car','My car. I often eat on the way to work.',carBg,[[300,330,'bagel',150],[420,450,'crumb'],[220,460,'crumb'],[520,350,'crumb']],'A bagel by the seat. A car that I eat in needs cleaning.']}; /* 04-04 */
+  car:['street',[330,660,460,226],'My car','My car. I often eat on the way to work.',carBg,[[300,330,'bagel',150],[420,450,'crumb'],[220,460,'crumb'],[520,350,'crumb']],'A bagel by the seat. A car that I eat in needs cleaning.']}; /* 04-04 */
  const NAME={living:'Living room',bed:'Bedroom',street:'My street'},FOODP=['seat','bag','coat','drawer','car'],done=new Set(),seen=new Set();
  const thumb=k=>`<svg viewBox="0 0 ${k==='street'?1190:ROOMS[k][1]} 800" width="56" height="40" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="border-radius:8px;vertical-align:middle">${k==='street'?`<image href="${IMG.street}" width="1190" height="898"/>`:roomPic(k,'')}</svg>`;
  let at='living',say='Where might chametz be?',sub='I tap a place. I can go from room to room.';

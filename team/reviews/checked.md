@@ -77,3 +77,8 @@ Rachel's Tuesday and her errands. Most of the year's chapters as Daniel. The res
 |---|---|---|
 | The Chanukah puppet show (#136), from the fifth night | Daniel | Fine. I chose to wait, and it gave the reason and went on. Small: it is offered as "this afternoon" while the clock at the top says 19:00 |
 | The bookcase in shul (#142), on a visit to shul | Daniel | Fine. I took Tehillim down, put it on the wrong shelf, was told why, and put it back |
+| The read-through of Purim, 1 January | Daniel, Rachel | Six lines cut. The man without a book is beside me now, the basket stands on Noa's step, and no caption covers a face at the meal |
+| The read-through of Chanukah and its show, 1 January | Daniel, Rachel | Four lines cut. All five sons are on the stage, and the dreidel lies on the table |
+| The read-through of the week before Pesach and the night of the search, 1 January | Daniel, Rachel | I carry the form to my Rabbi in front of the shul. A real coat and jeans in the bedroom, and nothing hangs in the air. The night of the search needed no change |
+| The read-through of Sukkot, 1 January | Daniel, Rachel | Five lines cut. When I look up through the roof, the sky is there |
+| The read-through of Hoshanot and Simchat Torah, 1 January | Daniel, Rachel | Five lines cut. The little boy dances beside me, supper waits on a garden table, and the Torah is back in the ark |
