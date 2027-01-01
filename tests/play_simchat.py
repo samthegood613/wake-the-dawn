@@ -1,99 +1,110 @@
-import sys,os
+import sys,os,math
 from playwright.sync_api import sync_playwright
 from meal_steps import Table
-# plays the end of Sukkot as each of them: Hoshanot, Hoshana Rabbah, Shemini Atzeret and Simchat Torah, wrong answers first.
+from taps import make
+# plays the end of Sukkot as each of them, with taps and drags on the picture, wrong things first: Hoshanot, Hoshana Rabbah, Shemini Atzeret and Simchat Torah.
 # python3 tests/play_simchat.py m,390,780 w,320,568    Prints ERRORS [] if all is well
 def run(b,who,W,H):
-    pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(15000);E=[];pg.on('pageerror',lambda e:(E.append(str(e)),print('PAGE',e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0]
+    pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(20000);E=[];pg.on('pageerror',lambda e:(E.append(str(e)),print('PAGE',e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0]
     pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_timeout(700);cap=lambda:pg.inner_text('#cap');pan=lambda:pg.inner_text('#panel')
     def sh(k):
-        pg.wait_for_timeout(700);n[0]+=1;pg.screenshot(path=f'st_{who}{W}_{n[0]:02d}_{k}.png')
+        pg.wait_for_timeout(500);n[0]+=1;pg.screenshot(path=f'st_{who}{W}_{n[0]:02d}_{k}.png')
         r=pg.evaluate("()=>{const c=document.querySelector('#cap').getBoundingClientRect(),d=document.querySelector('#panel'),e=d.getBoundingClientRect();return[!e.height?9:c.height&&document.querySelector('#cap').innerText?e.top-c.bottom:9,!e.height?0:innerHeight-e.bottom-60,d.scrollHeight-d.clientHeight]}")
         if r[0]<-1 or r[1]<-1 or r[2]>2:E.append(f'{k} does not fit {r}')
     def snap(k):pg.wait_for_timeout(350);n[0]+=1;pg.screenshot(path=f'st_{who}{W}_{n[0]:02d}_{k}.png')
     def ok(x,m):
-        if not x:E.append(m)
-    T=Table(pg,E,sh,snap)
+        if not x:E.append(m);print('  WRONG',m)
+    T=Table(pg,E,sh,snap);K=make(pg,E,snap);tap=K.tap
     def v(k):pg.wait_for_selector(f'#panel [data-v={k}]',timeout=40000);pg.wait_for_timeout(200);pg.click(f'#panel [data-v={k}]');pg.wait_for_timeout(200)
-    def till(t):pg.wait_for_function('t=>(document.querySelector("#cap").innerText+document.querySelector("#panel").innerText).includes(t)',arg=t,timeout=40000);pg.wait_for_timeout(600)
-    def tap(k):pg.wait_for_selector(f'#shul .tp[data-g={k}]',state='attached');pg.wait_for_timeout(200);pg.evaluate(f"document.querySelector('#shul .tp[data-g={k}]').dispatchEvent(new MouseEvent('click',{{bubbles:true}}))");pg.wait_for_timeout(250)
-    def box(s):pg.wait_for_selector(s);pg.wait_for_timeout(300);return pg.locator(s).bounding_box()
-    def down(s):bx=box(s);pg.mouse.move(bx['x']+bx['width']/2,bx['y']+bx['height']/2);pg.mouse.down()
-    def hold(s,ms):down(s);pg.wait_for_timeout(ms);pg.mouse.up();pg.wait_for_timeout(250)
-    # a finger dragged round the bimah. way -1 is anticlockwise, as seen from above
-    def drag(way,turns):
-        import math
-        cx,cy,rx,ry=pg.evaluate("()=>{const s=document.querySelector('#shul svg'),m=s.getScreenCTM(),p=new DOMPoint(450,890).matrixTransform(m);return[p.x,p.y,285*m.a,125*m.a]}")
-        a=math.pi/2;pg.mouse.move(cx+rx*math.cos(a),cy+ry*math.sin(a));pg.mouse.down()
-        for i in range(int(turns*24)):a+=way*math.pi/12;pg.mouse.move(cx+rx*math.cos(a),cy+ry*math.sin(a));pg.wait_for_timeout(30)
+    def till(t):pg.wait_for_function('t=>(document.querySelector("#cap").innerText+document.querySelector("#panel").innerText).includes(t)',arg=t,timeout=40000);pg.wait_for_timeout(500)
+    def has(t,m):ok(t in cap(),f'{m}: {cap()}')
+    mid=lambda g:pg.evaluate("q=>{const r=document.querySelector(q).getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]}",f'#shul .tp[data-g="{g}"]')
+    # pick a thing up and carry it to a place, given in the picture's own units
+    def drag(g,x,y):
+        pg.wait_for_selector(f'#shul .tp[data-g="{g}"]',state='attached');pg.wait_for_timeout(350);a=mid(g)
+        z=pg.evaluate("([x,y])=>{const s=document.querySelector('#shul svg'),p=new DOMPoint(x,y).matrixTransform(s.getScreenCTM());return[p.x,p.y]}",[x,y])
+        pg.mouse.move(*a);pg.mouse.down()
+        for i in range(1,9):pg.mouse.move(a[0]+(z[0]-a[0])*i/8,a[1]+(z[1]-a[1])*i/8)
         pg.mouse.up();pg.wait_for_timeout(300)
-    def circuits(where):
-        pg.wait_for_selector('[data-up]');pg.click('[data-dn]');ok('more than that' in pan(),'none yet: '+pan())
-        pg.click('[data-up]');pg.click('[data-up]');pg.click('[data-dn]');ok('Twice' in pan() and 'more than that' in pan(),'two only: '+pan())
-        for i in range(6):pg.click('[data-up]')
-        ok('no more today' in pan(),'an eighth: '+pan());sh(where);pg.click('[data-dn]')
+    # a finger dragged round the bimah. way -1 is anticlockwise, as seen from above
+    def round_(way,turns,c=(498,566,282,150)):
+        cx,cy,rx,ry=pg.evaluate("([a,b,c,d])=>{const s=document.querySelector('#shul svg'),m=s.getScreenCTM(),p=new DOMPoint(a,b-60).matrixTransform(m);return[p.x,p.y,c*m.a,d*m.a]}",list(c))
+        a=math.pi/2;pg.mouse.move(cx+rx*math.cos(a),cy+ry*math.sin(a));pg.mouse.down()
+        for i in range(int(turns*24)):a+=way*math.pi/12;pg.mouse.move(cx+rx*math.cos(a),cy+ry*math.sin(a));pg.wait_for_timeout(40)
+        pg.mouse.up();pg.wait_for_timeout(250)
+    still=lambda:pg.wait_for_timeout(900)
+    on=lambda:pg.evaluate("()=>{const e=document.querySelector('#shul .tp[data-g=fwd]');if(e)e.dispatchEvent(new MouseEvent('click',{bubbles:true}))}")
+    def turns(k,shot=''):
+        i=0
+        while k not in cap() and i<14:tap('fwd');pg.wait_for_timeout(1000);i+=1
+        till(k)
+        if shot:sh(shot)
     pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');pg.click('[data-y=simt]')
-    till('whole of Hallel');ok('took them off' in cap(),'tefillin: '+cap());ok(pg.query_selector('#shul [data-stand=hl]') is not None,'nobody stands for Hoshanot');sh('shul');v('ok')
     if who=='m':
-        till('without a lulav');sh('asks');v('join');ok('Without a lulav' in cap(),'join: '+cap());v('stay');v('ok')
-        v('cw');ok('anticlockwise' in cap(),'clockwise: '+cap());v('acw')
-        pg.wait_for_selector('[data-wk]');pg.wait_for_timeout(600);sh('circle');drag(1,.4);ok('round anticlockwise' in pan(),'dragged the wrong way: '+pan());sh('wrongway');drag(-1,.5);ok(pg.query_selector('[data-wk]'),'round already')
-        for i in range(10):
-            pg.evaluate("()=>{const b=document.querySelector('[data-wk]');if(b)b.click()}");pg.wait_for_timeout(400)
-        v('ok')
-    else:
-        till('I watch from');v('ok');till('What do I hold');sh('watch');v('lul')
+        till('without a lulav');sh('asks');v('join');has('asked to hold the Torah','join');v('hold')
+        till('open the ark');tap('ark','ark_shut');sh('ark_open');drag('sef',500,360);has('Ezra holds it','the Torah to Ezra');sh('bimah');tap('lul');tap('etr')
+        till('once round');sh('ring');tap('bwd');has('anticlockwise','to the left');sh('wrongway');round_(-1,.5);sh('halfway')
+        i=0
+        while 'seven times' not in cap() and i<40:on();pg.wait_for_timeout(700);i+=1
+        till('seven times');sh('hoshana_rabbah');tap('pew');has('haven’t started','the pew too soon');round_(1,.3);has('anticlockwise','dragged the wrong way')
+        for i in range(2):tap('fwd');still()
+        till('Once');tap('pew');has('seven times','the pew after one')
+        for i in range(12):tap('fwd');still()
+        till('Seven times');sh('seven');tap('fwd');has('last one','an eighth');tap('pew')
+        till('the willows');sh('willows');tap('sid');has('no bracha','the siddur before the willows');tap('wil');sh('willow_hand')
+        drag('wil',640,800);till('Once')
         for i in range(4):
-            pg.click('[data-hn]');pg.wait_for_timeout(500)
-            if i==1:sh('hoshana')
-        v('ok')
-    if who=='m':
-        till('Count them');sh('hr');v('ok');circuits('seven')
-        till('bundle of willows');v('br');ok('no bracha' in cap(),'br: '+cap());sh('willows');v('no')
-        pg.wait_for_selector('[data-bt]')
-        for i in range(5):
-            pg.click('[data-bt]');pg.wait_for_timeout(300)
-            if i==2:sh('beating')
-        v('ok')
+            tap('wil');pg.wait_for_timeout(450)
+            if i==1:sh('beating')
     else:
-        till('men are in shul');sh('hr_home');ok(not pg.query_selector('[data-up],[data-bt]'),'Rachel is in shul on Hoshana Rabbah');v('ok')
-    till('Shemini Atzeret');t=T.kiddush('sukkah');ok('haShemini Chag ha’Atzeret' in t and 'shehecheyanu' in t,'Kiddush of the day: '+t);ok('leishev' not in t.lower(),'Leishev in Kiddush on Shemini Atzeret')
-    v('say');ok('don’t say Leishev' in cap(),'leishev: '+cap());sh('leishev');v('eat')
+        till('What do I hold');sh('hold');tap('lul');till('The chazan calls');sh('hosha_page');tap('c');has('first line','the wrong line');pg.wait_for_timeout(900)
+        for i,k in enumerate('abcd'):
+            tap(k);pg.wait_for_timeout(900)
+            if i==1:sh('hosha_two')
+    till('Shemini Atzeret');sh('yard')
+    drag('chal',120,800);has('Not at the table','in the house')
+    drag('wine',760,1050);has('cloth goes on first','wine before the cloth');drag('cloth',760,1050);drag('chal',760,1050);sh('laying');drag('wine',760,1050);sh('laid')
+    t=T.kiddush('sukkah');ok('haShemini Chag ha’Atzeret' in t and 'shehecheyanu' in t,'Kiddush of the day: '+t);ok('leishev' not in t.lower(),'Leishev in Kiddush on Shemini Atzeret')
+    till('eighth day');sh('leishev');tap('card');has('don’t say Leishev','leishev');tap('bread')
     t=T.meal(dict(bread='challot',food=['soup','chick'],day=['yt'],men=0 if who=='w' else 1),who,'meal');ok('Shemini Atzeret' in t,'Ya’aleh veYavo for Shemini Atzeret: '+t[-400:])
-    v('take');ok('no lulav today' in cap(),'lulav: '+cap());v('leave')
-    till('Next is Yizkor');sh('yizkor');v('ok');v('ok');till('on their way out');sh('yizkor_why');tap('door');till('We wait outside');sh('outside');tap('door')
-    till('asking for rain');v('ok');pg.wait_for_selector('[data-ln=chai]');pg.click('[data-ln=chai]');ok('wind and the rain' in pan(),'line: '+pan());sh('rain');pg.click('[data-ln=rain]');till('hageshem');v('ok')
-    till('every scroll');sh('ark');tap('s0');tap('s1');sh('two_out');tap('s2');till('ark is empty');sh('empty');v('ok')
+    till('take to shul');sh('hall');drag('lul',1105,330);has('stays at home','lulav');tap('sid');tap('hat')
+    till('Next is Yizkor');sh('yizkor');v('ok');v('ok');till('on their way out');pg.wait_for_timeout(700);tap('door');till('We wait outside');pg.wait_for_timeout(700);tap('door')
+    till('asking for rain');sh('rain_page');tap('chai');has('feeds the living','the wrong line');tap('rain');till('until Pesach');sh('rain')
+    till('every scroll');tap('ark','night_ark');sh('three')
     if who=='m':
-        till('into my arms');sh('given');v('copy');v('ok')
-        def dance(to,shot=''):
-            down('[data-d="1"]')
-            if shot:pg.wait_for_timeout(1500);pg.mouse.up();sh(shot);down('[data-d="1"]')
-            pg.wait_for_function('()=>!document.querySelector("#panel [data-d]")',timeout=40000);pg.mouse.up()
-        pg.wait_for_selector('#panel [data-d="-1"]');hold('#panel [data-d="-1"]',600);ok('hakafot go anticlockwise' in pan() and 'Seven hakafot to dance' not in pan(),'clockwise dance: '+pan());sh('wrongdance')
-        dance(3,'dancing');till('Ari is clapping');sh('ari');v('keep');till('from the wall');v('ok');dance(5);till('still by the wall');v('give');pg.wait_for_timeout(900);pg.wait_for_selector('#panel [data-v=ok]');sh('gave');v('ok');dance(7);till('Seven hakafot.');sh('after');v('ok')
+        drag('b',592,365);has('right shoulder','the left shoulder');drag('b',705,365);has('Upright','on my shoulder');sh('mine');drag('r',500,330);tap('g')
+        till('dance round');sh('dance');tap('bwd');has('hakafot go anticlockwise','the wrong way')
+        round_(-1,1.2);sh('dancing');turns('Two hakafot','ari');tap('ari');has('right shoulder','Ari');sh('ari_in');tap('flags');sh('flags');turns('Four hakafot','boy');tap('kid');sh('kid')
+        turns('Six hakafot')
     else:
-        till('Tali squeezes');sh('women');v('ok')
-        def clap(to,shot=''):
-            i=0
-            while pg.query_selector('#panel [data-cl]'):
-                pg.evaluate("()=>{const b=document.querySelector('#panel [data-cl]');b&&b.click()}");pg.wait_for_timeout(600);i+=1
-                if i==2 and shot:sh(shot)
-                if i>60:E.append('the clapping never ends');break
-        clap(2,'clap');till('close to the screen');sh('reach');v('sef');till('kiss them');sh('kiss');v('ok')
-        clap(4);till('can’t see');v('lift');till('over everyone');sh('lifted');v('ok');clap(6);till('white scroll');v('clap');clap(7);till('Seven hakafot.');sh('asleep');v('ok')
-    till('very end of it');v('ok');till('last words');sh('last');v('week');ok('don’t wait' in pan(),'week: '+pan());v('now');till('second scroll');v('ok')
-    pg.wait_for_selector('[data-rb]');pg.wait_for_timeout(500);sh('end_of_scroll')
-    bx=box('#shul svg');x,y=W*.8,H*.4;pg.mouse.move(x,y);pg.mouse.down();pg.mouse.move(x-W*.6,y,steps=8);pg.mouse.up();sh('rolling')
-    hold('[data-rb]',4500);till('created the heavens');sh('bereshit');pg.click('#panel [data-n]')
+        for c in 'rbg':tap(c)
+        till('Come!');sh('women')
+        turns('One hakafah','scroll');tap('sef');has('kiss my fingers','the scroll');round_(-1,.8,(500,1160,300,118));turns('Two hakafot','tali');tap('tali');has('lift her up','Tali');sh('tali_up');turns('Three hakafot');tap('sef');turns('Six hakafot')
+    i=0
+    while 'called up' not in cap() and i<30:
+        if 'Seven' not in cap():on()
+        pg.wait_for_timeout(700);i+=1
     if who=='m':
-        till('called up');sh('aliyah');v('ok');pg.wait_for_selector('[data-th]');sh('tallit_low')
-        hold('[data-th]',700);ok('drooping' in pan(),'let go early: '+pan());sh('droop')
-        down('[data-th]');pg.wait_for_timeout(900);sh('tallit_up');till('Amen');pg.mouse.up();v('ok')
-    else:
-        till('Hane’arim');sh('children');v('ok');till('waves');sh('wave');v('wave');till('Amen');sh('waved');v('ok')
+        till('called up. “Daniel');sh('called');tap('bim');t=T.say();ok('asher bachar' in t,'the bracha of the aliyah: '+t)
+        for i in range(3):tap('ln','yad' if i==1 else '')
+        t=T.say();ok('asher natan' in t,'the bracha afterwards: '+t)
+    till('small children');sh('children')
+    for i in range(6):
+        if i%2:tap(f'k{i}')
+        else:drag(f'k{i}',500,700)
+        if i==3:sh('gathering')
+    if who=='m':
+        till('One corner');sh('corner');a=mid('cor');pg.mouse.move(*a);pg.mouse.down();pg.wait_for_timeout(700);pg.mouse.up();has('drooping','let go early');sh('droop');pg.mouse.move(*a);pg.mouse.down();pg.wait_for_timeout(1300);sh('tallit_up');till('Amen');pg.mouse.up()
+    else:till('waves');sh('wave');tap('boy');till('Amen');sh('amen')
+    till('last words');sh('last');tap('cov');has('begin again at once','the cover');tap('two');till('wait a week');sh('bereshit');tap('pg')
+    till('roll the first');sh('roll')
+    a=mid('rol');pg.mouse.move(a[0]+W*.25,a[1]);pg.mouse.down();pg.mouse.move(a[0]-W*.25,a[1],steps=8);pg.mouse.up();pg.wait_for_timeout(600);sh('rolling')
+    for i in range(7):
+        if 'ready for Shabbat' in cap() or not pg.query_selector('#shul .tp[data-g=rol]'):break
+        tap('rol');pg.wait_for_timeout(500)
+    till('ready for Shabbat');sh('rolled')
     pg.wait_for_selector('#panel [data-b]');sh('end');t=pan()
-    ok(('Ari held it too' if who=='m' else 'touched a Torah') in t,'end: '+t);ok(('beat the willows' in t)==(who=='m'),'willows at the end: '+t)
+    ok(('Ari held it too' if who=='m' else 'lifted Tali up') in t,'end: '+t);ok(('beat the willows' in t)==(who=='m'),'willows at the end: '+t)
     pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);E=[]
