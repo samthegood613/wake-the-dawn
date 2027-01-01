@@ -186,15 +186,15 @@ function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kis
    places:()=>({suk:[560,840,420,420,'The table in the sukkah'],house:[0,700,290,420,'The table in the house']}),
    drop:(k,p,ui)=>{if(p==='house'){oops(ui,'Not at the table in the house.','Outside Israel we eat in the sukkah on Shemini Atzeret too.');return 0}
     if(!laid.has('cloth')&&k!=='cloth'){oops(ui,'The cloth goes on first.');return 0}laid.add(k);A.cloth();ui.say(laid.size<3?['','The cloth is on.','Nearly laid.'][laid.size]:'The table is laid.');if(laid.size===3){A.good(3);ui.wait(1100).then(()=>ui.done('laid'))}return 1}});if(gone())return}
- await seatTable('shm',sukInside(SK),W?'noa2':'ez2');if(gone())return;
+ const seat=sukNight();
  kidWords('shmkid','shmini',[['And Shehecheyanu, for reaching this time.',SHH]]);
- await next(1170,()=>kidTable({at:'shm'},0));if(gone())return;
- await kiddushAt({at:'shm',id:'shmkid',k:'simt',c:'Kiddush comes first. I fill the cup.'},gone);if(gone())return;
+ await next(1170,()=>kidTable({at:'sukn'},0));if(gone())return;
+ await kiddushAt({at:'sukn',id:'shmkid',k:'simt',c:'Kiddush comes first. I fill the cup.'},gone);if(gone())return;
  {/* the card with Leishev has hung on the wall of the sukkah all week */
   const card='<path d="M610 560V596M750 560V596" stroke="#6b4320" stroke-width="4"/><g transform="rotate(-2 680 660)"><rect x="560" y="592" width="244" height="130" rx="8" fill="#fbf3dc" stroke="#3a2417" stroke-width="4"/><text x="682" y="644" text-anchor="middle" direction="rtl" font-size="42" fill="#2f4a78" font-family="\'Frank Ruhl Libre\',serif">לֵישֵׁב בַּסֻּכָּה</text><text x="682" y="678" text-anchor="middle" font-size="22" fill="#3a2a18" font-family="Lexend,sans-serif">Leishev basukkah</text><text x="682" y="706" text-anchor="middle" font-size="18" fill="#6b5a3c" font-family="Lexend,sans-serif">The seven days of Sukkot</text></g>';
-  const[Wt,Ht]=META.seat_shm,tbl=()=>{boxed(Wt,Ht,pic('seat_shm',0,0,Wt,Ht)+thingS('card','The card with Leishev',556,586,252,146,card,[682,740])+mThing('bread','ml_cov','The challot',450,1125,235),[90,480,760,690])};tbl();
+  tbl=()=>{boxed(900,1350,seat+thingS('card','The card with Leishev',520,310,216,126,`<g transform="translate(48 -185) scale(.85)">${card}</g>`,[626,452])+mThing('bread','ml_cov','The challot',450,1130,mWide('suk_nn','ml_cov',450,1280,235)),[60,270,780,900])};tbl();
   await tapFor('simt','Tonight is the eighth day. I’m ready to eat.','The card for Leishev has hung there all week.',['bread'],{card:'Sukkot was seven days. Tonight we eat in the sukkah, and don’t say Leishev.'});if(gone())return}
- {const r=await meal({at:'shm',bread:'challot',food:['soup','chick'],day:['yt'],yt:'shmini',men:W?0:1,teach:1,k:'simt'});if(gone()||!r||r.left)return}
+ {const r=await meal({at:'sukn',bread:'challot',food:['soup','chick'],day:['yt'],yt:'shmini',men:W?0:1,teach:1,k:'simt'});if(gone()||!r||r.left)return}
  /* the morning: what I take with me from the table by the door */
  await next(520);if(gone())return;
  {const has=new Set,T={lul:['My lulav and etrog',670,`<g transform="translate(644 592) rotate(52)">${pic('lv_b',-24,-140,48,140)}</g>${pic('et_fine',740,520,42,74)}`],sid:['My siddur',850,nearAt(4.2,'o_siddur',850,596)],hat:W?['My jersey',985,'<path d="M935 540l30 -28h44l30 28l-12 22l-14 -8v42h-52v-42l-14 8z" fill="#8f6a9c" stroke="#3a2417" stroke-width="4" stroke-linejoin="round"/>']:['My kippah',985,nearAt(4.2,'o_kippah',985,594)]};

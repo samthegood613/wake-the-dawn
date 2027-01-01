@@ -83,28 +83,12 @@ const held=(i,mine)=>{const[a,b,d,z]=LVT[i],[e,f,q]=LVS[i];return pic('lv_'+i,-1
 /* before the bracha they are apart: the etrog in its own hand, and the bound lulav in the other */
 const heldEtrog=(mine,flip)=>{const[w,h]=META['et_'+mine],H=150*h/446;return pic('lv_l',-130,0,...META.lv_1)+`<g transform="translate(209 358)${flip?' rotate(180)':''} scale(.9 1)">${pic('et_'+mine,-H*w/h/2,75-H,H*w/h,H)}</g>`};
 
-/* a table from my own seat, in a place the shared meal has no painting of. inner is the place, 900 by 1350, in lines; guest is who sits across from me.
-   It becomes a picture, and a place meal() knows by the name at. This should move into meal.js, and the pictures should be painted */
 const SEAT64={},pic64=async u=>SEAT64[u]??=await new Promise(f=>fetch(u).then(r=>r.blob()).then(b=>{const r=new FileReader;r.onload=()=>f(r.result);r.onerror=()=>f('');r.readAsDataURL(b)}).catch(()=>f('')));
 /* a picture made of pictures has to carry them inside it */
 const inside64=async s=>{for(const u of new Set([...s.matchAll(/href="(blob:[^"]+)"/g)].map(m=>m[1])))s=s.split(u).join(await pic64(u));return s};
-async function seatTable(at,inner,guest,gy=690,gH=520){
- inner=await inside64(inner);const g=guest&&await pic64(IMG[guest]),[gw,gh]=guest?META[guest]:[1,1],k='seat_'+at,
-  svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1350" width="900" height="1350">${inner}${g?`<image href="${g}" x="${450-gH*gw/gh/2}" y="${gy}" width="${gH*gw/gh}" height="${gH}"/>`:''}<path d="M-20 900H920V1350H-20z" fill="#fbf6e8"/><path d="M-20 900H920" stroke="#8a7750" stroke-width="5"/><path d="M-20 1215H920V1350H-20z" fill="#e9dfc6"/><path d="M-20 1215H920" stroke="#cbbf9f" stroke-width="3"/></svg>`;
- if(IMG[k])URL.revokeObjectURL(IMG[k]);IMG[k]=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));META[k]=[900,1350];MTAB[at]=[k,[[450,1125],[316,1000],[584,1000],[288,1135],[618,1125]],MTAB.home[2],1]}
-/* my sukkah from inside, at night, 900 by 1350: the sky, the sechach I laid, the wall I chose and what I hung. The table covers it from 900 down */
-function sukInside(o){const D=o.deco||new Set,K=o.sech||new Set,cv=o.mat==='canvas',palm=K.has('palm')||!K.has('bamboo'),
-  part=(k,x,y,w,h,a,b,c,d)=>`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${a} ${b} ${c} ${d}" preserveAspectRatio="none">${sukP(k,0,0)}</svg>`;
- let s=`<rect width="900" height="1350" fill="#0b1240"/>${[[90,60],[230,130],[380,40],[520,110],[660,70],[840,140],[160,330],[470,300],[760,360],[60,440],[330,420],[610,450],[850,430]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="4.5" fill="#fff6d6"/>`).join('')}`;
- for(let i=0;i<3;i++)s+=cv?part('sf_c',i*300-2,650,304,300,i%2?216:212,148,i%2?164:160,210):part('sf_w',i*300-2,650,304,300,206,140,92,170);
- s+=`<rect y="650" width="900" height="300" fill="#ffb84e" opacity=".13"/>`;
- if(K.has('bamboo'))for(let i=0;i<(palm?3:7);i++)s+=`<g transform="translate(${-30+i%2*24} ${648-i*(palm?34:17)}) rotate(${i%2?.7:-.6})">${pic('s_pole',0,-26,480,30,'preserveAspectRatio="none"')+pic('s_pole',436,-26,514,30,'preserveAspectRatio="none"')}</g>`;
- if(palm)s+=pic('sl_4',-60,500,760,188,'preserveAspectRatio="none"')+`<g transform="translate(960 0) scale(-1 1)">${pic('sl_4',-60,512,760,176,'preserveAspectRatio="none"')}</g>`+part('sl_3',-20,572,500,96,0,0,330,111)+part('sl_3',430,576,500,92,0,0,330,111);
- if(D.has('pics'))s+=pic('sm_pics',30,690,220,117)+(D.has('fruit')?'':pic('sm_pics',650,690,220,117));
- if(D.has('fruit'))s+=pic('sm_fruit',650,682,220,140)+(D.has('pics')?'':pic('sm_fruit',30,682,220,140));
- if(D.has('chain'))s+=[0,300,600].map(a=>pic('sm_chain',a,648,300,92,'preserveAspectRatio="none"')).join('');
- if(D.has('lights'))s+=[0,300,600].map(a=>pic('sm_lights',a,654,300,92,'preserveAspectRatio="none"')+`<ellipse cx="${a+150}" cy="706" rx="160" ry="60" fill="#ffd96a" opacity=".12"/>`).join('');
- return s}
+/* in the sukkah at night, from my own seat: Painter's two pictures, with Ezra or Noa across the table from me (tools/prep_rosh_table.py). The roof and what hangs there are as in
+   the picture with Leah and Josh (suk_fm, suk_fw). The shared meal knows the place as 'sukn', and Shemini Atzeret (simchat-torah.js) is eaten there too */
+const sukNight=()=>{const k=S.who==='w'?'suk_nn':'suk_ne';MTAB.sukn=[k,[[450,1280],[190,1125],[716,1125],[186,1320],[716,1300]],[450,868,1100],1];/* with its table where the chapters draw: 150 of the picture is above 0 */return pic(k,0,-150,...META[k])};
 
 /* a sprig of hadas: three leaves from one point, all the way up. And an aravah: long thin leaves and a red stem. Drawn here, 260 high, x and y at the cut end */
 const hadasS=(x,y,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r})" stroke="#2f4a1f" stroke-width="2" stroke-linejoin="round"><path d="M0 0V-236" stroke="#6b4a2a" stroke-width="6" stroke-linecap="round"/>${[...Array(9)].map((_,i)=>`<g transform="translate(0 ${-44-i*23})"><path d="M0 0Q-26 -4 -30 -28Q-8 -24 0 0z" fill="#3f7a35"/><path d="M0 0Q26 -4 30 -28Q8 -24 0 0z" fill="#4c8a3f"/><path d="M0 0Q-9 -18 0 -36Q9 -18 0 0z" fill="#5c9a4a"/></g>`).join('')}</g>`,
@@ -349,24 +333,24 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
  cap('');$$('#shul .tp').forEach(e=>e.remove());lookAt(500,330,620);A.good(2);await pause(2200);if(gone())return;
  /* the table inside, from my seat: Kiddush, and then the whole meal. Leishev is added to Kiddush (Festivals 2:5).
     The order is Sam's ruling: Leishev first on the first night, Shehecheyanu first on the second */
- await seatTable('suk',sukInside(o),W?'noa2':'ez2');if(gone())return;
+ const seat=sukNight();
  kidWords('sukkid','sukkot',[['Leishev basukkah. Tonight it comes first.',SAY.leishev.ph],['Then Shehecheyanu. Tomorrow night it comes before Leishev.',SHH]]);
  const leaf=(L,title,ok)=>boxed(700,pageH(L.length)+60,'<rect x="-3000" y="-3000" width="7000" height="7000" fill="#2b2c52"/>'+pageS(30,L.map(l=>[...l,(ok||[]).includes(l[0]),!(ok||[]).includes(l[0])]),title),[0,0,700,pageH(L.length)+60]);
- await next(1170,()=>kidTable({at:'suk'},0));if(gone())return;
- await kiddushAt({at:'suk',id:'sukkid',k:'suk',...(W?{by:'Josh'}:{}),c:'The festival Kiddush comes before the meal. I fill the cup.',ask:async()=>{const L=[['shehe','שֶׁהֶחֱיָנוּ וְקִיְּמָנוּ','Shehecheyanu vekiyemanu','for reaching this day'],['leish','לֵישֵׁב בַּסֻּכָּה','Leishev basukkah','for sitting in the sukkah']];
+ await next(1170,()=>kidTable({at:'sukn'},0));if(gone())return;
+ await kiddushAt({at:'sukn',id:'sukkid',k:'suk',...(W?{by:'Josh'}:{}),c:'The festival Kiddush comes before the meal. I fill the cup.',ask:async()=>{const L=[['shehe','שֶׁהֶחֱיָנוּ וְקִיְּמָנוּ','Shehecheyanu vekiyemanu','for reaching this day'],['leish','לֵישֵׁב בַּסֻּכָּה','Leishev basukkah','for sitting in the sukkah']];
   cap('');leaf(L,'Kiddush');await tapFor('suk','Tonight Kiddush has two more brachot.','Which one comes first?',['leish'],{shehe:'On the first night Leishev comes first, and then Shehecheyanu.'});if(gone())return;leaf(L,'Kiddush',['leish']);A.good(2);await pause(700)}},gone);if(gone())return;
  {/* how much bread, on the first night */
-  const[Wt,Ht]=META.seat_suk;boxed(Wt,Ht,pic('seat_suk',0,0,Wt,Ht)+`<ellipse cx="450" cy="1122" rx="330" ry="40" fill="#3a2010" opacity=".2"/><path d="M130 1060H770V1116H130z" fill="#a5713f" stroke="#3a2417" stroke-width="4"/>`+thingS('crumb','A crumb',200,950,140,120,'<path d="M258 1060q-4 -14 8 -16t12 8t-4 8z" fill="#e9c98a" stroke="#6b4320" stroke-width="2.5"/>',[268,1020])+thingS('olive','A slice of challah',440,920,240,150,'<path d="M452 1060Q440 940 560 934Q684 940 668 1060z" fill="#b8742c" stroke="#3a2417" stroke-width="4" stroke-linejoin="round"/><path d="M468 1056Q462 956 560 950Q660 956 652 1056z" fill="#f6e3b6"/><path d="M510 990q12 -8 22 2M580 980q14 -4 20 8M540 1026q12 -6 22 4M610 1020q10 -4 16 6" fill="none" stroke="#dcbf84" stroke-width="5" stroke-linecap="round"/>',[560,1000]),[90,640,720,560]);
+  boxed(900,1350,seat+`<ellipse cx="450" cy="1122" rx="330" ry="40" fill="#3a2010" opacity=".2"/><path d="M130 1060H770V1116H130z" fill="#a5713f" stroke="#3a2417" stroke-width="4"/>`+thingS('crumb','A crumb',200,950,140,120,'<path d="M258 1060q-4 -14 8 -16t12 8t-4 8z" fill="#e9c98a" stroke="#6b4320" stroke-width="2.5"/>',[268,1020])+thingS('olive','A slice of challah',440,920,240,150,'<path d="M452 1060Q440 940 560 934Q684 940 668 1060z" fill="#b8742c" stroke="#3a2417" stroke-width="4" stroke-linejoin="round"/><path d="M468 1056Q462 956 560 950Q660 956 652 1056z" fill="#f6e3b6"/><path d="M510 990q12 -8 22 2M580 980q14 -4 20 8M540 1026q12 -6 22 4M610 1020q10 -4 16 6" fill="none" stroke="#dcbf84" stroke-width="5" stroke-linecap="round"/>',[560,1000]),[60,260,780,920]);
   await tapFor('suk','On the first night I eat bread in the sukkah. How much?','',['olive'],{crumb:'On the first night it’s at least a piece the size of an olive.'});if(gone())return;A.good(2)}
- {const r=await meal({at:'suk',bread:'challot',food:['soup','chick'],day:['yt'],yt:'sukkot',men:W?1:2,lead:'Josh',teach:1,k:'suk'});if(gone()||!r||r.left)return}
+ {const r=await meal({at:'sukn',bread:'challot',food:['soup','chick'],day:['yt'],yt:'sukkot',men:W?1:2,lead:'Josh',teach:1,k:'suk'});if(gone()||!r||r.left)return}
  /* What hangs in the sukkah is set aside for the mitzvah: nobody eats it, or takes it down to use it, until the end of Simchat Torah. Somebody who wants to must say so before the chag:
     that helps for decorations, and not for the sukkah itself. Peninei Halacha, Sukkot 2:16 (ph.yhb.org.il/en/13-02-16; SA OC 638:1-2).
     Sam, 1 January 2027: "Noa and the apple you need to explain to her that Sukkah decorations are Muktzeh" */
  {const ap=(x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})"><path d="M0 -24Q-2 -38 6 -44" fill="none" stroke="#5a3418" stroke-width="5" stroke-linecap="round"/><path d="M3 -32Q12 -46 28 -40Q20 -26 3 -32z" fill="#6f9a3e" stroke="#35511f" stroke-width="2.5"/><path d="M0 -24Q16 -36 29 -24Q42 -8 31 14Q18 36 0 28Q-18 36 -31 14Q-42 -8 -29 -24Q-16 -36 0 -24z" fill="#d2402f" stroke="#4a1a10" stroke-width="3.5"/><path d="M-22 -4Q-22 -16 -12 -18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/></g>`,
-   st={told:0,given:0},[Wt,Ht]=META.seat_suk,
-   dr=()=>boxed(Wt,Ht,pic('seat_suk',0,0,Wt,Ht)+thingS('pal',pal,350,690,210,205,'',[455,860])+thingS('apple','The apple that hangs in the sukkah',560,560,140,210,pic('lo_apl',568,548,124,193),[630,690])
+   st={told:0,given:0},
+   dr=()=>boxed(900,1350,seat+thingS('pal',pal,190,290,490,420,'',[440,560])+thingS('apple','The apple that hangs in the sukkah',486,120,120,160,pic('lo_apl',500,122,90,140),[545,212])
     +thingS('bowl','The bowl of apples',140,930,250,190,`<ellipse cx="265" cy="1106" rx="120" ry="15" fill="#3a2010" opacity=".25"/>${ap(215,985,1.1)+ap(318,985,1.1)+ap(266,966,1.15)+(st.given?'':ap(262,1002,1.1))}<path d="M150 1000H380Q370 1100 265 1104Q160 1100 150 1000z" fill="#7fa6c9" stroke="#3a2417" stroke-width="5" stroke-linejoin="round"/><path d="M164 1030Q265 1052 366 1030" fill="none" stroke="#dbe9f4" stroke-width="6"/>`,[265,1060])
-    +(st.given?`<ellipse cx="520" cy="985" rx="66" ry="13" fill="#3a2010" opacity=".22"/><ellipse cx="520" cy="972" rx="66" ry="17" fill="#fff" stroke="#3a2417" stroke-width="3.5"/>${ap(520,944,1.05)}`:''),[90,540,720,620]),
+    +(st.given?`<ellipse cx="520" cy="985" rx="66" ry="13" fill="#3a2010" opacity=".22"/><ellipse cx="520" cy="972" rx="66" ry="17" fill="#fff" stroke="#3a2417" stroke-width="3.5"/>${ap(520,944,1.05)}`:''),[50,112,800,1010]),
    TELL=['“What hangs in the sukkah is for the mitzvah. It’s muktzeh until after Simchat Torah. Have one from the bowl.”',''];
   await next(1290,dr);if(gone())return;let c=`Later on, ${pal} looks up at the apple that hangs in ${o.gave?W?'her':'his':'my'} sukkah. “I’m still hungry. Can I have that one?”`,s='';
   while(!st.given){q=await pickOne(c,s,[]);if(gone())return;
