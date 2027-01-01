@@ -132,9 +132,7 @@ def play(b,who,W,H,E):
     sh('laid_out');go('dressed')
     at('chicken');sh('friday_fridge');tap('fish')
     if pg.query_selector('[data-hb]'):E.append('Friday night without meat and wine')
-    drag('chicken',(424,1015));has('we eat meat');tap('wine' if m else 'grape');pg.wait_for_timeout(500)
-    if 'Kiddush' not in cap():print('the tap after the drag was lost: once more');tap('wine' if m else 'grape')
-    has('Kiddush');sh('friday_table');go('sit down')
+    drag('chicken',(424,1015));has('we eat meat');tap('wine' if m else 'grape');has('Kiddush');sh('friday_table');go('sit down')
     # 15 the haftarah. The usual tune is sung twice before it drops
     at('page');pg.wait_for_timeout(1700);sh('haftarah');tap('page');has('still the usual');pg.wait_for_function("()=>document.querySelectorAll('#nt g[fill=\"#3b4a7a\"]').length>2",timeout=20000);sh('haftarah_sad');tap('page');has('The notes go down')
     # 16 Havdalah, with the drawer from Shabbat day

@@ -3,11 +3,11 @@ from playwright.sync_api import sync_playwright
 # plays Elul by hand: the mistakes first, then what's right. python3 tests/play_elul.py m,390,780 w,320,568
 # A real finger taps and drags (touch events). Daniel follows the shofar, goes to Ezra first and comes back to him, and is too slow with HaMelech HaKadosh.
 # Rachel goes to work before the shofar, leaves Noa until after Selichot, and only stands at the water. Prints ERRORS [] if all is well
-def run(b,who,W,H):
+def run(b,who,W,H,sea=0):
     E=[]
-    try:return play(b,who,W,H,E)
+    try:return play(b,who,W,H,E,sea)
     except Exception as e:return E+[f'stopped: {str(e)[:300]}',*[q.inner_text('#cap') for q in b.contexts[-1].pages[-1:]]]
-def play(b,who,W,H,E):
+def play(b,who,W,H,E,sea):
     pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2,has_touch=True,is_mobile=True);pg.set_default_timeout(20000);pg.on('pageerror',lambda e:(E.append(str(e)),print('PAGE',e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0];m=who=='m'
     cd=pg.context.new_cdp_session(pg);cap=lambda:pg.inner_text('#cap');pan=lambda:pg.inner_text('#panel')
     def swipe(a,b,steps=8):
@@ -105,7 +105,7 @@ def play(b,who,W,H,E):
     # 6 Tashlich
     at('sea');sh('where');tap('tap');has('water outside')
     if who=='m':
-        tap('sea');at('book');sh('sea');tap('book');read(4,False);sh('michah');tap('turn');at('hem');sh('shake');tap('hem');pg.wait_for_timeout(500);sh('shaking');tap('hem');go('Walk home')
+        tap('sea');at('book');sh('sea');tap('near');has('Shanah tovah');tap('book');read(4,False);sh('michah');tap('turn');at('hem');sh('shake');tap('hem');pg.wait_for_timeout(500);sh('shaking');tap('hem');go('Walk home')
     else:tap('pond');at('book');sh('pond');go('Walk home')
     # 7 the Ten Days
     at('mel');sh('king');drag('kel',(578,400));has('rest of the year');drag('mel',(578,400));sh('king_in');go('Daven');at('mel');sh('quickly')
@@ -116,9 +116,10 @@ def play(b,who,W,H,E):
     # 8 kapparot
     at('chick');sh('kapparot')
     if who=='m':drag('chick',(190,420));has('its meat goes');sh('kapparot_done')
+    elif sea:tap('money');tap('box');has('proper meal');sh('kapparot_done')
     else:drag('money',(190,420));has('my atonement');sh('kapparot_money');tap('money');has('proper meal');sh('kapparot_done')
     go('Towards');pg.wait_for_selector('#panel [data-b]');sh('end');t=pan()
-    for want in(('paid Ezra back','asked Imma and Ari') if who=='m' else('paid Noa. I have more','asked Imma and Leah')):
+    for want in(('paid Ezra back','asked my mom and Ari') if who=='m' else('paid Noa. I have more','asked my mom and Leah')):
         if want not in t:E.append('end: '+t)
     lines=pg.eval_on_selector_all('#panel p','e=>e.map(x=>x.innerText)')
     if not(len(lines)==3 and all(len(x)<=45 for x in lines)):E.append(f'lines {lines}')
@@ -126,5 +127,5 @@ def play(b,who,W,H,E):
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);E=[]
     for a in sys.argv[1:]:
-        who,W,H=a.split(',');E+=run(b,who,int(W),int(H))
+        who,W,H,*x=a.split(',');E+=run(b,who,int(W),int(H),x==['sea'])
     b.close();print('ERRORS',E)
