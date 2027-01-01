@@ -143,6 +143,9 @@ function sederKit(gone,T,st,{k,bg,room,shape}){const B=[56,690,856,850],K={TABLE
   person:(n,say,sub,P,right,why)=>byHand({W:1024,H:1536,bg,box:deepBox(shape.box,1536),say,sub,back:()=>shape.draw(n),things:()=>P.map(([k,x,y,w,h,name])=>({k,x,y,w,h,name,tap:ui=>k===right?ui.done():K.oops(ui,why)}))}),
   /* the washing cup */
   JUG:o=>({k:'jug',x:580,y:1136,w:130,h:132,name:'The washing cup',art:T.at('o_natla',645,1262),...o})};return K}
+/* the version of each seder's questions (where-i-stopped.js). A change in what is asked, or in its order, needs a higher number, and the page where I choose the table reads it here as well.
+   seder 7: the shorter first night. seder2 1: new */
+const SEDN={seder:7,seder2:1};
 async function seder(again){const my=++run,gone=()=>my!==run,W=S.who==='w',T=SED;let q;
  const st={step:1,cup:1,mz:'cov',salt:1,on:[],tags:[],cush:1},BG='#7a4526',SEE={lean:'se_lean'},
   room=n=>sedSee(sedRoom(SEE[n]||n),ROOMBOX),
@@ -154,7 +157,7 @@ async function seder(again){const my=++run,gone=()=>my!==run,W=S.who==='w',T=SED
   /* Peninei Halacha, Pesach 16:21 and 16:35: Ashkenazim say Hagafen over each of the four cups, Sephardim over the first and the third.
      Sam, 1 January 2027: at this table, the "Sephardi way". So nobody says it over the second and the fourth, and I am told why */
   PH21='Peninei Halacha, Pesach 16:21';
- again=await pickUp('seder','I stopped in the middle of the seder.',again,7);if(gone())return;
+ again=await pickUp('seder','I stopped in the middle of the seder.',again,SEDN.seder);if(gone())return;
  if(again!==1){await invited(gone);if(gone())return}
  S.t=1175;S.L=S.Ls=1;A.murmur();
  {let met=0;const hi=(a,b)=>ui=>{met=1;A.good(1);ui.say(a,b);ui.draw()};

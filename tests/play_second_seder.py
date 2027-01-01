@@ -4,8 +4,8 @@ import sys,os
 from seder_steps import hands
 from yizkor_steps import yizkor
 from playwright.sync_api import sync_playwright
-def steps(pg,E,sh,who):
-    h=hands(pg,E,sh,who);K,cap,pan,ok,v,bar,am,has,put,no,drag,drink=h.K,h.cap,h.pan,h.ok,h.v,h.bar,h.am,h.has,h.put,h.no,h.drag,h.drink
+def steps(pg,E,sh,who,at=None):
+    h=hands(pg,E,sh,who,at);K,cap,pan,ok,v,bar,am,has,put,no,drag,drink=h.K,h.cap,h.pan,h.ok,h.v,h.bar,h.am,h.has,h.put,h.no,h.drag,h.drink
     has('second night','arrived');sh('door');put('aunt');has('chairs match','aunt');put('unc');has('Nothing is laid','uncle');put('nat','maya');has('never been','maya');sh('people');bar()
     # a flame from a flame, and nothing is put out
     has('bring me a light','candles');sh('candles');put('held');v('ok');has('lights the two','light');put('held');has('Where does the thin','down');no('put it out','held','cup');sh('taper');put('held','tin')
@@ -69,8 +69,9 @@ def run(b,who,W,H):
     except Exception as x:
         E.append(f'stopped: {str(x)[:500]} | {pg.inner_text("#cap")}');pg.screenshot(path=f's2_stop_{who}{W}.png')
     print(who,W,H,'ERRORS',E);pg.close();return E
-with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);E=[]
-    for a in sys.argv[1:] or ['m,390,780','w,320,568']:
-        w,x,y=a.split(',');E+=run(b,w,int(x),int(y))
-    print('ERRORS',E)
+if __name__=='__main__':
+  with sync_playwright() as p:
+      b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);E=[]
+      for a in sys.argv[1:] or ['m,390,780','w,320,568']:
+          w,x,y=a.split(',');E+=run(b,w,int(x),int(y))
+      print('ERRORS',E)
