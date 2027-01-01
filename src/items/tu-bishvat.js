@@ -8,26 +8,29 @@
    The fruit at Noa's table, read in the Hebrew (ph.yhb.org.il/10-CC-SS), Berakhot: 9:10 a fruit of the seven kinds comes first, and among them olives, dates,
    grapes, figs, pomegranates; one Ha'etz covers the other fruit. 17:14 and 17:15 Shehecheyanu the first time I eat a fruit in its season, if it isn't in the
    shops all year; Sam: Ha'etz, then Shehecheyanu. 9:8 Ha'etz before Shehakol. 10:2 and 10:3 after a fruit of the seven kinds, Al Ha'etz, and it covers
-   the other tree fruit. Litchis ripen in the Cape summer, and are on Rabbi Melamed's list of seasonal fruit. The Hebrew is Siddur Ashkenaz (Sefaria).
+   the other tree fruit. Sam, 1 January 2027: Noa's new fruit is "Fresh figs", and "Leave the sweets out". Figs are fourth of the five: after olives, dates and grapes, before
+   pomegranates (Devarim 8:8). They ripen in the Cape from late January, and 17:15, note 13 has them among the summer fruit that gets Shehecheyanu. Kashrut 23:13:
+   fresh figs sometimes have insects in them that look like the inside of the fig, so I open each one and look well before I eat it. The Hebrew is Siddur Ashkenaz (Sefaria).
    FOR SAM: the source file doesn't say what fixes a fruit's year. The sorting goes by when the fruit began to grow. Please check it */
 YEAR.tub={n:'Tu Bishvat',s:'No Tachanun, fruit and planting a tree',b:'Peninei Halacha',src:'Prayer 21:7',c:'#3f6b3a',own:1,p:[],go:tuBishvat};
 /* what there is to bring: what it's called, its picture (in a box 60 wide), whether it grows on a tree, and whether it's one of the seven kinds */
 const FRUIT6={
  grapes:['Grapes','<path d="M30 14q2 -9 10 -10" fill="none" stroke="#5a3a1c" stroke-width="3"/><path d="M31 12q-14 -12 -22 -1q10 10 22 1z" fill="#6f9a3f" stroke="#33451c" stroke-width="2"/><g fill="#7a4a8c" stroke="#35183f" stroke-width="2">'+[[20,22],[32,21],[43,23],[26,32],[38,32],[20,33],[31,43],[42,40],[33,53]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7"/>`).join('')+'</g>',1,1],
- figs:['Figs','<path d="M30 6q4 8 10 14q12 10 10 22q-3 15 -20 15t-20 -15q-2 -12 10 -22q6 -6 10 -14z" fill="#6b3a63" stroke="#2e1530" stroke-width="3"/><path d="M22 26q-8 12 -3 24M38 26q8 12 3 24" fill="none" stroke="#a26a95" stroke-width="2.5"/>',1,1],
  dates:['Dates','<g fill="#8a4f22" stroke="#3d200c" stroke-width="3"><ellipse cx="19" cy="34" rx="10" ry="20" transform="rotate(-24 19 34)"/><ellipse cx="41" cy="33" rx="10" ry="20" transform="rotate(20 41 33)"/><ellipse cx="30" cy="40" rx="10" ry="19"/></g><path d="M27 29v18" stroke="#c08447" stroke-width="3" stroke-linecap="round"/>',1,1],
  pom:['Pomegranate','<circle cx="30" cy="35" r="22" fill="#b4303c" stroke="#54101a" stroke-width="3"/><path d="M21 15l-3 -10l8 6l4 -9l4 9l8 -6l-3 10z" fill="#c8485a" stroke="#54101a" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 30q2 -9 10 -11" fill="none" stroke="#e58a8a" stroke-width="3" stroke-linecap="round"/>',1,1],
  olives:['Olives','<path d="M10 18q20 -12 40 -2" fill="none" stroke="#4f3b1c" stroke-width="3"/><path d="M28 12q8 -12 20 -8q-6 12 -20 8z" fill="#7d9460" stroke="#39482a" stroke-width="2"/><g fill="#6d7a2c" stroke="#2f3610" stroke-width="3"><ellipse cx="19" cy="37" rx="11" ry="15"/><ellipse cx="42" cy="40" rx="11" ry="15"/></g>',1,1],
  apple:['Apple',()=>`<image href="${IMG.ap0}" x="-6" y="2" width="72" height="56"/>`,1,0],
- naartjie:['Naartjie','<circle cx="30" cy="34" r="22" fill="#ee8d2a" stroke="#7a3d08" stroke-width="3"/><path d="M30 13q6 -10 16 -8q-4 10 -16 8z" fill="#5f8a36" stroke="#2c4215" stroke-width="2"/><path d="M17 30q3 -9 11 -10" fill="none" stroke="#ffc57a" stroke-width="3" stroke-linecap="round"/>',1,0],
- sweets:['Sweets',()=>`<image href="${IMG.p_sweet}" x="4" y="2" width="52" height="56"/>`,0,0]};
-/* Noa's own bowl: the first litchis of the summer. A tree fruit, and not one of the seven kinds */
-const LITCHI='<g fill="#c8414f" stroke="#5e1420" stroke-width="2.5"><circle cx="20" cy="38" r="15"/><circle cx="41" cy="38" r="15"/><circle cx="30" cy="20" r="15"/></g><path d="M14 34l3 3M24 44l3 -3M36 34l3 3M46 42l-3 -3M26 16l3 3M35 24l3 -3" stroke="#e58a8a" stroke-width="2" stroke-linecap="round"/>',
+ naartjie:['Naartjie','<circle cx="30" cy="34" r="22" fill="#ee8d2a" stroke="#7a3d08" stroke-width="3"/><path d="M30 13q6 -10 16 -8q-4 10 -16 8z" fill="#5f8a36" stroke="#2c4215" stroke-width="2"/><path d="M17 30q3 -9 11 -10" fill="none" stroke="#ffc57a" stroke-width="3" stroke-linecap="round"/>',1,0]};
+/* Noa's bowl: the fruit that is new this summer. To change it, change this line: its name, the same in a sentence, its bracha, its picture (60 wide),
+   and open:1 if it has to be opened and looked at first. One of the seven kinds also stands in SEVEN5 */
+const NEW6={k:'figs',n:'Figs',one:'The first figs of the summer',b:'haetz',open:1,art:'<path d="M30 6q4 8 10 14q12 10 10 22q-3 15 -20 15t-20 -15q-2 -12 10 -22q6 -6 10 -14z" fill="#6b3a63" stroke="#2e1530" stroke-width="3"/><path d="M22 26q-8 12 -3 24M38 26q8 12 3 24" fill="none" stroke="#a26a95" stroke-width="2.5"/>'},
+ /* a fig that I've opened: both halves, and an insect in one of them if bad */
+ FIGOPEN=(x,y,z,bad)=>`<g transform="translate(${x} ${y}) scale(${z})">${[-46,46].map((a,n)=>`<g transform="translate(${a} 0)"><path d="M0 -52q5 14 20 26q22 18 20 42q-4 30 -40 30t-40 -30q-2 -24 20 -42q15 -12 20 -26z" fill="#6b3a63" stroke="#2e1530" stroke-width="4"/><path d="M0 -32q4 10 15 19q17 14 15 30q-3 21 -30 21t-30 -21q-2 -16 15 -30q11 -9 15 -19z" fill="#f3e3c4"/><path d="M0 -14q16 12 19 26q0 17 -19 17t-19 -17q3 -14 19 -26z" fill="#c9485a"/>${[...Array(15)].map((_,i)=>{const r=4+(i*7)%13,t=i*2.4;return`<ellipse cx="${(r*Math.cos(t)).toFixed(1)}" cy="${(10+r*.9*Math.sin(t)).toFixed(1)}" rx="2.2" ry="1.5" fill="#f2d08a"/>`}).join('')}${bad&&n?'<g transform="translate(7 2) rotate(35)" stroke="#1c130c" stroke-width="1.3" stroke-linecap="round"><path d="M-3 -2l-4 -4M0 -2v-6M3 -2l4 -4M-3 2l-4 4M0 2v6M3 2l4 4"/><ellipse rx="6.5" ry="3" fill="#2a1c10"/><circle cx="7.5" r="2.4" fill="#2a1c10"/></g>':''}</g>`).join('')}</g>`,
  SEVEN5=['olives','dates','grapes','figs','pom'];
 Object.assign(SAY,{
  tubSheh:{n:'Shehecheyanu',he:'שהחיינו',en:'For a fruit that is new this season',ph:[[BA,BAt,'Blessed are You, Hashem our God, King of the universe,'],['שֶׁהֶחֱיָנוּ וְקִיְּמָנוּ וְהִגִּיעָנוּ לַזְּמַן הַזֶּה','shehecheyanu vekiyemanu vehigi’anu lazman hazeh','who kept us alive, looked after us, and brought us to this time.']]},
  alhaetz:{n:'Al Ha’etz',he:'על העץ',en:'After grapes, figs, pomegranates, olives and dates',ph:[[BA,BAt,'Blessed are You, Hashem our God, King of the universe,'],['עַל הָעֵץ וְעַל פְּרִי הָעֵץ …','al ha’etz ve’al pri ha’etz …','for the tree and for the fruit of the tree …']]}});
-const fruitArt=k=>{const d=FRUIT6[k][1];return typeof d==='function'?d():d},
+const fruitArt=k=>{const d=k===NEW6.k?NEW6.art:FRUIT6[k][1];return typeof d==='function'?d():d},
  fruitAt=(k,x,y,w)=>`<g transform="translate(${x-w/2} ${y-w/2}) scale(${w/60})">${fruitArt(k)}</g>`,
  /* a plate, with what's on it in two rows */
  plate6=(cx,cy,rx,on1)=>{const w=rx*.42;return`<ellipse cx="${cx}" cy="${cy+rx*.07}" rx="${rx*1.02}" ry="${rx*.44}" fill="#3a2417" opacity=".3"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${rx*.42}" fill="#f4efe4" stroke="#4a5a7a" stroke-width="${rx*.025}"/><ellipse cx="${cx}" cy="${cy}" rx="${rx*.8}" ry="${rx*.31}" fill="none" stroke="#7d93b8" stroke-width="${rx*.012}"/>${on1.map((k,i)=>{const n=Math.min(4,on1.length-(i<4?0:4)),j=i%4;return fruitAt(k,cx+(j-(n-1)/2)*rx*.43,cy+(on1.length>4?(i<4?-rx*.16:rx*.1):-rx*.05),w)}).join('')}`},
@@ -83,40 +86,50 @@ function tuBishvat(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.
  const on1=[];
  const counter=()=>{S.t=870;easel(1200,800,600,roomPic('kit','')+`<path d="M180 520H1020V900H180z" fill="#a5764a" stroke="#3a2417" stroke-width="6"/><path d="M188 540H1012" stroke="#c99a68" stroke-width="9"/><g id="pl6t">${plate6(600,640,250,on1)}</g>`);Z=[600,600,640];shulFit()};
  await next(counter);if(gone())return;
- q=await kept(()=>new Promise(f=>{words('What shall I put on the plate?','I tap a thing to put it on, and again to take it off.',`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px">${Object.entries(FRUIT6).map(([k,v])=>`<button class="btn alt" data-fr="${k}" aria-pressed="false" style="padding:4px 2px;min-height:0;font-size:12.5px;line-height:1.15;border-radius:12px"><svg viewBox="0 0 60 60" width="34" height="34" style="display:block;margin:0 auto" aria-hidden="true">${fruitArt(k)}</svg>${v[0]}</button>`).join('')}</div><button class="btn" data-go>Take the plate to Noa</button>`);
+ q=await kept(()=>new Promise(f=>{words('What shall I put on the plate?','I tap a thing to put it on, and again to take it off.',`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px">${Object.entries(FRUIT6).map(([k,v])=>`<button class="btn alt" data-fr="${k}" aria-pressed="false" style="padding:4px 2px;min-height:0;font-size:12px;line-height:1.15;border-radius:12px"><svg viewBox="0 0 60 60" width="34" height="34" style="display:block;margin:0 auto" aria-hidden="true">${fruitArt(k)}</svg>${v[0]}</button>`).join('')}</div><button class="btn" data-go>Take the plate to Noa</button>`);
   on('[data-fr]',b=>{const k=b.dataset.fr,i=on1.indexOf(k);i<0?on1.push(k):on1.splice(i,1);b.setAttribute('aria-pressed',i<0);b.style.boxShadow=i<0?'0 0 0 3px var(--gold)':'';A.tick();put('pl6t',plate6(600,640,250,on1));say('What shall I put on the plate?','I tap a thing to put it on, and again to take it off.')});
-  on('[data-go]',()=>{if(!on1.some(k=>FRUIT6[k][2])){A.no();helped('tub');return say(on1.length?'Sweets are kind, but Noa asked for fruit.':'The plate is still empty.','I put on at least one fruit that grew on a tree.')}f(on1.join(','))})}));if(gone())return;
+  on('[data-go]',()=>{if(!on1.length){A.no();helped('tub');return say('The plate is still empty.','Noa asked me to bring fruit.')}f(on1.join(','))})}));if(gone())return;
  on1.splice(0,on1.length,...q.split(','));o.brought=[...on1];
  const seven=on1.filter(k=>FRUIT6[k][3]),shown=[...on1],
-  named=l=>{const n=l.map(k=>({pom:'a ',naartjie:'a ',apple:'an '}[k]||'')+FRUIT6[k][0].toLowerCase());return n.length<2?n[0]:n.slice(0,-1).join(', ')+' and '+n[n.length-1]};
+  named=l=>{const n=l.map(k=>({pom:'a ',naartjie:'a ',apple:'an '}[k]||'')+(k===NEW6.k?NEW6.n:FRUIT6[k][0]).toLowerCase());return n.length<2?n[0]:n.slice(0,-1).join(', ')+' and '+n[n.length-1]};
  const noas=(n=1,tp='')=>{S.t=960;const[w,h]=META['noa'+n],H=500;view('nr_kit',450,pic('noa'+n,450-H*w/h/2,560,H*w/h,H)+`<path d="M-10 960H910V1370H-10z" fill="#8a6440" stroke="#3a2417" stroke-width="6"/><path d="M-10 978H910" stroke="#b98e5c" stroke-width="9"/><g id="pl6n">${plate6(450,1070,230,shown)}</g>${tp}`);lookAt(450,920,720)};
  await next(()=>noas(1));if(gone())return;
- await okay(seven.length?`Noa: “Come in! Oh, look. ${named(seven).replace(/^./,x=>x.toUpperCase())}.”`:'Noa: “Come in! That looks lovely. I’ll add some dates.”',seven.length?'':'“My family always has them.”','Go in');if(gone())return;
- /* at her table: the painting of tea at Noa's, with the plate on the tray and her bowl of litchis beside it. Each fruit is there to tap */
+ await okay(seven.length?`Noa: “Come in! Oh, look. ${named(seven).replace(/^./,x=>x.toUpperCase())}.”`:'Noa: “Come in! That looks lovely.”','','Go in');if(gone())return;
+ /* at her table: the painting of tea at Noa's, with the plate on the tray and her bowl of fresh figs beside it. Each fruit is there to tap */
  const lit=[1],spot=(i,n)=>{const m=Math.min(4,n-(i<4?0:4)),j=i%4,d=n>4?63:70;return[371+(j-(m-1)/2)*d,962+(n>4?(i<4?-26:25):-8)]},
-  tabl=tap=>{S.t=960;const z=shown.length>4?63:66;view(tnTab(),450,`<g>${plate6(371,962,142,[])}${shown.map((k,i)=>{const[x,y]=spot(i,shown.length);return`<g ${tap?`class="tp" data-g="${k}" tabindex="0" role="button" aria-label="${FRUIT6[k][0]}"`:''}>${fruitAt(k,x,y,z)}<rect x="${x-z/2}" y="${y-z/2}" width="${z}" height="${z}" fill="transparent"/></g>`}).join('')}</g><ellipse cx="571" cy="984" rx="56" ry="21" fill="#3a2417" opacity=".3"/><ellipse cx="571" cy="976" rx="52" ry="22" fill="#dfe9ee" stroke="#4a5a7a" stroke-width="4"/>${lit[0]?`<g ${tap?'class="tp" data-g="litchi" tabindex="0" role="button" aria-label="The litchis"':''}><g transform="translate(537 918) scale(1.12)">${LITCHI}</g><rect x="530" y="914" width="82" height="76" fill="transparent"/></g>`:''}`);lookAt(424,880,612)};
- if(!seven.length)shown.push('dates');
+  tabl=tap=>{S.t=960;const z=shown.length>4?63:66;view(tnTab(),450,`<g>${plate6(371,962,142,[])}${shown.map((k,i)=>{const[x,y]=spot(i,shown.length);return`<g ${tap?`class="tp" data-g="${k}" tabindex="0" role="button" aria-label="${FRUIT6[k][0]}"`:''}>${fruitAt(k,x,y,z)}<rect x="${x-z/2}" y="${y-z/2}" width="${z}" height="${z}" fill="transparent"/></g>`}).join('')}</g><ellipse cx="571" cy="984" rx="56" ry="21" fill="#3a2417" opacity=".3"/><ellipse cx="571" cy="976" rx="52" ry="22" fill="#dfe9ee" stroke="#4a5a7a" stroke-width="4"/>${lit[0]?`<g ${tap?'class="tp" data-g="'+NEW6.k+'" tabindex="0" role="button" aria-label="'+NEW6.n+'"':''}>${[[552,955],[590,955],[571,962]].map(([x,y])=>`<g transform="translate(${x-21} ${y-20}) scale(.7)">${NEW6.art}</g>`).join('')}<rect x="530" y="914" width="82" height="76" fill="transparent"/></g>`:''}`);lookAt(424,880,612)};
  await next(()=>tabl());if(gone())return;
  await okay('Noa: “The Torah praises the Land for seven kinds.”','“Wheat, barley, grapes, figs, pomegranates, olives and dates.”','Sit down');if(gone())return;
  await okay('Noa: “So a fruit of the seven kinds comes first. Olives, then dates, grapes, figs and pomegranates.”','Peninei Halacha, Berakhot 9:10','Look at the plate');if(gone())return;
- if(on1.includes('sweets')){await okay('Noa: “Sweets too! My little cousin will find those.”','','She will');if(gone())return}
- /* the first fruit: Ha'etz on the one that comes first */
- const PL=k=>k==='pom'?'Pomegranates':FRUIT6[k][0],first=SEVEN5.find(k=>shown.includes(k)),eat=k=>{for(let i=0;i<2;i++)A.noise(1500,.1,.12,i*.18,.8);if(k==='litchi')lit[0]=0;else shown.splice(shown.indexOf(k),1);o.ate.push(k);tabl(1)};o.ate=[];
- tabl(1);await tapFor('tub','Noa passes me the plate.','',[first],{sweets:'Borei Pri Ha’etz comes before Shehakol.',...Object.fromEntries([...SEVEN5,'apple','naartjie','litchi'].map(k=>[k,SEVEN5.includes(k)?`${PL(first)} come before ${PL(k).toLowerCase()}.`:'A fruit of the seven kinds comes first.']))});if(gone())return;
- cap('');await sayIt('haetz');if(gone())return;eat(first);
- /* then whatever I like, in any order. The litchis are new this summer, and the sweets are Shehakol */
- for(let c='Ha’etz covers the other fruit too.',sw=0;;c=''){q=await pickOne(c,'',[['x','“That’s enough for me”',1]]);if(gone())return;if(q==='x')break;
-  if(q==='litchi'){q=await pickOne('Noa: “The first litchis of the summer. Have you had any yet this year?”','',[['n','“Not yet”'],['y','“Yes, last week”']]);if(gone())return;
-   if(q==='n'){await okay('Shehecheyanu is for a fruit the first time I eat it in its season.','Ha’etz is said already, and covers the litchis.','Say it');if(gone())return;cap('');await sayIt('tubSheh');if(gone())return;o.sheh=1}
-   eat('litchi');c=q==='y'?'Then there’s no Shehecheyanu. It’s only for the first time in the season.':'';if(c){await okay(c,'','Go on');if(gone())return}continue}
-  if(q==='sweets'&&!sw){sw=1;cap('');await sayIt('shehakol');if(gone())return}
+ /* the first fruit: Ha'etz on the one that comes first, which may be Noa's figs */
+ const NK=NEW6.k,PL=k=>k===NK?NEW6.n:k==='pom'?'Pomegranates':FRUIT6[k][0],there=[...shown,NK],first=SEVEN5.find(k=>there.includes(k)),
+  eat=k=>{for(let i=0;i<2;i++)A.noise(1500,.1,.12,i*.18,.8);if(k===NK)lit[0]=0;else shown.splice(shown.indexOf(k),1);o.ate.push(k);tabl(1)},
+  /* two figs, opened one at a time. I look, and then I tap where each one goes */
+  look=async()=>{for(const bad of[1,0]){let cut=0,to=0;
+    const at=()=>{easel(800,640,400,`<rect x="-2000" y="-2000" width="5000" height="5000" fill="#b98552"/><rect x="200" y="30" width="400" height="330" rx="26" fill="#e2c091" stroke="#3a2417" stroke-width="5"/><ellipse cx="400" cy="${cut?300:290}" rx="${to?0:cut?170:80}" ry="16" fill="#3a2417" opacity=".22"/>${to?'':cut?FIGOPEN(400,205,1.9,bad):`<g transform="translate(295 85) scale(3.5)">${NEW6.art}</g>`+TP('fig',280,70,240,240,'A fig')}${cut?[['me','My plate',215],['bin','Not for eating',585]].map(([k,n,x])=>`<ellipse cx="${x}" cy="508" rx="150" ry="54" fill="#3a2417" opacity=".25"/><ellipse cx="${x}" cy="498" rx="150" ry="54" fill="${k==='me'?'#f4efe4':'#cfd5df'}" stroke="#4a5a7a" stroke-width="5"/><text x="${x}" y="600" text-anchor="middle" font-size="34" font-weight="700" fill="#2a1c22" pointer-events="none">${n}</text>`+(k==='bin'&&(!bad||to)?FIGOPEN(x,490,.8,1):'')+(k==='me'&&to&&!bad?FIGOPEN(x,490,.8,0):'')+TP(k,x-150,430,300,140,n)).join(''):''}`);
+      $$('#shul .tp circle').forEach(e=>e.remove());
+      shulFit=()=>{const c=$('#cap').getBoundingClientRect(),t=$('#cap').innerText&&c.height?c.bottom+6:62,b=vh-90,z=Math.min((vw-8)/760,(b-t)/610,1.6);$('#shul svg').style.cssText=`width:${800*z}px;height:${640*z}px;left:${(vw-800*z)/2}px;top:${(t+b)/2-325*z}px;overflow:visible`};Z=[0];shulFit()};
+    at();await pickOne(bad?'I open each fig before I eat it, because there may be an insect inside.':'And the other fig.',bad?'Peninei Halacha, Kashrut 23:13':'',[]);if(gone())return;A.noise(1800,.1,.12,0,.8);cut=1;at();
+    await tapFor('tub',bad?'An insect can look very like the seeds. Where does this one go?':'Only seeds. Where does this one go?','',[bad?'bin':'me'],bad?{me:'There’s an insect among the seeds, on the right. I don’t eat this one.'}:{bin:'I’ve looked well, and there’s nothing in this one.'});if(gone())return;to=1;cap('');at();await wait(rewinding()?0:800);if(gone())return}
+   tabl()},
+  /* the new fruit: I open it, and then Shehecheyanu, if this is my first this year. Sam: Ha'etz, and then Shehecheyanu */
+  fresh=async begin=>{q=await pickOne(`Noa: “${NEW6.one}. Have you had any yet this year?”`,'',[['n','“Not yet”'],['y','“Yes, last week”']]);if(gone())return;const nw=q==='n';
+   if(NEW6.open){await look();if(gone())return}
+   if(begin||NEW6.b!=='haetz'){cap('');await sayIt(NEW6.b);if(gone())return}
+   if(nw){await okay('Shehecheyanu is for a fruit the first time I eat it in its season.',begin?'I’ve said Ha’etz, and now I say this.':NEW6.b==='haetz'?'Ha’etz is said already, and covers the figs.':'','Say it');if(gone())return;cap('');await sayIt('tubSheh');if(gone())return;o.sheh=1}
+   eat(NK);if(!nw)await okay('There’s no Shehecheyanu on the figs. It’s only for the first time in the season.','','Go on')};o.ate=[];
+ tabl(1);await tapFor('tub','Noa passes me the plate, and her bowl of figs.','',[first],Object.fromEntries([...new Set([...SEVEN5,...Object.keys(FRUIT6),NK])].map(k=>[k,SEVEN5.includes(k)?`${PL(first)} come before ${PL(k).toLowerCase()}.`:'A fruit of the seven kinds comes first.'])));if(gone())return;
+ if(first===NK){await fresh(1);if(gone())return}else{cap('');await sayIt('haetz');if(gone())return;eat(first)}
+ /* then whatever I like, in any order */
+ for(let c='Ha’etz covers the other fruit too.';shown.length||lit[0];c=''){q=await pickOne(c,'',[['x','“That’s enough for me”',1]]);if(gone())return;if(q==='x')break;
+  if(q===NK){await fresh();if(gone())return;continue}
   eat(q)}
- tabl();const more=o.ate.some(k=>!SEVEN5.includes(k)&&k!=='sweets');
+ tabl();const more=o.ate.some(k=>k!==first);
  await okay(`I ate ${named([first])}, one of the seven kinds. Afterwards I say Al Ha’etz.`,more?'It covers the other fruit from trees too.':'','Say it');if(gone())return;cap('');await sayIt('alhaetz');if(gone())return;
  tabl();await okay(shown.length?'Noa wraps up what’s left on the plate.':'Noa clears the plate away.','',shown.length?'Take it to shul':'Go to shul');if(gone())return;
 
  /* ---- 4. a tree in the shul garden. The children are planting, and I help ---- */
- const left=shown.filter(k=>k!=='sweets').slice(0,4);let deep=0,fill=0,wet=0,lean=24,stage='dig';
+ const left=shown.slice(0,4);let deep=0,fill=0,wet=0,lean=24,stage='dig';
  const yard=()=>{const hx=450,hy=900,d=Math.min(deep,6),rx=110+d*10,ry=26+d*7,[w,h]=META.rb_show,H=430,
    hole=`<ellipse cx="${hx}" cy="${hy}" rx="${rx}" ry="${ry}" fill="#3b2313" stroke="#221208" stroke-width="5"/><path d="M${hx-rx} ${hy}Q${hx} ${hy+ry*2.6} ${hx+rx} ${hy}Q${hx} ${hy+ry} ${hx-rx} ${hy}z" fill="#2a180a"/>`,
    pile=d&&fill<3?`<path d="M615 ${hy+40}q${45} ${-(d*22)*(1-fill/3.4)} 110 ${-(d*18)*(1-fill/3.4)}t110 ${(d*18)*(1-fill/3.4)}z" fill="#6b4526" stroke="#2a180a" stroke-width="5"/>`:'',

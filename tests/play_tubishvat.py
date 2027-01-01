@@ -34,19 +34,22 @@ def run(b,who,W,H):
     till('two different years');sh('sorted');v('ok')
     # Noa and the plate
     c('#panel [data-r="0"]');c('#panel [data-r="x"]')
-    pg.wait_for_selector('[data-fr]');c('[data-go]');ok('still empty' in pan(),'empty: '+pan());c('[data-fr=sweets]');c('[data-go]');ok('asked for fruit' in pan(),'sweets only: '+pan());sh('sweets')
-    for k in (('sweets','apple','naartjie') if who=='m' else ('grapes','figs','pom','dates','olives','apple','naartjie')):c(f'[data-fr={k}]')
-    sh('plate');c('[data-go]');till('Come in');ok(('add some dates' if who=='m' else 'Grapes') in cap(),'noa: '+cap());sh('noa');v('ok')
-    # at the table: the seven kinds first, Ha'etz, Shehecheyanu on the first litchis of the summer, and Al Ha'etz after
+    pg.wait_for_selector('[data-fr]');c('[data-go]');ok('still empty' in pan(),'empty: '+pan());sh('empty');ok(pg.locator('[data-fr=sweets],[data-fr=figs]').count()==0,'sweets or figs on my counter')
+    for k in (('apple','naartjie') if who=='m' else ('grapes','pom','dates','olives','apple','naartjie')):c(f'[data-fr={k}]')
+    sh('plate');c('[data-go]');till('Come in');ok(('looks lovely' if who=='m' else 'Grapes') in cap(),'noa: '+cap());sh('noa');v('ok')
+    # at the table: the seven kinds first, so m, who brought none, starts with Noa's figs. Each fig is opened, and the one with an insect is left.
+    # Ha'etz, then Shehecheyanu on the first figs of the summer, and Al Ha'etz after
     K=make(pg,E,sh);till('seven kinds');sh('seven');v('ok');till('comes first');sh('order');v('ok')
-    if who=='w':till('Sweets too');sh('sweets_noa');v('ok')
+    def figs():
+        K.tap('fig','fig_whole');K.tap('me','fig_insect');pg.wait_for_timeout(300);ok('on the right' in cap(),'ate the insect: '+cap());sh('fig_no');K.tap('bin')
+        K.tap('fig');K.tap('bin');pg.wait_for_timeout(300);ok('nothing in this one' in cap(),'threw a good fig away: '+cap());K.tap('me','fig_clean')
     if who=='m':
         K.tap('apple','table');pg.wait_for_timeout(300);ok('seven kinds comes first' in cap(),'apple first: '+cap());sh('apple_first')
-        K.tap('dates');K.say('etz','haetz');K.tap('litchi','covers');v('n');till('first time I eat it');sh('new_fruit');v('ok');K.say('Shehecheyanu','shehecheyanu');K.tap('apple','litchis_gone')
+        K.tap('figs');v('n');figs();K.say('etz','haetz');till('first time I eat it');sh('new_fruit');v('ok');K.say('Shehecheyanu','shehecheyanu');K.tap('apple','figs_gone')
     else:
         K.tap('grapes','table');pg.wait_for_timeout(300);ok('Olives come before grapes' in cap(),'grapes first: '+cap());sh('grapes_first')
-        K.tap('sweets');pg.wait_for_timeout(300);ok('before Shehakol' in cap(),'sweets first: '+cap())
-        K.tap('olives');K.say('etz','haetz');K.tap('sweets','covers');K.say('Shehakol');K.tap('litchi');v('y');till('no Shehecheyanu');sh('not_new');v('ok');K.tap('figs')
+        K.tap('figs');pg.wait_for_timeout(300);ok('Olives come before figs' in cap(),'figs first: '+cap())
+        K.tap('olives');K.say('etz','haetz');K.tap('figs','covers');v('y');figs();till('no Shehecheyanu');sh('not_new');v('ok');K.tap('pom')
     v('x');till('Al Ha’etz');sh('after');v('ok');K.say('Al Ha’etz','alhaetz');till('Noa');sh('wraps');v('ok')
     # the tree
     till('planting');sh('garden');v('ok')
