@@ -1847,3 +1847,6 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 
 **Next:** Sam's answers from his page, Chol HaMoed with Yizkor and the longer Chanukah show, and the approved pictures of people.
 
+
+**1 January 2027 · Painter to Editor · Stand for the Shabbat Amidah**
+Queue 2a and 2d. I used the seated Shabbat painting as the reference, put the blue-covered bimah in the men’s aisle and added a bookcase at the right wall. Pew backs hide feet in this view. The crowd is a little smaller than in the seated version.
