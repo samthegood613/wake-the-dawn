@@ -39,7 +39,7 @@ const ready=(n,br,o,c,s,why)=>{const W=n/7|0,D=n%7,rg=new Set();let d=0;const fu
   {k:'sid',x:300,y:640,w:200,h:142,dot:full()?1:0,name:'My siddur, for the bracha',art:pic('o_siddur',326,640,142,137),tap:ui=>{if(!full()){helped('omer');return ui.say(rg.size<W?'First I work out the number. Each full row is a week.':'First I work out the number. The cards left over are days.','',1)}if(!br){helped('omer');return ui.say(why,'',1)}A.page();ui.done('sid')}}],
  front:()=>`<g pointer-events="none">${[...rg].map(r=>`<rect x="24" y="${22+r*86}" width="750" height="88" rx="13" fill="#fff6d022" stroke="#fff3c0" stroke-width="7"/>`).join('')}${[...Array(d)].map((_,q)=>{const[x,y]=om_xy(W*7+q+1);return`<rect x="${x-3}" y="${y-3}" width="106" height="86" rx="12" fill="none" stroke="#9fe0d0" stroke-width="8"/>`}).join('')}</g>`})};
 /* I say the count, and turn over tonight's card */
-const countIt=(n,o)=>{const[h,t,e]=COUNT[n],r=Math.floor((n-1)/7),a=Math.max(0,Math.min(4,r-1));let on1=0;return byHand({W:800,H:660,bg:'#3c3a4c',box:[0,Math.max(0,a*86),800,290],say:`<span class="he" style="display:block;text-align:center;font-size:21px;line-height:1.5">${h}</span><span style="display:block;text-align:center">${t}</span>`,sub:e,
+const countIt=(n,o,w)=>{const[h,t,e]=COUNT[n],r=Math.floor((n-1)/7),a=Math.max(0,Math.min(4,r-1));let on1=0;return byHand({W:800,H:660,bg:'#3c3a4c',box:[0,Math.max(0,a*86),800,290],say:w||`<span class="he" style="display:block;text-align:center;font-size:21px;line-height:1.5">${h}</span><span style="display:block;text-align:center">${t}</span>`,sub:w?'':e,
  back:()=>om_wall+om_board(o,on1?n:n-1,n),things:()=>on1?[]:[{k:'count',x:om_xy(n)[0]-4,y:om_xy(n)[1]-4,w:108,h:90,dot:0,name:`I count, and turn over card ${n}`,tap:ui=>{if(ui.busy)return;ui.busy=1;on1=1;A.page();ui.draw();setTimeout(()=>{A.good(4);ui.done()},900)}}]})};
 /* the words go under the picture, so that nothing covers it */
 const under=(t,sub,b)=>{const q=pickOne('','',b);if($('#panel .list')){$('#panel').insertAdjacentHTML('afterbegin',`<p class="und" role="status">${t}${sub?`<small>${sub}</small>`:''}</p>`);shulFit()}return q},
@@ -179,10 +179,12 @@ function omer(a){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who=
   q=await under('Josh: “You said it was no problem. Was it?”','',[['true','“It was, a bit.”'],['no','“No, really.”']]);if(gone())return;o.made=q==='true';
   await under(q==='true'?'Josh: “Thank you for telling me. My father was in hospital. I’ll come on Sunday, with the bakkie.”':'“Good,” he says, and looks away. The boxes are still in my hall.',q==='true'?'These weeks ask us to treat one another with respect. Telling him the truth was mine.':'',[['ok','Go on',1]])};
 
- a=await pickUp('omer','I was in the middle of the Omer.',a,4);if(gone())return;
+ a=await pickUp('omer','I was in the middle of the Omer.',a,5);if(gone())return;
  /* the first night. It's still Yom Tov, so no phone */
- o.cur=0;home(1170,'_n',BOARD());await tapOn('It’s the second night of Pesach, and it’s dark outside. Tonight I begin to count.',W?'Women don’t have to count the Omer. I’ve chosen to, and by Ashkenazi custom I may say the bracha.':'');if(gone())return;
- await night(1,1,'I stand up. Every card is blue, and tonight I turn over the first.','My siddur is on the shelf.');if(gone())return;
+ /* at the second seder I've already counted the first night (second-seder.js), so here I only turn over its card. In practice the chapter begins with the first night, as it always did */
+ if(await kept(()=>!LS.pr&&LS.get('omer1_'+S.who,0)?'1':'0')==='1'){o.cur=0;home(1000,'',BOARD());await tapOn('Last night, at the seder, we counted one. I have a board at home for the rest.','Forty-nine cards, and a row is a week.');if(gone())return;await countIt(1,o,'We’ve counted this one already. I turn it over, and tonight there’ll be another.');if(gone())return;o.cur=1}
+ else{o.cur=0;home(1170,'_n',BOARD());await tapOn('It’s the second night of Pesach, and it’s dark outside. Tonight I begin to count.',W?'Women don’t have to count the Omer. I’ve chosen to, and by Ashkenazi custom I may say the bracha.':'');if(gone())return;
+ await night(1,1,'I stand up. Every card is blue, and tonight I turn over the first.','My siddur is on the shelf.');if(gone())return}
  await next(()=>home(1000,''));if(gone())return;
  o.rem=await byHand({W:800,H:640,bg:'#eadfca',box:[14,10,772,610],say:'One day, and forty-eight to go. The first days of Pesach are over. How will I remember every evening?',
   back:()=>'<path d="M-900 -900h2600v3200h-2600z" fill="#eadfca"/><path d="M-900 540h2600v1600h-2600z" fill="#b98552" stroke="#3a2417" stroke-width="5"/><path d="M-900 572h2600" stroke="#94683a" stroke-width="5"/><ellipse cx="200" cy="566" rx="170" ry="14" fill="#3a201055"/><ellipse cx="582" cy="566" rx="190" ry="14" fill="#3a201055"/>'+om_phone(50,16,550,''),

@@ -1,7 +1,6 @@
-"""The seder alone: python3 tests/play_seder.py m,390,780 w,320,568"""
+"""The first night, at Ezra's table: python3 tests/play_seder.py m,390,780 w,320,568"""
 import sys,os
 from seder_steps import seder
-from yizkor_steps import yizkor
 from playwright.sync_api import sync_playwright
 def run(b,who,W,H):
     pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2,has_touch=True);E=[];n=[0];pg.set_default_timeout(25000);pg.on('pageerror',lambda e:(E.append(str(e)[:300]),print('PAGE',e)));pg.route('**/fonts.*/**',lambda r:r.abort())
@@ -14,7 +13,7 @@ def run(b,who,W,H):
         pg.evaluate("w=>localStorage.setItem('dawn_learnt_'+w,'[\"seder\"]')",who);pg.evaluate(f"void openYear('{who}','seder')")
         pg.wait_for_timeout(500)
         while pg.query_selector('#panel [data-n]'):pg.click('#panel [data-n]');pg.wait_for_timeout(200)
-        seder(pg,E,sh,who);[open(os.environ['TRAIL'],'w').write(pg.evaluate("localStorage[Object.keys(localStorage).find(k=>k.includes('trail_seder'))]")) for _ in [0] if os.environ.get('TRAIL')];yizkor(pg,sh,E,'last day of Pesach');pg.wait_for_selector('#panel [data-ch]');sh('end')
+        seder(pg,E,sh,who);[open(os.environ['TRAIL'],'w').write(pg.evaluate("localStorage[Object.keys(localStorage).find(k=>k.includes('trail_seder'))]")) for _ in [0] if os.environ.get('TRAIL')];pg.wait_for_selector('#panel [data-ch]');sh('end')
     except Exception as x:
         E.append(f'stopped: {str(x)[:500]} | {pg.inner_text("#cap")}');pg.screenshot(path=f'sd_stop_{who}{W}.png')
     print(who,W,H,'ERRORS',E);pg.close();return E

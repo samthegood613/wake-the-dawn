@@ -44,3 +44,19 @@ Sam: "do, don't show; show, don't tell." Each of these was a text button, or wor
 
 **Nirtzah**
 - "We’ve finished the seder, and there’s one more thing to say." / "Say it together."
+
+# The first night made shorter, later on 1 January 2027
+Sam: the seder I do from beginning to end should be the Ashkenazi one. So that is the second night now (`src/items/second-seder.js`), and at Ezra’s I’m a guest. Most of what is listed here moved to the second night, and some of it is said there in other words. The file as it was: `git show 1e9f70b:src/items/seder.js`.
+
+- **The invitation.** Noa: "I had nowhere to go this year." Now it is the first night, and she asks me back for the second. "They’re Sephardi, so some things will be new to me too."
+- **Kadesh.** "I drink leaning, like a free person. Where does my cushion go?" and the two sides, left and right. Moved.
+- **Urchatz.** "What do I need: the bracha in my Haggadah, or only the cup?" and the water, twice on each hand. Moved. The reason there’s no bracha stays.
+- **Karpas.** The cushion I needn’t touch: "There’s no need to lean for the karpas. The cushion waits." Moved.
+- **Yachatz.** "Ezra’s father lets me do this step." The cover, the three matzot, breaking, wrapping and hiding. Moved. Here Ezra’s father breaks it and his sister hides it.
+- **Maggid.** The sixteen drops, one tap each, now fall together in one picture. Rabban Gamliel’s three things, and the cover that goes on before the cup is lifted, moved.
+- **Rachtzah.** The water on my hands. Moved. The bracha stays.
+- **Maror and korech.** Shaking off the charoset, and making the sandwich, moved. "Hillel used to eat them together like this. What do I dip it in?" Now Ezra makes me one.
+- **Tzafun.** "Where did I put it?" and looking behind my cushion. Now it’s Ezra’s sister who has it. The sweet I say no to ("After the afikoman I don’t eat anything else tonight, so that the taste of the matzah stays with me") moved, and it’s Natan’s chocolate.
+- **Barech.** The words of bentshing, page by page. I open my Haggadah for it, and the words are in the second seder.
+- **The cup of Eliyahu and the front door.** "The fourth cup is filled, and one more beside the seder plate: the cup of Eliyahu." / "Ezra’s mother asks me to open the front door. Many open it now, to show that tonight we aren’t afraid." / "Then I close it again." Moved. With it went the note that the Edot Hamizrah Haggadah pours Eliyahu’s cup and opens the door before bentshing, and Peninei Halacha after the third cup, which was waiting for Sam.
+- **The last day of Pesach.** Yizkor stood at the end of this night. It now ends the second seder, because the second night comes before it.
