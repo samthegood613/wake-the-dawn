@@ -122,7 +122,7 @@ Parked: matching the light to real times. Later places: Beit Midrash, butcher, J
 | Done | The UOS's own mark on the packets, redrawn from Sam's kashrut guide (`art/uos.webp`). Editor | The other marks are made up |
 | Building | A friend who converts: Leah for Rachel, Josh for Daniel, after Shavuot. Editor | Sam reads it, as with any chapter |
 | Next | Shopping into Friday; lashon hara as a learning slot; the sweep against `team/voice.md` | Sam's yes is in `team/decisions.md` |
-| 1 January | Shaatnez when Daniel buys his suit, and the honeymoon with Tefillat HaDerech and the cottage kitchen | Done, in `next`. The pictures are drawn until Painter reaches them |
+| 1 January | Shaatnez when Daniel buys his suit, and the honeymoon with Tefillat HaDerech and the cottage kitchen | Done, in `next`. The days by the sea are painted (2 January) |
 | Done | Zimun at Shabbat lunch; the twins and the family car | In `next` |
 | Now | Chol Hamoed; Yizkor; the Chanukah show | Done. Pictures owed are in Painter's queue, section 2 |
 | Now | The twins' brit and naming | Done. It's put together from people already painted. The pictures it needs are in Painter's queue, section 14 |
