@@ -1919,3 +1919,8 @@ Done: `src/items/sizes.js`. In the home painting Daniel was 133cm tall and the w
 Done: sheva brachot in a hall with thirty people, fifteen of them men. Ten are counted, the zimun has its wedding words, and six men and the Rabbi say the seven brachot. Two cups: the Rema, Even Ha'ezer 62:9.
 The green car: only the car lot in the twins' chapter still has it on purpose. Netlify's version is older than the new cars.
 For Painter: the sheva brachot hall as one wide painting with the same guests, and the six men standing with the cup in the right hand.
+
+## 1 January · Editor · Tefillin by hand
+Done: a book of seven pictures first, then Daniel puts them on himself. The strap follows the finger: the box, the bracha, tightening, seven windings in towards him, the head, the knot, and the hand with the three verses. Taken off in the opposite order, and into the bag. Quicker on a later day, and the game remembers what he knew (`knewTefillin()`). No badge is built. `play_tefillin.py` prints `ERRORS []`.
+For Sam: is the winding of the hand in the right order, and should the spare strap go round the palm last, as it does now? The strap's path is one table, so his screenshots can change it.
+For Painter: a clean painting of the bare arm and head, in the queue.

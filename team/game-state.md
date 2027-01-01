@@ -59,8 +59,8 @@ Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`
 ## The shul, side by side
 `shulInner` in `src/game.js` draws ChatGPT's painting (`shul2`) with both sides of the mechitza. `ROWS` holds each pew's top, its floor and where people stand. `shulNear` keeps the view on the player's own side. `build.sh` leaves out the old `shul` and `shul_w`.
 
-## Tefillin (Claude, 30 December)
-`src/items/tefillin.js`: `tefillin()` before davening, `carryTorah()` after hagbah on Monday, `tefOff()` at the end. `F().tef` is 1 while they are on and 2 when they are off. The pictures come from `tools/prep26.py`. In the pews, the men (and Daniel from behind) are not yet painted wearing tefillin.
+## Tefillin (Claude, 30 December; by hand since 1 January)
+`src/items/tefillin.js`: `tefillin()` before davening, `carryTorah()` after hagbah on Monday, `tefOff()` at the end. `F().tef` is 1 while they are on and 2 when they are off. `STRAP` is the whole path of the strap, in one table. `strapGo()` is the strap that follows a finger. `tf_read()` is the book, and `tf_reach()` the button that opens it at the step I'm on. `knewTefillin()` reads `dawn_tefknew`, for the badge to come. Leaving halfway starts the tefillin again. The bare arm and head, and the two boxes, come from `tools/prep_tefillin_bare.py`; the older close-ups (`t_arm`, `t_hand`, `t_head`) are still used on Rosh Chodesh. `tests/tef.py` puts them on and takes them off for any test.
 
 ## The work meeting (Claude, from ChatGPT's design and painting, 30 December)
 `src/items/work-meeting.js`. Tuesday, after davening: Megan's message, the Chafetz Chaim (a sixth book on the shelf, topic `work`), a short drive, and the meeting. Saved as `F().work`. The meeting has two halves, both from Sam's book, 6.16: turning gossip aside, and warning the others about a painter who took my deposit.
