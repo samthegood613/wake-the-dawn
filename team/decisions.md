@@ -752,3 +752,4 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
   - The Shmitta year on the mitzvah table: when, where, and "eidut, it's about Shabbat/creation".
   - Rachel's prayer at the candles: "Change it. Look it up וזכני לגדל".
   - Their first Friday night: "Make Friday the big meal".
+- On the flame: "Rav Moshe also speaks about the two ways to do the candles with the fingers". (Igrot Moshe, Orach Chaim 5:9:9. Not read by Editor.)

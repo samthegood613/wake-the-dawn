@@ -53,10 +53,10 @@ def run(b,who,W,H):
             pg.click('.k5r.done .k5h[data-g=not]');pg.wait_for_timeout(350);ok(sorted(pg.eval_on_selector_all('.k5c.hit','e=>e.map(q=>q.dataset.c)'))==['pork','steal'] and pg.get_attribute('.k5h[data-g=not]','aria-pressed')=='true','the list does not show which cards share a mark');sh('shared')
             pg.click('.k5r.done .k5h[data-g=not]');pg.wait_for_timeout(150);ok(pg.locator('.k5c.hit').count()==0 and not pg.query_selector('.k5t.lit'),'the light stays on')
         v('ok')
-    pg.wait_for_selector('#panel [data-v=ok]');ok(pg.locator('.k5c .k5m[data-a]').count()==23,'the whole table: '+str(pg.locator('.k5c .k5m[data-a]').count()));lap('whole');sh('whole')
+    pg.wait_for_selector('#panel [data-v=ok]');ok(pg.locator('.k5c .k5m[data-a]').count()==24,'the whole table: '+str(pg.locator('.k5c .k5m[data-a]').count()));lap('whole');sh('whole')
     for c,t in(('pork','Don’t eat pork: a don’t, between me and Hashem, at any time, everywhere and a chok (a decree).'),('tef','Put on tefillin: a do, between me and Hashem, at set times, everywhere and eidut (to remember).'),('shm','Rest the land in the Shmitta year: a do, at set times, only in the Land of Israel and eidut (to remember). It isn’t placed yet for “towards whom”.')):
         pg.click(f'.k5c[data-c={c}]');pg.wait_for_timeout(200);ok(cap().strip()==t,'a card read out: '+cap());lap('read '+c)
-    sh('read');pg.click('.k5h[data-g=eid]');pg.wait_for_timeout(300);ok(sorted(pg.eval_on_selector_all('.k5c.hit','e=>e.map(q=>q.dataset.c)'))==['matz','tef'],'eidut');lap('eidut');sh('eidut')
+    sh('read');pg.click('.k5h[data-g=eid]');pg.wait_for_timeout(300);ok(sorted(pg.eval_on_selector_all('.k5c.hit','e=>e.map(q=>q.dataset.c)'))==['matz','shm','tef'],'eidut');lap('eidut');sh('eidut')
     v('ok');v('chok');ok('chok' in cap(),'the answer: '+cap());sh('answer');v('ok');pg.wait_for_selector('[data-on]');ok('five ways to group' in pg.inner_text('#panel'),'the review');sh('end')
     st=lambda k:pg.evaluate('k=>JSON.parse(localStorage.getItem(k)||"null")',k)
     ok('kinds' in st('dawn_learnt_'+who) and 'kinds' in st('dawn_story_'+who),'not remembered');pg.click('[data-on]');pg.wait_for_selector('#who [data-an]');ok(not pg.query_selector('[data-kin]'),'still waiting')

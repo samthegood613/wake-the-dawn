@@ -163,11 +163,12 @@ function friend9(only){const my=++run,gone=()=>my!==run,W=S.who==='w',N=NM9(),n=
   await cardB(1,pick.ni[0]);if(gone())return;
   /* two of them differ, and both are right */
   /* Sam, 1 January 2027: "They should only argue about things that are a genuine machloket acharonim. My choice is whether you hold your fingers to the candle before the bracha because it's a Birkat nehenin or after because it's shevach".
-     Before: Mishnah Berurah 296:31, "ורואה בצפרנים ומברך". After: Kitzur Shulchan Aruch 96:9, "שלאחר בורא מאורי האש מסתכלין בצפרנים" */
+     Before: Mishnah Berurah 296:31, "ורואה בצפרנים ומברך". After: Kitzur Shulchan Aruch 96:9, "שלאחר בורא מאורי האש מסתכלין בצפרנים".
+     Rav Moshe: Igrot Moshe, Orach Chaim 5:9:9. Sam, the same day: "Rav Moshe also speaks about the two ways to do the candles with the fingers" */
   await say(0,'“At Havdalah, when do you hold your fingers to the flame? Before the bracha, or after it?”');if(gone())return;await ans('After it. I learnt it that way at the table.');if(gone())return;
-  await say(0,'“We did it before, in my father’s house. I enjoy the light, so I make the bracha on what I enjoy. It’s in the Mishnah Berurah.”');if(gone())return;
-  await say(2,'“And we did it after. The bracha is praise, for the light itself. First I praise, and then I use it. It’s in the Kitzur.”');if(gone())return;
-  await say(0,'“He and I have been doing Havdalah together for thirty years, and we still don’t agree.”');if(gone())return;await say(1,'“Keep to your table’s way. Both are good.”');if(gone())return;
+  await say(0,'“We did it before, in my father’s house. First I see by its light, and then I make the bracha. That’s how the Mishnah Berurah has it.”');if(gone())return;
+  await say(2,'“And we did it after. First the bracha, and then I use the light. That’s how the Kitzur has it.”');if(gone())return;
+  await say(0,'“He and I have been doing Havdalah together for thirty years, and we still don’t agree.”');if(gone())return;await say(1,'“Rav Moshe Feinstein writes about both ways. Keep to your table’s.”');if(gone())return;
   await cardB(0,pick.ni[1],'back');if(gone())return;
   await cardB(2,pick.bk);if(gone())return;
   await step(.45,9);if(pick.ni[2]){await cardB(1,pick.ni[2]);if(gone())return}
