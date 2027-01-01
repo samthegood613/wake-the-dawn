@@ -68,7 +68,7 @@ def run(p,who,W,H,part=0):
         begin(2,{'davened':0});pg.locator('.hs[data-h=phone],#phb:visible').first.dispatch_event('click')
         msgs();pg.click('#panel [data-ms]')
         if pg.query_selector('#panel [data-c=gossip]'):E.append('messages came before davening')
-    # the family and friends' morning messages are gone (1 January 2027). Thandi's umbrella is left, on Monday only, and an old save with replies to them still loads
+    # the family and friends' morning messages are gone (1 January 2027). An old save with replies to them still loads
     if on(4):
         pg.evaluate("Object.keys(localStorage).filter(k=>k.startsWith('dawn_')).forEach(k=>localStorage.removeItem(k))")
         GONE=('Mom','Dad','My sister','Gran','Mrs Abrahams','promenade','tooth')
@@ -77,19 +77,14 @@ def run(p,who,W,H,part=0):
             if pg.query_selector('#panel [data-c=mom]'):E.append('Mom is still in the list')
             for g in GONE:
                 if g in s:E.append(f'still on screen on day {day}: {g}')
-            if bool(pg.query_selector('#panel [data-c=pal]'))!=(day==1):E.append(f'the umbrella message on day {day}')
-            if day==1:
-                pg.click('#panel [data-c=pal]');has(pg.inner_text('#panel'),'blue umbrella');sh('umbrella');pg.click('#panel [data-r="0"]');pg.wait_for_timeout(1600);has(todo(),'Fetch my umbrella from Thandi')
+            if pg.query_selector('#panel [data-c=pal]'):E.append(f'the umbrella message on day {day}')
         # a save from before, which answered Mom and a friend, with their turns and yesterday's messages
         pg.evaluate("""w=>{localStorage.setItem('dawn_turn_mom'+w,'3');localStorage.setItem('dawn_turn_pal'+w,'2');localStorage.setItem('dawn_msgs_'+w,JSON.stringify({mom:['Good morning!','Yes please','Lovely.','Mom'],pal:['Hello dear','Thank you so much','It is a pleasure.','Mrs Abrahams']}))}""",who)
         for day in(1,2):
             begin(day,{'chat':{'shul':1,'mom':1,'pal':1,'friend':0},'turn_mom':3,'turn_pal':4});door();pg.click('#panel [data-ph]');msgs();pg.click('#panel [data-ms]');sh(f'old_save_day{day}');s=pg.inner_text('#panel .app')
             for g in GONE:
                 if g in s:E.append(f'an old save shows {g} on day {day}')
-            if day==1:
-                pg.click('#panel [data-c=pal]');x=pg.inner_text('#panel')
-                if 'Mrs Abrahams' in x or 'Yesterday' in x:E.append('yesterday from someone who is gone')
-                has(x,'It isn’t mine')
+            if pg.query_selector('#panel [data-c=pal]') or 'Yesterday' in s:E.append(f'an old save brings a message back on day {day}')
             s=todo()
             if 'phoning' in s or 'post' in s:E.append('an old to-do line: '+s)
     print(t,'ERRORS',E);b.close()

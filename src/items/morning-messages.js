@@ -1,11 +1,11 @@
 /* ===== THE MORNING MESSAGE FROM WORK =====
    The messages from my family and friends were taken out on 1 January 2027 (Sam). They are kept whole in team/archive/morning-messages.js.txt.
-   One is left, in the 'pal' chat on Monday: [name, [letter, colour, key], message, [[my reply, their answer, a line for the to-do list], ...]].
+   None is sent now. The chats inside the chagim are below.
    A save may still hold a reply to 'mom', or a turn_ number. Nothing reads them */
 const OTHERS=[['Thandi from work',['T','#4b6f8c','thandi'],'Good morning! Someone left a blue umbrella at the office. Is it yours?',[['Yes, it’s mine!','I’ll keep it at my desk for you.',['Fetch my umbrella from Thandi','At work']],['It isn’t mine','I’ll ask the others, until we find out whose it is.']]]];
 /* a picture inside a message. None is sent now */
 function pix(x){return String(x)}
-const palOn=()=>S.day===1;
+const palOn=()=>false; /* the last small-talk message, Thandi’s umbrella, is in team/archive/morning-messages.js.txt with the others */
 const morningOf=()=>OTHERS[0];
 const morningChat=k=>{const m=morningOf(k);return[m[0],m[2],m[3]]};
 const morningTodo=()=>{const n=(F().chat||{}).pal,t=palOn()&&n!=null&&(OTHERS[0][3][n]||[])[2];return t?[t]:[]};
