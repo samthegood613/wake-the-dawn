@@ -19,7 +19,9 @@ def run(b,who,W,H):
     def word(k):pg.wait_for_selector(f'[data-w={k}]');pg.wait_for_timeout(200);sh('word_'+k);pg.click(f'[data-w={k}]')
     C='Leah' if who=='w' else 'Ezra';O='Daniel' if who=='w' else 'Rachel'
     pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');pg.wait_for_selector('[data-y=shav]');sh('list');pg.click('[data-y=shav]')
-    for i in range(3):pg.wait_for_selector('.page');sh(f'learn{i}');nx()
+    for i in range(9):
+        pg.wait_for_selector('.page');sh(f'learn{i}');last='ready' in pg.inner_text('#panel [data-n]');nx();pg.wait_for_timeout(200)
+        if last:break
     # the first night: every word, the shiur, tea with the other one, and the dawn
     pg.wait_for_selector('[data-v=ok]');sh('shul');v('ok');ok_(C);ok(not pg.query_selector('[data-v=bed]'),'bed before learning')
     word('sinai');ok_('Bartenura');pg.wait_for_selector('[data-v=n]');sh('asked');v('n');ok_('last year')
