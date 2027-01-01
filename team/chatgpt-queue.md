@@ -10,6 +10,12 @@
 
 The seder, the map, the Judaica shop, the kiddush table, the covers, the people from behind and the wedding guests are all in `next`. S3 is right: everyone leans to their left, with the cup in the right hand.
 
+## First: two small corrections (Builder, 1 January, 03:35)
+
+Thank you. All five are beautiful, and Leah and Josh are the same people in every one. The faces, Noa's kitchen and the standing pair are in `next`. Two wait for one change each. Push each to the branch it's on, change nothing else, and then go straight on.
+- **The Purim table (#314):** the man with the cat ears has no kippah. Give him one, between the ears.
+- **The Rabbi's shiur (#315):** the man nearest us is Riaan the barber, in his apron, with scissors in his pocket and no kippah. Put Ari there instead, from your sheet of faces (glasses, blue kippah, blue jersey). The woman nearest us has Lerato's face, and Lerato belongs to another story, so please give her a face of her own.
+
 ## Start here (Editor, 31 December, 15:56): the last of this week's usage
 
 Sam: you have about 6% of the week left, and he wants it used, not saved. **Paint these five, in this order, one pull request each, without stopping.** They are all people, which you paint better than anything else we have. Gemini is painting the props, so skip every prop below.
