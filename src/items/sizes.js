@@ -35,15 +35,17 @@ RULER={
  town:{skip:1},map:{skip:1},theatre:{skip:1},sky3:{skip:1},hanuk:{skip:1},rabbi6:{skip:1},hv_hands:{skip:1},
  /* drawn in code */
  balcony:{mark:'M-3000 596H4000V610H-3000Z',eye:390,up:120},
- candle_window:{mark:'M262 90H538V300H262Z',eye:500,up:160,tops:[[206,585,594,605,862,862]]},
+ candle_window:{mark:'M262 90H538V300H262Z',eye:500,up:160,tops:[[240,686,560,706,862,862]]},
  kip_side:{mark:'M-2000 470H3000V650H-2000Z',eye:250,up:257},car_seat:{mark:'M70 90Q400 50 730 90L800 540H0Z',cm:8.3}
  ,ketu:{w:900,eye:575,up:165}
  ,se_mine:{w:1024,eye:560,up:150,tops:[[30,850,860,1540,1229,2379]]},se_table:{w:1024,eye:560,up:150},se_lean:{w:1024,eye:560,up:150},se_story:{w:1024,eye:560,up:150,tops:[[30,850,860,1540,1229,2379]]},se_meal:{w:1024,eye:560,up:150},se_door:{w:1024,eye:560,up:150}
- ,tw_wall:{skip:1},tw_wall1:{skip:1},near:{cm:10},tw_book:{mark:"id=\"tw_book\"",cm:17},tw_bedside:{mark:"id=\"tw_bedside\"",cm:9}
+ ,tw_wall:{skip:1},tw_wall1:{skip:1},near:{cm:10},tw_book:{mark:"id=\"tw_book\"",cm:17},ah_flats:{mark:'id="ah_flats"',cm:1.36},ah_lane:{mark:'id="ah_lane"',eye:137,up:274},tw_bedside:{mark:"id=\"tw_bedside\"",cm:9}
  ,sv_room:{w:2740,eye:560,up:252,tops:[[0,1060,2740,1135,1272,1379],[680,1180,2000,1290,1449,1559]]},mikveh:{w:800,eye:250,up:240,tops:[[490,545,800,640,613,730]]}
  /* the second seder: the table is as big as the one above, and the people sit, or stand, behind it */
  ,s2:{mark:'id="s2tab"',eye:560,up:150,pews:1,tops:[[-300,850,1324,1540,1229,2379]]}
- ,er_map:{skip:1},er_box:{skip:1},er_sea:{mark:"id=\"er_sea\"",cm:2.6},er_road:{mark:"id=\"er_road\"",cm:2.3},er_tel:{mark:"id=\"er_tel\"",cm:1.4},er_bank:{mark:"id=\"er_bank\"",cm:2.6}};/* the eruv */
+ ,er_map:{skip:1},er_box:{skip:1},er_sea:{mark:"id=\"er_sea\"",cm:2.6},er_road:{mark:"id=\"er_road\"",cm:2.3},er_tel:{mark:"id=\"er_tel\"",cm:1.4},er_bank:{mark:"id=\"er_bank\"",cm:2.6}/* the eruv */
+ ,fb_room:{mark:'id="fb_room"',eye:430,up:165,tops:[[20,640,290,690,75]]},fb_hatch:{mark:'id="fb_hatch"',eye:330,up:185,tops:[[-400,560,1200,700,95]]},fb_door:{mark:'id="fb_door"',eye:370,up:150}
+ ,sc_hall:{mark:'id="sc_hall"',eye:420,up:165},sc_abc:{mark:'id="sc_abc"',eye:420,up:165},sc_room:{mark:'id="sc_room"',eye:377,up:150}};
 for(const r of['living','kit','bed','bath'])RULER[r+'_n']=RULER[r];/* the same rooms at night */
 /* how tall each picture is, from its lowest ink to its highest, in centimetres. Where a picture has air round it (an apple, a glass), the air is counted. A name that ends in * is for all the pictures that begin that way */
 const CM={'w_*':165,'w_pstretch':173,'m_*':177,'m_pstretch':185,m_bike:195,'fm_*':172,'fd_*':174,'mom_*':165,pieter:172,norm:172,
@@ -66,7 +68,7 @@ const CM={'w_*':165,'w_pstretch':173,'m_*':177,'m_pstretch':185,m_bike:195,'fm_*
  ,yt_hob:58.5,yt_pot0:22,yt_soup0:22,yt_soup1:22,yt_stew:22,yt_sauce:27,yt_kettle:18,yt_candle:24,yt_eggs:12,yt_fish:12,yt_rice:12,yt_noodles:12,yt_bread:11,se_m:128,se_w:128,se_cup0:15,se_cup1:15,se_salt:10,se_matzot:14.7,se_matza:11.5,se_cover:12,se_big:12.2,se_small:9,se_spud:6,se_potato:10.4,se_dish:10.4,se_korech:11.5,se_afik:10.5,se_leaf:7,se_plate:37,se_cush:19,se_sauc:5.8,se_book:8.6,se_chick:18,se_salad:13.5,se_beans:13.5
  ,bf_bread:12,bf_slice:8,bf_bisc:7,bf_rusk:6,bf_crumbs:3,bf_pasta:24,bf_beer:24,bf_bottle:24,bf_flakes:10,bf_flour:18,bf_rice:10,bf_lentils:10,bf_tin:13,bf_matza:18,bf_eggs:9,bf_potato:10,bf_sack:28,bk_foil:12,bk_kettle:24,bk_pot:22,bk_cloth:9,bk_spray:26,bp_trays:42
  ,sid_open:24,tw_jersey:85,tw_socks:42,tw_rail0:160
- ,'gm_*':177,gm0:177,gm1:177,gm2:177,gm3:177,'bm_*':177,'bw_*':177,'bs_*':177,s2_cloth:0,s2_egg:0,s2_zeroa:0,s2_maror:0,s2_charoset:0,s2_chaz:0,kd5:118};
+ ,'gm_*':177,gm0:177,gm1:177,gm2:177,gm3:177,'bm_*':177,'bw_*':177,'bs_*':177,s2_cloth:0,s2_egg:0,s2_zeroa:0,s2_maror:0,s2_charoset:0,s2_chaz:0,kd5:118,kd0:116,kd2:118,kd3:122,kd4:118};
 const cmOf=n=>{if(n in CM)return CM[n];const k=Object.keys(CM).find(k=>/[*?]/.test(k)&&new RegExp('^'+k.replace('?','.').replace('*','.*')+'$').test(n));return k?CM[k]:0},
  /* pixels to a centimetre, for something that stands at x,y in that room: on a table if that's where x,y is, and if not on the floor */
  cmAt=(room,x,y,floor)=>{const R=RULER[room];if(R.cm)return R.cm;const t=floor?0:(R.tops||[]).find(t=>x>=t[0]&&x<=t[2]&&y>=t[1]-4&&y<=t[3]+4);return!t?(y-R.eye)/R.up:t.length<6?(y-R.eye)/(R.up-t[4]):(t[4]+(t[5]-t[4])*Math.max(0,Math.min(1,(y-t[1])/(t[3]-t[1])))-R.eye)/R.up},

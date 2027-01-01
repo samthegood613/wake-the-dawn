@@ -81,7 +81,7 @@ def run(p,who,W,H,way):
         month('pay1b');same();wait_(6,'car');P.cap('delivered');pg.wait_for_timeout(600);sh('new_car');P.tap('car');end('I drive a newer car');q=look('elul');ok(q['treat']=='car' and q['car']=='new' and q['saved']==0 and look('purim')['car']=='mine',f'the car: {q}')
         # a coffee machine: the machine stays dry, and its jug goes in
         month('pay1c');same();P.cap('catalogue');pg.wait_for_timeout(700);sh('three');wait_(3,'coffee')
-        P.cap('has come');pg.wait_for_timeout(500);sh('box');P.tap('box');pg.wait_for_timeout(300);sh('open');P.tap('mach');P.cap('comes off');pg.wait_for_timeout(400);sh('screen');P.tap('book');pg.wait_for_timeout(700);sh('page');P.say('Close the book');P.cap('stays dry?');P.put('mach','bag');P.cap('spoil');sh('not_in');P.put('jug','dry');P.cap('comes off');P.put('mach','dry');P.put('jug','bag')
+        P.cap('At the shop');pg.wait_for_timeout(500);sh('counter');P.tap('bell');P.cap('comes off');P.put('item','bag');P.cap('home with');pg.wait_for_timeout(500);sh('box');P.tap('box');pg.wait_for_timeout(300);sh('open');P.tap('mach');P.cap('comes off');pg.wait_for_timeout(400);sh('screen');P.tap('book');pg.wait_for_timeout(700);sh('page');P.say('Close the book');P.cap('stays dry?');P.put('mach','bag');P.cap('spoil');sh('not_in');P.put('jug','dry');P.cap('comes off');P.put('mach','dry');P.put('jug','bag')
         pg.wait_for_timeout(1600);says();P.cap('goes under');pg.wait_for_timeout(400);sh('mikveh');P.tap('jug');P.cap('covering');sh('under');P.tap('hands');P.cap('every part');sh('let_go')
         P.cap('In the morning',40000);pg.wait_for_timeout(600);sh('morning');P.tap('cup');P.cap('press');sh('press');P.tap('press');P.cap('Coffee, black');sh('poured');pg.wait_for_timeout(1500);says();P.cap('before davening');pg.wait_for_timeout(300);sh('kitchen');P.say('Go on');end('a coffee machine in my kitchen');q=look('elul');ok(q['treat']=='coffee,car' and q['saved']==1,f'no machine {q}')
         # an ordinary morning in the flat: the cup, the button, and coffee. In a month without it, it's off
@@ -92,7 +92,7 @@ def run(p,who,W,H,way):
         month('pay1d');same();wait_(4,'guit');P.cap('hook');pg.wait_for_timeout(600);sh('guitar');P.tap('guit');end('a guitar')
         # once I give a fifth, and the machine goes. It comes out of what was going to be for later
         month('pay2');P.tap('food');op();sh('opened');P.into('food','food');ok('has to go' in capt(),'a fifth: '+capt());P.say('Close the');P.say('Then we close');P.bag('food');families();P.bills(*BL);P.cap('What goes?');pg.wait_for_timeout(500);sh('four');t=sell('coffee','the coffee machine','Noa');wait_(2);end(t);q=look('honey');ok(q['treat']=='guit,car' and q['sold']=='coffee' and q['saved']==2,f'the machine: {q}')
-        month('pay3');same('food');wait_(2,'phone');P.cap('switch it on');pg.wait_for_timeout(500);sh('new_phone');P.tap('phone');end('I have a new phone')
+        month('pay3');same('food');wait_(2,'phone');P.cap('At the shop');pg.wait_for_timeout(500);sh('counter');P.put('item','bag');P.cap('switch it on');pg.wait_for_timeout(500);sh('new_phone');P.tap('phone');end('I have a new phone')
     elif way=='things':
         # Daniel buys the bicycle, the armchair, the barbecue and the weekend by himself. Rachel buys the coat and the weekend, and then the armchair and the barbecue with Daniel
         def buy(k,page=2):

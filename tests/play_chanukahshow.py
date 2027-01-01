@@ -20,7 +20,7 @@ def run(b,who,W,H):
         start(1 if not i else 2)
         if not i:
             # the first night: to the shop, where I can't leave without candles
-            till('no candles');sh('none');v('ok');v('go');till('I came for Chanukah candles');sh('shop_why');T('chan');v('n');till('for tonight');T('chan');sh('box');v('y');T('drei');v('spin');sh('dreidel');v('y');v('go')
+            till('no candles');sh('none');v('ok');v('go');till('I came for Chanukah candles');sh('shop_why');T('chan');T('shelf');till('for tonight');T('chan');till('forty-four');sh('box');T('bag');T('drei');T('item');till('great miracle');sh('dreidel');T('bag');v('go')
         till('puppet show');s('lit');v('tv');T('cord');T('greek');v('ok');T('mat');s('mat');v('ok')
         till('small army');s('many')
         for k in('sol2','sol','sol3'):T(k);pg.wait_for_timeout(700)

@@ -16,7 +16,9 @@ def steps(pg,E,sh,who,at=None):
     for k in('egg','zeroa','karpas','maror','charoset'):put(k,'p_'+k)
     sh('plate_five');put('chaz');has('Three matzot','matzot');put('m1','m2','m3');sh('three_matzot');put('cover')
     # 1. Kadesh
-    has('Which side','cushion');no('lean to the left','cush','r');put('cush','l');has('first cup','pour');put('wine');has('lifts his cup','kadesh');sh('kadesh');v('ok');t=K.say('Kiddush');ok('hagafen' in t and 'shehecheyanu' in t,'kiddush: '+t[:80]);has('women lean','women');v('ok');drink('cup1',1)
+    has('Which side','cushion');no('lean to the left','cush','r');put('cush','l');has('first cup','pour');put('wine');has('lifts his cup','kadesh');sh('kadesh');v('ok');t=K.say('Kiddush');ok('hagafen' in t and 'shehecheyanu' in t,'kiddush: '+t[:80]);has('women lean','women');v('ok');has('every woman should try','two customs')
+    if who=='w':v('sit');has('I drink most of the cup','sitting up');put('cup') # and for the later cups she leans, as she may
+    else:v('ok');drink('cup1',1)
     # 2 and 3. Urchatz and Karpas
     has('before we dip','urchatz');no('without a bracha','book');put('jug');h.wash()
     has('eat first','karpas');no('First comes the karpas','chaz');no('First comes the karpas','egg');put('karpas');has('piece of the potato','dip');no('maror, later on','held','c');no('four cups','held','cup');sh('karpas');drag('held',820,1060);K.say('Ha’adamah');has('sitting up','eat');put('cush');has('no need to lean','karpas lean');put('dish')
@@ -36,14 +38,14 @@ def steps(pg,E,sh,who,at=None):
     am('In every generation');has('must thank Him','hallel1');no('covered first','cup');put('cover','cup');K.say('Ga’al');has('each of the four','hagafen 2');put('cup');K.say('Hagafen');drink()
     # 6 to 8
     has('there’s a bracha','rachtzah');put('jug');h.wash();K.say('Netilat');pg.wait_for_selector('#panel [data-t]');pg.click('#panel [data-t]')
-    has('all three matzot','motzi');put('matz');pg.wait_for_selector('#panel .lines');sh('three');K.say('Hamotzi');has('bottom one back','bottom');sh('bottom');put('low');K.say('Achilat Matzah');has('from the top matzah','pieces');sh('kezayit');put('top','mid');has('eat both','eat');no('food of freedom','dish');put('cush');sh('matzah_lean');put('dish')
+    has('all three matzot','motzi');put('matz');pg.wait_for_selector('#panel .lines');sh('three');K.say('Hamotzi');has('bottom one back','bottom');sh('bottom');put('low');K.say('Achilat Matzah');has('from the top matzah','pieces');sh('kezayit');put('top','mid');has('eat both','eat');(None if who=='w' else (no('food of freedom','dish'),put('cush')));sh('matzah_eat');put('dish') # Rachel sits up, and nobody minds
     # 9 and 10. Maror and Korech
     has('Now the maror','maror');put('hr');no('for the karpas','leaf','salt');no('four cups','leaf','cup');put('leaf','c');has('covered in charoset','charoset');no('bitterness','c');sh('maror_dip');put('leaf','leaf');K.say('Achilat Maror');has('now I eat it','eat');no('slavery','cush');put('dish')
-    has('is for the korech','korech');no('underneath','leaf');put('m1');no('in the middle','m2');put('leaf','m2');has('dip the korech','dip');no('for the karpas','held','salt');put('held','c');ok('Ken asah' in K.say('Hillel'),'korech words');has('all together','korech eat');no('leaning','dish');put('cush','dish')
+    has('is for the korech','korech');no('underneath','leaf');put('m1');no('in the middle','m2');put('leaf','m2');has('dip the korech','dip');no('for the karpas','held','salt');put('held','c');ok('Ken asah' in K.say('Hillel'),'korech words');has('all together','korech eat');(None if who=='w' else no('leaning','dish'));put('cush','dish')
     # 11. the meal
     has('Egg in salt water','meal');sh('talk');v('ok');has('begin with the egg','meal2');no('starting with the egg','soup');sh('meal');drag('egg',430,1310);put('soup');has('What else','soup');put('fish','salad');has('tried everything','all');sh('meal_plate');bar()
     # 12. Tzafun
-    has('behind my cushion','tzafun');put('cush');has('isn’t here','gone');has('Who has my afikoman','who');no('somebody smaller','maya');sh('who_has_it');put('nat');has('for a present','present');no('don’t draw','pens');sh('present');put('ball' if who=='m' else 'book2');has('piece of afikoman','afikoman');no('lean for the afikoman','dish');put('cush','dish');has('chocolate','chocolate');put('nat');has('only drink water','water');v('ok')
+    has('behind my cushion','tzafun');put('cush');has('isn’t here','gone');has('Who has my afikoman','who');no('somebody smaller','maya');sh('who_has_it');put('nat');has('for a present','present');no('don’t draw','pens');sh('present');put('ball' if who=='m' else 'book2');has('piece of afikoman','afikoman');(put('dish') if who=='w' else (no('lean for the afikoman','dish'),put('cush','dish')));has('chocolate','chocolate');put('nat');has('only drink water','water');v('ok')
     # 13. Barech
     has('third cup is filled','third');put('wine');has('Rabotai, nevarech','zimun');sh('zimun');v('ok');ok('Yehi shem' in K.say('I answer'),'zimun 1');has('Birshut maranan','zimun 2');v('ok');ok('uvetuvo chayinu' in K.say('I answer'),'zimun 2');has('Ya’aleh veYavo','bentshing');put('book');ok('veYavo' in K.say('Birkat'),'yaaleh');has('Hagafen over the third','hagafen 3');put('cup');K.say('Hagafen');drink()
     # 14. Hallel

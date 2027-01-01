@@ -128,8 +128,8 @@ function sederKit(gone,T,st,{k,bg,room,shape}){const B=[56,690,856,850],K={TABLE
   /* what is on my plate, to tap */
   plateT:(name,tap)=>{const[x,y]=T.W.dish;return{k:'dish',x:x-110,y:y-140,w:220,h:140,name,art:'',tap}},
   /* leaning is done with the cushion: a tap on it, and the room tips to the left */
-  recline:(say,sub,up,thing)=>K.hand({say,sub,hide:()=>['cush',...(thing.hide||[])],things:()=>[K.cushT({tap:ui=>{st.lean=st.lean?0:1;A.cloth();ui.say(st.lean?'I lean to the left.':'I sit up.');ui.draw()}}),{...thing.t(),tap:ui=>{if(!st.lean)return K.oops(ui,up);ui.done()}}]}),
-  sip:async()=>{st.lean=0;if(!rewinding()){cap('');room('lean');A.noise(500,.25,.12,0,.7);A.noise(430,.25,.12,.35,.7);await K.pause(1700);if(gone())return}K.show({cup:0})},
+  recline:(say,sub,up,thing)=>K.hand({say,sub,hide:()=>['cush',...(thing.hide||[])],things:()=>[K.cushT({tap:ui=>{st.lean=st.lean?0:1;A.cloth();ui.say(st.lean?'I lean to the left.':'I sit up.');ui.draw()}}),{...thing.t(),tap:ui=>{if(!st.lean&&!st.sit)return K.oops(ui,up);ui.done()}}]}),/* st.sit: Rachel has chosen to sit up, and the cushion is still there if she wants it */
+  sip:async()=>{const up=st.sit&&!st.lean;st.lean=0;if(!rewinding()){cap('');room(up?'':'lean');A.noise(500,.25,.12,0,.7);A.noise(430,.25,.12,.35,.7);await K.pause(1700);if(gone())return}K.show({cup:0})},
   drink:async(c,s='')=>{await K.recline(c,s,'I sit up straight on other nights. Tonight I lean, like a free person.',{hide:['cup'],t:()=>K.cupT()});if(gone())return;await K.sip()},
   bite:async(c,s,up)=>{await K.recline(c,s,up,{hide:[],t:()=>K.plateT('What’s on my plate')});if(gone())return;K.CHEW();await K.pause(900);st.lean=0;st.on=[]},
   /* the bottle goes to my cup, and once to Eliyahu's cup as well */
@@ -144,8 +144,8 @@ function sederKit(gone,T,st,{k,bg,room,shape}){const B=[56,690,856,850],K={TABLE
   /* the washing cup */
   JUG:o=>({k:'jug',x:580,y:1136,w:130,h:132,name:'The washing cup',art:T.at('o_natla',645,1262),...o})};return K}
 /* the version of each seder's questions (where-i-stopped.js). A change in what is asked, or in its order, needs a higher number, and the page where I choose the table reads it here as well.
-   seder 7: the shorter first night. seder2 1: new */
-const SEDN={seder:7,seder2:1};
+   seder 7: the shorter first night. seder2 2: Rachel chooses whether to lean */
+const SEDN={seder:7,seder2:2};
 async function seder(again){const my=++run,gone=()=>my!==run,W=S.who==='w',T=SED;let q;
  const st={step:1,cup:1,mz:'cov',salt:1,on:[],tags:[],cush:1},BG='#7a4526',SEE={lean:'se_lean'},
   room=n=>sedSee(sedRoom(SEE[n]||n),ROOMBOX),

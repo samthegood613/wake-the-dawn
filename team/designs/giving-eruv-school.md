@@ -168,6 +168,8 @@ Mrs Levin asks for help on a Thursday. What's taught is the Rambam's eight rungs
 4. **How I speak.** An old man does open his door. What I say matters: a kind word is part of the mitzvah, and a sour face takes away from it.
 5. **The top rung.** One of the boxes comes back, with a note: this family doesn't need it any more, because someone found the father work. The highest way to give is a job, a loan or a partnership, so that a person doesn't need to ask. I know of a job at my work, and I send Mrs Levin the notice.
 
+**As built:** the numbers above are the order of the plan, and not the Rambam's. His are: 1 work, a loan or a partnership (10:7); 2 neither knows (10:8); 3 only the giver knows (10:9); 4 only the one who takes knows (10:10), which is my crate of oranges with my name on it while my back is turned; 5 into his hand before he asks (10:11); 6 after he asks (10:12), at the hatch; 7 less than is needed, with a pleasant face (10:13), at the hatch; 8 with sadness (10:14), which has its card already. The sour face is 10:4.
+
 The ladder hangs in the food bank afterwards, and I can tap a rung to see what I did there.
 
 ## Order of building

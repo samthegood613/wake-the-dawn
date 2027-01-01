@@ -805,3 +805,14 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - Who says Kaddish: "A mourner too, with one line about it".
 - More things to buy when I give less than a tenth (1 January, 17:25): "Couple more options for upgrades. If you don't give as much tzedakah, you can get a new coffee machine. Let's think about this."
 - **Savings** (1 January, 17:29): "Every month you've got a bit of a savings account … that savings is like 5%. So if you give 15%, you're not saving anything. If you give 20%, you've got to give something up. If you give 10%, you're still saving a little bit. And if you give 5 or 0%, then you're saving a lot more, and you can buy your stuff 3 times quicker." (This takes the place of giving something up at anything over a tenth.)
+
+## Ten more answers from his page · 1 January 2027, 17:32 to 17:37 SA time
+- "Baruch Hashem le'olam" at Maariv in our shul: "Yes, put it in". Bowing at hagbah: "No, as it is".
+- The onion on a cheese pizza, with the milk board and knife or the parev ones: "Milk or parev, both fine".
+- The coffee machine's milk jug: "Yes, with a bracha".
+- More things to buy: "All four". (The armchair, the barbecue, a weekend away, and a bicycle or a coat.)
+- Women leaning at the second seder: "Maya asks, and her aunt explains both. If you're Rachel you get to choose".
+- Karpas and the order of the plate at the Ashkenazi table: "Both are right".
+- Kiddush on the first night of Sukkot, with guests: "Yes, Josh makes it".
+- Wooden bricks, and counting with beads, on Shabbat: "Both are fine".
+- The words said over the eruv, with our vowels: "Yes".
