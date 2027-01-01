@@ -728,3 +728,4 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - The twins' names: "Names book but at the end there's an option to write a hebre name of your choice".
 - Sheva brachot: "Sheva Brachot we need 10 men remember? Much bigger meal, like 20 people or more".
 - The first Shabbat after the wedding: "First Shabbat they're married, Rachel says a prayer at candle lighting for children, you choose if she asks for boy or girl and then when the twins are born we put in that her prayer was answered with extra bracha".
+- When Sam plays next: "I'm going to hold back on playing until we've done all the building work that we want to do, including all the text stuff, including all the images, including recategorizing the chapters. Then what we can do is me having a couple of sort of sample playthroughs, as well as opening it up for the broader testing."
