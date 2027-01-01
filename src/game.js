@@ -17,7 +17,7 @@ const A={ctx:null,mute:LS.get('mute',false),
  page(){this.noise(2600,.16,.07,0,.7,'bandpass',4200);this.noise(1800,.1,.05,.14,.8)},
  cloth(){this.noise(3200,.3,.09,0,.5);this.noise(2200,.25,.07,.18,.5)},
  good(i=0){const s=[523,587,659,784,880,1047,1175,1319,1568,1760][i%10];this.tone(s,.7,.12);this.tone(s*1.5,.8,.06,.06)},
- no(){capNo=Date.now();this.tone(196,.28,.1,0,'triangle');this.tone(174,.36,.09,.12,'triangle')},
+ no(){wrongCap();this.tone(196,.28,.1,0,'triangle');this.tone(174,.36,.09,.12,'triangle')},
  tick(){this.tone(900,.05,.05)},buzz(){this.tone(130,.22,.09,0,'square');this.tone(130,.22,.09,.35,'square')},
  bird(){for(let i=0;i<4;i++){this.tone(2300+i*160,.12,.05,i*.16,'sine',3300);this.tone(3000,.09,.035,i*.16+.09,'sine',2400)}},
  door(){this.tone(140,.7,.06,0,'sawtooth',95);this.noise(500,.12,.25,.62)},
@@ -61,7 +61,7 @@ const STEPN={mine:'your own shopping',tef:'putting on tefillin',shop:'choosing k
 /* what a hint would point to next. Nothing in the game waits for this order except where halacha does */
 function due(){const f=F(),up=S.pose==='up';if(!f.modeh)return'modeh';if(!up)return S.cup&&!f.washed?'wash':f.washed&&!f.netilat?'netilat':'up';if(!f.wc)return'wc';if(!f.washed||!f.rinsed)return'basin';if(!f.netilat)return'netilat';if(!f.asher)return'asher';if(!f.dressed)return M()&&!f.tz?'tzitzit':'dress';if(!f.shoes)return'shoes';if(!f.boker)return'boker';if(!f.torah)return'torah';if(!f.davened)return M()?'door':'daven';if(f.siddur)return'away';if(!f.ate)return'eat';return'done'}
 /* Sam: a wrong answer's reason has a red outline, everywhere. wrongCap() marks the next caption */
-let capNo=0;const wrongCap=()=>{capNo=Date.now()};
+let capNo=0;const wrongCap=()=>{if(!rewinding())capNo=Date.now()};
 const cap=(t,s)=>{const e=$('#cap');e.classList.toggle('no',!!t&&Date.now()-capNo<900);capNo=0;e.innerHTML=t?t+(s?`<small>${s}</small>`:''):''};
 function nudge(t,s){A.tick();cap(t,s);save()}
 /* after each step: on Monday the character says what comes next; on Tuesday they wait for you */
@@ -402,7 +402,7 @@ async function journey(){const my=++run,gone=()=>my!==run;let g,c='I’ll drive 
 const put=(id,s)=>{const e=$('#shul #'+id);if(e)e.innerHTML=s},pic=(n,x,y,w,h,x2='')=>`<image href="${IMG[n]}" x="${x}" y="${y}" width="${w}" height="${h}" ${x2}/>`;
 /* one question at a time, under the picture. Resolves with the button or the place that was tapped */
 function pickOne(c,sub,b){return kept(()=>pickNow(c,sub,b))}
-function pickNow(c,sub,b){document.body.className='pan sh';cap(c,sub);$('#panel').innerHTML=b.length?`<div class="list${b.length>1&&b.every(q=>q[1].length<17)?' duo':''}">${b.map((q,i)=>`<button class="btn${q[2]?'':' alt'}" data-v="${q[0]}">${ICON[q[3]]||''}${q[1]}</button>`).join('')}</div>`:'';if(Z&&shulFit)shulFit();
+function pickNow(c,sub,b){document.body.className='pan sh';cap(c,sub);$('#panel').classList.remove('no');$('#panel').innerHTML=b.length?`<div class="list${b.length>1&&b.every(q=>q[1].length<17)?' duo':''}">${b.map((q,i)=>`<button class="btn${q[2]?'':' alt'}" data-v="${q[0]}">${ICON[q[3]]||''}${q[1]}</button>`).join('')}</div>`:'';if(Z&&shulFit)shulFit();
  return new Promise(f=>{on('[data-v]',q=>{A.tick();f(q.dataset.v)});$$('#shul .tp').forEach(e=>{e.onclick=()=>f(e.dataset.g);e.onkeydown=q=>q.key==='Enter'&&f(e.dataset.g)})})}
 const okay=(c,sub,t)=>pickOne(c,sub,[['ok',t||'Go on',1]]);
 /* keep asking until it is right, and say why each time */
