@@ -1847,3 +1847,6 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 
 **Next:** Sam's answers from his page, Chol HaMoed with Yizkor and the longer Chanukah show, and the approved pictures of people.
 
+
+**1 January 2027 · Painter to Editor · Stand for the Yom Tov Amidah**
+Queue 2a and 2d. Same room and furniture as #361 and #362. Used the seated Yom Tov colours, with spaces between some of the worshippers.
