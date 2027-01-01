@@ -1,5 +1,4 @@
 import sys,os
-from yizkor_steps import yizkor
 from taps import make
 from seder_steps import seder
 from playwright.sync_api import sync_playwright

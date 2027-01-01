@@ -18,7 +18,7 @@ JS=r'''(()=>{let last='';const done=new Set(),marks=MARKS;
   const mk=Object.entries(marks).find(([k,t])=>scn.includes(t)),unit=inS?root.viewBox.baseVal.width/root.getBoundingClientRect().width:1;
   const seen=o=>{const m=inS?o.e.getScreenCTM():0;return m&&(m.d<0||m.a<0)?-1:Math.max(0,Math.min(vw,o.r)-Math.max(0,o.l))*Math.max(0,Math.min(vh,o.b)-Math.max(0,o.b-o.h))};
   const bg=im.filter(o=>(o.w*unit>=590||RUL.includes(o.n))&&!/^(view|sv_table|fl_|shul_sn_sky)/.test(o.n)).sort((a,b)=>seen(b)-seen(a))[0];let room,K,X,Y;
-  if(mk&&inS){const m=root.getScreenCTM();room=mk[0];K=1/m.a;X=m.e;Y=m.f}else if(bg){room=bg.n;K=(META_[bg.n]||[{bath:533,bed:800,bath_n:533,bed_n:800}[bg.n]||1200])[0]/bg.w;X=bg.l;Y=bg.b-bg.h}else if(inS){const v=root.viewBox.baseVal,m=root.getScreenCTM();room='drawn';K=1/m.a;X=m.e;Y=m.f}else return;
+  if(mk&&inS){const m=root.getScreenCTM();room=mk[0];K=1/m.a;X=m.e;Y=m.f}else if(bg){room=bg.n;K=(WIDE[bg.n]?[WIDE[bg.n]]:META_[bg.n]||[{bath:533,bed:800,bath_n:533,bed_n:800}[bg.n]||1200])[0]/bg.w;X=bg.l;Y=bg.b-bg.h}else if(inS){const v=root.viewBox.baseVal,m=root.getScreenCTM();room='drawn';K=1/m.a;X=m.e;Y=m.f}else return;
   const q=im.filter(o=>o!==bg&&o.t<.02&&o.r>0&&o.l<vw&&o.b-o.h<vh).map(o=>[o.n,Math.round(((o.l+o.r)/2-X)*K),Math.round((o.b-Y)*K),Math.round(o.h*K),Math.round(o.h)]);
   /* the plain strip: how far up from the bottom of the phone the lowest thing that isn't a plain band of colour is */
   let low=0;if(inS&&vw<vh&&!document.querySelector('#panel').innerHTML){for(const e of root.querySelectorAll('image,use,path,rect,ellipse,circle,text')){const r=e.getBoundingClientRect();if(r.width<2||r.top>vh||r.right<0||r.left>vw)continue;if(!/^(image|use)$/.test(e.tagName)){if(r.width>=vw*.98&&!(e.tagName==='path'&&r.height>4&&r.width<vw*1.3))continue;const a=e.getAttribute('fill');if(a==='#0000'||a==='none'&&!e.getAttribute('stroke'))continue}if(!vis(e))continue;low=Math.max(low,Math.min(vh,r.bottom))}}
@@ -54,8 +54,9 @@ def main():
     if sys.argv[1]=='again':return measure(sys.argv[2:])
     from playwright.sync_api import Browser,BrowserContext
     S=open(os.path.join(ROOT,'src/items/sizes.js')).read();R=re.search(r'const SHULR=.*?\n(?=/\*)',S,re.S)[0]
-    M=subprocess.run(['node','-e',R+"const m={};for(const k in RULER)if(RULER[k].mark)m[k]=RULER[k].mark;console.log(JSON.stringify([m,Object.keys(RULER)]))"],capture_output=True,text=True,check=True).stdout;m,ks=json.loads(M)
-    js=JS.replace('MARKS',json.dumps(m),1).replace('RUL.includes',json.dumps([k for k in ks if k not in m])+'.includes')
+    M=subprocess.run(['node','-e',R+"const m={};for(const k in RULER)if(RULER[k].mark)m[k]=RULER[k].mark;const w={};for(const k in RULER)if(RULER[k].w)w[k]=RULER[k].w;console.log(JSON.stringify([m,Object.keys(RULER),w]))"],capture_output=True,text=True,check=True).stdout;m,ks,wide=json.loads(M)
+    # a room drawn at another width than its picture says it: w in RULER
+    js=JS.replace('MARKS',json.dumps(m),1).replace('WIDE',json.dumps(wide)).replace('RUL.includes',json.dumps([k for k in ks if k not in m])+'.includes')
     def hook(pg):pg.expose_function('sizeIt',got);pg.add_init_script(js);return pg
     for C in(Browser,BrowserContext):
         def new(self,*a,_o=C.new_page,**k):

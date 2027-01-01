@@ -42,8 +42,8 @@ def run(b,who,W,H):
     pg.evaluate("w=>localStorage.setItem('dawn_story_'+w,'[\"shab\",\"shday\",\"purim\",\"prep\",\"cham\"]')",who);pg.reload();pg.click('[data-go]');ok('seder' in pg.inner_text('[data-nx1]'),'after the search for chametz');sh('seder')
     pg.click('[data-nx1]');pg.wait_for_selector('.page');ok('seder' not in pg.evaluate(f"localStorage.getItem('dawn_story_{who}')"),'lived before the end');menu();pg.wait_for_selector('[data-go]');ok('seder' in pg.inner_text('[data-go]'),'the seder is still next')
     # Ezra's table, then the Ashkenazi one, and then the Omer
-    for L,n,t in((',"seder"','seder2','second seder'),(',"seder","seder2"','omer','Omer')):
-        pg.evaluate("([w,l])=>localStorage.setItem('dawn_story_'+w,'[\"shab\",\"shday\",\"purim\",\"prep\",\"cham\"'+l+']')",[who,L]);pg.reload();pg.click('[data-go]');ok(t in pg.inner_text('[data-nx1]'),f'{n} is not next: '+pg.inner_text('[data-nx1]'));sh(n)
+    for L,nk,t in((',"seder"','seder2','second seder'),(',"seder","seder2"','omer','Omer')):
+        pg.evaluate("([w,l])=>localStorage.setItem('dawn_story_'+w,'[\"shab\",\"shday\",\"purim\",\"prep\",\"cham\"'+l+']')",[who,L]);pg.reload();pg.click('[data-go]');ok(t in pg.inner_text('[data-nx1]'),f'{nk} is not next: '+pg.inner_text('[data-nx1]'));sh(nk)
     pg.evaluate("w=>{localStorage.setItem('dawn_story_'+w,'[\"shab\",\"shday\",\"purim\",\"prep\",\"cham\",\"seder\",\"seder2\",\"omer\"]');localStorage.setItem('dawn_learnt_'+w,'[\"shav\"]')}",who);pg.reload();pg.click('[data-go]');ok('Shavuot' in pg.inner_text('[data-nx1]'),'after the seder');pg.click('[data-nx1]')
     v=lambda k:(pg.wait_for_selector(f'[data-v={k}]'),pg.wait_for_timeout(250),pg.click(f'[data-v={k}]'));nx=lambda:(pg.wait_for_selector('#panel [data-n]'),pg.wait_for_timeout(250),pg.click('#panel [data-n]'))
     # through the book, and then out of the shul's door and home to bed
