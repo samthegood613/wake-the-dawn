@@ -2,7 +2,7 @@ import sys,os,json
 from playwright.sync_api import sync_playwright
 # plays the two doors: python3 tests/play_doors.py m,390,780 w,320,568
 # The story must be exactly where it was after any practice, for both people. Prints ERRORS [] if all is well
-DAY='suit wed mar honey mon tue food hen stir mez dvar tea gossip supper fund davened shiur kinds kel shop mine work lunch'.split()
+DAY='suit wed mar honey mon tue food hen stir mez dvar tea gossip careful supper fund davened shiur kinds kel shop mine work lunch'.split()
 def run(b,who,W,H):
     pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(15000);E=[];pg.on('pageerror',lambda e:E.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0]
     oth='mw'[who=='m'];url='file://'+os.path.abspath('index.html')
