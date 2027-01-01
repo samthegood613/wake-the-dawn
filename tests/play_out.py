@@ -1,4 +1,5 @@
 import sys,os
+from kaddish_steps import kaddish
 from playwright.sync_api import sync_playwright
 from tef import put_on,take_off
 # plays what Sam's testers asked for: the phone, all the breakfast foods, Noa's door, the car, the yad, and looking round the shul.
@@ -95,12 +96,13 @@ def run(b,who,w,h):
                 if pg.query_selector('#panel [data-x]') or pg.query_selector('#panel [data-ds]'):break
                 pg.click(f'#panel [data-v={k}]');pg.wait_for_timeout(1000)
             q=pg.query_selector('#panel [data-x]')
-            if q:q.click();pg.wait_for_timeout(200)
+            if q:q.click();pg.wait_for_timeout(300)
+            if pg.query_selector('#panel .kdh'):kaddish(pg,er)
     daven()
     pg.click('#panel [data-ds]');pg.wait_for_timeout(500);sh('rabbi');pg.click('#panel [data-ls]');pg.wait_for_timeout(500);sh('drasha');ok('Rambam' in pan(),'no drasha')
     # after the drasha I look round: the ark, behind its curtain, the bookcase, one book, and I leave
     pg.click('#panel [data-lk]');pg.wait_for_selector('#shul [data-g=ark]',timeout=20000);sh('round');big('round');ok(cap().strip()=='Davening has finished.','round: '+cap())
-    g('ark');pg.wait_for_timeout(700);big('curtain');sh('r_curtain');g('in');pg.wait_for_timeout(300);ok('Torah scrolls' in cap(),'inside: '+cap());sh('r_ark');v('b');pg.wait_for_timeout(250);ok('ark' not in dots() and len(dots())==3,'ark dot: '+str(dots()))
+    g('ark');pg.wait_for_timeout(700);big('curtain');sh('r_curtain');g('in');pg.wait_for_timeout(300);ok('Torah scrolls' in cap(),'inside: '+cap());sh('r_ark');v('b');pg.wait_for_timeout(250);ok('ark' not in dots() and len(dots())==4,'ark dot: '+str(dots()))
     v('case');g('sh0');pg.wait_for_selector('.page.opening');pg.wait_for_timeout(400);sh('r_book');pg.click('#panel [data-n]');pg.wait_for_timeout(300);g('sh0');pg.wait_for_timeout(300);v('b');pg.wait_for_timeout(250);sh('r_back')
     v('home');pg.wait_for_function("()=>document.querySelector('#cap').innerText.trim()",timeout=40000);sh('r_home');ok('home from shul' in cap(),'home after looking: '+cap())
     # another morning: I daven, glance round and leave at once. Nothing is said about it. Daniel goes by bicycle

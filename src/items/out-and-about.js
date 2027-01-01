@@ -40,13 +40,15 @@ async function visit(g0,after){const my=g0?0:++run,gone=g0||(()=>my!==run),k='sh
   P={ark:['The ark','The Torah scrolls are kept in here, behind the curtain. We face the ark when we daven.',[512,850,480],[410,800,204,200]],
    lamp:['The light above the ark','This is the ner tamid, the light that always burns.',[512,700,330],[437,650,150,150]],
    mec:['The mechitza',m?'The women sit on the other side of it, and the men sit here.':'The men sit on the other side of it, and the women sit here.',[m?480:544,1130,760],[m?400:454,1010,170,440]],
-   seat:['The seats',`I sit in the back row, on the ${m?'men':'women'}’s side.`,[m?800:224,1230,620],[m?640:24,1020,360,300]]};
+   seat:['The seats',`I sit in the back row, on the ${m?'men':'women'}’s side.`,[m?800:224,1230,620],[m?640:24,1020,360,300]],
+   loose:['','',[],[m?688:206,1190,130,96]]};
  let c=g0?'Nobody is davening now.':'Davening has finished.',s='';
  const said=await lostNotice(gone);if(gone())return;if(said){c=said;s=''}
- for(;;){view(k,512,Object.entries(P).map(([id,q])=>TP(id,...q[3],q[0])).join(''));if(!m)$('#shul svg image').setAttribute('transform','translate(1024 0) scale(-1 1)');roam();
+ for(;;){view(k,512,Object.entries(P).map(([id,q])=>TP(id,...q[3],q[0]||'A siddur on the floor')).join(''));if(!m)$('#shul svg image').setAttribute('transform','translate(1024 0) scale(-1 1)');if(!seen.has('loose'))$('#shul .tp').insertAdjacentHTML('beforebegin',thingAt('shul3','o_siddur',m?748:276,1262));roam();
   $$('#shul .tp').forEach(e=>{const d=e.querySelector('circle');if(seen.has(e.dataset.g))d.remove();else{d.setAttribute('r',14);d.setAttribute('stroke-width',12)}});
   const g=await pickOne(c,s,[['case','The bookcase behind me'],...(g0&&jud().sid?[['sid','The siddur I gave']]:[]),['home','Leave']]);if(gone())return;c='';s='';if(g==='home')break;
   if(g==='sid'){await mySiddur(gone);if(gone())return;continue}if(g==='case'){await shulBooks(gone);if(gone())return;continue}
+  if(g==='loose'){seen.add(g);await looseBooks(gone);if(gone())return;continue}
   const q=P[g];seen.add(g);$$('#shul .tp').forEach(e=>e.remove());lookAt(...q[2]);A.good(1);
   /* the ark is closed now. Tapping the curtain shows what is kept behind it; I don't open it myself */
   if(g==='ark')$('#shul svg').insertAdjacentHTML('beforeend',TP('in',448,872,128,150,'The curtain'));
