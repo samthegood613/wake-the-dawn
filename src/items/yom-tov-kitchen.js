@@ -375,7 +375,7 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
    things:()=>Object.keys(IT).filter(k=>!put.has(k)).map(k=>k==='cover'?dr(k,IT[k][0],IT[k][1],IT[k][2],110,50,`<path d="M-54 -6q-4 -32 18 -36h72q22 4 18 36q-54 12 -108 0z" fill="#fdf8ee" ${L}/><path d="M-44 -14q44 10 88 0" stroke="#4f7ba6" stroke-width="5" fill="none"/><path d="M-50 -2v10M-34 2v10M-16 4v10M0 4v10M16 4v10M34 2v10M50 -2v10" stroke="#3a2417" stroke-width="3"/>`):pt(k,IT[k][3],IT[k][0],...IT[k].slice(1,3),IT[k][4])),places:()=>({tab:[170,900,560,290,'My table']}),
    drop:(k,to,ui)=>{if(k==='cover'&&!put.has('bread')){ui.say('The challot first, and then their cover.');return false}put.add(k);A.cloth();ui.say('');if(put.size===4){ui.busy=1;ui.draw();ui.wait(900).then(()=>ui.done())}return true}},{box:[80,720,740,670]});if(gone())return}
  await sheh();if(gone())return;
- if(await supper({bread:'challot',food:['chick','salad'],day:['yt'],yt:'shavuot'}))return;
+ if(await supper({over:kidBack(1)(),bread:'challot',food:['chick','salad'],day:['yt'],yt:'shavuot'}))return;
 
  /* ================= 6. Friday: cooking for Shabbat (08-01), or the Rabbi's eruv (08-04) ================= */
  await next(600);if(gone())return;
