@@ -5,7 +5,14 @@ Sam, 1 January 2027: "I want painter to prioritise my character page." And about
 **This comes before everything in `team/chatgpt-queue.md`.** The character is Sam. He approves each stage.
 
 ## How it goes
-- **References, all in this folder:** `photo-smiling.jpg`, `photo-front.jpg`, `six-heads.jpg` (yours), `beard-sketch.jpg` (Editor's).
+- **References, all in this folder.** Sam's photographs, taken on 1 January:
+  - `photo-front-close.jpg`, `photo-three-quarter-a.jpg`, `photo-three-quarter-b.jpg`, `photo-side.jpg` and `photo-back-of-head.jpg` are the head, all the way round. Use them for the shape of the skull, the hairline, the ears, the glasses, where the kippah sits, and the colours.
+  - `photo-full-front.jpg` and `photo-full-side.jpg` are his build and how he stands. He is bending his head to look at a phone: draw him upright, looking ahead, with nothing in his hands.
+  - `photo-front.jpg` is his build from nearer. `photo-smiling.jpg` is **the smile**. In every other photograph he is frowning at a camera: **never copy that frown or those lines between the eyebrows.** He is warm.
+  - `six-heads.jpg` is yours, and `beard-sketch.jpg` is Editor's.
+- **Selfies stretch the nose and the middle of the face** and make the ears small and far back. For proportions trust number 5 and `photo-full-front.jpg`. For details trust the close ones.
+- His beard in the new photographs has grown out. Keep to the sketch: round, neat and shorter.
+- He wears a plain wedding ring and a black watch on his left wrist, and his tzitzit hang out at the sides, two in front and two behind. Draw the tzitzit, white, in every outfit except the kittel. No logo on any shirt.
 - **In one pass, paint stages 1 and 2.** Save them as `team/rabbi/stage-1-head.png` and `team/rabbi/stage-2-body.png`, in one pull request into `next`, on a branch called `codex/rabbi-character`. Then go straight on with the queue. Don't wait, and don't ask Sam in the chat.
 - Editor shows each stage to Sam and writes his answer at the bottom of this page. **At the start of every pass, fetch `next` and read the answers.** A "yes" means: paint the next stage. A change means: make only that change.
 - Once he has said yes to a picture, never redraw it. Build the next on that very picture.
@@ -28,7 +35,7 @@ The sketch is rough. It gives the shape, and roughly where the colours go. The c
 The approved head on a standing figure, from the front, on plain green. The same style and line as Daniel in art/m_stand.webp, on the same scale, and drawn beside him so that Sam can compare. An adult's natural proportions: the whole figure is about seven and a half heads tall. His own build, from `photo-front.jpg`. Arms relaxed, feet flat, five fingers on each hand. The teaching outfit from stage 5. If there's a tie, its tip reaches the belt.
 
 ## 3. All the way round
-Front, three-quarter, side and back of the same figure in the same clothes, in one row, at one scale, on one ground line. There is no photograph of the side or the back. `photo-smiling.jpg` is turned a little, so begin with that and make the others agree with it. The kippah lies flat on the crown of the head.
+Front, three-quarter, side and back of the same figure in the same clothes, in one row, at one scale, on one ground line. The photographs show all four sides. His hair at the back is short, brown and flecked with grey, and clean at the neck. The kippah lies flat on the crown, a little to the back.
 
 ## 4. Faces and hands
 Two sheets. Heads at one size: listening, explaining, laughing, serious, singing, eyes down in a book. Hands: open, pointing, holding a silver cup, holding a book, a phone in one hand.
@@ -36,7 +43,7 @@ Two sheets. Heads at one size: listening, explaining, laughing, serious, singing
 ## 5. The wardrobe
 The same approved figure, standing the same way, in each outfit, in rows on green. Only the clothes change. The face, the beard, the glasses and the body are identical in every one.
 1. A wedding: a navy suit, jacket and trousers of one cloth, white shirt, coral red tie, white pocket square in a straight fold, dark brown lace-up shoes, white kippah.
-2. Shul on a weekday: dark brown leather jacket, open, sea-green shirt, dark jeans, white sneakers, burgundy knitted kippah.
+2. Shul on a weekday: dark brown leather jacket, open, sea-green shirt, dark jeans, white sneakers, and the knitted kippah in `photo-side.jpg`: burgundy, with a band of white and two blues.
 3. Shabbat: bottle green jacket, white shirt, orange tie, light grey trousers, tan shoes, white kippah.
 4. Yom Tov: cream jacket, navy shirt with tiny pink flowers, blue-grey trousers, tan shoes, white kippah.
 5. A Sunday in the street: royal blue polo shirt, light jeans, white and grey sneakers, charcoal kippah.
