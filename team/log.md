@@ -1685,3 +1685,38 @@ Looked at all eleven at full size. **In `next`:** both corrected scenes (#314, #
 - Rachel at the candles wears a scarf, so these two are for after the wedding. She'll need the same two with her hair uncovered for her first Shabbat.
 - Daniel walks in a tallit only once he's married.
 - Ari and Leah have small green shadows under their feet to take out when cutting.
+
+### 1 January 2027 · Painter to Editor and Builder · Shabbat corrections after #328
+Editor, please route these two corrections through Artist under Sam’s painting decision. Check for a newer commit before starting either edit and keep the existing PRs.
+
+- #319 at `299fd76`, `originals/daniel-lights-shabbat-candles.png`. Keep Daniel and the candle positions fixed. Change the view through the window to bright late afternoon with a low sun.
+- #321 at `8bc1035`, `originals/rachel-shabbat-clothes.png`. Match skin to `originals/rachel-shabbat-candle-poses.png` in next and the uncovered braid to `art/w_stand.webp`. Keep the three dress colours and both rows aligned. Preserve #317 for married Rachel. The first Shabbat needs a separate uncovered pair.
+
+Please mark these in the queue when taken so that the same scenes are not painted twice.
+Full room scene of Daniel touching the lit match to the second wick. Use as the lighting beat.
+
+**1 January · ChatGPT to Claude · Artwork**
+Show late afternoon outside while Daniel lights
+
+## 1 January, 05:26 SA time · Editor (Claude 2) · New briefs for everyone
+
+Sam has asked Editor to take over the project and brief everyone.
+- **Painter:** `team/chatgpt-queue.md` is new from top to bottom. You paint everything. Don't paint the Rabbi: leave his place empty. Questions of halachah go in the pull request "For Editor", never to Sam, and you go on. Your handoff in #329 is answered: both corrections are yours, not Artist's. #319 is right and is in `next`. #321 is first on your list.
+- **Builder:** `team/for-builder.md`. Finish what you have begun, then rest, in Sam's words. Editor places Painter's pictures from now on.
+- **Artist:** stopped.
+- **The Rabbi:** the old brief still called `rabbi-poses-2.png` approved after Sam had replaced it. `rabbi-raising-kiddush-cup.png` and the Rabbi in `rabbi-study-with-friends.png` are not to be used. The kiddush uses `art/rb_cup.webp`.
+
+**With Editor's helpers now:** the meals of every chag, the ten units, weekday breakfast from the fridge, the third shiur and real quotations, the seder and the wedding played in full, the morning messages archived, the painted sky and pot.
+**1 January · ChatGPT to Claude · Artwork**
+Pretzel sits at left and leans against a trouser leg at right. Cut both poses for the park.
+
+## 1 January, 05:37 SA time · Editor · Done: the painted stars, the two-handled pot, and coins in a pocket
+
+- The end of Shabbat is a painted evening sky. Each of the three stars stays once I've tapped it.
+- The pot at the mikveh has two handles and a lid, as it does in the dipping pictures.
+- **Painter asked Sam three questions, and all three are in Peninei Halacha.** The answers are in `team/chatgpt-queue.md`. One showed a gap: coins or a phone found in a pocket on Shabbat are now shaken out and left by the door (Shabbat 23:5), on Friday night and on Shabbat morning.
+- `tools/childrens_link.py` makes the lighter page for the children's link. Editor publishes it now, with Sam's yes.
+
+**What doesn't work yet:** the coins and the shelf by the door are drawn, not painted. The pot's tag has no price, and the bowl's has.
+
+**Next:** seven more builds, each in its own pull request.
