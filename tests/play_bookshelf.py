@@ -9,10 +9,28 @@ def run(p,who,W,H):
     def begin(day,x=1740,more=''):
         pg.evaluate("s=>localStorage.setItem('dawn_save5',s)",pg.evaluate("([w,d,x])=>JSON.stringify({who:w,day:d,cup:false,f:{modeh:1,washed:1,netilat:1,wc:1,rinsed:1,asher:1,kippah:1,corners:1,tz:1,dressed:1,shoes:1,boker:1,torah:1,davened:1,made:1,chat:{friend:1}%s},x,pose:'up',log:{},help:[],got:[],L:1,t:480})"%more,[who,day,x]));pg.reload();pg.wait_for_timeout(800);pg.click('#who [data-go]');pg.wait_for_timeout(500)
     tap=lambda h:pg.locator(f'.hs[data-h={h}]').dispatch_event('click')
+    # what I do with my hands on the last page: a tap, a wrong tap with its reason (!), or dragged to a place (>x,y in the picture, 600 by 320)
+    DO={'mez':['scroll','scroll>430,250','case=left!right as I walk in','case=low!Higher','case=top','slant'],'kel':['mug!China','bowl!label','label','bowl>300,255','pot'],'order':['yoghurt!comes first','rusk>300,255','apple','banana','yoghurt'],
+        'rav':['w0>400,190','w1','w2'],'say':['towel!walk away','m0>450,210','m0','m0','m0','m0'],'bless':['bent!bread comes','bread','bread','bent'],'road':['b5!older','b0','b1','b2','b3','b4','b5'],'thanks':['phone!wait','clock','card']}
+    def hands(name):
+        for a in DO[{'sacks':'thanks','mb':'order'}.get(name,name)]:
+            a,_,why=a.partition('!');a,_,to=a.partition('>');a,_,at=a.partition('=');q=f'#panel [data-t1={a}]';r=pg.locator(q).bounding_box()
+            if min(r['width'],r['height'])<30:E.append(f'{name}: {a} too small {r}')
+            x,y=r['x']+r['width']/2,r['y']+r['height']/2
+            if to:
+                X,Y=map(int,to.split(','));t=pg.evaluate("([x,y])=>{const m=document.querySelector('#panel .bdh svg').getScreenCTM();return[m.a*x+m.e,m.d*y+m.f]}",[X,Y]);pg.mouse.move(x,y);pg.mouse.down();pg.mouse.move(x+14,y+4);pg.mouse.move(*t,steps=5);pg.mouse.up()
+            else:pg.mouse.click(x,y)
+            if at:pg.wait_for_timeout(80);r=pg.locator(f'#panel [data-p1={at}]').bounding_box();pg.mouse.click(r['x']+r['width']/2,r['y']+r['height']/2)
+            pg.wait_for_timeout(120);w=pg.inner_text('#panel .bdw')
+            if why and (why not in w or not pg.query_selector('#panel .bdw.no')):E.append(f'{name}: no reason for {a}: {w}')
+            if not why and pg.query_selector('#panel .bdw.no'):E.append(f'{name}: {a} was refused: {w}')
+        if pg.query_selector('#panel [data-t1]'):E.append(name+' is not finished')
     def book(name):
         pg.wait_for_selector('#panel .page');i=0
         while pg.query_selector('#panel .page'):
-            i+=1;sh(f'{name}{i}');pg.click('#panel [data-n]');pg.wait_for_timeout(200)
+            i+=1;sh(f'{name}{i}')
+            if pg.query_selector('#panel .bdh'):hands(name);sh(f'{name}_done')
+            pg.click('#panel [data-n]');pg.wait_for_timeout(200)
     got=lambda:pg.evaluate("w=>JSON.parse(localStorage.getItem('dawn_learnt_'+w)||'[]')",who)
     pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();begin(2)
     # wanting to have two foods sends the character to the shelf, and back again
