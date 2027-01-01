@@ -12,3 +12,5 @@ The whole chapter as it was: `git show ce25d37:src/items/married-morning.js`.
 - **Daniel comes home:** "Daniel comes home with his tallit bag." "I wore a tallit for the first time," he says.
 - **The morning after's own tefillin:** the arm, head and hand that this chapter had for itself. Now it opens the scene that is used on every morning, in `tefillin.js`. As it was: `git show 29a137f:src/items/married-morning.js`.
 - **Wrapping:** "The four corners go over my left shoulder." "I stand like this for a moment."
+
+- CUT, 1 January 2027: The Rabbi straightens the tallit on my shoulders. (He isn't in the picture.)
