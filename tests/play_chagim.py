@@ -2,7 +2,7 @@ import sys,os
 from yizkor_steps import yizkor
 from taps import make
 from playwright.sync_api import sync_playwright
-# plays the chagim: how Chanukah opens (the lighting itself is in play_chanukah.py), Purim, the night before Pesach and the seder.
+# plays the chagim: how Chanukah opens (the lighting itself is in play_chanukah.py), the night before Pesach and the seder. Purim is in play_purim.py.
 # python3 tests/play_chagim.py m,390,780 w,360,640
 def run(b,who,w,h):# the puppet show has its own test, play_television.py
     t=f'c_{who}{w}';er=[];n=[0]
@@ -43,40 +43,8 @@ def run(b,who,w,h):# the puppet show has its own test, play_television.py
         if pg.query_selector('[data-yr]'):pg.click('[data-yr]')
         fits();pg.click(f'[data-y={k}]')
     again('chan');pg.wait_for_selector('.nights');ok(not pg.query_selector('.page'),'learns twice');ok('alt' not in pg.get_attribute('.nights [data-n="2"]','class'),'next night not offered');pg.click('#menu');pg.wait_for_timeout(500)
-    # ---- Purim
-    again('purim');learn()
-    # the night before the Fast of Esther: one of us sets the alarm (too late first), the other sleeps until the usual time
-    pg.wait_for_selector('#panel [data-v=ok]',timeout=20000);ok('Fast of Esther' in cap(),'the night before: '+cap());sh('fast_night');v('ok');pg.wait_for_selector('#panel [data-v=yes]');ok('05:37' in cap() and '06:00' in pan(),'the fast: '+cap()+pan());sh('fast_decide')
-    if who=='m':
-        v('yes');pg.wait_for_selector('#panel [data-set]');set1=lambda:(pg.click('#panel [data-set]'),pg.wait_for_timeout(200));earlier=lambda:(pg.click('#panel [data-al="-15"]'),pg.wait_for_timeout(200))
-        set1();ok('too late' in pan(),'06:00 accepted: '+pan());sh('fast_toolate');earlier();set1();ok('too late' in pan(),'05:45 accepted: '+pan());earlier();sh('fast_earlier');set1()
-        pg.wait_for_selector('#panel [data-v=put]');ok('05:30' in cap() and '7 minutes' in cap(),'time to eat: '+cap());sh('fast_tray')
-        for k in('glass','rusk'):pg.focus(f'#shul [data-thing={k}]');pg.keyboard.press('Enter');pg.wait_for_timeout(200)
-        v('ok');v('both');sh('fast_ate');v('ok')
-    else:
-        v('no');v('ok');pg.wait_for_selector('#panel [data-v=ok]');ok('06:00' in cap() and '05:37' in cap(),'slept: '+cap());sh('fast_slept');v('ok')
-    # getting ready at home: one of us does all of it, the other goes straight to shul
-    pg.wait_for_selector('[data-v=go]');sh('purim_home');full=who=='m'
-    if full:
-        v('snack');v('now');pg.wait_for_timeout(200);ok('dark' in cap(),'eats on the fast: '+cap());v('bag');v('crown');pg.wait_for_timeout(200);sh('crown');v('book');sh('my_megillah');v('mine');v('noise');v('pasta');v('tv');v('no');sh('ready')
-        ok(pg.locator('#panel [data-v]').count()==1,'something is offered twice')
-    v('go');v('ok');v('ok');sh('beside_me');ok(('without a book' in cap()) if full else cap().strip()=='','the book: '+cap());v('ok');sh('megillah');ok('Lavery' in pan() and not pg.query_selector('[data-sl]'),'the reader: '+pan())
-    def read(ls,early=False):
-        for k,hs in enumerate(ls):
-            pg.wait_for_selector('#panel .grg',state='visible');
-            if early and k==0:pg.wait_for_timeout(300);pg.click('#panel .grg',force=True);pg.wait_for_timeout(150);ok('Not yet' in cap(),'early: '+cap())
-            for j in range(hs):
-                pg.wait_for_selector('#panel .grg.now',timeout=15000)
-                if j==0 and k==1 and early:pg.wait_for_timeout(2800);ok('Haman’s name' in cap(),'no nudge: '+cap());sh('haman')
-                pg.click('#panel .grg',force=True)
-                if j==0 and k==1:pg.wait_for_timeout(200);pg.screenshot(path=f'{t}_shake.png')
-            pg.click('#panel [data-n]',timeout=15000)
-    read([0,2,1,1,0],True);v('y');pg.wait_for_timeout(200);ok('again by day' in cap(),'once: '+cap());v('n')
+    # Purim has its own test, play_purim.py
     K=make(pg,E,sh)
-    if full:pg.wait_for_function("()=>document.querySelector('#cap').innerText.includes('fast is over')");K.snack([('rusk','Mezonot'),('apple','etz')],['Michyah','Nefashot'],'steps')
-    read([1,0]);sh('what_next');v('meal');pg.wait_for_timeout(200);ok('this afternoon' in cap(),'meal first: '+cap())
-    v('food');pg.wait_for_selector('.prc');z=lambda k:pg.click(f'.prc [data-k={k}]');go=lambda:(pg.click('#panel [data-go]'),pg.wait_for_timeout(200));z('ham');go();ok('two kinds' in cap(),'one food: '+cap());z('spud');go();ok('cook' in cap(),'raw: '+cap());z('spud');z('scarf');go();ok('food' in cap(),'scarf: '+cap());z('scarf');z('apple');sh('parcel');go()
-    sh('noa');v('ok');sh('noa_glad');v('ok');v('poor');v('one');pg.wait_for_timeout(200);ok('two people' in cap(),'one gift: '+cap());v('wk');v('two');sh('gifts');v('ok');pg.wait_for_timeout(1500);v('ok');K.tap('chal');pg.wait_for_timeout(300);ok('wash my hands' in cap(),'bread before washing: '+cap());K.tap('cup','table');K.wash('purim_wash');K.tap('chal','purim_challah');K.say('Hamotzi');T=lambda k:(pg.wait_for_selector(f'#shul .tp[data-g="{k}"]',state='attached'),pg.wait_for_timeout(200),pg.locator(f'#shul .tp[data-g="{k}"]').dispatch_event('click'));T('wine');D='wine' if who=='m' else 'juice';pg.wait_for_selector('#shul .tp[data-g=juice]',state='attached');sh('wine_or_juice');T(D);pg.wait_for_selector('#panel [data-v]');ok('its own bracha' in cap() and not pg.evaluate("document.querySelector('#cap').classList.contains('no')"),'why Hagafen: '+cap());sh('poured');v('ok');K.say('Hagafen');T('glass');T('glass');pg.wait_for_selector('.plt');sh('empty_plate');T('chick');T('ham');T('beet');pg.wait_for_timeout(300);ok('beetroot' in pg.get_attribute('.plt','aria-label'),'my plate');T('carrot');pg.wait_for_timeout(300);sh('plate');v('x');v('h');pg.wait_for_timeout(200);ok('our Hallel' in cap(),'hallel: '+cap());v('a');x=K.say('Birkat','purim_bentsh');ok('Al Hanissim' in x and 'Mordechai' in x and 'Yerushalayim' in x,'bentshing: '+x);pg.wait_for_selector('#panel [data-b]');ok('hamantaschen and an apple' in pan() and 'chicken, beetroot and carrots' in pan(),'end: '+pan());ok(('a little wine' if who=='m' else 'a little grape juice') in pan(),'what I drank: '+pan());sh('purim_end');pg.click('#panel [data-b]');pg.wait_for_timeout(400)
     # ---- the night before Pesach
     again('cham');learn();v('no');sh('sell');v('h');pg.wait_for_timeout(200);ok('own' in cap(),'hide: '+cap());v('p' if who=='w' else 's');pg.wait_for_selector('[data-v=ok]');sh('whisky');v('ok');pg.wait_for_selector('[data-v=candle]');sh('with');v('candle' if who=='w' else 'torch');v('l');v('b');say('biur')
     IT={'kit':[(672,462),(352,662),(946,284),(1075,478)],'living':[(150,500),(566,684),(885,470)],'bed':[(252,524),(738,372)]}

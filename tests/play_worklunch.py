@@ -22,13 +22,17 @@ def run(p,who,W,H):
     begin(2);messages()
     if pg.query_selector('.ln[data-c=lunch]'):E.append('lunch offered before the meeting')
     begin(2,{'work':1});messages();sh('list');pg.click('.ln[data-c=lunch]');sh('invite');pg.click('#panel [data-r="0"]');pg.wait_for_selector('#panel [data-ms2=lunch]');sh('reply');pg.click('#panel [data-ms2=lunch]')
-    def pick(k):
-        pg.wait_for_selector(f'#panel [data-lu={k}]',timeout=30000);pg.wait_for_timeout(300);pg.click(f'#panel [data-lu={k}]');pg.wait_for_timeout(300)
+    K=make(pg,E,sh);say=lambda:pg.inner_text('#cap')
+    def drag(k,to,at):
+        # carried with the finger. at: where the place is in the picture
+        pg.wait_for_selector(f'#shul .hnd[data-g="{k}"]');pg.wait_for_timeout(300);r=pg.evaluate("([k,x,y])=>{const b=document.querySelector(`#shul .hnd[data-g='${k}']>rect:last-of-type`).getBoundingClientRect(),p=new DOMPoint(x,y).matrixTransform(document.querySelector('#shul svg').getScreenCTM());return[b.left+b.width/2,b.top+b.height/2,p.x,p.y]}",[k,*at])
+        pg.mouse.move(r[0],r[1]);pg.mouse.down();pg.mouse.move((r[0]+r[2])/2,(r[1]+r[3])/2,steps=5);pg.mouse.move(r[2],r[3],steps=5);pg.mouse.up();pg.wait_for_timeout(350)
+    def pick(k):K.tap(k)
     def yes(k,t):
-        pg.wait_for_selector('#panel [data-yes]');sh(k);x=pg.inner_text('#panel')
-        for w in [t]:
-            if w not in x:E.append(f'{k}: {x}')
-        pg.click('#panel [data-yes]')
+        sh(k);x=say()
+        if t not in x:E.append(f'{k}: {x}')
+        pg.click('#panel [data-hb]')
+    TRAY=(450,855)
     def chat(k):
         pg.wait_for_selector('#panel [data-r="0"]');sh(k+'_write');pg.click('#panel [data-r="0"]');pg.wait_for_selector('#panel [data-r=x]');pg.wait_for_timeout(1700);sh(k+'_answer');x=pg.inner_text('#panel .ms1');pg.click('#panel [data-r=x]');return x
     V=lambda k:(pg.wait_for_selector(f'#panel [data-v={k}]',timeout=60000),pg.wait_for_timeout(250),pg.click(f'#panel [data-v={k}]'),pg.wait_for_timeout(300))
@@ -38,7 +42,7 @@ def run(p,who,W,H):
     def said(t):
         pg.wait_for_function("t=>document.querySelector('#cap').innerText.includes(t)",arg=t,timeout=60000);pg.wait_for_timeout(300)
     def road():
-        pg.wait_for_selector('#shul .tp[aria-label="Work"]',state='attached',timeout=30000);pg.wait_for_timeout(600);pg.locator('#shul .tp[aria-label="Work"]').dispatch_event('click');pg.wait_for_selector('#panel [data-v=ok]',timeout=60000)
+        pg.wait_for_selector('#shul .tp[aria-label="Work"]',state='attached',timeout=30000);pg.wait_for_timeout(600);pg.locator('#shul .tp[aria-label="Work"]').dispatch_event('click');pg.wait_for_selector('#shul .hnd[data-g=fish]',state='attached',timeout=60000)
     def saved(how,log):
         d=pg.evaluate("JSON.parse(localStorage.dawn_p_save5||localStorage.dawn_save5)")
         if not d['f'].get('lunch') or d['f'].get('lunchHow')!=how:E.append(f"not saved {d['f'].get('lunch')} {d['f'].get('lunchHow')}")
@@ -49,33 +53,33 @@ def run(p,who,W,H):
         pg.wait_for_selector('.hs[data-h=door]',state='attached');pg.wait_for_timeout(1200);pg.locator('.hs[data-h=door]').dispatch_event('click');pg.wait_for_selector('#panel [data-a]');pg.wait_for_timeout(300);pg.click('#panel [data-a]');pg.wait_for_selector('#panel [data-g=note]');x=pg.inner_text('#panel')
         if t not in x:E.append(f'{k} review: {x}')
         pg.locator('#panel p',has_text=t).scroll_into_view_if_needed();sh(k+'_review')
-    # 1: close it, then ask the Rabbi, then the sealed meal, with a wrong fish and salad first
-    pick_sel='#panel [data-lu=meal]';pg.wait_for_selector(pick_sel);sh('choose');pg.click('#panel [data-cl]');pg.wait_for_timeout(300)
-    if pg.evaluate("JSON.parse(localStorage.dawn_save5).f.lunch"):E.append('closing counted as lunch')
-    messages();pg.click('.ln[data-c=lunch]');pg.click('#panel [data-ms2=lunch]');pick('ask')
+    # 1: put it off, then look at each of the three and change my mind, ask the Rabbi, then the sealed meal, with a wrong fish and salad first
+    pg.wait_for_selector('#shul .hnd[data-g=meal]',state='attached');sh('choose');pg.click('#panel [data-hb]');pg.wait_for_timeout(300)
+    if pg.evaluate("JSON.parse(localStorage.dawn_save5).f.lunch"):E.append('putting it off counted as lunch')
+    messages();pg.click('.ln[data-c=lunch]');pg.click('#panel [data-ms2=lunch]')
+    pick('stay');cap('stay seen','opinions that allow going');pick('drink');cap('drink seen','33:11');pick('meal');pick('meal');cap('put back','What shall I do');pick('ask')
     x=chat('rabbi')
     for w in ['hechsher','other legitimate opinions']:
         if w not in x:E.append('rabbi: '+x)
-    pg.wait_for_selector(pick_sel);sh('after_rabbi')
-    if pg.query_selector('#panel [data-lu=ask]'):E.append('asked twice')
-    pick('meal');yes('why_meal','38:10');road();sh('table');V('ok');sh('waiter')
-    V('fish');cap('fish','pans and grill');sh('why_fish');V('salad');cap('salad','checked the leaves');sh('why_salad')
-    V('meal');cap('seal','seal');sh('outer');V('ok');pg.wait_for_timeout(500);cap('inner','second seal');sh('inner')
-    pg.wait_for_timeout(200);pg.locator('#shul .tp').dispatch_event('click');pg.wait_for_timeout(900);cap('marit','marit ayin');sh('marit');V('ok')
-    sh('drink_q');V('cola');cap('cola','clean glass');sh('cola');V('ok');pg.wait_for_timeout(600);sh('glass')
-    said('What’s the seal for');cap('leila','What’s the seal for');sh('leila');V('ok');sh('answer');V('ok')
+    pg.wait_for_selector('#shul .hnd[data-g=meal]',state='attached');sh('after_rabbi')
+    if pg.query_selector('#shul [data-g=ask]'):E.append('asked twice')
+    pick('meal');yes('why_meal','38:10');road();sh('counter')
+    K.tap('cert');cap('cert','kitchen is clean');sh('cert');drag('fish','tray',TRAY);cap('fish','grill');sh('why_fish');K.tap('salad');cap('salad','checked the leaves');sh('why_salad')
+    if pg.query_selector('#panel [data-hb]'):E.append('to the table without my meal')
+    drag('meal','tray',TRAY);cap('seal','seal is whole');sh('tray_meal');K.tap('cola');cap('cola','clean glass');K.tap('cola');K.tap('cola');sh('tray');pg.click('#panel [data-hb]')
+    pg.wait_for_selector('#shul .hnd[data-g=wrap]',state='attached');sh('table');K.tap('wrap');cap('inner','second seal');sh('inner');drag('wrap','side',(210,850));cap('leila','What’s the seal for');sh('leila');K.tap('seal');cap('marit','marit ayin');sh('marit');V('ok')
     # the brachot, each by tapping the food: Ha'adamah on the potatoes covers the vegetables, Shehakol on the chicken covers the cola, and Borei Nefashot after
-    K=make(pg,E,sh);K.snack([('spud','adamah'),('veg',''),('chick','Shehakol'),('cola','')],['Nefashot'],'brachot');sh('good');V('ok')
+    K.snack([('spud','adamah'),('veg',''),('chick','Shehakol'),('cola','')],['Nefashot'],'brachot');sh('good');V('ok')
     pg.wait_for_timeout(1500);cap('home','home from lunch with the team');sh('home');saved('meal','hint');rev('meal','having a sealed kosher meal')
     begin(2,{'work':1,'lunch':1,'chat':{'lunch':0}});messages();pg.click('.ln[data-c=lunch]')
     if pg.query_selector('#panel [data-ms2=lunch]'):E.append('offered twice')
     # 2: the drink only, from the row in the chapter page
     def row():
         pg.evaluate("localStorage.removeItem('dawn_save5');localStorage.removeItem('dawn_p_save5')");pg.reload();pg.wait_for_selector('[data-yr]');pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=day]');pg.locator('[data-c1=lunch]').scroll_into_view_if_needed();pg.wait_for_timeout(300);pg.click('[data-c1=lunch]')
-    row();pick('drink');yes('why_drink','33:11');road();sh('drink_table');V('ok')
-    if pg.query_selector('#panel [data-v=meal]'):E.append('meal offered with drink only')
-    V('salad');cap('salad2','checked the leaves');V('fish');cap('fish2','pans and grill');sh('drink_why_fish');V('cola');cap('cola2','clean glass');sh('drink_cola');V('ok')
-    said('Only a drink');cap('leila2','Only a drink');sh('drink_leila');V('ok');sh('drink_answer');V('ok');K.snack([('cola','Shehakol')],['Nefashot'],'drink_bracha');pg.wait_for_function("document.querySelector('#cap').innerText.trim()==''");V('ok')
+    row();pick('drink');yes('why_drink','33:11');road();sh('drink_counter')
+    if pg.query_selector('#shul [data-g=meal]'):E.append('a meal sent in, with a drink only')
+    K.tap('fish');cap('fish2','grill');drag('cola','tray',TRAY);cap('cola2','clean glass');sh('drink_tray');pg.click('#panel [data-hb]')
+    said('Only a drink');sh('drink_leila');V('k' if who=='m' else 'h');K.snack([('cola','Shehakol')],['Nefashot'],'drink_bracha');pg.wait_for_function("document.querySelector('#cap').innerText.trim()==''");V('ok')
     said('I’m home');cap('home2','home from lunch with the team');saved('drink','hint');rev('drink','having a cold drink')
     # 3: not going
     row();pick('stay');yes('why_stay','opinions that allow going');x=chat('megan')
