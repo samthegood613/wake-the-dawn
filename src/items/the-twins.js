@@ -4,9 +4,10 @@
    Peninei Halacha, Berakhot. 17:3 good news for one person is Shehecheyanu, and good news that two or more share is Hatov Vehametiv. A couple who buy something for them
    both say Hatov Vehametiv, and it's good that one of them says it and the other answers Amen. 17:6 on something new, when it's bought and ready to use.
    17:13 on a boy, both parents have Hatov Vehametiv; on a girl, Shehecheyanu when they first see her (note 11: parents who want to say Hatov Vehametiv for a girl may).
-   There is no scene of the birth, and nothing is said about what anyone feels. The brit and the naming are a chapter of their own, later: the names are for Sam to choose.
+   There is no scene of the birth, and nothing is said about what anyone feels. Their names, in shul and at the brit,
+   are the last part of this chapter: the-twins-names.js (Sam, 1 January 2027).
    The waiting room, the nursery, the babies, the pram and three of the cars are drawn. Two paintings stand in for the small cars. The briefs are in the pull request */
-YEAR.twins={n:'The twins, and a bigger car',s:'Good news for both of us, and its bracha',b:'Peninei Halacha',src:'Berakhot 17',c:'#7c6bb0',own:1,p:[],go:()=>theTwins()};
+YEAR.twins={n:'The twins, and a bigger car',s:'Good news and its bracha, two names and a brit',b:'Peninei Halacha',src:'Berakhot 17 and Mishpacha 8',c:'#7c6bb0',own:1,p:[],go:theTwins};
 MARRIED.twins=1;
 SAY.hatov8={n:'Hatov Vehametiv',he:'הטוב והמטיב',en:'For good news that we share',ph:[B1,['הַטּוֹב וְהַמֵּטִיב','hatov vehameitiv','who is good and does good.']]};
 SAY.sheh8={n:'Shehecheyanu',he:'שהחיינו',en:'For good news',ph:[B1,['שֶׁהֶחֱיָנוּ וְקִיְּמָנוּ וְהִגִּיעָנוּ לַזְּמַן הַזֶּה','shehecheyanu vekiyemanu vehigi’anu lazman hazeh','who has kept us alive, sustained us, and brought us to this time.']]};
@@ -23,14 +24,16 @@ const CAR8={b:'hatov8',no:'Shehecheyanu is for something that is mine alone. Thi
  car8=(k,x,y,w,seats)=>{const c=CARS8[k],s=w/420;return`<ellipse cx="${x+w/2}" cy="${y-3}" rx="${w*.47}" ry="${w*.03}" fill="#2a1408" opacity=".3"/>`+(c.p?pic(c.p,x,y-w*META[c.p][1]/META[c.p][0],w,w*META[c.p][1]/META[c.p][0]):`<g transform="translate(${x} ${y-204*s}) scale(${s})"><path d="${c.d}" fill="${c.c}" ${INK7}/>${c.w.map(d=>`<path d="${d}" fill="#d6e9ee" ${INK7s}/>`).join('')}${seats?SEAT8(c.at[0],c.at[1],c.at[2],'#8a5a86')+SEAT8(c.at[0]+(k==='van'?92:80),c.at[1],c.at[2],'#5f8a4a'):''}
   ${c.l.map(a=>`<path d="M${a} ${k==='bak'?98:96}V158" stroke="#3a2417" stroke-width="2.5" opacity=".7"/>`).join('')}<path d="M${k==='bak'?200:30} 112H400" stroke="#fff" stroke-width="5" opacity=".35" stroke-linecap="round"/>${k==='bak'?`<path d="M6 92H194V104H6Z" fill="#b5852f" ${INK7s}/>`:''}<path d="M384 108q18 4 18 20h-20z" fill="#fff3c4" ${INK7s}/><path d="M12 118h12v24H11z" fill="#c8402f" ${INK7s}/><path d="M${c.l.at(-1)+12} 116h24" stroke="#3a2417" stroke-width="5" stroke-linecap="round"/>${WHEEL8(92)}${WHEEL8(326)}</g>`)},
  PRAM8=`<ellipse cx="0" cy="-2" rx="92" ry="9" fill="#2a1408" opacity=".3"/><path d="M-92 -98H92Q86 -44 40 -40H-40Q-86 -44 -92 -98Z" fill="#7c6bb0" ${INK7}/><path d="M-92 -98Q-90 -160 -20 -162V-98Z" fill="#9a8bc8" ${INK7}/><path d="M92 -98L124 -150H146" fill="none" stroke="#3a2417" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M-44 -40L46 -18M44 -40L-46 -18" stroke="#3a2417" stroke-width="7"/>${[-52,52].map(x=>`<ellipse cx="${x}" cy="-22" rx="21" ry="21" fill="#f3eee2" ${INK7}/><ellipse cx="${x}" cy="-22" rx="5" ry="5" fill="#3a2417"/>`).join('')}`,
+ /* a newborn, wrapped, with a hat on */
+ BABE8=(cap8,wrap)=>`<path d="M-62 -152Q-86 -92 -50 -62Q0 -44 50 -62Q86 -92 62 -152Z" fill="${wrap}" ${INK7s}/><path d="M-60 -146Q0 -96 52 -64M58 -146Q20 -112 2 -100" fill="none" stroke="#3a2417" stroke-width="2.5" opacity=".55"/>
+  <ellipse cx="0" cy="-176" rx="42" ry="40" fill="#f0c3a0" ${INK7s}/><path d="M-43 -184Q-42 -228 0 -228Q42 -228 43 -184Q0 -202 -43 -184Z" fill="${cap8}" ${INK7s}/><path d="M-22 -172q7 6 14 0M8 -172q7 6 14 0" fill="none" stroke="#3a2417" stroke-width="3" stroke-linecap="round"/><path d="M-3 -162q3 3 6 0M-7 -150q7 4 14 0" fill="none" stroke="#a5644a" stroke-width="3" stroke-linecap="round"/><ellipse cx="-25" cy="-158" rx="7" ry="4" fill="#e29a82" opacity=".6"/><ellipse cx="25" cy="-158" rx="7" ry="4" fill="#e29a82" opacity=".6"/>`,
  /* one newborn, wrapped, lying in a clear cot. Its middle and its foot at x,y */
  COT8=(x,y,t,cap8,wrap)=>`<g transform="translate(${x} ${y})"><path d="M-128 -60L-140 130M128 -60L140 130" stroke="#9aa3ab" stroke-width="12"/><path d="M-150 84H150V104H-150Z" fill="#cfd6da" ${INK7s}/><ellipse cx="-140" cy="136" rx="13" ry="13" fill="#3c404a"/><ellipse cx="140" cy="136" rx="13" ry="13" fill="#3c404a"/>
   <path d="M-146 -250H146L134 -36H-134Z" fill="#eef6f8" ${INK7}/><path d="M-122 -232H122L112 -56H-112Z" fill="#fffdf6" stroke="#cfd9de" stroke-width="3"/>
-  <path d="M-62 -152Q-86 -92 -50 -62Q0 -44 50 -62Q86 -92 62 -152Z" fill="${wrap}" ${INK7s}/><path d="M-60 -146Q0 -96 52 -64M58 -146Q20 -112 2 -100" fill="none" stroke="#3a2417" stroke-width="2.5" opacity=".55"/>
-  <ellipse cx="0" cy="-176" rx="42" ry="40" fill="#f0c3a0" ${INK7s}/><path d="M-43 -184Q-42 -228 0 -228Q42 -228 43 -184Q0 -202 -43 -184Z" fill="${cap8}" ${INK7s}/><path d="M-22 -172q7 6 14 0M8 -172q7 6 14 0" fill="none" stroke="#3a2417" stroke-width="3" stroke-linecap="round"/><path d="M-3 -162q3 3 6 0M-7 -150q7 4 14 0" fill="none" stroke="#a5644a" stroke-width="3" stroke-linecap="round"/><ellipse cx="-25" cy="-158" rx="7" ry="4" fill="#e29a82" opacity=".6"/><ellipse cx="25" cy="-158" rx="7" ry="4" fill="#e29a82" opacity=".6"/>
+  ${BABE8(cap8,wrap)}
   <path d="M-134 -46H134L128 62H-128Z" fill="#dfeef2" ${INK7}/><path d="M-58 -30H58V42H-58Z" fill="#fff6e2" ${INK7s}/><text y="17" text-anchor="middle" font-size="36" font-weight="700" fill="#2a1c22">${t}</text></g>`;
 
-function theTwins(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==='w',pal=W?'Daniel':'Rachel',K='twins',oops=()=>{A.no();helped(K);wrongCap()};let q,c,s;
+function theTwins(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==='w',pal=W?'Daniel':'Rachel',K='twins',oops=()=>{A.no();helped(K);wrongCap()};let q,c,s;
  const next=async fn=>{$('#fade').style.opacity=1;await wait(rewinding()?0:600);if(gone())return;$('#panel').innerHTML='';cap('');fn();$('#fade').style.opacity=0;await wait(rewinding()?0:250)},
   us=(x1,x2,y,h)=>stand7(W?'w_stand':'m_stand',x1,y,h*(W?.93:1))+stand7(W?'m_stand':'w_stand',x2,y,h*(W?1:.93)),
   /* one of us says it, and the other answers Amen. Both ways are right */
@@ -48,6 +51,7 @@ function theTwins(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
   learn=async()=>{A.page();await pages7('#7c6bb0',[{b:'Peninei Halacha, Berakhot 17:3',h:'Good news, and its bracha',t:'<p><b>Good news that is mine alone:</b> Shehecheyanu.</p><p><b>Good news that we share:</b> Hatov Vehametiv, “who is good and does good”. It’s good to me, and to somebody else as well.</p><p>One of us says it, and the other answers Amen.</p>'},
    {b:'Peninei Halacha, Berakhot 17:13',h:'A new baby',t:'<p><b>A boy:</b> his parents say Hatov Vehametiv.</p><p><b>A girl:</b> they say Shehecheyanu when they first see her.</p>'},
    {b:'A note in my siddur',h:'What our Rabbi told us',t:'<p>We asked our Rabbi about twins, a boy and a girl.</p><p>“One of each, so Hatov for the pair.”</p>'}],'Close my siddur')};
+ a=await pickUp('twins','I was in the middle of the twins’ first days.',a);if(gone())return;
  S.t=840;S.L=S.Ls=1;NO=0;
  await next(ward);if(gone())return;
  await tap7(K,'Our twins were born this morning, a boy and a girl.','While the nurses weigh them, I open my siddur.',['siddur'],{door:'The nurses will phone us when they’re ready.',phone:'The nurses will phone us when they’re ready.'});if(gone())return;await learn();if(gone())return;
@@ -90,4 +94,5 @@ function theTwins(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
  ours();await tap7(K,c,'Everything fits.',['car'],{});if(gone())return;if(!rewinding())motor(2);
  S.t=690;await next(()=>street(car8(car,300,842,440,1)+stand7('m_stand',180,842,262)+stand7('w_stand',810,846,242)));if(gone())return;
  await okay('Tomorrow we fetch the twins in it.','','Go inside');if(gone())return;
- yearEnd('The twins, and a bigger car',['We have a son and a daughter. We said Hatov Vehametiv when we saw them, one bracha for the pair.',`We bought ${CARS8[car].n.replace('The','the')}, and said ${SAY[CAR8.b].n} when it was ours and ready to drive.`],'Meet the twins again',()=>openYear(S.who,'twins'))})()}
+ if(!await twinsNamed(gone,next,us)||gone())return;
+ yearEnd('The twins, and a bigger car',['We said Hatov Vehametiv for the twins, one bracha for the pair.',`We said ${SAY[CAR8.b].n} for ${CARS8[car].n.replace('The','the')} too.`,`${GIRL8[1]} got her name in shul, and ${BOY8[1]} at his brit.`],'Meet the twins again',()=>openYear(S.who,'twins'))})()}
