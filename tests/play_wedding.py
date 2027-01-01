@@ -151,7 +151,8 @@ def run(b,who,w,h):
             pg.click('#panel [data-nx]');pg.wait_for_timeout(200);j+=1
             if i==5:sh(f'sheva5_{j}')
         ok(END[i] in pan(),'sheva words: '+pan());pg.click('[data-am]');pg.wait_for_timeout(250)
-    seen('The cup comes to','the cup');v('ok','drink')
+    pg.wait_for_selector('#shul [data-g=ben]');ok('I mix the wine' in cap(),'the two cups: '+cap());sh('mix0');tp('ben');pg.wait_for_timeout(700);sh('mix1',0);pg.wait_for_function("()=>/back again/.test(document.querySelector('#cap').innerText)");tp('ben');pg.wait_for_timeout(300);ok('poured from that one' in cap(),'the same cup twice: '+cap());sh('mix_no');tp('shv');seen('The Rabbi drinks first','after the mixing');v('ok','rbdrinks')
+    seen('he cup comes to','the cup');v('ok','drink')
     v('ok','lchaim');pg.wait_for_selector('#panel [data-b]');sh('end');pg.click('#panel [data-b]');pg.wait_for_selector('#who [data-yr]');c.close();return er
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);E=[]

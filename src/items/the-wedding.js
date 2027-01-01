@@ -235,7 +235,7 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
  await next(()=>{S.t=1140;easel(1200,800,600,pic('home2',0,0,1200,800)+'<rect width="1200" height="800" fill="#f0a050" opacity=".1"/>'/* Rachel covers her hair now, and that picture isn't painted yet, so the two of them aren't shown here */);Z=[600,470,640];shulFit()});if(gone())return;
  await okay(W?'Our own home. Before supper I give Daniel a flat velvet bag. “For tomorrow morning.”':'Our own home. Before supper Rachel hands me a flat velvet bag. “For tomorrow morning.”',W?'He opens it.':'A tallit. I’ve never had one of my own.',W?'Go on':'“Thank you”');if(gone())return;
  /* ---- the first evening of the seven days: Mishpacha 5:25 ---- */
- await next(()=>{S.t=1150;easel(1200,800,600,pic('home2',0,0,1200,800)+'<rect width="1200" height="800" fill="#f0a050" opacity=".1"/>'+shadeW(330,770,52)+figW('rb_show',330,768,400,0));Z=[520,470,640];shulFit()});if(gone())return;
+ await next(()=>{S.t=1150;easel(1200,800,600,pic('home2',0,0,1200,800)+'<rect width="1200" height="800" fill="#f0a050" opacity=".1"/>'+whoAt('home2','rb_show',330,738));Z=[520,470,640];shulFit()});if(gone())return;
  await okay('The next evening. The Rabbi: “For seven days, friends can make a meal for the two of you. After bentshing we say the sheva brachot again, over a cup of wine.”','','Go on');if(gone())return;
  await okay('The Rabbi: “We need ten men at the meal. And we need a new face: somebody who hasn’t yet shared in your simcha. Because he has come, there is more of it.”','For Ashkenazim one new face is enough. On Shabbat and Yom Tov the day itself is enough.','Come to the table');if(gone())return;
  /* the hall, sheva-table.js. Peninei Halacha, Mishpacha: 5:23 the clothes and the week, 5:24 a mitzvah and not a duty every day, 5:25 ten men, seven of them with bread, a new face and a dish for him */
@@ -277,7 +277,8 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
    cam=shevaX;hall.up=q;hall.tap=[];hall.tags={};A.step();shevaHall(hall,1180,[0,1120,800,1010]);await okay(`${nm(q)} comes to us with the cup.`,'','Listen');if(gone())return;await shevaSay(nm(q),done.length);if(gone())return;done.push(q);s='';c=done.length===5?'And the last one before the wine?':'And the next one?'}}
  hall.up='rb';hall.kcup=0;hall.tap=[];hall.tags={};shevaHall(hall,1180,[0,1120,800,1010]);
  await okay('Now the Rabbi lifts the cup of bentshing again.','The seventh bracha is the one on the wine.','Listen');if(gone())return;await shevaSay('The Rabbi',6);if(gone())return;
- /* the groom drinks, and gives it to the bride: Mishpacha 5:3, of the cup under the chuppah */
+ /* the two cups are mixed, and then whoever led drinks (Sam, 1 January 2027: "Yes, mix them", "At the meal"). The groom drinks, and gives it to the bride: Mishpacha 5:3, of the cup under the chuppah */
+ await shevaMix(gone,hall);if(gone())return;shevaHall(hall,1180,[0,1120,800,1010]);await okay('The Rabbi drinks first.','','Go on');if(gone())return;
  hall.up='';hall.kcup=1443;shevaHall(hall,1370);await okay(W?'The cup comes to Daniel, and he drinks.':'The cup comes to me, and I drink.','','Go on');if(gone())return;
  hall.kcup=1297;shevaHall(hall,1370);await okay(W?'And then it comes to me.':'And then it comes to Rachel.','','L’chaim');if(gone())return;
  yearEnd('The wedding of Daniel and Rachel',[o.at==='hill'?'It began on the hill, at sunset.':'It began at Ezra’s gate.',W?`${FLW[o.fl][0]} on the chuppah, seven circles, and a ring on my forefinger.`:`A plain ${o.metal==='silver'?'silver':'gold'} ring, seven circles, and one broken glass.`,'We remembered Yerushalayim, and then everyone danced.'],'The wedding again',()=>wedding(1))})()}

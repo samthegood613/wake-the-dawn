@@ -744,3 +744,5 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - The brit: "You get to choose the sandek, either father, a grandfather, the Rabbi or uncle Norman".
 - The cars: a tester still met "the same old green one with a canvas top" in some places. Every chapter is to have the chosen cars.
 - The wedding presents: "They should Toivel stuff they got for their wedding, more difficult level of the earlier level".
+- The two cups at the sheva brachot meals: "Yes, mix them", with the note "At the meal". (Editor: after Hagafen, before anyone drinks. Not under the chuppah.)
+- Rachel's prayer after candle lighting, וזכני לגדל: "The words are right", with the note "Add English".
