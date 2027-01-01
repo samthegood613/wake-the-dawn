@@ -612,3 +612,6 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 ## A games console at home · 31 December 2026, night
 - Sam: "a games console linked to the TV at home where we can play the Brachot game and whatever else is a straight up Jewish knowledge tester game", like the chicken arcade game in Space Quest.
 - Asked whether it may keep a high score, on the console only: "Yes".
+
+## Don't stop for questions · 1 January 2027
+- Sam, after Editor waited overnight for two answers: "This is annoying, there's so much you could have done that I previously gave you, but you decided to stop until I resolve new questions you have". Questions go in the pull request, and the approved work goes on.
