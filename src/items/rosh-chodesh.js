@@ -40,7 +40,7 @@ function roshChodesh(){const my=++run,gone=()=>my!==run;(async()=>{const o={brea
   dim=(a,c='#0c1545')=>`<rect x="-3000" y="-3000" width="9000" height="9000" fill="${c}" opacity="${a}" pointer-events="none"/>`,
   man=(k,x,floor,H,flip)=>`<ellipse cx="${x}" cy="${floor}" rx="${H*.17}" ry="${H*.024}" fill="#0a0f2a55"/>${figW(k,x,floor,H,flip)}`,
   me=(x,floor,H,flip)=>man(S.who+'_stand',x,floor,H,flip),
-  atShul=(night,x='')=>{shulView();$('#shul svg').insertAdjacentHTML('beforeend',(night?dim(.32):'')+x)},
+  atShul=(night,x='',lv)=>{shulView(0,lv);$('#shul svg').insertAdjacentHTML('beforeend',(night?dim(.32):'')+x)},
   wrong=()=>{A.no();helped('rc')},
   ask=(c,sub,b,right,why)=>until('rc',c,sub,b,right,why),
   sheet=(h,c,sub='')=>{cap(c,sub);panel(h,0);document.body.className='pan sh';shulFit&&shulFit()},
@@ -55,7 +55,7 @@ function roshChodesh(){const my=++run,gone=()=>my!==run;(async()=>{const o={brea
 
  /* ======== 1. The Shabbat before: the new month is announced, standing (1:8) ======== */
  S.L=S.Ls=1;NO=0;
- await next(630,()=>atShul());if(gone())return;
+ await next(630,()=>atShul(0,'','sh'));if(gone())return;
  await okay('A Shabbat morning in shul. Rosh Chodesh, the new month of Shevat, is coming this week.','The month is announced on the Shabbat before, when everyone is here to hear it.','Listen');if(gone())return;
  await ask('The chazan takes the Torah scroll in his arms, and people start getting up. What do I do?','',shuffle([['stand','Stand with everyone'],['sit','Stay in my seat until he’s done']]),'stand',{sit:'We stand for this, as people once stood before the court that declared the new month.'});if(gone())return;
  standUp();A.cloth();

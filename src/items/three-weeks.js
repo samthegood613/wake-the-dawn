@@ -263,7 +263,7 @@ function threeWeeks(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who=
  await okay(o.one?'Some leave out one thing, to remember the Temple even now.':'Clean Shabbat clothes, as on any Shabbat.','','Shabbat supper');if(gone())return;
  await next(1170,()=>room('living','_n',me(430)+them(760),600,540,600,480));if(gone())return;
  await until('weeks','It’s still the Nine Days. Shall I serve chicken and wine tonight?','',shuffle([['meat','Yes, as on any Shabbat'],['fish','No, it’s still the Nine Days']]),'meat',{fish:'On Shabbat we eat meat and drink wine, as on every Shabbat of the year.'});if(gone())return;
- await next(600,()=>{shulView()});if(gone())return;
+ await next(600,()=>{shulView(0,'sh')});if(gone())return;
  await okay('In shul the haftarah is Yeshayahu’s warning to Jerusalem.','Ashkenazim read some of its verses to the sad tune of Eichah. I listen for the change.','Listen');if(gone())return;
  A.tone(220,1.2,.07,0,'triangle');await pause(500);if(gone())return;A.tone(196,1.2,.07,0,'triangle');
  await okay('The tune drops, and the room goes quiet. Then the usual tune comes back.','','Saturday night');if(gone())return;

@@ -58,7 +58,7 @@ const fillCup=(t,sub,why,over)=>kept(()=>new Promise(f=>{const m=run;let lv=0,dn
 const isMarried=who=>LS.get('story_'+who,[]).includes('wed');
 
 /* ---- ChatGPT's paintings, cut by tools/prep_shday.py: the urn, the counter close up and its tea things, the Havdalah drawer and what lies in it,
-   and my hands at the flame. Still drawn: the urn's red light, the water as it pours, the glow and the children ---- */
+   and my hands at the flame. Still drawn: the urn's red light, the water as it pours and the glow ---- */
 /* the urn: where its feet stand, how big, and whether its light is on */
 const sdUrn=(x,y,k,on)=>`<ellipse cx="${x}" cy="${y-2*k}" rx="${84*k}" ry="${9*k}" fill="#3a2a1a" opacity=".22"/>${pic('sh_urn',x-91.5*k,y-290*k,183*k,290*k)}${on?`<circle cx="${x+55*k}" cy="${y-29*k}" r="${12*k}" fill="#ff5a3c" opacity=".35"/>`:''}<circle cx="${x+55*k}" cy="${y-29*k}" r="${5.5*k}" fill="${on?'#ff4a2e':'#5b5450'}" stroke="#1c1a18" stroke-width="${1.2*k}"/>`,
  SDY=0,SDH=462,
@@ -84,17 +84,15 @@ const sdUrn=(x,y,k,on)=>`<ellipse cx="${x}" cy="${y-2*k}" rx="${84*k}" ry="${9*k
  sdHvP={cup:['hv_cup0',100,101],wine:['hv_wine',40,150],candle:['hv_candle0',32,145],match:['hv_match',80,66],stick:['cand',21,108],clove:['hv_clove',54,80],cinn:['hv_cinn',100,65],box:['hv_box',46,120],mint:['hv_mint',90,77]},
  /* x and y are the middle of its foot. o.s: its size, o.full: the cup is full, o.lit: the candle is lit, o.rot: it lies at a slant in the drawer */
  sdHv=(k,x,y,o={})=>{let[n,w,h]=sdHvP[k];const s=o.s||1;if(k==='cup'&&o.full)n='hv_cup1';if(k==='candle'&&o.lit){n='hv_candle1';h=161}w*=s;h*=s;
-  return(o.rot?'':`<ellipse cx="${x}" cy="${y-2}" rx="${w*.5}" ry="${4.5*s}" fill="#3a2a1a" opacity=".22"/>`)+pic(n,x-w/2,y-h,w,h,o.rot?`transform="rotate(${o.rot} ${x} ${y-h/2})"`:'')},
- /* a child seen from behind, standing in front of the ark */
- sdKid=(x,y,h,boy,c)=>`<g transform="translate(${x} ${y}) scale(${h/100})"><ellipse cx="0" cy="1" rx="18" ry="4" fill="#3a2a1a" opacity=".3"/>${boy?`<path d="M-9 0v-38h7v38zM2 0v-38h7v38z" fill="#3d4660"/><path d="M-15 -36q0 -34 15 -34t15 34z" fill="${c}" stroke="#4a3a2a" stroke-width="2"/>`:`<path d="M-6 0v-18M6 0v-18" stroke="#e3b28c" stroke-width="5"/><path d="M-20 -16q4 -54 20 -54t20 54z" fill="${c}" stroke="#4a3a2a" stroke-width="2"/>`}<circle cx="0" cy="-82" r="14" fill="${boy?'#5a3a22':'#7a4a26'}" stroke="#3a2416" stroke-width="2"/>${boy?'<path d="M-9 -92q9 -8 18 0q-9 -3 -18 0z" fill="#2f4a8a" stroke="#1c2c55" stroke-width="1.500"/>':'<path d="M-12 -76q-3 22 0 32M12 -76q3 22 0 32" stroke="#7a4a26" stroke-width="7" stroke-linecap="round" fill="none"/>'}</g>`;
+  return(o.rot?'':`<ellipse cx="${x}" cy="${y-2}" rx="${w*.5}" ry="${4.5*s}" fill="#3a2a1a" opacity=".22"/>`)+pic(n,x-w/2,y-h,w,h,o.rot?`transform="rotate(${o.rot} ${x} ${y-h/2})"`:'')};
 
 function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who==='w',pal=W?'Noa':'Ezra',hs=W?'her':'him',newN=W?'Leah':'Ari';let q,c,s;
  const next=async fn=>{$('#fade').style.opacity=1;await wait(rewinding()?0:600);if(gone())return;fn();$('#panel').innerHTML='';cap('');$('#fade').style.opacity=0;await wait(rewinding()?0:250)},
-  me=(x,y,H)=>{const k=S.who+'_stand',[w,h]=META[k];return`<ellipse cx="${x}" cy="${y}" rx="${H*.17}" ry="${H*.024}" fill="#0a0f2a55"/>${pic(k,x-H*w/h/2,y-H,H*w/h,H)}`},
+  me=(x,y,H,k=shabMe())=>{const [w,h]=META[k];return`<ellipse cx="${x}" cy="${y}" rx="${H*.17}" ry="${H*.024}" fill="#0a0f2a55"/>${pic(k,x-H*w/h/2,y-H,H*w/h,H)}`},
   them=(k,x,y,H)=>{const[w,h]=META[k];return`<ellipse cx="${x}" cy="${y}" rx="${H*.17}" ry="${H*.024}" fill="#0a0f2a55"/>`+pic(k,x-H*w/h/2,y-H,H*w/h,H)},
   room=(k,n='',x='',z)=>{const Wd=ROOMS[k][1];easel(Wd,800,Wd/2,roomPic(k,n)+x);if(z){Z=z;shulFit()}$('#clk').textContent=clock()},
   dusk=(a,w=1200,h=800)=>`<rect width="${w}" height="${h}" fill="#141a45" opacity="${a}" pointer-events="none"/>`,
-  lost=()=>{easel(1190,898,595,`<image href="${IMG.street}" width="1190" height="898"/>`+me(470,880,430)+lostLying('toy',700,810,1.1));Z=[585,710,480];shulFit()},
+  lost=()=>{easel(1190,898,595,`<image href="${IMG.street}" width="1190" height="898"/>`+(tal?me(482,880,395,'m_shab_tal'):me(470,880,430))+lostLying('toy',700,810,1.1));Z=[585,710,480];shulFit()},
   /* a wrong tap: the reason, with its red outline */
   no=()=>{A.no();helped('shab')},
   /* my own drawings fill the width, between the caption and the buttons */
@@ -102,9 +100,10 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
    shulFit=()=>{const sv=$('#shul svg'),c=$('#cap').getBoundingClientRect(),p=$('#panel').innerHTML?$('#panel').getBoundingClientRect():null,t=c.height&&$('#cap').innerText?c.bottom+6:66,b=p&&p.height?p.top-6:vh-90,z=vw>vh?Math.min(vw/600,Math.max(.2,(b-66)/h)):vw/600;sv.style.cssText=`width:${600*z}px;height:${h*z}px;left:${(vw-600*z)/2}px;top:${Math.max(vw>vh?66:0,b-h*z)}px`};Z=[1];shulFit()},
   taps=hit=>$$('#shul .tp').forEach(e=>{e.onclick=()=>hit(e.dataset.g);e.onkeydown=k=>k.key==='Enter'&&hit(e.dataset.g)}),
   say=(t,sub,bad)=>{if(bad)no();cap(t,sub||'');shulFit&&shulFit()},
-  /* the kiddush hall, from side to side of the screen, with its floor at the buttons */
-  hall=(x='',dk=0,f=0)=>{easel(768,1376,384,pic('kiddush',0,0,768,1376)+(dk?dusk(dk,768,1376):'')+x);
-   shulFit=()=>{sides();const sv=$('#shul svg'),p=$('#panel').innerHTML?$('#panel').getBoundingClientRect():null,b=p&&p.height?p.top-6:vh-90,c=$('#cap').getBoundingClientRect(),t=c.height?c.bottom:60,z=vw>vh?b/1376:Math.max(vw/768,b/1376);sv.style.cssText=`width:${768*z}px;height:${1376*z}px;left:${(vw-768*z)/2}px;top:${Math.min(0,Math.max(b-1376*z,f?(t+b)/2-f*z:-1e9))}px`};Z=[1];shulFit()},
+  /* the hall where everybody is: the kiddush by day, and the third meal at dusk. 712 of its 1300 fill a phone from side to side, its floor is at the buttons,
+     and above the painting its beams go on upwards. Our faces are never under the words. cx: the middle of what a phone shows */
+  hall=(x='',k='kiddush',cx=496)=>{easel(1300,1264,cx,`<g transform="scale(1 -1)">${pic(k,0,-2,1300,1264)}</g>`+pic(k,0,0,1300,1264)+x);
+   shulFit=()=>{sides();const sv=$('#shul svg'),p=$('#panel').innerHTML?$('#panel').getBoundingClientRect():null,b=p&&p.height?p.top-6:vh-90,c=$('#cap').getBoundingClientRect(),t=c.height&&$('#cap').innerText?c.bottom:62,z=vw>vh?b/1264:Math.max(vw/712,(b-60)/1264);sv.style.cssText=`width:${1300*z}px;height:${1264*z}px;left:${1300*z<vw?(vw-1300*z)/2:Math.min(0,Math.max(vw-1300*z,vw/2-cx*z))}px;top:${Math.max(b-1264*z,t+8-668*z)}px`};Z=[1];shulFit()},
   palPic=W?'noa1':'ez2';
 
  /* ---- the morning: the urn, if I want it ---- */
@@ -149,7 +148,7 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
    cap('');await sayIt('shehakol');if(gone())return;o.drink=q;A.good(3);mine(sdCounter({c1:0,c2:0,out:q==='tea'?1:0}),SDY,SDH);
    await okay('Before davening I may drink water, and tea or coffee if I need it.','I sipped it, so nothing is said afterwards. Peninei Halacha, Shabbat 6:9','Good');if(gone())return;c='Shul starts at nine.'}}
  /* the front door: there's no eruv. What Friday left in my pockets is still there */
- await next(()=>{S.t=535;atDoor(me(895,745,340)+(tal?tallitOn(895,745,340,1):'')+'<g id="flr"></g><g id="blt"></g>')});if(gone())return;
+ await next(()=>{S.t=535;atDoor(me(895,745,340,tal?'m_shab_tal':shabMe())+'<g id="flr"></g><g id="blt"></g>')});if(gone())return;
  if(door.left.length){await until('shab',`In my pocket: ${inPocket(door.left)}, from before Shabbat.`,'',[['take','Take it, it’s small'],['hand','Hold it in my hand'],['home','Leave it at home']],'home',{take:'However small it is, in my pocket it’s carried, and there’s no eruv. It stays at home.',hand:'In my hand it’s carried just the same. It stays at home.'});if(gone())return;await shakeOut(gone,door.left,m=>put('flr',onFloor(m)));if(gone())return}
  if(!door.belt){await shabKey(gone,'There’s no eruv.');if(gone())return}else put('blt',beltArt(1));
  await until('shab','What comes with me?','',[['book','My siddur, in my hand'],['tissue','A tissue, in my pocket'],['worn','Only what I’m wearing']],'worn',{book:'There’s a siddur for me at shul. A book in my hand would be carried.',tissue:'Even a tissue in my pocket is carried, and there’s no eruv.'});if(gone())return;
@@ -157,7 +156,7 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
  /* on the way: something lost. There's no eruv, so it waits until after Shabbat (lost-property.js; 21:4) */
  await next(()=>{S.t=545;lost()});if(gone())return;
  await until('shab','A child’s soft toy. Returning it is a mitzvah.','',[['carry','Pick it up and take it to shul'],['leave','Leave it, and come back after Shabbat']],'leave',{carry:'There’s no eruv here, so on Shabbat I don’t carry it in the street. It can wait where it is.'});if(gone())return;
- await next(()=>{S.t=560;shulView()});if(gone())return;
+ await next(()=>{S.t=560;shulView(0,'sh')});if(gone())return;
  await until('shab','In the Amidah, I reach the place where on a weekday I’d ask for things. A friend of mine is ill.','',[['ask','Add my request here'],['seven','Say today’s Amidah as it is']],'seven',{ask:'Today’s Amidah has seven brachot and no requests. On Shabbat I don’t ask. I keep my friend in mind, and ask tomorrow.'});if(gone())return;
  /* seven are called up (5:6): I set the number, and check it */
  q=await kept(()=>new Promise(f=>{let n=3;cap('The Torah is read from the scroll, a whole portion every week.','');const B='width:64px;min-width:64px;height:56px;font-size:30px;padding:0';
@@ -166,14 +165,17 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
   on('[data-ck]',()=>{if(n===7){A.good(2);return f('ok')}no();$('#panel .und').innerHTML=(n<7?'More than that.':'Fewer than that.')+'<small>One for each day of the week. Peninei Halacha, Shabbat 5:6</small>'})}));if(gone())return;
  await until('shab','The Torah is back in the ark.','',[['go','Go home now'],['stay','Stay where I am']],'stay',{go:'There’s one more Amidah on Shabbat, called Musaf, for the extra offering that was brought today. I stay for it.'});if(gone())return;
  /* Adon Olam: the children come up to the front */
- $('#shul svg').insertAdjacentHTML('beforeend',`<g>${[[530,1,'#f1ece0'],[551,0,'#b8617a'],[572,1,'#cfd9ea'],[593,0,'#5f8a8a'],[614,1,'#f1ece0']].map(([x,b,k],i)=>sdKid(W?1024-x:x,1034+i%2*3,i%2?36:40,b,k)).join('')}</g>`);shulFit=()=>closer(1024,1536,$('#shul svg'));Z=[W?452:572,1060,330];shulFit();
+ /* five children on the top step, facing us. The man in the front row sits nearer to us than they stand, so his head is in front of a shoe */
+ $('#shul svg').insertAdjacentHTML('beforeend',`<defs><clipPath id="fr1"><circle cx="538" cy="1008" r="11"/></clipPath></defs><g>${[520.5,540.5,560.5,593,612.5].map((x,i)=>{const[w,h]=META['adon'+i],H=64*h/308;return`<ellipse cx="${x}" cy="1006.5" rx="9" ry="1.6" fill="#3a2a1a" opacity=".35"/>`+pic('adon'+i,x-H*w/h/2,1007-H,H*w/h,H)}).join('')}</g><image href="${IMG.shul_sh}" width="1024" height="1536" clip-path="url(#fr1)"/>`);shulFit=()=>closer(1024,1536,$('#shul svg'));Z=[566,975,220];shulFit();
  await okay('After Musaf the children sing Adon Olam.','','Shabbat shalom');if(gone())return;
 
  /* ---- the kiddush: I look round the tables and the people. Kiddush counts where I eat (6:10) ---- */
  const kd={kid:0,ate:0,her:0,pal:0,nw:0},
-  hallK=()=>hall(them(palPic,245,1335,400)+me(384,1345,410)+guestW(S.who,3,523,1335,400)
-   +TP('rab',330,600,110,330,'The Rabbi')+(kd.pal?'':TP('pal',185,960,120,370,pal))+(kd.nw?'':TP('new',463,960,120,370,'Somebody new'))
-   +(kd.her?'':TP('her',20,992,140,106,'The herring'))+(kd.ate?'':TP('crack',0,1098,130,106,'The crackers')+TP('juice',0,1204,120,106,'The grape juice')+TP('cake',636,1076,132,126,'The cake')));
+  /* four of us on the clear floor between the tables: the Rabbi with the cup, my friend, me, and somebody new. The food is on the table to our left */
+  NEW=W?'leah_sh':'ari_sh',folk=(rab='rb_cup')=>them(rab,506,994,316)+them(NEW,797,1006,328)+them(palPic,600,1016,340)+me(701,1040,366),
+  hallK=()=>hall(folk()
+   +TP('rab',452,672,102,326,'The Rabbi')+(kd.pal?'':TP('pal',555,672,100,348,pal))+(kd.nw?'':TP('new',748,674,100,336,'Somebody new'))
+   +(kd.her?'':TP('her',176,874,104,102,'The herring'))+(kd.ate?'':TP('crack',346,768,104,102,'The crackers')+TP('juice',141,768,100,102,'The grape juice')+TP('cake',243,768,102,102,'The cake')));
  await next(()=>{S.t=695;hallK()});if(gone())return;c='';s='';
  for(;;){hallK();q=await pickOne(c,s,kd.kid?[['go','Sit down for the Rabbi’s shiur',1]]:[]);if(gone())return;c=s='';
   if(q==='rab'){if(kd.kid){c='The Rabbi: “Shabbat shalom! I’m teaching for ten minutes before everyone goes home to eat.”';continue}
@@ -191,7 +193,7 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
  const SH={two:['Why two challot?','“In the desert the manna fell every morning, and on Friday a double portion fell for Shabbat. So Hamotzi on Shabbat is said over two whole loaves.”','7:3','“Do I have to cut both?”','n','“No. I hold both while I say the bracha, and I cut one. Some cut both. Most of us cut one.”'],
   rest:['What do I rest from?','“From making anything new. For six days Hashem made the world, and on the seventh He stopped. So cooking is forbidden: it makes raw food into something it wasn’t.”','10:3','“The chicken was fully cooked before Shabbat. May I warm it?”','y','“Yes. Once it’s cooked, warming it makes nothing new. How I warm it, so that it doesn’t look like cooking, is for another week.”'],
   walk:['May I hurry on Shabbat?','“No. I don’t run on Shabbat and I don’t take big strides, so that my walking today isn’t like my walking in the week.”','22:7','“I’m late for shul. May I run?”','y','“Yes. To davening or to a shiur it’s a mitzvah to run.”']},asked=[];
- await next(()=>{S.t=720;hall('',0,770)});if(gone())return;
+ await next(()=>{S.t=720;hall(folk('rb_show'))});if(gone())return;
  for(;;){q=await pickOne('The Rabbi: “What would you like to ask about Shabbat?”','',[...Object.entries(SH).filter(([k])=>!asked.includes(k)).map(([k,v])=>[k,v[0]]),...(asked.length?[['done','Thank you, Rabbi',1]]:[])]);if(gone())return;if(q==='done')break;
   const[,a,src,b,r,d]=SH[q];asked.push(q);await okay(a,'Peninei Halacha, Shabbat '+src,'Go on');if(gone())return;
   q=await pickOne(b,'',[['y','Yes'],['n','No']]);if(gone())return;if(q!==r)no();else A.good(2);
@@ -200,7 +202,7 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
 
  /* ---- lunch at home ---- */
  const loaves=`<g transform="translate(600 560)">${[0,1].map(i=>`<ellipse cx="${-46+i*92}" cy="0" rx="50" ry="20" fill="#c98a45" stroke="#6b4320" stroke-width="3"/><path d="M${-80+i*92} -4q16 -14 34 0q16 -14 34 0" fill="none" stroke="#6b4320" stroke-width="3"/>`).join('')}</g>`,
-  lunch=()=>room('living','',loaves+me(430,744,410)+(o.guest?guestW(S.who,3,790,744,395):''),[612,470,640]);
+  lunch=()=>room('living','',loaves+me(430,744,410)+(o.guest?them(NEW,790,744,395):''),[612,470,640]);
  await next(()=>{S.t=770;lunch()});if(gone())return;
  if(o.guest){await okay(`${o.guest}: “I came late, and I haven’t heard Kiddush.”`,'So I make it again, for both of us.','Fill the cup');if(gone())return;
   await fillCup('The cup for Kiddush.','I hold the button, and let go when it’s full.','The cup for Kiddush is filled right up.<small>I hold a little longer.</small>');if(gone())return;await sayIt('kidday');if(gone())return}
@@ -226,8 +228,11 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
   await okay(`I slept until ${clock()}.`,'','Get up');if(gone())return}
  else{await until('shab','I’m walking for my own enjoyment.','',[['fast','Stride out'],['slow','An easy pace']],'slow',{fast:'On Shabbat I walk at an easy pace. I don’t run or take big strides, so that my walking isn’t like a weekday’s. Peninei Halacha, Shabbat 22:7'});if(gone())return;
   if(o.aft==='park'){const meet=o.park||Math.random()<.5;
-   await next(()=>{S.t=945;theMap();$$('#shul .tp,#shul .sign').forEach(e=>e.remove());$('#shul svg').insertAdjacentHTML('beforeend',(meet?them(palPic,560,566,74)+TP('pal',515,486,90,90,pal):'')+me(505,572,74));lookAt(480,545,300)});if(gone())return;
-   if(meet){await pickOne('','',[]);if(gone())return;o.saw=1;await okay(`${pal}: “Shabbat shalom. Sit down.”`,'',`Talk until ${untilWhat}`);if(gone())return}
+   /* the park, by the pond. Pretzel sits between us, and then leans on my leg */
+   const dog=n=>{const[w,h]=META['dog'+n],H=n?150:148,x=n?815:768;return`<ellipse cx="${x}" cy="797" rx="58" ry="7" fill="#2a2016" opacity=".3"/>`+pic('dog'+n,x-H*w/h/2,800-H,H*w/h,H)};
+   await next(()=>{S.t=945;easel(1320,880,760,pic('park',0,0,1320,880)+(meet?them(palPic,625,790,430):'')+me(905,798,440)+`<g id="dog9">${dog(0)}</g>`+(meet?TP('pal',545,360,160,440,pal):''));Z=[765,600,590];shulFit()});if(gone())return;
+   if(!meet)setTimeout(()=>{if(!gone()&&$('#dog9'))put('dog9',dog(1))},rewinding()?0:1800);
+   if(meet){await pickOne('','',[]);if(gone())return;o.saw=1;put('dog9',dog(1));await okay(`${pal}: “Shabbat shalom. Sit down.”`,'',`Talk until ${untilWhat}`);if(gone())return}
    else{await okay('','','Walk back');if(gone())return}}
   else{o.saw=1;await next(()=>{S.t=945;if(W){view('noadoor',450,`<g id="noa">${them('noa1',480,1250,600)}</g>`+TP('pal',370,640,230,620,'Noa'));lookAt(450,860,1000)}
     else{easel(1190,898,595,`<image href="${IMG.street}" width="1190" height="898"/>`+them('ez1',130,800,270)+TP('pal',70,520,130,290,'Ezra'));Z=[260,640,480];shulFit()}});if(gone())return;
@@ -235,9 +240,9 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
 
  /* ---- Mincha, and the third meal ---- */
  const third=async()=>{await until('shab','The third meal. I’m still full from lunch.','',[['skip','Skip it'],['fruit','Only an apple'],['bread','Wash, and have a little challah']],'bread',{skip:'There are three meals on Shabbat, and this is the third. It can be small.',fruit:'Fruit will do if I really can’t manage more. Bread is best, and I can manage a little.'});if(gone())return};
- if(!W){await next(()=>{S.t=1040;shulView()});if(gone())return;
+ if(!W){await next(()=>{S.t=1040;shulView(0,'sh')});if(gone())return;
   await okay('Mincha.','','Stay for the third meal');if(gone())return;
-  await next(()=>{S.t=1075;hall(me(384,1345,410),.18)});if(gone())return;await third();if(gone())return;await sayIt('hamotzi');if(gone())return}
+  await next(()=>{S.t=1075;hall(me(476,1218,440,shabMe()+'_back'),'third',640)});if(gone())return;await third();if(gone())return;await sayIt('hamotzi');if(gone())return}
  else{await next(()=>{S.t=1070;room('living','',dusk(.2)+me(430,744,410)+(o.saw?them('noa1',790,744,420):''),[612,470,640])});if(gone())return;
   await third();if(gone())return;await sayIt('hamotzi');if(gone())return}
 

@@ -22,7 +22,7 @@ function kippur(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='w
   /* Noa at her door, Ezra at his gate */
   door=n=>{if(w){view('noadoor',450,`<g id="noa">${noaPic(n)}</g>`);return lookAt(450,860,1000)}easel(1190,898,600,pic('street',0,0,1190,898)+'<ellipse cx="600" cy="848" rx="62" ry="9" fill="#3a2417" opacity=".25"/>'+`<g id="noa">${palPic(n)}</g>`);Z=[600,640,560];shulFit()},
   /* the light in the windows goes down through the day */
-  shul5=(dark,up)=>{shulView();if(dark)$('#shul svg').insertAdjacentHTML('beforeend',`<rect x="-3000" y="-3000" width="9000" height="9000" fill="#0c1545" opacity="${dark}" pointer-events="none"/>`);if(up)standUp()};
+  shul5=(dark,up)=>{shulView(0,'hh');if(dark)$('#shul svg').insertAdjacentHTML('beforeend',`<rect x="-3000" y="-3000" width="9000" height="9000" fill="#0c1545" opacity="${dark}" pointer-events="none"/>`);if(up)standUp()};
  S.t=930;home();
  await until('kip',`It’s the afternoon before Yom Kippur. I promised ${pal} I’d help put the chairs away after lunch on Rosh Hashanah, and I went home early.`,'What do I do about it?',shuffle([['go','Go and speak to '+them],['pray','Ask Hashem to forgive me'],['all','Send everyone a message that says sorry']]),'go',{pray:`That comes after. First I make peace with ${pal}.`,all:`That won’t tell ${pal} what I’m sorry for.`});if(gone())return;
  await fade(950,()=>door(1));if(gone())return;A.latch();
@@ -43,7 +43,7 @@ function kippur(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='w
  S.t=1090;$('#clk').textContent=clock();await machzor('I say the bracha on the candles.',...wordsOf(KIPB),'','Say it');if(gone())return;await machzor('And straight after it, Shehecheyanu.',...wordsOf(SHH),'','Say it');if(gone())return;
  cap('Yom Kippur has begun. I walk to shul.','');await wait(1500);if(gone())return;
  await fade(1105,()=>shul5(.12,1));if(gone())return;
- await okay('Everyone is standing. The chazan sings Kol Nidrei three times.','Each time a little louder.','Listen');if(gone())return;
+ await okay('I stand for Kol Nidrei. The chazan sings it three times.','Each time a little louder.','Listen');if(gone())return;
  await machzor('Then we all answer.','וְנִסְלַח לְכָל עֲדַת בְּנֵי יִשְׂרָאֵל וְלַגֵּר הַגָּר בְּתוֹכָם','Forgive the entire congregation of the Children of Israel, and the stranger amongst them.','From the machzor','Go on');if(gone())return;
  q=await pickOne(`The ${w?'woman':'man'} beside me is turning pages. I think ${she}’s lost the place.`,'',[['show',`Show ${her} the page`],['share','Hold my machzor between us']]);if(gone())return;A.cloth();
  await okay(q==='show'?`“Thank you,” ${she} whispers.`:`${she[0].toUpperCase()+she.slice(1)} moves closer, and we follow together.`,'','Stay for Ma’ariv');if(gone())return;

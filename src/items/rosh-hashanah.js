@@ -25,7 +25,7 @@ const heardBracha=(h,ph)=>new Promise(f=>{cap(h,'');panel(`<div class="page" sty
 const standUp=()=>$$('#shul .bk').forEach(e=>e.setAttribute('class','bk'));
 function rosh(){const my=++run,gone=()=>my!==run;(async()=>{
  S.t=1020;S.L=S.Ls=.8;easel(1200,800,330,roomPic('living','')+'<g id="hush"/>');await threeSounds();if(gone())return;
- $('#fade').style.opacity=1;await wait(700);if(gone())return;S.t=620;$('#clk').textContent=clock();shulView();$('#shul svg').insertAdjacentHTML('beforeend','<g id="hush"/>');$('#fade').style.opacity=0;
+ $('#fade').style.opacity=1;await wait(700);if(gone())return;S.t=620;$('#clk').textContent=clock();shulView(0,'hh');$('#shul svg').insertAdjacentHTML('beforeend','<g id="hush"/>');$('#fade').style.opacity=0;
  await okay('It’s the morning of Rosh Hashanah, and the shul is full. We’ve read from the Torah.','Now it’s time for the shofar.','Stand up');if(gone())return;standUp();A.cloth();
  await until('rosh','One person will blow for all of us, and say the brachot first. What do I do?','',shuffle([['say','Say the brachot with him'],['hear','Listen, and answer Amen'],['wait','Wait until I hear the shofar']]),'hear',{say:'He says them for all of us. I listen to every word, and answer Amen.',wait:'The brachot are for me too. I listen, and answer Amen.'});if(gone())return;
  await heardBracha('The first bracha, on the mitzvah.',SHB);if(gone())return;await heardBracha('The second, for reaching this day.',SHH);if(gone())return;
@@ -38,4 +38,4 @@ function rosh(){const my=++run,gone=()=>my!==run;(async()=>{
  cap('Tekiah gedolah.','');if(!await blow('ged',gone,1))return;
  const q=await pickOne('What did it sound like?','',[['wake','It woke me up'],['cry','It sounded like crying'],['king','It sounded like a king arriving']]);if(gone())return;
  await okay({wake:'The Rambam heard that too. He says it’s as if the shofar is calling, “Wake up you sleepy ones from your sleep.”',cry:'The Sages heard that too. Shevarim is like sighing, and teruah is like sobbing.',king:'On Rosh Hashanah we crown Hashem as our King, and the shofar is part of that.'}[q],q==='wake'?'Laws of Teshuvah 3:4':'','Go on');if(gone())return;
- yearEnd('Shanah tovah',['I stood with everyone and heard the shofar.','I listened to the brachot, answered Amen, and stayed quiet until the last sound.','At home there’ll be round challah, and an apple dipped in honey.'],'Hear it again',rosh)})()}
+ yearEnd('Shanah tovah',['I stood and heard the shofar.','I listened to the brachot, answered Amen, and stayed quiet until the last sound.','At home there’ll be round challah, and an apple dipped in honey.'],'Hear it again',rosh)})()}

@@ -256,7 +256,7 @@ function beforePesach(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.wh
   if(q==='fast'){q=await pickOne('Fasting is for someone it won’t weaken for the seder. How will I be?','',[['fine','I’ll be fine tonight'],['weak','I’d be worn out']]);if(gone())return;
    if(q==='weak'){wrong();await okay('Then the siyum is better for me. Tonight needs me awake, and able to enjoy my matza.','','Go to shul');if(gone())return;o.first='siyum'}else o.first='fast'}
   else o.first='siyum';
-  if(o.first==='siyum'){await next(470,()=>shulView());if(gone())return;
+  if(o.first==='siyum'){await next(470,()=>shulView(0,'wd'));if(gone())return;
    await okay('After Shacharit, someone finishes a tractate of Talmud. The last lines are read out.','','Join them');if(gone())return;
    A.good(3);await okay('Cake and a drink go round. I share it, and so I don’t fast today.','','Go home')}
   else await okay('I’ll fast. It’s a custom, and I know tonight won’t suffer for it.','','Get on with the morning');

@@ -31,3 +31,21 @@ async function warmShul(){const yr=S.yr,few=yr!=='rosh'&&yr!=='kip',cnt=R=>R.red
  for(const[w,v,c]of K){if(S.yr!==yr)return;await dress(crowdKey(w,v,c),w,v,c);await wait(8)}}
 /* one person in the pews, seen from the back. They keep their own picture while they bow or cover their eyes */
 const pewPerson=(w,v)=>back(w,LOOKS[w][v][0],'').replace(/<image class="e([ls])"/g,(t,c)=>`<image data-cr="${w}|${v}|${c}" class="e${c}"`).replace(/<image class="e[cb]"[^>]*>/g,'').replace(/<g class="[pn]b/,'<g class="nb cw');
+
+/* ---- the shul with everybody painted in it, all facing the ark (tools/prep_shul_levels.py): wd, a weekday morning, 12 men in tallit and tefillin;
+   sh, Shabbat; yt, Yom Tov; hh, Rosh Hashanah and Yom Kippur. Sam: 10 to 15 men in the week, 60% on Shabbat, 90% on Yom Tov, 100% on the High Holidays.
+   I sit in the last row, drawn in front of them, and only I move. The weekday painting shows tefillin, so it's for a weekday morning and nothing else.
+   Where everybody has to stand, bow or dance, the men and women above are still drawn one by one (shulInner with no level).
+   LVME: where I sit on the men's side and on the women's, and the top of my pew. none: I'm drawn somewhere else in the scene */
+const LVME={wd:[920,1265,70,1266],sh:[922,1269,64,1268],yt:[980,1275,80,1274],hh:[980,1275,80,1274]};
+/* the floorboards carry on below the painting, so that no edge shows when I sit high on a phone */
+const shulFloor=k=>`<image href="${IMG['fl_'+k]}" y="1533" width="1024" height="170"/>`;
+/* what I wear on Shabbat (painted; tools/prep_shul_levels.py): what I chose on Friday, and plum or white if I haven't chosen. After the wedding Rachel's hair is covered */
+let SHABC='';/* pl, te or co for her, bl for his blue shirt */
+const shabMe=()=>S.who==='w'?(isMarried('w')?'w_shabs_':'w_shab_')+(SHABC||'pl'):'m_shab'+(SHABC==='bl'?'_bl':'');
+function shulFull(w,out,lv,none){const[mx,my,wx,wy]=LVME[lv],m=w==='m',x=m?mx:wx,top=m?my:wy,[tall,feet,k]=m?[1110,360,1.75]:[890,272,1.63],fl=1480,s=(fl-top)/.95*k/tall,yr=S.yr;
+ /* on a weekday morning I have tefillin on, like the men round me */
+ if(lv==='wd')S.yr='';let b=back(w,m?0:3,out);S.yr=yr;
+ /* on Shabbat, in the clothes I have on at home */
+ let at=`translate(${x} ${(fl-feet*s).toFixed(1)}) scale(${s.toFixed(3)})`;if(yr==='shab'||yr==='shday'){const q=shabMe()+'_back',[bw,bh]=META[q],H=m?385:q.includes('_shabs')?370:410;at=`translate(${x} ${top-(m?82:84)})`;b=pic(q,-H*bw/bh/2,0,H*bw/bh,H)}
+ return`<defs><clipPath id="row0"><path d="M-200 0H1224V${top}H-200Z"/></clipPath></defs><image href="${IMG['shul_'+lv]}" width="1024" height="1536" data-lv="${lv}"/>${shulFloor('shul_'+lv)}<g id="cong">${none?'':`<g id="you" clip-path="url(#row0)">${G(at,b)}</g>`}</g>`}

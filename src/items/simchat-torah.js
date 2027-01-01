@@ -102,8 +102,8 @@ function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kis
  await until('simt','I sit down in the sukkah to eat, as I have all week. Do I say Leishev basukkah tonight?','',[['say','Say Leishev basukkah'],['eat','Eat without saying it']],'eat',{say:'Outside Israel we eat in the sukkah on Shemini Atzeret, and we don’t say Leishev.'});if(gone())return;
  await okay('','','Clear the table');if(gone())return;
  await until('simt','My lulav is leaning in the corner. In the morning, do I take it to shul?','',[['take','Put it by the door to take'],['leave','Leave it at home']],'leave',{take:'There’s no lulav today. The days for it are over.'});if(gone())return;
- await next(660,()=>shulView());if(gone())return;
- await yizkor('simt',next,gone,()=>shulView());if(gone())return;
+ await next(660,()=>shulView(0,'yt'));if(gone())return;
+ await yizkor('simt',next,gone,()=>shulView(0,'yt'));if(gone())return;
  await okay('At Musaf we begin asking for rain.','From Musaf on, I add new words to the Amidah.','Open my siddur');if(gone())return;
  {const L=[['met','מְחַיֵּה מֵתִים אַתָּה, רַב לְהוֹשִׁיעַ','Mechayeh metim atah, rav lehoshia'],['rain','מַשִּׁיב הָרוּחַ וּמוֹרִיד הַגֶּשֶׁם','Mashiv haruach umorid hageshem'],['chai','מְכַלְכֵּל חַיִּים בְּחֶסֶד','Mechalkel chayim bechesed']];
   await kept(()=>new Promise(f=>{cap('');panel(`<p class="und" role="status">Which line is the new one?<small>I’m looking for the wind and the rain.</small></p><div class="list sm6">${L.map(([k,h,t])=>`<button class="btn alt" data-ln="${k}"><span lang="he" dir="rtl" class="shl">${h}</span><br><small>${t}</small></button>`).join('')}</div>`,0);sheet();
@@ -156,7 +156,7 @@ function simchatTorah(){const my=++run,gone=()=>my!==run;(async()=>{const o={kis
   await okay('Seven hakafot.','','Watch the scrolls go home');if(gone())return}
 
  /* ======== 5. Simchat Torah morning: the end, and straight back to the beginning ======== */
- await next(600,()=>shulView());if(gone())return;
+ await next(600,()=>shulView(0,'yt'));if(gone())return;
  await okay('The next morning we dance seven times round again. Then the Torah is read.','Today we reach the very end of it.','Listen');if(gone())return;
  const page=(he,en,src)=>`<div class="page mz5" style="--c:#2f6b57"><p class="he">${he}</p><p class="tr">${en}</p><p class="tr" style="opacity:.7;font-size:.86em">${src}</p></div>`;
  await next(630,()=>view('bimah',600,''));if(gone())return;
