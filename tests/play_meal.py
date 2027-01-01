@@ -3,6 +3,7 @@ Calls meal() as a chapter would, and plays it by tapping the things on the table
 home     a loaf on a weekday, shown; I eat it plain
 friends  challot on Shabbat and Rosh Chodesh, asked, with wrong answers first: Retzei, then Ya'aleh veYavo, and no zimun
 many     challot on Chanukah with three men: someone else says Hamotzi, a zimun for Daniel and for Rachel, Al Hanissim
+hall     the big hall of sheva-table.js, as for a brit: ten men and no wedding words
 two      Daniel and one other man: no zimun
 plain    no bread: Mezonot, Ha'etz, Ha'adamah, Shehakol in that order, wrong taps first, then Al Hamichyah and Borei Nefashot
 Prints ERRORS [] if all is well"""
@@ -11,6 +12,7 @@ from playwright.sync_api import sync_playwright
 MEALS={'home':dict(at='home',bread='loaf',food=['soup','salad'],teach=1),
  'friends':dict(at='friends',bread='challot',food=['soup','chick'],day=['shab','rc'],men=1,teach=0,talk=[['Leah: “Who made the soup?”','','“I did.”']]),
  'many':dict(at='many',bread='challot',food=['chick','salad'],day=['chan'],men=3,lead='Ezra',motzi='Ezra',mayim='Ezra',teach=1),
+ 'hall':dict(at='sheva',hall=dict(names={},out=['norm']),bread='loaf',food=['soup','chick'],men=12,ten=1,lead='The Rabbi',up='rb',mayim='Ezra',teach=1),
  'two':dict(at='noa',bread='challot',food=['soup'],day=['yt'],yt='sukkot',men=1,teach=1),
  'plain':dict(at='noa',food=['yoghurt','salad','apple','rusk'],teach=0)}
 def run(p,who,W,H,kind):
@@ -68,7 +70,7 @@ def run(p,who,W,H,kind):
         if o.get('mayim'):pg.wait_for_selector('#panel [data-v=ok]');ok('mayim acharonim' in cap(),cap());sh('mayim');go()
         z=o['men']+(who=='m')>=3 if o.get('men') else False
         if z:
-            pg.wait_for_selector('#panel [data-v=ok]');ok('nevarech' in cap(),cap());sh('zimun');go();say();ok(said[-1]=='I answer','zimun 1');sh('zimun2');go();say();ok(said[-1]=='I answer','zimun 2')
+            pg.wait_for_selector('#panel [data-v=ok]');ok('nevarech' in cap(),cap());sh('zimun');go();say();ok(said[-1]=='I answer','zimun 1');sh('zimun2');ok(('Eloheinu' in cap())==bool(o.get('ten')),'ten men: '+cap());go();say();ok(said[-1]=='I answer','zimun 2')
         elif o['teach']:ok('nevarech' not in cap(),'a zimun without three men')
         D=o.get('day',[]);want=(['hanis'] if 'chan' in D or 'pur' in D else [])+(['retzei'] if 'shab' in D else [])+(['yaaleh'] if 'rc' in D or 'yt' in D else [])
         for w in want:
