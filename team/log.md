@@ -2049,3 +2049,14 @@ Queue 2b. The chair at lower left is empty for the approved Rabbi. It angles tow
 ## 1 January, 19:30 SA time · Helper · The power cut, the mezuzot, Zachor, the half shekel and two fasts
 Done: numbers 14, 22, 24 and 25 of `team/designs/not-taught-yet.md`, each inside a chapter that was there already. See `team/game-state.md`. Left out: the mezuzot when I move out (Mezuzah 6:11), since no chapter has a place for it.
 For Sam: daybreak on the Fast of Gedaliah (05:04 on 4 October 2027) and the Tenth of Tevet (04:15 on 9 January 2028) is worked out, and needs checking against the Beth Din's list.
+
+## 1 January, 19:35 SA time · Editor · Painter's evening, all in the game
+Done: thirty of Painter's pictures have their places. The Beth Din's room with its dayanim, the sponsored Kiddush, the mended kitchen at Chol Hamoed, the Omer board with a pocket for each night, the twins' first candles, the box of wedding presents, the pins, the lost things, cereal and its cupboard, the rice pot, the glass at Purim, the front and side doors of the shul, the yard for Kiddush Levana, the third meal and Tisha B'Av by day.
+- The calendar on the wall is a real Hebrew month now. I tap a day, and turn the months. Fasts that fall on Shabbat move.
+- Yizkor and the break on Yom Kippur are in Shabbat clothes. They were in weekday ones.
+- The porch step is gone from Kiddush Levana, because Painter's shul has no porch. The doorway teaches the same thing.
+- Joined: pizza, a cone and a cake; soup with Pieter; the smells outdoors; the power cut, the mezuzot, Zachor, the half shekel and two fasts.
+Daybreak on the two new fasts is worked out in the same way that gives both of the Beth Din's times for 2027 to the minute, so it isn't a question for Sam.
+Waits for Painter: the washing machine with its door shut (queue 25), and the women's side at Yizkor.
+Waits for Sam on his page: the friends at Kiddush, Daniel's helmet, and whether buchu is Atzei Besamim.
+Next: payday, from its helper. Then the laundry, and the read-through.

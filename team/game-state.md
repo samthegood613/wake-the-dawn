@@ -219,3 +219,10 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 - **Elul, the mezuzot are checked** (`mezuzot-checked.js`, `mezuzahCheck()`).
 - **Purim** opens with Zachor on the Shabbat before, and the half shekel comes before Mincha on the Fast of Esther (`purim-zachor.js`).
 - **The Fast of Gedaliah** opens the Ten Days, and **the Tenth of Tevet** is on Chanukah's page of nights (`minor-fasts.js`; `YEAR.tevet` has no row of its own). `mfStars()` is three stars and then a glass and a rusk, for any fast. In `coming-up.js` a fast with `day:1` goes by its day, and has its line on the day too.
+
+## Painter's evening (1 January)
+- `tools/prep_painter_jan1.py` cuts every picture that Painter sent on 1 January. New ones are added before its last line.
+- **The wall calendar** (`wall-luach.js`): `luachDays` and `luachFasts` are the days it knows. `tests/play_coming.py` checks that each of `luachDays` has its line on the opening page.
+- **Yizkor** (`yom-kippur.js`): Daniel's side aisle is painted (`yz_side`). Rachel's is drawn until Painter sends the women's side.
+- **Kiddush Levana** (`rosh-chodesh.js`, `yard9`): in the doorway I'm farther off, so I'm smaller.
+- `art/out.webp` is the new front of the shul, everywhere.
