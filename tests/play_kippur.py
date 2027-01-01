@@ -17,7 +17,9 @@ def run(b,who,W,H):
     def v(k):pg.wait_for_selector(f'#panel [data-v={k}]');pg.wait_for_timeout(200);pg.click(f'#panel [data-v={k}]');pg.wait_for_timeout(250)
     def nx():pg.wait_for_selector('#panel [data-n]');pg.wait_for_timeout(200);pg.click('#panel [data-n]')
     pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');pg.wait_for_selector('[data-y=kip]');pg.locator('[data-y=kip]').scroll_into_view_if_needed();sh('year');pg.click('[data-y=kip]')
-    for i in range(3):pg.wait_for_selector('.page');sh(f'learn{i}');nx();pg.wait_for_timeout(200)
+    for i in range(9):
+        pg.wait_for_selector('.page');sh(f'learn{i}');last='ready' in pg.inner_text('#panel [data-n]');nx();pg.wait_for_timeout(200)
+        if last:break
     pg.wait_for_selector('[data-v=go]');sh('before');v('pray');ok('make peace' in cap(),cap());v('all');ok('sorry for' in cap(),cap());sh('why');v('go')
     pg.wait_for_selector('[data-v=ok]');sh('noa');v('ok');sh('thinks');v('ask' if who=='m' else 'help');sh('told');v('ok');sh('glad');v('ok')
     v('ok');v('heavy');ok('thirsty' in cap(),cap());v('none');ok('mitzvah' in cap(),cap());sh('meal');v('light');pg.wait_for_selector('#panel [data-v=go]');sh('invited')

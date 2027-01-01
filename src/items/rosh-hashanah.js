@@ -10,7 +10,7 @@
    A teruah is at least nine short sounds, and may be more if they don't stop (4:11). The tekiah is at least as long as what it surrounds (4:12) */
 YEAR.rosh={n:'Rosh Hashanah',s:'The night meal, and hearing the shofar',b:'Shulchan Aruch',src:'Orach Chaim 585 to 592',c:'#2c4a7c',p:[
  {h:'A day of shofar',t:['Rosh Hashanah is the start of the year, and the day of judgment. We crown Hashem as our King.','The Torah’s mitzvah for the day is to hear the shofar.']},
- {h:'Hearing it',qt:[['קודם שיתקע יברך לשמוע קול שופר','“Before he blows, he says the bracha ‘to hear the sound of the shofar’.”','Orach Chaim 585:2']],t:['The mitzvah is to hear, not to blow. One person blows for everyone, and says the brachot for us all.','I need to hear each sound from beginning to end, so I’m completely quiet.']},
+ {h:'Hearing it',qt:[['קודם שיתקע יברך לשמוע קול שופר','“Before he blows, he says the bracha ‘to hear the sound of the shofar’.”','Orach Chaim 585:2']],t:['The mitzvah is to hear. One person blows, and says the brachot, for everyone.','I hear each sound from beginning to end, and don’t talk.']},
  {h:'Three sounds',t:['Tekiah is one long, steady sound. Shevarim is three sighs. Teruah is a run of at least nine short sobs.','A tekiah always comes before and after.']}],go:rosh};
 /* the sounds are a real shofar (audio/README.md). The bars follow the recording: [start, length] in seconds */
 const SHO={tek:[[0,2.7]],tekl:[[0,4.9]],ged:[[0,9]],shev:[[0,.6],[.97,.6],[1.83,.65]],ter:Array.from({length:20},(_,i)=>[i*.112,.075])};

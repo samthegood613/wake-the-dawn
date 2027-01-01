@@ -22,7 +22,9 @@ def run(b,who,w,h):# the puppet show has its own test, play_television.py
             if not q:return
             q.dispatch_event('click');pg.wait_for_timeout(180)
     def learn():
-        for i in range(3):pg.wait_for_selector('.page');sh('learn') if i==1 else 0;pg.click('#panel [data-n]');pg.wait_for_timeout(200)
+        for i in range(9):
+            pg.wait_for_selector('.page');sh('learn') if i==1 else 0;last='ready' in pg.inner_text('#panel [data-n]');pg.click('#panel [data-n]');pg.wait_for_timeout(200)
+            if last:break
     old=pg.evaluate("localStorage.getItem('dawn_save5')")
     # from the first day there are two doors: a story for each of them, and every chapter
     ok(not pg.query_selector('[data-go]'),'carry on before anything has begun');sh('first')
