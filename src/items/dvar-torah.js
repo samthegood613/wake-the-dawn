@@ -14,10 +14,34 @@ const dvarOpen=()=>S.day===2&&!F().dv&&(F().mz||F().mz0&&(F().chat||{}).friend==
 function needTorah(){panel(`<h2>I’d like to learn something first</h2><p>Then I’ll have something to share with ${S.who==='m'?'Ezra':'Noa'}.</p><div class="list"><button class="btn" data-a>Go to my bookshelf</button><button class="btn alt" data-b>Not now</button></div>`,null,1);on('[data-a]',()=>{shut();walk(1740,shelf)});on('[data-b]',()=>{shut();cap('')})}
 /* Daniel shares it with Ezra, just the two of us, at my own table: Ezra's own words where Noa's only fit her */
 const DVEZ={kel:'I’ve got a new pot I haven’t used yet. Will you come with me when I take it?',say:'I’ve got a whole cupboard to sort out. I’ll do one shelf today.',thanks:'Then I’ll start now. Thank you for the tea.'};
-function ezraTable(){const[w,h]=META.ez3,H=500,mug=(x,y)=>`<g transform="translate(${x} ${y}) scale(.8)"><ellipse cx="75" cy="128" rx="92" ry="17" fill="#3a2417" opacity=".28"/>${pic('k_mug',0,0,150,135)}<ellipse cx="55" cy="20" rx="44" ry="8" fill="#a8431f" opacity=".85"/></g>`;
- easel(1200,800,600,roomPic('kit','')+pic('ez3',600-H*w/h/2,210,H*w/h,H)+`<path d="M180 560H1020V900H180z" fill="#a5764a" stroke="#3a2417" stroke-width="6"/><path d="M188 580H1012" stroke="#c99a68" stroke-width="9"/>`+mug(400,520)+mug(690,520));Z=[600,480,640];shulFit()}
+/* my table, with Ezra and two mugs. full: the tea is poured. The white dot is on my own mug */
+function ezraTable(full){const[w,h]=META.ez3,H=500,mug=(x,y)=>`<g transform="translate(${x} ${y}) scale(.8)"><ellipse cx="75" cy="128" rx="92" ry="17" fill="#3a2417" opacity=".28"/>${pic('k_mug',0,0,150,135)}${full?'<ellipse cx="55" cy="20" rx="44" ry="8" fill="#a8431f" opacity=".85"/>':''}</g>`;
+ easel(1200,800,600,roomPic('kit','')+pic('ez3',600-H*w/h/2,210,H*w/h,H)+`<path d="M180 560H1020V900H180z" fill="#a5764a" stroke="#3a2417" stroke-width="6"/><path d="M188 580H1012" stroke="#c99a68" stroke-width="9"/>`+mug(432,520)+mug(652,520)+TP('cup',408,476,136,124,'My mug'));Z=[600,480,640];shulFit()}
+/* a small drawing that stands in for a painting that isn't made yet, so that the shared meal can stand it on its table. Should move into meal.js */
+const standIn=(k,w,h,svg)=>{if(!IMG[k]){IMG[k]='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">${svg}</svg>`);META[k]=[w,h]}return k};
+/* I choose by tapping the thing. Anything that isn't in ok gets its reason, with the red outline. Should move into meal.js, beside its own tap */
+async function tapFor(k,c,sub,ok,why={}){let q;for(;;){q=await pickOne(c,sub,[]);if(ok.includes(q))break;A.no();helped(k);wrongCap();c=why[q]||why.x||c;sub=''}A.tick();return q}
+const sipIt=()=>{for(let i=0;i<2;i++)A.noise(420,.12,.1,i*.24,.7,'lowpass',700)};
+/* Food and drink away from a laid table: on a step, on the floor, at a restaurant. Should move into meal.js.
+   o.things: [id, its bracha, 1 if it is drunk]. o.draw(left) paints the place, with a .tp for each thing that is still there.
+   o.c: what stands over the picture at the start. o.k: the step a mistake is counted under. o.after: the brachot afterwards, if they aren't the usual ones.
+   Peninei Halacha, Berakhot: 9:8 the order (Mezonot, Hagafen, Ha'etz, Ha'adamah, Shehakol); 9:5 one bracha covers the rest of its kind that is in front of me;
+   10:2 and 10:4 afterwards Al Hamichyah for grain and Borei Nefashot for the rest; 10:10 a drink has a bracha after it when a revi'it is drunk without stopping */
+async function nosh(gone,o){const left=o.things.map(t=>t[0]),B=Object.fromEntries(o.things.map(t=>[t[0],t[1]])),wet=Object.fromEntries(o.things.map(t=>[t[0],t[2]])),said=[];let q,c=o.c||'';
+ const ate=id=>{wet[id]?sipIt():[0,1,2].forEach(i=>A.noise(1500,.12,.14,i*.2,.8));left.splice(left.indexOf(id),1);o.draw(left)};
+ for(const b of['mezonot','hagafen','haetz','haadamah','shehakol']){const has=left.filter(id=>B[id]===b);if(!has.length)continue;
+  o.draw(left);q=await tapFor(o.k,c,'',has,Object.fromEntries(left.map(id=>[id,`${SAY[b].n} comes before ${SAY[B[id]].n}.`])));if(gone())return;c='';
+  cap('');await sayIt(b);if(gone())return;said.push(b);
+  for(;;){ate(q);const l=left.filter(id=>B[id]===b);if(!l.length)break;q=await tapFor(o.k,`${SAY[b].n} covers this too.`,'',l,{x:`${SAY[b].n} covers what is left of its kind. That comes first.`});if(gone())return}}
+ cap('');for(const a of o.after||[...said.includes('mezonot')?['hamichyah']:[],...said.some(b=>b!=='mezonot')?['nefashot']:[]]){await sayIt(a);if(gone())return}
+ return said}
 /* Sam: not at her front door. We sit in her kitchen with tea */
-async function dvarAt(gone){const M=S.who==='m',pal=M?'Ezra':'Noa';M?ezraTable():noaTable(1);await okay(M?'Ezra: “Tea, thank you. Will you tell me something you’ve learnt?”':'Noa: “I’ve made tea. Will you tell me something you’ve learnt?”','','Yes, I’ll share something');if(gone())return;
+async function dvarAt(gone){const M=S.who==='m',pal=M?'Ezra':'Noa',mine=()=>$('#shul svg').insertAdjacentHTML('beforeend',TP('cup',339,822,156,160,'My mug'));
+ /* the tea is poured in front of me, and I say Shehakol with the mug in my hand (Peninei Halacha, Berakhot 8:3). Tea that is sipped slowly has no bracha after it (10:10; Sam, 31 December) */
+ if(M){ezraTable(0);await tapFor('dvar','Ezra has come for tea.','',['cup']);if(gone())return;A.pour();ezraTable(1)}
+ else{noaTable(0);await okay('Noa: “I’ve made tea.”','','Sit down');if(gone())return;noaTable(0,'',1);A.pour();cap('');$('#panel').innerHTML='';await wait(1500);if(gone())return;noaTable(1);mine()}
+ await tapFor('dvar','','',['cup']);if(gone())return;cap('');await sayIt('shehakol');if(gone())return;sipIt();M?ezraTable(1):noaTable(1);
+ await okay(M?'Ezra: “Will you tell me something you’ve learnt?”':'Noa: “Will you tell me something you’ve learnt?”','','Yes, I’ll share something');if(gone())return;
  let k,o,t;for(;;){k=await pickOne('What shall I share?','',learnt().filter(q=>DV[q]).map(q=>[q,TOPIC(q).t]));if(gone())return;const d=DV[k];
   o=await pickOne('How shall I start?','',[['q',d.q],['me',d.me]]);if(gone())return;
   await under(d.say,TOPIC(k).b.n+', '+TOPIC(k).src,[['ok','What do I take from it?',1]]);if(gone())return;

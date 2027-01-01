@@ -4,6 +4,10 @@
    Built in wireframe: the kitchen, rooms and street we have stand in, and the small things are drawn here.
    Halachah: only Peninei Halakha, Festivals (book 12), English, ph.yhb.org.il/en/12-CC-SS. Section numbers are beside each rule below, as CC-SS.
    The candles on Friday night as on any Shabbat (12-02-02 says the order, and Sam: Daniel says the bracha first).
+   Kiddush and the meals (02-05, 02-06): at night the bracha on the wine, then the bracha on the day, then Shehecheyanu; by day the bracha on the wine with a
+   verse before it (Vayikra 23:44); bread at the meal by night and by day; Ya'aleh veYavo in bentshing. Each meal is the shared meal (meal.js).
+   The cheesecake is Shehakol with Borei Nefashot after it, and the tea is Shehakol with nothing after it (Berakhot 8:3, 10:4, 10:10, and tea-at-noas.js; Sam, 31 December).
+   The words of Kiddush are the siddur's: its middle is the same as the Amidah's (Sefaria, Siddur Ashkenaz, Shalosh Regalim, Sanctity of the Day).
    The Hebrew is Sefaria's: the eruv bracha as in Kitzur Shulchan Arukh 102, the Yom Tov candles as in Siddur Sefard (the words are the same) */
 YEAR.yomtov={n:'Yom Tov in my kitchen',s:'Shavuot at home, and then Shabbat',b:'Peninei Halacha',src:'Festivals 2 to 8',c:'#2c4a7c',own:1,p:[],go:yomTovKitchen};
 THUMB.yomtov=()=>`<img src="${IMG.kit}" alt="" style="object-position:50% 70%"><svg viewBox="-60 -70 120 120"><circle r="50" fill="#fdf7e8cc"/><path d="M-30 -6h60v26q0 14 -14 14h-32q-14 0 -14 -14z" fill="#3f7fc4" stroke="#3a2417" stroke-width="3"/><path d="M-34 -6h68" stroke="#3a2417" stroke-width="5" stroke-linecap="round"/><path d="M-12 -18q-8 -10 0 -20M10 -18q8 -10 0 -20" fill="none" stroke="#3a2417" stroke-width="3" stroke-linecap="round"/></svg>`;
@@ -11,7 +15,16 @@ THUMB.yomtov=()=>`<img src="${IMG.kit}" alt="" style="object-position:50% 70%"><
 Object.assign(SAY,{
  ytEruv:{n:'The bracha on the eruv',he:'עירוב תבשילין',en:'Holding the food',ph:[B1,K1,['עַל מִצְוַת עֵרוּב','al mitzvat eruv','concerning the mitzvah of the eruv.']]},
  ytNer:{n:'Lighting the Yom Tov candles',he:'הדלקת נרות',en:'Before lighting',ph:[B1,K1,['לְהַדְלִיק נֵר שֶׁל יוֹם טוֹב','lehadlik ner shel Yom Tov','to light the Yom Tov light.']]},
+ ytKid:{n:'Kiddush for Yom Tov night',he:'קידוש',en:'Over a full cup',part:['The bracha on the wine.','The bracha on the day.','Shehecheyanu.'],ph:[B1,['בּוֹרֵא פְּרִי הַגָּפֶן','borei pri hagafen','who creates the fruit of the vine.'],
+  B1,['אֲשֶׁר בָּחַר בָּנוּ מִכָּל עָם, וְרוֹמְמָנוּ מִכָּל לָשׁוֹן, וְקִדְּשָׁנוּ בְּמִצְוֹתָיו','asher bachar banu mikol am, veromemanu mikol lashon, vekideshanu bemitzvotav','who chose us from every people, raised us above every tongue, and made us holy with His mitzvot.'],
+  ['וַתִּתֶּן לָנוּ ה׳ אֱלֹהֵינוּ בְּאַהֲבָה מוֹעֲדִים לְשִׂמְחָה, חַגִּים וּזְמַנִּים לְשָׂשׂוֹן','Vatiten lanu, Hashem Eloheinu, be’ahavah mo’adim lesimchah, chagim uzmanim lesason','In love You gave us, Hashem our God, appointed times for gladness, festivals and seasons for joy:'],
+  ['אֶת יוֹם חַג הַשָּׁבֻעוֹת הַזֶּה, זְמַן מַתַּן תּוֹרָתֵנוּ','et yom Chag haShavuot hazeh, zman matan Torateinu','this day of the festival of Shavuot, the time our Torah was given …'],
+  ['בָּרוּךְ אַתָּה ה׳, מְקַדֵּשׁ יִשְׂרָאֵל וְהַזְּמַנִּים','Baruch atah Hashem, mekadesh Yisrael vehazmanim','Blessed are You, Hashem, who makes Israel and the festive seasons holy.'],
+  B1,['שֶׁהֶחֱיָנוּ וְקִיְּמָנוּ וְהִגִּיעָנוּ לַזְּמַן הַזֶּה','shehecheyanu vekiyemanu vehigi’anu lazman hazeh','who kept us alive, looked after us, and brought us to this time.']]},
+ ytKidDay:{n:'Kiddush by day',he:'קידושא רבא',en:'Over a full cup',ph:[['וַיְדַבֵּר מֹשֶׁה אֶת מֹעֲדֵי ה׳ אֶל בְּנֵי יִשְׂרָאֵל','Vayedaber Moshe et mo’adei Hashem el benei Yisrael','Moshe told the children of Israel the appointed times of Hashem.'],B1,['בּוֹרֵא פְּרִי הַגָּפֶן','borei pri hagafen','who creates the fruit of the vine.']]},
  ytSheh:{n:'Shehecheyanu',he:'שהחיינו',en:'For reaching this day',ph:[B1,['שֶׁהֶחֱיָנוּ וְקִיְּמָנוּ וְהִגִּיעָנוּ לַזְּמַן הַזֶּה','shehecheyanu vekiyemanu vehigi’anu lazman hazeh','who kept us alive, looked after us, and brought us to this time.']]}});
+/* a woman who said Shehecheyanu as she lit doesn't say it again at Kiddush */
+SAY.ytKid0={...SAY.ytKid,part:SAY.ytKid.part.slice(0,2),ph:SAY.ytKid.ph.slice(0,7)};Object.assign(PAGES,{ytKid:[2,5,2],ytKid0:[2,5]});
 
 function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==='w',pal=W?'Noa':'Ezra',o={};let q;
  const L='stroke="#3a2417" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"',
@@ -91,7 +104,13 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
   /* a plain stand-in for someone not yet painted: my neighbour, and the Rabbi on his way home */
   person=(x,y,coat,name)=>`<g ${L}><path d="M${x-50} ${y}l8 -150h84l8 150z" fill="#3a3a4a"/><path d="M${x-72} ${y-140}q4 -130 72 -130t72 130z" fill="${coat}"/><circle cx="${x}" cy="${y-312}" r="46" fill="#e8b890"/><path d="M${x-48} ${y-330}q48 -54 96 0z" fill="#2a2d38"/></g>${tag(x,y-390,name,34)}`,
   /* Shehecheyanu at Kiddush is best, and many women say it as they light (02-02) */
-  sheh=async()=>{if(o.sheh!=='light'){await okay('I make Kiddush over the wine. Near the end comes Shehecheyanu.','It thanks Hashem for keeping me alive to reach this day.','Say it');if(gone())return;await sayIt('ytSheh')}},
+  /* the table for Kiddush: the candles, and once it is laid the covered challot, the wine and the full cup. The paintings are Shabbat's (shabbat-day.js, shabbat-friday.js) */
+  /* the painted table, as on Rosh Hashanah (kiddushAt, rosh-hashanah.js). By night my two candles burn on it */
+  kidBack=night=>()=>{if(!night)return'';const[w,h]=META.sh_candles1,cw=250*w/h;return`<rect width="900" height="1350" fill="#101a4a" opacity=".26" pointer-events="none"/><ellipse cx="450" cy="958" rx="100" ry="14" fill="#3a2010" opacity=".3" pointer-events="none"/>`+pic('sh_candles1',450-cw/2,965-250,cw,250)},
+  layTab=()=>{const[w,h]=META.ml_home;easel(w,h,450,pic('ml_home',0,0,w,h)+kidBack(1)()+TP('tab',200,930,500,230,'My table'));Z=[450,880,760];shulFit()},
+  kid=(id,c,night=1)=>kiddushAt({at:'home',id,k:'yomtov',c,back:kidBack(night)},gone),
+  sheh=()=>kid(o.sheh==='light'?'ytKid0':'ytKid','Kiddush for Yom Tov is said over a full cup of wine.'),
+  supper=async m=>{const r=await meal({at:'home',teach:1,k:'yomtov',...m});return!r||r.left},
   whenSheh=async()=>{for(;;){q=await pickOne('Shehecheyanu. Do I say it now with my candles, or at Kiddush?','',[['light','Now, as I light'],['kid','At Kiddush'],...(o.askedS?[]:[['ask','Message my Rabbi']])]);if(gone())return;if(q==='ask'){await askS();if(gone())return;continue}o.sheh=q;return}},
   askS=async()=>{await step_(bub('Shehecheyanu on Yom Tov: with my candles, or at Kiddush?',1)+bub('Both are done. Kiddush is where it fits best, and many women say it as they light. Either way is good.'),[['ok','Thank you']]);o.askedS=1};
 
@@ -209,7 +228,10 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
  await hold('I turn it down, just enough.','','Turn the knob',v=>cook(sauce(2-v,v<.6)),900);if(gone())return;
  /* 05-02, 05-05 */
  await until('yomtov','Lunch is ready. What about the gas?','',[['off','Turn the knob off'],['blow','Blow the rings out'],['leave','Leave it burning']],'leave',{off:'Turning it off puts the flame out, and the food doesn’t need that. It stays on.',blow:'On Yom Tov I don’t put a flame out unless the food needs it.'});if(gone())return;
- await okay('I leave it burning, and keep cloths and paper well away.','There are Yom Tov gas timers, set before cooking, that turn the gas off by themselves.','Eat lunch');if(gone())return;
+ await okay('I leave it burning, and keep cloths and paper well away.','There are Yom Tov gas timers, set before cooking, that turn the gas off by themselves.','Go to the table');if(gone())return;
+ /* Kiddush by day, and then the meal with bread (02-05) */
+ await kid('ytKidDay','By day, Kiddush is the bracha on the wine, with a verse before it.',0);if(gone())return;
+ if(await supper({bread:'challot',food:['soup'],day:['yt'],yt:'shavuot'}))return;
 
  /* ================= 4. carrying: what's useful today (06-01, 06-02) ================= */
  await next(900,()=>atDoor());if(gone())return;
@@ -224,7 +246,10 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
    if(!got.has('key')){wrong();c='I’ll need to get back in. My key is useful today, so it comes.';continue}
    break}}
  await next(905,()=>scene(1190,898,`<image href="${IMG.street}" width="1190" height="898"/><g><animateTransform attributeName="transform" type="translate" from="-260 0" to="240 0" dur="3.2s" fill="freeze"/>${me(450,880,440)}<g transform="translate(505 690) scale(1.3)">${S_('M-44 -4h88l-10 28h-68z','#3f7fc4')+S_('M-36 -26h72v22h-72z','#f5e2b0')}</g></g>`,[200,400,700,500]));if(gone())return;
- await okay(`${pal}: “Chag sameach! You carried it over!”`,'','Walk home');if(gone())return;
+ await okay(`${pal}: “Chag sameach! You carried it over!”`,'','Sit down');if(gone())return;
+ /* the cheesecake, at their table. It is a drawing until it is painted, and Ezra's table is the plain one until his is painted */
+ MFOOD.yt_cake=[standIn('yt_cake',240,170,'<ellipse cx="120" cy="128" rx="114" ry="36" fill="#fdf6e6" stroke="#3a5a86" stroke-width="6"/><g stroke="#3a2417" stroke-width="4" stroke-linejoin="round"><path d="M44 60v44q76 34 152 0v-44z" fill="#f6e3a8"/><path d="M44 96v8q76 34 152 0v-8q-76 34 -152 0z" fill="#b9793a"/><ellipse cx="120" cy="60" rx="76" ry="27" fill="#d99a48"/><path d="M120 60L180 76M120 60V87" fill="none"/></g>'),210,'The cheesecake','shehakol'];
+ if(await supper({at:W?'noa':'home',food:['yt_cake']}))return;
 
  /* two things lost on the way home (lost-property.js; Moadim 6:1, 6:5): the toy comes with me, the money stays where it is.
     Shabbat follows this Yom Tov, so both notices wait for Saturday night */
@@ -239,6 +264,9 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
  /* ================= 5. the second night: nothing made ready early; light after nightfall (09-05) ================= */
  await next(1000,()=>kitchen());if(gone())return;
  await until('yomtov','Late afternoon. Tomorrow is Yom Tov too, and I’m tempted to lay the table now, while it’s light.','',[['lay','Lay it now'],['cloth','Just put out the plates'],['sit','Sit down with a cup of tea']],'sit',{lay:'I don’t get the second day ready on the first. The table waits for tonight.',cloth:'Even the plates are getting ready for tomorrow. They wait for tonight.'});if(gone())return;
+ /* my cup of tea, on the counter: Shehakol, and nothing after it */
+ {const tea=(i,tp)=>scene(600,560,pic('sh_counter',0,0,600,559.7)+'<ellipse cx="300" cy="413" rx="36" ry="5" fill="#3a2a1a" opacity=".2"/>'+sdCup(250,i)+(tp?TP('cup',244,318,114,116,'My cup of tea'):''),[110,200,380,280]);
+  tea(2,1);await tapFor('yomtov','','',['cup']);if(gone())return;cap('');await sayIt('shehakol');if(gone())return;sipIt();tea(4);await pause(700);if(gone())return}
  {let n=0;const SKY=['#e9a860','#8a6a9a','#1c2250'],T=[1055,1085,1120],sky=()=>{S.t=T[n];draw(`<rect x="150" y="40" width="500" height="420" fill="${SKY[n]}" ${L}/><path d="M400 40v420M150 250h500" stroke="#8a5c34" stroke-width="14"/><path d="M150 400q130 -80 250 -20t250 -30v110h-500z" fill="#3a3a4a"/>`+(n===0?'<circle cx="540" cy="340" r="46" fill="#ffd45e"/>':'')+(n===2?[[220,100],[330,170],[480,90],[590,190],[270,300],[540,300],[450,200]].map(([x,y])=>`<path d="M${x} ${y-12}l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z" fill="#fff6e2"/>`).join(''):'')+`<rect x="130" y="460" width="540" height="30" fill="#8a5c34" ${L}/>`)};
   let c='The candles for the second night. When do I light them?';
   for(;;){sky();q=await pickOne(c,n===2?'Three stars are out.':'',[['light','Light them now'],['wait','Wait and watch the sky']]);if(gone())return;
@@ -252,8 +280,10 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
  table(new Set(['c0','c1']),1,1);
  await okay('I set the taper down and let it burn out.','I don’t put it out.','Good');if(gone())return;
  if(W){await whenSheh();if(gone())return;if(o.sheh==='light'){await sayIt('ytSheh');if(gone())return}}
+ /* now it is the second day, and the table may be laid. Then Kiddush and the meal */
+ layTab();await tapFor('yomtov','Now I lay the table.','',['tab']);if(gone())return;A.cloth();
  await sheh();if(gone())return;
- await okay('Now I lay the table, and we eat.','','Good night');if(gone())return;
+ if(await supper({bread:'challot',food:['chick','salad'],day:['yt'],yt:'shavuot'}))return;
 
  /* ================= 6. Friday: cooking for Shabbat (08-01), or the Rabbi's eruv (08-04) ================= */
  await next(600,()=>kitchen());if(gone())return;
@@ -282,7 +312,10 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
 
  /* ================= 7. Shabbat lunch, and Havdalah (08-02, 02-11) ================= */
  await next(780,()=>scene(1200,800,roomPic('living','')+me(455,744,410)+them(760,744,420),[280,250,660,520]));if(gone())return;
- await okay(o.eruv?`Shabbat lunch with ${pal}. I bring out the stew, and then the food from my eruv.`:`Shabbat lunch with ${pal}. I bring out the stew.`,o.eruv?'Many eat it on Shabbat: it has done one mitzvah, and now it helps another.':'Next time my own eruv will be on the table too.','Eat');if(gone())return;
+ await okay(o.eruv?`Shabbat lunch with ${pal}. I bring out the stew, and then the food from my eruv.`:`Shabbat lunch with ${pal}. I bring out the stew.`,o.eruv?'Many eat it on Shabbat: it has done one mitzvah, and now it helps another.':'Next time my own eruv will be on the table too.','Go to the table');if(gone())return;
+ /* Shabbat lunch: Kiddush by day, the two challot, the stew, and Retzei in bentshing. The bowl of soup stands in for the stew */
+ await kid('kidday','',0);if(gone())return;MFOOD.yt_stew=['ml_soup',165,'The stew'];
+ if(await supper({bread:'challot',food:['yt_stew'],day:['shab'],men:W?0:1}))return;
  await next(1140,()=>scene(1200,800,roomPic('living')+me(455,744,410),[280,250,660,520]));if(gone())return;
  {const HV={wine:'A cup of wine',spice:'Sweet spices',fire:'A plaited candle'},got=new Set(),
    tray=()=>draw(`<rect x="60" y="420" width="680" height="60" rx="20" fill="#c9ccd4" ${L}/>`+(got.has('wine')?S_('M160 270h110q0 90 -55 90t-55 -90z','#c9ccd4')+'<path d="M215 360v50M180 415h70" stroke="#3a2417" stroke-width="10"/>':'')+(got.has('spice')?S_('M350 300h100v115h-100z','#c9a66b')+S_('M350 300l50 -60 50 60z','#8a5c34'):'')+(got.has('fire')?'<path d="M575 415l30 -200M605 415l-30 -200" stroke="#3a2417" stroke-width="22"/><path d="M575 415l30 -200M605 415l-30 -200" stroke="#fdf3da" stroke-width="14"/>'+flame(590,225,100):''),'#2b2f55');

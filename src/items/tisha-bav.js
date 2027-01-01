@@ -4,7 +4,11 @@
    Built in wireframe: the rooms and people we have stand in, and the small things are drawn here.
    Halachah: team/sources/tisha-bav-tu-bishvat.md only. Peninei Halacha, Zemanim 6:3 and 6:4 (what happened), 9:1 to 9:3 (the meals, sitting),
    10:2 to 10:4 (the five things, who doesn't fast), 10:8 (shoes), 10:10 (learning), 10:11 (greetings), 10:13 (sitting low), 10:15 (the shul),
-   10:16 and 10:17 (tallit, tefillin, kinot, Nachem), 10:19 (afterwards). The verse is Eichah 1:1, from Sefaria */
+   10:16 and 10:17 (tallit, tefillin, kinot, Nachem), 10:19 (afterwards). The verse is Eichah 1:1, from Sefaria.
+   Each time I eat, it is played. The earlier meal is the shared meal (meal.js), with no meat, as in the Nine Days (Zemanim 8:13). The last meal, on the floor, uses its parts:
+   with bread I wash, say Hamotzi and bentsh (Berakhot 2:11, 2:13, 3:2, 3:6); without, each food has its bracha in order and Borei Nefashot follows (9:8, 10:4).
+   An egg is Shehakol (8:3). After the fast the water is alone in front of me, so its Shehakol comes first (9:8, end), then Ha'etz on the apple, and one
+   Borei Nefashot for both (10:4, 10:10) */
 YEAR.av={n:'Tisha B’Av',s:'A last meal, a low seat and Eichah',b:'Peninei Halacha',src:'Zemanim 6, 9 and 10',c:'#4a4458',own:1,p:[],go:tishaBav};
 THUMB.av=()=>`<img src="${IMG.shul3}" alt="" style="object-position:50% 58%;filter:brightness(.34) saturate(.5)"><svg viewBox="-60 -70 120 120"><circle r="52" fill="#ff9d3c2e"/><image href="${IMG.cand}" x="-7" y="-14" width="14" height="64"/><image href="${IMG.flame}" x="-8" y="-46" width="16" height="36"/></svg>`;
 function tishaBav(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who==='w',pal=W?'Noa':'Ezra',he=W?'she':'he';let q;
@@ -37,7 +41,8 @@ function tishaBav(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
  await next(780,()=>room('living','','' ,600,520,700,560));if(gone())return;
  await okay('It’s the afternoon before Tisha B’Av. The fast begins at sunset.',`Tonight and tomorrow we remember that both Temples were destroyed. ${pal} is coming round.`,'Go on');if(gone())return;
  await until('av','It’s early afternoon, and I’m hungry. What do I do?','',[['eat','Have a proper meal now'],['wait','Wait, and have one big meal just before sunset']],'eat',{wait:'A normal meal is eaten earlier in the afternoon. The last meal, before the fast, is a small and plain one.'});if(gone())return;
- A.cloth();await okay('I sit at my table and eat a normal meal.','There’s one more meal later, the seudah mafseket. It’s the last one before the fast.','Later that afternoon');if(gone())return;
+ {const r=await meal({at:'home',bread:'loaf',food:['soup','salad'],teach:1,k:'av'});if(gone()||r.left)return}
+ room('living','','',600,520,700,560);await okay('There’s one more meal later, the seudah mafseket. It’s the last one before the fast.','','Later that afternoon');if(gone())return;
 
  /* ---- the last meal: I choose, and the plate shows what I chose ---- */
  const FOOD=[['bread','Bread'],['egg','Boiled egg'],['lentils','Lentils'],['veg','Raw salad'],['fruit','Fruit'],['chicken','Chicken'],['fish','Fish'],['potato','Potatoes'],['wine','Wine']],
@@ -74,8 +79,18 @@ function tishaBav(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
  const corners=(x='')=>room('living','',low(who1,285,752,430,null)+low(who2,830,752,430)+x,555,590,760,400);
  A.cloth();corners(`<ellipse cx="285" cy="752" rx="54" ry="14" fill="#f4f0e6" stroke="#4a3a2c" stroke-width="3"/><g transform="translate(285 744) scale(.4) translate(-600 -545)">${o.meal.map(food).join('')}</g>`);
  await okay(`${pal}: “Of course. I’ll take the other corner.”`,`I sit low with my plate: ${list(o.meal)}. ${pal} sits across the room. We don’t chat.`,'Eat');if(gone())return;
- A.noise(500,.18,.09,0,.7);corners();
- await okay('I eat it quietly. It doesn’t take long.','Soon the sun will set.','Get up');if(gone())return;
+ /* my plate on the floor, close up. Each thing is tapped. The washing cup stands beside the plate when there is bread */
+ {const BR={egg:'shehakol',lentils:'haadamah',veg:'haadamah',fruit:'haetz',potato:'haadamah'},NM={bread:'The bread',egg:'The egg',lentils:'The lentils',veg:'The salad',fruit:'The apple',potato:'The potatoes'},
+   floor=(l,cup)=>{scene1(1200,800,cup?655:600,545,cup?620:450,260,`<rect x="-900" y="-900" width="3000" height="2600" fill="#b08a5e"/><path d="M-900 330h3000M-900 470h3000M-900 610h3000M-900 750h3000M150 330v140M760 330v140M420 470v140M1010 470v140M260 610v140M840 610v140" stroke="#8a6a44" stroke-width="4"/><ellipse cx="600" cy="553" rx="184" ry="116" fill="#3a2417" opacity=".25"/><ellipse cx="600" cy="545" rx="178" ry="112" fill="#f4f0e6" stroke="#4a3a2c" stroke-width="4"/><ellipse cx="600" cy="545" rx="150" ry="90" fill="none" stroke="#c9bfa8" stroke-width="3"/>${l.map(k=>`<g class="tp" data-g="${k}" tabindex="0" role="button" aria-label="${NM[k]}">${food(k)}<rect x="${AT[k][0]-48}" y="${AT[k][1]-40}" width="96" height="80" fill="transparent"/></g>`).join('')}${cup?`<g class="tp" data-g="cup" tabindex="0" role="button" aria-label="The washing cup"><ellipse cx="850" cy="604" rx="48" ry="9" fill="#3a2417" opacity=".3"/>${pic('o_natla',795,508,110,96.7)}<rect x="790" y="500" width="120" height="112" fill="transparent"/></g>`:''}`)},
+   left=[...o.meal],munch=k=>{for(let i=0;i<3;i++)A.noise(1500,.12,.14,i*.2,.8);left.splice(left.indexOf(k),1);floor(left)};
+  if(left.includes('bread')){floor(left,1);await tapFor('av','There’s bread, so I wash first.','',['cup'],{bread:'I wash my hands before Hamotzi.',x:'The bread comes first, and before it I wash my hands.'});if(gone())return;
+   await mealWash(1,'av');if(gone())return;await sayIt('netilat');if(gone())return;await mealDry();if(gone())return;
+   floor(left);await tapFor('av','I hold the bread in both hands.','',['bread'],{x:'First the bread.'});if(gone())return;cap('');await sayIt('hamotzi');if(gone())return;munch('bread');
+   let c='Hamotzi covers everything I eat with the bread.';while(left.length){q=await tapFor('av',c,'',left);if(gone())return;c='';munch(q)}
+   cap('');await mealBentsh([],{});if(gone())return}
+  else{await nosh(gone,{k:'av',things:left.map(k=>[k,BR[k]]),draw:l=>floor(l)});if(gone())return}
+  corners()}
+ await okay('Soon the sun will set.','','Get up');if(gone())return;
 
  /* ---- what I take to shul, while there's still time ---- */
  const BAG=[['eichah','A book of Eichah'],['cushion','A low cushion'],['torch','A small torch'],['water','A bottle of water']],bag=new Set();
@@ -182,9 +197,12 @@ function tishaBav(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
  await next(1100,()=>room('living','_n',stand(who1,520,752,430),560,580,500,440));if(gone())return;
  await until('av','The sun has just set, and I’m very thirsty. When may I drink?','',[['now','Now, the sun is down'],['stars','When the stars come out']],'stars',{now:'Not quite yet. The fast lasts until the stars come out.'});if(gone())return;
  await next(1125,()=>room('living','_n',[[150,200],[196,176],[232,226]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#fff6d8"/>`).join('')+table1(),600,545,520,330));if(gone())return;
- const glass=`<g transform="translate(560 540)"><path d="M-26 -48h52l-7 96h-38z" fill="#dff1ff99" stroke="#3a5a70" stroke-width="4"/><path d="M-22 -16h44l-4 60h-36z" fill="#7fc1e8"/></g>`;
  {let c='The stars are out. What do I have first?';for(;;){q=await pickOne(c,'',[['chicken','A chicken supper'],['water','Water and some fruit'],['wine','A glass of wine']]);if(gone())return;if(q==='water')break;wrong();c='Not yet. Until midday tomorrow, Ashkenazim eat no meat and drink no wine.'}}
- put('plate',glass+pic('ap0',620,510,90,66));A.glug();await okay('Cold water, and then an apple.','Meat and wine wait until midday tomorrow.',o.kind==='write'?'Pick up my phone':'Sit a little');if(gone())return;
+ /* the glass stands alone on my table, and the apple comes from the bowl afterwards */
+ {const tab=(l,sip)=>{put('plate',(l.includes('water')||sip?`<g ${sip?'':'class="tp" data-g="water" tabindex="0" role="button" aria-label="The glass of water"'}><ellipse cx="560" cy="590" rx="34" ry="8" fill="#3a2417" opacity=".25"/><g transform="translate(560 540)"><path d="M-26 -48h52l-7 96h-38z" fill="#dff1ff99" stroke="#3a5a70" stroke-width="4"/>${sip?'':'<path d="M-22 -16h44l-4 60h-36z" fill="#7fc1e8"/>'}</g><rect x="512" y="486" width="96" height="108" fill="transparent"/></g>`:'')+(l.includes('apple')?`<g class="tp" data-g="apple" tabindex="0" role="button" aria-label="The apple">${pic('ap0',620,510,90,66)}<rect x="616" y="500" width="98" height="84" fill="transparent"/></g>`:''));shulFit()};
+  await nosh(gone,{k:'av',things:[['water','shehakol',1]],draw:l=>tab(l,!l.length),after:[]});if(gone())return;
+  await nosh(gone,{k:'av',things:[['apple','haetz']],draw:l=>tab(l,1)});if(gone())return}
+ await okay('Meat and wine wait until midday tomorrow.','',o.kind==='write'?'Pick up my phone':'Sit a little');if(gone())return;
  if(o.kind==='write'){await okay('I write: “I’ve been distant, and there was no good reason. I’m sorry.”','','Send it');if(gone())return;A.tone(880,.12,.08);await okay('Sent. I put the phone down.','','Sit a little');if(gone())return}
 
  yearEnd('After Tisha B’Av',[`I ate ${list(o.meal)}, alone on the floor.`,

@@ -17,7 +17,9 @@ def run(b,who,W,H):
     def v(k):pg.wait_for_selector(f'[data-v={k}]',timeout=40000);pg.wait_for_timeout(200);pg.click(f'[data-v={k}]');pg.wait_for_timeout(200)
     def nx():pg.wait_for_selector('#panel [data-n]');pg.wait_for_timeout(200);pg.click('#panel [data-n]')
     pg.click('[data-yr]');pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');pg.click('[data-y=rosh]')
-    for i in range(3):pg.wait_for_selector('.page');sh(f'learn{i}');nx()
+    for i in range(9):
+        pg.wait_for_selector('.page');sh(f'learn{i}');last='ready' in pg.inner_text('#panel [data-n]');nx();pg.wait_for_timeout(200)
+        if last:break
     for k in('tek','shev','ter'):
         pg.click(f'[data-s={k}]')
         if k=='shev':pg.wait_for_timeout(900);sh('three')

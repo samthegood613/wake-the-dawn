@@ -2,9 +2,9 @@
    From Sam’s book 5.13 and Peninei Halacha, Moadim 3:2 and 13:8 to 13:12, and Prayer 10:7. Staying up is a custom, so going to bed is never a mistake.
    The Hebrew is from Sefaria: Ruth 1:16, Shemot 20:8 and Pirkei Avot 1:1. The painting is ChatGPT's */
 YEAR.shav={n:'The night of Shavuot',s:'Learning in shul',b:'Shulchan Aruch',src:'Orach Chaim 494',c:'#2c4a7c',p:[
- {h:'The day we received the Torah',t:['Shavuot comes at the end of the forty-nine days of the Omer.','It’s the day Hashem gave us the Torah at Sinai.']},
+ {h:'The day we received the Torah',qt:[['ביום חמשים לספירת העומר הוא חג שבועות','“The fiftieth day of the counting of the Omer is the festival of Shavuot.”','Orach Chaim 494:1']],t:['Shavuot comes at the end of the forty-nine days of the Omer.','It’s the day Hashem gave us the Torah at Sinai.']},
  {h:'A night of learning',t:['Many people stay up on the first night and learn Torah. It’s a custom, and nobody has to stay all night.','I can learn whatever I like. The Sages say we learn best what our heart wants to learn.']},
- {h:'Flowers and cheesecake',t:['We decorate the shul with flowers and branches, because the Torah gives life.','Many people eat dairy foods on the first day. One reason is that the Torah is compared to milk and honey.']}],go:shavuot};
+ {h:'Flowers and cheesecake',qt:[['ונוהגין לשטוח עשבים בשבועות בבית הכנסת והבתים זכר לשמחת מתן תורה','“The custom is to spread greenery in shul and at home on Shavuot, in memory of the joy of the giving of the Torah.”','The Rema, Orach Chaim 494:3'],['ונוהגין בכל מקום לאכול מאכלי חלב ביום ראשון של שבועות','“And the custom everywhere is to eat dairy foods on the first day of Shavuot.”','The Rema, Orach Chaim 494:3']],t:['We decorate the shul with flowers and branches, and many people eat dairy foods on the first day.']}],go:shavuot};
 const leaf=(src,h,he,en,b)=>new Promise(f=>{cap('');panel(`<div class="page" style="--c:#2c4a7c"><small>${src}</small><h3>${h}</h3><p class="he">${he}</p><p class="tr">${en}</p></div><div class="list" style="margin-top:10px"><button class="btn" data-n>${b}</button></div>`,0);document.body.className='pan sh';on('[data-n]',()=>{A.page();$('#panel').innerHTML='';f()})});
 /* the Ten Commandments in a few words each. My chavruta covers two of them */
 const COMM=['I am Hashem your God','Have no other gods','Don’t misuse Hashem’s name','Remember Shabbat','Honour your father and mother','Don’t murder','Be faithful in marriage','Don’t steal','Don’t lie as a witness','Don’t envy what others have'];
@@ -63,7 +63,12 @@ function shavuot(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='
   q=await pickOne('It’s three o’clock. I’ve read the same line three times.',`${C} is yawning too.`,[['tea','Tea from the urn',1],['air','The steps outside',1],['nap','Shut my eyes for a minute'],['bed','Go home to bed']]);if(gone())return;
   if(q!=='nap')sv.style.filter='';
   if(q==='bed'){bed=true;break}
-  if(q==='tea'){await okay('The urn has been on since before Yom Tov, and on Yom Tov I may make tea.','I say Shehakol.','Drink it');if(gone())return;
+  if(q==='tea'){/* the urn's own table (the paintings are shabbat-day.js's): a bag in a dry cup, then water from the tap, then Shehakol with the cup in my hand.
+     Peninei Halacha, Berakhot 8:3: tea is Shehakol. 10:10: sipped slowly, it has no bracha after it (Sam, 31 December) */
+   const urn=(i,an,tp)=>{easel(600,560,300,pic('sh_counter',0,0,600,559.7)+sdUrn(100,345,1,1)+(an?'<rect x="92" y="300" width="7" height="54" rx="3.5" fill="#cfe7ef"><animate attributeName="opacity" values="1;1;0" keyTimes="0;.85;1" dur="1.3s" fill="freeze"/></rect>':'')+'<ellipse cx="98" cy="413" rx="36" ry="5" fill="#3a2a1a" opacity=".2"/>'+sdCup(57,i,an?[5,.3]:0)+(tp?TP('urn',20,70,160,220,'The urn')+TP('cup',50,318,114,116,'My cup'):''));Z=[212,285,440];shulFit();$('#clk').textContent=clock()};
+   urn(5,0,1);await tapFor('shav','The urn has been on since before Yom Tov, and on Yom Tov I may make tea.','',['urn','cup']);if(gone())return;
+   A.pour();urn(2,1);cap('');await wait(1500);if(gone())return;urn(2,0,1);
+   await tapFor('shav','','',['cup'],{urn:'My cup is full.'});if(gone())return;cap('');await sayIt('shehakol');if(gone())return;sipIt();urn(4);await wait(700);if(gone())return;home();at(180);
    await okay(`${O} is at the tea table. “I keep thinking about Ruth,” ${ohe} says. “Naomi told her to go home, and she stayed.”`,'','Talk about it');if(gone())return;
    const r=await pickOne(`${O}: “Why do you think she stayed?”`,'',[['k','She couldn’t leave Naomi alone'],['h','She had found her home'],['d','I don’t know yet']]);if(gone())return;
    await okay({k:'“That’s what I thought. The kindness came first.”',h:'“I like that. I hadn’t seen it that way.”',d:'“Nor do I. Let’s ask the Rabbi tomorrow.”'}[r],`${C} is waving from the door.`,'Go back in');if(gone())return;

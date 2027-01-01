@@ -1,4 +1,5 @@
 import sys,os
+from taps import make
 from playwright.sync_api import sync_playwright
 # plays Rosh Chodesh: wrong answers first, then right. python3 tests/play_roshchodesh.py m,390,780 w,320,568
 # Daniel catches the slip in time and packs his tefillin; Rachel davens at home at night, is late with the slip, says Hallel,
@@ -75,9 +76,9 @@ def run(b,who,W,H):
     see('fast');sh('food');wrong('fast','We don’t fast','make');see('usual');sh('supper');wrong('usual','add a special dish',None);v('chick' if m else 'pud')
     see('yes');sh('bread');v('yes' if m else 'no')
     btn('Spread a cloth');btn('Add flowers');sh('table');btn('Sit down to eat')
-    if m:
-        nxt('ate');see('first');sh('bentch');wrong('first','joins Rachem',None);wrong('good','joins Rachem','rachem');wrong('yes','don’t repeat bentching','no','forgot_bentch')
-    else:nxt('no_bread')
+    K=make(pg,E,sh)
+    if m:K.meal(1,['rc_treat','salad'],add=['Ya’aleh veYavo'],shot='meal');see('yes');wrong('yes','don’t repeat bentshing','no','forgot_bentsh')
+    else:K.meal(0,[('salad','adamah'),('rc_treat','Shehakol')],shot='meal')
     if m:
         nxt('saturday');see('old');sh('wear');wrong('old','nicely dressed','nice')
         pg.wait_for_selector('[data-b]');sh('doorway');press('[data-b]');has('still a roof','roof');sh('roof')
