@@ -44,7 +44,9 @@ The same approved figure, standing the same way, in each outfit, in rows on gree
 7. Yom Kippur: a plain white kittel with a white belt, over a white shirt, with white cloth shoes and a white kippah.
 No logos or writing on anything.
 
-STAGE 6. THE POSES, each in the outfit named, full length on green: standing and teaching with one hand open (6); sitting, seen from the front (6); raising a full silver Kiddush cup in the right hand (3); dancing with one arm raised (1); standing under a chuppah, reading from a page (1); walking, from the side (2); on the phone (6); standing with a lulav in the right hand and an etrog in the left (4); standing in the kittel with a closed machzor (7).
+## 6. The poses
+
+In order, each in the outfit named, full length on green: standing and teaching with one hand open (6); sitting, seen from the front (6); raising a full silver Kiddush cup in the right hand (3); dancing with one arm raised (1); standing under a chuppah, reading from a page (1); walking, from the side (2); on the phone (6); standing with a lulav in the right hand and an etrog in the left (4); standing in the kittel with a closed machzor (7).
 
 ## Sam's answers
 - **The six heads:** number 5, with the beard as in the sketch. "Now we're talking" to the smile, then "a rounder beard rather than square, just neat".
