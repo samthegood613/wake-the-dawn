@@ -7,7 +7,7 @@ Updated by ChatGPT, 30 December 2026.
 - After Monday, either character can choose Short on time. A lift is coming. Choose the prayers, check the plan against the Shacharit chart and try again with another time. The last plan stays on the device, separate from the morning save. This exercise records no prayers as said.
 - Home: Modeh Ani, washing, Asher Yatzar, tzitzit, dressing, shoes, the morning brachot (with the brachot about identity), the brachot on Torah, davening at home (Rachel).
 - Out: the mezuzah at the door, the street, the map, and shul with eight moments of Shacharit, plus Torah reading on Monday.
-- Breakfast: apple, yoghurt, water or a full bread meal, with brachot before and after. On Tuesday I can have the apple and yoghurt together, and choose which to say a bracha on first (`src/items/breakfasts.js`).
+- Breakfast: I open the fridge and take juice, yoghurt, cheese or an apple, or tap the fruit, rusks or bread on the counter. The food stands on my table, and I tap it for its bracha and then to eat. Bread is still a panel. On Tuesday the apple and yoghurt can come out together, and I tap the one to bless first. Coffee from the kettle, before davening (black) or after.
 - Banana, rusk and orange juice are built and hidden. Each appears once its pictures are in `art/`: `ba0` to `ba2`, `ru0` to `ru2`, `oj0` to `oj2`. The rusk also needs a jar people can see on the counter.
 - The bookshelf (`src/items/bookshelf.js`): six books on a painted shelf (`shelf`, `contents`, `openBook`), nine things to learn. `dawn_ribbon_m` and `dawn_ribbon_w` keep the page where I stopped. The mezuzah, the mikveh and two foods open once I've learnt how. What I've learnt is saved as `dawn_learnt_m` and `dawn_learnt_w`.
 - My dvar Torah (`src/items/dvar-torah.js`): on Tuesday, once Noa's mezuzah is up, I share something I've learnt with her.
@@ -145,3 +145,15 @@ Tuesday, after davening, from Noa's shopping message (`src/items/supermarket.js`
 
 ## 1 January (Editor)
 The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or a phone left in a pocket on Shabbat are shaken out at the front door, not lifted out.
+
+## 1 January, two new chapters (Editor)
+- **Wool and linen** (Every day, before the wedding): the verse and the rule, a rail of four suits (three coats for Rachel), labels to turn, the shaatnez laboratory, a microscope, the linen taken out.
+- **A few days by the sea** (Every day, after the morning after): packing by Leah's list, Tefillat HaDerech in full, the cottage kitchen kashered by tapping each thing and then what it needs, supper.
+
+## 1 January, joined the same night (Editor)
+- **Rosh Hashanah, Yom Kippur, Sukkot, Shemini Atzeret:** the meals are played with `src/items/meal.js`, with each day's Kiddush and its addition to bentshing. Havdalah after Yom Kippur is in `yom-kippur.js`.
+- **Seder, wedding, the week before Pesach, Noa's opening:** played step by step. A half-played seder or wedding from before this starts again.
+- **A shiur on lashon hara:** Every day, after "A message about Leah". Its page is in the Chafetz Chaim on the shelf.
+- **Meals in the rest of the year:** played with `meal()` and, for a bite or a cup, `nosh()` and `sipIt()` (`src/items/dvar-torah.js`). `tests/taps.py` is shared by their tests.
+- **The everyday page is ten units** (`UNITS`, `unitOpen`, `unitNext`, `unitEnd` in `two-doors.js`). A new everyday chapter is a part in `DAILY`, and then goes into a unit's list. A part that ends at home needs a line in `UDONE` and `UDID`; one that ends with `yearEnd` needs nothing.
+

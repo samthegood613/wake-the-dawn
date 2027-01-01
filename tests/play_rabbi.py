@@ -25,7 +25,7 @@ def run(p,who,W,H,turn):
     def begin(f={}):
         pg.evaluate("""([w,x])=>localStorage.setItem('dawn_save5',JSON.stringify({who:w,day:2,cup:false,f:{modeh:1,washed:1,netilat:1,wc:1,rinsed:1,asher:1,kippah:1,corners:1,tz:1,dressed:1,shoes:1,boker:1,torah:1,davened:1,made:1,chat:{friend:0},...x},x:2200,pose:'up',log:{},help:[],got:[],L:1,t:480}))""",[who,f]);pg.reload();pg.wait_for_timeout(900);pg.click('#who [data-go]');pg.wait_for_timeout(700)
     def door():pg.locator('.hs[data-h=door]').dispatch_event('click');pg.wait_for_selector('#panel [data-a]');pg.wait_for_timeout(300)
-    def living():pg.click('#go');pg.click('#panel [data-r=living]');pg.wait_for_selector('.hs[data-h=door]',state='attached');pg.wait_for_timeout(1500)
+    def living():pg.locator('.hs[data-h=x_living2],.hs[data-h=x_living]').first.dispatch_event('click');pg.wait_for_selector('.hs[data-h=door]',state='attached');pg.wait_for_timeout(1500)
     begin();door();sh('door');pg.click('#panel [data-ms2=stir]');pg.wait_for_selector('#panel .soup',timeout=20000);pg.wait_for_timeout(500);sh('pot')
     for q in(0,1):pg.click(f'#panel [data-q="{q}"]');pg.wait_for_timeout(500);print('  ',pg.inner_text('#wt'))
     sh('wrong');pg.click('#panel [data-q="2"]');pg.click('#panel [data-m=spoon]');pg.wait_for_timeout(700);pg.click('#panel [data-m=pot]');pg.wait_for_timeout(700);sh('aside')

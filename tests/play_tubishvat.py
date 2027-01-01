@@ -1,4 +1,5 @@
 import sys,os
+from taps import make
 from playwright.sync_api import sync_playwright
 # plays Tu Bishvat: m brings nothing of the seven kinds and leaves the tree a little crooked, w brings them and sets it straight.
 # python3 tests/play_tubishvat.py m,390,780 w,320,568. Prints ERRORS [] if all is well
@@ -36,10 +37,17 @@ def run(b,who,W,H):
     pg.wait_for_selector('[data-fr]');c('[data-go]');ok('still empty' in pan(),'empty: '+pan());c('[data-fr=sweets]');c('[data-go]');ok('asked for fruit' in pan(),'sweets only: '+pan());sh('sweets')
     for k in (('sweets','apple','naartjie') if who=='m' else ('grapes','figs','pom','dates','olives','apple','naartjie')):c(f'[data-fr={k}]')
     sh('plate');c('[data-go]');till('Come in');ok(('add some dates' if who=='m' else 'Grapes') in cap(),'noa: '+cap());sh('noa');v('ok')
-    if who=='m':till('Leah and Josh');sh('friends');v('ok')
-    till('seven kinds');sh('seven');v('ok')
+    # at the table: the seven kinds first, Ha'etz, Shehecheyanu on the first litchis of the summer, and Al Ha'etz after
+    K=make(pg,E,sh);till('seven kinds');sh('seven');v('ok');till('comes first');sh('order');v('ok')
     if who=='w':till('Sweets too');sh('sweets_noa');v('ok')
-    v('eat');ok('thank Hashem first' in cap(),'eat first: '+cap());v('bless');nx();till('taste it');sh('taste');tap('eat');till('I start with');sh('eaten');v('ok')
+    if who=='m':
+        K.tap('apple','table');pg.wait_for_timeout(300);ok('seven kinds comes first' in cap(),'apple first: '+cap());sh('apple_first')
+        K.tap('dates');K.say('etz','haetz');K.tap('litchi','covers');v('n');till('first time I eat it');sh('new_fruit');v('ok');K.say('Shehecheyanu','shehecheyanu');K.tap('apple','litchis_gone')
+    else:
+        K.tap('grapes','table');pg.wait_for_timeout(300);ok('Olives come before grapes' in cap(),'grapes first: '+cap());sh('grapes_first')
+        K.tap('sweets');pg.wait_for_timeout(300);ok('before Shehakol' in cap(),'sweets first: '+cap())
+        K.tap('olives');K.say('etz','haetz');K.tap('sweets','covers');K.say('Shehakol');K.tap('litchi');v('y');till('no Shehecheyanu');sh('not_new');v('ok');K.tap('figs')
+    v('x');till('Al Ha’etz');sh('after');v('ok');K.say('Al Ha’etz','alhaetz');till('Noa');sh('wraps');v('ok')
     # the tree
     till('planting');sh('garden');v('ok')
     pg.wait_for_selector('[data-dg]');c('[data-dg]');c('[data-en]');ok('roots stick up' in pan(),'shallow: '+pan());sh('shallow');c('[data-bk6]')

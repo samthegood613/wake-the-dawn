@@ -1,30 +1,41 @@
 /* ===== A SHIUR WITH THE RABBI: how a verse reaches my kettle =====
-   From Sam's book 2.5, "From Sinai to your Rabbi". The urn is Peninei Halacha, Shabbat 10:17. Shemot 20:10 and Devarim 17:11.
+   From Sam's book 2.5, "From Sinai to your Rabbi". The urn is Peninei Halacha, Shabbat 10:17. The tea is Berakhot 8:3. Shemot 20:10 and Devarim 17:11.
    The table starts empty. I find which book comes next, and each one adds a line to the answer. The picture is cut by tools/prep40.py */
 BOOKS.find(b=>b.id==='chumash').l.push({id:'road',t:'From a verse to my kettle',src:'Shemot 20:10',p:[
  {he:'לֹא תַעֲשֶׂה כָל מְלָאכָה',en:'You shall not do any melachah.'},
  {h:'How it reaches me',t:[],q:[['The Torah','the command'],['The Mishnah and Gemara','what melachah is'],['The Rambam','the rules, set out in order'],['The Shulchan Aruch','what we do'],['The Mishnah Berurah','each rule explained'],['Peninei Halacha','my own time']]},
+ {h:'In their own words',t:[],qt:[['אֲבוֹת מְלָאכוֹת אַרְבָּעִים חָסֵר אַחַת','“The main kinds of melachah are forty less one.”','Mishnah, Shabbat 7:2'],['יָד סוֹלֶדֶת בּוֹ — אָסוּר, אֵין יָד סוֹלֶדֶת בּוֹ — מוּתָּר','“If the hand pulls back from it, it is forbidden. If the hand doesn’t pull back, it is allowed.”','Gemara, Shabbat 40b']]},
+ {h:'In their own words',t:[],qt:[['אֶחָד הָאוֹפֶה אֶת הַפַּת אוֹ הַמְבַשֵּׁל אֶת הַמַּאֲכָל אוֹ אֶת הַסַּמְמָנִין אוֹ הַמְחַמֵּם אֶת הַמַּיִם הַכּל עִנְיָן אֶחָד הוּא','“One who bakes bread, or cooks food, or heats water: it is all one thing.”','Rambam, Hilchot Shabbat 9:1'],['דלא נוכל לשער ביד דיש שסולד מרתיחה מועטת ויש שאינו סולד','“We can’t measure by the hand, because one person pulls back from a little heat, and another doesn’t.”','Mishnah Berurah 318:89']]},
+ {h:'In their own words',t:[],qt:[['מותר ליתן קיתון של מים … כנגד האש להפיג צינתן ובלבד שיתנם רחוק מהאש','“A jug of water may stand facing the fire, to take off its chill, so long as it stands far from the fire.”','Shulchan Aruch, Orach Chaim 318:14'],['מותר להשתמש במיחם מים חשמלי, אלא שטוב להקפיד שהמים ירתחו לפני השבת','“One may use an electric urn, but it is good to make sure that the water boils before Shabbat.”','Peninei Halacha, Shabbat 10:17']]},
  {h:'My own Rabbi',he:'עַל פִּי הַתּוֹרָה אֲשֶׁר יוֹרוּךָ',en:'According to the teaching they teach you. (Devarim 17:11)',t:['The same question can have different answers in different communities.','My Rabbi gives the ruling for me.']}]});
 DV.road={q:'How does a verse in the Torah reach my kettle?',me:'I wanted to know about my kettle on Shabbat, and the Rabbi took out six books.',say:'The Torah says, “You shall not do any melachah.” The Mishnah and the Gemara explain what that means, and each book after them carries it a little further, up to my own Rabbi.',take:['When I see a rule, I’d like to ask where it comes from.','I’d like to learn a few lines of one of those books.'],noa:'So somebody was thinking about hot water all that time ago?'};
-/* name, when, what it adds, and where its book lies on the table */
+/* name, when, what it adds, where its book lies on the table, and its own words with the place (Sam: "try to give an actual quote"). All fetched from Sefaria.
+   The Mishnah's word is "the one who bakes": the Gemara (Shabbat 74b) says the list follows the making of bread, and the Rambam (Shabbat 9:1) that baking, cooking and heating water are one */
 const ROAD6=[['The Torah','','',4,894],
- ['The Mishnah and Gemara','from more than 1,500 years ago','“The Mishnah lists 39 kinds of melachah, and cooking is one of them.”',134,876],
- ['The Rambam','from about 850 years ago','“The Rambam gathers it all and sets it out in order: what counts as cooking, and what doesn’t.”',284,866],
- ['The Shulchan Aruch','from 1565','“The Shulchan Aruch tells us what to do. The Rema adds what Ashkenazim do.”',446,856],
- ['The Mishnah Berurah','from about 120 years ago','“The Mishnah Berurah goes through it line by line, and explains.”',612,843],
- ['Peninei Halacha','from our own time','“And this one was written in our own time. It talks about electric urns.”',798,824]];
+ ['The Mishnah and Gemara','from more than 1,500 years ago','“The main kinds of melachah are forty less one.”',134,876,'אֲבוֹת מְלָאכוֹת אַרְבָּעִים חָסֵר אַחַת','Mishnah, Shabbat 7:2'],
+ ['The Rambam','from about 850 years ago','“One who bakes bread, or cooks food, or heats water: it is all one thing.”',284,866,'אֶחָד הָאוֹפֶה אֶת הַפַּת אוֹ הַמְבַשֵּׁל אֶת הַמַּאֲכָל אוֹ אֶת הַסַּמְמָנִין אוֹ הַמְחַמֵּם אֶת הַמַּיִם הַכּל עִנְיָן אֶחָד הוּא','Rambam, Hilchot Shabbat 9:1'],
+ ['The Shulchan Aruch','from 1565','“A jug of water may stand facing the fire, to take off its chill, so long as it stands far from the fire.”',446,856,'מותר ליתן קיתון של מים … כנגד האש להפיג צינתן ובלבד שיתנם רחוק מהאש','Shulchan Aruch, Orach Chaim 318:14'],
+ ['The Mishnah Berurah','from about 120 years ago','“We can’t measure by the hand, because one person pulls back from a little heat, and another doesn’t.”',612,843,'דלא נוכל לשער ביד דיש שסולד מרתיחה מועטת ויש שאינו סולד','Mishnah Berurah 318:89'],
+ ['Peninei Halacha','from our own time','“One may use an electric urn, but it is good to make sure that the water boils before Shabbat.”',798,824,'מותר להשתמש במיחם מים חשמלי, אלא שטוב להקפיד שהמים ירתחו לפני השבת','Peninei Halacha, Shabbat 10:17']],
+/* the Rabbi opens a book: its own words are on a page under the table, as in the bookcase at shul. c: what he says as he opens it. Resolves like okay() */
+ open6=(c,ref,when,he,en,btn)=>kept(()=>new Promise(f=>{document.body.className='pan sh';cap(c);$('#panel').innerHTML=`<div class="page p6" style="--c:#6b4a24"><small>${ref}${when?`<i class="w6"> · ${when}</i>`:''}</small><p class="he sm">${he}</p><p class="tr sm">${en}</p></div><div class="list"><button class="btn" data-v="ok">${btn}</button></div>`;if(shulFit)shulFit();on('[data-v]',()=>{A.tick();A.page();f('ok')})}));
 /* how a 900 by 1350 scene lies on this screen: its scale, where its top is, how much of its width shows, and how far down the Rabbi sits so that the words never cover him */
 const fit6=()=>{const room=vh-(bigScreen()?210:165),s=vw>vh?room/1350:Math.max(room/1350,vw/900),top=Math.min(0,room-1350*s);return{s,top,V:Math.min(900,vw/s),d:Math.max(130,((bigScreen()?222:180)-top)/s-261)}};
 function shiurAt(who,tale){run++;S=fresh(who,2);S.yr='shiur';S.tale=tale;S.pose='up';S.t=1185;F().dressed=1;busy=false;tx=null;clearHint();$('#title').classList.remove('on');$('#lids').className='open';shiur6()}
 function shiur6(){const my=++run,gone=()=>my!==run;(async()=>{let q;const k=900/1024,d6=fit6().d,
  land=i=>{const[,,,x,y]=ROAD6[i],[w,h]=META['bk6_'+i];$('#shul #bks').insertAdjacentHTML('beforeend',`<g class="lnd">${pic('bk6_'+i,450+(x*k-450)*.84,y*k-(d6>250?60:0),w*k*.84,h*k*.84)}</g>`);A.cloth();A.tone(140,.12,.12)};
- view6();function view6(){easel(900,1350,450,`<g transform="translate(0 ${d6})"><g transform="scale(1 -1)">${pic('rabbi6',0,-2,900,1350)}</g>${pic('rabbi6',0,0,900,1350)}<g id="bks"></g></g>`)}
- await okay('The Rabbi: “Come and sit. There’s tea. What’s your question?”','A few others are already sitting round the table.','May I boil my kettle on Shabbat?');if(gone())return;
+ view6();function view6(){easel(900,1350,450,`<g transform="translate(0 ${d6})"><g transform="scale(1 -1)">${pic('rabbi6',0,-2,900,1350)}</g>${pic('rabbi6',0,0,900,1350)}<g id="bks"></g><g id="tea6"></g></g>`)}
+ /* a glass of tea stands at my place. I tap it and say Shehakol (Peninei Halacha, Berakhot 8:3). Sipped through the shiur, it has no bracha after it (10:10; Sam, 31 December) */
+ put('tea6',TP('tea',618,586,112,120,'My glass of tea'));
+ await tapFor('shiur','The Rabbi: “Come and sit. There’s tea.”','',['tea']);if(gone())return;cap('');await sayIt('shehakol');if(gone())return;sipIt();put('tea6','');
+ await okay('The Rabbi: “What’s your question?”','','May I boil my kettle on Shabbat?');if(gone())return;
  land(0);await okay('“Good. We start here. ‘You shall not do any melachah.’”','Shemot 20:10.','It doesn’t mention a kettle');if(gone())return;
  for(let i=1;i<6;i++){const later=ROAD6.slice(i+1).map((_,j)=>i+1+j),opt=shuffle([i,...shuffle(later).slice(0,2)]);let c=i===1?'“It doesn’t. So which book do we open next?”':'“And after that?”';
   if(opt.length>1)for(;;){q=await pickOne(c,'',opt.map(n=>[n,ROAD6[n][0]]));if(gone())return;if(+q===i)break;A.no();c=`“That one is ${ROAD6[q][1]}. There’s an older one here.”`}
-  land(i);if(i===1){await okay(ROAD6[1][2],'From more than 1,500 years ago','When is water cooked?');if(gone())return;await okay('“The Gemara asks that too. When it’s so hot that you pull your hand away.”','Shabbat 40b','What comes next?');if(gone())return;continue}
-  await okay(ROAD6[i][2],ROAD6[i][0]+', '+ROAD6[i][1],i<5?'What comes next?':'So what about my kettle?');if(gone())return}
+  land(i);const[n,when,en,,,he,ref]=ROAD6[i];
+  if(i===1){await open6('“The Mishnah lists them. The one who bakes is on the list, and cooking is the same melachah.”',ref,when,he,en,'When is water cooked?');if(gone())return;
+   await open6('“The Gemara asks that too.”','Gemara, Shabbat 40b','','יָד סוֹלֶדֶת בּוֹ — אָסוּר, אֵין יָד סוֹלֶדֶת בּוֹ — מוּתָּר','“If the hand pulls back from it, it is forbidden. If the hand doesn’t pull back, it is allowed.”','What comes next?');if(gone())return;continue}
+  await open6({2:'“The Rambam sets it all out in order.”',3:'“The Shulchan Aruch tells us what to do. The Rema adds what Ashkenazim do.”',4:'“The Mishnah Berurah explains each line. How hot is too hot?”',5:'“And this one was written in our own time.”'}[i],ref,when,he,en,i<5?'What comes next?':'So what about my kettle?');if(gone())return}
  await until('shiur','“You tell me. May you boil it on Shabbat?”','',shuffle([['urn','No, I boil the water before Shabbat'],['no','Yes, the Torah doesn’t mention kettles'],['ask','Yes, if I don’t cook anything in it']]),'urn',{no:'“It says ‘melachah’, and the Mishnah and Gemara tell us what that is. Boiling water is cooking.”',ask:'“The water itself is what gets cooked.”'});if(gone())return;A.good(4);
  await okay('“Boil it before Shabbat, and an electric urn can keep it hot.”','Peninei Halacha, Shabbat 10:17','I can still have tea');if(gone())return;
  q=await pickOne('“Now ask me something.”','',[['dis','What if two books disagree?'],['me','Which one do I follow?']]);if(gone())return;

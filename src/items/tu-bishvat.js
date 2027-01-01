@@ -5,6 +5,10 @@
    Halachah, all from team/sources/tisha-bav-tu-bishvat.md: it is the new year for trees, which decides the year a fruit belongs to for tithes and
    orlah (Yamim Nora'im 3:3 note; Kashrut 2:4); no Tachanun on the day or at Mincha the day before (Prayer 21:7); planting fruit trees is part of
    settling the Land (Kashrut 13:1). Fruit, the seven kinds and planting on the day are not there, so they are shown as what people do, never as rules.
+   The fruit at Noa's table, read in the Hebrew (ph.yhb.org.il/10-CC-SS), Berakhot: 9:10 a fruit of the seven kinds comes first, and among them olives, dates,
+   grapes, figs, pomegranates; one Ha'etz covers the other fruit. 17:14 and 17:15 Shehecheyanu the first time I eat a fruit in its season, if it isn't in the
+   shops all year; Sam: Ha'etz, then Shehecheyanu. 9:8 Ha'etz before Shehakol. 10:2 and 10:3 after a fruit of the seven kinds, Al Ha'etz, and it covers
+   the other tree fruit. Litchis ripen in the Cape summer, and are on Rabbi Melamed's list of seasonal fruit. The Hebrew is Siddur Ashkenaz (Sefaria).
    FOR SAM: the source file doesn't say what fixes a fruit's year. The sorting goes by when the fruit began to grow. Please check it */
 YEAR.tub={n:'Tu Bishvat',s:'No Tachanun, fruit and planting a tree',b:'Peninei Halacha',src:'Prayer 21:7',c:'#3f6b3a',own:1,p:[],go:tuBishvat};
 /* what there is to bring: what it's called, its picture (in a box 60 wide), whether it grows on a tree, and whether it's one of the seven kinds */
@@ -17,6 +21,12 @@ const FRUIT6={
  apple:['Apple',()=>`<image href="${IMG.ap0}" x="-6" y="2" width="72" height="56"/>`,1,0],
  naartjie:['Naartjie','<circle cx="30" cy="34" r="22" fill="#ee8d2a" stroke="#7a3d08" stroke-width="3"/><path d="M30 13q6 -10 16 -8q-4 10 -16 8z" fill="#5f8a36" stroke="#2c4215" stroke-width="2"/><path d="M17 30q3 -9 11 -10" fill="none" stroke="#ffc57a" stroke-width="3" stroke-linecap="round"/>',1,0],
  sweets:['Sweets',()=>`<image href="${IMG.p_sweet}" x="4" y="2" width="52" height="56"/>`,0,0]};
+/* Noa's own bowl: the first litchis of the summer. A tree fruit, and not one of the seven kinds */
+const LITCHI='<g fill="#c8414f" stroke="#5e1420" stroke-width="2.5"><circle cx="20" cy="38" r="15"/><circle cx="41" cy="38" r="15"/><circle cx="30" cy="20" r="15"/></g><path d="M14 34l3 3M24 44l3 -3M36 34l3 3M46 42l-3 -3M26 16l3 3M35 24l3 -3" stroke="#e58a8a" stroke-width="2" stroke-linecap="round"/>',
+ SEVEN5=['olives','dates','grapes','figs','pom'];
+Object.assign(SAY,{
+ tubSheh:{n:'Shehecheyanu',he:'שהחיינו',en:'For a fruit that is new this season',ph:[[BA,BAt,'Blessed are You, Hashem our God, King of the universe,'],['שֶׁהֶחֱיָנוּ וְקִיְּמָנוּ וְהִגִּיעָנוּ לַזְּמַן הַזֶּה','shehecheyanu vekiyemanu vehigi’anu lazman hazeh','who kept us alive, looked after us, and brought us to this time.']]},
+ alhaetz:{n:'Al Ha’etz',he:'על העץ',en:'After grapes, figs, pomegranates, olives and dates',ph:[[BA,BAt,'Blessed are You, Hashem our God, King of the universe,'],['עַל הָעֵץ וְעַל פְּרִי הָעֵץ …','al ha’etz ve’al pri ha’etz …','for the tree and for the fruit of the tree …']]}});
 const fruitArt=k=>{const d=FRUIT6[k][1];return typeof d==='function'?d():d},
  fruitAt=(k,x,y,w)=>`<g transform="translate(${x-w/2} ${y-w/2}) scale(${w/60})">${fruitArt(k)}</g>`,
  /* a plate, with what's on it in two rows */
@@ -82,18 +92,28 @@ function tuBishvat(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.
  const noas=(n=1,tp='')=>{S.t=960;const[w,h]=META['noa'+n],H=500;view('nr_kit',450,pic('noa'+n,450-H*w/h/2,560,H*w/h,H)+`<path d="M-10 960H910V1370H-10z" fill="#8a6440" stroke="#3a2417" stroke-width="6"/><path d="M-10 978H910" stroke="#b98e5c" stroke-width="9"/><g id="pl6n">${plate6(450,1070,230,shown)}</g>${tp}`);lookAt(450,920,720)};
  await next(()=>noas(1));if(gone())return;
  await okay(seven.length?`Noa: “Come in! Oh, look. ${named(seven).replace(/^./,x=>x.toUpperCase())}.”`:'Noa: “Come in! That looks lovely. I’ll add some dates.”',seven.length?'':'“My family always has them.”','Go in');if(gone())return;
- if(!W){await okay('Leah and Josh are already at the table.','Josh: “Good. We were waiting for you.”','Say hello');if(gone())return}
+ /* at her table: the painting of tea at Noa's, with the plate on the tray and her bowl of litchis beside it. Each fruit is there to tap */
+ const lit=[1],spot=(i,n)=>{const m=Math.min(4,n-(i<4?0:4)),j=i%4,d=n>4?63:70;return[371+(j-(m-1)/2)*d,962+(n>4?(i<4?-26:25):-8)]},
+  tabl=tap=>{S.t=960;const z=shown.length>4?63:66;view(tnTab(),450,`<g>${plate6(371,962,142,[])}${shown.map((k,i)=>{const[x,y]=spot(i,shown.length);return`<g ${tap?`class="tp" data-g="${k}" tabindex="0" role="button" aria-label="${FRUIT6[k][0]}"`:''}>${fruitAt(k,x,y,z)}<rect x="${x-z/2}" y="${y-z/2}" width="${z}" height="${z}" fill="transparent"/></g>`}).join('')}</g><ellipse cx="571" cy="984" rx="56" ry="21" fill="#3a2417" opacity=".3"/><ellipse cx="571" cy="976" rx="52" ry="22" fill="#dfe9ee" stroke="#4a5a7a" stroke-width="4"/>${lit[0]?`<g ${tap?'class="tp" data-g="litchi" tabindex="0" role="button" aria-label="The litchis"':''}><g transform="translate(537 918) scale(1.12)">${LITCHI}</g><rect x="530" y="914" width="82" height="76" fill="transparent"/></g>`:''}`);lookAt(424,880,612)};
+ if(!seven.length)shown.push('dates');
+ await next(()=>tabl());if(gone())return;
  await okay('Noa: “The Torah praises the Land for seven kinds.”','“Wheat, barley, grapes, figs, pomegranates, olives and dates.”','Sit down');if(gone())return;
- if(!seven.length){shown.push('dates');noas(1)}
+ await okay('Noa: “So a fruit of the seven kinds comes first. Olives, then dates, grapes, figs and pomegranates.”','Peninei Halacha, Berakhot 9:10','Look at the plate');if(gone())return;
  if(on1.includes('sweets')){await okay('Noa: “Sweets too! My little cousin will find those.”','','She will');if(gone())return}
- noas(1);
- await until('tub','Noa passes me the plate. Before the first fruit:','What do I do?',[['eat','Just eat it'],['bless','Say the bracha']],'bless',{eat:'This fruit grew on a tree. I thank Hashem first, and then I taste it.'});if(gone())return;
- cap('','');await sayIt('haetz');if(gone())return;
- const tasty=shown.filter(k=>FRUIT6[k][2]);
- noas(1,TP('eat',210,960,480,220,'The plate of fruit'));
- await pickOne('Now I taste it.','Tap the plate.',[]);if(gone())return;
- const first=tasty[0];shown.splice(shown.indexOf(first),1);A.good(3);noas(3);
- await okay(`I start with ${named([first])}.`,'Noa wraps up what’s left on the plate.','Take it to shul');if(gone())return;
+ /* the first fruit: Ha'etz on the one that comes first */
+ const PL=k=>k==='pom'?'Pomegranates':FRUIT6[k][0],first=SEVEN5.find(k=>shown.includes(k)),eat=k=>{for(let i=0;i<2;i++)A.noise(1500,.1,.12,i*.18,.8);if(k==='litchi')lit[0]=0;else shown.splice(shown.indexOf(k),1);o.ate.push(k);tabl(1)};o.ate=[];
+ tabl(1);await tapFor('tub','Noa passes me the plate.','',[first],{sweets:'Borei Pri Ha’etz comes before Shehakol.',...Object.fromEntries([...SEVEN5,'apple','naartjie','litchi'].map(k=>[k,SEVEN5.includes(k)?`${PL(first)} come before ${PL(k).toLowerCase()}.`:'A fruit of the seven kinds comes first.']))});if(gone())return;
+ cap('');await sayIt('haetz');if(gone())return;eat(first);
+ /* then whatever I like, in any order. The litchis are new this summer, and the sweets are Shehakol */
+ for(let c='Ha’etz covers the other fruit too.',sw=0;;c=''){q=await pickOne(c,'',[['x','“That’s enough for me”',1]]);if(gone())return;if(q==='x')break;
+  if(q==='litchi'){q=await pickOne('Noa: “The first litchis of the summer. Have you had any yet this year?”','',[['n','“Not yet”'],['y','“Yes, last week”']]);if(gone())return;
+   if(q==='n'){await okay('Shehecheyanu is for a fruit the first time I eat it in its season.','Ha’etz is said already, and covers the litchis.','Say it');if(gone())return;cap('');await sayIt('tubSheh');if(gone())return;o.sheh=1}
+   eat('litchi');c=q==='y'?'Then there’s no Shehecheyanu. It’s only for the first time in the season.':'';if(c){await okay(c,'','Go on');if(gone())return}continue}
+  if(q==='sweets'&&!sw){sw=1;cap('');await sayIt('shehakol');if(gone())return}
+  eat(q)}
+ tabl();const more=o.ate.some(k=>!SEVEN5.includes(k)&&k!=='sweets');
+ await okay(`I ate ${named([first])}, one of the seven kinds. Afterwards I say Al Ha’etz.`,more?'It covers the other fruit from trees too.':'','Say it');if(gone())return;cap('');await sayIt('alhaetz');if(gone())return;
+ tabl();await okay(shown.length?'Noa wraps up what’s left on the plate.':'Noa clears the plate away.','',shown.length?'Take it to shul':'Go to shul');if(gone())return;
 
  /* ---- 4. a tree in the shul garden. The children are planting, and I help ---- */
  const left=shown.filter(k=>k!=='sweets').slice(0,4);let deep=0,fill=0,wet=0,lean=24,stage='dig';

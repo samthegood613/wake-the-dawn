@@ -40,18 +40,26 @@ Already settled, so there's no need to ask:
 
 **Done today, all in `next`, thank you:** Rachel's dresses, Rachel at the candles, the study with the empty chair, the park, Pretzel, the shul at its four levels, and Adon Olam. The tefillin on the weekday men are right.
 
-### 1 and 2. What is left from the top of the list
-- f. **Kiddush with us in it:** a group of six at a kiddush table, standing on clear floor in front of it: Daniel, Ezra, Ari, Leah, Josh and Rachel, small glasses in hand, with a clear space the width of one man for the Rabbi. 1200 by 800. No mechitza here.
+**Also taken, thank you:** the six at Kiddush, Rachel's third meal, Melaveh Malkah, the Sukkot yard by day and by night, the sukkah's walls and roof, and the etrogim.
 
-### 3. Shabbat, what is left
-- b. Rachel's window table at dusk, laid for two, for the third meal: two challot, salads, no candles.
-- c. The park and Pretzel: painted. Thank you.
-- d. The table at home after Shabbat, for Melaveh Malkah: night, one plate, the end of a challah, a pot of tea.
+### 1. First, a correction to #351, the lulav and etrog in my hands
+The hands, the etrog and the two poses are right. **The myrtle and the willow are on the wrong sides.** I hold the lulav with its spine towards my face. The myrtle (short, rounded leaves) goes on my **right**, and the willow (long, thin leaves) on my **left**. Three myrtle branches, a little taller, and two of willow, a little shorter (Peninei Halacha, Sukkot 5:2).
+**Your question:** the tip stays **up** in every direction. Waving down, I lower my hands from my chest towards the floor with the tip still pointing up, never turned over (Sukkot 5:4). Forward, right, back and left, it is upright and leans a little that way. So please go on with the six directions, in two hands held together, the etrog touching the bundle.
+
+### 2. Sam has looked at your shul and hall pictures
+**He said yes to:** the weekday shul, the full shul, the kiddush hall, and Rachel at the candles. They are going into the game.
+**Three things to paint after his notes:**
+- a. **The shul standing.** Sam: "If its Amida we should be standing". The same view and the same four levels as your seated ones, with everybody on their feet, feet together, facing the ark, and their books in their hands. Start with Shabbat, then the full shul, then the weekday, then Yom Tov. Each man stands in front of his seat, never through the pew. Tallitot as in the seated ones, and tefillin on the weekday only.
+- b. **The third meal in shul, a new picture.** Sam: "Layout is a little like the last supper. Have the Rabbi in it and change the picture balance". So no long table seen from the front with everyone behind it. Look in from a corner of the hall at two or three round tables, men on every side of them, some with their backs to us, singing. Bread, salads and fish in the middle. Dusk in the windows. At the nearest table, on the left, leave **one empty chair turned towards us**: the Rabbi goes there, and we place him. 1024 by 1536.
+- c. **Friday night in shul, lit by its lamps.** Sam: "More light, from lights not windows". The same Shabbat view, seated, every man in a suit or a white shirt and no tallitot, dark blue night in the windows, the hanging lamps lit, warm light on the pews. 1024 by 1536.
+- d. **A bimah and a bookcase.** Sam wants both in the shul. In the standing pictures (a), paint a wooden bimah in the men's half with a cloth on it, and a tall bookcase of plain-backed siddurim and chumashim against the side wall. The same bimah and bookcase in all four. Nobody stands through either.
+**Don't paint** friends round the Rabbi's table again. Sam's own picture of the shiur is the scene.
+
+### 3b. Breakfast, props on green
+- a. My coffee mug, plain and blue-grey, like the mugs on the kitchen shelf: black coffee, coffee with milk, and empty. Seen from the side, a little from above.
+- b. A wedge of yellow cheese on a small plate, the same one as in the painted fridge, for the table.
 
 ### 4. Sukkot
-- a. A back yard in Cape Town, seen from the kitchen door: the house wall with the roof's edge on the left, a big tree on the right, a tall neighbour's wall at the back, a washing line across one corner, open lawn in the middle. Day, then night. 1200 by 800.
-- b. The sukkah to stand in that yard, on green: a wooden frame; walls of wooden panels, of canvas tied down, and of a loose flapping sheet; then the roof of palm branches and bamboo in five steps, from bare to very thick.
-- c. Six etrogim on green, each small and again large: a perfect one; one with a brown scab low on the side; one with a dark spot on the sloping top; one with its woody tip snapped off; one that grew with no tip, smooth on top; one smaller than a hen's egg, with the egg beside it.
 - d. My own two hands, from my own eyes, on green: the bound lulav in the right, the etrog in the left, tip down, then tip up; then the pair pointed forward, right, back, left, up and down.
 - e. In the sukkah at night, from inside: Daniel and Ezra at the table with Leah and Josh, and again Rachel and Noa with Leah and Josh. Two challot, a Kiddush cup, stars between the branches.
 - f. On green: a pile of boards; palm branches and bamboo; a plastic sheet; corrugated iron; an old wooden door; flattened cardboard; a vine on a wall; paper chains; children's drawings on string; hanging fruit; a string of small lights.
@@ -94,3 +102,42 @@ Already settled, so there's no need to ask:
 - f. Three men in Shabbat clothes, arms on each other's shoulders, dancing, from the front. On green.
 
 When the list is finished, end the pass. Editor adds to the bottom as chapters are built.
+
+### 11. The suit, and the few days by the sea
+These two chapters are in the game with drawn pictures. No brands, no crosses and no writing anywhere; labels are blank. On green unless a size in portrait is given for a whole scene.
+- a. Four suits, each on a wooden hanger, seen from the front, jacket over trousers: grey check, navy, light blue linen, black. Three coats the same way, below the knee with a belt: grey check, red, green.
+- b. The clothes shop, 900 by 1350: an empty rail across the top half, a wooden floor, a till on a counter at the right, clear floor at the front left.
+- c. The inside of a jacket, hanging open, with a blank label at the neck: grey, navy, blue, black, red, green.
+- d. The checking table from above, 800 by 920: cutting mat, microscope, scissors. Separately, a navy and a red jacket lying flat, each with its collar closed, and with the collar open showing a beige stiff cloth and one loose thread.
+- e. A blue cool box with a white rim, open and closed; a stack of four plates with a red rim; raw chicken in a sealed tray with a blank label; a knife on a wooden board.
+- f. From inside a car, 900 by 1000, the steering wheel on the right, the windscreen plain green. Nobody in view. Then three views to go through it, 900 by 600: a coast road by the sea; the same road with a small cottage; a petrol station.
+- g. A picture map from above, 900 by 1000: our house, shops close by, and a long road out of the town to a cottage by the sea, with one place to pull over.
+- h. The cottage kitchen, 900 by 1000, straight on: a gas hob with an oven under it, a sink, a counter, two empty shelves, a closed cupboard, a window to the sea, the edge of a table along the bottom. Again with the hob lit and the oven glowing.
+- i. A plain metal saucepan; a china plate with a blue rim; a glass; a kettle standing and steaming, and tipped to pour; soap and a cloth; a box of matches with one lit; a roll of table covering; a big pot of boiling water, seen from the side.
+
+### 12. Meals and the seder
+- a. Two round challot for Rosh Hashanah, whole, and one cut; a small dish of honey with a wooden dipper; a plate of apple slices. On green.
+- b. The table at home laid for Yom Tov at night, 900 by 1350, from my own seat: white cloth, candles lit, empty space in the middle for the food.
+- c. In the sukkah at night from my own seat, 900 by 1350: Ezra sitting across the table, hands resting on it, not waving. The same with Noa. Empty space on the table for the food.
+- d. The seder table from my own seat, 900 by 1350, with Ezra, his parents and his sister round it, and the middle of the table clear. Once with Noa beside them.
+- e. Ezra's front door from inside at night, shut, and open.
+- f. The ketubah table, 900 by 1350: the chazan, Ezra in his suit, Rachel's brother and Dad standing behind it, a pen on the table. Dad's face as he is in `wedding-parents`.
+- g. The yichud room: a small table with fish balls, sushi, little pies and two glasses of juice, two chairs. Nobody in it.
+- h. Sheva brachot at home: ten men and some women round a long table, Daniel and Rachel at the head, one empty place. Rachel's hair covered.
+### 13. Food for the rest of the year
+Each on green, unless it says otherwise.
+- a. A plate of falafel balls. A cheesecake with one slice cut. A bowl of litchis, two of them peeled. A chocolate pudding in a glass dish. A whole baked fish on a plate. A pot of stew with a ladle.
+- b. A plain plate with one boiled egg, halved, and a round roll, seen from above as it stands on a wooden floor. No green: paint the floor, 900 by 1350.
+- c. Ezra's supper table from my own seat, 900 by 1350, evening: Ezra sitting across from me, hands resting on the table, the middle of the table clear. He isn't waving.
+- d. Noa's table as it is in `ntab`, with night in the window.
+- e. A restaurant meal in a foil tray, its double wrapping opened: potatoes, a piece of chicken, green vegetables. Disposable knife and fork beside it.
+- f. Dried fruit for Tu Bishvat on one plate: olives, dates, grapes, figs, pomegranate seeds, and an orange. Each must be told apart at phone size.
+### 14. The twins, and the kitchen
+- a. A hospital nursery, 1024 by 1536, from the front: two clear cots on wheels, empty, with a pale wall behind and clear floor between them for two grown-ups. Nothing medical, and no other babies.
+- b. Two newborn babies on green, asleep, wrapped up, seen from a little above: one in a blue hat and one in a yellow hat.
+- c. A hospital waiting room, 1024 by 1536: a window with Table Mountain, a low table, a plain door at the back right, clear floor for two people.
+- d. Three cars from the side, facing right, on green, the same size and style as `originals/` has for Daniel's and Rachel's: a blue station wagon, a teal family van, a yellow bakkie with one row of seats. No badges or number plates.
+- e. On green: a pram from the side; two baby seats that face backwards.
+- f. On green, kitchen things: a tray with three eggs; a glass with one raw egg in it, clean, and the same with one small red spot on the yolk; a whole lettuce; its leaves loose; one large leaf held by its stem; a bottle of vinegar; a metal basin of water; a frying pan, empty and then with an omelette; the omelette on a plate; a dog's bowl, empty and full.
+- g. Ezra's long table at Shabbat lunch, by day, 1024 by 1536: the same view and people as `originals/sheva-brachot-table.png`, with no suitcase. Ezra in the clothes of his second pose in `ezra-three-poses.png`, Noa as in `noa.png`. Two whole challot under a cover.
+

@@ -1,6 +1,7 @@
 import sys,os
+from taps import make
 from playwright.sync_api import sync_playwright
-# shares a dvar Torah with Noa, for every topic: python3 tests/play_dvar.py m,390,780 w,360,640
+# the tea is poured and I say Shehakol by tapping my mug, then I share a dvar Torah, for every topic: python3 tests/play_dvar.py m,390,780 w,360,640
 T=['mez','kel','order','rav','say','bless','thanks']
 def run(p,who,W,H):
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome');pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(12000);E=[];pg.on('pageerror',lambda e:E.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0]
@@ -14,7 +15,11 @@ def run(p,who,W,H):
     pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();begin([]);door();sh('door');pg.click('#panel [data-ms2=dvar]');pg.wait_for_selector('#panel [data-a]');sh('nothing');pg.click('#panel [data-a]');pg.wait_for_selector('#panel .case',timeout=15000)
     begin(T);door();pg.click('#panel [data-ms2=dvar]');
     if who=='w':pg.wait_for_selector('#shul [data-g=to]',timeout=20000);pg.wait_for_timeout(300);pg.eval_on_selector('#shul [data-g=to]','e=>e.dispatchEvent(new MouseEvent("click"))')
-    pg.wait_for_selector('#panel [data-v=ok]',timeout=12000);sh('noa');(E.append('who is here: '+pg.inner_text('#cap')) if ('Ezra:' if who=='m' else 'Noa:') not in pg.inner_text('#cap') else 0);v('ok');sh('pick')
+    K=make(pg,E,sh)
+    if who=='m':K.tap('cup','ezra');pg.wait_for_timeout(300)
+    else:pg.wait_for_selector('#panel [data-v=ok]',timeout=12000);sh('noa');v('ok');pg.wait_for_timeout(700);sh('pour')
+    K.tap('cup','tea');K.say('Shehakol','shehakol')
+    pg.wait_for_selector('#panel [data-v=ok]',timeout=12000);sh('asks');(E.append('who is here: '+pg.inner_text('#cap')) if ('Ezra:' if who=='m' else 'Noa:') not in pg.inner_text('#cap') else 0);v('ok');sh('pick')
     for i,k in enumerate(T):
         v(k);pg.wait_for_selector('#panel [data-v=me]');sh('start_'+k);v('q' if i%2 else 'me');pg.wait_for_selector('#panel [data-v=ok]');sh('says_'+k);v('ok');sh('take_'+k);v(str(i%2));pg.wait_for_selector('#panel .page');sh('all_'+k)
         if i<len(T)-1:pg.click('#panel [data-b]')

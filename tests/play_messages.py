@@ -10,7 +10,7 @@ HOME={'gossip':['gossip','desk'],'supper':['supper'],'fund':['fund'],'stir':[]} 
 WORDS=['Kim','Coffee with Leah','food fund','desk','Rabbi','soup','Kasher']
 def run(b,who,W,H):
     pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(15000);E=[];pg.on('pageerror',lambda e:E.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0];t=f'msg_{who}{W}'
-    url='file://'+os.path.abspath('index.html')
+    url='file://'+os.path.abspath('index.html')+'#parts'
     def ok(x,m):
         if not x:E.append(m)
     def sh(k):pg.wait_for_timeout(250);n[0]+=1;pg.screenshot(path=f'{t}_{n[0]:02d}_{k}.png')
@@ -64,7 +64,7 @@ def run(b,who,W,H):
     def back():pg.reload();pg.wait_for_selector('#who [data-go]');pg.wait_for_timeout(500);pg.click('#who [data-go]');pg.wait_for_timeout(800)
     def end():
         pg.click("#panel [data-x]")
-        if not pg.query_selector('.hs[data-h=door]'):pg.click('#go');pg.click('#panel [data-r=living]');pg.wait_for_selector('.hs[data-h=door]',state='attached');pg.wait_for_timeout(1200)
+        if not pg.query_selector('.hs[data-h=door]'):pg.locator('.hs[data-h=x_living2],.hs[data-h=x_living]').first.dispatch_event('click');pg.wait_for_selector('.hs[data-h=door]',state='attached');pg.wait_for_timeout(1200)
         pg.locator('.hs[data-h=door]').dispatch_event('click');pg.wait_for_selector('#panel [data-a]');pg.wait_for_timeout(300);pg.click('#panel [data-a]');pg.wait_for_selector('#panel [data-g]');pg.wait_for_timeout(300)
     def quiet(m,keys):
         o=look();print('  ',m,json.dumps(o,ensure_ascii=False)[:300]);ok(o['wait']==[],f'{m}: waiting again {o["wait"]}');ok(o['unread']==0 and not o['em'] and not o['nt'],f'{m}: announced again {o["unread"]} {o["em"]} {o["nt"]}')

@@ -1,6 +1,6 @@
 // Short on time is a rehearsal. It never writes to the morning save or log.
 const lateBands = ['28–30','22–26','15–18','12–14','9–11','6–8'];
-const liftMinutes = [29,24,16,13,10,7];
+const liftMinutes = [30,24,16,13,11,7];
 // Why time is short, one reason for each band, longest first. The minutes follow.
 // The first one follows 6.5: misheyakir is the earliest for the morning Shema.
 const lateReasons = [
@@ -13,16 +13,16 @@ const lateReasons = [
 ];
 // Section 6.8, printed page 175. Rows are in reading order.
 // Each string lists the marked columns, numbered from the left.
-// The number after it is the row's minutes. These are estimates derived from
-// the chart's bands, by subtracting one column from its neighbour.
+// The number after it is the row's minutes: Sam's own times. Emet Veyatziv is the one
+// he left open; 4 is the number that keeps all six columns inside the chart's bands.
 const lateRows = [
-  ['Birchot HaTorah','123',3],
-  ['Birchot HaShachar','1234',3],
-  ['Pesukei Dezimra (at least Baruch She’amar, Ashrei and Yishtabach)','1',5],
-  ['Brachot before Shema','12',4],
-  ['Shema, all three paragraphs','12',4],
+  ['Birchot HaTorah','123',2],
+  ['Birchot HaShachar','1234',2],
+  ['Pesukei Dezimra (at least Baruch She’amar, Ashrei and Yishtabach)','1',8],
+  ['Brachot before Shema','12',5],
+  ['Shema, all three paragraphs','12',3],
   ['Shema, first verse','3456',1],
-  ['Emet Veyatziv','12345',3],
+  ['Emet Veyatziv','12345',4],
   ['Amidah','123456',6]
 ];
 // The chart has no tefillin row. The five minutes are Sam's ruling.
@@ -32,8 +32,8 @@ const lateMin = n=>n+(n===1?' minute':' minutes');
 const lateBand = (who,i)=>lateBands[i]+' minutes'+(who==='m'?`, plus ${lateTef[1]} for tefillin`:'');
 function latePlan(who,i,label='In all') {
   const items=lateRows.map(([name,columns,min])=>columns.includes(String(i+1))?`<li>${name} · ${min} min</li>`:'');
-  // Tefillin sit after the morning brachot, as in the checklist.
-  if(who==='m') items.splice(2,0,`<li>${lateTef[0]} · ${lateTef[1]} min</li>`);
+  // Tefillin come first (Sam, 1 January 2027).
+  if(who==='m') items.unshift(`<li>${lateTef[0]} · ${lateTef[1]} min</li>`);
   const total=lateRows.reduce((n,[,columns,min])=>n+(columns.includes(String(i+1))?min:0),who==='m'?lateTef[1]:0);
   return '<ol>'+items.join('')+`</ol><p>${label}: ${lateMin(total)}</p>`+(who==='m'?`<p>${lateTefNote}</p>`:'');
 }
@@ -59,14 +59,16 @@ function shortMorning(who, target=4, review=false) {
 
   function show(content) {
     box.innerHTML = '<div class="lateCard">'+content+
-      '<button class="lateExit">Back to mornings</button></div>';
+      `<button class="lateExit">${LS.un?LS.un.late?'Go on':'Another chapter':'Back to mornings'}</button></div>`;
     box.scrollTop=0;
     box.querySelector('.lateExit').onclick=()=>{
       box.classList.remove('on');
       box.replaceChildren();
+      // in the unit, the plan is kept for the one review at the end
+      if(LS.un) return LS.un.late?unitNext(['My plan for this morning: '+lateBand(who,LS.un.late-1)+'.'],'late'):toChapters();
       $('#title').classList.add('on');
       markRows(who);
-      $('#who [data-late]').focus();
+      ($('#who [data-late]')||$('#who [data-u=u_dav]')).focus();
     };
     box.querySelector('h2').focus({preventScroll:true});
   }
@@ -88,7 +90,7 @@ function shortMorning(who, target=4, review=false) {
   function choose() {
     const rows=lateRows.map(([name,,min],i)=>
       `<button data-row="${i}" aria-pressed="${picked.has(i)}">${name.split(' (')[0]} · ${min} min</button>`);
-    if(tef) rows.splice(2,0,`<button data-tef aria-pressed="true"><span>${lateTef[0]} · ${lateTef[1]} min<small>A necessity</small></span></button>`);
+    if(tef) rows.unshift(`<button data-tef aria-pressed="true"><span>${lateTef[0]} · ${lateTef[1]} min<small>A necessity</small></span></button>`);
     show(`<button data-help>My chart</button>
       <div class="tally"><h2 tabindex="-1"><span data-total></span> <span>I have: ${lateMin(minutes)}</span></h2>
       <p role="status"></p></div>
@@ -126,6 +128,7 @@ function shortMorning(who, target=4, review=false) {
       }
       LS.set(key,target);
       played('late',who);
+      if(LS.un) LS.un.late=target+1;
       result();
     };
   }
