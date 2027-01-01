@@ -39,7 +39,7 @@ const CARD5={tef:'Put on tefillin',pork:'Don’t eat pork',steal:'Don’t steal'
   no:{matz:'This mitzvah comes on Pesach.',steal:'There’s no day when this one stops.',shm:'The Shmitta year is every seventh year.'},
   tell:[['“The third way: when does it apply? Some mitzvot apply only at set times. We call them time-bound. The others apply at any time.”','']],
   eg:'“I put on tefillin every weekday, so they’re time-bound. Pork is forbidden at any time.”',
-  end:['“This one changes who has to do a mitzvah. Women are exempt from most positive time-bound mitzvot, and bound by the negative ones.”','']},
+  end:['“This one changes who has to do a mitzvah. Women are exempt from most positive time-bound mitzvot, and bound by the negative ones.”','Mishnah, Kiddushin 1:7']},
  {k:'where',n:'Where?',q:'Where does it apply?',d:'#0b6a60',l:'#b3e4da',at:[['land','The Land','Hat’luyot ba’aretz','only in the Land of Israel'],['every','Everywhere','She’einan t’luyot ba’aretz','everywhere']],
   c:{tef:'every',pork:'every',steal:'every',matz:'every',shm:'land'},mine:['shm','matz','steal'],ask:'Does it apply only in the Land of Israel, or everywhere?',
   no:{shm:'The Shmitta year is for the Land of Israel.',matz:'We eat matzah in Cape Town too.',steal:'Stealing is forbidden in Cape Town too.'},

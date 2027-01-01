@@ -52,6 +52,7 @@ The hands, the etrog and the two poses are right. **The myrtle and the willow ar
 - a. **The shul standing.** Sam: "If its Amida we should be standing". The same view and the same four levels as your seated ones, with everybody on their feet, feet together, facing the ark, and their books in their hands. Start with Shabbat, then the full shul, then the weekday, then Yom Tov. Each man stands in front of his seat, never through the pew. Tallitot as in the seated ones, and tefillin on the weekday only.
 - b. **The third meal in shul, a new picture.** Sam: "Layout is a little like the last supper. Have the Rabbi in it and change the picture balance". So no long table seen from the front with everyone behind it. Look in from a corner of the hall at two or three round tables, men on every side of them, some with their backs to us, singing. Bread, salads and fish in the middle. Dusk in the windows. At the nearest table, on the left, leave **one empty chair turned towards us**: the Rabbi goes there, and we place him. 1024 by 1536.
 - c. **Friday night in shul, lit by its lamps.** Sam: "More light, from lights not windows". The same Shabbat view, seated, every man in a suit or a white shirt and no tallitot, dark blue night in the windows, the hanging lamps lit, warm light on the pews. 1024 by 1536.
+- d. **A bimah and a bookcase.** Sam wants both in the shul. In the standing pictures (a), paint a wooden bimah in the men's half with a cloth on it, and a tall bookcase of plain-backed siddurim and chumashim against the side wall. The same bimah and bookcase in all four. Nobody stands through either.
 **Don't paint** friends round the Rabbi's table again. Sam's own picture of the shiur is the scene.
 
 ### 3b. Breakfast, props on green
@@ -131,4 +132,12 @@ Each on green, unless it says otherwise.
 - d. Noa's table as it is in `ntab`, with night in the window.
 - e. A restaurant meal in a foil tray, its double wrapping opened: potatoes, a piece of chicken, green vegetables. Disposable knife and fork beside it.
 - f. Dried fruit for Tu Bishvat on one plate: olives, dates, grapes, figs, pomegranate seeds, and an orange. Each must be told apart at phone size.
+### 14. The twins, and the kitchen
+- a. A hospital nursery, 1024 by 1536, from the front: two clear cots on wheels, empty, with a pale wall behind and clear floor between them for two grown-ups. Nothing medical, and no other babies.
+- b. Two newborn babies on green, asleep, wrapped up, seen from a little above: one in a blue hat and one in a yellow hat.
+- c. A hospital waiting room, 1024 by 1536: a window with Table Mountain, a low table, a plain door at the back right, clear floor for two people.
+- d. Three cars from the side, facing right, on green, the same size and style as `originals/` has for Daniel's and Rachel's: a blue station wagon, a teal family van, a yellow bakkie with one row of seats. No badges or number plates.
+- e. On green: a pram from the side; two baby seats that face backwards.
+- f. On green, kitchen things: a tray with three eggs; a glass with one raw egg in it, clean, and the same with one small red spot on the yolk; a whole lettuce; its leaves loose; one large leaf held by its stem; a bottle of vinegar; a metal basin of water; a frying pan, empty and then with an omelette; the omelette on a plate; a dog's bowl, empty and full.
+- g. Ezra's long table at Shabbat lunch, by day, 1024 by 1536: the same view and people as `originals/sheva-brachot-table.png`, with no suitcase. Ezra in the clothes of his second pose in `ezra-three-poses.png`, Noa as in `noa.png`. Two whole challot under a cover.
 

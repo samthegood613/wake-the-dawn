@@ -9,7 +9,7 @@ def run(b,who,W,H):
     def v(q):pg.wait_for_selector(f'#panel [data-v="{q}"]');pg.wait_for_timeout(150);pg.click(f'#panel [data-v="{q}"]');pg.wait_for_timeout(150)
     store=lambda k:pg.evaluate('k=>JSON.parse(localStorage.getItem(k)||"null")',k)
     # from the story: after Tuesday and tea, the Rabbi's shiur waits
-    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('#who button');pg.evaluate("w=>{localStorage.setItem('dawn_done_'+w+1,'true');localStorage.setItem('dawn_done_'+w+2,'true');localStorage.setItem('dawn_story_'+w,'[\"tea\"]');localStorage.setItem('dawn_last',JSON.stringify(w))}",who);pg.reload()
+    pg.goto('file://'+os.path.abspath('index.html')+'#parts');pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('#who button');pg.evaluate("w=>{localStorage.setItem('dawn_done_'+w+1,'true');localStorage.setItem('dawn_done_'+w+2,'true');localStorage.setItem('dawn_story_'+w,'[\"tea\"]');localStorage.setItem('dawn_last',JSON.stringify(w))}",who);pg.reload()
     pg.wait_for_selector('#who button');pg.click(f'#who [data-w={who}]');pg.wait_for_selector('[data-shi]');sh('story');pg.click('[data-shi]')
     T=make(pg,E,sh);T.tap('tea','tea');T.say('Shehakol','shehakol');ok('question' in cap(),cap())
     v('ok');sh('verse');v('ok')

@@ -10,7 +10,7 @@ HOME={'gossip':['gossip','desk'],'supper':['supper'],'fund':['fund'],'stir':[]} 
 WORDS=['Kim','Coffee with Leah','food fund','desk','Rabbi','soup','Kasher']
 def run(b,who,W,H):
     pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(15000);E=[];pg.on('pageerror',lambda e:E.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0];t=f'msg_{who}{W}'
-    url='file://'+os.path.abspath('index.html')
+    url='file://'+os.path.abspath('index.html')+'#parts'
     def ok(x,m):
         if not x:E.append(m)
     def sh(k):pg.wait_for_timeout(250);n[0]+=1;pg.screenshot(path=f'{t}_{n[0]:02d}_{k}.png')

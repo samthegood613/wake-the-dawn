@@ -155,4 +155,5 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 - **Seder, wedding, the week before Pesach, Noa's opening:** played step by step. A half-played seder or wedding from before this starts again.
 - **A shiur on lashon hara:** Every day, after "A message about Leah". Its page is in the Chafetz Chaim on the shelf.
 - **Meals in the rest of the year:** played with `meal()` and, for a bite or a cup, `nosh()` and `sipIt()` (`src/items/dvar-torah.js`). `tests/taps.py` is shared by their tests.
+- **The everyday page is ten units** (`UNITS`, `unitOpen`, `unitNext`, `unitEnd` in `two-doors.js`). A new everyday chapter is a part in `DAILY`, and then goes into a unit's list. A part that ends at home needs a line in `UDONE` and `UDID`; one that ends with `yearEnd` needs nothing.
 

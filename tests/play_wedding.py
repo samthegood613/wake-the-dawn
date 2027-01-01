@@ -6,7 +6,7 @@ er=[]
 def run(b,who,w,h):
     t=f'wd_{who}{w}';n=[0];er.clear()
     c=b.new_context(viewport={'width':w,'height':h},has_touch=True,is_mobile=True);pg=c.new_page();pg.set_default_timeout(15000);pg.on('pageerror',lambda e:er.append(str(e)[:300]));pg.route('**/fonts.*/**',lambda r:r.abort())
-    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('#who [data-yr]')
+    pg.goto('file://'+os.path.abspath('index.html')+'#parts');pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('#who [data-yr]')
     # a real finger, and not a mouse: on a phone a drag dies if the thing under the finger is drawn again
     cd=c.new_cdp_session(pg);at=[0,0];down=[0]
     def fin(k,x=None,y=None):
