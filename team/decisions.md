@@ -711,3 +711,8 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - Shaving on Chol Hamoed: "Not relevant as Daniel has a beard".
 - Before bentshing on Chol Hamoed: "Shir Hama’alot".
 - Yizkor, whether a player may stay in for it: "Let the player choose".
+- The twins' names: "No I want the player to choose the names. Also name the daughter on Shabbat so everyone's there".
+- Shehecheyanu at the brit: "He says it".
+- Devai haser at the sheva brachot: "Add it".
+- A glass dish from the oven: "Keep a separate dish for Pesach".
+- Fruit for Tu Bishvat: "Take out naartjies and pomegranates. Look it up and more suggestions".
