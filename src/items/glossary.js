@@ -204,7 +204,7 @@ const GLOSS=[
 ['Ramban','Nachmanides, a great teacher of the thirteenth century.'],
 ['Rashi','A great explainer of the Torah and Talmud, in France.'],
 ['rechilut','Carrying tales from one person to another.'],
-['Retzeh','A part of the Amidah asking Hashem to accept our service.'],
+['Retzei','A part of the Amidah asking Hashem to accept our service.'],
 ['revi’it','A measure for liquids, about 75 ml.','רביעית'],
 ['Rosh Chodesh','The start of a new Hebrew month.'],
 ['Rosh Hashanah','The Jewish new year.'],

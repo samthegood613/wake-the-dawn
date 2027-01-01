@@ -27,6 +27,9 @@ def run(b,who,W,H):
         q=f'#shul .hnd[data-g="{g}"]';pg.wait_for_selector(q,state='attached');pg.wait_for_timeout(200);r=pg.eval_on_selector(q,'e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]}')
         t=pg.evaluate("([x,y])=>{const p=new DOMPoint(x,y).matrixTransform(document.querySelector('#shul svg').getScreenCTM());return[p.x,p.y]}",[x,y])
         pg.mouse.move(*r);pg.mouse.down();pg.mouse.move((r[0]+t[0])/2,(r[1]+t[1])/2,steps=5);pg.mouse.move(*t,steps=5);pg.mouse.up();pg.wait_for_timeout(260)
+    def pull(t):
+        q='#shul .tp[data-g=pull]';pg.wait_for_selector(q,state='attached');pg.wait_for_timeout(300);sh(t)
+        r=pg.eval_on_selector(q+' circle','e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]}');pg.mouse.click(*r);pg.wait_for_selector(q,state='detached')
     def nxt(t=None):
         pg.wait_for_selector('#panel [data-v=ok]')
         if t:sh(t)
@@ -53,8 +56,8 @@ def run(b,who,W,H):
     pg.wait_for_selector('#shul .hnd[data-g=slip]',state='attached');sh('where_words');drag('slip',330,284);no('offerings of Rosh Chodesh');tap('slip');sh('slip_up');tap('modim');no('just before it');drag('slip',330,386);K.say('veYav')
     nxt('slip_intro');tap('slip','ribbon');has('Not yet')
     if m:
-        has('That’s the end of Retzeh');sh('ribbon2');pg.click('#shul .tp[data-g=slip]');nxt('caught')
-    tap('modim');no('go back to Retzeh');tap('av','in_modim');no('only go back');tap('small');tap('retz')
+        has('That’s the end of Retzei');sh('ribbon2');pg.click('#shul .tp[data-g=slip]');nxt('caught')
+    tap('modim');no('go back to Retzei');tap('av','in_modim');no('only go back');tap('small');tap('retz')
     tap('retz');no('feet have moved back');tap('close');no('has to be said');sh('stepped_back');tap('av');tap('small');has('thought about it');sh('sure');tap('close');no('Habit is strong');tap('av')
     # Hallel
     pg.wait_for_selector('#shul .tp[data-g=me]');has('Hallel');ok(('women’s festival' in cap())!=m,'festival: '+cap());tap('me','hallel');tap('h113');no('Ashkenazi custom');sh('hallel_no');tap('hbra');K.say('Hallel')
@@ -64,7 +67,7 @@ def run(b,who,W,H):
     for i in range(4):tap(f'c{i+1}','torah' if i==2 else '')
     bar('torah4')
     if m:
-        tap('head','tef');no('opposite order');tap('arm');no('comes off last');tap('hand');tap('head','tef2');tap('arm')
+        tap('head','tef');no('the last thing I put on');tap('arm');no('comes off last');tap('hand');pull('tef_hand');tap('head','tef2');pull('tef_arm')
         tap('sid','wind');no('into their bag first');drag('arm',290,560);no('wind the strap')
         for k in('head','arm'):
             for i in range(3):tap(k)

@@ -197,16 +197,16 @@ async function tefillin(gone,o={}){const K=tf_k(),first=o.first??!K.shown,slips=
 async function carryTorah(gone){inShul('t_carry');await okay('I’m asked to carry the Torah back to the ark. I hold it close, and everyone stands.','','Walk to the ark');if(gone())return;A.good(4)}
 
 /* after davening, in the opposite order, and into the bag */
-async function tefOff(gone){const on={hand:1,head:1,arm:1},box=()=>{/* my head, and my arm beside it */
+async function tefOff(gone,o={}){const on={hand:1,head:1,arm:1},box=()=>{/* my head, and my arm beside it */
   const card=(k,c,s,x,y,w,h)=>{const f=TFP[k],[X,Y,V,Z]=c;return`<rect x="${x-5}" y="${y-5}" width="${w+10}" height="${h+10}" fill="#4a3a2c"/><svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${(X-f.x)*f.k} ${(Y-f.y)*f.k} ${V*f.k} ${Z*f.k}" preserveAspectRatio="xMidYMid slice">${tf_back(k)}${tf_g(f,(k==='arm'?tf_arm:tf_head)(s))}</svg>`};
   easel(700,820,350,`<rect x="-1300" y="-900" width="3200" height="3200" fill="#e6cfa4"/>`+card('head',[395,60,206,242],{box:on.head,tight:1},14,14,328,386)+card('arm',[552,446,140,165],{box:on.arm,n:8},358,14,328,386)+card('arm',[624,732,118,140],{box:on.arm,n:8,h:on.hand?6:0,pm:on.hand?3:0},186,418,328,388)
    +(on.head?TP('head',180,14,160,150,'The head tefillin'):'')+(on.hand?TP('hand',230,500,240,220,'The windings on my hand'):'')+TP('arm',380,40,190,180,'The arm tefillin'));cap('');$('#panel').innerHTML='';tf_fit([0,0,700,820])},
   off=(pn,bx,lines,under,say,after)=>strapGo({pic:'arm',box:bx,say,key:'pull',under:()=>'',step:i=>i?null:{p:pn,w:10,name:'The end of the strap: unwind it',tail:60,draw:t=>under(Math.ceil((1-t)*lines))}});
- box();await tf_q(until('tef','Davening is over, and I take off my tefillin. What comes off first?','I go in the opposite order, and I stay standing.',[],'hand',{head:'I start with the last thing I put on. That was my hand.',arm:'The arm went on first, so it comes off last.'}));if(gone())return;
+ box();await tf_q(until('tef',o.c||'Davening is over, and I take off my tefillin. What comes off first?',o.s||'I go in the opposite order, and I stay standing.',[],'hand',{head:'I start with the last thing I put on. That was my hand.',arm:'The arm went on first, so it comes off last.'}));if(gone())return;
  await off([[673,845],[690,862],[716,876]],TFHD,6,n=>tf_arm({box:1,n:8,h:n,pm:n>5?3:0}),'I pull the strap off my fingers and my hand.');if(gone())return;on.hand=0;A.cloth();
  box();await tf_q(until('tef','What comes off next?','',[],'head',{arm:'The arm went on first, so it comes off last.'}));if(gone())return;on.head=0;A.cloth();
  box();await wait(rewinding()?0:700);if(gone())return;
- await off([[656,750],[676,770],[712,786]],[130,330,430,1040],8,n=>tf_arm({box:1,n}),'Last, my arm. I unwind it, turn by turn.');if(gone())return;
+ await off([[656,750],[676,770],[712,786]],[130,330,430,1040],8,n=>tf_arm({box:1,n}),'Last, my arm. I unwind it, turn by turn.');if(gone()||o.keep)return;
  const bag=new Set();await byHand({W:600,H:700,box:[0,20,600,660],bg:'#b5834c',say:'I put them away in their bag.',back:()=>tf_seat+`<ellipse cx="300" cy="226" rx="140" ry="16" fill="#3a201055"/>`+pic('o_tefillin',170,40,260,186),
   things:()=>[!bag.has('head')&&{k:'head',x:20,y:340,w:270,h:230,name:'The head tefillin',art:tf_lieH(180,500)},!bag.has('arm')&&{k:'arm',x:310,y:340,w:270,h:230,name:'The arm tefillin',art:tf_lieA(440,500)}],places:()=>({bag:[160,30,280,210,'The tefillin bag']}),
   drop:(k,p,ui)=>{bag.add(k);A.cloth();if(bag.size===2)ui.done('away');return true}});if(gone())return;F().tef=2;save()}
