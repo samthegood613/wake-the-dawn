@@ -211,3 +211,9 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 - Married Rachel has her hair covered in the bathroom mirror. Between the fish and the chicken I change my plate and fork and drink something (Kashrut 36:4).
 
 - The night before Pesach (`chametz-by-hand.js`): the bottle goes to my Rabbi's form or the sink; I take a candle or a torch, and my siddur, before I open the door; I tie the bag; in the morning I read the time on the shul's calendar before the bag goes in the fire.
+
+## Four more of the year (1 January)
+- **Friday night, the power goes off** (`shabbat-friday.js`, `powerOut()`), about one Friday in three. For a test, `dawn_power` is 1 or 0.
+- **Elul, the mezuzot are checked** (`mezuzot-checked.js`, `mezuzahCheck()`).
+- **Purim** opens with Zachor on the Shabbat before, and the half shekel comes before Mincha on the Fast of Esther (`purim-zachor.js`).
+- **The Fast of Gedaliah** opens the Ten Days, and **the Tenth of Tevet** is on Chanukah's page of nights (`minor-fasts.js`; `YEAR.tevet` has no row of its own). `mfStars()` is three stars and then a glass and a rusk, for any fast. In `coming-up.js` a fast with `day:1` goes by its day, and has its line on the day too.

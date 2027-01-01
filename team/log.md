@@ -2030,3 +2030,7 @@ Left: what I write inside a siddur for the shul is still chosen from a list, sin
 ## 1 January, 18:29 SA time · Editor · Asking for rain has a date, and sizes measured
 Done: at Ma'ariv on Tuesday evening I ask for rain or don't, by the nearest Tuesday in the real calendar (`evTue`, `evRain` in `evening.js`); on Yom Tov the page is left out. Both evenings pass.
 Measured in the joined version: the evening, the food bank, the Kohanim, the school, the eruv, the games and the second seder have nothing off. The washing cup in the kitchen and the crumbs in the search for chametz are smaller now.
+
+## 1 January, 19:30 SA time · Helper · The power cut, the mezuzot, Zachor, the half shekel and two fasts
+Done: numbers 14, 22, 24 and 25 of `team/designs/not-taught-yet.md`, each inside a chapter that was there already. See `team/game-state.md`. Left out: the mezuzot when I move out (Mezuzah 6:11), since no chapter has a place for it.
+For Sam: daybreak on the Fast of Gedaliah (05:04 on 4 October 2027) and the Tenth of Tevet (04:15 on 9 January 2028) is worked out, and needs checking against the Beth Din's list.
