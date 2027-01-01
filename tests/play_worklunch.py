@@ -84,7 +84,7 @@ def run(p,who,W,H):
     # 3: not going
     row();pick('stay');yes('why_stay','opinions that allow going');x=chat('megan')
     if 'I understand' not in x:E.append('megan: '+x)
-    pg.wait_for_timeout(500);cap('stay','Megan understands');sh('stay_home');saved('stay','own');rev('stay','not going to the team lunch')
+    pg.wait_for_timeout(500);cap('stay','plan with the team');sh('stay_home');saved('stay','own');rev('stay','not going to the team lunch')
     b.close()
     print(who,W,H,'ERRORS',E)
     assert not E

@@ -2088,3 +2088,10 @@ For Painter: queue section 20, h, with an armchair and its cushion, a braai and 
 **Done.** At sheva brachot Uncle Norman says that he hasn't seen Table Mountain, because it was under a cloud all the way from the airport. The Rabbi teaches the bracha, and I tap who will say it. The next morning at the pond the cloud lifts, and he says Oseh Ma'aseh Vereshit. Peninei Halacha, Berakhot 15:2 and 15:4. The sea isn't there: on the ocean there is another bracha, and two sights seen together have one.
 The shiur on lashon hara has its turn among the evening offers in the story. My own shopping was already part of the trip for Noa. The chapter list, regrouped, waits on Sam's page before anything changes.
 **Next.** The read-through by chapter. Two helpers have the chagim.
+
+## 2 January, 00:59 SA time · Helper · The everyday chapters, read through
+**Done.** Every everyday chapter played at 390 by 780, with each screenshot looked at and each line read. What was wrong with each is in `team/reviews/checked.md`, the counts are in `team/play-not-read.md`, and the lines that were cut are in `team/archive/everyday-read-through.md`.
+Three scenes are by hand now: the milk spoon, the kelim mikveh and the nails of Noa's mezuzot. The words no longer lie on a face in Noa's doorway, at her table, at the team lunch or at the end of the shiur on lashon hara.
+Small changes outside my own files: none in `by-hand.js`, `meal.js` or `head.html`. In `game.js`, the mikveh and four lines that said "you".
+**For Sam.** The short morning is still a card of ticks. Is that how it should stay? On the eruv map it says "Nobody carries because of a map in a game". It talks about the game, but it guards against a mistake, so I left it.
+**For Painter.** A saucepan of soup without its lid, a gas ring, a cupboard with a bin in it, a frying pan on its hob, and an open box for the dishes with a towel on its edge. They are drawn in code until then.

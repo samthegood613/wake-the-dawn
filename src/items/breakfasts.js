@@ -47,7 +47,7 @@ async function atTable(ks){const my=++run,gone=()=>my!==run,T=MTAB.home,P=ks.len
  const pics=k=>onTable(k).pics||[0,1,2].map(i=>onTable(k).p+i),one1=k=>pics(k).every(n=>n===pics(k)[0]),
   draw=(tap=[])=>{let s='';ks.forEach((k,i)=>{if(st[k]==null)return;const q=onTable(k),n=pics(k)[st[k]],z=one1(k)?1-st[k]*.25:1,[x,y]=P[i],w=mWide('ml_home',n,x,y,TABW[k][0])*z,h=w*META[n][1]/META[n][0],ok=tap.includes(k),W=Math.max(w,112),Hh=Math.max(h,112);
     s+=`<g data-pic="${n}" ${ok?`class="tp" data-g="${k}" tabindex="0" role="button" aria-label="${Cap1(q.m)}"`:`data-on="${k}"`}><ellipse cx="${x}" cy="${y-3}" rx="${w*.3}" ry="${Math.max(7,h*.06)}" fill="#3a2010" opacity=".26"/>${pic(n,x-w/2,y-h*TABW[k][1],w,h)}${cof&&st[k]<2?`<g transform="translate(${x-46} ${y-h*.68-76}) scale(1.7)">${STEAMK()}</g>`:''}${ok?`<rect x="${x-W/2}" y="${y-Hh}" width="${W}" height="${Hh}" fill="transparent"/>`:''}</g>`});
-   easel(...META.ml_home,450,pic('ml_home',0,0,...META.ml_home)+s);Z=[...T[2]];shulFit()},
+   easel(...META.ml_home,450,pic('ml_home',0,0,...META.ml_home)+s);/* near enough to see a small bowl on a phone */Z=ks.length>1?[462,1040,680]:[450,1050,470];shulFit()},
   /* the bracha, and then every tap is a bite */
   eatOne=async k=>{const q=onTable(k),ps=pics(k);
    if(!cof&&S.day===2){draw();await until('eat','Which bracha do I say?','',shuffle([[q.b],...q.no]).map(([b])=>[b,SAY[b].n]),q.b,Object.fromEntries(q.no));if(gone())return}

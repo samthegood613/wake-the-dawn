@@ -27,8 +27,40 @@ A robot played every chapter and counted what the player's hand did (`tests/coun
 | The week before Pesach | 70 | 69 | 51 | 36% | 69% |
 | Rosh Hashanah | 27 | 25 | 14 | 40% | 67% |
 | The chagim, seder and all | 181 | 116 | 140 | 41% |  |
-| The supermarket | 21 | 20 | 8 | 42% |  |
-| My own shopping | 25 | 26 | 1 | 48% |  |
+| The supermarket | 21 | 20 | 8 | 42% | 90% |
+| My own shopping | 25 | 26 | 1 | 48% | 66% |
+
+### The everyday chapters, before and after the read-through of 1 January
+Things, choices and go-ons, at 390 by 780. Where the two are the same, the words or the pictures changed and not the taps.
+
+| Chapter | Before | After |
+|---|---|---|
+| The milk spoon | 20 / 90 / 0, 18% | 68 / 78 / 0, 46% |
+| Noa’s mezuzot and the new dishes | 47 / 24 / 30, 46% | 63 / 20 / 19, 61% |
+| A day out: the phone, the foods, Noa’s door, shul | 148 / 42 / 81, 54% | 156 / 42 / 73, 57% |
+| Breakfast | 113 / 103 / 33, 45% | the same |
+| The two mornings, as Daniel | not counted | 118 / 156 / 50, 36% |
+| Messages after davening | 33 / 46 / 0, 41% | the same |
+| Kaddish, being called up, the Kohanim, rain | 100 / 15 / 32, 68% | the same |
+| The short morning | 0 / 0 / 0 | the same. It is a card of ticks |
+| The two sides of my kitchen | 118 / 3 / 15, 86% | the same |
+| An omelette and a salad | 46 / 1 / 9, 82% | the same |
+| Pizza, a cone and a cake | 36 / 3 / 11, 72% | the same |
+| Soup with Pieter | 48 / 3 / 9, 80% | the same |
+| The work meeting | 63 / 21 / 5, 70% | the same |
+| The team lunch | 31 / 14 / 17, 50% | the same |
+| Tea at Noa’s | 163 / 33 / 37, 69% | the same |
+| The dvar Torah | 34 / 16 / 3, 64% | the same |
+| A shiur on lashon hara | 19 / 3 / 16, 50% | the same |
+| The Rabbi’s shiur | 40 / 5 / 15, 66% | the same |
+| The second shiur | 25 / 2 / 21, 52% | the same |
+| The supermarket | 67 / 5 / 2, 90% | the same |
+| My own shopping | 38 / 17 / 2, 66% | the same |
+| The food bank | 57 / 4 / 3, 89% | the same |
+| The Torah school | 139 / 13 / 13, 84% | the same |
+| The eruv | 84 / 33 / 26, 58% | the same |
+
+The mornings’ choices are the brachot and the words of davening, breakfast’s are the brachot, and the milk spoon’s are my messages to my Rabbi, so all of them are words I say.
 
 He's right. In most chapters fewer than three taps in ten touch anything in the picture.
 

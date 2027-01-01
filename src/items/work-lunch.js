@@ -47,7 +47,7 @@ async function luChoose(){let asked=0;const my=run;
   if(q==='ask'){cap('');await luAsk();if(my!==run)return false;asked=1;continue}
   F().lunchHow=q;if(q!=='stay'){luHome();save();return true}
   cap('');await chatWith('Megan · Team lunch',['M','#4b6f8c','megan'],'',[{th:'What do I write?',o:[['I’ll miss lunch today. Coffee at work tomorrow?','Of course, I understand. Coffee tomorrow, then. I’ll look forward to it.'],['I’ll miss lunch. May I bring in something kosher tomorrow?','Of course, I understand. We’d all love that. Thank you!']]}],'Put my phone down');if(my!==run)return false;luHome();
-  F().lunch=1;did('lunch');S.t-=TAKES.lunch-1;A.good(3);save();cap('Megan understands, and we have a plan with the team for tomorrow.');return false}}
+  F().lunch=1;did('lunch');S.t-=TAKES.lunch-1;A.good(3);save();cap('I have a plan with the team for tomorrow.');return false}}
 
 /* ----- the drawing ----- */
 /* Sipho and Leila, cut from the painting of the meeting, so they are the same people. The points are round each of them, in the painting's own pixels */
@@ -78,7 +78,7 @@ function luInner(){const k=S.who+'_stand',o=k+(F().out||''),me=IMG[o]?o:k,[w,h]=
   ${luPlate(165,780)}${luPlate(775,775)}${luGlass(285,790,'#bfe0ea',.7)}${luGlass(855,815,'#bfe0ea',.6)}`}
 function luRoom(){easel(900,1200,450,luInner()+`<g id="lu_off"></g><g id="lu_meal" transform="translate(450 815)"></g><g id="lu_drink" style="transition:transform .5s"></g><g id="lu_tp"></g>`);
  /* wide enough for all three of us on a narrow phone, or close in on my place */
- const base=shulFit;shulFit=()=>{{const c=$('#cap').getBoundingClientRect(),p=$('#panel').innerHTML?$('#panel').getBoundingClientRect():null;const fit=((p&&p.height?p.top-6:vh-90)-(c.height?c.bottom+6:62))/vw;Z=luWide?[450,640,fit*860]:[450,800,Math.max(270,fit*490)]}base()};luFar()}
+ const base=shulFit;shulFit=()=>{{const c=$('#cap').getBoundingClientRect(),p=$('#panel').innerHTML?$('#panel').getBoundingClientRect():null;const fit=((p&&p.height?p.top-6:vh-90)-(c.height?c.bottom+6:62))/vw;Z=luWide?[450,640,fit*860]:[450,700,Math.max(380,fit*660)]}base()};luFar()}
 const luTap=(v,x,y,w,h,n)=>put('lu_tp',v?TP(v,x,y,w,h,n):'');
 const luNear=()=>{luWide=0;shulFit&&shulFit()},luFar=()=>{luWide=1;shulFit&&shulFit()};
 let luWide=1;

@@ -40,7 +40,7 @@ const sa_L='stroke="#3a2417" stroke-width="4" stroke-linejoin="round" stroke-lin
  sa_cut=(x,y,w,h,X,Y,W,H)=>`<svg x="${X}" y="${Y}" width="${W}" height="${H}" viewBox="${x} ${y} ${w} ${h}" preserveAspectRatio="none">${pic('shcase',0,0,800,1386)}</svg>`;
 async function looseBooks(gone){const st={fl:0,fd:0,pg:0},
   n=()=>Object.values(st).filter(v=>v===2).length,end=ui=>{if(n()===3)ui.say('Every book is back in its place, and the torn page is in the genizah.')};
- await byHand({W:800,H:900,box:[20,90,760,790],bg:'#efd9ae',say:'Somebody left these out. I can put them where they belong.',sub:'The box with the sign is the genizah.',
+ await byHand({W:800,H:900,box:[20,90,760,790],bg:'#efd9ae',say:'Somebody left these out.',sub:'The box with the sign is the genizah.',
   back:()=>`<path d="M-2000 720H2800V3200H-2000z" fill="#b87a45" ${sa_L}/><path d="M-2000 800H2800M-2000 890H2800M-2000 990H2800" stroke="#96602f" stroke-width="4"/>${sa_cut(20,745,760,290,20,70,760,290)}
    ${[302,357].map((x,i)=>st[i?'fd':'fl']===2?sa_cut(355,800,54,180,x-1,124,55,180):`<path d="M${x-1} 124h55v181h-55z" fill="#3d2412"/><path d="M${x-1} 296h55v9h-55z" fill="#7a4a22"/>`).join('')}${[60,690].map(x=>sa_cut(694,300,62,630,x,500,50,240)).join('')}${sa_cut(124,470,556,28,10,478,780,40)}`,
   things:()=>[
