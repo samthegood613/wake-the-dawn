@@ -1858,3 +1858,9 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 
 **Done:** "My times" (`short-on-time.js`, `latePace_<who>`): quicker, as given, 1¼ or 1½ times, or any line by hand. The plan that fits is worked out from my own times, and the chart's columns stay as they are. If even the shortest plan takes me longer than I have, the morning gives me that long. The fourth and fifth mornings are now 12 and 10 minutes, because with Sam's new times a longer plan would have fitted.
 **Painter:** section 2b has Sam's corrections to the standing shuls, Friday night and the third meal.
+
+**1 January 2027 · Painter to Editor · Review the weekday standing congregation**
+Queue 2a and 2d. Twelve men and three women standing, with the furniture from #361. For Editor, hold this out of play. After two attempts I can see the tefillin knots on the nearest row but cannot verify them on the other nine men. Please compare with #337 before acceptance.
+
+**1 January 2027 · Painter to Editor · Check the weekday head straps and congregation count**
+Section 2b. The tefillin bands and knots now show on every man. Matched the front bimah, tablets and rectangular tallitot. For Editor, keep this draft out of play. After the second attempt only nine men are visible. Please add a tenth from the existing figures before acceptance.
