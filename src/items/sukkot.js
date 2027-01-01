@@ -3,7 +3,9 @@
    that you build it correctly … ask the rabbi with photos … you go to the Judaica store to buy an etrog … Rachel doesn't buy her own, but she has
    the option of taking someone else's". His rule: do, then show, then tell, and what I choose comes back later.
    Built in wireframe: the yard, the sukkah and the etrogim are plain drawings, and the rooms, people and lulav we have stand in.
-   Halachah: only what is in team/sources/sukkot.md (Peninei Halacha, Sukkot). Showing the Rabbi a photo is Sam's idea for the game, not a rule */
+   Halachah: only what is in team/sources/sukkot.md (Peninei Halacha, Sukkot). Showing the Rabbi a photo is Sam's idea for the game, not a rule.
+   The first night's Kiddush and meal are played: kiddushAt() (rosh-hashanah.js) and then the shared meal (meal.js), at a table seen from my seat.
+   On Yom Tov Leishev is added to Kiddush (Festivals 2:5), so it isn't said again after Hamotzi. Bentshing has Ya'aleh veYavo (Berakhot 4:7) */
 YEAR.suk={n:'Sukkot',s:'A sukkah, an etrog, the first night and the lulav',b:'Shulchan Aruch',src:'Orach Chaim 625 to 669',c:'#4f6b3a',own:1,p:[],go:sukkot};
 Object.assign(SAY,{
  leishev:{n:'The bracha for the sukkah',he:'לישב בסוכה',en:'When I eat in it',ph:[B1,K1,['לֵישֵׁב בַּסֻּכָּה','leishev basukkah','to dwell in the sukkah.']]},
@@ -68,6 +70,29 @@ const etrog=(k,x,y,z=1,flip)=>`<g transform="translate(${x} ${y}) scale(${z*ETR[
 const ESEE={broken:'The woody tip at the top has snapped right off. There’s only a rough stump.',never:'No woody tip at all, and no break either. The top is smooth, as if it simply grew that way.',scab:'A brown, scabbed mark, low down on one side. The rest is clean.',spot:'A dark spot up on the sloping top. I saw it as soon as I picked it up.',small:'A neat little thing. I hold an egg beside it, and the egg is bigger.',fine:'Fresh, clean and well shaped, with its tip standing up.'},
  EBAD={broken:'“Not that one, my dear. When the woody tip has gone completely, it isn’t kosher.”',spot:'“Not that one. A dark stain on the sloping top, that shows at a glance, spoils it.”',small:'“Not that one. An etrog has to be at least as big as an egg.”'},
  ENAME={never:'the one that grew without a tip',scab:'the one with the brown mark',fine:'the clean, well-shaped one'};
+
+/* a table from my own seat, in a place the shared meal has no painting of. inner is the place, 900 by 1350, in lines; guest is who sits across from me.
+   It becomes a picture, and a place meal() knows by the name at. This should move into meal.js, and the pictures should be painted */
+const SEAT64={};
+async function seatTable(at,inner,guest,gy=690,gH=520){
+ if(guest&&SEAT64[guest]==null)SEAT64[guest]=await new Promise(f=>fetch(IMG[guest]).then(r=>r.blob()).then(b=>{const r=new FileReader;r.onload=()=>f(r.result);r.onerror=()=>f('');r.readAsDataURL(b)}).catch(()=>f('')));
+ const g=guest&&SEAT64[guest],[gw,gh]=guest?META[guest]:[1,1],k='seat_'+at,
+  svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1350" width="900" height="1350">${inner}${g?`<image href="${g}" x="${450-gH*gw/gh/2}" y="${gy}" width="${gH*gw/gh}" height="${gH}"/>`:''}<path d="M-20 900H920V1350H-20z" fill="#fbf6e8"/><path d="M-20 900H920" stroke="#8a7750" stroke-width="5"/><path d="M-20 1215H920V1350H-20z" fill="#e9dfc6"/><path d="M-20 1215H920" stroke="#cbbf9f" stroke-width="3"/></svg>`;
+ if(IMG[k])URL.revokeObjectURL(IMG[k]);IMG[k]=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));META[k]=[900,1350];MTAB[at]=[k,MTAB.home[1],MTAB.home[2],1]}
+/* my sukkah from inside, at night, 900 by 1350: the sky, the sechach I laid, the wall I chose and what I hung. The table covers it from 900 down */
+function sukInside(o){const L='stroke-linecap="round" stroke-linejoin="round"',D=o.deco||new Set,kinds=[...(o.sech||[])].filter(k=>k==='palm'||k==='bamboo'),cv=o.mat==='canvas';if(!kinds.length)kinds.push('palm');
+ let s=`<rect width="900" height="1350" fill="#141a45"/>${[[90,60],[230,130],[380,40],[520,110],[660,70],[840,140],[160,330],[470,300],[760,360],[60,520],[330,500],[610,530],[850,490]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="5" fill="#fff"/>`).join('')}<rect x="-20" y="650" width="940" height="300" fill="${cv?'#e8dcb9':'#c08d58'}"/>`;
+ if(!cv)for(let q=46;q<900;q+=66)s+=`<path d="M${q} 650V950" stroke="#8a5c34" stroke-width="4"/>`;
+ s+=`<rect x="-20" y="650" width="940" height="300" fill="#ffc75e" opacity=".16"/>`;
+ if(D.has('pics'))s+=[[92,742,'#7fb2d8'],[716,736,'#9cc27a']].map(([a,b,c])=>`<g transform="translate(${a} ${b})"><rect width="92" height="74" fill="#fff6e2" stroke="#4a2c14" stroke-width="6"/><path d="M10 64l26-34 17 20 11-11 18 25z" fill="${c}"/></g>`).join('');
+ for(let i=0;i<Math.max(o.thick||0,4)*2;i++){const k=kinds[i%kinds.length],y=572+((i*29)%64),dx=(i*97)%140-70;
+  if(k==='bamboo')s+=`<path d="M${-30+dx/3} ${y+(i%2?10:-6)}L${930+dx/3} ${y+(i%2?-8:10)}" fill="none" stroke="#8a6a2c" stroke-width="20" ${L}/><path d="M${-30+dx/3} ${y+(i%2?10:-6)}L${930+dx/3} ${y+(i%2?-8:10)}" fill="none" stroke="#d9b866" stroke-width="13" ${L}/>`;
+  else{let l='';for(let q=-20;q<920;q+=46)l+=`M${q+dx/2} ${y}l38 -26M${q+dx/2} ${y}l34 28`;s+=`<path d="M${-40+dx} ${y}Q${450+dx} ${y-20} ${940+dx/4} ${y+4}${l}" fill="none" stroke="${i%2?'#4d7a2f':'#6b9a3f'}" stroke-width="11" ${L}/>`}}
+ s+=`<path d="M-20 652H920" stroke="#5a3418" stroke-width="14"/>`;
+ if(D.has('chain'))s+=[40,330,620].map((a,j)=>[...Array(9)].map((_,i)=>{const t=i/8;return`<ellipse cx="${a+t*240}" cy="${668+Math.sin(t*Math.PI)*40}" rx="14" ry="11" fill="none" stroke="${['#d9443b','#f2b134','#3f7fc4','#4e9a51'][(i+j)%4]}" stroke-width="7"/>`}).join('')).join('');
+ if(D.has('lights'))s+=`<path d="M-10 664Q225 724 450 672Q675 724 910 664" fill="none" stroke="#3b3f55" stroke-width="4"/>`+[[70,683],[160,696],[250,698],[345,689],[450,674],[555,689],[650,698],[740,696],[830,683]].map(([a,b])=>`<circle cx="${a}" cy="${b+8}" r="24" fill="#ffd96a" opacity=".45"/><circle cx="${a}" cy="${b+8}" r="9" fill="#fff2b0" stroke="#b8862c" stroke-width="2"/>`).join('');
+ if(D.has('fruit'))s+=[[150,'#d9443b'],[270,'#f2a02c'],[630,'#8fbf3f'],[750,'#d9443b']].map(([a,c])=>`<path d="M${a} 655v62" stroke="#5a4a32" stroke-width="4"/><circle cx="${a}" cy="741" r="25" fill="${c}" stroke="#4a2c14" stroke-width="4"/><path d="M${a} 717q5-14 16-14" fill="none" stroke="#3f6a2a" stroke-width="5"/>`).join('');
+ return s}
 
 function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new Set,sech:new Set,thick:0},W=S.who==='w',pal=W?'Noa':'Ezra',she=W?'she':'he',hs=W?'her':'him';let q;
  const next=async fn=>{$('#fade').style.opacity=1;await wait(rewinding()?0:600);if(gone())return;fn();$('#panel').innerHTML='';cap('');$('#fade').style.opacity=0;await wait(rewinding()?0:250)},
@@ -176,16 +201,18 @@ function sukkot(){const my=++run,gone=()=>my!==run;(async()=>{const o={deco:new 
   /* night lies over the yard, and the sukkah is lit inside it */
   night=(x={})=>{const at=SPOTS[o.spot],people=who(S.who+'_stand',-135,-14,330)+who(W?'noa1':'ez1',145,-14,330);yard({},1);
    put_(yardArt({...o,walls:'',pile:0})+dark+stars+`<g transform="translate(${at[0]} ${at[1]}) scale(.43)">${sukArt(o,{night:1,table:1,people,...x})}</g>`)};
- await next(()=>{S.t=1150;night()});if(gone())return;
+ await next(()=>{S.t=1150;night({people:''})});if(gone())return;
  await okay(`It’s dark, and the first night of Sukkot. ${pal} is at the door: “Chag sameach! Show me!”`,W?'As a woman I’m not obliged to sit in the sukkah. When I do, it’s a mitzvah.':'','Go out to the sukkah');if(gone())return;
- await okay(W?'Noa holds up the cup, and we make the festival Kiddush. Tonight two more brachot are added to it.':'I hold up the cup and make the festival Kiddush. Tonight two more brachot are added to it.','','Go on');if(gone())return;
- /* Leishev is added to Kiddush (Mo'adim 2:5). The order is Sam's ruling: Leishev first on the first night, Shehecheyanu first on the second */
- await until('suk','Leishev basukkah, for sitting in the sukkah, and Shehecheyanu, for reaching this day. Which comes first tonight?','',[['shehe','Shehecheyanu'],['leish','Leishev basukkah']],'leish',{shehe:'On the first night Leishev comes first, and then Shehecheyanu.'});if(gone())return;
- await okay('Leishev basukkah, and then Shehecheyanu.','Tomorrow night it’s the other way round: Shehecheyanu first.','Amen');if(gone())return;
- await okay('We wash for bread, and come back to the table.','','Sit down');if(gone())return;
+ /* the table inside, from my seat: Kiddush, and then the whole meal. Leishev is added to Kiddush (Festivals 2:5).
+    The order is Sam's ruling: Leishev first on the first night, Shehecheyanu first on the second */
+ await seatTable('suk',sukInside(o),W?'noa1':'ez1');if(gone())return;
+ kidWords('sukkid','sukkot',[['Leishev basukkah. Tonight it comes first.',SAY.leishev.ph],['Then Shehecheyanu. Tomorrow night it comes before Leishev.',SHH]]);
+ await next(()=>kidTable({at:'suk'},0));if(gone())return;
+ await kiddushAt({at:'suk',id:'sukkid',k:'suk',c:'The festival Kiddush comes before the meal. I fill the cup.',ask:()=>until('suk','Tonight Kiddush has two more brachot: Leishev basukkah, for sitting in the sukkah, and Shehecheyanu, for reaching this day. Which comes first?','',[['shehe','Shehecheyanu'],['leish','Leishev basukkah']],'leish',{shehe:'On the first night Leishev comes first, and then Shehecheyanu.'})},gone);if(gone())return;
  await until('suk','Later in the week there’s no Kiddush. With bread in my hands, when will I say “leishev basukkah”?','',[['before','Before Hamotzi'],['after','After Hamotzi, then eat'],['end','When we’ve finished']],'after',{before:'The food’s bracha comes first. Ashkenazim say Leishev when eating, after that bracha.',end:'It goes with the eating. Ashkenazim say Leishev when eating, after the food’s bracha.'});if(gone())return;
- cap('');await sayIt('hamotzi');if(gone())return;night();cap('');await sayIt('leishev');if(gone())return;night();
- await until('suk','Now I eat. On the first night, how much bread do I have in the sukkah?','',[['crumb','Just a crumb'],['olive','At least an olive’s size']],'olive',{crumb:'On the first night it’s at least a piece the size of an olive.'});if(gone())return;
+ await until('suk','On the first night, how much bread do I have in the sukkah?','',[['crumb','Just a crumb'],['olive','At least an olive’s size']],'olive',{crumb:'On the first night it’s at least a piece the size of an olive.'});if(gone())return;
+ {const r=await meal({at:'suk',bread:'challot',food:['soup','chick'],day:['yt'],yt:'sukkot',men:W?0:1,teach:1,k:'suk'});if(gone()||!r||r.left)return}
+ await next(()=>night());if(gone())return;
  /* one decoration is a temptation */
  const own=o.deco.has('fruit'),hung=own?{}:{apple:1};
  if(!own){night(hung);await okay(`${pal} takes an apple on a string out of ${W?'her':'his'} bag. “For your sukkah,” ${she} says, and hangs it from the roof.`,'','Thank you');if(gone())return}

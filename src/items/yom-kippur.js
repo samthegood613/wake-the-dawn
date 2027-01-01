@@ -2,6 +2,8 @@
    From ChatGPT's design. The practice is Sam's book 5.16 (the day before, the five services, Yonah, the single blast), with Peninei Halacha,
    Yamim Nora'im 5:4 and 5:5 (asking forgiveness, and naming what I did) and 7:9 (the candles, with Shehecheyanu straight after).
    The words are from the Metsudah Machzor, Ashkenaz, the Mishnah (Yoma 8:9) and Yonah, all on Sefaria.
+   The meal before the fast and the food after it are the shared meal (meal.js), played. Yamim Nora'im 7:20: after the fast I don't eat or drink
+   until I've heard Havdalah over wine. Havdalah itself is only named here, not played: its flame and its missing spices are not yet in Sam's rulings.
    Slippers fit both Sam's book (no leather) and Peninei Halacha 9:5 (nothing I'd wear outdoors all year). There's no hunger, no counting and no music here */
 YEAR.kip={n:'Yom Kippur',s:'From saying sorry to the last shofar',b:'Shulchan Aruch',src:'Orach Chaim 604 to 624',c:'#59636f',p:[
  {h:'The Day of Atonement',t:['We keep Yom Kippur like Shabbat, and we fast from sunset to nightfall. Someone who is ill asks a Rabbi and a doctor, and eats if they say so.','We don’t eat or drink, wash, use creams, or wear leather shoes.']},
@@ -33,9 +35,12 @@ function kippur(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='w
  await fade(1030,home);if(gone())return;
  /* the meal before the fast: a happy one, with bread, and lighter food (Yamim Nora'im 5:9, 5:10, 7:8). Not the lonely meal before Tisha B'Av */
  await okay('I davened Mincha earlier, and said the confession then. Now it’s the last meal before the fast.','Eating well today is a mitzvah too.','Lay the table');if(gone())return;
- await until('kip','What do I put on the table?','',shuffle([['light','Challah, chicken soup and plenty of water'],['heavy','A big spicy curry and coffee'],['none','Nothing. I’ll start the fast early']]),'light',{heavy:'That will leave me thirsty all day tomorrow. Tonight the food is light.',none:'Not today. On the day before Yom Kippur, eating and drinking is the mitzvah.'});if(gone())return;
+ await until('kip','What do I put on the table?','',shuffle([['light','Bread, chicken soup and plenty of water'],['heavy','A big spicy curry and coffee'],['none','Nothing. I’ll start the fast early']]),'light',{heavy:'That will leave me thirsty all day tomorrow. Tonight the food is light.',none:'Not today. On the day before Yom Kippur, eating and drinking is the mitzvah.'});if(gone())return;
  q=await pickOne(w?'Noa has sent a message: “Come and eat with us before the fast?”':'Ezra has sent a message: “Come and eat with us before the fast?”','',[['go','I’d love to'],['home','Thank you, I’ll eat at home tonight']]);if(gone())return;
- await okay(q==='go'?'The table is full and noisy. Somebody passes me the challah, and we wish each other an easy fast.':'I eat at my own table.','This meal is a happy one.','Have one more glass of water');if(gone())return;
+ /* the meal itself: washing, Hamotzi, the food and bentshing, at their table or at mine. It's a weekday, so nothing is added to bentshing */
+ {const out=q==='go',easy=[[pal+': “Have an easy fast.”','','“You too”']];let r;
+  await fade(1035,()=>{r=meal(!out?{at:'home',bread:'loaf',food:['soup','chick'],teach:1,k:'kip'}:w?{at:'friends',bread:'loaf',food:['soup','chick'],men:1,teach:1,k:'kip',talk:easy}:{at:'many',bread:'loaf',food:['soup','chick'],men:3,lead:'Ezra',motzi:'Ezra',mayim:'Ezra',teach:1,k:'kip',talk:easy})});if(gone())return;
+  r=await r;if(gone()||!r||r.left)return;await fade(1075,home);if(gone())return}
  await until('kip','There are a few minutes left before sunset.','',[['stop','Stop now'],['tea','One more cup of tea']],'stop',{tea:'I stop a few minutes before sunset, so the fast begins a little early.'});if(gone())return;
  await until('kip','Which shoes do I put on?','',shuffle([['lea','My leather shoes'],['slip','My cloth slippers']]),'slip',{lea:'On Yom Kippur we don’t wear leather shoes.'});if(gone())return;A.cloth();
  await okay('The sun is nearly down. The meal is over.','','Light the candles');if(gone())return;A.noise(3000,.35,.06,0,.8);
@@ -62,6 +67,9 @@ function kippur(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='w
  S.t=1147;$('#clk').textContent=clock();shul5(.42,1);cap('It’s dark outside. Tekiah gedolah.','');if(!await blow('ged',gone,1))return;
  await okay('“Leshanah haba’ah biYerushalayim!” Next year in Jerusalem.','','Go on');if(gone())return;shul5(.42);
  cap('','');await wait(2600);if(gone())return;
+ await okay('After Ma’ariv, Havdalah is made over a cup of wine for all of us. Until I’ve heard it, I don’t eat or drink.','Peninei Halacha, Yamim Nora’im 7:20','Amen');if(gone())return;
+ /* and then food, with its brachot before and after */
+ {let r;await fade(1200,()=>{r=meal({at:'home',food:['rusk','apple'],teach:1,k:'kip'})});if(gone())return;r=await r;if(gone()||!r||r.left)return}
  yearEnd('After Yom Kippur',[`I told ${pal} what I was sorry for, and I listened to ${them}.`,'I heard Kol Nidrei, Yonah and Ne’ilah, and the last shofar.','Next time we put the chairs away, I’ll stay. And tonight I can start on the sukkah.'],'Go back to the day before',kippur)})()}
 /* Yizkor. Sam: it's said on Yom Kippur, the second day of Shavuot, Shemini Atzeret and the last day of Pesach. In his community those whose parents
    are both living step outside. None of the prayer's words are here. to(t,fn) fades to a new picture; back puts me inside again */
