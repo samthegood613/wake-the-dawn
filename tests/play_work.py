@@ -34,7 +34,7 @@ def run(p,who,W,H):
         if not pg.query_selector('.hs[data-h=door]'):pg.locator('.hs[data-h=x_living2],.hs[data-h=x_living]').first.dispatch_event('click');pg.wait_for_selector('.hs[data-h=door]',state='attached');pg.wait_for_timeout(1200)
         door_map(pg)
     def seen(k):
-        r=pg.evaluate("()=>{const r=document.querySelector('#shul .tp[data-g=to]').getBoundingClientRect(),c=document.querySelector('#cap').getBoundingClientRect(),p=document.querySelector('#panel').getBoundingClientRect();return [r.top+r.height/2,c.bottom,p.top]}")
+        r=pg.evaluate("()=>{const r=document.querySelector('#shul .tp[aria-label=Work]').getBoundingClientRect(),c=document.querySelector('#cap').getBoundingClientRect(),p=document.querySelector('#panel').getBoundingClientRect();return [r.top+r.height/2,c.bottom,p.top]}")
         if not r[1]<r[0]<r[2]:E.append(k+' out of sight '+str(r))
     V=lambda k:(pg.wait_for_selector(f'#panel [data-v={k}]',timeout=60000),click(f'#panel [data-v={k}]'),pg.wait_for_timeout(250))
     def why(k,x):

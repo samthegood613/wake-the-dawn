@@ -98,11 +98,16 @@ function lostThread({show,wire,av,bub,typing}){const u=lostU(),q=L_THINGS[u.k],W
 
 /* ----- the return, by hand: at my door, or at the owner's. Only hands show until Painter has done the owners (queue 26f) ----- */
 async function lostReturn(u){const my=++run,gone=()=>my!==run,q=L_THINGS[u.k],mine=u.how==='c',many=/s$/.test(q.my);lostPut({...u,ret:1});clearHint();
- S.t+=mine?15:20;const bg=mine?`<image href="${IMG.street}" x="-250" y="-40" width="1300" height="981"/>`:`<image href="${IMG.living}" x="-420" y="-20" width="1500" height="1000"/>`,H=z=>`<g transform="translate(${z?548:252} 372) rotate(${z?192:168})"><g style="filter:${q.dark?'brightness(.6) saturate(1.25)':'none'}">${pic(z?'hR':'hL',-144,0,289,460)}</g></g>`;
+ S.t+=mine?15:20;
+ /* from above, across the doorstep: my hands hold it out, and the owner's close on it. R: whose hand is at which side, the finger tips, the turn */
+ const H=(k,x,y,r,dark)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(.8)"><g style="filter:${dark?'brightness(.58) saturate(1.25)':'none'}">${pic(k,-144,0,289,460)}</g></g>`,it=(y)=>`<g transform="translate(400 ${y}) scale(1.35)">${lostArt(u.k).replace(/<ellipse[^>]*\/>/,'')}</g>`,
+  floor=()=>{let o='<rect x="-900" y="-900" width="2600" height="1330" fill="#b98a63"/>';for(let r=0;r<22;r++)for(let c=0;c<18;c++)o+=`<rect x="${-900+c*150+(r%2)*75}" y="${-890+r*60}" width="142" height="52" rx="4" fill="${['#b5694a','#a95f43','#bd7452'][(r*7+c*5)%3]}"/>`;
+   o+='<rect x="-900" y="520" width="2600" height="1400" fill="#b9824f"/>';for(let r=0;r<20;r++)o+=`<path d="M-900 ${590+r*70}H1700" stroke="#8a5a30" stroke-width="3"/>`;
+   return o+'<rect x="-900" y="430" width="2600" height="92" fill="#8a5a30" stroke="#43290f" stroke-width="6"/><path d="M-900 462H1700" stroke="#a9713f" stroke-width="6"/><rect x="130" y="96" width="540" height="270" rx="10" fill="#8f7a4e" stroke="#43290f" stroke-width="5"/><rect x="152" y="118" width="496" height="226" rx="6" fill="none" stroke="#6d5b36" stroke-width="5" stroke-dasharray="14 9"/>'};
  let given=0;if(mine)A.door();
- await byHand({W:800,H:1000,box:[60,40,680,900],bg:'#8a5a30',say:mine?`There’s a knock. It’s ${q.who}.`:`I walk to ${q.who}’s house, and knock.`,sub:`I give ${many?'them':'it'} back.`,
-  back:()=>`<g style="filter:blur(7px)">${bg}</g><path d="M-900 -900H90V1900H-900zM710 -900H1700V1900H710z" fill="#efe0c2"/><path d="M60 -900H112V1900H60zM688 -900H740V1900H688z" fill="#8a5a30" stroke="#43290f" stroke-width="5"/>${H(0)}${H(1)}<path d="M-900 800H1700V1900H-900z" fill="#a86f40" stroke="#43290f" stroke-width="5"/>${given?`<g transform="translate(400 380) scale(1.25)">${lostArt(u.k).replace(/<ellipse[^>]*\/>/,'')}</g>`:''}`,
-  things:()=>given?[]:[{k:'it',x:290,y:640,w:220,h:220,name:q.n,art:`<g transform="translate(400 756) scale(1.25)">${lostArt(u.k)}</g>`}],places:()=>({hands:[170,110,460,330,`${q.who}’s hands`]}),
+ await byHand({W:800,H:1000,box:[70,60,660,860],bg:'#b9824f',say:mine?`There’s a knock. It’s ${q.who}.`:`I walk to ${q.who}’s house, and knock.`,sub:`I give ${many?'them':'it'} back.`,
+  back:()=>(mine?floor():`<g transform="translate(0 952) scale(1 -1)">${floor()}</g>`)+(given?it(308)+H('hR',312,330,148,q.dark)+H('hL',488,330,212,q.dark):H('hR',270,215,160,q.dark)+H('hL',530,215,200,q.dark)),
+  things:()=>given?[]:[{k:'it',x:270,y:560,w:260,h:240,name:q.n,art:it(690)+H('hL',308,680,32)+H('hR',492,680,-32)}],places:()=>({hands:[170,60,460,370,`${q.who}’s hands`]}),
   drop:(k,p,ui)=>{given=1;A.cloth();A.good(3);ui.busy=1;ui.say(`${q.who}: “${q.t}”`);ui.wait(3000).then(()=>ui.done('ok'));return true}});if(gone())return;
  save();indoors(`I gave ${q.my} back. That’s the mitzvah of hashavat aveidah.`)}
 
