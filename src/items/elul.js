@@ -14,7 +14,7 @@ THUMB.ten=()=>`<svg viewBox="0 0 400 330" preserveAspectRatio="xMidYMid slice"><
 THUMB.elul=()=>`<img src="${IMG.shul3}" alt="" style="object-position:50% 58%;filter:brightness(.55) sepia(.3)"><svg viewBox="-60 -70 120 120"><circle r="52" fill="#fdf7e8cc"/><image href="${IMG.o_shofar}" x="-46" y="-25" width="92" height="50"/></svg>`;
 
 /* ---- the drawings ---- */
-const EL_GROUND={out:['#c9b28c','#bfa680','#d1bc98','#c4ad86','#ddcba8'],street:['#a39d97','#9a948f','#aca6a0','#a09a93','#c2bbb2']},
+const EL_GROUND={noadoor:['#cbbba4','#c1b099','#d3c5af','#c7b79f','#ddd0bb'],out:['#c9b28c','#bfa680','#d1bc98','#c4ad86','#ddcba8'],street:['#a39d97','#9a948f','#aca6a0','#a09a93','#c2bbb2']},
  el_he=(x,y,t,sz=40,c='#2a1c22')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${sz}" fill="${c}" direction="rtl" font-family="Frank Ruhl Libre,serif" pointer-events="none">${t}</text>`,
 
  /* a painting whose ground is drawn on downwards from its last few lines, and on past its sides */
@@ -104,7 +104,7 @@ function elulMonth(ten){const my=++run,gone=()=>my!==run;(async()=>{const o={ask
  const AT=(mood,w=[],night)=>{const P=w.map(k=>PEOPLE.find(p=>p[0]===k)[2]),out=()=>`<rect x="-900" y="-900" width="3000" height="1300" fill="${night||!W?'#dbe6e4':'#efe3cb'}"/>`;
   const up=(room,x,px,f,pf,pk)=>[x,px,f,pf,tallIn(room,S.who+'_stand',f),tallIn(room,pk,pf)],pk=(W?'noa':'ez')+mood;
   if(night)return{W:1200,H:800,box:P.length?[180,190,620,600]:[430,370,370,420],bg:'#dbe6e4',at:up('out',540,690,775,775,pk),back:()=>out()+el_land('out',1200,800)+dim(.34)+P.map((k,i)=>man('out',k,240+i*95,750)).join('')+me('out',540,775)+man('out',pk,690,775)};
-  if(W)return{W:900,H:1600,box:P.length?[10,480,880,970]:[130,480,700,960],bg:'#efe3cb',at:up('noadoor',330,620,1400,1300,pk),back:()=>out()+tw_deep('noadoor',900,1600,60)+man('noadoor',pk,620,1300)+P.map((k,i)=>man('noadoor',k,[70,850,205][i],[1385,1400,1350][i],i===1)).join('')+me('noadoor',330,1400)};
+  if(W)return{W:900,H:1600,box:P.length?[10,480,880,970]:[130,480,700,960],bg:'#efe3cb',at:up('noadoor',330,620,1400,1300,pk),back:()=>out()+el_land('noadoor',900,1600)+man('noadoor',pk,620,1300)+P.map((k,i)=>man('noadoor',k,[70,850,205][i],[1385,1400,1350][i],i===1)).join('')+me('noadoor',330,1400)};
   return{W:1190,H:898,box:P.length?[200,350,580,550]:[440,490,350,410],bg:'#cfdfe7',at:up('street',540,690,880,880,pk),back:()=>`<rect x="-900" y="-900" width="3000" height="1300" fill="#cfdfe7"/>`+el_land('street',1190,898)+P.map((k,i)=>man('street',k,250+i*88,[850,838,862][i])).join('')+me('street',540,880)+man('street',pk,690,880)}},
   palAt=(a,tap,name)=>{const[,x,,f,,h]=a.at;return thing('pal',x,f,h*.42,h,'',name||pal,tap)};
 
@@ -245,7 +245,7 @@ function elulMonth(ten){const my=++run,gone=()=>my!==run;(async()=>{const o={ask
     custom, just give it to tzedakah: "each person may choose". So it may go over my head, or straight into the box ======== */
  {const st={},BX=[650,380,140,170,'The tzedakah box'];const TAB=`<ellipse cx="560" cy="792" rx="270" ry="14" fill="#3a2417" opacity=".25"/><g ${L}><path d="M350 560h26v226h-26zM744 560h26v226h-26z" fill="#8a5c34"/><path d="M320 530h480v34h-480z" fill="#a9743f"/></g>`,
    cash=(x,y)=>[100,50].map((n,i)=>el_note(n,x-52+i*8,y-66-i*14,104)).join('');
-  await scene(400,{W:800,H:800,box:[20,190,780,610],bg:'#e9dcc2',say:'Early on the morning before Yom Kippur. Kapparot is done with a chicken, or today by many with money.',sub:'Its words are “Let this be my exchange, let this be my substitute, let this be my atonement.”',
+  await scene(450,{W:800,H:800,box:[20,190,780,610],bg:'#e9dcc2',say:'Early on the morning before Yom Kippur. Kapparot is done with a chicken, or today by many with money.',sub:'Its words are “Let this be my exchange, let this be my substitute, let this be my atonement.”',
    back:()=>`<g transform="translate(-250 0)">${tw_deep('living',1200,800,60)}</g>`+TAB+me('living',190,785),
    things:()=>st.v?st.v==='money'&&!st.given?[thing('money',190,262,130,120,cash(190,262),'The money, for tzedakah')]:[]:[thing('chick',450,532,210,190,el_hen(450,532,.7),'A chicken'),thing('money',610,532,120,130,cash(610,530),'Money, the price of a chicken')],
    places:k=>st.v?{box:BX}:{head:[90,200,200,420,'Over my head'],...(k==='money'?{box:BX}:{})},
