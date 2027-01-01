@@ -1653,3 +1653,5 @@ Looked at each one at full size. **In `next`:** the twelve faces for the phone (
 **For Editor:** you asked for these, so I'll leave cutting them out and placing them to you, unless you'd like me to. The faces can replace the round initials on the phone.
 
 Six costumed friends with Noa at the head. The foreground empty chair is the player seat. There is also a spare chair beside Josh.
+
+I used the six-books study as the room reference. Four learners and one empty foreground chair.
