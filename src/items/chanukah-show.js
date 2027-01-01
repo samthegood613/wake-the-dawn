@@ -15,9 +15,7 @@ PAGES.chnis=[1,1,1,1];
 async function jugShow(gone){let q;
  Object.assign(PUPPET,{...Object.fromEntries([2,3,4,5].map(i=>['yeh'+i,['One of his sons',...PUPPET.yeh.slice(1)]])),sol2:PUPPET.sol,sol3:PUPPET.sol,jug1:['A jug','pp_jug',290,.633],jug2:['A jug','pp_jug',290,.633],jug3:['A jug','pp_jug',290,.633],jug4:['A jug','pp_jug',290,.633]});
  theatre();const ends=()=>{if(gone())return 1;const e=$('#shul #tps');if(e)e.remove()},
-  tps=(L,w=150)=>$('#shul #thr').insertAdjacentHTML('beforeend',`<g id="tps">${L.map(([k,x])=>TP(k,x-w/2,600,w,350,PUPPET[k][0])).join('')}</g>`),
-  /* a seal that has been broken: the cloth with two halves of red wax. Drawn over the painted one until Painter's jug comes */
-  broke=k=>{const[w,h]=META.pp_jug,H=tall(k),W=H*w/h,z=H/100;$(`#shul .pp[data-p=${k}] .bob`).insertAdjacentHTML('beforeend',`<g transform="translate(0 ${H*.189}) scale(${z})"><circle r="6" fill="#e6c795"/><path d="M-7 3q7 2 14 -1" stroke="#a5764a" stroke-width=".8" fill="none"/>${[['-3.4 -.6','-16','M0 -5A5 5 0 0 0 0 5L-1.600 2.400L1 .4L-1.400 -2Z'],['3.800 1.800','22','M0 -5A5 5 0 0 1 0 5L-.6 2.400L1.800 .4L-.4 -2Z']].map(([t,r,d])=>`<path transform="translate(${t}) rotate(${r})" d="${d}" fill="#b5303a" stroke="#5a2018" stroke-width=".8" stroke-linejoin="round"/>`).join('')}</g>`)};
+  tps=(L,w=150)=>$('#shul #thr').insertAdjacentHTML('beforeend',`<g id="tps">${L.map(([k,x])=>TP(k,x-w/2,600,w,350,PUPPET[k][0])).join('')}</g>`);
  $('#cord').innerHTML=`<g class="crd1"><path d="M756 470V716" stroke="#d9a441" stroke-width="7"/><path d="M742 716h28l8 60h-44z" fill="#d9a441" stroke="#5a3a24" stroke-width="3"/></g>`+TP('cord',690,600,140,200,'The curtain cord');
  cast([['greek',300],['sol',590,1]]);await pickOne('“A Little Jug of Oil.”','Pull the cord.',[]);if(gone())return;$('#cord').innerHTML='';curtain(true);await wait(1100);if(gone())return;
  await tapPuppet('greek',300,'A Greek king rules over the Land of Israel.','Tap the king.',gone);if(gone())return;await okay('He orders the Jews to stop keeping the Torah.');if(gone())return;
@@ -29,7 +27,7 @@ async function jugShow(gone){let q;
   await wait(500);if(gone())return;await okay('The few win against the many.');if(gone())return}
  /* one jug out of four */
  $('#shul #card').innerHTML=card(2);/* the end of the month, so no moon */
- {const at=[210,370,530,690],right=1+Math.random()*4|0,L=at.map((x,i)=>['jug'+(i+1),x]);cast(L);L.forEach(([k])=>k!=='jug'+right&&broke(k));
+ {const at=[210,370,530,690],right=1+Math.random()*4|0,L=at.map((x,i)=>['jug'+(i+1),x]);at.forEach((x,i)=>PUPPET['jug'+(i+1)][1]=i+1===right?'pp_jug':'pp_jugb');cast(L);
   let c='They come back to the Temple, and need oil for the Menorah. The Greeks have spoiled it.',s='One jug still has the Kohen Gadol’s seal, unbroken. Tap it.';
   for(;;){tps(L,146);q=await pickOne(c,s,[]);if(ends())return;if(q==='jug'+right)break;A.no();helped('chan');wrongCap();wobble(q);c='That seal is broken, so the Greeks may have touched the oil.';s='I look for the one that’s still sealed.'}
   wobble(q);A.good(4);cast([['yeh',270],['jug',590]])}
