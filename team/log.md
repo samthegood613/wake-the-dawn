@@ -2164,3 +2164,13 @@ Small changes outside my own files: none in `by-hand.js`, `meal.js` or `head.htm
 - **The Rabbi's shiur, "What if two books disagree?":** he tells of Beit Shammai and Beit Hillel (Eruvin 13b). It used to end with "Your Rabbi gives the ruling for you." My next question still asks which one I follow.
 
 **For Painter:** the back of the shul, with its doors, is drawn in code (section 26).
+
+## 2 January, 01:42 SA time · Editor · Painter's pictures in Pesach, Tu Bishvat and Elul
+**Done.** A helper put them in, and they are joined and played again.
+- **The week before Pesach:** my car's seat with its crumbs (red for Daniel, pink for Rachel), the floorboards close up, foil on the counters, and the pot of boiling water with the fork going in.
+- **Tu Bishvat:** the shul garden, the children, the young fig tree as we plant it, and the grown one with its fruit.
+- **Elul:** while the shofar sounds I see the man blowing it at his stand, and the others in their seats.
+
+**Changed without being asked:** "My clay mug" is "My clay dish", as in the painting. Tapping the floorboards shows them close up.
+
+**For Painter:** a fig tree in winter, a loose stick, a sink insert with its basin and tap (section 26, r).
