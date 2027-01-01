@@ -47,7 +47,7 @@ function elulMonth(ten){const my=++run,gone=()=>my!==run;(async()=>{const o={ask
   me=(room,x,floor,flip,k=S.who+'_stand')=>man(room,k,x,floor,flip),
   dim=(a,c='#0c1545')=>a?`<rect x="-3000" y="-3000" width="9000" height="9000" fill="${c}" opacity="${a}" pointer-events="none"/>`:'',
   /* in shul, with my siddur open in front of me. The book is 760 wide, from y 200 to 650 */
-  inShul=(x='',d=.45,e=880)=>`<g opacity=".9">${pic('shul3',-112,-560,1024,1536)}</g><rect x="-900" y="-900" width="2600" height="3000" fill="#2b1a10" opacity="${d}"/><path d="M-900 640h2600v1200h-2600z" fill="#8a5c34" ${L}/>${tw_front(e)}${tw_siddur(200)}${x}`,
+  inShul=(x='',d=.45,e=880,k=d<.4?'shul_dawn':'shul3')=>`<g opacity=".9">${pic(k,-112,-560,1024,1536)}</g><rect x="-900" y="-900" width="2600" height="3000" fill="#2b1a10" opacity="${d}"/><path d="M-900 640h2600v1200h-2600z" fill="#8a5c34" ${L}/>${tw_front(e)}${tw_siddur(200)}${x}`,
   BOOK={W:800,H:860,box:[20,210,760,640],bg:'#7a5533'},
   /* a verse on the right page. I read it a piece at a time, by touching it, and what it says comes up on the left page */
   verse=(t,a,V,src)=>{let i=0;const Y=k=>V.length>3?300+k*80:330+k*96;return(t===null?byHand:x=>scene(t,x))({...BOOK,...a,
@@ -198,7 +198,9 @@ function elulMonth(ten){const my=++run,gone=()=>my!==run;(async()=>{const o={ask
    things:()=>n<3?[thing('on',X(n+1),890,130,200,foot(X(n+1),862),'Walk on',ui=>{n++;A.step();ui.draw();if(n===3)ui.wait(700).then(()=>{A.door();ui.done(1)})})]:[]});if(gone())return}
 
  /* in shul. Ashrei, verses, the Thirteen Attributes with a minyan, and the confession (2:4, 2:7) */
- const sd=morning?.4:.6;
+ const sd=.3;
+ {let bk=0;await scene(S.t+5,{W:1024,H:1536,box:W?[0,560,760,860]:[264,560,760,860],bg:'#b9813f',say:morning?'In shul it’s still dark outside. People have come in their coats.':'In shul, late at night. People have come in their coats.',sub:'',back:()=>pic('shul_dawn',0,0,1024,1536),
+   things:()=>bk?[W?thing('seat',84,1185,150,130,'','An empty place',ui=>{A.step();ui.done(1)}):thing('seat',676,1291,150,130,'','An empty place',ui=>{A.step();ui.done(1)})]:[W?thing('book',330,1010,120,110,tw_shade(330,1000,40)+pic('o_siddur',300,930,60,72),'A book of Selichot',ui=>{bk=1;A.page();ui.say('The book of Selichot for this week.');ui.draw()}):thing('book',952,1000,130,390,'','The bookcase',ui=>{bk=1;A.page();ui.say('I take a book of Selichot.');ui.draw()})]})}if(gone())return;
  await verse(S.t+10,{say:'We begin with Ashrei.',sub:'Ashkenazim stand for all of Selichot. Someone who finds it hard may sit.',dim:sd},[['אַשְׁרֵי יוֹשְׁבֵי','ashrei yoshvei','Happy are those who sit'],['בֵיתֶךָ','veitecha','in Your house.']],'Tehillim 84:5');if(gone())return;
  await verse(null,{say:'Then come verses like this one.',dim:sd},[['שֹׁמֵעַ תְּפִלָּה','shome’a tefillah','You who hear prayer,'],['עָדֶיךָ כָּל־בָּשָׂר','adecha kol basar','to You all people'],['יָבֹאוּ','yavo’u','come.']],'Tehillim 65:3');if(gone())return;
  await verse(null,{say:'And this one.',dim:sd},[['לְךָ ה׳ הַצְּדָקָה','lecha Hashem hatzedakah','What is right is Yours, Hashem,'],['וְלָנוּ','velanu','and ours'],['בֹּשֶׁת הַפָּנִים','boshet hapanim','is the shame on our faces.']],'Daniel 9:7');if(gone())return;

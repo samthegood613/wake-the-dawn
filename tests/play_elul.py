@@ -99,6 +99,7 @@ def play(b,who,W,H,E,box):
     tap('shoes');has('clothes first');drag('clothes',(560,560));sh('dressing');tap('shoes');sh('dressed');go('Out')
     at('on');sh('street');tap('on','on');sh('walking');tap('on')
     # 5 Selichot
+    at('book');sh('dawn');tap('book');at('seat');sh('place');tap('seat')
     at('v0');sh('ashrei');read(2);read(3,False);sh('tehillim65');tap('turn');read(3,False);sh('daniel9');tap('turn');has('Thirteen Attributes');sh('thirteen');go('Daven')
     if who=='m':at('talk');sh('outside');tap('talk');talk(1)
     else:at('pal');sh('outside');tap('pal');friend(1)

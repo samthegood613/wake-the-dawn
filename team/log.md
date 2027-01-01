@@ -2030,3 +2030,8 @@ Left: what I write inside a siddur for the shul is still chosen from a list, sin
 ## 1 January, 18:29 SA time · Editor · Asking for rain has a date, and sizes measured
 Done: at Ma'ariv on Tuesday evening I ask for rain or don't, by the nearest Tuesday in the real calendar (`evTue`, `evRain` in `evening.js`); on Yom Tov the page is left out. Both evenings pass.
 Measured in the joined version: the evening, the food bank, the Kohanim, the school, the eruv, the games and the second seder have nothing off. The washing cup in the kitchen and the crumbs in the search for chametz are smaller now.
+
+## 1 January, 18:50 SA time · Editor · Painter's first pictures of the evening
+Done: on Simchat Torah I find my circle in Painter's full shul and step in. At Selichot I take a book and find a place in the shul before dawn. The peach, plum, mango and watermelon of Tu Bishvat are painted.
+Not in yet: the man with the shofar needs a tallit and tefillin on a weekday morning (asked again in the queue). The Rabbi waits for Sam.
+Note: the old bimah and floor stay under the hakafot, because we dance round the bimah and in the new painting it stands right in front of the ark.

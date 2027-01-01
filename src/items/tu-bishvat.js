@@ -4,7 +4,7 @@
    Sam, 1 January 2027: do, don't show. The stall, the tray, the fig tree, the spade and the can are handled (by-hand.js).
    Sam, 1 January 2027: "Tu Bishvat - the game of the year is a good idea but too simple. The tachunan is also good but very text based I wonder if there's a better way."
    "Make it that 50% of the time I find a worm in the date." "Remember that Our Dad Got Free Parking. Show a little picture of a dad so happy because he got free parking."
-   The fruit that is painted is cut by tools/prep_tu_fruit.py. The peach, plum, mango and watermelon, the stall and the garden tools are drawings until they're painted.
+   The fruit that is painted is cut by tools/prep_tu_fruit.py. The peach, plum, mango and watermelon are cut by tools/prep_painter_jan1.py. The stall and the garden tools are drawings until they're painted.
    Halachah, all from team/sources/tisha-bav-tu-bishvat.md: it is the new year for trees, which decides the year a fruit belongs to for tithes and
    orlah (Yamim Nora'im 3:3 note; Kashrut 2:4); no Tachanun on the day or at Mincha the day before (Prayer 21:7); planting fruit trees is part of
    settling the Land (Kashrut 13:1). Fruit, the seven kinds and planting on the day are not there, so they are shown as what people do, never as rules.
@@ -32,10 +32,10 @@ const FRUIT6={
  dates:['Dates',()=>fruitPic('fu_dates'),1,1],
  olives:['Olives',()=>fruitPic('fu_olives'),1,1],
  apple:['Apples',()=>fruitPic('fu_apple'),1,0],
- peach:['Peach','<path d="M31 13q6 -10 18 -8q-4 11 -18 8z" fill="#6f9a3f" stroke="#2c4215" stroke-width="2"/><path d="M30 14q-8 -5 -15 0q-10 8 -8 22q3 17 23 20q20 -3 23 -20q2 -14 -8 -22q-7 -5 -15 0z" fill="#f6b46a" stroke="#8a4a22" stroke-width="3"/><path d="M32 16q8 -3 13 2q7 7 5 18q-3 12 -14 16q8 -18 -4 -36z" fill="#e8705a" opacity=".75"/><path d="M30 14q-9 20 1 40" fill="none" stroke="#b8603a" stroke-width="2.5" stroke-linecap="round"/>',1,0],
- plum:['Plum','<path d="M31 12q1 -7 7 -10" fill="none" stroke="#5a3a1c" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="30" cy="35" rx="18" ry="23" fill="#8f1d3f" stroke="#3d0a1b" stroke-width="3"/><path d="M31 12q-9 22 -1 45" fill="none" stroke="#5c0f28" stroke-width="2.5"/><path d="M39 22q5 8 3 18" fill="none" stroke="#dd8fa4" stroke-width="4" stroke-linecap="round"/>',1,0],
- mango:['Mango','<path d="M44 12l6 -7" stroke="#5a3a1c" stroke-width="3.5" stroke-linecap="round"/><path d="M46 12q13 9 8 25q-7 19 -27 18q-20 -2 -22 -15q0 -10 13 -14q10 -4 14 -10q6 -7 14 -4z" fill="#f2b632" stroke="#7a4d10" stroke-width="3" stroke-linejoin="round"/><path d="M46 13q11 9 7 23q-3 8 -9 12q2 -18 -11 -28q6 -9 13 -7z" fill="#d9512f" opacity=".8"/><path d="M9 38q3 -7 12 -10q0 14 -5 21q-8 -4 -7 -11z" fill="#7fa04a" opacity=".75"/>',1,0],
- melon:['Watermelon','<path d="M3 20Q30 72 57 20L30 13z" fill="#2f7a3c" stroke="#17401d" stroke-width="3" stroke-linejoin="round"/><path d="M8 20Q30 62 52 20L30 15z" fill="#eaf2d0"/><path d="M11 20Q30 56 49 20L30 15z" fill="#e5484d"/><g fill="#23130c"><ellipse cx="22" cy="25" rx="1.8" ry="3"/><ellipse cx="30" cy="31" rx="1.8" ry="3"/><ellipse cx="38" cy="25" rx="1.8" ry="3"/><ellipse cx="30" cy="21" rx="1.8" ry="3"/></g>',0,0,'Watermelon is sown again every year.'],
+ peach:['Peach',()=>fruitPic('fu_peach'),1,0],
+ plum:['Plum',()=>fruitPic('fu_plum'),1,0],
+ mango:['Mango',()=>fruitPic('fu_mango'),1,0],
+ melon:['Watermelon',()=>fruitPic('fu_melon'),0,0,'Watermelon is sown again every year.'],
  banana:['Banana',()=>fruitPic('fu_banana'),0,0,'A banana plant’s stem dies back after each season.']};
 /* Noa's bowl: the fruit that is new this summer. To change it, change this line: its name, the same in a sentence, its bracha, its picture (60 wide),
    and open:1 if it has to be opened and looked at first. One of the seven kinds also stands in SEVEN5 */
