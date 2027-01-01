@@ -71,7 +71,7 @@ def run(b,who,W,H):
         tap('door');pg.wait_for_selector('[data-pk]');sh('pockets');pg.click('[data-pk=key]');pg.click('[data-pk=tissue]');pg.click('[data-pk=phone]');has(img('o_keys'),'the key is not in the dish');pg.click('[data-go]')
         belt();tap('books');pg.wait_for_selector('#panel .pg7');ok('Shabbat 119b' in pan() and 'מַלְאֲכֵי' in pan(),'what I read: '+pan());sh('reading');pg.click('#panel [data-n]');pg.wait_for_timeout(200)
         table(1);v('r_bed');sh('bed');tap('clothes');v('_g');sh('dressed');v('light');v('go');till('What do I do first')
-        v('light');ok('bracha comes first' in cap(),'man lights first: '+cap());has(img('sh_candles0'),'no candlesticks');v('bracha');nx();has('image[width="1116"]','I am not seen lighting the candles');sh('lit');v('thanks');has(img('sh_candles1'),'the candles are not lit');v('ok')
+        big();sh('candles');tap('light');ok('bracha comes first' in cap(),'man lights first: '+cap());has(img('sh_candles0'),'no candlesticks');v('bracha');nx();has('image[width="1116"]','I am not seen lighting the candles');sh('lit');v('thanks');has(img('sh_candles1'),'the candles are not lit');v('ok')
         ok('still lying out' in cap(),'phone: '+cap());v('ok');ok('television is still on' in cap(),'the television: '+cap());has('#tvon','the television went off by itself');sh('tv_left');v('ok')
     else:
         table(0);tap('tv');hasnt('#tvon','the television is still on');ok('television goes off' in cap(),'tv: '+cap());sh('tv_off');v('ok')
@@ -84,7 +84,7 @@ def run(b,who,W,H):
         tap('door');pg.wait_for_selector('[data-pk]');ok(pg.locator('[data-pk=phone]').count()==0,'the phone is in the drawer and in my pocket')
         for k in('key','tissue','coins'):pg.click(f'[data-pk={k}]')
         sh('pockets');pg.click('[data-go]');v('clasp');tap('belt');tap('belt');sh('belt');v('ok');sh('ready');ok('alt' not in pg.get_attribute('[data-v=light]','class'),'the candles are not offered first: '+pan());v('light');till('What do I do first')
-        v('bracha');ok('light first' in cap(),'woman says first: '+cap());v('light');v('bracha');ok('cover my eyes' in cap(),'eyes: '+cap());v('eyes');pg.wait_for_selector('#panel [data-n]');has('image[height="412"]','my eyes are not covered');nx();sh('eyes');v('fam');sh('lit');v('ok');v('home')
+        v('bracha');ok('light first' in cap(),'woman says first: '+cap());big();sh('candles');tap('light');v('bracha');ok('cover my eyes' in cap(),'eyes: '+cap());v('eyes');pg.wait_for_selector('#panel [data-n]');has('image[height="412"]','my eyes are not covered');nx();sh('eyes');v('fam');sh('lit');v('ok');v('home')
     ok(C[0]>=(5 if who=='m' else 14),f'the clock was checked only {C[0]} times')
     if who=='m':
         till('finds some coins');sh('atdoor');v('take');ok('carried' in cap(),'coins taken: '+cap());v('home')
@@ -99,7 +99,8 @@ def run(b,who,W,H):
     pg.mouse.down();pg.wait_for_timeout(2400);pg.mouse.up()
     pg.wait_for_selector('[data-v=un]');has('image[data-p=challot_cover]','the challot are not covered');sh('covered');v('un');ok('stay covered' in cap(),'uncover: '+cap());v('cov');pg.wait_for_selector('#panel [data-n]');nx();v('ok')
     wash()
-    pg.wait_for_selector('[data-v=one]');hasnt('image[data-p=challot_cover]','the cover is still on');has('image[data-p=challot]','no challot');sh('uncovered');v('one');ok('two whole loaves' in cap(),'one loaf: '+cap());v('two');nx()
+    pg.wait_for_selector('#shul .tp[data-g=half]',state='attached');pg.wait_for_timeout(800);big();sh('two_challot');tap('half');ok('must be whole' in cap(),'half: '+cap());tap('up');ok(pg.get_attribute('#shul .tp[data-g=up]','aria-pressed')=='true','not in my hand');pg.click('[data-hm]');pg.wait_for_timeout(250);ok('two whole loaves' in cap(),'one loaf: '+cap());sh('one_loaf')
+    tap('low');sh('both');big();pg.click('[data-hm]');nx()
     pg.wait_for_selector('[data-v=ok]');has('image[data-p=challot_cut]','the challah is not cut');sh('cut');v('ok');v('honey');ok('Rosh Hashanah' in cap(),'honey: '+cap());v('plain');ok('at its best' in cap(),'plain: '+cap());v('dip' if who=='m' else 'on')
     ok('like an altar' in cap(),'salt not explained: '+cap());ok(('dip each' if who=='m' else 'sprinkle') in cap(),'salt: '+cap());has('image[data-p=challot_cut]','no challah when it is spoken of');sh('salt');v('ok')
     pg.wait_for_function("document.querySelector('#panel [data-v=ok]')&&document.querySelector('#panel [data-v=ok]').innerText=='Fetch the salad'");v('ok')

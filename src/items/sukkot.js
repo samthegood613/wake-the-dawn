@@ -35,7 +35,8 @@ function sukArt(o,x={}){const n=o.walls,k=!n||o.mat==='canvas'&&!o.tied?'0':{woo
  if(D.size)s+=tilt(door?hang('pics',88,34,80,46)+hang('fruit',158,34,70,50)+hang('chain',92,-2,134,50)+hang('lights',90,2,138,38)
   :hang('pics',D.has('fruit')?4:96,38,148,78)+hang('fruit',D.has('pics')?172:92,36,136,86)+hang('chain',2,-2,150,70)+hang('chain',176,-2,150,70)+hang('lights',0,2,165,48)+hang('lights',165,2,165,48)
   +(x.night&&D.has('lights')?`<ellipse cx="165" cy="26" rx="175" ry="34" fill="#ffd96a" opacity=".2"/>`:''));
- if(x.apple)s+=`<path d="M252 92v54" stroke="#5a4a32" stroke-width="2.5"/><circle cx="252" cy="160" r="15" fill="#d9443b" stroke="#4a2c14" stroke-width="2.5"/><path d="M252 147q3-9 11-9" fill="none" stroke="#3f6a2a" stroke-width="3.5"/>`;
+ /* the apple hangs on its string from a roof pole, with its stalk, a leaf and the light on one side */
+ if(x.apple)s+=`<path d="M252 70V198" stroke="#3a2417" stroke-width="5"/><path d="M252 70V198" stroke="#f4ead2" stroke-width="2.6"/><g transform="translate(38 77) scale(.85)"><path d="M252 153Q249 144 252 139Q255 136 255 142" fill="none" stroke="#5a3418" stroke-width="4" stroke-linecap="round"/><path d="M254 149Q261 138 273 142Q267 153 254 149Z" fill="#6f9a3e" stroke="#35511f" stroke-width="2"/><path d="M252 154Q262 147 270 153Q278 162 271 176Q263 189 252 184Q241 189 233 176Q226 162 234 153Q242 147 252 154Z" fill="#d2402f" stroke="#4a1a10" stroke-width="2.6" stroke-linejoin="round"/><path d="M262 183Q276 172 270 156Q266 174 252 181Z" fill="#8f2418" opacity=".55"/><path d="M245 155Q252 160 259 155" fill="none" stroke="#7a2015" stroke-width="2"/><path d="M236 170Q233 161 240 157" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/></g>`;
  s+=POLES.slice(0,np).filter(p=>p[0]).sort((a,b)=>b[0]-a[0]).map(pole).join('');
  /* the front posts and their beam stand before all that */
  if(n==='four'&&k!=='0')s+=sukP('sd_'+k);

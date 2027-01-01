@@ -41,7 +41,7 @@ def run(b,who,W,H):
     # a free afternoon: the keys, picked up on the way to the shops, waiting in my bag until I go to shul
     begin();rec[0]='dawn_p_lost';pg.evaluate("w=>wander(w)",who);pg.wait_for_function("document.querySelector('#cap').innerText.includes('free afternoon')");pg.evaluate("lostThing('keys')")
     pg.wait_for_timeout(700);pg.locator('#hot [aria-label="Front door"]').first.dispatch_event('click');pg.wait_for_selector('#shul .tp[data-g=shops]',state='attached');tap('shops');find('keys')
-    pg.wait_for_selector('#panel [data-v=jud]');v('jud');v('go');pg.wait_for_selector('#panel [data-v=home]');ok('board at shul' in pg.inner_text('#cap'),'no gentle words: '+cap());sh('keys_town');ok(pg.evaluate("lostThing('glasses')") and pg.evaluate("lostPick()") is None,'a second find while one is open');pg.evaluate("LOSTS.next=null")
+    pg.wait_for_selector('#shul .tp[data-g=jud]',state='attached');tap('jud');v('go');pg.wait_for_selector('#panel [data-v=home]');ok('board at shul' in pg.inner_text('#cap'),'no gentle words: '+cap());sh('keys_town');ok(pg.evaluate("lostThing('glasses')") and pg.evaluate("lostPick()") is None,'a second find while one is open');pg.evaluate("LOSTS.next=null")
     tap('shul');notice('keys','toy');v('home');pg.wait_for_selector('#panel [data-v=home]');v('home');message('keys','d')
     ok(pg.evaluate("localStorage.getItem('dawn_lost')") is None,'the free afternoon changed the story');rec[0]='dawn_lost'
     # drive past one: nothing is said, and nothing is kept

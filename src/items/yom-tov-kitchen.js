@@ -98,7 +98,7 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
   candles=(lit,x='')=>`<rect x="60" y="430" width="600" height="40" rx="12" fill="#f4f0e6" ${L}/><path d="M100 470v110M620 470v110" ${L}/>`+[250,390].map((cx,i)=>`<path d="M${cx-16} 232h32v150h-32z" fill="#fdf6e6" ${L}/><path d="M${cx-46} 430q0 -48 46 -48t46 48z" fill="#d9c58a" ${L}/><path d="M${cx} 232v-12" ${L}/>${lit.has('c'+i)?`<circle cx="${cx}" cy="190" r="80" fill="#ffc75e" opacity=".35" pointer-events="none"/>${flame(cx,224,76)}`:''}`).join('')+x,
   CAND={c0:[250,214,'The first candle'],c1:[390,214,'The second candle']},
   CBOX=[50,110,750,470],
-  table=(lit,night,src)=>draw(candles(lit,src?stand():''),night?'#2b2f55':'#e9cfa6',CBOX),
+  table=(lit,night,src,q0)=>draw(candles(lit,(src?stand():'')+(q0?TP('light',186,196,128,240,'The first candle. Light it')+TP('light',326,196,128,240,'The second candle. Light it'):'')),night?'#2b2f55':'#e9cfa6',CBOX),
   me=(x,y,H)=>{const k=S.who+'_stand',[w,h]=META[k];return`<ellipse cx="${x}" cy="${y}" rx="${H*.17}" ry="${H*.024}" fill="#0a0f2a55"/>${pic(k,x-H*w/h/2,y-H,H*w/h,H)}`},
   them=(x,y,H)=>{const k=W?'noa1':'ez1',[w,h]=META[k];return pic(k,x-H*w/h/2,y-H,H*w/h,H)},
   /* a plain stand-in for someone not yet painted: my neighbour, and the Rabbi on his way home */
@@ -178,9 +178,9 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
    const k=q;if(!DO[k])continue;if(o['d_'+k]){c='That’s done. What else?';continue}A.tick();await DO[k]();if(gone())return;if(k!=='phone')o['d_'+k]=1;c='What else?'}}
 
  /* ================= 2. candles for Yom Tov: bracha first, then light; the match is put down (02-02, 05-03) ================= */
- await next(LIGHT,()=>table(new Set()));if(gone())return;
- await until('yomtov','Two candles on my table, for Yom Tov. What do I do first?','',[['light','Light them'],['eyes','Cover my eyes'],['bracha','Say the bracha']],'bracha',{light:W?'On Shabbat I light first. On Yom Tov lighting is allowed, so the bracha comes first.':'The bracha comes first, and then I light.',eyes:'On Yom Tov there’s no need. I say the bracha, and then I light.'});if(gone())return;
- await sayIt('ytNer');if(gone())return;
+ await next(LIGHT,()=>table(new Set(),0,0,1));if(gone())return;
+ await until('yomtov','Two candles on my table, for Yom Tov. What do I do first?','',[['eyes','Cover my eyes'],['bracha','Say the bracha']],'bracha',{light:W?'On Shabbat I light first. On Yom Tov lighting is allowed, so the bracha comes first.':'The bracha comes first, and then I light.',eyes:'On Yom Tov there’s no need. I say the bracha, and then I light.'});if(gone())return;
+ $$('#shul .tp').forEach(e=>e.remove());await sayIt('ytNer');if(gone())return;
  await carry('Now I light them.','',lit=>candles(lit),[660,330],CAND,[],1,CBOX);if(gone())return;
  table(new Set(['c0','c1']));A.good(3);
  await until('yomtov','Both are burning, and the match is still alight in my hand.','What do I do with it?',[['blow','Blow it out'],['shake','Shake it out'],['down','Set it down to burn out']],'down',{blow:'I’m careful not to blow it out. It goes down where it can burn out by itself.',shake:'Shaking it out puts it out just the same. I set it down to burn out.'});if(gone())return;
@@ -253,13 +253,13 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
 
  /* two things lost on the way home (lost-property.js; Moadim 6:1, 6:5): the toy comes with me, the money stays where it is.
     Shabbat follows this Yom Tov, so both notices wait for Saturday night */
- const walk=(k,late)=>scene(1190,898,`<image href="${IMG.street}" width="1190" height="898"/>`+(late?'<rect width="1190" height="898" fill="#141a45" opacity=".4"/>':'')+me(470,880,430)+lostLying(k,700,810,1.1),[280,400,640,500]);
- await next(950,()=>walk('toy'));if(gone())return;
- await until('yomtov','A child’s soft toy is lying on the pavement. On Yom Tov I may carry it, if it isn’t muktzeh.','Muktzeh means things set aside from Shabbat and Yom Tov use, like money.',[['leave','Leave it there'],['take','Take it to shul']],'take',{leave:'Returning it is a mitzvah. A soft toy isn’t muktzeh, so on Yom Tov it can come with me.'});if(gone())return;
+ const walk=(k,late,q0)=>scene(1190,898,`<image href="${IMG.street}" width="1190" height="898"/>`+(late?'<rect width="1190" height="898" fill="#141a45" opacity=".4"/>':'')+me(470,880,430)+lostLying(k,700,810,1.1)+(q0?TP('take',606,706,k==='purse'?226:188,190,L_THINGS[k].n+'. Pick it up and take it to shul'):''),[280,400,640,500]);
+ await next(950,()=>walk('toy',0,1));if(gone())return;
+ await until('yomtov','A child’s soft toy is lying on the pavement. On Yom Tov I may carry it, if it isn’t muktzeh.','Muktzeh means things set aside from Shabbat and Yom Tov use, like money.',[['leave','Leave it there']],'take',{leave:'Returning it is a mitzvah. A soft toy isn’t muktzeh, so on Yom Tov it can come with me.'});if(gone())return;
  await next(960,()=>shulView(0,'yt'));if(gone())return;
  await okay('I leave the toy rabbit somewhere safe at shul.','The notice can go up when Yom Tov and Shabbat are over.','Carry on home');if(gone())return;
- await next(975,()=>walk('purse'));if(gone())return;
- await until('yomtov','A purse is lying on the pavement, with money in it.','What do I do now?',[['take','Pick it up and take it to shul'],['leave','Leave it, and come back after Shabbat']],'leave',{take:'Money is muktzeh, so on Yom Tov I don’t move it. I come back when Yom Tov and Shabbat are over.'});if(gone())return;
+ await next(975,()=>walk('purse',0,1));if(gone())return;
+ await until('yomtov','A purse is lying on the pavement, with money in it.','What do I do now?',[['leave','Leave it, and come back after Shabbat']],'leave',{take:'Money is muktzeh, so on Yom Tov I don’t move it. I come back when Yom Tov and Shabbat are over.'});if(gone())return;
 
  /* ================= 5. the second night: nothing made ready early; light after nightfall (09-05) ================= */
  await next(1000,()=>kitchen());if(gone())return;
@@ -273,9 +273,9 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
    if(q==='wait'){if(n<2){n++;A.tick();c=n===1?'The sun is down. The sky hasn’t finished.':'It’s nightfall. When do I light?'}else c='It’s nightfall now.';continue}
    if(n<2){wrong();c='The custom is to light after nightfall, so that the first day doesn’t get the second ready.';continue}break}}
  const srcName=o.flame==='gas'?'the gas ring':'my candle';
- table(new Set(),1,1);
- await until('yomtov',`Now it’s the second day. I bring a taper to ${srcName}.`,'What first?',[['light','Light the candles'],['match','Strike a match'],['bracha','Say the bracha']],'bracha',{light:'On Yom Tov the bracha comes first, and then I light.',match:'It’s still Yom Tov. No new fire: I take it from the flame.'});if(gone())return;
- await sayIt('ytNer');if(gone())return;
+ table(new Set(),1,1,1);
+ await until('yomtov',`Now it’s the second day. I bring a taper to ${srcName}.`,'What first?',[['match','Strike a match'],['bracha','Say the bracha']],'bracha',{light:'On Yom Tov the bracha comes first, and then I light.',match:'It’s still Yom Tov. No new fire: I take it from the flame.'});if(gone())return;
+ $$('#shul .tp').forEach(e=>e.remove());await sayIt('ytNer');if(gone())return;
  await carry('I take the flame across.','',lit=>candles(lit,stand()),[720,300],CAND,[],0,CBOX);if(gone())return;
  table(new Set(['c0','c1']),1,1);
  await okay('I set the taper down and let it burn out.','I don’t put it out.','Good');if(gone())return;
@@ -299,8 +299,8 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
   cook(stew(new Set(['a'])))}
  await okay('The stew is on for Shabbat.','','Get ready for Shabbat');if(gone())return;
  /* Shabbat candles, from the flame. Ashkenazi women light first (02-02); Sam: Daniel says the bracha first */
- await next(LIGHT-8,()=>table(new Set(),0,1));if(gone())return;
- if(W){await until('yomtov','Shabbat candles, lit from the flame. It’s not like the Yom Tov ones. What do I do first?','',[['bracha','Say the bracha'],['light','Light the candles']],'light',{bracha:'On Shabbat, saying the bracha is how I take Shabbat on. So I light first, and then say it.'});if(gone())return;
+ await next(LIGHT-8,()=>table(new Set(),0,1,W));if(gone())return;
+ if(W){await until('yomtov','Shabbat candles, lit from the flame. It’s not like the Yom Tov ones. What do I do first?','',[['bracha','Say the bracha']],'light',{bracha:'On Shabbat, saying the bracha is how I take Shabbat on. So I light first, and then say it.'});if(gone())return;
   await carry('I take the flame across.','',lit=>candles(lit,stand()),[720,300],CAND,[],0,CBOX);if(gone())return;
   table(new Set(['c0','c1']),0,1);
   await okay('I set the taper down to burn out, and cover my eyes.','','Say the bracha');if(gone())return;

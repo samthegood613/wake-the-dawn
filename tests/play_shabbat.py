@@ -68,7 +68,7 @@ def run(b,who,W,H,mode=''):
         v('hang');ok('has to be the buckle' in cap(),'dangling key: '+cap());sh('dangle');v('clasp');v('ok');v('ok')
     till('What comes with me');sh('check');v('book');ok('in my hand would be carried' in cap(),'book: '+cap());v('tissue');ok('Even a tissue' in cap(),'tissue: '+cap());v('worn')
     ok(('my tallit' in cap())==(who=='m' and not mode),'tallit: '+cap());sh('wear');v('ok')
-    till('soft toy');sh('toy');ok(pg.query_selector('#shul .lying[data-k=toy]') is not None,'no toy');v('carry');ok('don’t carry it in the street' in cap(),'carry: '+cap());sh('toy_why');v('leave')
+    till('soft toy');sz('toy');sh('toy');ok(pg.query_selector('#shul .lying[data-k=toy]') is not None,'no toy');tap('carry');ok('don’t carry it in the street' in cap(),'carry: '+cap());sh('toy_why');v('leave')
     till('In the Amidah');ok(pg.query_selector('#shul [data-stand=sh]') is not None and pg.query_selector('#shul .po-sit') is None,'the shul sits for the Amidah');sh('shul');v('ask');ok('seven brachot' in cap(),'ask: '+cap());v('seven')
     # the counter for the aliyot
     pg.wait_for_selector('[data-ck]');ok(pg.query_selector('#shul [data-lv=sh]') is not None,'the shul stands for the reading');sh('reading');pg.click('[data-ck]');ok('More than that' in pan(),'three called: '+pan())
@@ -91,12 +91,12 @@ def run(b,who,W,H,mode=''):
     till('Havdalah goes in this order');ok('Hamavdil' in cap(),'order: '+cap());sh('order_taught');v('ok')
     if who=='m' and not mode:
         till('haven’t heard Kiddush');sh('guest');v('ok');hold(500);ok('filled right up' in pan(),'half cup: '+pan());hold(2400);nx()
-        v('low');ok('upper one' in cap(),'low: '+cap());v('up');nx();till('three meals');v('ok');ok('two of us' in cap() and 'zimun' in cap(),'why there is no zimun: '+cap());sh('no_zimun');v('ok')
+        till('I cut the lower one');sz('challot');sh('challot');tap('low');ok('upper one' in cap(),'low: '+cap());tap('both');ok('cut one' in cap(),'both: '+cap());tap('up');nx();till('three meals');v('ok');ok('two of us' in cap() and 'zimun' in cap(),'why there is no zimun: '+cap());sh('no_zimun');v('ok')
     else:
         # Ezra's long table: three men in the picture, so there is a zimun
         # Ezra asks me outside shul, and I choose by the house
         home=mode in('home','coffee');till('Come and eat with us');sh('invited');v('ok');till('or at home');pg.wait_for_timeout(700);sz('which');sh('which');tap('home' if home else 'ezra')
-        till('ate there');sh('at_home' if home else 'ezras_table');v('ok');v('low');ok('upper one' in cap(),'low: '+cap());ok('no' in pg.get_attribute('#cap','class'),'no red outline');v('up')
+        till('ate there');sh('at_home' if home else 'ezras_table');v('ok');till('I cut the lower one');sz('challot');sh('challot');tap('low');ok('upper one' in cap(),'low: '+cap());ok('no' in pg.get_attribute('#cap','class'),'no red outline');tap('up')
         T=Table(pg,E,lambda k:sh(k,0),lambda k:sh(k,0))
         if home:T.meal(dict(bread='challot',food=['chick','salad'],day=['shab']),who,'alone');ok('I answer' not in T.said,'a zimun at home: '+str(T.said))
         else:T.meal(dict(bread='challot',food=['chick','salad'],day=['shab'],men=3,motzi='Ezra',mayim='Ezra'),who,'lunch');ok(T.said.count('I answer')==2,'the zimun: '+str(T.said))
@@ -117,7 +117,7 @@ def run(b,who,W,H,mode=''):
         pg.evaluate(f"document.querySelector('#shul [data-s=\"{i}\"]').dispatchEvent(new MouseEvent('click',{{bubbles:true}}))")
         if i==1:sh('stars')
     ok(pg.evaluate("document.querySelectorAll('#shul [data-s][data-got]').length")==3,'a star went out')
-    till('light switch');sh('dark');v('on');ok('parted from Shabbat' in cap(),'on: '+cap());v('say')
+    till('light switch');sz('switch');sh('dark');tap('on');ok('parted from Shabbat' in cap(),'on: '+cap());v('say')
     if who=='w':v('ok')
     # ---- Havdalah: the drawer, the table, and each bracha by its thing
     pg.wait_for_selector('#shul .tp[data-g=drawer]',state='attached');pg.wait_for_timeout(500);sz('drawer_shut');ok(pg.query_selector('#shul #hush') is not None,'the music plays on under Havdalah')
@@ -131,7 +131,7 @@ def run(b,who,W,H,mode=''):
     tap('cup');nx();pg.wait_for_selector('[data-hp]');tap('candle');ok('come the spices' in cap(),'order 2: '+cap());tap('cinn');nx();pg.wait_for_selector('[data-hp]')
     tap('candle');sh('hands',0);nx();ok('nails' in cap(),'nails: '+cap());sh('nails');tap('cinn');ok('Hamavdil comes last' in cap(),'order 4: '+cap());tap('cup');sh('hamavdil',0);nx()
     till('Shavua tov');sh('shavua_tov');v('ok')
-    v('tv');ok('like a queen' in cap(),'tv: '+cap());v('lay');v('ok');nx();till('candle is finished');sh('list');v('ok');till('take the toy');sh('sunday_toy');v('ok');pg.wait_for_selector('#shul .lnd',state='attached');ok('a soft toy' in pg.text_content('#shul'),'board');sh('notice');v('ok');till('on the board');v('ok');till('Judaica shop is open');v('ok');till('I look round');sh('shop');v('go');ok('came for a Havdalah candle' in cap(),'left without it: '+cap());tap('drei');v('spin');ok('falls on' in cap(),'dreidel: '+cap());sh('dreidel');v('n');tap('hav');v('one');ok('single wick' in cap(),'one wick: '+cap());sh('candles');v('blue');tap('bes');v('wood');v('mix');sh('spices');v('go');pg.wait_for_selector('#panel [data-b]');sh('end');t=pan()
+    v('tv');ok('like a queen' in cap(),'tv: '+cap());v('lay');v('ok');nx();till('candle is finished');sh('list');v('ok');till('take the toy');sh('sunday_toy');v('ok');pg.wait_for_selector('#shul .lnd',state='attached');ok('a soft toy' in pg.text_content('#shul'),'board');sh('notice');v('ok');till('on the board');v('ok');till('Judaica shop is open');v('ok');till('I look round');sh('shop');v('go');ok('came for a Havdalah candle' in cap(),'left without it: '+cap());tap('drei');v('spin');ok('falls on' in cap(),'dreidel: '+cap());sh('dreidel');v('n');tap('hav');sz('candles');tap('one');ok('single wick' in cap(),'one wick: '+cap());sh('candles');tap('blue');tap('bes');sz('spices');tap('wood');v('mix');sh('spices');v('go');pg.wait_for_selector('#panel [data-b]');sh('end');t=pan()
     ok(('brought Ari home' if who=='m' and not mode else 'ate lunch at home' if mode=='home' else 'lunch at Ezra’s') in t and ('met Noa in the park' in t)==(who=='w'),'end: '+t);ok(('I made tea in the kli shlishi' in t)==(who=='m'),'the drink in the review: '+t);ok(('with a zimun' in t)==(mode=='ezra' or who=='w' and not mode),'the zimun in the review: '+t);ok(pg.evaluate(f"localStorage.getItem('dawn_need_hav_{who}')")=='null','the candle is still on my list')
     pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]');pg.close();return E
 with sync_playwright() as p:
