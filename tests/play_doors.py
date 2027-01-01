@@ -41,7 +41,10 @@ def run(b,who,W,H):
     pg.evaluate("w=>localStorage.setItem('dawn_done_'+w+2,'true')",who);pg.reload();pg.click('[data-go]');ok('Shabbat' in pg.inner_text('[data-nx1]'),'after Tuesday');sh('shabbat')
     pg.evaluate("w=>localStorage.setItem('dawn_story_'+w,'[\"shab\",\"shday\",\"purim\",\"prep\",\"cham\"]')",who);pg.reload();pg.click('[data-go]');ok('seder' in pg.inner_text('[data-nx1]'),'after the search for chametz');sh('seder')
     pg.click('[data-nx1]');pg.wait_for_selector('.page');ok('seder' not in pg.evaluate(f"localStorage.getItem('dawn_story_{who}')"),'lived before the end');menu();pg.wait_for_selector('[data-go]');ok('seder' in pg.inner_text('[data-go]'),'the seder is still next')
-    pg.evaluate("w=>{localStorage.setItem('dawn_story_'+w,'[\"shab\",\"shday\",\"purim\",\"prep\",\"cham\",\"seder\",\"omer\"]');localStorage.setItem('dawn_learnt_'+w,'[\"shav\"]')}",who);pg.reload();pg.click('[data-go]');ok('Shavuot' in pg.inner_text('[data-nx1]'),'after the seder');pg.click('[data-nx1]')
+    # Ezra's table, then the Ashkenazi one, and then the Omer
+    for L,nk,t in((',"seder"','seder2','second seder'),(',"seder","seder2"','omer','Omer')):
+        pg.evaluate("([w,l])=>localStorage.setItem('dawn_story_'+w,'[\"shab\",\"shday\",\"purim\",\"prep\",\"cham\"'+l+']')",[who,L]);pg.reload();pg.click('[data-go]');ok(t in pg.inner_text('[data-nx1]'),f'{nk} is not next: '+pg.inner_text('[data-nx1]'));sh(nk)
+    pg.evaluate("w=>{localStorage.setItem('dawn_story_'+w,'[\"shab\",\"shday\",\"purim\",\"prep\",\"cham\",\"seder\",\"seder2\",\"omer\"]');localStorage.setItem('dawn_learnt_'+w,'[\"shav\"]')}",who);pg.reload();pg.click('[data-go]');ok('Shavuot' in pg.inner_text('[data-nx1]'),'after the seder');pg.click('[data-nx1]')
     v=lambda k:(pg.wait_for_selector(f'[data-v={k}]'),pg.wait_for_timeout(250),pg.click(f'[data-v={k}]'));nx=lambda:(pg.wait_for_selector('#panel [data-n]'),pg.wait_for_timeout(250),pg.click('#panel [data-n]'))
     # through the book, and then out of the shul's door and home to bed
     for _ in range(9):
@@ -52,7 +55,7 @@ def run(b,who,W,H):
         pg.wait_for_selector(f'#shul .tp[data-g="{g}"]',state='attached');pg.wait_for_timeout(300);pg.locator(f'#shul .tp[data-g="{g}"]').dispatch_event('click')
     pg.wait_for_selector('#panel [data-rm=door]');pg.wait_for_function("document.querySelector('#fade').style.opacity!=='1'");pg.wait_for_timeout(400);pg.click('#panel [data-rm=door]');pg.wait_for_timeout(750);hit('door');hit('home')
     yizkor(pg,sh,E,'second day of Shavuot')
-    pg.wait_for_selector('#panel [data-on]');sh('lived');ok(json.loads(pg.evaluate(f'localStorage.dawn_story_{who}'))==['shab','shday','purim','prep','cham','seder','omer','shav'],'not kept');pg.click('#panel [data-on]');pg.wait_for_selector('[data-nx1]');ok('Yom Tov' in pg.inner_text('[data-nx1]'),'after Shavuot');sh('sofar');pg.click('[data-an]');pg.wait_for_timeout(1000);ok(not pg.is_visible('#title'),'another day')
+    pg.wait_for_selector('#panel [data-on]');sh('lived');ok(json.loads(pg.evaluate(f'localStorage.dawn_story_{who}'))==['shab','shday','purim','prep','cham','seder','seder2','omer','shav'],'not kept');pg.click('#panel [data-on]');pg.wait_for_selector('[data-nx1]');ok('Yom Tov' in pg.inner_text('[data-nx1]'),'after Shavuot');sh('sofar');pg.click('[data-an]');pg.wait_for_timeout(1000);ok(not pg.is_visible('#title'),'another day')
     print(f'{who} {W} {H} ERRORS',E);pg.close()
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome')

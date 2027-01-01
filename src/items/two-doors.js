@@ -11,6 +11,7 @@ const TALE=[
  {k:'prep',t:'The week before Pesach',s:'Pesach is a week away, and my home isn’t ready.',go:k=>openYear(k,'prep',1)},
  {k:'cham',t:'The night before Pesach',s:'Tonight I search my home for chametz.',go:k=>openYear(k,'cham',1)},
  {k:'seder',t:'A seder with friends',s:'The fifteen steps of the seder',go:k=>openYear(k,'seder',1)},
+ {k:'seder2',t:'The second seder',s:'With Noa, at her aunt and uncle’s table',go:k=>openYear(k,'seder2',1)},
  {k:'omer',t:'The Omer',s:'From the second night of Pesach, I count.',go:k=>openYear(k,'omer',1)},
  {k:'shav',t:'The night of Shavuot',s:'Shul is open all night, and I’d like to learn.',go:k=>openYear(k,'shav',1)},
  {k:'yomtov',t:'Yom Tov in my kitchen',s:'Shavuot is two days, and then it’s Shabbat.',go:k=>openYear(k,'yomtov',1)},
@@ -120,7 +121,7 @@ function chapters(w=LS.get('chw','w'),tab=LS.get('cht','day')){if(!openAll()&&!b
  /* Sam: "Shopping is right for friday." Shopping, for Noa and for me in one trip, and the food fund are done before Shabbat. Until they are part of Friday itself, they have two rows of their own here */
  $('#who').innerHTML=seg('pw',w,[['m','As Daniel'],['w','As Rachel']])+seg('tb',tab,[['day','Everyday life'],['year','The Jewish year']])+(tab==='day'?`<div class="yr days" tabindex="0" role="region" aria-label="Everyday life">${UNITS.map(u=>rowU(u,w)).join('')}<p><b>Before Shabbat</b></p>${row1(PARTS.shop)+row1(PARTS.fund)}${location.hash==='#parts'?'<p><b>Parts</b></p>'+Object.values(PARTS).filter(r=>!['mon','tue','shop','fund','mine'].includes(r[0])).map(r=>partRow(r,w)).join(''):''}</div>`:yearList(w))+(openAll()?'':'<button class="btn alt" data-all>I’ve played before</button>')+'<button class="btn alt" data-bk>Back</button>';markRows(w);{const a=$('#who [data-all]');if(a)a.onclick=()=>{A.on();A.tick();askAll(()=>chapters(w,tab))}}
  $$('#who [data-pw]').forEach(b=>b.onclick=()=>{A.on();A.tick();chapters(b.dataset.pw,tab);$(`#who [data-pw=${b.dataset.pw}]`).focus()});$$('#who [data-tb]').forEach(b=>b.onclick=()=>{A.on();A.tick();chapters(w,b.dataset.tb);$(`#who [data-tb=${b.dataset.tb}]`).focus()});
- $$('#who [data-y]').forEach(b=>b.onclick=()=>{A.on();A.tick();LS.pr=true;LS.ch=null;openYear(w,b.dataset.y)});$('#who [data-bk]').onclick=pickWho;
+ $$('#who [data-y]').forEach(b=>b.onclick=()=>{A.on();A.tick();if(b.dataset.y==='seder')return whichTable(w);LS.pr=true;LS.ch=null;openYear(w,b.dataset.y)});$('#who [data-bk]').onclick=pickWho;
  $$('#who [data-u]').forEach(b=>b.onclick=()=>{A.on();A.tick();unitTap(b.dataset.u,w)});
  $$('#who [data-c1]').forEach(b=>b.onclick=()=>{A.on();A.tick();partGo(b.dataset.c1,w)});
  const l=$('#who [data-late]');if(l)l.onclick=()=>{A.on();shortMorning(w)}}
