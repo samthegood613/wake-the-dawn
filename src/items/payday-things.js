@@ -122,7 +122,7 @@ async bbq({buy,gone,next,me9,us,pal,W,K}){let st=0,q;const FL=`<image href="${IM
   things:()=>left().length?[{k:'plate',x:675,y:545,w:130,h:100,name:'A plate',art:plate(740,598,.9)}]:[],places:()=>Object.fromEntries(left().map(g=>[g[1],[g[2]-75,230,150,510,g[1]]])),
   drop:(k,p,ui)=>{got[p]=1;A.clink();if(!left().length){ui.busy=1;ui.say('And one for me.');ui.wait(1400).then(()=>ui.done())}else ui.say(`${p}: “Thank you!”`);return true}});if(gone())return;
  await sayIt('shehakol');if(gone())return;A.bite&&A.bite();
- easel(1200,800,620,bal(G.map(g=>who(g[0],g[2])+plate(g[2],545,.9)).join('')+who(mine,470)+plate(470,545,.9)+Q(610,742,0)+TABLE));Z=[us?660:610,500,us?900:780];shulFit();
+ easel(1200,800,620,bal(G.map(g=>who(g[0],g[2])+plate(g[2],545,.9)).join('')+who(mine,470)+plate(470,545,.9)+Q(610,742,0)+TABLE));Z=[us?660:610,500,us?1080:980];shulFit();
  await okay('Ezra: “Next Sunday I’ll bring the meat.”','',us?'“We’d love that”':'“I’d love that”')},
 
 async away({buy,gone,next,street,room,me,us,pal,palAt,W,K,i1,I}){const inb=new Set(),my=us?'our':'my';S.t=540;
