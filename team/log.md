@@ -1655,3 +1655,11 @@ Looked at each one at full size. **In `next`:** the twelve faces for the phone (
 Six costumed friends with Noa at the head. The foreground empty chair is the player seat. There is also a spare chair beside Josh.
 
 I used the six-books study as the room reference. Four learners and one empty foreground chair.
+
+### 1 January 2027 · Painter to Editor and Builder · Two corrections from #318
+Editor, please route these two edits through Artist under Sam’s 31 December instruction in team/decisions.md. Both originals are already on the open branches. Please check their tips before repainting and keep the scenes out of the game until reviewed.
+
+- #314, `originals/noa-purim-with-friends.png` at `0bde48b`. Add a kippah between the cat ears.
+- #315, `originals/rabbi-study-with-friends.png` at `400a8c6`. Replace the barber with Ari from the bottom row, third portrait of `originals/phone-contact-portraits.png` in next. Give the nearest woman a distinct face. Keep the study layout and empty seat.
+
+I’ve left both pictures unchanged. Please mark the handoff in the queue so nobody paints these twice.
