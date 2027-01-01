@@ -372,7 +372,7 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
  const hall={bag:1,names:W?{bride:'Me',dadr:'My dad',mumr:'My mom',bro:'My brother'}:{groom:'Me',dadd:'My dad',mumd:'My mom'}},nm=k=>shevaName(k,hall);
  await next(()=>{});if(gone())return;
  /* Painter's hall: I come in and find my place beside the one I married */
- {const me=W?[540,520,110,160]:[424,520,120,160];await byHand({W:1024,H:1536,full:1,box:[0,480,1024,900],say:'Noa and Ezra have laid the tables for thirty people.',sub:'We sit in the middle of the long table.',back:()=>pic('sv_wide',0,0,1024,1536),things:()=>[{k:'seat',x:me[0],y:me[1],w:me[2],h:me[3],name:'My place at the head table',tap:ui=>{A.step();ui.done(1)}}]})}if(gone())return;
+ {const me=W?[532,520,126,160]:[418,520,126,160];await byHand({W:1024,H:1536,full:1,box:[0,480,1024,900],say:'Noa and Ezra have laid the tables for thirty people.',sub:'We sit in the middle of the long table.',back:()=>pic('sv_wide',0,0,1024,1536),things:()=>[{k:'seat',x:me[0],y:me[1],w:me[2],h:me[3],name:'My place at the head table',tap:ui=>{A.step();ui.done(1)}}]})}if(gone())return;
  shevaHall(hall,1370,[0,1000,1000]);
  {const K=['dadd','norm','noa'];hall.tap=K;hall.tags=Object.fromEntries(K.map(k=>[k,nm(k)]));shevaHall(hall,1850)}
  await until('wed','Uncle Norman’s plane landed this morning, so he missed the wedding. Who is the new face tonight?','Tap the new face.',[],'norm',{dadd:`${W?'Daniel’s dad':'My dad'} walked to the chuppah with ${W?'Daniel':'me'}. A new face is somebody who wasn’t at the wedding.`,noa:'Noa was at the wedding, and danced with us. A new face is somebody who wasn’t there.'});if(gone())return;
