@@ -2,6 +2,10 @@
    From ChatGPT's design. The practice is Sam's book 5.16 (the day before, the five services, Yonah, the single blast), with Peninei Halacha,
    Yamim Nora'im 5:4 and 5:5 (asking forgiveness, and naming what I did) and 7:9 (the candles, with Shehecheyanu straight after).
    The words are from the Metsudah Machzor, Ashkenaz, the Mishnah (Yoma 8:9) and Yonah, all on Sefaria.
+   The meal before the fast and the food after it are the shared meal (meal.js), played. Yamim Nora'im 7:20: after the fast I don't eat or drink
+   until I've heard Havdalah over wine. The game says only "I don't eat" (Shabbat 8:8 lets water be drunk before Havdalah).
+   Havdalah is played in shul, 7:20: the wine, the flame and Hamavdil, with no verses before it and no spices, over a flame that burned all through Yom Kippur.
+   The words and my hands are those of shabbat-day.js; the floor and the bimah are those of simchat-torah.js.
    Slippers fit both Sam's book (no leather) and Peninei Halacha 9:5 (nothing I'd wear outdoors all year). There's no hunger, no counting and no music here */
 YEAR.kip={n:'Yom Kippur',s:'From saying sorry to the last shofar',b:'Shulchan Aruch',src:'Orach Chaim 604 to 624',c:'#59636f',p:[
  {h:'The Day of Atonement',t:['We keep Yom Kippur like Shabbat, and we fast from sunset to nightfall. Someone who is ill asks a Rabbi and a doctor, and eats if they say so.','We don’t eat or drink, wash, use creams, or wear leather shoes.']},
@@ -33,9 +37,12 @@ function kippur(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='w
  await fade(1030,home);if(gone())return;
  /* the meal before the fast: a happy one, with bread, and lighter food (Yamim Nora'im 5:9, 5:10, 7:8). Not the lonely meal before Tisha B'Av */
  await okay('I davened Mincha earlier, and said the confession then. Now it’s the last meal before the fast.','Eating well today is a mitzvah too.','Lay the table');if(gone())return;
- await until('kip','What do I put on the table?','',shuffle([['light','Challah, chicken soup and plenty of water'],['heavy','A big spicy curry and coffee'],['none','Nothing. I’ll start the fast early']]),'light',{heavy:'That will leave me thirsty all day tomorrow. Tonight the food is light.',none:'Not today. On the day before Yom Kippur, eating and drinking is the mitzvah.'});if(gone())return;
+ await until('kip','What do I put on the table?','',shuffle([['light','Bread, chicken soup and plenty of water'],['heavy','A big spicy curry and coffee'],['none','Nothing. I’ll start the fast early']]),'light',{heavy:'That will leave me thirsty all day tomorrow. Tonight the food is light.',none:'Not today. On the day before Yom Kippur, eating and drinking is the mitzvah.'});if(gone())return;
  q=await pickOne(w?'Noa has sent a message: “Come and eat with us before the fast?”':'Ezra has sent a message: “Come and eat with us before the fast?”','',[['go','I’d love to'],['home','Thank you, I’ll eat at home tonight']]);if(gone())return;
- await okay(q==='go'?'The table is full and noisy. Somebody passes me the challah, and we wish each other an easy fast.':'I eat at my own table.','This meal is a happy one.','Have one more glass of water');if(gone())return;
+ /* the meal itself: washing, Hamotzi, the food and bentshing, at their table or at mine. It's a weekday, so nothing is added to bentshing */
+ {const out=q==='go',easy=[[pal+': “Have an easy fast.”','','“You too”']];let r;
+  await fade(1035,()=>{r=meal(!out?{at:'home',bread:'loaf',food:['soup','chick'],teach:1,k:'kip'}:w?{at:'friends',bread:'loaf',food:['soup','chick'],men:1,teach:1,k:'kip',talk:easy}:{at:'many',bread:'loaf',food:['soup','chick'],men:3,lead:'Ezra',motzi:'Ezra',mayim:'Ezra',teach:1,k:'kip',talk:easy})});if(gone())return;
+  r=await r;if(gone()||!r||r.left)return;await fade(1075,home);if(gone())return}
  await until('kip','There are a few minutes left before sunset.','',[['stop','Stop now'],['tea','One more cup of tea']],'stop',{tea:'I stop a few minutes before sunset, so the fast begins a little early.'});if(gone())return;
  await until('kip','Which shoes do I put on?','',shuffle([['lea','My leather shoes'],['slip','My cloth slippers']]),'slip',{lea:'On Yom Kippur we don’t wear leather shoes.'});if(gone())return;A.cloth();
  await okay('The sun is nearly down. The meal is over.','','Light the candles');if(gone())return;A.noise(3000,.35,.06,0,.8);
@@ -62,7 +69,25 @@ function kippur(){const my=++run,gone=()=>my!==run;(async()=>{const w=S.who==='w
  S.t=1147;$('#clk').textContent=clock();shul5(.42,1);cap('It’s dark outside. Tekiah gedolah.','');if(!await blow('ged',gone,1))return;
  await okay('“Leshanah haba’ah biYerushalayim!” Next year in Jerusalem.','','Go on');if(gone())return;shul5(.42);
  cap('','');await wait(2600);if(gone())return;
- yearEnd('After Yom Kippur',[`I told ${pal} what I was sorry for, and I listened to ${them}.`,'I heard Kol Nidrei, Yonah and Ne’ilah, and the last shofar.','Next time we put the chairs away, I’ll stay. And tonight I can start on the sukkah.'],'Go back to the day before',kippur)})()}
+ /* Havdalah in shul: the Rabbi makes it, I tap the cup, the candle and the cup again, and answer Amen to each */
+ {const PH7='Peninei Halacha, Yamim Nora’im 7:20',
+   hv=()=>{easel(900,1950,450,`<defs><radialGradient id="kg"><stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/><stop offset=".45" stop-color="#ffc75e" stop-opacity=".3"/><stop offset="1" stop-color="#ffc75e" stop-opacity="0"/></radialGradient></defs>${floorS()}<rect x="-300" y="-300" width="1500" height="2250" fill="#0c1545" opacity=".3"/>${bimahS(1010,1)+figW('rb_cup',450,974,430,0)}<g transform="translate(450 1010)"><path d="M-66 -82H66L78 -46H-78z" fill="#274a86" stroke="#3a2417" stroke-width="4"/><path d="M-78 -46H78V-14H-78z" fill="#1d3a6e" stroke="#3a2417" stroke-width="4"/><path d="M-78 -20H78" stroke="#e2b857" stroke-width="5"/></g><circle cx="500" cy="890" r="150" fill="url(#kg)"/><path d="M486 892h28v44h-28z" fill="#fff8e6" stroke="#6b7078" stroke-width="3"/><path d="M489 910h22v23h-22z" fill="#f1e2b8"/>${pic('flame',491,862,18,40)}${TP('cup',392,612,104,116,'The Rabbi’s cup')+TP('candle',478,838,104,104,'The candle')}${w?railS(1150):''}`);Z=[450,800,600];shulFit()},
+   /* my fingers at the light: the lower half of the painting of my hands, so that the plaited candle of Shabbat is out of sight */
+   hands=()=>{easel(420,430,210,`<defs><linearGradient id="kv"><stop offset="0" stop-color="#1c1a22"/><stop offset="1" stop-color="#1c1a22" stop-opacity="0"/></linearGradient></defs><g transform="translate(-100 -400)">${pic('hv_hands',0,0,600,894.3)}</g><rect width="110" height="430" fill="url(#kv)"/>`);shulFit()},
+   heard=(part,ph,n=ph.length)=>new Promise(f=>{let i=0;const d=()=>{const last=i+n>=ph.length;panel(`<h2>Havdalah</h2><p class="soft">${part}</p><div class="lines">${ph.slice(i,i+n).map(q=>`<div><span class="he">${q[0]}</span><span class="tl">${q[1]}</span><span class="en">${q[2]}</span></div>`).join('')}</div><div class="foot"><button class="btn" data-n>${last?'Amen':'Next'}</button></div>`,0);document.body.className='pan sh';shulFit();on('[data-n]',()=>{A.tick();if(!last){i+=n;return d()}$('#panel').innerHTML='';shulFit();f()})};d()});
+  await fade(1165,hv);if(gone())return;
+  await okay('After Ma’ariv the Rabbi makes Havdalah for all of us. Until I’ve heard it, I don’t eat.',PH7,'Listen');if(gone())return;
+  await okay('The Rabbi: “No spices tonight. They comfort us when Shabbat leaves, and tonight we have been forgiven. Wine, then the flame, then Hamavdil.”',PH7,'Go on');if(gone())return;
+  await mTap(gone,'kip','The candle on the bimah has burned all through Yom Kippur.',['cup'],{x:'The wine comes first, as it does at Kiddush.'},PH7);if(gone())return;cap('','');
+  await heard('The Rabbi, over the wine.',SAY.hav0.ph.slice(3));if(gone())return;
+  await mTap(gone,'kip','',['candle'],{x:'After the wine comes the flame. Tonight there are no spices.'});if(gone())return;
+  hands();cap('I curl my fingers towards the flame, and see its light on my nails.','Peninei Halacha, Shabbat 8:6');await wait(2600);if(gone())return;
+  await heard('The Rabbi, over the flame.',SAY.hav2.ph);if(gone())return;hv();
+  await mTap(gone,'kip','',['cup'],{x:'Hamavdil comes last, over the cup.'});if(gone())return;cap('','');
+  await heard('The Rabbi says Hamavdil.',SAY.hav3.ph,2);if(gone())return;A.good(3)}
+ /* and then food, with its brachot before and after */
+ {let r;await fade(1200,()=>{r=meal({at:'home',food:['rusk','apple'],teach:1,k:'kip'})});if(gone())return;r=await r;if(gone()||!r||r.left)return}
+ yearEnd('After Yom Kippur',[`I told ${pal} what I was sorry for, and I listened to ${them}.`,'I heard Kol Nidrei, Yonah and Ne’ilah, and the last shofar.','I answered Amen to Havdalah, and then I ate.'],'Go back to the day before',kippur)})()}
 /* Yizkor. Sam: it's said on Yom Kippur, the second day of Shavuot, Shemini Atzeret and the last day of Pesach. In his community those whose parents
    are both living step outside. None of the prayer's words are here. to(t,fn) fades to a new picture; back puts me inside again */
 async function yizkor(k,to,gone,back){
