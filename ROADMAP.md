@@ -44,7 +44,7 @@ The audit and its order are in `team/play-not-read.md`. State in the afternoon o
 | A good smell outdoors: buchu, narcissus and mint, in `sights.js` | Done. Buchu waits for Sam |
 | A true size for every room | Done, in `next`: `src/items/sizes.js` |
 | The wedding presents at the mikveh, the sandek, the big Friday night of sheva brachot | Done. Pictures: queue 19, l to q |
-| The read-through against `team/voice.md`, the regrouped chapter list, a smaller download | Last, before Sam plays |
+| The read-through against `team/voice.md`, the regrouped chapter list, a smaller download | Half done on 1 January (`team/reviews/checked.md`); the other half is with three helpers. The chapter list waits for Sam |
 
 ## After version 2
 The plan is `team/designs/the-year-and-a-life.md`: guests first, then the wedding, then our own home. `team/data/course-goals.md` tracks the course's practical goals.

@@ -235,3 +235,8 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 - `art/out.webp` is the new front of the shul, everywhere.
 
 - `src/items/uncle-norman.js`: at sheva brachot and the next morning at the pond. Cloud on Table Mountain lifts, and he says Oseh Ma’aseh Vereshit.
+
+## Edges and missing pictures (1 January, evening)
+- `EDGE[k]` holds the top and bottom colours of each large painting, and `edges()` in `game.js` colours what's left of the screen with them.
+- In a test browser, a picture that doesn't load throws "A picture is missing".
+- `tefOff(gone,{keep:1,c,s})` takes the tefillin off and leaves the packing away to the chapter (`rosh-chodesh.js`).

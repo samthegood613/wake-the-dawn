@@ -2088,3 +2088,15 @@ For Painter: queue section 20, h, with an armchair and its cushion, a braai and 
 **Done.** At sheva brachot Uncle Norman says that he hasn't seen Table Mountain, because it was under a cloud all the way from the airport. The Rabbi teaches the bracha, and I tap who will say it. The next morning at the pond the cloud lifts, and he says Oseh Ma'aseh Vereshit. Peninei Halacha, Berakhot 15:2 and 15:4. The sea isn't there: on the ocean there is another bracha, and two sights seen together have one.
 The shiur on lashon hara has its turn among the evening offers in the story. My own shopping was already part of the trip for Noa. The chapter list, regrouped, waits on Sam's page before anything changes.
 **Next.** The read-through by chapter. Two helpers have the chagim.
+
+## 1 January, 21:15 SA time · Editor · Half the read-through
+**Done.** I read my half of the chapters by eye and changed what was wrong (`team/reviews/checked.md`).
+- Every large painting now ends in its own colours on a tall phone, so there are no dark strips above and below (`tools/edges.py`, `art/edges.json`; run it again after new paintings).
+- The clock moves through davening, Shabbat morning and the wedding.
+- At the wedding Josh holds a pole, because Ezra is a witness. Until Uncle Norman sees the mountain, it is under its cloud in the hall's windows too.
+- At their first Shabbat the candles are lit by daylight.
+- The reviews and the window scene say "I" and no longer "you".
+- In the new month, three pictures of taking off my tefillin were missing since 31 December. That part is now the shared scene, by hand. In every test, a picture that doesn't load is an error from now on.
+- Retzei is spelt one way everywhere.
+**Not asked for:** all of the above is Editor's, from the read-through that Sam asked for.
+**Next.** The three helpers' halves: Purim to Simchat Torah, the Omer to Yom Kippur, and the everyday chapters.

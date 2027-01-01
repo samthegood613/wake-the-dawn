@@ -26,3 +26,5 @@ A second round, on the same day:
 - **The shiur.** The Rabbi stood alone behind a table. Now I sit down with the people who are listening to him.
 
 - CUT, 1 January 2027, after Havdalah: Shabbat has gone. / I lay the table once more. (The picture shows both.)
+
+- CUT, 1 January 2027, from a visit to shul: You have your siddur, and everyone is davening together.

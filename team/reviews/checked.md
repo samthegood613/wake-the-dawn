@@ -72,6 +72,16 @@ Read on 31 December, every line a player sees, from `claude/the-wedding` (#159) 
 ## Not played yet
 Rachel's Tuesday and her errands. Most of the year's chapters as Daniel. The rest of a visit to shul: the ark, the windows and the mechitza. Lighting on Chanukah's other nights. Anything with the sound on.
 
+## The read-through of 1 January, by eye, screen by screen (Editor)
+| Chapter | Result |
+|---|---|
+| Friday, Shabbat day, the wedding, payday, the twins | Fine, after the changes in the log at 21:15 |
+| The two mornings, the morning after, the wedding presents | Fine. Labels and one line changed |
+| Their first Shabbat | Fine. The candles were being lit in the dark, and now it's still day |
+| The days by the sea, a friend who converts, both seders, Tu Bishvat, the same evening | Fine. Josh needs a suit for his own Kiddush (Painter's list) |
+| Yom Tov in my kitchen | Fine. The lost property board now fills the screen |
+| The new month | Three pictures were missing where the tefillin come off. It's the shared scene now |
+
 ## Checked since, as they came in
 | What | Played as | Result |
 |---|---|---|
