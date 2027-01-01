@@ -68,7 +68,7 @@ const mapSigns=open=>Object.entries(SIGNS).map(([k,[x,y,n,p]])=>sign(x,y,n,open.
 
 /* the phone stays with me once I leave the bedroom, or once I've picked it up */
 const carry=()=>{const f=F();if(!f.ph&&f.modeh&&S.pose==='up'&&room()!=='bed'){f.ph=1;objects();hots()}return f.ph};
-const unread=()=>{const f=F(),s=f.chat||{};return(f.modeh||f.first)?['shul','mom','friend','pal',...(S.day===2&&(!LS.pr||LS.ch==='tue'||LS.ch==='work')?['work']:[])].filter(k=>s[k]==null).length+waiting().length+(lostNew()?1:0):0};
+const unread=()=>{const f=F(),s=f.chat||{};return(f.modeh||f.first)?['shul','friend',...(palOn()?['pal']:[]),...(S.day===2&&(!LS.pr||LS.ch==='tue'||LS.ch==='work')?['work']:[])].filter(k=>s[k]==null).length+waiting().length+(lostNew()?1:0):0};
 /* Monday: Noa's message shows itself once I've washed, so there's someone to get up for. Nothing in the morning waits for it.
    Tuesday: Megan's does the same for Daniel, because her meeting is at the time of Shacharit and he answers her before he davens */
 const early=()=>{const f=F(),c=f.chat||{},n=f.nx||[];return!f.asher||f.davened?'':S.day===1&&c.friend==null&&!n.includes('noa')?'noa':S.day===2&&M()&&(!LS.pr||LS.ch==='tue'||LS.ch==='work')&&c.work==null&&!n.includes('megan')?'megan':''};

@@ -57,6 +57,7 @@ def run(b,who,W,H,mode=''):
     v('go')
     if who=='m' and not mode:
         till('some coins');sh('door');v('take');ok('it’s carried' in cap(),'coins: '+cap());v('home')
+        v('lift');ok('muktzeh' in cap(),'lifted: '+cap());ok('no' in pg.get_attribute('#cap','class'),'no red outline');sh('lift');v('shake');ok('by the door until after Shabbat' in cap(),'shaken: '+cap());sh('shaken');v('ok')
         v('hang');ok('has to be the buckle' in cap(),'dangling key: '+cap());sh('dangle');v('clasp');v('ok');v('ok')
     till('What comes with me');sh('check');v('book');ok('in my hand would be carried' in cap(),'book: '+cap());v('tissue');ok('Even a tissue' in cap(),'tissue: '+cap());v('worn')
     ok(('my tallit' in cap())==(who=='m' and not mode),'tallit: '+cap());sh('wear');v('ok')

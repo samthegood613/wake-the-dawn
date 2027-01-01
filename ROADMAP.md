@@ -8,7 +8,7 @@ Finished when all of this is in `next`, a full play-through as Daniel and as Rac
 | 1 | Short on time: a late morning, using the book's chart (6.8) | ChatGPT | Done, in `next` |
 | 2 | Phone dilemmas: lashon hara, tzedakah, supper with a friend who doesn't keep kosher (6.13, 6.15, 6.16) | Claude | Done, in `next` |
 | 3 | Ask the Rabbi: the milk spoon in the meat pot. An open question is a good ending | Claude | Done, in `next` |
-| 4 | More breakfasts, and what to say first when there are two foods (`team/data/food-brachot.md`) | Claude | Done, in `next`. The banana, rusk and juice appear once I've learnt the order of brachot |
+| 4 | More breakfasts, and what to say first when there are two foods (`team/data/food-brachot.md`) | Claude | Done, in `next`. Since 1 January it is played from the open fridge and on my table, with coffee. The banana, rusk and juice appear once I've learnt the order of brachot |
 | 5 | A luach on the wall at home, with today's Hebrew date | ChatGPT | Done, in `next` |
 | 6 | Tefillin: Daniel puts them on in shul, with a friend beside him. Windings are not taught | Claude | Done, in `next` |
 | 7a | Rachel and the women in shul: the approved pictures, cut out and used | Claude | Done, in `next` |
@@ -21,7 +21,7 @@ Finished when all of this is in `next`, a full play-through as Daniel and as Rac
 | 7 | Polish: walking, sounds, small phones, and every line of text read aloud once | Claude | Being built |
 
 ## From the review of 31 December (`team/review/review-31-dec.md`)
-Waiting for Sam's word, in this order: one shared meal used everywhere; mood lines cut; menus replaced by the door, the map, the fridge and tapped things; paintings with the people the text names; the ten units and the regrouped year; the summarised parts played slowly; every open ending finished.
+Sam said yes to all of it on 1 January, in any order. Editor is building: one shared meal used everywhere; mood lines cut; menus replaced by the door, the map, the fridge and tapped things; paintings with the people the text names; the ten units and the regrouped year; the summarised parts played slowly; every open ending finished.
 
 ## After version 2
 The plan is `team/designs/the-year-and-a-life.md`: guests first, then the wedding, then our own home. `team/data/course-goals.md` tracks the course's practical goals.
@@ -52,7 +52,7 @@ The plan is `team/designs/the-year-and-a-life.md`: guests first, then the weddin
 | Now | Words: a glossary in Settings (`src/items/glossary.js`). Editor | Done |
 | Now | A car each, chosen by a tester (`src/items/cars.js`). Editor | Done. Daniel's bicycle is painted and not yet ridden |
 | Done | A work lunch at a restaurant that isn't kosher (`src/items/work-lunch.js`). Editor | To Sam's ruling: I ask for the kosher place and it is full; a sealed meal, a cold drink only, and not going are each good, and my Rabbi can be asked. Fish and salad are not |
-| Now | The Rabbi's character again: the game's style, recognisably Sam, good proportions. Editor | Three tries with Gemini, none right. A study with measurements comes first |
+| Done | The Rabbi's character. Editor | Approved by Sam on 31 December: `originals/rabbi-new-sheet.png`. Closed, nobody paints him again |
 | Done | Lost property on Shabbat and Yom Tov. Editor | A toy on the Shabbat walk is left until after Shabbat; on Yom Tov the toy may be carried and a purse may not. Questions for Sam in the log |
 | Later | Checking eggs and vegetables. A pet, fed before I eat | Sam asked, not started |
 | Rosh Hashanah | Hearing the shofar (`team/designs/rosh-hashanah.md`). Claude | Done, in `next` |
@@ -95,4 +95,5 @@ Parked: matching the light to real times. Later places: Beit Midrash, butcher, J
 | Done | The night-before alarm for Esther and Tammuz; the kashrut checklist with my Rabbi; the music player in the Three Weeks; the morning after the wedding; the time calculator | Editor and helpers |
 | Now | The mikveh; supper at Kim's; the work meeting; finished-chapter ticks; the mitzvah categories on one table; a home chapter for each message; looking round the shul; Erev Shabbat shown being done | Helpers |
 | Next | The chapter page in ten units; the UOS mark in the supermarket; shopping into Friday; lashon hara as a learning slot; the sweep against `team/voice.md` | Sam's yes is in `team/decisions.md` |
-| Next | Tefillat HaDerech on the honeymoon drive; zimun on Shabbat; shaatnez when Daniel buys his suit; Chol HaMoed; Yizkor; the Chanukah show; the twins and the family car | Sam's yes is in `team/decisions.md` |
+| 1 January | Shaatnez when Daniel buys his suit, and the honeymoon with Tefillat HaDerech and the cottage kitchen | Done, in `next`. The pictures are drawn until Painter reaches them |
+| Next | Zimun on Shabbat; Chol HaMoed; Yizkor; the Chanukah show; the twins and the family car | Sam's yes is in `team/decisions.md` |
