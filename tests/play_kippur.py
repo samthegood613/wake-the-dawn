@@ -3,6 +3,7 @@ Daniel eats before the fast at Ezra's table, with a zimun; Rachel eats at her ow
 import sys,os
 from playwright.sync_api import sync_playwright
 from meal_steps import Table
+from yizkor_steps import yizkor
 def run(b,who,W,H):
     pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(20000);E=[];pg.on('pageerror',lambda e:E.append(str(e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0]
     pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_timeout(700);cap=lambda:pg.inner_text('#cap')
@@ -31,7 +32,7 @@ def run(b,who,W,H):
     ok('veYavo' not in t and 'Retzei' not in t,'a weekday bentshing has nothing added')
     v('tea');ok('a little early' in cap(),cap());v('stop');v('lea');ok('leather' in cap(),cap());sh('shoes');v('slip');v('ok');pg.wait_for_selector('.page');sh('candles');nx();pg.wait_for_timeout(200);sh('shehecheyanu');nx()
     pg.wait_for_selector('[data-v=ok]');sh('kolnidrei');v('ok');sh('answer');nx();v('show' if who=='m' else 'share');sh('beside');v('ok')
-    pg.wait_for_timeout(900);pg.wait_for_selector('[data-v=ok]');sh('morning');v('ok');till('Next is Yizkor');sh('yizkor');v('ok');v('ok');till('on their way out');tap('seat');till('I go out now');sh('yizkor_why');tap('door');till('We wait outside');sh('outside');tap('door');pg.wait_for_selector('[data-v=run]');sh('yonah');v('run' if who=='m' else 'go');v('ok');sh('nineveh');nx()
+    pg.wait_for_timeout(900);pg.wait_for_selector('[data-v=ok]');sh('morning');v('ok');yizkor(pg,sh,E,'Yizkor',who=='w');pg.wait_for_selector('[data-v=run]');sh('yonah');v('run' if who=='m' else 'go');v('ok');sh('nineveh');nx()
     pg.wait_for_timeout(900);pg.wait_for_selector('[data-v=ok]');sh('neilah');v('ok');pg.wait_for_selector('.page');sh('shema');nx()
     for c in(3,7):
         pg.wait_for_function(f"document.querySelectorAll('.dots7 i').length=={c}")
