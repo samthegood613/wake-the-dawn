@@ -32,7 +32,7 @@ Keep everything in number 5 exactly as it is: the style, the line, the eyes, the
 The sketch is rough. It gives the shape, and roughly where the colours go. The colours themselves come from `photo-smiling.jpg`.
 
 ## 2. The body
-The approved head on a standing figure, from the front, on plain green. The same style and line as Daniel in art/m_stand.webp, on the same scale, and drawn beside him so that Sam can compare. An adult's natural proportions: the whole figure is about seven and a half heads tall. His own build, from `photo-front.jpg`. Arms relaxed, feet flat, five fingers on each hand. The teaching outfit from stage 5. If there's a tie, its tip reaches the belt.
+The approved head on a standing figure, from the front, on plain green. The same style and line as Daniel in art/m_stand.webp, on the same scale, and drawn beside him so that Sam can compare. **How tall against his head:** about six and three quarter heads, kippah to soles, as the figure marked 6¾ in `proportions.jpg`. Your first one was just over eight, and Sam finds it stretched. The people in the game are five and a half to six and three quarters. Shorten the legs most, then the jacket and sleeves, and keep him as broad as he is now. Don't squash the picture: draw him again. Don't redraw Daniel: put the real one from `art/m_stand.webp` beside him. His own build, from `photo-front.jpg`. Arms relaxed, feet flat, five fingers on each hand. The teaching outfit from stage 5. If there's a tie, its tip reaches the belt.
 
 ## 3. All the way round
 Front, three-quarter, side and back of the same figure in the same clothes, in one row, at one scale, on one ground line. The photographs show all four sides. His hair at the back is short, brown and flecked with grey, and clean at the neck. The kippah lies flat on the crown, a little to the back.
@@ -57,5 +57,5 @@ In order, each in the outfit named, full length on green: standing and teaching 
 
 ## Sam's answers
 - **The six heads:** number 5, with the beard as in the sketch. "Now we're talking" to the smile, then "a rounder beard rather than square, just neat".
-- **Stage 1:** waiting for the picture.
-- **Stage 2:** waiting for the picture.
+- **Stage 1:** painted on 1 January. Waiting for Sam's answer. Editor suggests: the cheeks and the beard slightly narrower, as in `photo-front-close.jpg`, and the orange of the moustache run into the brown and silver round it instead of sitting as one patch.
+- **Stage 2:** painted on 1 January. Sam: "Both Daniel and I look a little stretched vertically". Paint it again with the proportions above. Everything else about it stays: the clothes, the face, the watch, the ring and the tzitzit.

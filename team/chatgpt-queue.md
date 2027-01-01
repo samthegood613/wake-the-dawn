@@ -262,3 +262,10 @@ Both are drawn by hand now, so these change how the chapters look the most. No w
 - e. **On green, for Friday:** an electric hot plate with a pot on it; an urn; a shirt on a hanger in white, in light blue and a grey jersey; the top of a trouser pocket, closed, and turned inside out; a belt open with a clip at each end, and the same belt closed with a house key as its buckle.
 - f. **The inside doors of the shul, shut,** from the middle of the aisle, 1024 by 1536, at night. Square-headed, no arch.
 
+### 17. Tu Bishvat: the fruit
+Sam asked for these on 1 January. They replace the drawn fruit, and the fruit lines in sections 12, 13 and 14. On green, well apart, no plate under them, no writing. Each must be told from the others at 60 pixels wide.
+- a. **The five kinds from the saying,** in two rows. Above, whole: three olives, three dates, a small bunch of grapes, a purple fig, a pomegranate with its crown. Below, opened or bitten: an olive with its stone showing, the grapes with a few gone, the fig cut in half, the pomegranate cut open.
+- b. **The date, close up,** four pictures of one size: whole; cut open and lying flat, clean, with its stone; cut open with one small pale worm beside the stone, plain to see and not horrible; the stone by itself.
+- c. **The other fruit,** whole and then bitten once: a peach, a plum, a mango, a slice of watermelon, a banana, an orange, an apple.
+- d. **`dad-free-parking`,** 1024 by 1024, with a background: a dad in his forties, in a kippah and weekday clothes, standing beside his small parked car with both arms in the air, overjoyed, because the parking was free. A Cape Town street, daylight. A plain blue sign with a white P is allowed, and no other writing, number plate or brand. He isn't the Rabbi or anyone else in the game.
+- e. **The fig tree in an orchard,** the same tree four times, same size and place: bare in winter, in first leaf, in full leaf, and in full leaf with ripe figs.

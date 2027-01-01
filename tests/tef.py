@@ -27,6 +27,7 @@ def _kit(pg,E,sh):
     return T,cap,has,to,drop,bar,said
 def put_on(pg,E,sh=lambda k:None,first=1,careless=0,drag=1,book=0):
     T,cap,has,to,drop,bar,said=_kit(pg,E,sh);go=(lambda k:to(k)) if drag else (lambda k:T.tap(k));V=lambda k:(pg.wait_for_selector(f'#panel [data-v={k}]'),pg.click(f'#panel [data-v={k}]'),pg.wait_for_timeout(300))
+    if first:pg.wait_for_selector('#shul .tp[data-g=ezra]',state='attached');pg.wait_for_timeout(900);sh('ezra');T.tap('ezra');pg.wait_for_timeout(300);sh('ezra2');V('ok')
     pg.wait_for_selector('#shul .hnd[data-g=bag]');pg.wait_for_timeout(300);sh('bag');T.tap('bag')
     if first:
         pg.wait_for_timeout(300);sh('bag_open');T.tap('book')
@@ -74,10 +75,10 @@ def put_on(pg,E,sh=lambda k:None,first=1,careless=0,drag=1,book=0):
     if careless:go('high');has('too high','high knot');T.tap('neck');has('my neck.','knot on my neck')
     go('knot');pg.wait_for_selector('#panel [data-v=ok]');pg.wait_for_timeout(200);sh('head_on');V('ok');said('Baruch Shem');pg.wait_for_timeout(300);sh('hand0')
     for i in range(6):
-        if i==3:
+        if i==1:
             sh('which_finger')
-            if careless:T.tap('index');has('ring finger','index finger');T.tap('little');has('ring finger','little finger')
-        if i==4:sh('verse')
+            if careless:T.tap('index');has('middle finger','index finger');T.tap('little');has('middle finger','little finger')
+        if i in(2,3,4):sh(f'verse{i}')
         go('strap');pg.wait_for_timeout(150)
     pg.wait_for_selector('#panel [data-v=ok]');pg.wait_for_timeout(200);sh('hand');V('ok')
     if pg.query_selector('#tfbk'):E.append('the book is still there')
