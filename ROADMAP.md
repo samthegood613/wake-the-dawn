@@ -33,7 +33,9 @@ The audit and its order are in `team/play-not-read.md`. State in the afternoon o
 | The second night's seder in full, `second-seder.js`; the first night is shorter | Done. Pictures: queue 21 |
 | Games for Shabbat afternoon, the park, and the first pins: `shabbat-games.js`, `badges.js` | Done. Pictures: queue 22 |
 | Shabbat at home, the end of the day and Birkat Kohanim | Being built |
-| Giving, the eruv, and the Torah school: `team/designs/giving-eruv-school.md` | Being built by three helpers |
+| The eruv: `eruv.js`, `eruv-days.js` | Done. Pictures: queue 20 |
+| Payday and giving, the food bank, the Torah school: `team/designs/giving-eruv-school.md` | Being built |
+| Two sides of one kitchen, and the onion: `two-sides.js` | Being built |
 | A true size for every room | Done, in `next`: `src/items/sizes.js` |
 | The wedding presents at the mikveh, the sandek, the big Friday night of sheva brachot | Done. Pictures: queue 19, l to q |
 | The read-through against `team/voice.md`, the regrouped chapter list, a smaller download | Last, before Sam plays |
