@@ -1,5 +1,5 @@
 """The shul at four levels, and the people and places of Shabbat. ChatGPT painted them all (originals/, names below).
-The four shuls are kept whole: weekday (12 men in tallit and tefillin), Shabbat, Yom Tov, Rosh Hashanah and Yom Kippur. Everybody in them faces the ark.
+The four shuls are kept whole, and the Shabbat one is cut a second time with no tallitot (suits): weekday (12 men in tallit and tefillin), Shabbat, Yom Tov, Rosh Hashanah and Yom Kippur. Everybody in them faces the ark.
 The figures stand on green. Green becomes clear, the green the brush mixed into an edge is taken back out, and the darker green of a shadow on the ground goes too.
 Rachel's candle poses were painted in plum only, so the teal and the coral dress are coloured from it, as her three standing paintings are.
 The hall was painted wide. Its ceiling is carried on upwards from the same hall's other painting (wedding-hall.png), so that it fills a phone from
@@ -50,6 +50,76 @@ def place(im):
     m=cv2.GaussianBlur(m,(0,0),1.2)[...,None];return Image.fromarray((a*(1-m)+b*m).astype('uint8'))
 for n,o in(('shul_wd','weekday'),('shul_sh','shabbat'),('shul_yt','yom-tov'),('shul_hh','high-holidays')):save(n,(place if n in('shul_yt','shul_hh') else lambda i:i)(rgb('shul-'+o)),q=74)
 
+# ---- Shabbat again, with nobody in a tallit: Friday night, and Shabbat Mincha, when most of an Ashkenazi shul has none on. Every man in a tallit is painted out,
+#      and one of the men in a suit from the same painting sits in his place, at the size of that row
+def suits(a):
+    def P(ox,oy,l):return np.array([(x/5+ox,y/5+oy) for x,y in l],np.float32)
+    G1=(500,980);G2=(690,980)
+    MEN={
+    'navy':P(*G1,[(297,1033),(340,1043),(372,1070),(385,1105),(385,1145),(393,1155),(388,1185),(370,1210),(362,1222),(362,1245),(375,1270),(410,1300),(495,1343),(515,1360),(528,1400),(543,1452),(49,1452),(65,1400),(82,1355),(110,1335),(190,1305),(228,1265),(230,1222),(215,1205),(200,1170),(198,1145),(208,1140),(207,1105),(222,1070),(255,1043)]),
+    'blue':P(*G2,[(368,368),(400,376),(425,400),(433,430),(436,460),(428,480),(414,495),(414,520),(430,545),(515,585),(535,610),(555,699),(198,699),(215,620),(235,590),(305,555),(325,525),(325,497),(312,480),(302,455),(303,425),(315,395),(340,375)]),
+    'dark':P(*G2,[(620,150),(650,160),(670,190),(672,215),(670,235),(655,255),(655,275),(680,300),(735,325),(748,355),(758,398),(487,398),(498,345),(510,325),(570,300),(588,275),(588,255),(572,235),(566,215),(570,190),(590,160)]),
+    'grey':P(*G2,[(905,785),(945,797),(972,825),(984,870),(992,900),(985,930),(965,950),(962,985),(985,1020),(1090,1065),(1105,1085),(1122,1140),(1095,1195),(1085,1226),(675,1226),(690,1150),(705,1090),(725,1070),(810,1030),(845,985),(840,955),(825,930),(812,890),(815,845),(840,805),(870,790)])}
+    K=6
+    def alpha(p,w,h,ox,oy,k=K):
+        m=np.zeros((h*k,w*k),np.uint8);cv2.fillPoly(m,[np.round((p-[ox,oy])*k).astype(int)],255);return cv2.GaussianBlur(m,(0,0),k*.35)
+    MEN['left']=P(*G1,[(590,643),(630,655),(658,690),(660,725),(662,750),(650,775),(640,785),(640,810),(660,830),(745,865),(765,895),(785,1029),(372,1029),(385,960),(405,895),(425,880),(520,835),(540,810),(540,780),(522,750),(520,720),(528,680),(550,655)])
+    MEN['right']=P(*G2,[(58,156),(84,165),(103,190),(107,215),(103,240),(92,255),(92,275),(110,295),(165,320),(182,397),(-52,397),(-40,335),(-20,315),(5,300),(25,280),(25,260),(12,235),(8,210),(13,180),(33,160)])
+    MEN['second']=P(*G1,[(258,288),(290,295),(311,322),(315,355),(312,385),(300,405),(300,430),(330,455),(375,480),(390,510),(399,548),(215,548),(215,595),(98,595),(115,520),(135,490),(200,460),(220,430),(215,400),(200,380),(195,350),(202,318),(225,296)])
+    MEN['mid']=P(*G2,[(870,268),(905,280),(921,310),(929,340),(922,370),(910,385),(910,400),(935,420),(985,440),(992,470),(988,537),(723,537),(735,480),(755,455),(815,425),(838,400),(835,380),(818,355),(812,330),(818,292),(840,273)])
+    a0=a.copy()
+    # the end of a pew covers the blue man's left elbow: give him the right one, turned round
+    b=a[1100:1120,729:745].copy();f=a[1100:1120,761:777][:,::-1];a[1100:1120,727:743]=f
+    def cut(who,box,flip):
+        p=MEN[who];x0,y0=np.floor(p.min(0)).astype(int);x1,y1=np.ceil(p.max(0)).astype(int)
+        c=a[y0:y1,x0:x1];m=alpha(p,x1-x0,y1-y0,x0,y0)
+        c=cv2.resize(c,None,fx=K,fy=K,interpolation=cv2.INTER_CUBIC)
+        if flip:c=c[:,::-1];m=m[:,::-1]
+        X0,Y0,X1,Y1=box;W,H=X1-X0,Y1-Y0
+        return cv2.resize(c,(W,H),interpolation=cv2.INTER_AREA),cv2.resize(m,(W,H),interpolation=cv2.INTER_AREA)[...,None]/255,(slice(Y0,Y1),slice(X0,X1))
+    NEW=[('blue',(692,981,731,1016),0),('dark',(515,996,562,1039),1),('navy',(760,997,807,1039),0),('dark',(726,1014,775,1060),1),('blue',(571,1030,620,1076),0),('dark',(865,1061,941,1123),0),('blue',(573,1057,642,1118),1),('navy',(783,1081,862,1152),0),('dark',(518,1090,592,1153),0),('blue',(575,1150,666,1227),0),('navy',(906,1144,1007,1229),1)]
+    # the men who were there are painted out first: a cream tallit, and a line round each new man
+    M=np.zeros((1536,1024),np.uint8);q=a0.astype(int)
+    for who,(X0,Y0,X1,Y1),f in NEW:
+        m=cut(who,(X0,Y0,X1,Y1),f)[1][...,0]>.3;H=Y1-Y0;t=np.zeros_like(M);t[Y0:Y1,X0:X1]=m;t=cv2.dilate(t,np.ones((3,3) if Y0==1057 else (5,9) if Y0 in(981,1014,1030) else (7,7),np.uint8))
+        w=slice(Y0+round(H*.42),Y1+1),slice(X0-1,X1+1);z=q[w]
+        if Y0!=996:t[w]|=(((z[...,0]-z[...,2]<70)&(z[...,0]>110))|((z[...,2]>z[...,0]-8)&(z[...,0]>70))).astype(np.uint8)
+        t[Y1+1:]=0;M|=t
+    # and the pews carried on behind him: every row takes the colour beside it, never a neighbour's coat
+    kept=np.zeros_like(M)
+    for k in MEN:kept|=(alpha(MEN[k],1024,1536,0,0,1)>20).astype(np.uint8)
+    busy=(M|cv2.dilate(kept,np.ones((5,9),np.uint8)))>0;im=a0.astype(float)
+    for y in np.where(M.any(1))[0]:
+        free=np.where(~busy[y])[0];xs=np.where(M[y])[0];i=np.clip(np.searchsorted(free,xs),1,len(free)-1);l,r=free[i-1],free[i];im[y,xs]=a0[y,np.where(xs-l<=r-xs,l,r)]
+    # back to front. A name alone is a man who keeps his place
+    for t in NEW[:3]+['right',NEW[3],'dark','blue',NEW[4],'second','mid']+NEW[5:7]+[NEW[7],'grey',NEW[8],'left',NEW[9],'navy',NEW[10]]:
+        if isinstance(t,str):m=alpha(MEN[t],1024,1536,0,0,1)[...,None]/255;im=im*(1-m)+a0*m
+        else:c,m,w=cut(*t);im[w]=im[w]*(1-m)+c*m
+    return Image.fromarray(im.round().clip(0,255).astype(np.uint8))
+def nightglass(a0):
+    # night in the windows: each pane is found from points in it, up to its painted frame
+    g=cv2.GaussianBlur(a0,(0,0),.6);W=np.zeros((1536,1024),np.uint8)
+    for x0,x1,top,low in((42,85,347,440),(142,167,505,600),(205,221,620,690),(250,264,702,760),(304,356,722,780),(669,720,722,780),(760,773,702,760),(802,819,620,690),(856,885,505,600),(940,983,347,440)):
+        w=np.zeros_like(W)
+        for y in range(low,950,12):
+            for x in range(x0+3,x1-2,2):
+                if w[y,x]:continue
+                m=np.zeros((1538,1026),np.uint8);cv2.floodFill(g,m,(x,y),0,(5,5,5),(5,5,5),4|(1<<8)|cv2.FLOODFILL_MASK_ONLY);m=m[1:-1,1:-1]
+                if g[y,x].sum()>400:w|=m
+        q=a0.astype(int)
+        if not 300<x0<700:near=cv2.dilate(w,np.ones((61,23),np.uint8));w|=(near>0)&((q[...,2]>=q[...,0]-4)&(q.sum(2)>300)|(q[...,0]-q[...,2]>62)&(q[...,0]>225)&(q[...,1]>205)).astype(np.uint8)
+        w[:top]=0;w[975:]=0;w[:,:x0]=0;w[:,x1:]=0
+        rows=[np.where(q)[0] for q in w[low:950]];l,h=[int(np.median([f(q) for q in rows if len(q)])) for f in(np.min,np.max)];w[low:950,l:h+1]=1;w[low:950,:l]=0;w[low:950,h+1:]=0    # straight sides
+        W|=cv2.morphologyEx(cv2.copyMakeBorder(w,9,9,9,9,cv2.BORDER_CONSTANT),cv2.MORPH_CLOSE,np.ones((7,7),np.uint8))[9:-9,9:-9]
+    # the stone beside the two nearest windows, and the sills
+    W[340:396,:46]=0;W[340:403,978:]=0;W[500:524,881:900]=0;W[963:,200:822]=0
+    L=a0.astype(float).mean(2);y=np.arange(1536)[:,None]
+    sky=np.stack([np.interp(y,[340,980],[c0,c1])+(L-225)*.13 for c0,c1 in((20,46),(28,58),(74,106))],-1).clip(4,255)
+    sky[L<130]*=.5
+    al=cv2.GaussianBlur(W*255,(0,0),.7);N=Image.fromarray(np.dstack([sky,al]).astype(np.uint8))
+    return N
+save('shul_sn',suits(np.array(rgb('shul-shabbat'))),q=74);save('shul_sn_sky',nightglass(np.array(rgb('shul-shabbat'))),q=70)
+
 # the floorboards carried on below each painting. They all run towards the ark, so each new row is the last one, spread from there
 def floor(n,a):
     a=np.array(a).astype(float);row=cv2.GaussianBlur(a[1529:1535].mean(0)[None],(3,1),0)[0];x=np.arange(1024);o=np.zeros((170,1024,3));g=cv2.GaussianBlur(np.random.default_rng(1).normal(0,1,(170,1024)).astype('float32'),(0,0),sigmaX=5,sigmaY=3)
@@ -57,7 +127,7 @@ def floor(n,a):
         sx=(512+(x-512)*(1533-640)/(1533+y-640))
         for c in range(3):o[y,:,c]=np.interp(sx,x,row[:,c])
     save('fl_'+n,Image.fromarray((o+g[...,None]*25).clip(0,255).astype('uint8')),q=70)
-for n in('shul_wd','shul_sh','shul_yt','shul_hh','shul3'):floor(n,Image.open(f'art/{n}.webp').convert('RGB'))
+for n in('shul_wd','shul_sh','shul_sn','shul_yt','shul_hh','shul3'):floor(n,Image.open(f'art/{n}.webp').convert('RGB'))
 
 # ---- Adon Olam
 a=np.array(rgb('adon-olam-children'))

@@ -33,11 +33,13 @@ async function warmShul(){const yr=S.yr,few=yr!=='rosh'&&yr!=='kip',cnt=R=>R.red
 const pewPerson=(w,v)=>back(w,LOOKS[w][v][0],'').replace(/<image class="e([ls])"/g,(t,c)=>`<image data-cr="${w}|${v}|${c}" class="e${c}"`).replace(/<image class="e[cb]"[^>]*>/g,'').replace(/<g class="[pn]b/,'<g class="nb cw');
 
 /* ---- the shul with everybody painted in it, all facing the ark (tools/prep_shul_levels.py): wd, a weekday morning, 12 men in tallit and tefillin;
-   sh, Shabbat; yt, Yom Tov; hh, Rosh Hashanah and Yom Kippur. Sam: 10 to 15 men in the week, 60% on Shabbat, 90% on Yom Tov, 100% on the High Holidays.
+   sh, Shabbat morning; sn, Friday night and Shabbat Mincha; yt, Yom Tov; hh, Rosh Hashanah and Yom Kippur. Sam: 10 to 15 men in the week, 60% on Shabbat, 90% on Yom Tov, 100% on the High Holidays.
+   sn has nobody in a tallit. A tallit isn't worn at night (Shulchan Aruch, Orach Chaim 18:1; Peninei Halacha, Yamim Nora'im 7:11, ph.yhb.org.il/en/15-07-11:
+   normally not at Ma'ariv, and on Yom Kippur night it is, so hh stays for Kol Nidrei). On Shabbat afternoon most Ashkenazi shuls have one only on the chazan and whoever is called up.
    I sit in the last row, drawn in front of them, and only I move. The weekday painting shows tefillin, so it's for a weekday morning and nothing else.
    Where everybody has to stand, bow or dance, the men and women above are still drawn one by one (shulInner with no level).
    LVME: where I sit on the men's side and on the women's, and the top of my pew. none: I'm drawn somewhere else in the scene */
-const LVME={wd:[920,1265,70,1266],sh:[922,1269,64,1268],yt:[980,1275,80,1274],hh:[980,1275,80,1274]};
+const LVME={wd:[920,1265,70,1266],sh:[922,1269,64,1268],sn:[922,1269,64,1268],yt:[980,1275,80,1274],hh:[980,1275,80,1274]};
 /* the floorboards carry on below the painting, so that no edge shows when I sit high on a phone */
 const shulFloor=k=>`<image href="${IMG['fl_'+k]}" y="1533" width="1024" height="170"/>`;
 /* what I wear on Shabbat (painted; tools/prep_shul_levels.py): what I chose on Friday, and plum or white if I haven't chosen. After the wedding Rachel's hair is covered */

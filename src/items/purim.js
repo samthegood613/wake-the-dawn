@@ -9,7 +9,7 @@ const MEG={crown:['וַיָּשֶׂם כֶּתֶר מַלְכוּת בְּרֹא
  plan:['וַיְבַקֵּשׁ *הָמָן לְהַשְׁמִיד אֶת כָּל הַיְּהוּדִים','Haman wanted to destroy all the Jews.'],
  esther:['וַתֹּאמֶר אֶסְתֵּר אִישׁ צַר וְאוֹיֵב *הָמָן הָרָע הַזֶּה','Esther said, “An enemy who hates us: this wicked Haman!”'],
  light:['לַיְּהוּדִים הָיְתָה אוֹרָה וְשִׂמְחָה וְשָׂשֹׂן וִיקָר','The Jews had light and gladness, joy and honour.']};
-const shulView=(night,lv)=>{easel(1024,1536,512,shulInner(S.who,F().out||'',lv)+(night?'<rect x="-50" y="-50" width="1124" height="1810" fill="#0c1545" opacity=".36"/>':''));$$('#shul .bk').forEach(e=>e.setAttribute('class','bk po-sit'));shulFit=shulNear;shulFit()};
+const shulView=(night,lv)=>{easel(1024,1536,512,shulInner(S.who,F().out||'',lv)+(night&&lv==='sn'?`<image href="${IMG.shul_sn_sky}" width="1024" height="1536"/>`:'')+(night?'<rect x="-50" y="-50" width="1124" height="1810" fill="#0c1545" opacity=".36"/>':''));$$('#shul .bk').forEach(e=>e.setAttribute('class','bk po-sit'));shulFit=shulNear;shulFit()};
 /* one line of the Megillah. The reader stops at Haman's name until I've made my noise, and then goes on */
 /* a real reading: each line is cut after Haman's name, and each piece is a clip of its own (meg_plan_0, meg_plan_1). Without clips there are soft notes */
 const megParts=k=>{const o=[[]];MEG[k][0].split(' ').forEach((q,i,w)=>{o[o.length-1].push(q);if(q[0]==='*'&&i<w.length-1)o.push([])});return o};

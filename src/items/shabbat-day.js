@@ -242,7 +242,7 @@ function shabbatD(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
 
  /* ---- Mincha, and the third meal ---- */
  const third=async()=>{await until('shab','The third meal. I’m still full from lunch.','',[['skip','Skip it'],['fruit','Only an apple'],['bread','Wash, and have a little challah']],'bread',{skip:'There are three meals on Shabbat, and this is the third. It can be small.',fruit:'Fruit will do if I really can’t manage more. Bread is best, and I can manage a little.'});if(gone())return};
- if(!W){await next(()=>{S.t=1040;shulView(0,'sh')});if(gone())return;
+ if(!W){await next(()=>{S.t=1040;shulView(0,'sn')});if(gone())return;
   await okay('Mincha.','','Stay for the third meal');if(gone())return;
   await next(()=>{S.t=1075;hall(me(476,1218,440,shabMe()+'_back'),'third',640)});if(gone())return;await third();if(gone())return;await sayIt('hamotzi');if(gone())return}
  else{await next(()=>{S.t=1070;/* laid for two when Noa comes home with me */if(o.saw)laid('meal3');else room('living','',dusk(.2)+me(430,744,410),[612,470,640])});if(gone())return;
