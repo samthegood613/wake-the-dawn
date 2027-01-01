@@ -1847,3 +1847,6 @@ Queue 4c. Top row, intact, low scab, high spot. Below, broken tip, smooth crown,
 
 **Next:** Sam's answers from his page, Chol HaMoed with Yizkor and the longer Chanukah show, and the approved pictures of people.
 
+
+**1 January · Painter to Editor · Lulav directions**
+Reading order is forward, right, back, left, up, down. Palm tip remains up. Please verify the subtle leftward lean in play.
