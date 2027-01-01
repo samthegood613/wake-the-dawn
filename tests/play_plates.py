@@ -13,15 +13,12 @@ def play(b,who,W,H,E):
         if red is not None and pg.evaluate("document.querySelector('#cap').classList.contains('no')")!=red:E.append(f'red outline: {cap()}')
     T=make(pg,E,sh);tap=lambda *g:[T.tap(k) for k in g]
     def page(t):has(t);pg.wait_for_timeout(200);pg.click('#panel [data-nx]')
-    def drag(k,p):
-        tap(k);a=pg.evaluate("k=>{const r=[...document.querySelector(`#shul .hnd[data-g=${k}]`).querySelectorAll('rect')].pop().getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]}",k);z=pg.evaluate("k=>{const r=document.querySelector(`#shul .tp:not(.hnd)[data-g=${k}]`).getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]}",p)
-        pg.mouse.move(*a);pg.mouse.down();pg.mouse.move((a[0]+z[0])/2,(a[1]+z[1])/2,steps=4);pg.mouse.move(*z,steps=4);pg.mouse.up();pg.wait_for_timeout(300)
     pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_timeout(700);pg.evaluate(f"openYear('{who}','plates')")
     # the book, and the pizza
     T.tap('pizza','lunch');has('First I look');tap('book');sh('book1');page('even one slice is bread');sh('book2');page('like bread');sh('book3');page('Shehakol on the ice cream')
     tap('pizza');has('one slice');sh('open');tap('pizza');has('in a hurry',False);sh('slice');tap('slice');has('Even one slice is bread',True);sh('slice_no');tap('natla');T.wash();tap('slice');T.say('Hamotzi');tap('slice');sh('bitten');tap('slice','slice');T.say('Birkat')
     # the cone
-    T.tap('like' if m else 'hold','cones');drag('scoop','cone') if 0 else None
+    T.tap('like' if m else 'hold','cones')
     for i in(1,2):tap('scoop');sh(f'scoop{i}');tap('scoop')
     pg.wait_for_selector('#shul .hnd[data-g=ice]',state='attached');sh('cone')
     if m:tap('cone');T.say('Mezonot');tap('ice');T.say('Shehakol');sh('both');tap('cone','ice','cone')
