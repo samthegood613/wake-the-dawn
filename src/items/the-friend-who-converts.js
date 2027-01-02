@@ -123,14 +123,14 @@ function friend9(only){const my=++run,gone=()=>my!==run,W=S.who==='w',N=NM9(),n=
   DIN=(items=[],live=0,done=[],extra='')=>{const t=BD.t,xs=mix9(Math.max(items.length,3),30,770).slice(0,items.length).map(x=>items.length<3?x+(3-items.length)*123:x);
    box7(800,1000,rm9+`<rect x="-4000" y="-4000" width="8800" height="8000" fill="#f2a04e" opacity="${t*.1}"/>
     ${BD.away?pic('dy2',664-h9('dy2')/2,236,h9('dy2'),204)+(BD.who===2?say9(548,300):''):''}<svg x="-39" y="482" width="870.4" height="200" viewBox="0 936 1024 235.3">${pic('bd_room',0,0,1024,1616)}</svg>
-    ${/* their arms lie on the table: listening, speaking, or smiling when it's our turn */DY.map(([im,,x],i)=>{if(BD.away&&i===2)return'';const k=im+(BD.who===i?'s':BD.who===3||BD.who<0?'j':''),w=h9(k);return`<ellipse cx="${x}" cy="522" rx="${w*.46}" ry="6" fill="#2a1408" opacity=".35"/>${pic(k,x-w/2,524-204*META[k][1]/330,w,204)}${BD.who===i?say9(x+(i===2?-86:94),306):''}`}).join('')}
+    ${/* their arms lie on the table: speaking, or listening. One of them smiles when it's our turn, a different one each time, and the one with the glasses looks in towards the others: their heads never turn together (Sam, 2 January 2027) */DY.map(([im,,x],i)=>{if(BD.away&&i===2)return'';const k=im+(BD.who===i?'s':(BD.who===3||BD.who<0)&&i===(BD.n||0)%3?'j':''),w=h9(k);return`<ellipse cx="${x}" cy="522" rx="${w*.46}" ry="6" fill="#2a1408" opacity=".35"/>${i===2?`<g transform="translate(${2*x} 0) scale(-1 1)">`:''}${pic(k,x-w/2,524-204*META[k][1]/330,w,204)}${i===2?'</g>':''}${BD.who===i?say9(x+(i===2?-86:94),306):''}`}).join('')}
     <clipPath id="jg9"><path d="M30 893L63 876H128L124 938H206V994H220V1014H30V988L48 965Z"/></clipPath><g transform="translate(-39 -313.6) scale(.85)" pointer-events="none"><g clip-path="url(#jg9)">${pic('bd_room',0,0,1024,1616)}</g></g>
     <g pointer-events="none">${[292,505].map(x=>prop7(BD.cups===2?'tea_cup1':'gl1',x,BD.cups===2?552:562,BD.cups===2?50:84)).slice(0,BD.cups?2:0).join('')}${items.length?'':prop7('bk6_2',610,632,92)}</g>
     ${row9(items,xs,656,live?160:140,live,done)}
     ${extra||me9(N.sb+(BD.who===3?'s':''),100,594,468)+me9(myBack,694,592,880)+(BD.who===3?say9(236,662):'')+(BD.seat===1?tag7(100,872,n,34):'')}${BD.q&&vh<620?`<g pointer-events="none">${tag7(104,BD.q>1?506:706,n,34)}</g>`:''}`,BD.q&&vh<620?[14,178,772,BD.q>1?345:530]:[14,150,772,850])},
   speak=i=>{BD.q=0;BD.who=i;DIN()};
  async function beth(way){BD.seat=way;BD.who=-1;BD.cups=0;BD.t=0;BD.away=0;S.t=600;const play=way===1,K1='friend';
-  const say=async(i,t,b)=>{speak(i);await okay(t,DY[i][1],b||'Go on')},ans=async(t,l=[],s='')=>{BD.q=0;BD.who=3;DIN(l);await okay(`${n}: “${t}”`,s,'Go on')},
+  const say=async(i,t,b)=>{speak(i);await okay(t,DY[i][1],b||'Go on')},ans=async(t,l=[],s='')=>{BD.q=0;BD.who=3;BD.n=(BD.n||0)+1;DIN(l);await okay(`${n}: “${t}”`,s,'Go on')},
    XB=i=>({K:K1,btn:1,sub:DY[i][1],lk:'I’d look it up',q:t=>t,no:t=>t,draw:(l,live,done)=>{BD.q=live?1:2;BD.who=i;DIN(l,live,done)}}),
    /* as my friend I choose between two true answers. Neither of them is wrong */
    chat=async(i,t,A1,l=[])=>{let r=A1[0];if(play){speak(i);BD.q=2;DIN();const q=await pickOne(t,DY[i][1],A1.map((x,j)=>['a'+j,x]));if(gone())return;r=A1[+String(q)[1]]||r}else{await say(i,t);if(gone())return}await ans(r,l)},

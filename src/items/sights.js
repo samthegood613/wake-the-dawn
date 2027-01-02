@@ -9,8 +9,8 @@
    Good smells are chapter 14. 14:1 a bracha before I enjoy a good smell, and none after. Minei Besamim counts for every kind, so it is the one to say when there's a doubt.
    14:4 a plant that isn't grown for its smell gets a bracha once I go up to it on purpose to smell it, and I do.
    14:5 a bush counts as a tree when its stem lasts from year to year, its leaves grow from the stem, and the stem is hard: Atzei Besamim. A soft stem, with leaves that come from the root or a plant sown each year: Isbei Besamim.
-   Between the two, and mint, which he names: Minei Besamim. Atzei and Isbei don't count for each other. He names the narcissus. Buchu he doesn't: it has his three signs. That is a question for Sam.
-   sight(k) shows one at once, for tests: lightning, thunder, rainbow, blossom, buchu, narcissus, mint */
+   Between the two, and mint, which he names: Minei Besamim. Atzei and Isbei don't count for each other. He names the narcissus. Buchu he doesn't, and Sam said on 2 January 2027 to leave it out.
+   sight(k) shows one at once, for tests: lightning, thunder, rainbow, blossom, narcissus, mint */
 const BLESSED=[BA,BAt,'Blessed are You, Hashem our God, King of the universe,'];
 Object.assign(SAY,{
  maaseh:{plain:1,n:'Oseh Ma’aseh Vereshit',he:'עושה מעשה בראשית',ph:[BLESSED,['עוֹשֶׂה מַעֲשֵׂה בְרֵאשִׁית.','oseh ma’aseh vereshit.','who does the work of creation.']]},
@@ -40,8 +40,6 @@ const SIGHTS={
   no:[['haetz','That’s for eating the fruit. These are still flowers, and there’s a bracha for seeing them.'],['keshet','That’s for a rainbow. Fruit trees in blossom have a bracha of their own.']],
   may:L=>daylight()&&hebrew(capeMorning()).m===7&&L.blossom!==hebrew(capeMorning()).y},
  /* smell: I feel the stem, and it says what I find */
- buchu:{b:'atzei',t:'Buchu, in flower beside the path.',h:'Buchu',s:16,smell:'The stem is hard wood. It stays all year, and the leaves grow from it.',why:'A bush like this counts as a tree. The bracha is Atzei Besamim.',
-  no:[['isbei','Isbei Besamim is for soft plants, and it doesn’t count for a bush. This stem is wood.'],['minei','Minei Besamim would count. But this is wood, so it has its own bracha.']],may:L=>daylight()&&L.buchu!==today()},
  narcissus:{b:'isbei',t:'Narcissus, in flower beside the path.',h:'Narcissus',s:16,smell:'The stem is soft and green. The leaves come straight up from the root.',why:'So it isn’t a tree. The bracha is Isbei Besamim.',
   no:[['atzei','Atzei Besamim is for trees and bushes, and it doesn’t count for this. The stem is soft.'],['minei','Minei Besamim would count. But this is a soft plant, so it has its own bracha.']],may:L=>daylight()&&L.narcissus!==today()&&[5,6,7,8].includes(new Date(capeMorning()*864e5).getUTCMonth())},
  mint:{b:'minei',t:'Mint, growing beside the path.',h:'Mint',s:16,smell:'The stem is soft, but the leaves grow from it.',why:'It’s between the two. When there’s a doubt I say Minei Besamim, because it counts for every kind.',
@@ -57,9 +55,6 @@ const plantArt=(k,on)=>{const ink='stroke="#33251c" stroke-width="2" stroke-line
   leaf=c=>`<path d="M0 0Q9 -7 20 0Q9 7 0 0Z" fill="${c}" ${ink}/><path d="M2 0H16" stroke="#33402a" stroke-width="1" opacity=".6"/>`,
   star=`${[0,72,144,216,288].map(r=>`<path d="M0 0Q6 -8 0 -14Q-6 -8 0 0Z" fill="#f3c9dc" ${ink} stroke-width="1.5" transform="rotate(${r})"/>`).join('')}<circle r="3" fill="#b5527f"/>`;
  let stem='',top='';
- if(k==='buchu'){const B=[[150,182,150,128],[150,132,112,84],[150,126,190,80],[150,128,150,66],[112,84,84,58],[112,84,122,50],[190,80,176,46],[190,80,220,56]];
-  stem=B.map(([a,b,c,d],i)=>`<path d="M${a} ${b}L${c} ${d}" stroke="#33251c" stroke-width="${i?i<4?11:8:19}" stroke-linecap="round"/>`).join('')+B.map(([a,b,c,d],i)=>`<path d="M${a} ${b}L${c} ${d}" stroke="#8a5f3c" stroke-width="${i?i<4?7:4:14}" stroke-linecap="round"/>`).join('')+'<path d="M146 176q-3 -14 2 -28M154 170q2 -10 0 -22" stroke="#5a3a22" stroke-width="2" fill="none"/>';
-  top=B.slice(1).map(([a,b,c,d])=>[.35,.6,.85,1].map((f,i)=>{const x=a+(c-a)*f,y=b+(d-b)*f,q=Math.atan2(d-b,c-a)*57.3;return at(x,y,q+50,.95,leaf(i%2?'#6f9a56':'#83ab62'))+at(x,y,q-50,.95,leaf(i%2?'#83ab62':'#5f8a4c'))}).join('')).join('')+[[84,54],[122,44],[150,60],[176,40],[222,52],[100,72],[204,68]].map(([x,y],i)=>at(x,y,i*20,.95,star)).join('')}
  if(k==='narcissus'){const F=[[118,62],[152,44],[186,66]];
   top=[[132,-26],[140,-12],[162,10],[170,24]].map(([x,r])=>`<path transform="rotate(${r} ${x} 184)" d="M${x-6} 184Q${x-9} 120 ${x} 92Q${x+9} 120 ${x+6} 184Z" fill="#5f8f4e" ${ink}/>`).join('');
   stem=F.map(([x,y],i)=>`<path d="M${146+i*5} 184Q${146+i*5} 120 ${x} ${y}" fill="none" stroke="#33251c" stroke-width="11" stroke-linecap="round"/><path d="M${146+i*5} 184Q${146+i*5} 120 ${x} ${y}" fill="none" stroke="#8dbb62" stroke-width="7" stroke-linecap="round"/>`).join('');
@@ -67,7 +62,7 @@ const plantArt=(k,on)=>{const ink='stroke="#33251c" stroke-width="2" stroke-line
  if(k==='mint'){const L=c=>`<path d="M0 0L7 -8 12 -8 16 -11 21 -9 26 -10 30 -6 36 -5 42 0 36 5 30 6 26 10 21 9 16 11 12 8 7 8Z" fill="${c}" ${ink}/><path d="M3 0H37M12 0l5 -6M12 0l5 6M21 0l5 -6M21 0l5 6" stroke="#2f5a34" stroke-width="1.4" fill="none"/>`;
   [[150,0],[108,-14],[194,15]].forEach(([x,r],j)=>{stem+=`<g transform="rotate(${r} 150 190)"><path d="M150 186V${j?84:62}" stroke="#33251c" stroke-width="11" stroke-linecap="round"/><path d="M150 186V${j?84:62}" stroke="#86b56a" stroke-width="7" stroke-linecap="round"/></g>`;
    top+=`<g transform="rotate(${r} 150 190)">${[130,104,80].slice(0,j?2:3).map((y,i)=>at(150,y+(j?6:0),-24,1-i*.14,L('#4f9a58'))+at(150,y+(j?6:0),204,1-i*.14,L('#63ab66'))).join('')}${at(150,j?84:60,-60,.55,L('#7cc07a'))+at(150,j?84:60,-120,.55,L('#7cc07a'))}</g>`})}
- return skyOf('#a9d3ea','#eef4e6')+'<path d="M0 118Q60 96 130 110T300 100V200H0Z" fill="#a9bd83"/><path d="M0 166Q80 156 160 164T300 160V200H0Z" fill="#a9805a" stroke="#33251c" stroke-width="2"/>'+(on?`<g class="tp" data-sm="stem" role="button" tabindex="0" aria-label="The stem">${stem}<rect x="106" y="128" width="88" height="64" fill="#0000"/><circle cx="150" cy="160" r="5" fill="#fff" stroke="#ffffff66" stroke-width="5"/></g><g class="tp" data-sm="leaf" role="button" tabindex="0" aria-label="The ${k==='mint'?'leaves':'flowers'}">${top}<rect x="62" y="18" width="176" height="106" fill="#0000"/><circle cx="150" cy="${k==='buchu'?92:76}" r="5" fill="#fff" stroke="#ffffff66" stroke-width="5"/></g>`:stem+top)};
+ return skyOf('#a9d3ea','#eef4e6')+'<path d="M0 118Q60 96 130 110T300 100V200H0Z" fill="#a9bd83"/><path d="M0 166Q80 156 160 164T300 160V200H0Z" fill="#a9805a" stroke="#33251c" stroke-width="2"/>'+(on?`<g class="tp" data-sm="stem" role="button" tabindex="0" aria-label="The stem">${stem}<rect x="106" y="128" width="88" height="64" fill="#0000"/><circle cx="150" cy="160" r="5" fill="#fff" stroke="#ffffff66" stroke-width="5"/></g><g class="tp" data-sm="leaf" role="button" tabindex="0" aria-label="The ${k==='mint'?'leaves':'flowers'}">${top}<rect x="62" y="18" width="176" height="106" fill="#0000"/><circle cx="150" cy="76" r="5" fill="#fff" stroke="#ffffff66" stroke-width="5"/></g>`:stem+top)};
 const skyArt=k=>{if(SIGHTS[k].smell)return`<svg viewBox="0 8 300 176" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${plantArt(k)}</svg>`;
  const storm=k==='lightning'||k==='thunder';let s=storm?skyOf('#1f2340','#5a6080')+CLOUD(-10,4,1.3,'#3a3f5e')+CLOUD(120,0,1.6,'#464b6a')+CLOUD(220,18,1,'#353a58'):skyOf('#8cc4e8','#e8f2f4');
  if(k==='rainbow')s+=['#d9453b','#ee8a2e','#f4cf3a','#5ea64c','#3f86c9','#4a55a8','#7a4f9e'].map((c,i)=>`<path d="M${22+i*6} 150A${128-i*6} ${124-i*6} 0 0 1 ${278-i*6} 150" fill="none" stroke="${c}" stroke-width="6.4" opacity=".85"/>`).join('');

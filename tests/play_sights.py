@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 # things I see that have a bracha: fires each one, answers it rightly, wrongly then rightly, and lets one pass.
 # python3 tests/play_sights.py m,390,780 w,320,568
 RIGHT={'lightning':'maaseh','thunder':'koach','rainbow':'keshet','blossom':'ilanot'}
-SMELL={'buchu':'atzei','narcissus':'isbei','mint':'minei'}
+SMELL={'narcissus':'isbei','mint':'minei'}
 with sync_playwright() as p:
     for a in sys.argv[1:]:
         who,W,H=a.split(',');b=p.chromium.launch(executable_path='/usr/bin/google-chrome');pg=b.new_page(viewport={'width':int(W),'height':int(H)},device_scale_factor=2);E=[];pg.set_default_timeout(9000);pg.on('pageerror',lambda e:E.append(str(e)[:300]));pg.route('**/fonts.*/**',lambda r:r.abort());pg.goto('file://'+os.path.abspath('index.html'))
