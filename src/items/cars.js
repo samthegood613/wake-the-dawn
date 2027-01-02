@@ -7,7 +7,7 @@ for(const v of['s','f','b']){const old=IMG['car2_'+v];IMG['car0_'+v]=old;META['c
 /* ===== DANIEL'S BICYCLE =====
    Sam: "Also give Daniel a bicycle he can use when he wants." On a weekday he goes by car or by bicycle, and can change at each map and in front of the house.
    Never on Shabbat or Yom Tov: a chapter with S.yr has neither. His choice is S.ride, in the same save as his morning.
-   He is put together from his own walking pictures (tools/prep_bike.py) until he is painted on it. There is no painting of a helmet yet, so he has none */
+   He is put together from his own walking pictures (tools/prep_bike.py) until he is painted on it. Since 2 January he is Painter's, with a helmet over his kippah (tools/prep_helmet.py) */
 const canRide=()=>!!S&&S.who==='m'&&!S.yr&&!sold('bike');/* yr: a chapter of the year, or a walk on Shabbat or Yom Tov */
 let byCar=false;/* to the kelim mikveh he goes by car, with a box of dishes */
 const biking=()=>canRide()&&!byCar&&S.ride==='bike';

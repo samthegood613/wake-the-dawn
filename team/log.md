@@ -2330,3 +2330,8 @@ Next: first Shabbat, breakfast and the messages (under half of their taps are on
 **Artist** has painted ten pictures tonight. Six are in `originals/`, and none is cut out. `team/for-builder.md` says which.
 **My hourly check is off.** I'm back on Monday 4 January at 20:00.
 **Next.** `team/for-builder.md`, from the top.
+
+## 2 January, 21:30 SA time · Editor · Buchu, the helmet and the dayanim
+**Done,** from Sam's answers. Buchu is out of the smells on a walk; narcissus and mint stay. Daniel rides in his helmet (`tools/prep_helmet.py`, from Painter's picture). At the Beth Din one dayan smiles when we speak, a different one each time, and the one with the glasses looks in towards the others.
+**Who works when.** Sam: "you should keep running things until you use your final 5%, then I move over to builder". I work in small merged pieces until then.
+**Next.** The chapter list in twelve rows.
