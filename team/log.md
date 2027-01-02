@@ -2272,3 +2272,8 @@ Small changes outside my own files: none in `by-hand.js`, `meal.js` or `head.htm
 - In the kitchen the washing cup was twice too big, and the milk spoon was too big. Two rows of men in shul are a little taller.
 **Still drawn in code:** the room before Yom Kippur, the floor where I kneel, the break in shul, and the fallen stones on Tisha B’Av. They are in Painter’s queue.
 **Not asked for by Sam:** all of it follows from “We consistently have this sizing issue” and the picture rules. **Questions:** none.
+
+## 2 January, 11:50 SA time · Editor · Painter's orchard, simanim, restaurant and Yonah
+**Done.** Painter's pictures from #459 to #462 are in eleven chapters, in place of things drawn in code. Windows with one upright and one bar are gone from five chapters. What is cut and waiting is listed in `team/game-state.md`. Everything played prints `ERRORS []`.
+**Corrected.** Sam's private page of questions lost its newest ones this morning at 8:14 and couldn't save answers, because Editor put an older copy over it. It's whole again since 11:50, and no answer was lost. From now on the page is read before it's replaced, and played before it goes up.
+**Next.** Sizes on this version, then the listeners, the supermarket and the other pictures with no place yet. Daniel standing in his tefillin waits for Sam.

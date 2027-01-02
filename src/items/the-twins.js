@@ -74,7 +74,7 @@ function theTwins(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==
  await okay('The twins come home tomorrow, with two seats and a pram.','They don’t all fit in our car.','Look for a bigger one');if(gone())return;
  const sky=`<rect x="-2000" y="-2000" width="4800" height="2200" fill="#cfe3ea"/><path d="M-2000 196Q-200 130 200 150T800 120T2800 190V260H-2000Z" fill="#8fa884" ${INK7}/><rect x="-2000" y="230" width="4800" height="3000" fill="#b9b3ae"/>`,
   SPOT={small:[50,420],bak:[444,420],est:[50,610],van:[444,610]};
- const yard=()=>box7(800,920,sky+[...Array(9)].map((_,i)=>`<path d="M${i*100} 168L${i*100+50} 214L${i*100+100} 168Z" fill="${['#c95f43','#f0c04f','#4f8f96'][i%3]}" ${INK7s}/>`).join('')+'<path d="M-20 166H920" stroke="#3a2417" stroke-width="5"/>'
+ const yard=()=>box7(800,920,sky+pic('bunting',-70,120,940,152)
    +Object.keys(SPOT).map(k=>{const[x,y]=SPOT[k];return thing7(k,CARS8[k].n,x,y-166,306,172,car8(k,x+(k==='small'?40:3),y,k==='small'?225:300))}).join('')+us(335,465,900,256),[10,150,780,760]);
  await next(yard);if(gone())return;
  const car=await tap7(K,'Which car will fit us all?','Two baby seats, a pram, and the two of us.',['est','van'],{small:sold('car')?'That’s the same as ours. The boot is too small for the pram.':'The boot is too small for the pram.',bak:'It has one row of seats. The twins’ seats go in the row behind us.'});if(gone())return;A.good(1);
