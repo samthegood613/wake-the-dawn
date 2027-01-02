@@ -2364,3 +2364,6 @@ Sam asked me in the chat this evening to lead from `team/for-builder.md`. Editor
 **Checked, nothing changed.** Sam: "Yes, let them save". On a tenth, one share goes into the envelope every month: a phone after one month, the coffee machine, guitar, bicycle or coat after two, a chair or braai after three, a few days away after four, the car after six. `play_payday.py m,390,780,tenth` is clean.
 **One small thing left:** `play_payday.py w,320,568,tenth` stops on one size: the piles of notes are 29 pixels tall on the smallest phone, and the test asks for 30. It isn't one of the usual five ways, so the round doesn't play it.
 **I'm stopping here.** The repaints, the cut-outs and the friends at Kiddush are free, and I haven't begun any of them.
+
+## 2 January, 21:47 SA time · Editor · Carrying on
+Sam asked me to keep going until my usage is spent. **I'm taking:** the friends at Kiddush, and cutting out Artist's first six pictures and putting them in the game. The repaints and the Rabbi stay with Builder. I paint nothing.
