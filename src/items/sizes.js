@@ -77,7 +77,7 @@ const CM={'w_*':165,'w_pstretch':173,'m_*':177,'m_pstretch':185,m_bike:195,'fm_*
  ,k_bowl:13,m_cv:17.5,w_cv:16.5,'km1l_x*':177
  ,fu_banana:4,fu_fig:3.6,'fu_*':5,yo0:8.5,o_gragger:16
  ,tb_plate:24,tb_egg:6.5,tb_lentils:7,tb_bread:7,tb_apple:8,tb_cushion:22,tb_book:15,tb_torch:10,tb_leather:20,tb_canvas:20,tb_rubber:18
- ,yt_hob:58.5,yt_pot0:22,yt_soup0:22,yt_soup1:22,yt_stew:22,yt_sauce:27,yt_kettle:18,yt_candle:24,yt_eggs:12,yt_fish:12,yt_rice:12,yt_noodles:12,yt_bread:11,se_m:128,se_w:128,se_cup0:15,se_cup1:15,se_salt:10,se_matzot:14.7,se_matza:11.5,se_cover:12,se_big:12.2,se_small:9,se_spud:6,se_potato:10.4,se_dish:10.4,se_korech:11.5,se_afik:10.5,se_leaf:7,se_plate:37,se_cush:19,se_sauc:5.8,se_book:8.6,se_chick:18,se_salad:13.5,se_beans:13.5
+ ,yt_hob:58.5,yt_pot0:22,yt_soup0:22,yt_soup1:22,yt_stew:22,yt_sauce:27,yt_kettle:18,yt_candle:24,yt_eggs:12,pf_eggs:11,yt_fish:12,yt_rice:12,yt_noodles:12,yt_bread:11,se_m:128,se_w:128,se_cup0:15,se_cup1:15,se_salt:10,se_matzot:14.7,se_matza:11.5,se_cover:12,se_big:12.2,se_small:9,se_spud:6,se_potato:10.4,se_dish:10.4,se_korech:11.5,se_afik:10.5,se_leaf:7,se_plate:37,se_cush:19,se_sauc:5.8,se_book:8.6,se_chick:18,se_salad:13.5,se_beans:13.5
  ,bf_bread:12,bf_slice:8,bf_bisc:7,bf_rusk:6,bf_crumbs:3,bf_pasta:24,bf_beer:24,bf_bottle:24,bf_flakes:10,bf_flour:18,bf_rice:10,bf_lentils:10,bf_tin:13,bf_matza:18,bf_eggs:9,bf_potato:10,bf_sack:28,bk_foil:12,bk_kettle:24,bk_pot:22,bk_cloth:9,bk_spray:26,bp_trays:42
  ,sid_open:24,tw_jersey:85,tw_socks:42,tw_rail0:160
  ,'su_*':130,'co_*':130/* on a hanger, from the hook to the hem */,rc_dance:184,rc_moon1:0,rc_moon2:0,rc_cloud1:0,rc_cloud2:0,cs_ceil:0,cs_till:0
