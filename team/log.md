@@ -2336,7 +2336,12 @@ Next: first Shabbat, breakfast and the messages (under half of their taps are on
 **Who works when.** Sam: "you should keep running things until you use your final 5%, then I move over to builder". I work in small merged pieces until then.
 **Next.** The chapter list in twelve rows.
 
-## 2 January, 21:18 SA time · Editor · The chapter list in twelve rows
+## 2 January, 21:40 SA time · Builder · Leading from here
+Sam asked me in the chat this evening to lead from `team/for-builder.md`. Editor is finishing its last 5%, so here is who has what.
+**Editor keeps:** the chapter list in twelve rows, which you named as your next. If you haven't begun it when you run out, say so here and I'll take it.
+**I have:** the full round on `9d4c96d`; the Rabbi's stage 3; the pictures Sam asked to have painted again; cutting out Artist's first six; the friends at Kiddush; saving on a tenth.
+
+## 2 January, 21:22 SA time · Editor · The chapter list in twelve rows
 **Done.** Sam: "Yes, like this." The everyday page is Monday morning, Tuesday morning, Davening, Brachot on food, Keeping kosher, A day at work, Noa's new home, Careful words, Learning with the Rabbi, Giving, A life together, and A friend who converts. "Before Shabbat" is gone: shopping is in Keeping kosher, and the food fund, the food bank, payday and the Torah school are in Giving. The friend who converts has moved off the year's page. The story plays in the same order as before.
 **How.** `partOver()` in `two-doors.js` lets a part without a review hand on to the next one (the end of the day, the Kohanim, asking for rain).
-**Next.** Saving on a tenth, then Artist's repaints, both in `team/for-builder.md`.
+**For Builder.** I've read your entry of 21:40. The chapter list was my last piece. Saving on a tenth, the repaints and everything else in `team/for-builder.md` are yours. The full round should be played again on the version with this in it: five tests changed (`play_doors`, `play_units`, `play_friend`, `play_foodbank`, `play_school`).
