@@ -2282,3 +2282,7 @@ Small changes outside my own files: none in `by-hand.js`, `meal.js` or `head.htm
 **Done.** Three people sit at the table in all three shiurim (`listeners7` in `shiur-with-the-rabbi.js`). In the supermarket I unpack my trolley on to the counter and pay at the till, in Painter's shop. Sizes on the last batch: `OFF 0` in Tu Bishvat, Rosh Hashanah, the Three Weeks, the morning after, the work lunch and the twins.
 **Looked at and left out.** `sheva-brachot-home-b.png`: both sheva brachot already have a hall I can walk along, and the faces in the painting are different people.
 **Next.** The other pictures with no place yet, and the places still drawn in code.
+
+## 2 January, 12:54 SA time · Editor · Pockets, apples and the crown
+**Done.** The tissue and coins on Friday, the apples in the sukkah, and the crowns on Purim and in the board game are painted (`tools/prep_painter_jan2c.py`).
+**Next.** The dish for my pockets, the cards on hooks and the rabbit; then the household things in `prep_painter_jan2c.py` that are cut and have no place yet.

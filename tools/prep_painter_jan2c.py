@@ -48,6 +48,11 @@ if __name__ == '__main__':
     a[..., :3] = cv2.inpaint(a[..., :3].copy(), m, 5, cv2.INPAINT_TELEA); save('pw_box', Image.fromarray(a))
     cut('props-year', 250, py_shofar=(180, 200), py_luchot=(540, 190), py_altar=(890, 190), py_shut=(1250, 190), py_open=(180, 520), py_grag=(540, 520), py_cand=(880, 520), py_olive=(1250, 510), py_tree=(180, 860), py_ship=(530, 860), py_fish=(880, 880), py_city=(1240, 860))
     cut('shiur-listeners', 420, **{f'ls_{k}': v for k, v in enumerate(((280, 250), (760, 250), (1260, 250), (280, 760), (740, 760), (1270, 760)))})
+    P = parts('shabbat-pockets.png', 1); z = [(xy, i) for xy, i in P if xy[0] > 1200 and 250 < xy[1] < 420]; x0, y0 = min(a[0] for a, _ in z), min(a[1] for a, _ in z)
+    i = Image.new('RGBA', (max(a[0] + i.width for a, i in z) - x0, max(a[1] + i.height for a, i in z) - y0))
+    for a, k in z: i.alpha_composite(k.convert('RGBA'), (a[0] - x0, a[1] - y0))
+    save('sp_coins', i, 130)
+    cut('shabbat-pockets', 200, sp_tissue=(160, 590), sp_crown=(1025, 590), sp_bowl=(357, 860))
     # cut, but with no place in the game yet: each comes back by taking its name out of this line
     import os
     for n in 'hw_bag hw_bask hw_bkt hw_blue hw_cash hw_cloth hw_coins hw_comb hw_env hw_knife hw_lamp hw_mug hw_note hw_pan hw_shoe hw_spoon hw_tin hw_white hw_wick ls_1 ls_3 pf_cheese pf_dnut pf_dough pf_eggs pf_flour pf_nap pf_sweet pw_gift pw_glass pw_kettle pw_plates pw_ring pw_two py_altar py_grag py_luchot py_olive py_open py_shofar py_shut'.split(): M.pop(n, None); os.remove(f'art/{n}.webp')
