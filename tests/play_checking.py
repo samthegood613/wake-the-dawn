@@ -45,7 +45,7 @@ def run(b,who,W,H):
     if A1:
         tap('win');till('against the light');ok(not red(),'red for looking');sh('leaf1');no('rinse','nothing on this leaf');yes('dish','The next leaf');sh('insect');no('dish','There’s an insect');sh('insect_no');yes('rinse','I look again');sh('leaf_clean');tap('dish');tap('dish')
     else:yes('dish','is enough');sh('enough');go('Soaking and rinsing is enough')
-    till('pan is hot');sh('pan');no('dish','stays cold');tap('bowl');pg.wait_for_selector('#panel [data-v]');sh('omelette');go('omelette is cooked')
+    till('pan is hot');sh('pan');no('dish','stays cold');tap('bowl');pg.wait_for_selector('#shul .tp[data-g=ok]',state='attached');sh('omelette');ok('omelette is cooked' in cap(),cap());tap('ok')
     # Pretzel and me, in either order
     till('staying with me tonight');sh('pretzel');go('Supper is ready');till('Who eats first');sh('who_first')
     if A1:tap('food');pg.wait_for_selector('#panel [data-v]');sh('fed');go('Pretzel eats first')

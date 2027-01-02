@@ -43,7 +43,7 @@ def run(p,who,W,H):
             drag(a,to) if to else K.tap(a)
             if why and (why not in cap() or not pg.query_selector('#cap.no, .no#cap, #cap .no')):E.append(f'{k}: no reason for {a}: {cap()}')
         sh('did_'+k);v(str(i%2))
-    K.go();pg.wait_for_selector('#panel [data-v=ok]');sh('bye');v('ok');pg.wait_for_function("document.querySelector('#cap').innerText.includes('home')");sh('home')
+    K.tap('ok','last_sip');pg.wait_for_selector('#panel [data-v=ok]');sh('bye');v('ok');pg.wait_for_function("document.querySelector('#cap').innerText.includes('home')");sh('home')
     door_map(pg)
     if any(q in pg.text_content('#shul') for q in('tea with Ezra','a dvar Torah')):E.append('asked twice')
     pg.click(END);pg.wait_for_selector('#panel [data-g]')

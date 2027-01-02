@@ -2314,3 +2314,11 @@ Next: first Shabbat, breakfast and the messages (under half of their taps are on
 **Measured for the first time:** twenty chapters. `OFF 0` in breakfast, Elul, the food bank, the friend who converts, Havdalah, both shiurim, the paydays, the presents, Pieter's soup, the school, the second seder, Simchat Torah, the suit and the wedding. What is left is close to me and meant to be large (the tallit, tefillin and siddur on the bench, the cup at the mikveh, the eruv plate in my hands), or within a fifth (one man in shul), apart from the siddur by the window on Monday (0.75).
 **Cut and in the game now:** `hw_bkt`, `hw_cloth`, `pf_eggs`. `tools/clean_kettle.py` takes a fleck off `ct_ket`.
 **Next.** The other household things with no place yet, then whatever Sam answers.
+
+## 2 January, 20:45 SA time · Editor · Buttons that were really actions
+**Done.** I listed every button in the chapters that names something I do, and looked at each moment. Where the thing is in the picture, I tap it, and there is no button: the rusk and the glass by my bed before a fast (each with its bracha, and the brachot afterwards), the cool box, the saucepan under the tap, the food cupboard before Pesach, the omelette in its pan, my fork at the work lunch, my tea with Josh or Leah and with Ezra or Noa, the page of my diary, our fig tree, and Mrs Levin at the food bank. Before Purim's bentshing I open my bentsher and tap the place where Al Hanissim goes.
+**Also:** Josh and Leah's tea had talk between the bracha and the first sip. Now I drink straight after Shehakol. Buttons that named something nobody was shown doing (taking a pencil, putting the lamp out, sewing the collar, putting a bag down) say Go on, or are gone.
+**Ezra’s visit for tea:** the kitchen behind him is nearer, so that he and the mugs are the right size in it, and there is wall above it in place of wood.
+**For builders:** `okOn(words, small words, name, [x,y,w,h])` in `game.js` is `okay()` without a button: I tap the thing. In the tests it is the place `ok`.
+**Left as they are:** words I say, Listen, Amen, and going somewhere.
+**Next.** The household things with no place yet, and whatever Sam answers.

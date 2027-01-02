@@ -51,8 +51,14 @@ async function fastNight(o){const{gone,key,from,usual}=o,r={};let q;
 
  /* what I decided comes back (7:4) */
  if(r.stip){await fastNext(gone,r.al,()=>bedside(1));if(gone())return r;A.buzz();
-  await until(key,`My alarm wakes me at ${fa_hm(r.al)}, while it’s still dark. I’m thirsty and hungry. What may I have?`,'',[['both','Water and a rusk'],['water','Only water'],['none','Nothing at all']],'both',{water:'I made up my mind last night that I might eat, so the rusk is allowed too, until daybreak.',none:'It isn’t daybreak yet, and I decided last night that I may.'});if(gone())return r;
-  A.glug();await okay(`I drink my water and eat the rusk before ${fa_hm(from)}, and lie down again.`,'','Morning')}
+  /* the water and the rusk, by my bed. I take them in any order, each with its bracha, and say the brachot afterwards */
+  const on={gl:1,ru:1},glass=()=>tw_glass(610,760,130,on.gl),plate=()=>tw_shade(205,752,110)+tw_foot(on.ru?'ru0':'ru2',205,760,230),
+   bed9=(say,sub='')=>byHand({W:800,H:900,box:[60,330,680,500],bg:'#2b2f4a',say,sub,back:()=>bookRoom('bed',800,-560,1.25)+wood7(620,'#9a6a40')+(on.gl?'':glass())+(on.ru?'':plate()),
+    things:()=>[on.gl&&{k:'glass',x:530,y:590,w:160,h:180,name:'The glass of water',art:glass(),tap:ui=>ui.done('gl')},on.ru&&{k:'rusk',x:85,y:590,w:240,h:180,name:'The rusk',art:plate(),tap:ui=>ui.done('ru')}]});
+  for(let n=0;on.gl||on.ru;n++){q=await bed9(n?'':`My alarm wakes me at ${fa_hm(r.al)}, while it’s still dark.`,n?'':'I decided last night that I may eat now.');if(gone())return r;
+   cap('');await sayIt(q==='gl'?'shehakol':'mezonot');if(gone())return r;on[q]=0;q==='gl'?A.glug():A.noise(900,.13,.16,0,.8)}
+  cap('');await sayIt('hamichyah');if(gone())return r;await sayIt('nefashot');if(gone())return r;
+  bedside(0);await okay(`I’ve had my water and my rusk before ${fa_hm(from)}, and I lie down again.`,'','Morning')}
  else{await fastNext(gone,usual,()=>fastRoom('bed','',me(),440,430,500,720,760-tallAt('bed',S.who+'_stand',330,760)-16));if(gone())return r;
   await okay(`It’s ${fa_hm(usual)}. The fast began at ${fa_hm(from)}, while I was asleep, so I don’t eat or drink now.`,'To eat before it, I had to decide last night. Without that, if I woke thirsty in the dark, I could still drink.','Get up')}
  return r}

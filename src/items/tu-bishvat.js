@@ -197,7 +197,7 @@ function tuBishvat(){const ink=ink8,blob=blob8,leaf=leaf8,my=++run,gone=()=>my!=
    go=v=>{v.preventDefault();if(dn)return;dn=1;e.querySelector('circle').style.display='none';if(v.pointerId)e.setPointerCapture(v.pointerId);A.pour();put('cn6',can(hx+155,hy-170,-28)+drops());tm=setInterval(()=>{if(m!==run||!e.isConnected)return clearInterval(tm);const w0=wet;wet=Math.min(1,wet+.022);soak();if(w0<1&&wet>=1){cap('The soil is dark all round.','I let go.');shulFit()}},40)};
   e.onpointerdown=go;e.onpointerup=e.onpointercancel=stop;e.onkeydown=v=>{if((v.key==='Enter'||v.key===' ')&&!v.repeat)go(v)};e.onkeyup=stop}));if(gone())return;
  wet=1;garden6();
- await okay('Rabbi: “Planting fruit trees is part of settling the Land of Israel.”','“This one is in Cape Town. When the children look at it, I hope they think of the Land.”','Look at our tree');if(gone())return;
+ await okOn('Rabbi: “Planting fruit trees is part of settling the Land of Israel.”','“This one is in Cape Town. When the children look at it, I hope they think of the Land.”','Our fig tree',[319,595,288,330]);if(gone())return;
  /* ---- what I chose, seen again ---- */
  const crooked=Math.abs(lean)>2;
  if(crooked){garden6(`<ellipse cx="262" cy="962" rx="130" ry="10" fill="#3a2417" opacity=".25"/><path d="M140 952L384 944" stroke="#3a2417" stroke-width="19" stroke-linecap="round"/><path d="M140 952L384 944" stroke="#c79a5f" stroke-width="12" stroke-linecap="round"/>`+TP('stick',130,900,262,90,'A stick'));

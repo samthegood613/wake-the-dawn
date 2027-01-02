@@ -110,7 +110,7 @@ async function luOpen(gone,drink){let n=1;const glass=drink?luGlass(694,828,'#5a
   places:()=>({side:[130,790,160,120,'Beside my plate']}),
   drop:(k,to,ui)=>{n++;A.cloth();if(n===2)ui.say('It’s wrapped again inside, with a second seal.');else{A.good(4);ui.say('Leila: “I’ve never seen a lunch wrapped up like that! What’s the seal for?”','I show it to her.')}return true}});if(gone())return;
  luRoom();put('lu_off',luWrap(2));put('lu_meal',luMeal(3));if(drink)put('lu_drink',glass);
- await okay('“It shows everyone, and me, that the food is kosher, and that nobody has opened it on the way.” Leila: “That makes sense. Enjoy it!”','This is marit ayin, how something looks.','Pick up my fork')}
+ await okOn('“It shows everyone, and me, that the food is kosher, and that nobody has opened it on the way.” Leila: “That makes sense. Enjoy it!”','This is marit ayin, how something looks.','My fork',[562,756,140,150])}
 /* with no meal in front of me, my glass stands in the middle of my place. It is put down full; I drink it after its bracha */
 const luGlassX=()=>F().lunchHow==='drink'?520:694;
 /* what is in front of me, each thing to tap: the potatoes, the chicken, the vegetables and the glass */

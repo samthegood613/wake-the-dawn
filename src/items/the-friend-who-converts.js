@@ -104,7 +104,7 @@ function friend9(only){const my=++run,gone=()=>my!==run,W=S.who==='w',N=NM9(),n=
    while(left.length){lay(left);q=await pickOne(...(said||[left.length===8?(o.hands===1?'Eight cards on the table. Which one first?':'Eight more cards.'):'Which card next?','']),left.length<5?[['stop','Stop here']]:[]);if(gone())return;
     if(q==='stop')break;const i=+String(q).slice(1);if(!left[i])continue;said=await card(left[i],left.length===1||vh<620&&left.length<6);if(gone())return;left.splice(i,1)}
    for(;;){KB(bk9(0),talkBox);q=await pickOne(`${n}: “More cards?”`,'',[['more','Eight more',1],['sub','Another subject'],...(tea9?[]:[['tea','Put the kettle on']]),['stop',last]]);if(gone())return;
-    if(q==='tea'){A.pour();tea9=1;const k=await kept(async()=>Math.random()*KETTLE.length|0);if(gone())return;S.t+=10;KB(bk9(0),[150,440,730,620]);$('#clk').textContent=clock();await okay(`${n} pours the tea.`,'','Sit down with it');if(gone())return;cap('');await sayIt('shehakol');if(gone())return;await okay(`${n}: ${KETTLE[k][M()&&KETTLE[k][1]?1:0]}`,'','Drink my tea');if(gone())return;continue}
+    if(q==='tea'){A.pour();tea9=1;const k=await kept(async()=>Math.random()*KETTLE.length|0);if(gone())return;S.t+=10;KB(bk9(0),[150,440,730,620]);$('#clk').textContent=clock();await okOn(`${n} pours the tea.`,'','My cup of tea',[545,870,128,145]);if(gone())return;cap('');await sayIt('shehakol');if(gone())return;A.glug();await okay(`${n}: ${KETTLE[k][M()&&KETTLE[k][1]?1:0]}`);if(gone())return;continue}
     break}
    S.t+=25;
    if(q==='stop')return;
@@ -209,8 +209,7 @@ function friend9(only){const my=++run,gone=()=>my!==run,W=S.who==='w',N=NM9(),n=
   await next(street);if(gone())return;
   await okay(`Sunday morning. ${n} and I are walking home with bagels.`,'','Walk on');if(gone())return;
   await okay(`${n}: “We read the book of Ruth last week. I’ve read it again since.”`,'','“I like it too.”');if(gone())return;
-  await okay(`${n}: “There’s something I’d like to tell you. I’m converting to Judaism.”`,'','Put down the bag');if(gone())return;
-  await until(K,'What do I say?','',shuffle([['ty','“Thank you for telling me.”'],['why','“Why?”'],['who',`“Does ${pal} know?”`],['long','“How long will it take?”']].slice(0,vh<620?3:4)),'ty',{why:`I don’t ask why. If ${n} wants to tell me, ${N.he} will.`,who:`Who knows is for ${n} to decide. I don’t ask about it, and I don’t tell anybody.`,long:`It isn’t for me to ask. ${n} tells me what ${N.he} wants to.`});if(gone())return;
+  await until(K,`${n}: “There’s something I’d like to tell you. I’m converting to Judaism.”`,'What do I say?',shuffle([['ty','“Thank you for telling me.”'],['why','“Why?”'],['who',`“Does ${pal} know?”`],['long','“How long will it take?”']].slice(0,vh<620?3:4)),'ty',{why:`I don’t ask why. If ${n} wants to tell me, ${N.he} will.`,who:`Who knows is for ${n} to decide. I don’t ask about it, and I don’t tell anybody.`,long:`It isn’t for me to ask. ${n} tells me what ${N.he} wants to.`});if(gone())return;
   await okay(`${n}: “I’m telling people myself, one at a time.”`,'','“They’ll hear it from you.”');if(gone())return;
   await okay(`${n}: “On Friday I’m having six people for Shabbat. My first time! And later I’ll be talking to the Beth Din.”`,'','“What can I do?”');if(gone())return;
   await okay(`${n}: “I’ve written some questions on cards. Would you practise with me? And would you come along?”`,'','“I’d like to. Both.”');if(gone())return;
@@ -237,7 +236,7 @@ function friend9(only){const my=++run,gone=()=>my!==run,W=S.who==='w',N=NM9(),n=
   S.t=1020;const DD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday'],diary=on=>box7(800,920,`<rect x="-2000" y="-2000" width="4800" height="5000" fill="#c49a68"/>${[120,330,560,800].map(y=>`<path d="M-2000 ${y}H2800" stroke="#9c7443" stroke-width="3" opacity=".5"/>`).join('')}<path d="M52 196H748V738H52Z" fill="#8a4f6d" ${INK7}/><path d="M66 184H734V720H66Z" fill="#fffdf6" ${INK7}/>${[0,1,2].map(i=>`<ellipse cx="${200+i*200}" cy="184" rx="11" ry="20" fill="none" stroke="#55505a" stroke-width="7"/>`).join('')}`+DD.map((d,i)=>{const x=80+i%3*214,y=222+(i/3|0)*244,inn=`<path d="M${x} ${y}h206v232h-206z" fill="${on&&i===2?'#f2dfe9':'#fff'}" ${INK7s}/><text x="${x+103}" y="${y+46}" text-anchor="middle" font-size="31" font-weight="700" fill="#2a1c22">${d}</text>${on&&i===2?`<text x="${x+103}" y="${y+136}" text-anchor="middle" font-size="50" font-weight="700" fill="#8a4f6d">${n}</text><text x="${x+103}" y="${y+186}" text-anchor="middle" font-size="34" fill="#8a4f6d">9:00</text>`:''}`;return on?inn:thing7('d'+i,d,x,y,206,232,inn)}).join(''),[46,150,708,600]);
   await next(()=>diary());if(gone())return;
   await tap7(K,W?`${n} phones. “They’ve given me a date for the mikveh. Tuesday at nine.”`:`${n} phones. “They’ve given me dates for the bris and the mikveh. The first is Tuesday at nine.”`,'I write it in my diary.',['d2'],{x:`${n} said Tuesday.`});if(gone())return;A.page();diary(1);
-  await okay('It’s in my diary.','','Turn the pages');if(gone())return;
+  await okOn('It’s in my diary.','','My diary',[66,184,668,536]);if(gone())return;
   await okay(`${W?'The mikveh has happened':'The bris and the mikveh have happened'}. ${n}’s Hebrew name is ${N.full}.`,'','Mazal tov!');if(gone())return;
   /* ---- 6. Shabbat, and a Kiddush ---- */
   await kid9();if(gone())return;

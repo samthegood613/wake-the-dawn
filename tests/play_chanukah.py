@@ -81,7 +81,7 @@ def run(b,who,W,H,N,E):
         else:
             go('wake early')
             for i in range(12):go('Earlier')
-            go('Set the alarm');says('04:00');go('Put them');go('Sleep');says('My alarm wakes me');go('Water and a rusk');go('Morning')
+            go('Set the alarm');says('04:00');go('Put them');go('Sleep');says('My alarm wakes me');sh('tevet_early');tap('rusk');T.say('Mezonot');tap('glass');T.say('Shehakol');T.say();T.say();go('Morning')
         says('still open');sh('siege0');tap('a');says('with his army');tap('c');says('all round');tap('b');says('Every road is shut');sh('siege');go('Start')
         says('other sad things');sh('table0')
         for k,t in(('gr','Greek'),('ez','Ezra'),('can','Kaddish')):tap(k);says(t)

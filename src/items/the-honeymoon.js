@@ -62,7 +62,7 @@ function honeymoon(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==
   if(q==='note'){A.page();await list();if(gone())return;c='What goes in the cool box?';s='';continue}
   if(PACK7[q].no){oops();c=PACK7[q].no;s='';continue}
   inBox.push(q);A.cloth();A.good(have().size);c=PACK7[q].t;s=q==='wine'||q==='juice'?'Wine and grape juice need a hechsher.':q==='meat'?'The seal shows that nobody has opened it since the butcher.':''}
- kitchen();await okay('That’s everything on Leah’s list.','','Close the box');if(gone())return;
+ kitchen();await okOn('That’s everything on Leah’s list.','','The cool box',[243,745,309,320]);if(gone())return;
 
  /* ================= 2. the road ================= */
  const street=boxed=>box7(1190,898,street7()+whoAt('street','m_stand',W?256:166,842)+whoAt('street','w_stand',W?166:256,842)+`<g class="tp" data-g="car" tabindex="0" role="button" aria-label="The car">${pic('car2_s',330,666,380,199)}</g>`
@@ -159,7 +159,7 @@ function honeymoon(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==
    +(st>1?'':cool7(190,1215))+(st?'':thing7('pot','Our big pot',390,1030,250,185,prop7('k_pot',515,1205,176)))+(st<2?thing7('meat','The chicken',655,1060,220,155,`<ellipse cx="765" cy="1203" rx="76" ry="9" fill="#3a2010" opacity=".28"/><g transform="translate(765 1206)">${DRAW7.meat()}</g>`):''),st>1?[0,300,900,760]:[0,480,900,760]);
  S.t=1080;await next(()=>cook(0));if(gone())return;
  await tap7(K,'Supper is chicken, in our own pot.','',['pot'],{meat:'First the pot goes on the hob.'});if(gone())return;A.tone(420,.2,.08);cook(1);
- await pickOne('Our pot is on the hob.','Now the chicken.',[]);if(gone())return;A.cloth();cook(2);await okay('The chicken is cooking.','','Lay the table');if(gone())return;
+ await pickOne('Our pot is on the hob.','Now the chicken.',[]);if(gone())return;A.cloth();cook(2);await okay('The chicken is cooking.');if(gone())return;
  S.t=1140;await next(()=>{});if(gone())return;
  const r=await meal({at:'home',bread:'loaf',food:['chick'],teach:0,men:W?1:0,k:K,talk:[[`${pal}: “What do we still need for Shabbat?”`,'The wine, the two challot and the candles are in the cool box.','“We have it all”']]});if(gone()||!r||r.left)return;
  yearEnd('A few days by the sea',[`I packed ${NEED.length} of ${NEED.length} things from Leah’s list.`,'I said Tefillat HaDerech once, in the parked car.','In the cottage I made 6 of 6 things ready. The china stayed in the cupboard.'],'Go to the sea again',()=>openYear(S.who,'honey'));
@@ -168,5 +168,5 @@ function honeymoon(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==
    ${t?`<ellipse class="st7" cx="400" cy="486" rx="${70+t*20}" ry="${16+t*4}" fill="none" stroke="#fff" stroke-width="6" opacity=".8"/>${tag7(400,660,String(t),80)}`:''}`,[60,100,680,740]);
   D(130,0,1);await pickOne('Our big pot is boiling, with soap in the water.','The saucepan goes right under.',[]);if(gone())return;
   for(const n of [1,2,3]){D(360,n);A.tone(300+n*60,.2,.08);A.water();cap('Right under, for about three seconds.');shulFit();await wait(rewinding()?0:900);if(gone())return}
-  box7(900,1230,room7+`<path d="M446 516Q442 560 440 592H470Q468 560 462 516Z" fill="#cdeaf3" opacity=".9"/>${pic('ct_pan',392,546,120,120*META.ct_pan[1]/META.ct_pan[0])}<path d="M448 516Q446 540 444 566H468Q466 540 461 516Z" fill="#dff3f8"/><path d="M420 590q-10 14 -8 26M478 590q12 12 10 26" fill="none" stroke="#dff3f8" stroke-width="6" stroke-linecap="round"/>`,[210,300,490,420]);A.water();await okay('Then I rinse it in cold water.','The soap spoils the old taste, so it can’t go back into the metal. Peninei Halacha, Kashrut 33:5 and 33:6','Put it away')}})()}
+  box7(900,1230,room7+`<path d="M446 516Q442 560 440 592H470Q468 560 462 516Z" fill="#cdeaf3" opacity=".9"/>${pic('ct_pan',392,546,120,120*META.ct_pan[1]/META.ct_pan[0])}<path d="M448 516Q446 540 444 566H468Q466 540 461 516Z" fill="#dff3f8"/><path d="M420 590q-10 14 -8 26M478 590q12 12 10 26" fill="none" stroke="#dff3f8" stroke-width="6" stroke-linecap="round"/>`,[210,300,490,420]);A.water();await okOn('Then I rinse it in cold water.','The soap spoils the old taste, so it can’t go back into the metal. Peninei Halacha, Kashrut 33:5 and 33:6','The saucepan',[380,530,144,110])}})()}
 document.head.insertAdjacentHTML('beforeend','<style>.ls7{margin:0 0 8px;padding-left:22px;font-size:16.5px;line-height:1.45}.cst7{transform-origin:490px 260px;animation:cst7 3.2s linear}.cst7.slow{animation:cst7 3.2s ease-out forwards}@keyframes cst7{from{transform:scale(1)}to{transform:scale(1.22)}}@media(max-height:620px){.ls7{font-size:14.5px;line-height:1.25;margin-bottom:5px}}</style>');

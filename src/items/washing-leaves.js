@@ -80,7 +80,7 @@ function checkSupper(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who
  /* soaked and rinsed is enough. Looking as well is mine to choose: neither is a mistake. Only the basin and the vinegar are over */
  L=4;leaves();
  q=await tap7(K,'The leaves are soaked and rinsed.','I can put them in the bowl now, or first look at them at the window.',['dish','win'],{x:'They’ve been soaked and rinsed already. Into the bowl, or to the window.'});if(gone())return;look=q==='win'?1:0;
- if(!look){A.cloth();L=5;leaves();await okay('Soaking and rinsing is enough.','It loosens the insects, and the water carries them away. Peninei Halacha, Kashrut 23:8','Start the omelette');if(gone())return}
+ if(!look){A.cloth();L=5;leaves();await okay('Soaking and rinsing is enough.','It loosens the insects, and the water carries them away. Peninei Halacha, Kashrut 23:8');if(gone())return}
 
  /* ================= 3. each leaf against the light, if I choose to ================= */
  if(look){const BUG=[0,1,0];let i=0,off=0;
@@ -102,7 +102,7 @@ function checkSupper(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who
    +thing7('dish','The salad',500,690,260,190,prop7('ml_salad',630,872,250)));
  await next(hob);if(gone())return;
  await tap7(K,'The eggs are beaten, and the pan is hot.','',['bowl'],{dish:'The salad stays cold. The eggs go in the pan.'});if(gone())return;
- A.noise(3600,1.4,.06,0,.5);hot=1;hob();await okay('The omelette is cooked.','','Dish up');if(gone())return;
+ A.noise(3600,1.4,.06,0,.5);hot=1;hob();await okOn('The omelette is cooked.','','The pan',[290,420,330,170]);if(gone())return;
 
  /* ================= 5. Pretzel's supper, before mine or after it ================= */
  let fed=0;S.t+=6;

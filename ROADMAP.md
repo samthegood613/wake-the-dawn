@@ -139,3 +139,4 @@ Sam, 1 January 2027: he plays when the building, the text, the pictures and the 
 - Done, 2 January: painted envelopes, notes, baskets, tin, lamp and dish in place of drawn ones; the cup at the sheva brachot and the baby before Hagomel are handed over by me.
 - Done, 2 January: painted rooms and hills behind the pages that stood on flat colour (Gedaliah, the siyum, the soaking glasses, the bow on Yom Kippur, the siddur and Torah pages, the eruv boards; then thirteen more, such as the car yard, the Omer calendar and the two challot).
 - Done, 2 January: twenty more chapters measured, and the eruv plate, the tefillin bag and Daniel in the sukkah set right; painted kettle, towels, bucket, cloth and eggs.
+- Done, 2 January: buttons that were really actions. I tap the rusk and the water before a fast, the cool box, the pan, the cupboard, the fork, my tea and the place in the bentsher.

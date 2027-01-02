@@ -134,7 +134,7 @@ def play(b,who,W,H,E,box):
     else:
         go('wake early');go('Set the alarm');has('too late')
         for i in range(9):go('Earlier')
-        go('Set the alarm');has('04:45');go('Put them');go('Sleep');has('My alarm wakes me');go('Water and a rusk');go('Morning')
+        go('Set the alarm');has('04:45');go('Put them');go('Sleep');has('My alarm wakes me');sh('early');tap('glass');T=make(pg,E,sh);T.say('Shehakol');tap('rusk');T.say('Mezonot');T.say();T.say();go('Morning')
     at('tem');sh('ged0');tap('tem');has('Babylon');tap('vine');has('governor');tap('note');has('warned');sh('ged_note');tap('table');has('Mitzpah');sh('ged_table');go('Start')
     at('mug');sh('coffee');tap('cal');has('another day instead');drag('mug','me');has('any more');drag('mug','sink');has('go on fasting');sh('poured');go('Carry on')
     at('glass');sh('sunset');tap('glass');has('Not yet')

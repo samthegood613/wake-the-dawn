@@ -233,10 +233,12 @@ function shWash(){let tool='',cur='',rub=0,said=0;const D={g1:['gl0',66,560,'A g
 /* ---- I forgot Retzei. Peninei Halacha, Berakhot 4:8: once I've begun the fourth bracha, at the first two meals of Shabbat I start again from the beginning;
     at the third I carry on, and it's good to say it among the Harachamans. Never the first time through, and after that sometimes. dawn_forget: for the tests ---- */
 const shForget=async meal=>{const T=LS.get('forget','');if(T)return T===meal;if(!LS.get('shab_bent',0))return false;return(await kept(async()=>Math.random()<.3?'y':'n'))==='y'},
- shPage=(c,meal,gone)=>{const L=[['start','1  Hazan et hakol'],['land','2  Nodeh lecha'],['jer','3  Rachem, and Retzei'],['four','4  Hatov vehameitiv'],['hara','Harachaman']];
+ /* the page of the bentsher, each part to tap. at: where I have got to, or nothing. Purim uses it too */
+ bentPage=(at,jer)=>{const L=[['start','1  Hazan et hakol'],['land','2  Nodeh lecha'],['jer',jer],['four','4  Hatov vehameitiv'],['hara','Harachaman']];
   box7(600,700,SHCL(`<g ${INK7}><path d="M62 40Q300 20 538 40V650Q300 632 62 650Z" fill="#7a4a2c"/><path d="M80 52Q300 34 520 52V636Q300 618 80 636Z" fill="#fffaf0"/></g><text x="300" y="104" text-anchor="middle" font-size="31" font-weight="700" fill="#7a4a2c" font-family="Fraunces,serif">Birkat Hamazon</text>`
-   +L.map(([k,t],i)=>`<rect x="100" y="${128+i*96}" width="400" height="80" rx="10" fill="${k==='four'?'#f6d99a':'#f3ead6'}" stroke="#7a4a2c" stroke-width="3"/><text x="122" y="${177+i*96}" font-size="27" font-weight="600" fill="#3a2417" font-family="Inter,sans-serif">${t}</text>`+(k==='four'?'<path d="M478 456l-24 -15v30z" fill="#c8322b"/>':'')).join(''))
-   +L.map(([k,t],i)=>k==='four'?'':`<g class="tp" data-g="${k}" tabindex="0" role="button" aria-label="${t}"><rect x="100" y="${128+i*96}" width="400" height="80" fill="#0000"/></g>`).join(''),[50,20,500,640]);
+   +L.map(([k,t],i)=>`<rect x="100" y="${128+i*96}" width="400" height="80" rx="10" fill="${k===at?'#f6d99a':'#f3ead6'}" stroke="#7a4a2c" stroke-width="3"/><text x="122" y="${177+i*96}" font-size="27" font-weight="600" fill="#3a2417" font-family="Inter,sans-serif">${t}</text>`+(k===at?'<path d="M478 456l-24 -15v30z" fill="#c8322b"/>':'')).join(''))
+   +L.map(([k,t],i)=>k===at?'':`<g class="tp" data-g="${k}" tabindex="0" role="button" aria-label="${t}"><rect x="100" y="${128+i*96}" width="400" height="80" fill="#0000"/></g>`).join(''),[50,20,500,640])},
+ shPage=(c,meal,gone)=>{bentPage('four','3  Rachem, and Retzei');
   const R=meal==='third'?'hara':'start',NO={start:'This is the third meal. I don’t go back for it.',land:'The land is the second bracha. Retzei isn’t there.',jer:'That’s its place, but I’ve already begun the fourth bracha. I can’t only go back there.',hara:'That’s for the third meal. This is the second, and a meal of Shabbat can’t go without Retzei.'};
   return until('shab',c,'',[],R,NO)};
 const shSmall='“Once the fourth bracha is begun: at the first two meals I start again. At the third I carry on, and say Retzei with the Harachamans.”';

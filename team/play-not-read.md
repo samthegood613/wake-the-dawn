@@ -18,7 +18,7 @@ A robot played every chapter and counted what the player's hand did (`tests/coun
 | Tu Bishvat | 14 | 23 | 30 | 20% | 86% |
 | Hoshanot and Simchat Torah | 23 | 39 | 40 | 22% | 82% |
 | Sukkot | 37 | 70 | 37 | 25% | 74% |
-| The work lunch | 16 | 28 | 20 | 25% | 50% |
+| The work lunch | 16 | 28 | 20 | 25% | 51% |
 | Yom Kippur | 24 | 20 | 50 | 25% | 62% |
 | The wedding | 27 | 17 | 58 | 26% | 63% |
 | Tisha B’Av | 33 | 57 | 35 | 26% |  |

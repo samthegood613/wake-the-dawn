@@ -128,7 +128,7 @@ def run(b,who,W,H,bare=False):
     till('soil goes back');sh('straight');drag('soil',450,900);K.tap('soil');K.tap('soil')
     till('last thing is water');pg.wait_for_timeout(300);sh('can');X,Y=pt(730,915);pg.mouse.move(X,Y);pg.mouse.down();pg.wait_for_timeout(300);pg.mouse.up();pg.wait_for_timeout(200);ok('Only the top' in cap(),'little water: '+cap());sh('dry')
     pg.mouse.down();pg.wait_for_timeout(2600);sh('water');pg.mouse.up()
-    till('settling the Land');sh('rabbi');v('ok')
+    till('settling the Land');sh('rabbi');tap('ok')
     if who=='m':till('leans a little');sh('stick');K.tap('stick');till('stick to hold it up')
     else:till('quite straight');ok('found my plate' in cap(),'plate: '+cap())
     sh('after');v('ok')

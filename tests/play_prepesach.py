@@ -62,7 +62,7 @@ def run(b,who,W,H):
     if who=='m':has('haven’t cleaned','unfinished');sh('unfinished');v('leave')
     wipe('table')
     # 2. the cupboard
-    v('ok');pg.wait_for_selector('#shul .tp[data-g=f_bread]',state='attached');sh('cupboard')
+    tap('ok','cupboard_shut');pg.wait_for_selector('#shul .tp[data-g=f_bread]',state='attached');sh('cupboard')
     BX={'sell':(144,780),'fine':(404,780),'kit':(664,780)}
     drag('f_bread',*BX['fine']);has('is chametz','bread as fine')
     tap('f_rice');sh('cupboard_up');tap('sell');has('not chametz','rice sold')

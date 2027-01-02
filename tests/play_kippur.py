@@ -33,7 +33,7 @@ def run(b,who,W,H):
         if last:break
     pg.wait_for_selector('#shul .tp[data-g=door]',state='attached');sh('before');no('sid','make peace');no('phone','sorry for');sh('why');X.tap('door');X.tap('knock','knock')
     pg.wait_for_selector('[data-v=ok]');sh('noa');v('ok');sh('thinks');v('ask' if who=='m' else 'help');sh('told');v('ok');sh('glad');v('ok')
-    v('ok');pg.wait_for_selector('#shul .tp[data-g=curry]',state='attached');sh('meal');bar();ok('mitzvah' in cap(),cap());drag('curry',(450,1080));ok('thirsty' in cap(),cap());no('coffee','thirsty');drag('bread',(300,1080));X.tap('soup');bar();ok('water' in cap(),cap());X.tap('jug');X.tap('chick');sh('laid');bar();pg.wait_for_selector('#panel [data-v=go]');sh('invited')
+    pg.wait_for_selector('#shul .tp[data-g=curry]',state='attached');sh('meal');bar();ok('mitzvah' in cap(),cap());drag('curry',(450,1080));ok('thirsty' in cap(),cap());no('coffee','thirsty');drag('bread',(300,1080));X.tap('soup');bar();ok('water' in cap(),cap());X.tap('jug');X.tap('chick');sh('laid');bar();pg.wait_for_selector('#panel [data-v=go]');sh('invited')
     if who=='m':v('go');t=T.meal(dict(bread='loaf',food=['soup','chick'],men=3,motzi='Ezra',mayim='Ezra',talk=1),who,'before')
     else:v('home');t=T.meal(dict(bread='loaf',food=['soup','chick']),who,'before')
     ok('veYavo' not in t and 'Retzei' not in t,'a weekday bentshing has nothing added')
