@@ -136,8 +136,8 @@ def names(pg,who,W,ok,sh,tap,red,no,go,till,pages,cap,pan,T):
     def mid():
         till('go round the tables');sh('round',0)
         for k in('rb','gran','bro','norm','leah','bow','dadr','dadd','noa','f6')[:10 if W==390 else 4]:
-            see(k);till(':');sh('r_'+k,0);pg.click('#panel [data-v=ok]');pg.wait_for_timeout(300)
-        if W!=390:till('Who else');pg.click('#panel [data-v=seat]')
+            see(k);till(':');sh('r_'+k,0);(pg.click('#panel [data-v=ok]') if pg.query_selector('#panel [data-v=ok]') else None);pg.wait_for_timeout(300)
+        pg.wait_for_timeout(300);(pg.click('#panel [data-v=seat]') if pg.query_selector('#panel [data-v=seat]') else None)
     def ten():
         till('We need ten men');sh('ten',0);see('mumd');ok('It takes ten men' in cap() and red(),cap())
         for k in('groom','dadr','dadd','rb','norm','bro','chaz','ezra','bow','teal'):see(k)

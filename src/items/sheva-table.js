@@ -60,10 +60,12 @@ const shevaLook=x=>{shevaX=x;if(shulFit)shulFit()};
 function shevaHall(h={},x,z){if(x!=null)shevaX=x;easel(SVW,SVH,1370,shevaPic(h));shevaPan(z||[0,1040,820,(h.tap||[]).some(k=>k[0]==='f')?'f':0])}
 document.head.insertAdjacentHTML('beforeend','<style>body:has(#panel h2,#panel .lines,#panel .page,#panel .mlh,#panel .tow) .svl{display:none!important}.svl{position:absolute;z-index:2;width:48px;height:48px;border-radius:50%;background:#fff6e2e8;border:2px solid #3a2417;display:flex;align-items:center;justify-content:center;padding:0}.sv7 .he{font-size:22px;line-height:1.45;margin:2px 0}.sv7 p:not(.he){margin:2px 0}@media(max-height:620px){.page.sv7{padding:7px 12px!important}.sv7 .he{font-size:19px;line-height:1.3}.sv7 p:not(.he){font-size:14px;line-height:1.25}}</style>');
 
-/* I go from person to person, in any order, and go back to my seat when I like. say: {key:[what they say, what is under it, my button]} */
-async function shevaRound(gone,h,say,c='I get up between the courses, and go round the tables.',s='I tap somebody to talk to them. I drag to see who else is here.'){const done=[];h.tags={};
- while(done.length<Object.keys(say).length){h.tap=Object.keys(say).filter(k=>!done.includes(k));h.tags={};shevaHall(h);const q=await pickOne(c,s,[['seat','Back to my seat']]);if(gone())return;if(q==='seat')break;if(!say[q])continue;
-  done.push(q);h.tap=[];h.tags={[q]:shevaName(q,h)};shevaHall(h,SHP[q][0]);const[t,u,b]=say[q];await okay(`${shevaName(q,h)}: ${t}`,u||'',b||'Go on');if(gone())return;c='Who else?';s=''}
+/* I go from person to person, in any order, and go back to my seat when I like. say: {key:[what they say, what is under it, my button]}
+   Where I answer, the button has my words. Where I only listen, what they said stays up until I tap the next person */
+async function shevaRound(gone,h,say,c='I get up between the courses, and go round the tables.',s='I tap somebody to talk to them. I drag to see who else is here.'){const done=[];let said='';h.tags={};
+ while(said||done.length<Object.keys(say).length){h.tap=Object.keys(say).filter(k=>!done.includes(k));h.tags=said?{[said]:shevaName(said,h)}:{};shevaHall(h);const q=await pickOne(c,s,[['seat','Back to my seat']]);if(gone())return;if(q==='seat')break;if(!say[q])continue;
+  done.push(q);const[t,u]=say[q],b=say[q][2]||(vh<640&&(t+(u||'')).length>90?'Go on':'');/* long words leave no room to tap anybody on the smallest phone */c=`${shevaName(q,h)}: ${t}`;s=u||'';if(!b){said=q;shevaX=SHP[q][0];continue}
+  said='';h.tap=[];h.tags={[q]:shevaName(q,h)};shevaHall(h,SHP[q][0]);await okay(c,s,b);if(gone())return;c='Who else?';s=''}
  h.tap=[];h.tags={};shevaHall(h,1370)}
 
 /* I count ten men. People aren't counted by number, so each man gets a word of a pasuk that has ten (Kitzur Shulchan Aruch 15:3; Tehillim 28:9).

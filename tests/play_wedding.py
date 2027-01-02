@@ -173,8 +173,8 @@ def run(b,who,w,h):
     # round the tables: all of them as Daniel, two as Rachel, and then my seat
     G='rb noa ezra mumr dadr mumd dadd bro leah gran chaz bow teal f1 f6 f5'.split()
     for i,k in enumerate(G if not W else G[:1]+['f6']):
-        hand(k,'round' if not i else None);pg.wait_for_selector('#panel [data-v=ok]');ok(pg.locator('#panel [data-v=seat]').count()==0,k+' said nothing');sh('visit_'+k,120);pg.click('#panel [data-v=ok]');pg.wait_for_timeout(250)
-    if W:v('seat')
+        hand(k,'round' if not i else None);pg.wait_for_timeout(250);ok(': “' in cap(),k+' said nothing');sh('visit_'+k,120);(pg.click('#panel [data-v=ok]') if pg.query_selector('#panel [data-v=ok]') else None);pg.wait_for_timeout(300)
+    pg.wait_for_timeout(300);(pg.click('#panel [data-v=seat]') if pg.query_selector('#panel [data-v=seat]') else None)
     tp('chick');hand('leah');ok('ten men' in cap(),'a woman: '+cap());sh('count_no');hand('f6');ok('bar mitzvah' in cap(),'the boy: '+cap())
     men='groom norm rb dadd ezra dadr bro chaz moust old'.split() if W else 'f4 f5 teal bow ezra norm f1 old moust bro'.split()
     for i,k in enumerate(men):
