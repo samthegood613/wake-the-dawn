@@ -8,7 +8,7 @@ def run(p,who,W,H,day):
     t=f'n_{who}{W}_{day}';n=[0]
     def sh(k):
         n[0]+=1;pg.screenshot(path=f'{t}_{n[0]:02d}_{k}.png')
-        o=pg.evaluate("()=>{const r=[...document.querySelectorAll('#panel button')].map(e=>e.getBoundingClientRect().bottom),c=document.querySelector('#cap').getBoundingClientRect(),p=document.querySelector('#panel').getBoundingClientRect();return [Math.max(0,...r),c.bottom,p.top,innerHeight]}")
+        o=pg.evaluate("()=>{const sc=e=>{for(let q=e.parentElement;q;q=q.parentElement)if(/auto|scroll/.test(getComputedStyle(q).overflowY)&&q.scrollHeight>q.clientHeight+2)return 1;return 0},/* a list that scrolls may go on below */r=[...document.querySelectorAll('#panel button')].filter(e=>!sc(e)).map(e=>e.getBoundingClientRect().bottom),c=document.querySelector('#cap').getBoundingClientRect(),p=document.querySelector('#panel').getBoundingClientRect();return [Math.max(0,...r),c.bottom,p.top,innerHeight]}")
         if o[0]>o[3]-76:E.append(k+' low '+str(o))
     def v(k):
         # the nail is a thing in the picture, and it has the same name as a button to go on

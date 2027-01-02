@@ -81,7 +81,7 @@ const im=(n,x,y,w,h,c='',st='')=>`<img decoding="sync" class="${c}" src="${IMG[n
 const VIEW={bed:[-300,120,570,380],living:[-300,60,690,460],kit:[214,176,570,380]},FEET={bed:705,bath:700,living:738,kit:728},TALL={bed:330,bath:318,living:378,kit:400};
 let shown='';
 function build(){const k=room(),[x,w]=ROOMS[k],v=VIEW[k];shown=k;
- $('#rooms').innerHTML=`<div class="rm" style="left:${px(x)};width:${px(w)};height:${px(H)}">${v?im('view',...v)+im('view_n',...v,'nite'):''}${k==='living'?bbqFlat():''}${im(k,0,0,w,H)}${im(k+'_n',0,0,w,H,'nite')}${k==='living'||k==='kit'?`<i id="lamp2" style="left:${px(k==='kit'?808:599)};top:${px(k==='kit'?290:300)}"></i>`:''}</div>`;
+ $('#rooms').innerHTML=`<div class="rm" style="left:${px(x)};width:${px(w)};height:${px(H)}">${v?im('view',...v)+im('view_n',...v,'nite'):''}${k==='living'?bbqFlat():''}${im(k,0,0,w,H)}${im(k+'_n',0,0,w,H,'nite')}${['','_n'].map(n=>{const f='fl_'+k+n;return META[f]?im(f,0,H-1,w,w*META[f][1]/META[f][0],n?'nite':''):''}).join('')}${k==='living'||k==='kit'?`<i id="lamp2" style="left:${px(k==='kit'?808:599)};top:${px(k==='kit'?290:300)}"></i>`:''}</div>`;
  $('#backd').style.backgroundImage=`url('${IMG[k]}')`;objects();people();hots();glow();lastL=-1}
 /* things you can pick up sit on top of the painting */
 function objects(){const f=F(),k=room();let s='';
@@ -534,7 +534,7 @@ function pickWho(){const fig=(k,b)=>`<button data-w="${k}"><img src="${IMG[k+'_s
 function begin(){clearHint();mode='play';document.body.className='';$('#title').classList.remove('on');$('#shul').style.display='none';$('#stage').style.visibility='';$('#lamp').style.opacity=F().lamp?1:0;lastL=-1;build();place(true);setTimeout(warmShul,5000)}
 function start(who,day){clearHint();S=fresh(who,day);S.Ls=.04;busy=true;$('#lids').className='';begin();cap(`${NAME()}’s home in Cape Town. ${DAY()}, early in the morning.`);wait(700).then(()=>A.bird());
  wait(1500).then(()=>{panel('<button class="btn" data-x>Open my eyes</button>',0);$('#cap').style.display='block';on('[data-x]',async()=>{$('#cap').style.display='';shut();$('#lids').className='open';await wait(1500);got('eyes');busy=false;light(.06);save();S.day===1?go1(`Good morning. I’m ${NAME()}. Let’s start the day together.`):cap('Good morning. What comes first?','Tap Hint whenever you’d like some help.')})})}
-function resume(sv){S={...fresh(sv.who,sv.day),...sv};S.Ls=S.L;begin();$('#lids').className='open';S.day===1?go1('Welcome back.'):cap('Welcome back.','Tap Hint whenever you’d like some help.')}
+function resume(sv){S={...fresh(sv.who,sv.day),...sv};S.Ls=S.L;begin();$('#lids').className='open';S.day===1?go1('Welcome back.'):(cap('Welcome back.','Tap Hint whenever you’d like some help.'),setTimeout(()=>/^Welcome back/.test($('#cap').textContent)&&cap(''),5000))}
 $('#menu').onclick=()=>{A.on();LS.pr&&!(S&&S.f&&S.f.wan)?toChapters():title()};$('#mute').onclick=()=>{A.on();A.toggle()};$('#tostudio').onclick=studio;$('#tosettings').onclick=()=>{A.on();A.tick();settings()};if(location.hash==='#voices')$('#tostudio').style.display='';/* the recording page is for us, not for players */$('#tonotes').onclick=()=>{$('#title').classList.remove('on');document.body.className='';look(()=>title())};
 addEventListener('resize',()=>{clearTimeout(resize.t);resize.t=setTimeout(()=>{if(mode!=='studio'&&mode!=='shul')resize();vw=innerWidth;vh=innerHeight;if(mode==='shul')refit()},120)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&mode==='play'&&!busy)shut()});

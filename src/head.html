@@ -25,7 +25,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .ly{position:absolute;left:0;top:0;will-change:transform}
 .ly svg,.ob svg{display:block;overflow:visible}.ly svg svg{overflow:hidden}
 #world img,#vista img{position:absolute;display:block;max-width:none;user-select:none}
-#rooms,#objs,#inbed,#char{position:absolute;left:0;top:0}.rm{position:absolute;overflow:hidden;box-shadow:0 0 60px #000a}.off{visibility:hidden!important}
+#rooms,#objs,#inbed,#char{position:absolute;left:0;top:0}.rm{position:absolute;overflow-x:clip;overflow-y:visible;box-shadow:0 0 60px #000a}.off{visibility:hidden!important}
 #backd{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(26px) brightness(.32)}
 #fade{position:absolute;inset:0;background:#0b0e28;opacity:0;pointer-events:none;transition:opacity .28s}
 #bod{position:absolute;transform-origin:0 100%}
@@ -386,6 +386,10 @@ html.bgw .k5t{font-size:17px}@media (max-width:340px){.k5t,html.bgw .k5t{font-si
 @media (max-height:640px){body:has(.k5t) #cap{font-size:14.5px;padding:8px 13px}body:has(.k5t) #panel{padding:10px}body:has(.k5t) #panel .list{margin-top:0}body:has(.k5t) #panel .btn{min-height:44px}.k5t{gap:4px}.k5l{padding:3px 5px;gap:1px}.k5h{min-height:1.7em}.k5c{min-height:2.5em}.k5g{gap:4px}}
 /* the one review of a unit: what I did is a list that scrolls, so the two buttons under it are always in sight */
 .urev{overflow-y:auto;max-height:calc(100vh - var(--strip) - 64px - 230px);touch-action:pan-y;margin-bottom:10px}.urev p:last-child{margin-bottom:0!important}
+/* the smallest phones: the Next card waits until I've read the words, so that it doesn't cover my face */
+@media (max-height:600px){body:has(#cap:not(:empty)) #nxt{display:none}}
+/* the smallest phones: both of my answers stay in sight when there's something to look at, and so does the button under the new dishes */
+@media (max-height:600px){#panel:has(.th) .sb{display:none}#panel:has(.th) .app{top:0;padding-top:0;margin-top:0}#panel:has(.th) .phd{padding-top:8px;padding-bottom:4px}#panel:has(.rs .see) .ms1{min-height:72px}#panel:has(.rs .see) .see svg{width:64px;height:64px}#panel:has(.rs .see) .ms1 .bub{font-size:14px;line-height:1.3}#panel:has(.rs .see) .see small{font-size:13px;line-height:1.25}#panel .kl img{height:62px}#panel .kl button{padding:5px}#panel:has(.kl) #wt{margin:2px 0 6px;font-size:15px;line-height:1.3}}
 </style>
 </head>
 <body class="titl">
