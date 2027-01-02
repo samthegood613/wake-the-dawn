@@ -63,7 +63,7 @@ function shiur6(){const my=++run,gone=()=>my!==run;(async()=>{let q;const got=[0
  const G={W:900,H:1350,box:vh<640?[62,470,776,852]:[62,196,776,1126],X:104,Y:912,z:1.16,bg:'#6b3a1c'},
   bk=(i,x,y,w)=>{const[a,b]=META['bk6_'+i];return pic('bk6_'+i,x-w/2,y-w*b/a,w,w*b/a)},
   tag=(x,y,l,z)=>l.map((t,j)=>`<text x="${x}" y="${y+j*z*1.12}" text-anchor="middle" font-size="${z}" font-weight="700" font-family="Lexend,sans-serif" fill="#fff3d6" stroke="#3a1c0c" stroke-width="6" paint-order="stroke" stroke-linejoin="round">${t}</text>`).join(''),
-  back=()=>`<g transform="translate(0 1350) scale(1 -1)">${pic('rabbi6',0,-1346,900,1350)}</g>${pic('rabbi6',0,0,900,1350)}`+got.map((i,j)=>bk(i,122+j*124,898,114)).join('');
+  back=()=>tw_wide(`<g transform="translate(0 1350) scale(1 -1)">${pic('rabbi6',0,-1346,900,1350)}</g>${pic('rabbi6',0,0,900,1350)}`,900)+got.map((i,j)=>bk(i,122+j*124,898,114)).join('');
  box7(900,1350,back()+'<g id="tea6"></g>',vh<640?[62,210,776,1000]:G.box);
  /* a glass of tea stands at my place. I tap it and say Shehakol (Peninei Halacha, Berakhot 8:3). Sipped through the shiur, it has no bracha after it (10:10; Sam, 31 December) */
  const us=listeners7(vh<640?900:880);

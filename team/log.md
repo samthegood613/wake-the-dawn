@@ -2308,3 +2308,9 @@ Next: first Shabbat, breakfast and the messages (under half of their taps are on
 **Works.** All those chapters, `ERRORS []`. Sizes are `OFF 0` in the twins, the honeymoon, the Three Weeks, Tu Bishvat and Rosh Hashanah; the chagim have three crumbs in the search for chametz that are larger than life, as before.
 **Painter:** 27 x) to ab) are new: Noa's oven, the three times of day, the corridor at night, scenery behind the puppets, the front of a shirt.
 **Next.** The sizes at Chol Hamoed and in the sukkah, then the household things that are cut and have no place yet.
+
+## 2 January, 19:35 SA time · Editor · Kettles, towels and sizes
+**Done.** The kettle, the cloth and bucket for the windscreen, the towels for a spill on Shabbat and the raw eggs in the fridge are painted. The pond pictures have my street behind them, and the packing and the sorting before Pesach have my kitchen. The paving where the chametz burns runs on to the bottom of a tall phone (`tools/prep_floors.py`, `fl_bp_fire`), and the Rabbi's study has no bare edges at 320. The eruv plate on the fridge shelf is as big as the plates round it, my tefillin bag is its own size on the table, and so am I in the sukkah at the end of Chol Hamoed.
+**Measured for the first time:** twenty chapters. `OFF 0` in breakfast, Elul, the food bank, the friend who converts, Havdalah, both shiurim, the paydays, the presents, Pieter's soup, the school, the second seder, Simchat Torah, the suit and the wedding. What is left is close to me and meant to be large (the tallit, tefillin and siddur on the bench, the cup at the mikveh, the eruv plate in my hands), or within a fifth (one man in shul), apart from the siddur by the window on Monday (0.75).
+**Cut and in the game now:** `hw_bkt`, `hw_cloth`, `pf_eggs`. `tools/clean_kettle.py` takes a fleck off `ct_ket`.
+**Next.** The other household things with no place yet, then whatever Sam answers.

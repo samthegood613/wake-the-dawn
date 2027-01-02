@@ -181,19 +181,20 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
 
  /* ---- the fridge, with my table in front of it. The shelves are at y 450 and 674, the table runs from 850 ---- */
  const plate=(c,inner)=>S_(`M-62 6h124q-12 40 -62 40t-62 -40z`,c)+inner,
-  PF={egg:'yt_eggs',fish:'yt_fish',rice:'yt_rice',noodle:'yt_noodles',bread:'yt_bread'},
+  PF={egg:'yt_eggs',fish:'yt_fish',rice:'yt_rice',noodle:'yt_noodles',bread:'yt_bread',raw:'pf_eggs'},
   FA={spread:plate('#8a4a6a','<path d="M-50 6q24 -36 50 -20t50 20z" fill="#c9a66b" stroke="#3a2417" stroke-width="4"/><path d="M4 -14l48 -34" stroke="#8d96a5" stroke-width="9" stroke-linecap="round"/>'),
-   raw:`<g ${L}><ellipse cx="-34" cy="2" rx="20" ry="26" fill="#e8c9a0"/><ellipse cx="2" cy="0" rx="20" ry="26" fill="#f0d8b8"/><ellipse cx="38" cy="2" rx="20" ry="26" fill="#e8c9a0"/></g>`+S_('M-66 8h132l-8 38h-116z','#a9a49a'),
    carrot:`<g transform="translate(0 14)">${S_('M-60 16L44 -22q18 14 6 34z','#f08a3a')}<path d="M46 -12l24 -20M48 -6l28 -6" stroke="#4e8a4a" stroke-width="8" stroke-linecap="round"/></g>`},
   FOOD={egg:['The boiled eggs','Boiled egg',276,404],fish:['The cooked fish','Fish',424,404],spread:['The cooked spread','Spread',572,404],rice:['The plain rice','Rice',276,628,'Cooked or not, rice isn’t a food to eat with bread. It can’t be my eruv.'],noodle:['The noodles','Noodles',424,628,'Noodles aren’t a food to eat with bread. They can’t be my eruv.'],raw:['The raw eggs','Raw eggs',572,628,'They’re raw. The food for the eruv has to be cooked.'],
    bread:['The bread','Bread',215,940],carrot:['A raw carrot','Raw carrot',640,940,'It’s raw. The food for the eruv has to be cooked.']},
   FW=848,FBOX=[114,290,620,890],
   fridgeB=()=>`<rect x="-3000" y="-3000" width="7000" height="5000" fill="#ecd9b4"/>${pic('fr_open',0,0,848,1264)}${['juice','milk','yog','cheese','salad','pot'].map(k=>{const[w,h,x,y]=META['fr_no_'+k];return pic('fr_no_'+k,x,y,w,h)}).join('')}<path d="M-3000 850h7000v70h-7000z" fill="#c99a63" ${L}/><path d="M-3000 870h7000v3000h-7000z" fill="#d9ae78"/><path d="M-3000 940h7000M-3000 1030h7000M-3000 1110h7000" stroke="#b98552" stroke-width="3" fill="none"/>`,
   food=(k,x,y,z=1,lab=1)=>`<g transform="translate(${x} ${y}) scale(${z})" data-cm="6.500" pointer-events="none"><ellipse cy="46" rx="60" ry="8" fill="#3a241733"/>${PF[k]?nearAt(6.5,PF[k],0,50):FA[k]}</g>${lab?tag(x,y+72,FOOD[k][1],20):''}`,
+  /* the eruv on its shelf, as big as the plates below it, with its note */
+  ERSH=()=>eruvP(424,407,.62)+`<g transform="translate(424 372) scale(.72)">${NOTE(0,0)}</g>`,
   two_=(x,y,z=1)=>`<g transform="translate(${x} ${y}) scale(${z})" pointer-events="none"><ellipse cy="62" rx="150" ry="20" fill="#3a241733"/><ellipse cy="44" rx="156" ry="34" fill="#fdf6e6" ${L}/><ellipse cy="40" rx="122" ry="23" fill="#fff" stroke="#c9b48a" stroke-width="2"/></g>`,
   /* the cooked food on its plate, with the bread on it too. big: how wide the plate is */
   dishOf=(l,x,y,z=1)=>{const m=l.find(k=>k!=='bread'),n=PF[m],w=230*z,at=(n,cx,b,w)=>{const h=w*META[n][1]/META[n][0];return pic(n,cx-w/2,b-h,w,h)};return(n?`<ellipse cx="${x}" cy="${y+66*z}" rx="${w*.5}" ry="${16*z}" fill="#3a241733"/>`+at(n,x,y+76*z,w):two_(x,y,z)+(m?food(m,x-58*z,y-10*z,.95*z,0):''))+(l.includes('bread')?at('yt_bread',x+72*z,y+(n?4:40)*z,120*z):'')},
-  eruvP=(x,y,z=1)=>dishOf([o.food,'bread'],x,y,z),
+  eruvP=(x,y,z=1)=>`<g${z>.7?' data-near="1"':''}>${dishOf([o.food,'bread'],x,y,z)}</g>`,
   NOTE=(x,y,r=-4)=>`<g transform="translate(${x} ${y}) rotate(${r})" pointer-events="none"><rect x="-62" y="-32" width="124" height="60" fill="#fff6c8" ${L}/>${words(0,-6,'Eruv.',24)}${words(0,20,'Leave!',24)}</g>`;
  /* ---- the eruv tavshilin: 08-01, 08-02, 08-03 ---- */
  const eruv=async()=>{const got=[];
@@ -210,14 +211,14 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
   /* 08-03: the declaration may be said in translation */
   up(840);await okay('“With this eruv it shall be permitted to us to bake, cook, light a flame, and do everything necessary on Yom Tov for the sake of Shabbat.”','I may say it in English, or in the Aramaic in the siddur.','I’ve said it');if(gone())return;
   /* 08-02: at least an olive's bulk of the cooked food has to be left when I cook */
-  {let at='hand';const P={hand:[424,1040],top:[424,392]},TRAY=`<g pointer-events="none"><path d="M560 1000h170v26h-170z" fill="#8a5c34" ${L}/>${pic('yt_bread',566,938,88,68)}<path d="M676 1000l6 -60h30l6 60z" fill="#8fc4dc" ${L}/></g>`+tag(645,1060,'Lunch',20),BOWL=`<g pointer-events="none"><circle cx="175" cy="960" r="26" fill="#d9443b" ${L}/><circle cx="222" cy="958" r="26" fill="#f5c542" ${L}/><path d="M130 964q70 110 140 0z" fill="#c9a66b" ${L}/></g>`+tag(200,1060,'Snacks',20);
+  {let at='hand';const P={hand:[424,1040],top:[424,407]},TRAY=`<g pointer-events="none"><path d="M560 1000h170v26h-170z" fill="#8a5c34" ${L}/>${pic('yt_bread',566,938,88,68)}<path d="M676 1000l6 -60h30l6 60z" fill="#8fc4dc" ${L}/></g>`+tag(645,1060,'Lunch',20),BOWL=`<g pointer-events="none"><circle cx="175" cy="960" r="26" fill="#d9443b" ${L}/><circle cx="222" cy="958" r="26" fill="#f5c542" ${L}/><path d="M130 964q70 110 140 0z" fill="#c9a66b" ${L}/></g>`+tag(200,1060,'Snacks',20);
    await byHand({W:FW,H:1264,box:FBOX,bg:'#d9ae78',say:'Where does it stay until Friday, so that nobody eats it by mistake?',back:()=>fridgeB()+food('rice',276,628,1,0)+food('noodle',424,628,1,0)+food('raw',572,628,1,0)+BOWL+TRAY,
-    things:()=>[{k:'eruv',x:P[at][0]-130,y:P[at][1]-60,w:260,h:130,name:'My eruv',dot:at==='hand'?1:0,still:at==='top',art:eruvP(...P[at],at==='top'?.9:.84),...(at==='top'?{tap:()=>{}}:{})},...(at==='top'?[{k:'note',x:350,y:1000,w:150,h:90,name:'A note: Eruv. Leave!',art:NOTE(424,1045)}]:[])],
+    things:()=>[{k:'eruv',x:P[at][0]-130,y:P[at][1]-60,w:260,h:130,name:'My eruv',dot:at==='hand'?1:0,still:at==='top',art:eruvP(...P[at],at==='top'?.62:.84),...(at==='top'?{tap:()=>{}}:{})},...(at==='top'?[{k:'note',x:350,y:1000,w:150,h:90,name:'A note: Eruv. Leave!',art:NOTE(424,1045)}]:[])],
     places:k=>k==='note'?{top:[290,290,270,170,'My eruv']}:{top:[215,290,420,165,'The top shelf']
      ,bowl:[115,920,170,150,'Beside the snacks'],tray:[550,930,190,140,'On the lunch tray']},
     drop:(k,to,ui)=>{if(k==='note'){at='noted';ui.done('ok');return true}if(to==='top'){at='top';A.door();ui.say('And a note.');return true}
      return oops(ui,to==='bowl'?'Someone could eat it there, me included. With less than an olive’s bulk left, I couldn’t cook for Shabbat.':'That’s for Yom Tov lunch. The eruv has to stay until my Shabbat food is cooked.')}});if(gone())return;
-   scene(FW,1264,fridgeB()+food('rice',276,628,1,0)+food('noodle',424,628,1,0)+food('raw',572,628,1,0)+eruvP(424,392,.9)+NOTE(424,345),FBOX);cap('My eruv is set.');A.good(3);await pause(1700)}
+   scene(FW,1264,fridgeB()+food('rice',276,628,1,0)+food('noodle',424,628,1,0)+food('raw',572,628,1,0)+ERSH(),FBOX);cap('My eruv is set.');A.good(3);await pause(1700)}
   o.eruv=1};
 
  /* ---- a flame to last: fire is taken from fire on Yom Tov (05-01) ---- */
@@ -379,7 +380,7 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
 
  /* ================= 6. Friday: cooking for Shabbat (08-01), or the Rabbi's eruv (08-04) ================= */
  await next(600);if(gone())return;
- if(o.eruv){await byHand({W:FW,H:1264,box:FBOX,bg:'#d9ae78',say:'Friday. Shabbat food needs cooking. Is my eruv still there?',back:()=>fridgeB()+food('rice',276,628,1,0)+food('raw',572,628,1,0),things:()=>[{k:'eruv',x:290,y:290,w:270,h:165,name:'My eruv, with its note',art:eruvP(424,392,.9)+NOTE(424,345),tap:ui=>{A.good(2);ui.say('It is. So today I may cook for Shabbat too.');ui.busy=1;ui.wait(2200).then(()=>ui.done())}}]});if(gone())return}
+ if(o.eruv){await byHand({W:FW,H:1264,box:FBOX,bg:'#d9ae78',say:'Friday. Shabbat food needs cooking. Is my eruv still there?',back:()=>fridgeB()+food('rice',276,628,1,0)+food('raw',572,628,1,0),things:()=>[{k:'eruv',x:290,y:290,w:270,h:165,name:'My eruv, with its note',art:ERSH(),tap:ui=>{A.good(2);ui.say('It is. So today I may cook for Shabbat too.');ui.busy=1;ui.wait(2200).then(()=>ui.done())}}]});if(gone())return}
  else{kitchen(TP('cook',385,440,140,180,'The stove')+`<g ${L} pointer-events="none"><rect x="612" y="424" width="38" height="58" rx="7" fill="#2b2f3a"/></g>`+TP('msg',590,410,86,90,'My phone')+TP('go',500,230,190,150,'The window. My Rabbi is walking home'));
   await until('yomtov','Friday. Shabbat food needs cooking, and I never set an eruv aside.','Out of the window I see my Rabbi, on his way home from shul.',[],'go',{cook:'Without an eruv I mustn’t cook on Yom Tov for Shabbat. I ask first.',msg:'It’s Yom Tov, and I don’t use my phone. He’s just outside, so I can ask him in person.'});if(gone())return;
   await next(720);if(gone())return;
