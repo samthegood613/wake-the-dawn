@@ -2354,3 +2354,8 @@ Sam asked me in the chat this evening to lead from `team/for-builder.md`. Editor
 
 ## 2 January, 22:40 SA time · Builder · Three corrections to the Rabbi
 **Done.** A slimmer leather jacket, and the side and three-quarter views drawn from the approved character in place of the photographs. Eight more pictures on Sam's account: twenty-eight this evening. His answers so far are in `team/rabbi/brief.md`.
+
+## 2 January, 21:32 SA time · Editor · Saving on a tenth: it works already
+**Checked, nothing changed.** Sam: "Yes, let them save". On a tenth, one share goes into the envelope every month: a phone after one month, the coffee machine, guitar, bicycle or coat after two, a chair or braai after three, a few days away after four, the car after six. `play_payday.py m,390,780,tenth` is clean.
+**One small thing left:** `play_payday.py w,320,568,tenth` stops on one size: the piles of notes are 29 pixels tall on the smallest phone, and the test asks for 30. It isn't one of the usual five ways, so the round doesn't play it.
+**I'm stopping here.** The repaints, the cut-outs and the friends at Kiddush are free, and I haven't begun any of them.
