@@ -92,7 +92,16 @@ async function shopTrip(gone,mine){
   if(IN.includes(i)&&!f.z[3]){if(ME.includes(KEY[i]))c=`I have ${SHOP[i].n} already.`;else{ME.push(KEY[i]);A.cloth();c=`The same again, for me.`}continue}
   const z=await hold(f);if(gone())return 0;
   if(z==='in'){if(NEED.includes(i)){IN.push(i);const n=short().length;c=n?`The ${SHOP[i].n} ${i===0||i===3?'are':'is'} in my trolley.`:'I have everything for Noa.';s=n?'':'I may buy something for myself too, or pay.'}else{if(!ME.includes(KEY[i]))ME.push(KEY[i]);c=`${MINE[KEY[i]][0]} for me.`}}else c='I put it back.'}
- at=3060;A.tone(988,.1,.08);A.tone(1319,.2,.07,.12);LS.set('bought_'+S.who,[...new Set([...(mine?[]:bought()),...ME])]);return 1}
+ /* the till: I unpack my trolley on to the counter, and pay */
+ {const L=[...IN.map(i=>SHOP[i].g),...ME.map(k=>MINE[k][1])],on=[],six=Math.min(L.length,6),
+   it=(n,x,y,H)=>{const[w,h]=META[n],W=Math.min(H*w/h,H*1.15);return pic(n,x-W/2,y-W*h/w,W,W*h/w)},
+   T=i=>[330+(i%6)*(270/Math.max(six-1,1))*(six>1?1:0),1290-(i%2)*10-Math.floor(i/6)*44],C=j=>[290+(j%5)*72,1046-Math.floor(j/5)*-34];
+  await byHand({W:900,H:1350,bg:'#8a4a26',box:vh<640?[60,680,790,830]:[60,520,790,990],say:'I put my shopping on the counter.',
+   back:()=>`${wood7(1340,'#b0743f')}${pic('sp_room',0,0,900,1350)}<g data-near="1" pointer-events="none"><ellipse cx="466" cy="1450" rx="200" ry="14" fill="#3a2010" opacity=".3"/>${on.map((i,j)=>`<ellipse cx="${C(j)[0]}" cy="${C(j)[1]}" rx="36" ry="7" fill="#3a2010" opacity=".25"/>`+it(L[i],...C(j),104)).join('')}</g>`,
+   things:()=>[{k:'cart',x:230,y:1130,w:470,h:350,name:on.length<L.length?'Out of the trolley, on to the counter':'My empty trolley',still:1,dot:on.length<L.length?1:0,art:`<g data-near="1" pointer-events="none">${L.map((n,i)=>on.includes(i)?'':it(n,...T(i),100)).join('')}${pic('trol',222,1136,494,347)}</g>`,tap:ui=>{const i=L.findIndex((n,i)=>!on.includes(i));if(i<0)return;on.push(i);A.tone(1180,.07,.06);ui.draw();if(on.length===L.length)ui.say('That’s everything. I pay at the till.')}},
+    {k:'till',x:590,y:780,w:300,h:230,name:'The till',still:1,dot:on.length<L.length?0:1,tap:ui=>{if(on.length<L.length)return ui.say('First everything comes out of my trolley.');ui.done(1)}}]});
+  if(gone())return 0}
+ A.tone(988,.1,.08);A.tone(1319,.2,.07,.12);LS.set('bought_'+S.who,[...new Set([...(mine?[]:bought()),...ME])]);return 1}
 async function atShop(gone){S.t+=20;if(!await shopTrip(gone)||gone())return;S.t+=35;
  /* I give Noa her bag */
  const bag9=x=>`<ellipse cx="${x}" cy="1352" rx="92" ry="10" fill="#3a2010" opacity=".3"/>${[0,1,2,3].map(i=>{const g=SHOP[i].g,[w,h]=META[g],H=[120,120,70,84][i];return pic(g,x-62+i*40-H*w/h/2,1246-H+[30,20,20,26][i],H*w/h,H)}).join('')}<path d="M${x-88} 1220H${x+88}L${x+74} 1350H${x-74}Z" fill="#c9a66b" ${INK7}/><path d="M${x-36} 1222q36 -56 72 0" fill="none" stroke="#3a2417" stroke-width="7"/>`,door=(g,t)=>{view('noadoor',450,(g?'':bag9(300))+`<g id="noa">${t?whoAt('noadoor','noa1',478,1250):noaPic(1)}</g>`+(g?bag9(250)+TP('give',150,1110,210,250,'Noa’s bag'):'')+(t?whoAt('noadoor','josh_f',668,1270)+whoAt('noadoor','leah_f',800,1284):''));t?lookAt(505,950,1260):lookAt(450,960,1000)};

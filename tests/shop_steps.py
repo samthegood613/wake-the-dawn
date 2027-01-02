@@ -41,4 +41,10 @@ def shopping(pg,E,sh,mine=(),noa=True,traps=True):
         if k=='bagel':walk('bagel');says('certificate first',True);walk('cert');says('for this year');sh('certificate');T.go();walk('bagel');says('for me')
         elif k in('dnut','apple','banana'):walk(k);says('for me' if k!='dnut' or 'bagel' in mine else 'certificate')
     sh('full');walk('pay')
+    # the till: everything out of the trolley, and then I pay
+    pg.wait_for_selector('#shul .tp[data-g=cart]');pg.wait_for_timeout(500);sh('till');T.tap('till');says('comes out of my trolley')
+    for _ in range(14):
+        if 'That’s everything' in pg.inner_text('#cap'):break
+        T.tap('cart');pg.wait_for_timeout(150)
+    says('That’s everything');sh('unpacked');T.tap('till')
     return T

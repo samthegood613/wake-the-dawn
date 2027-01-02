@@ -56,7 +56,7 @@ const CW_SRC='Peninei Halacha, Likutim II 1:11',CW_SRC3='Peninei Halacha, Likuti
    no:{ok:'Ezra isn’t in any danger. He has only learnt what Ari said about him.',lh:'I carried Ari’s words to the person they were about. That has a name of its own.',sr:'Ari did say it.'}}];
 function carefulAt(who,tale){run++;S=fresh(who,2);S.yr='careful';S.tale=tale;S.pose='up';S.t=1185;F().dressed=1;busy=false;tx=null;clearHint();$('#title').classList.remove('on');$('#lids').className='open';careful()}
 function careful(){const my=++run,gone=()=>my!==run;(async()=>{let q,cur='',taught=0,fresh7='';const slip=new Set();const d=fit6().d,M={},ALL=[...CW_HIS,...CW_MINE],P=k=>CW_PILE.find(p=>p.k===k),C=c=>ALL.find(x=>x.c===c),
- room=(x=0)=>easel(900,1350,450,`<g transform="translate(0 ${d+x})">${aboveHim()}${pic(TEACH.pic,0,0,900,1350)}</g>`),
+ room=(x=0)=>easel(900,1350,450,`<g transform="translate(0 ${d+x})">${aboveHim()}${pic(TEACH.pic,0,0,900,1350)}${x?'':listeners7(830)}</g>`),
  mark=(k,x='')=>{const p=k&&P(k);return `<i class="k5m${p?' a0':''}${x}"${p?` data-a="${k}" style="--d:${p.d};--l:${p.l}"`:''}>${p?CW_SIGN(p):''}</i>`},
  /* a card in words: the case, and where it lies */
  words=c=>{const x=C(c);return (x.read||x.q)+(M[c]?' '+P(M[c]).n+'.':'')},
@@ -75,7 +75,7 @@ function careful(){const my=++run,gone=()=>my!==run;(async()=>{let q,cur='',taug
    t.querySelectorAll('.k5c').forEach(b=>b.onclick=()=>{A.tick();t.querySelectorAll('.k5c.cur').forEach(e=>e.classList.remove('cur'));b.classList.add('cur');cur=b.dataset.c;cap(words(cur));fitT()})}},
  /* the words and the button change, and then the table takes the room that's left */
  show=(c,sub,btn,how='')=>{draw(how);const p=btn?okay(c,sub,btn):pickOne(c,sub,[]);fitT();setTimeout(()=>gone()||fitT(),340);return p};
- room();q=await pickOne(`${TEACH.n}: “Come and sit. Here’s a question. Something is true. May I say it?”`,'A few others are sitting round the table.',[['y','Yes, if it’s true'],['n','No']]);if(gone())return;
+ room();q=await pickOne(`${TEACH.n}: “Come and sit. Here’s a question. Something is true. May I say it?”`,'',[['y','Yes, if it’s true'],['n','No']]);if(gone())return;
  await okay(q==='y'?'“Not always. Most lashon hara is true.”':'“Not always. Sometimes I must say it.”','','Go on');if(gone())return;
  await okay('“The Torah says, ‘Do not go about carrying tales among your people.’ The Rambam divides this into three.”','Vayikra 19:16. '+CW_SRC,'Go on');if(gone())return;
  wood();await show('“I’ve put seven cases on the table. I’ll place the first four.”','','The first');if(gone())return;
