@@ -245,6 +245,11 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 - **Postures in shul**: `posePic(v)` (`game.js`) draws me from behind in each of the six, and `.sdr` is the open siddur that turns the page.
 - **Lost property's return** is `lostReturn()`; `u.ret` is 0 when it still has to happen.
 
+## The children's link (2 January)
+- `python3 tools/test_copy.py index.html <folder>` makes `index.html`, with AVIF paintings, and `older.html`, with rougher WebP ones. A phone that can't show AVIF is sent to `older.html` by a line in the page head. Both go on the `gh-pages` branch. It takes about six minutes.
+- The build names a painting's format by its first byte, so either kind may be packed.
+- `tools/small_copy.py` still makes one small file for sending by hand.
+
 ## Wood and floors (2 January)
 - `src/items/wood-grain.js`, called by `edges()` in `game.js` whenever a scene is put up. Every wide surface drawn in one plain brown gets the grain of Painter's wood and keeps its own colour. `data-ng="1"` on a shape leaves it plain: earth, sand, a wall. `tools/prep_grain.py` makes the grain.
 - Under our living room, kitchen, bedroom, bathroom and the big dining room the floor runs on towards me: `art/fl_<room>.webp`, from `tools/prep_floors.py`. Run it again when a room is repainted. A new room of ours is added there and to `FLOORS`.

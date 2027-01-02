@@ -2228,3 +2228,12 @@ Small changes outside my own files: none in `by-hand.js`, `meal.js` or `head.htm
 
 **For Painter:** Pieter and the nurse, at the end of the queue. Pieter is the last person who is drawn in code.
 **Not asked for by Sam:** all of it.
+
+## 2 January, 05:52 SA time · Editor · A lighter test version, and the round of the hall
+**Done:**
+- **The children's link is lighter:** 29 MB instead of 39, and about 20 MB over the line instead of 28. The paintings are AVIF there, at their full size. They used to be shrunk to 85%. In my test they also open faster than before. `tools/test_copy.py` makes it.
+- **An old phone** that can't read AVIF (an iPhone before iOS 16, Android before 2020) is sent to `older.html` by itself, with rougher paintings. I tested the switch by making a browser refuse the format. I have no old phone to try.
+- **The round of the hall**, at sheva brachot, on our first Shabbat and at the kiddush for the twins: what somebody tells me stays on screen until I tap the next person or go back to my seat. There is a button only where I answer, and on the smallest phone when the words are long.
+- **Daniel's dad and Uncle Norman** had a hole in the collar at the brit, and the hall showed through it. It's filled.
+**Looked at:** what is left of “Go on” in the twins, our first Shabbat, the first seder and the wedding. Nearly all of it is words I say (Amen, thank you, a bracha) or a moment when I only watch.
+**Not asked for by Sam:** all of it. **Questions:** none.

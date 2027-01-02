@@ -56,8 +56,8 @@ def run(b,who,W,H):
         tap(g)
     def mid():
         till('go round the tables');sh('round',0);l=('moust','rb','ezra','noa','mumd','norm','bow')[:7 if m else 2]
-        for k in l:see(k);till(':');sh('r_'+k,0);pg.click('#panel [data-v=ok]');pg.wait_for_timeout(300)
-        if not m:till('Who else');pg.click('#panel [data-v=seat]')
+        for k in l:see(k);till(':');sh('r_'+k,0);(pg.click('#panel [data-v=ok]') if pg.query_selector('#panel [data-v=ok]') else None);pg.wait_for_timeout(300)
+        pg.wait_for_timeout(300);(pg.click('#panel [data-v=seat]') if pg.query_selector('#panel [data-v=seat]') else None)
     T.meal(1,['soup','chick'],add=('Retzei',),motzi=1 if m else 0,zimun=1,mid=mid,shot='meal');go('Shabbat is our new face','sheva')
     for i,k in enumerate(('bow','dadd','ezra','chaz','norm','bro')):
         till('first one' if not i else 'before the wine' if i==5 else 'next one')
