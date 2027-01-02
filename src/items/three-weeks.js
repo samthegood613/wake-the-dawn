@@ -269,7 +269,7 @@ function threeWeeks(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who=
  function combS(){return`<g data-near="1" transform="rotate(38)">${pic('hw_comb',-88,-76,176,176*META.hw_comb[1]/META.hw_comb[0])}</g>`}
 
  /* ================= 9. The Shabbat before Av: Shehecheyanu may be said (8:8) ================= */
- {const shabT=st=>`<rect x="-900" y="-900" width="2600" height="2600" fill="#39406e"/>${tw_window(70,150,230,260)}<path d="M-900 520h2600v900h-2600z" fill="#fffaf0" ${L}/><path d="M-900 760q1300 60 2600 0" fill="none" stroke="#c9b78e" stroke-width="6"/>${tw_shade(190,596,110)}${tw_foot('sh_candles1',190,604,230)}${tw_place(190,1080)}${tw_place(590,1080)}<circle cx="190" cy="340" r="260" fill="url(#twl)"/>${TW_GLOW}`,
+ {const shabT=st=>`${bookRoom(1,800,-760,1.35)}<path d="M-900 520h2600v900h-2600z" fill="#fffaf0" ${L}/><path d="M-900 760q1300 60 2600 0" fill="none" stroke="#c9b78e" stroke-width="6"/>${tw_shade(190,596,110)}${tw_foot('sh_candles1',190,604,230)}${tw_place(190,1080)}${tw_place(590,1080)}<circle cx="190" cy="340" r="260" fill="url(#twl)"/>${TW_GLOW}`,
    eat=async st=>byHand({W:800,H:800,box:[40,140,720,880],bg:'#39406e',say:st?'':'Shabbat, and Av hasn’t begun. The guavas come out of the fridge.',back:()=>shabT(),
     things:()=>[thing('guavas',510,720,330,220,tw_shade(510,712,150)+tw_foot('tw_guavas',510,722,330),st?'I eat a piece of guava':'The guavas',ui=>ui.done(1))]});
   await next(1170,()=>easel(800,800,400,shabT()));if(gone())return;await eat(0);if(gone())return;

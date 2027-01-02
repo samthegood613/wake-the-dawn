@@ -57,7 +57,7 @@ async function shopTrip(gone,mine){
  /* one packet in my hand. I turn it round, and put it in the trolley or back */
  const hold=f=>{const d=SHOP[f.i],[w0,h0]=META[d.g],h=Math.min(430,430*h0/w0*(w0>h0?1.050:1)),w=h*w0/h0;let side=0,seen=0,gd=0;
   return byHand({W:700,H:980,box:[20,30,660,900],bg:'#f0e3c8',say:f.z[0],sub:'I can turn it round.',
-   back:()=>`<path d="M-1500 150H2200V186H-1500Z" fill="#c99a68" ${INK7}/><path d="M-1500 186H2200v10H-1500z" fill="#00000030"/>${[40,150,560,670].map((x,i)=>i<4?`<g opacity=".8">${pack9(d,orders[f.i][(f.j+1+i%2)%3],x,150,d.g==='p_chee'?84:120,0)}</g>`:'').join('')}<path d="M-1500 640H2200V2600H-1500Z" fill="#d8b98a" ${INK7s}/><ellipse cx="478" cy="910" rx="140" ry="12" fill="#3a2010" opacity=".28"/>`,
+   back:()=>`${bookRoom('shop',700,-265)}<path d="M-1500 150H2200V186H-1500Z" fill="#c99a68" ${INK7}/><path d="M-1500 186H2200v10H-1500z" fill="#00000030"/>${[40,150,560,670].map((x,i)=>i<4?`<g opacity=".8">${pack9(d,orders[f.i][(f.j+1+i%2)%3],x,150,d.g==='p_chee'?84:120,0)}</g>`:'').join('')}<path d="M-1500 640H2200V2600H-1500Z" fill="#d8b98a" ${INK7s}/><ellipse cx="478" cy="910" rx="140" ry="12" fill="#3a2010" opacity=".28"/>`,
    places:()=>({p_trol:[300,690,360,250,'My trolley'],p_shelf:[240,20,230,140,'Its place on the shelf']}),
    drop:(k,p,ui)=>{if(p==='p_shelf'){A.click();ui.done('back');return true}
     if(!seen){ui.say('I haven’t looked for the hechsher yet. I turn it round.');return false}

@@ -72,7 +72,7 @@ function theTwins(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==
  let inn={};
  S.t=660;await next(()=>street(us(112,194,842,250)+pic('car2_s',244,631,403,211)+SEAT8(688,844,.56,'#8a5a86')+SEAT8(760,844,.56,'#5f8a4a')+`<g transform="translate(864 844) scale(.6)">${PRAM8}</g>`));if(gone())return;
  await okay('The twins come home tomorrow, with two seats and a pram.','They don’t all fit in our car.','Look for a bigger one');if(gone())return;
- const sky=`<rect x="-2000" y="-2000" width="4800" height="2200" fill="#cfe3ea"/><path d="M-2000 196Q-200 130 200 150T800 120T2800 190V260H-2000Z" fill="#8fa884" ${INK7}/><rect x="-2000" y="230" width="4800" height="3000" fill="#b9b3ae"/>`,
+ const sky=`<rect x="-2000" y="-2000" width="4800" height="2200" fill="#cfe3ea"/><g data-near="1">${[-1,0,1].map(i=>`<g transform="translate(${i?i*880+840:-40} 0)${i?' scale(-1 1)':''}"><svg x="0" y="-1060" width="880" height="1300" viewBox="372 0 514 759" preserveAspectRatio="none"><image href="${IMG.yd}" width="1370" height="2064"/></svg></g>`).join('')}</g><rect x="-2000" y="230" width="4800" height="3000" fill="#b9b3ae"/><path d="M-2000 214H2800V250H-2000Z" fill="#e6d3b0" ${INK7s}/><path d="M-2000 250H2800V262H-2000Z" fill="#3a2010" opacity=".18"/>`,
   SPOT={small:[50,420],bak:[444,420],est:[50,610],van:[444,610]};
  const yard=()=>box7(800,920,sky+pic('bunting',-70,120,940,152)
    +Object.keys(SPOT).map(k=>{const[x,y]=SPOT[k];return thing7(k,CARS8[k].n,x,y-166,306,172,car8(k,x+(k==='small'?40:3),y,k==='small'?225:300))}).join('')+us(335,465,900,256),[10,150,780,760]);
