@@ -196,7 +196,7 @@ async function secondSeder(again){const my=++run,gone=()=>my!==run,W=S.who==='w'
  await hand({say:'Hagafen over the third cup.',hide:()=>['cup'],things:()=>[cupT({tap:ui=>{A.clink(1.1);ui.done()}})]});if(gone())return;show();cap('');await sayIt('hagafen');if(gone())return;await drink('The third cup.');if(gone())return;
  /* 16:35 and 16:36: the fourth cup and Eliyahu's are poured, some open the door, and Shefoch is said before Hallel. Barech, Pour Out Thy Wrath */
  S.t+=8;st.step=14;st.eli=1;await pour('The fourth cup, and one more in the middle of the table: the cup of Eliyahu.','Nobody drinks that one tonight.');if(gone())return;
- const DOOR={wall:'#a59dab',door:'#2f5f6b',panel:'#3a7280',floor:'<rect x="-3000" y="1100" width="7000" height="3500" fill="#8a6547"/>'};
+ const DOOR={wall:'#a59dab'};
  sederDoor(0,DOOR);await pickOne('Natan and I go to open the front door.','Tonight we show that we aren’t afraid.',[]);if(gone())return;A.door();sederDoor(1,DOOR);
  await sederLine('With the door open, we stand and say','שְׁפֹךְ חֲמָתְךָ אֶל הַגּוֹיִם אֲשֶׁר לֹא יְדָעוּךָ','Shefoch chamatcha el hagoyim asher lo yeda’ucha','Pour out Your anger on the nations that don’t know You.','Go on');if(gone())return;
  await pickOne('And I close it again.','',[]);if(gone())return;A.latch();sederDoor(0,DOOR);await pause(500);if(gone())return;

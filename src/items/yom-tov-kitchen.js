@@ -30,6 +30,7 @@ SAY.ytKid0={...SAY.ytKid,part:SAY.ytKid.part.slice(0,2),ph:SAY.ytKid.ph.slice(0,
 /* the part of a picture to keep in sight, made deeper where the phone has room for it. foot is the bottom edge of the painting: it comes as near to the bottom of the screen as the things in the box allow,
    so no plain strip is left under it. Then as much is shown above as fits */
 const deepBox=([x,y,w,h],foot,bar)=>{const u=bar?205:90,k=w/vw,H=(vh-u-140)*k,b=Math.max(y+h,foot-u*k);return H<b-y?[x,y,w,h]:[x,b-H,w,H]};
+document.head.insertAdjacentHTML('beforeend','<style>@keyframes ytfade{from{opacity:0}to{opacity:1}}</style>');
 function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==='w',pal=W?'Noa':'Ezra',o={};let q;
  const L='stroke="#3a2417" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"',
   clk=()=>$('#clk').textContent=clock(),
@@ -163,7 +164,7 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
   road=s=>scene(1190,898,STREET+G(s),SBOX),
 
   /* ---- Kiddush and the meals: the shared ones. By night my two candles burn on the table ---- */
-  kidBack=night=>()=>{if(!night)return'';const[w,h]=META.sh_candles1,cw=250*w/h;return`<rect width="900" height="1350" fill="#101a4a" opacity=".26" pointer-events="none"/><ellipse cx="450" cy="958" rx="100" ry="14" fill="#3a2010" opacity=".3" pointer-events="none"/>`+pic('sh_candles1',450-cw/2,965-250,cw,250)},
+  kidBack=night=>()=>{if(!night)return'';const[w,h]=META.sh_candles1,cw=250*w/h;return`<rect x="-3000" y="-3000" width="7000" height="8000" fill="#101a4a" opacity=".26" pointer-events="none"/><ellipse cx="450" cy="958" rx="100" ry="14" fill="#3a2010" opacity=".3" pointer-events="none"/>`+pic('sh_candles1',450-cw/2,965-250,cw,250)},
   kid=(id,c,night=1)=>kiddushAt({at:'home',id,k:'yomtov',c,back:kidBack(night)},gone),
   sheh=()=>kid(o.sheh==='light'?'ytKid0':'ytKid','Kiddush for Yom Tov is said over a full cup of wine.'),
   supper=async m=>{const r=await meal({at:'home',teach:1,k:'yomtov',...m});return!r||r.left},
@@ -254,15 +255,19 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
  /* ================= 3. Thursday: cooking for today ================= */
  if(!o.flame){/* 05-01, 02-12: with nothing burning, borrow fire */
   await next(690);if(gone())return;
-  const jar=(x,y,lit)=>`<g transform="translate(${x} ${y})" pointer-events="none"><rect x="-22" y="-56" width="44" height="40" rx="5" fill="#fdf3da" stroke="#3a2417" stroke-width="3"/>${lit?flame(0,-52,34):'<path d="M0 -56v-10" stroke="#3a2417" stroke-width="4"/>'}<path d="M-32 -78v66q32 16 64 0v-66" fill="#cfe6ee" fill-opacity=".45" ${L}/></g>`;
+  const jar=(x,y,lit)=>`<g transform="translate(${x} ${y})" pointer-events="none">${lit?'<circle cy="-62" r="62" fill="#ffd97a" opacity=".3"/>':''}<path d="M-32 -78v66q32 16 64 0v-66" fill="#dff0f5" fill-opacity=".55"/><rect x="-19" y="-52" width="38" height="44" rx="5" fill="#fdf3da" stroke="#3a2417" stroke-width="3"/>${lit?flame(0,-49,34):'<path d="M0 -52v-10" stroke="#3a2417" stroke-width="4"/>'}<path d="M-32 -78v66q32 16 64 0v-66" fill="none" ${L}/><path d="M-24 -66v46" stroke="#fff" stroke-width="5" opacity=".8" stroke-linecap="round"/><ellipse cy="-78" rx="32" ry="7" fill="#eef8fb" fill-opacity=".7" stroke="#3a2417" stroke-width="3.500"/></g>`;
   await onTop({say:'Thursday. I’m home from shul and hungry. The stove is cold, and I left nothing burning.',sub:'On Yom Tov I may cook the food for today.',back:()=>stove({}),
    things:()=>[{...matchT('match',250,1180),tap:ui=>oops(ui,'Striking a match makes a new fire, and I don’t do that on Yom Tov.')},{k:'spark',x:KN.a-50,y:1000,w:100,h:98,name:'The stove’s lighter',art:'',tap:ui=>oops(ui,'A spark from the lighter is a new fire too. I need one that’s already burning.')},
     {k:'jar',x:590,y:1080,w:130,h:110,name:'A candle in a jar, to take next door',art:shade(655,1186,80)+jar(655,1190,0)+tag(655,1224,'For next door',20),tap:ui=>{A.cloth();ui.done('nb')}}]});if(gone())return;
   await next(700);if(gone())return;
-  /* each candle stands on a pillar of the garden wall */
-  await out_({say:'My neighbour left a candle burning before Yom Tov. “Of course! Take a light from mine.”',back:()=>me(400,782)+fig('fw3',775,782)+jar(668,640,1),
-   things:()=>[{k:'jar',x:440,y:550,w:100,h:100,name:'My candle',art:jar(492,640,0)}],places:()=>({hers:[600,530,136,130,'Her candle']}),drop:(k,to,ui)=>{ui.done();return true}});if(gone())return;
-  A.noise(2600,.2,.1,0,.7);road(me(400,782)+fig('fw3',775,782)+jar(668,640,1)+jar(492,640,1));cap('I carry it home, and stand it safely.');await pause(1900);if(gone())return;o.flame='borrow';o.borrowed=1}
+  /* at her door. My candle hangs from my hand in its jar, by a wire, and she holds hers out */
+  const H1=tallAt('nb_door',shabMe(),185,1600,1),HAND=W?[212,1600-H1*.56]:[185+H1*META.m_shab[0]/META.m_shab[1]*.4,1600-H1*.43],
+   hung=(x,y,k,lit)=>`<g transform="translate(${x} ${y}) scale(${k})" pointer-events="none"><path d="M-33 46Q0 -44 33 46" fill="none" stroke="#3a2417" stroke-width="3"/></g><g transform="translate(${x} ${y+122*k}) scale(${k})">${jar(0,0,lit)}</g>`,
+   door9=`${pic('nb_door',-400,0,1850,1900)}${whoAt('nb_door',shabMe(),185,1600)}`;
+  await byHand({W:1230,H:1725,box:[0,90,1130,1560],say:'My neighbour left a candle burning before Yom Tov. “Of course! Take a light from mine.”',back:()=>door9,
+   things:()=>[{k:'jar',x:HAND[0]-95,y:HAND[1]+20,w:190,h:240,name:'My candle',art:hung(...HAND,2)}],places:()=>({hers:[700,450,200,240,'Her candle']}),drop:(k,to,ui)=>{ui.done();return true}});if(gone())return;
+  A.noise(2600,.2,.1,0,.7);scene(1230,1725,door9+hung(...HAND,2,1),[0,90,1130,1560]);cap('');await pause(1300);if(gone())return;
+  {const h=tallAt('street',shabMe(),0,850,1)/GK;road(me(587,782)+hung(W?594:587+h*META.m_shab[0]/META.m_shab[1]*.4,782-h*(W?.56:.43),.62,1))}cap('I carry it home, and stand it safely.');await pause(1900);if(gone())return;o.flame='borrow';o.borrowed=1}
  /* what may be cooked: 03-04, 09-05; nothing picked: 03-02. 03-04 also: a big pot is fine if it all goes in before the fire, and nobody says it's for after */
  const VEG={carrot:['Carrots',250,1090,`<g transform="translate(0 -22)">${S_('M-44 14L34 -18q16 10 6 28z','#f08a3a')}${S_('M-40 24L30 4q14 10 4 22z','#e8792c')}<path d="M36 -10l18 -16M36 2l24 -6" stroke="#4e8a4a" stroke-width="7" stroke-linecap="round"/></g>`],spud:['Potatoes',660,1080,`<g fill="#c9a06a" ${L}><ellipse cx="-22" cy="-20" rx="26" ry="20"/><ellipse cx="24" cy="-19" rx="25" ry="19"/><ellipse cy="-44" rx="25" ry="19"/></g>`],onion:['Onions',245,1185,`<g ${L}><path d="M-20 -66q-4 24 -22 30q-10 32 22 36q32 -4 22 -36q-18 -6 -22 -30z" fill="#c98a4a"/><path d="M24 -50q-3 18 -16 24q-8 24 16 26q24 -2 16 -26q-13 -6 -16 -24z" fill="#dca05c"/></g>`],extra:['More vegetables',665,1185,`<g ${L}><circle cx="-26" cy="-50" r="17" fill="#c9a06a"/><path d="M-4 -44l26 -42q12 4 12 14l-22 34z" fill="#f08a3a"/><circle cx="34" cy="-46" r="15" fill="#7fa352"/><path d="M-62 -46h124l-14 44h-96z" fill="#b98552"/></g>`]};
  {const inn=new Set(),LEMON=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" pointer-events="none"><path d="M-26 0q0 -20 22 -20q16 0 22 12q8 2 10 8q-2 6 -10 8q-6 12 -22 12q-22 0 -22 -20z" fill="#f5d33f" stroke="#3a2417" stroke-width="3"/></g>`,
@@ -351,11 +356,13 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
   things:()=>[...waiting().map(t=>({...t,tap:ui=>oops(ui,t.k==='bread'?'I don’t get the second day ready on the first. The challot wait for tonight.':'Laying the table now is getting ready for tomorrow. It waits for tonight.')})),{...pt('tea','tea_cup2','My cup of tea. I sit down',455,1185,150),tap:ui=>ui.done()}]});if(gone())return;
  cap('');await sayIt('shehakol');if(gone())return;sipIt();scene(900,1342,table()+waiting().map(t=>t.art).join('')+shade(455,1180,150)+pic('tea_cup5',391,1027,128,153),TBOX);cap('');await pause(900);if(gone())return;
  /* the sky: the sun goes down, the light goes, and I find three stars. Then I light */
- {let n=0;const ST=[[170,190],[430,130],[610,290]],seen=new Set(),T=[1055,1085,1120];S.t=T[0];clk();
-  const skyB=()=>`<rect x="-3000" y="-3000" width="7000" height="7000" fill="${['#f0dcb8','#c9b2a4','#4a4468'][n]}"/>${pic('sky3',0,-60,760,964)}${n===0?'<rect y="-60" width="760" height="964" fill="#ffd89a" opacity=".55"/><circle cx="330" cy="520" r="80" fill="#fff0b0" opacity=".5"/><circle cx="330" cy="520" r="44" fill="#ffd45e"/><path d="M0 700h760v204h-760z" fill="#3a3a4a" opacity=".25"/>':n===2?'<rect y="-60" width="760" height="964" fill="#0a1040" opacity=".58"/>':''}<g pointer-events="none"><rect y="-60" width="760" height="964" fill="none" stroke="#3a2417" stroke-width="34"/><rect y="-60" width="760" height="964" fill="none" stroke="#a9733f" stroke-width="24"/><path d="M380 -60V900" stroke="#3a2417" stroke-width="20"/><path d="M380 -60V900" stroke="#a9733f" stroke-width="13"/><path d="M-60 900h880v44h-880z" fill="#a9733f" ${L}/></g>`;
-  await byHand({W:760,H:960,box:deepBox([0,-20,760,900],960),bg:'#f0dcb8',say:'The candles for the second night. When do I light them?',back:skyB,
-   things:()=>[...(n<2?[{k:'sky',x:60,y:330,w:640,h:250,name:'The sky. I wait, and watch it',art:'',tap:ui=>{n++;S.t=T[n];clk();A.tick();ui.say(n===1?'The sun is down. The sky hasn’t finished.':'It’s dark. I look for three stars.');ui.draw()}}]:ST.map(([x,y],i)=>({k:'star'+i,x:x-50,y:y-50,w:100,h:100,name:'A star',dot:0,still:1,art:pic('star'+i,x-(seen.has(i)?60:34),y-(seen.has(i)?60:34),seen.has(i)?120:68,seen.has(i)?120:68),tap:ui=>{if(seen.has(i))return;seen.add(i);A.tone(700+seen.size*120,.5,.06);if(seen.size===3)ui.say('Three stars. Now it’s the second day, and I light.');ui.draw()}}))),
-    {k:'light',x:410,y:640,w:220,h:270,name:'My candles',art:`<g pointer-events="none">${candS(520,916,200,0)}</g>`,tap:ui=>{if(n<2||seen.size<3)return oops(ui,n<2?'The custom is to light after nightfall, so that the first day doesn’t get the second ready.':'Three stars first, and then it’s night.');ui.done()}}]});if(gone())return;S.t=1120;clk()}
+ {let n=0,t0=0;const ST=[[195,184],[454,116],[706,169]],seen=new Set(),T=[1055,1085,1120],PIC=['win_sun','win_dusk','win_star'];S.t=T[0];clk();
+  /* the same window three times over. One fades into the next, and a tap in the meantime doesn't start the fading again */
+  const skyB=()=>{const gone_=rewinding()?9e3:performance.now()-t0;return[-1100,-300,500,1300].map(x=>pic('cs_wood',x,897,801,400,'style="filter:brightness(.72)"')+pic('cs_wood',x,-397,801,400,'style="filter:brightness(.84)"')).join('')+(n&&gone_<2400?pic(PIC[n-1],0,0,900,900):'')+pic(PIC[n],0,0,900,900,n&&gone_<2400?`style="animation:ytfade 2.2s ${-gone_|0}ms both"`:'')},
+   glow=i=>{const[x,y]=ST[i],r=seen.has(i)?58:0;return r?pic('star'+i,x-r,y-r,r*2,r*2):''};
+  await byHand({W:900,H:900,box:[110,20,680,880],say:'The candles for the second night. When do I light them?',back:skyB,
+   things:()=>[...(n<2?[{k:'sky',x:120,y:40,w:660,h:560,name:'The sky. I wait, and watch it',art:'',tap:ui=>{n++;t0=performance.now();S.t=T[n];clk();A.tick();ui.say(n===1?'The sun is down. The sky hasn’t finished.':'It’s dark. I look for three stars.');ui.draw()}}]:ST.map(([x,y],i)=>({k:'star'+i,x:x-60,y:y-60,w:120,h:120,name:'A star',dot:0,still:1,art:glow(i),tap:ui=>{if(seen.has(i))return;seen.add(i);A.tone(700+seen.size*120,.5,.06);if(seen.size===3)ui.say('Three stars. Now it’s the second day, and I light.');ui.draw()}}))),
+    {k:'light',x:490,y:620,w:220,h:240,name:'My candles',art:`<g pointer-events="none">${candS(600,848,200,0)}</g>`,tap:ui=>{if(n<2||seen.size<3)return oops(ui,n<2?'The custom is to light after nightfall, so that the first day doesn’t get the second ready.':'Three stars first, and then it’s night.');ui.done()}}]});if(gone())return;S.t=1120;clk()}
  await next(1121);if(gone())return;
  await nerot({c:'I light from the flame that’s been burning since '+(o.borrowed?'this morning':'Wednesday')+'. What first?',first:'bracha',say:'ytNer',night:1,why:{light:'On Yom Tov the bracha comes first, and then I light.',eyes:'On Yom Tov there’s no need to cover my eyes. I say the bracha, and then I light.'}});if(gone())return;
  if(W){o.sheh='';await whenSheh();if(gone())return;if(o.sheh==='light'){await sayIt('ytSheh');if(gone())return}}
@@ -368,7 +375,7 @@ function yomTovKitchen(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
    things:()=>Object.keys(IT).filter(k=>!put.has(k)).map(k=>k==='cover'?dr(k,IT[k][0],IT[k][1],IT[k][2],110,50,`<path d="M-54 -6q-4 -32 18 -36h72q22 4 18 36q-54 12 -108 0z" fill="#fdf8ee" ${L}/><path d="M-44 -14q44 10 88 0" stroke="#4f7ba6" stroke-width="5" fill="none"/><path d="M-50 -2v10M-34 2v10M-16 4v10M0 4v10M16 4v10M34 2v10M50 -2v10" stroke="#3a2417" stroke-width="3"/>`):pt(k,IT[k][3],IT[k][0],...IT[k].slice(1,3),IT[k][4])),places:()=>({tab:[170,900,560,290,'My table']}),
    drop:(k,to,ui)=>{if(k==='cover'&&!put.has('bread')){ui.say('The challot first, and then their cover.');return false}put.add(k);A.cloth();ui.say('');if(put.size===4){ui.busy=1;ui.draw();ui.wait(900).then(()=>ui.done())}return true}},{box:[80,720,740,670]});if(gone())return}
  await sheh();if(gone())return;
- if(await supper({bread:'challot',food:['chick','salad'],day:['yt'],yt:'shavuot'}))return;
+ if(await supper({over:kidBack(1)(),bread:'challot',food:['chick','salad'],day:['yt'],yt:'shavuot'}))return;
 
  /* ================= 6. Friday: cooking for Shabbat (08-01), or the Rabbi's eruv (08-04) ================= */
  await next(600);if(gone())return;

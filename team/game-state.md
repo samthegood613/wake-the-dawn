@@ -229,6 +229,7 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 
 ## Painter's evening (1 January)
 - `tools/prep_painter_jan1.py` cuts every picture that Painter sent on 1 January. New ones are added before its last line.
+- `tools/prep_painter_jan1b.py` (Pesach week, Tu Bishvat, Elul), `tools/prep_suit_moon_window.py` (the suit, the new month, Yom Tov) and `tools/prep_rosh_table.py` (Rosh Hashanah, Sukkot at night, the front door) cut the pictures of that night. After new large paintings run `tools/edges.py`.
 - **The wall calendar** (`wall-luach.js`): `luachDays` and `luachFasts` are the days it knows. `tests/play_coming.py` checks that each of `luachDays` has its line on the opening page.
 - **Yizkor** (`yom-kippur.js`): Daniel's side aisle is painted (`yz_side`). Rachel's is drawn until Painter sends the women's side.
 - **Kiddush Levana** (`rosh-chodesh.js`, `yard9`): in the doorway I'm farther off, so I'm smaller.

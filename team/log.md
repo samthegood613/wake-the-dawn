@@ -2164,3 +2164,37 @@ Small changes outside my own files: none in `by-hand.js`, `meal.js` or `head.htm
 - **The Rabbi's shiur, "What if two books disagree?":** he tells of Beit Shammai and Beit Hillel (Eruvin 13b). It used to end with "Your Rabbi gives the ruling for you." My next question still asks which one I follow.
 
 **For Painter:** the back of the shul, with its doors, is drawn in code (section 26).
+
+## 2 January, 01:42 SA time · Editor · Painter's pictures in Pesach, Tu Bishvat and Elul
+**Done.** A helper put them in, and they are joined and played again.
+- **The week before Pesach:** my car's seat with its crumbs (red for Daniel, pink for Rachel), the floorboards close up, foil on the counters, and the pot of boiling water with the fork going in.
+- **Tu Bishvat:** the shul garden, the children, the young fig tree as we plant it, and the grown one with its fruit.
+- **Elul:** while the shofar sounds I see the man blowing it at his stand, and the others in their seats.
+
+**Changed without being asked:** "My clay mug" is "My clay dish", as in the painting. Tapping the floorboards shows them close up.
+
+**For Painter:** a fig tree in winter, a loose stick, a sink insert with its basin and tap (section 26, r).
+
+## 2 January, 01:44 SA time · Editor · Painter's pictures in the suit, the new month and Yom Tov
+**Done.** A helper put them in, and they are joined.
+- **The suit:** the shop with its rail, the jackets from inside, and the checking table. The collar is opened, the linen comes out and cotton goes in.
+- **The new month:** the porch of the shul at night, the moon with clouds passing over it, and the three of us dancing.
+- **Yom Tov:** the window from sunset to stars, and the neighbour at her own door with her candle.
+
+**Changed without being asked:** a brown suit, a brown coat and a light blue collar are recoloured from what Painter made. The neighbour's wall is built from Noa's. The clear moon stays a little longer.
+
+**For Painter** (section 26, s to u): the sun sets on the wrong side of the window, the grey-bearded dancer's clothes, and Rachel's coat from inside.
+
+## 2 January, 01:47 SA time · Editor · Painter's pictures in Rosh Hashanah and Sukkot, and the front door at the second seder
+**Done.** A helper put them in, and they are joined.
+- **Rosh Hashanah:** round challot, the honey and the apple.
+- **Sukkot at night, and Shemini Atzeret:** I sit across from Ezra or Noa under the schach.
+- **The second seder:** the painted front door, when we open it for Shfoch.
+
+**Not used, and why:** `yom-tov-table` (it has four places and its own candles, and no scene is laid like that), `seder-ezra` and `seder-noa` (the pictures we have show more of the seder).
+
+**Changed without being asked:** the door is teal at Noa's aunt and uncle's, so that it isn't taken for Ezra's. The sukkah in the picture has wooden walls, whatever I built.
+
+**For Painter** (section 26, w): the other simanim.
+
+**Next.** The ketubah table, the yichud room and sheva brachot at home, when Painter sends them.

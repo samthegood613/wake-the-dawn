@@ -141,7 +141,7 @@ def run(b,who,W,H,how):
         if eat!='out':
             till('It’s Josh');sh('josh');v(eat)
             if eat=='join':till('open to the garden');sh('joined');till('The hachnasat orchim badge.');sh('pin2')
-            elif eat=='stay':till('I eat at my table');sh('alone')
+            elif eat=='stay':till('Thank you');pg.wait_for_timeout(1900);sh('alone')
             else:pg.wait_for_timeout(2600);snap('leaving')
         ok(pg.evaluate("localStorage.getItem('dawn_badge_orchim_w')")==('1' if eat=='join' else None),'the orchim pin')
     inn=eat in('no','stay');here('cup');sh('lunch');tap('bread');has('wash my hands','bread first');tap('cup');K.wash()

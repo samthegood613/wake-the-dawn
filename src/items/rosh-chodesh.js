@@ -2,7 +2,8 @@
    Sam's rule: "when you can do, do. When you can't, show. When you can't, tell", with choices that have consequences.
    Sam, 1 January 2027: do, don't show. My siddur is a drawn book that I use with my hands: I put Ya'aleh veYavo in its place, turn back in it, close it, and
    say Hallel from it. Its small print says what to do when I've left Ya'aleh veYavo out, before I need to know it (1:10). Lines cut: team/archive/rosh-chodesh.md.
-   The calendars, the siddur, the jobs, the fish, the pudding, the night and the moon are drawn here until they are painted.
+   The calendars, the siddur, the jobs, the fish and the pudding are drawn here until they are painted. The porch at night, the moons, the clouds and the dancers are
+   paintings (tools/prep_suit_moon_window.py); the little moons on the calendar stay drawn, because there are twenty of them, each a different shape.
    Halachah: Peninei Halakha, Zemanim (book 5), chapter 1, each section read on ph.yhb.org.il/en and noted beside its rule as 1:N.
    Supper is the shared meal (meal.js) at my own table, as I laid it: washing, Hamotzi, and bentshing with Ya'aleh veYavo in the third bracha
    (Berakhot 2:11, 2:13, 3:2, 3:6, 4:7). Without bread, each food has its bracha, Ha'adamah before Shehakol, and Borei Nefashot afterwards (9:8, 10:4).
@@ -14,13 +15,11 @@ YEAR.rc={n:'Rosh Chodesh',s:w=>w==='m'?'The new month, and the blessing on the m
 MONTHS.splice(1,0,['Every month','',['rc']]);
 
 /* ---- the drawings ---- */
-/* the moon, lit on the left as we see it in Cape Town while it grows. full: past the half */
-const rc_moonS=(x,y,r,full)=>`<circle cx="${x}" cy="${y}" r="${r*1.7}" fill="#fff3c4" opacity=".12"/><path d="M${x} ${y-r}A${r} ${r} 0 0 0 ${x} ${y+r}A${r*(full?.82:.55)} ${r} 0 0 ${full?0:1} ${x} ${y-r}z" fill="#fff3c4" stroke="#e8d48a" stroke-width="2"/>`;
-THUMB.rc=()=>`<svg viewBox="0 0 120 100" preserveAspectRatio="xMidYMid slice"><rect width="120" height="100" fill="#1c2752"/>${[[18,20],[34,70],[96,18],[104,64],[78,82]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#fff"/>`).join('')}${rc_moonS(62,48,27)}</svg>`;
-/* the night outside the shul: its wall, the open door, and the porch roof over the step */
-const rc_nightS=sky=>`<rect x="-1600" y="-1900" width="4100" height="3900" fill="${sky?'#0d1e4e':'#1c2752'}"/>${[...Array(46)].map((_,i)=>`<circle cx="${(i*197)%1100-100}" cy="${(i*73)%640-60}" r="${2+i%3}" fill="#fff" opacity="${.35+(i%4)*.15}"/>`).join('')}${sky?'':`<rect x="-600" y="1080" width="2100" height="900" fill="#4a4a5e"/><path d="M-600 1150h2100M-600 1250h2100" stroke="#35354a" stroke-width="5"/><g stroke="#241c22" stroke-width="5" stroke-linejoin="round"><path d="M-600 560H250V1080H-600z" fill="#8d7a5c"/><path d="M40 1080V820q85 -100 170 0V1080z" fill="#ffd98a"/><path d="M-600 680H400l-18 44H-600z" fill="#8a4a32"/><path d="M366 724V1080" stroke="#6b452a" stroke-width="16"/></g>`}`;
-/* a cloud over the moon */
-const rc_cloudS=(x,y,op,c='#8b93ad')=>`<g opacity="${op}" fill="${c}"><ellipse cx="${x}" cy="${y}" rx="120" ry="46"/><ellipse cx="${x-60}" cy="${y-24}" rx="64" ry="40"/><ellipse cx="${x+45}" cy="${y-30}" rx="74" ry="46"/><animateTransform attributeName="transform" type="translate" values="-14 0;14 0;-14 0" dur="6s" repeatCount="indefinite"/></g>`;
+/* the moon, lit on the left as we see it in Cape Town while it grows. full: nearly full. Its dark side isn't there, so it melts into the sky */
+const rc_moonS=(x,y,r,full)=>`<radialGradient id="rc_mg"><stop offset=".45" stop-color="#fff3c4" stop-opacity=".34"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient><circle cx="${x}" cy="${y}" r="${r*1.9}" fill="url(#rc_mg)"/>${pic(full?'rc_moon2':'rc_moon1',x-r,y-r,r*(full?1.98:1.96),r*2)}`;
+THUMB.rc=()=>`<svg viewBox="0 0 120 100" preserveAspectRatio="xMidYMid slice"><rect width="120" height="100" fill="#1c2752"/>${[[18,20],[34,70],[96,18],[104,64],[78,82]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#fff"/>`).join('')}${rc_moonS(62,48,30)}</svg>`;
+/* a cloud over the moon: a thick one, or a thin veil that the moon shines through */
+const rc_cloudS=(x,y,op,veil,w=380)=>{const n=veil?'rc_cloud2':'rc_cloud1',h=w*META[n][1]/META[n][0];return`<g opacity="${op}">${pic(n,x-w/2,y-h*.55,w,h,veil?'':'style="filter:brightness(.8)"')}</g>`};
 const RCL='stroke="#3a2417" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"',
  rc_he=(x,y,t,z=36,c='#2b1c10')=>`<text x="${x}" y="${y}" font-size="${z}" direction="rtl" text-anchor="start" font-family="'Frank Ruhl Libre',serif" font-weight="600" fill="${c}">${t}</text>`,
  rc_en=(x,y,t,z=28,c='#2b1c10',w=600,a='start')=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="${a}" font-family="Lexend,sans-serif" font-weight="${w}" fill="${c}">${t}</text>`,
@@ -68,6 +67,7 @@ Object.assign(SAY,{
  rcmoon:{n:'The blessing on the moon',ph:[['בָּרוּךְ אַתָּה ה׳ אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם, אֲשֶׁר בְּמַאֲמָרוֹ בָּרָא שְׁחָקִים, וּבְרוּחַ פִּיו כָּל צְבָאָם',BAt+', asher bema’amaro bara shechakim, uveru’ach piv kol tzeva’am','Blessed are You, Hashem our God, King of the universe, who made the skies with His word, and all they hold with His breath.'],['חֹק וּזְמַן נָתַן לָהֶם שֶׁלֹּא יְשַׁנּוּ אֶת תַּפְקִידָם, שָׂשִׂים וּשְׂמֵחִים לַעֲשׂוֹת רְצוֹן קוֹנָם','chok uzman natan lahem shelo yeshanu et tafkidam, sasim usmeichim la’asot retzon konam','He gave them a law and a time, not to change their task. They are glad to do their Maker’s will.'],['פּוֹעֵל אֱמֶת שֶׁפְּעֻלָּתוֹ אֱמֶת, וְלַלְּבָנָה אָמַר שֶׁתִּתְחַדֵּשׁ, עֲטֶרֶת תִּפְאֶרֶת לַעֲמוּסֵי בָטֶן','po’el emet shepe’ulato emet, velalevanah amar shetitchadesh, ateret tiferet la’amusei vaten','He works in truth. He told the moon to renew itself, a crown of glory for those He has carried from the womb,'],['שֶׁהֵם עֲתִידִים לְהִתְחַדֵּשׁ כְּמוֹתָהּ, וּלְפָאֵר לְיוֹצְרָם עַל שֵׁם כְּבוֹד מַלְכוּתוֹ','shehem atidim lehitchadesh kemotah, ulefa’er leyotzram al shem kevod malchuto','who will one day be renewed like it, and will praise the One who formed them.'],['בָּרוּךְ אַתָּה ה׳ מְחַדֵּשׁ חֳדָשִׁים','Baruch atah Hashem, mechadesh chodashim','Blessed are You, Hashem, who renews the months.']]}});
 /* said three times, rising a little each time, as at a wedding (1:16; Rama 426:2). Siddur Ashkenaz, Birkat HaLevanah, on Sefaria */
 const RC_ROKED=['כְּשֵׁם שֶׁאֲנִי רוֹקֵד כְּנֶגְדֵּךְ וְאֵינִי יָכוֹל לִנְגּוֹעַ בָּךְ','“Just as I dance before you and can’t touch you…”'];
+document.head.insertAdjacentHTML('beforeend','<style>.rc_dn{animation:rc_dn 1.3s infinite ease-in-out alternate}@keyframes rc_dn{0%{transform:rotate(-2.2deg)}50%{transform:translateY(-16px)}100%{transform:rotate(2.2deg)}}</style>');
 PAGES.rcyaaleh=[1,1,1,1,1,1,1,1,1];PAGES.rchallel=[1,1,1];PAGES.rcmoon=[1,1,1,1,1];
 
 function roshChodesh(a){const my=++run,gone=()=>my!==run;(async()=>{const o={bread:0,home:0,treat:'',night:''},W=S.who==='w';let q;
@@ -258,20 +258,26 @@ function roshChodesh(a){const my=++run,gone=()=>my!==run;(async()=>{const o={bre
  await next(1230,()=>room('_n',shab(820,760,430)+suit+TP('old',460,660,160,110,'My old tracksuit')+DOOR(),760,470,800,560));if(gone())return;
  {let c='Saturday night, after Havdalah. At shul they’re going outside to bless the new moon.',s='More than three days have passed since it appeared.';
   for(;;){q=await pickOne(c,s,[]);if(gone())return;if(q==='door')break;wrong();c='I stay as I am. It’s said after Shabbat on purpose, while we’re still happy and nicely dressed.';s=''}A.door()}
- const AT={door:190,out:480};
- /* Painter's yard of the shul at night. In the doorway I'm farther away, so I'm smaller */
- const yard9=()=>`${rc_nightS(1)}<g transform="translate(110 361) scale(.9)">${pic('rc_yard',0,0,1024,1536)}<g transform="translate(2046 0) scale(-1 1)">${pic('rc_yard',0,0,1024,1536)}</g><g transform="scale(-1 1)">${pic('rc_yard',0,0,1024,1536)}</g></g>`;
+ /* Painter's porch of the shul at night. In the doorway I'm farther away, so I'm smaller. On a phone it covers the whole screen; the moon stays in sight on a wide one */
+ const AT={door:[284,876],out:[455,1290]},MN=[640,420],BOX=[165,300,640,1060],
+  at9=(k,x,y,turn)=>{const g=whoAt('rc_porch',k,x,y);return turn?`<g transform="translate(${2*x} 0) scale(-1 1)">${g}</g>`:g},
+  me9=p=>p==='door'?stand7('m_shab',...AT.door,tallAt('rc_porch','m_shab',...AT.door)):at9('m_shab',...AT.out),
+  porch9=inner=>{easel(1024,1536,485,inner);const sv=$('#shul svg');shulFit=()=>{const[x,y,w,h]=BOX,ph=$('#panel').innerHTML?$('#panel').offsetHeight+94:90,t=$('#cap').innerText?$('#cap').getBoundingClientRect().bottom+6:62,f=vw<vh&&!$('#panel').innerHTML,a=Math.min(t,vh*.34),s=f?Math.max(vh/1536,vw/1024):Math.max(Math.min(vw/w,(vh-ph-a)/h),vw<vh?vw/1024:0);
+   sv.style.cssText=`width:${1024*s}px;height:${1536*s}px;left:${f||vw<vh?Math.min(0,Math.max(vw-1024*s,vw/2-(x+w/2)*s)):vw/2-(x+w/2)*s}px;top:${f?(vh-1536*s)/2:(a+vh-ph)/2-(y+h/2)*s}px;overflow:visible`};shulFit()},
+  hand9=o=>byHand({W:1024,H:1536,box:BOX,full:vw<vh,...o});
+ /* the two who stand beside me are the two who dance with me afterwards. The rest of the minyan is behind us */
+ const TWO=[['bm_ezra',640,1268,0],['bm_dadd',760,1240,1]],BACK=[['fm2',352,1085,0],['ari_sh',470,1060,0],['fm0',585,1080,1],['fm1',700,1060,1]];
  /* the clouds go past by themselves. What the moon looks like now is in data-seen: 0 covered, 1 through a veil, 2 clear */
- const yard=(st,who=1,x='')=>`${yard9()}${rc_moonS(560,440,62,st.full)}<g id="rcl" data-seen="${st.thick?0:2}">${st.thick?rc_cloudS(545,462,1)+rc_cloudS(590,428,1)+rc_cloudS(690,465,.95):st.drift?`<g id="rc0">${rc_cloudS(0,0,1)}</g><g id="rc1">${rc_cloudS(0,0,.42,'#aab4cf')}</g>`:''}</g>${st.men?[['fm0',640],['fm1',735]].map(([k,z])=>man(k,z,1225,330,1)).join(''):''}${st.at==='out'?[['fm2',330,298],['ari_sh',428,262],['bm_dadd',545,298],['bm_ezra',690,300]].map(([k,z,h])=>man(k,z,1180,h,z>500)).join(''):''}${who?st.at==='door'?shab(192,1042,200):shab(AT[st.at],1240,360):''}${x}`,
+ const yard=(st,who=1,x='')=>`${pic('rc_porch',0,0,1024,1536)}${rc_moonS(...MN,64,st.full)}<clipPath id="rc_sky"><path d="M-400 -400H1424V462L950 470L866 520L810 548H519V450L0 226L-400 50Z"/></clipPath><g clip-path="url(#rc_sky)"><g id="rcl" data-seen="${st.thick?0:2}">${st.thick?rc_cloudS(MN[0]+120,MN[1]-26,1,0,330)+rc_cloudS(MN[0]+32,MN[1]+10,1):st.drift?`<g id="rc0">${rc_cloudS(0,0,1)}</g><g id="rc1">${rc_cloudS(0,0,.6,1,460)}</g>`:''}</g></g><g pointer-events="none">${st.at==='out'?BACK.map(q=>at9(...q)).join(''):''}${st.men?TWO.map(q=>at9(...q)).join(''):''}</g>${who?me9(st.at):''}${x}`,
   outside=(thick,full,men)=>{const st={at:'door',thick,full,men,drift:!thick},t0=performance.now();let looked=0;
-   const drift=()=>{if(gone()||!$('#rc0'))return;const t=((performance.now()-t0)/1000)%14,a0=510+t*62,b0=a0-520,g=$('#rcl');$('#rc0').setAttribute('transform',`translate(${a0} 440)`);$('#rc1').setAttribute('transform',`translate(${b0} 440)`);g.dataset.seen=a0<750?0:Math.abs(b0-560)<170?1:2;requestAnimationFrame(drift)};
-   return byHand({W:900,H:1350,bg:'#1c2752',box:[150,320,640,980],say:full?'I go out again. There are clouds, and they’re moving.':'I’m in the shul doorway. I go out to find the moon.',back:()=>yard(st),start:()=>{if(!thick)requestAnimationFrame(drift)},
-    things:()=>[st.at!=='out'?{k:'out',x:420,y:1090,w:130,h:170,name:'The open ground',tap:ui=>{st.at='out';A.step();later(220,()=>A.step());ui.say('Nothing over my head but the sky.');ui.draw()}}:null,
-     {k:'moon',x:450,y:330,w:220,h:220,dot:st.at==='out'?1:0,name:'The moon',tap:ui=>{if(st.at!=='out'){helped('rc');return ui.say('There’s still a roof over me. We go out under the sky, as if to greet a king.','',1)}
+   const drift=()=>{if(gone()||!$('#rc0'))return;const t=(performance.now()-t0)/1000*62,L=1400,w=v=>((v%L)+L*1.5)%L-L/2,a0=w(t-50),b0=w(t-728),g=$('#rcl');$('#rc0').setAttribute('transform',`translate(${MN[0]+a0} ${MN[1]+6})`);$('#rc1').setAttribute('transform',`translate(${MN[0]+b0} ${MN[1]+10})`);g.dataset.seen=Math.abs(a0)<235?0:Math.abs(b0)<190?1:2;requestAnimationFrame(drift)};
+   return hand9({say:full?'I go out again. There are clouds, and they’re moving.':'I’m in the shul doorway. I go out to find the moon.',back:()=>yard(st),start:()=>{if(!thick)requestAnimationFrame(drift)},
+    things:()=>[st.at!=='out'?{k:'out',x:390,y:1120,w:150,h:170,name:'The open ground',tap:ui=>{st.at='out';A.step();later(220,()=>A.step());ui.say('Nothing over my head but the sky.');ui.draw()}}:null,
+     {k:'moon',x:MN[0]-110,y:MN[1]-110,w:220,h:220,dot:st.at==='out'?1:0,name:'The moon',tap:ui=>{if(st.at!=='out'){helped('rc');return ui.say('There’s still a roof over me. We go out under the sky, as if to greet a king.','',1)}
        const seen=+$('#rcl').dataset.seen;if(!seen){if(thick){looked=1;ui.say('I can’t see any of it. Said with the moon covered, it doesn’t count: I need to see it and get something from its light.','We go in, and wait for another night.')}else ui.say('It’s behind the cloud. I wait for it to pass.');return ui.draw()}
        A.good(4);ui.done(seen===1?'veil':'clear')}},
-     looked?{k:'home',x:152,y:800,w:130,h:300,name:'The door, to go in',tap:ui=>{A.step();ui.done('home')}}:null]})};
- await next(1240,()=>easel(900,1350,450,yard({at:'door',thick:1,men:1})));if(gone())return;
+     looked?{k:'home',x:215,y:640,w:140,h:290,name:'The door, to go in',tap:ui=>{A.step();ui.done('home')}}:null]})};
+ await next(1240,()=>porch9(yard({at:'door',thick:1,men:1})));if(gone())return;
  await outside(1,0,1);if(gone())return;
  {/* until the end of the night of the 15th, taking care about the 14th; not on Friday night if it can wait; a weeknight if waiting may lose it (1:16, 1:18). Each square is an evening, with its moon */
   const C=[29,...[...Array(20)].map((_,i)=>i+1)];let ring='';
@@ -282,26 +288,27 @@ function roshChodesh(a){const my=++run,gone=()=>my!==run;(async()=>{const o={bre
      if(w){helped('rc');return ui.say(w,'',1)}ui.busy=1;A.noise(2400,.3,.08,0,.9);ring=rc_ring(x+51,y+68);ui.draw();later(1100,()=>{A.good(4);ui.done('n'+n)})}}}),front:()=>ring})}if(gone())return;
  const weekend=o.night==='n13'?1:0,late=+o.night.slice(1)>13,full=1;
  await okay(weekend?'Next Saturday night, then. The moon will be bigger, and we’ll be in our Shabbat clothes.':late?'It’s still in time, though there’s little to spare if it’s cloudy again.':'A weeknight, then, in case we lose it by waiting. There may be fewer of us.','','That night');if(gone())return;
- await next(1240,()=>easel(900,1350,450,yard({at:'door',full,thick:1,men:weekend})));if(gone())return;
+ await next(1240,()=>porch9(yard({at:'door',full,thick:1,men:weekend})));if(gone())return;
  q=await outside(0,full,weekend);if(gone())return;
  /* I look at it once, close to; then my eyes go to the siddur */
- await byHand({W:900,H:1000,bg:'#1c2752',box:[60,110,780,830],say:q==='veil'?'There’s a thin veil over it, and I can see its whole outline. It may be said like this. Clear is better still.':'There it is.',sub:'I look for a moment, and enjoy its light. While I say the words, the custom is not to stare at it.',
-  back:()=>`<path d="M-3000 -3000h9000v9000h-9000z" fill="#1c2752"/>${[...Array(40)].map((_,i)=>`<ellipse cx="${(i*197)%1300-200}" cy="${(i*89)%1300-100}" rx="${2+i%3}" ry="${2+i%3}" fill="#fff" opacity="${.35+(i%4)*.15}"/>`).join('')}${rc_moonS(450,380,170,full)}${q==='veil'?`<g transform="translate(450 420) scale(2.4)">${rc_cloudS(0,0,.34,'#aab4cf')}</g>`:''}<path d="M-2000 900h5000v3000h-5000z" fill="#8d7a5c" ${RCL}/>`,
+ await byHand({W:900,H:1000,bg:'#050f45',box:[60,110,780,830],say:q==='veil'?'There’s a thin veil over it, and I can see its whole outline. It may be said like this. Clear is better still.':'There it is.',sub:'I look for a moment, and enjoy its light. While I say the words, the custom is not to stare at it.',
+  back:()=>`<path d="M-3000 -3000h9000v9000h-9000z" fill="#050f45"/>${[...Array(40)].map((_,i)=>`<ellipse cx="${(i*197)%1300-200}" cy="${(i*89)%1300-100}" rx="${2+i%3}" ry="${2+i%3}" fill="#fff" opacity="${.35+(i%4)*.15}"/>`).join('')}${rc_moonS(450,380,170,full)}${q==='veil'?`${rc_cloudS(470,400,.5,1,860)}`:''}<path d="M-2000 900h5000v3000h-5000z" fill="#8d7a5c" ${RCL}/>`,
   things:()=>[{k:'sid',x:320,y:690,w:260,h:240,name:'My siddur',art:`<ellipse cx="460" cy="926" rx="116" ry="14" fill="#3a201066"/>${pic('o_siddur',330,700,238,229)}`,tap:ui=>{A.page();ui.done()}}]});if(gone())return;
  cap('');await sayIt('rcmoon');if(gone())return;
  /* rising three times (1:16) */
  {let n=0;const st={at:'out',full,men:weekend};
-  await byHand({W:900,H:1350,bg:'#1c2752',box:[150,320,640,980],say:`<span class="he" style="display:block;text-align:center;font-size:21px">${RC_ROKED[0]}</span>`,sub:RC_ROKED[1]+' I say it three times, and rise a little on my toes.',back:()=>yard(st,0),
-   things:()=>[{k:'me',x:AT.out-70,y:880,w:140,h:370,name:'Me',dot:n<3?1:0,art:`<g id="rcme">${shab(AT.out,1240,360)}</g>`,tap:ui=>{if(ui.busy)return;ui.busy=1;n++;[392,494,587].slice(0,n).forEach((f,i)=>A.tone(f,.4,.07,i*.08,'triangle'));const e=$('#rcme');e.style.transition='transform .22s ease-out';e.style.transform='translateY(-34px)';later(360,()=>{const g=$('#rcme');if(g)g.style.transform='';later(280,()=>{ui.busy=0;if(n===3)return ui.done();ui.say(['','Once.','Twice.'][n],RC_ROKED[1])})})}}]})}if(gone())return;
+  await hand9({say:`<span class="he" style="display:block;text-align:center;font-size:21px">${RC_ROKED[0]}</span>`,sub:RC_ROKED[1]+' I say it three times, and rise a little on my toes.',back:()=>yard(st,0),
+   things:()=>[{k:'me',x:AT.out[0]-90,y:660,w:180,h:630,name:'Me',dot:n<3?1:0,art:`<g id="rcme">${me9('out')}</g>`,tap:ui=>{if(ui.busy)return;ui.busy=1;n++;[392,494,587].slice(0,n).forEach((f,i)=>A.tone(f,.4,.07,i*.08,'triangle'));const e=$('#rcme');e.style.transition='transform .22s ease-out';e.style.transform='translateY(-34px)';later(360,()=>{const g=$('#rcme');if(g)g.style.transform='';later(280,()=>{ui.busy=0;if(n===3)return ui.done();ui.say(['','Once.','Twice.'][n],RC_ROKED[1])})})}}]})}if(gone())return;
  await read('Together we add the words for David, whose kingdom is like the moon.',page('דָּוִד מֶלֶךְ יִשְׂרָאֵל חַי וְקַיָּם','David, king of Israel, lives and endures.','Said three times, in the Siddur'),'David Melech Yisrael, chai vekayam!');if(gone())return;
  /* the greeting is in the Siddur: to three people, and they answer */
- const P=[['fm3',245],['fm0',640],['fm1',745]],they=P.map(([k,x])=>man(k,x,1225,330,x>500)),st={at:'out',full};
+ const P=[['fm3',262,1262,0],...TWO],they=P.map(q=>at9(...q)),st={at:'out',full};
  {const hi=new Set(),bub=(x,y)=>`<g><path d="M${x-112} ${y-62}h224v56h-94l-14 20l-10 -20h-106z" fill="#fff" ${RCL}/>${rc_en(x,y-25,'Aleichem shalom',23,'#2b1c10',600,'middle')}</g>`;
-  await byHand({W:900,H:1350,bg:'#1c2752',box:[150,320,660,980],say:'“Shalom aleichem!” I say it to three people.',back:()=>yard(st),
-   things:()=>P.map(([,x],i)=>({k:'abc'[i],x:x-52,y:890,w:104,h:340,dot:hi.has(i)?0:1,name:'Greet him',art:they[i],tap:ui=>{if(hi.has(i))return;hi.add(i);A.tone(523+i*60,.25,.07);if(hi.size===3){ui.busy=1;later(1300,()=>ui.done())}ui.draw()}})),front:()=>[...hi].map(i=>bub([275,600,690][i],[885,885,810][i])).join('')})}if(gone())return;
- easel(900,1350,450,yard(st)+they.join(''));Z=[470,820,650];shulFit();
+  await hand9({say:'“Shalom aleichem!” I say it to three people.',back:()=>yard(st),
+   things:()=>P.map(([,x],i)=>({k:'abc'[i],x:x-62,y:690,w:124,h:560,dot:hi.has(i)?0:1,name:'Greet him',art:they[i],tap:ui=>{if(hi.has(i))return;hi.add(i);A.tone(523+i*60,.25,.07);if(hi.size===3){ui.busy=1;later(1300,()=>ui.done())}ui.draw()}})),front:()=>[...hi].map(i=>bub([285,560,710][i],[615,615,535][i])).join('')})}if(gone())return;
+ porch9(yard(st)+they.join(''));
  await until('rc','One of them turns to me. “Shalom aleichem!”','',shuffle([['back','“Aleichem shalom”'],['night','“Good night”']]),'back',{night:'The answer turns his words round, and gives the peace back to him.'});if(gone())return;
- {let on2=0;const ring=()=>[['fm0',330],['m_shab',360],['fm1',330],['fm3',330]].map(([k,h],i)=>`<g>${man(k,0,0,h,i>1)}<animateMotion dur="6s" begin="${-i*1.5}s" repeatCount="indefinite" path="M300 1225A165 30 0 1 1 630 1225A165 30 0 1 1 300 1225"/></g>`).join('');
-  await byHand({W:900,H:1350,bg:'#1c2752',box:[130,320,660,980],say:'Somebody starts to sing, and arms go round shoulders. It’s a custom to dance after the blessing.',back:()=>yard(st,0)+(on2?ring():[['fm3',400],['fm0',500],['fm1',610]].map(([k,x],i)=>man(k,x,1225,330,i>1)).join('')+shab(230,1240,360)),
-   things:()=>[on2?null:{k:'dance',x:400,y:920,w:220,h:330,name:'The circle',tap:ui=>{on2=1;[523,587,659,587,523,659,784].forEach((f,i)=>A.tone(f,.3,.06,i*.22,'triangle'));ui.say('');ui.draw()}},{k:'home',x:620,y:1120,w:160,h:110,name:'The way home',tap:ui=>{A.step();ui.done()}}]})}if(gone())return;
+ {let on2=0;/* three of us, arms over shoulders, and the others stand round and sing. The feet on the ground stay there and we sway over them */
+  const H=tallAt('rc_porch','rc_dance',485,1185,1),w=H*META.rc_dance[0]/META.rc_dance[1],ring=()=>`<ellipse cx="485" cy="1181" rx="${w*.4}" ry="20" fill="#0a0f2a" opacity=".4"/><g class="rc_dn" style="transform-origin:485px 1185px">${pic('rc_dance',485-w/2,1185-H,w,H)}</g>`;
+  await hand9({say:'Somebody starts to sing, and arms go round shoulders. It’s a custom to dance after the blessing.',back:()=>yard({...st,at:'out'},0)+(on2?ring():P.map(q=>at9(...q)).join('')+me9('out')),
+   things:()=>[on2?null:{k:'dance',x:580,y:690,w:240,h:560,name:'The circle',tap:ui=>{on2=1;[523,587,659,587,523,659,784].forEach((f,i)=>A.tone(f,.3,.06,i*.22,'triangle'));ui.say('');ui.draw()}},{k:'home',x:665,y:1212,w:170,h:103,name:'The way home',tap:ui=>{A.step();ui.done()}}]})}if(gone())return;
  done(weekend?'I blessed the moon the next Saturday night.':'I blessed the moon on a weeknight.')})()}

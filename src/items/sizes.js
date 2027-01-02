@@ -19,6 +19,8 @@ RULER={
  home2:{eye:392,up:130,tops:[[338,470,842,506,560,650]]},meal3:{eye:431,up:116,tops:[[200,560,1110,880,82]]},melaveh:{eye:431,up:116,tops:[[200,560,1110,880,82]]},
  /* close to a table */
  ml_home:{eye:152,up:206,tops:[[0,895,900,1260,75]]},ml_many:{eye:287,up:159,tops:[[140,430,770,765,75]]},ml_shab:{eye:287,up:159,tops:[[140,430,770,765,75]]},ml_suk:{eye:-40,up:220,tops:[[0,660,900,1230,75]]},
+ /* the sukkah at night: the table's sides meet at 231, and its far plate says 6.4, his glass 8.7 */
+ suk_ne:{eye:231,up:163,tops:[[0,846,900,1378,75]]},suk_nn:{eye:231,up:163,tops:[[0,846,900,1378,75]]},
  ntab:{eye:142,up:168,tops:[[0,640,900,1210,75]]},ntab_g:{eye:142,up:168,tops:[[0,640,900,1210,75]]},npour:{cm:13},
  sh_counter:{cm:9},hv_board:{cm:7.5},fr_open:{cm:6.5},jshop:{eye:200,up:180,tops:[[0,840,900,1280,72]]},
  /* outside. The bench in the park is 90 and the women far off agree; in the street the front door says .5 at 624 and the garden wall 1 at 744; at the shul, the arch and the gateposts */
@@ -34,6 +36,11 @@ RULER={
  hall:{eye:496,up:312},kiddush:{eye:640,up:215,tops:[[60,800,480,930,75],[870,800,1300,930,75]]},aisle:{eye:595,up:145,tops:[[270,830,650,1075,1204,1204]]},nr_bed:{eye:567,up:125},nr_kit:{eye:567,up:125},nr_open:{eye:567,up:125},hshop:{eye:400,up:165},
  work:{eye:620,up:157,tops:[[0,880,900,1080,75]]},bed_m1:{eye:620,up:105,tops:[[80,800,300,870,900,980]]},bed_m1s:{eye:620,up:105,tops:[[80,800,300,870,900,980]]},bed_m2:{eye:480,up:170},/* their bedroom: the bedside table is 60 and the bench 45 */
  dlight:{eye:420,up:136,tops:[[150,600,520,690,900,915]]},purt:{eye:-190,up:213,tops:[[0,560,900,1130,75]]},/* the man at the candles, and the wine bottle */
+ tu_gard:{eye:368,up:206},/* the shul's garden: the door is 89 high at 457, and the wall by the gate comes out at a metre */
+ cs_shop:{eye:551,up:171},/* the clothes shop: the counter is 95, and its front corner and its back corner meet the eye line at 551 */
+ rc_porch:{eye:766,up:140,tops:[[200,860,380,890,49]]},/* the shul porch at night: the door is 205 and its step 40, and the roof and the kerb meet at 766. Its top step is where I stand in the doorway */
+ cs_lab:{skip:1},cs_wood:{skip:1},win_sun:{skip:1},win_dusk:{skip:1},win_star:{skip:1},/* looked at from above, and through my window */
+ nb_door:{eye:356,up:150},/* our neighbour's door: she is 165, on her doorstep at 1457 */
  town:{skip:1},map:{skip:1},theatre:{skip:1},sky3:{skip:1},hanuk:{skip:1},rabbi6:{skip:1},hv_hands:{skip:1},
  /* drawn in code */
  balcony:{mark:'M-3000 596H4000V610H-3000Z',eye:390,up:120},
@@ -55,9 +62,9 @@ const CM={'w_*':165,'w_pstretch':173,'m_*':177,'m_pstretch':185,m_bike:195,'fm_*
  /* in shul: standing to the floor, and from behind a pew */
  'km?l*':177,'kw?l*':165,adon0:150,adon1:140,adon2:141,adon3:134,adon4:123,
  /* for what is drawn in code: tallAt(room,'baby',x,y) */
- baby:50,child:120,'kd*':118,basket:45,cot:95,carseat:60,chair:85,table:75,worktop:90,door:205,pew:95,
+ baby:50,child:120,'kd*':118,tu_k0:120,tu_k1:115,tu_k2:122,tu_k3:118,tu_k4:119,tu_hole:0,'fs_*':0,'ft_*':0,fu_green:4,'sho_*':179,bp_clay:10,bp_pan:12,bp_glass:11,bp_pot0:0,bp_tong:0,bp_fork:19,bp_foilc:0,basket:45,cot:95,carseat:60,chair:85,table:75,worktop:90,door:205,pew:95,
  pretzel:62,'dog*':62,car2_s:150,'car0_*':150,coffee_mach:40,milk_jug:11,bbq_grid:45,car2_f:150,car2_b:150,'car_m_*':195,'car_w_*':165,carbig_m:130,carbig_w:165,bike:107,
- cool_o:55,cool_s:37,pl_red4:18,meat_sl:16,kn_brd:15,sh_wine:31,hv_wine:31,sh_kcup:13,'hv_cup*':13,jcup:14,sh_candles0:38,sh_candles1:40,cand:22,hanuk:26,sh_challot_cover:26,sh_challot_cut:26,sh_challot:25,ml_cov:17,ml_two:16,ml_cut:13,
+ cool_o:55,cool_s:37,pl_red4:18,meat_sl:16,kn_brd:15,sh_wine:31,hv_wine:31,sh_kcup:13,'hv_cup*':13,jcup:14,sh_candles0:38,sh_candles1:40,cand:22,hanuk:26,sh_challot_cover:26,sh_challot_cut:26,sh_challot:25,ml_cov:17,ml_two:16,ml_cut:13,rh_cov:20,rh_two:20,rh_cut:20,rh_honey:12,rh_apple:13,
  ml_chick:13,ml_soup:19,ml_salad:12,sh_salad:12,ml_salt:9,sh_salt:9,'br*':21,'ap*':9.5,'ba*':14,bath:0,bath_n:0,'yo*':12,'oj*':13,'gl*':14,'ru*':17,rusk:5,rusk2:5,bagel:9.5,dnut:8,sv_past:20,tw_guavas:16,
  hv_candle0:25,hv_candle1:28,hv_match:9,hv_clove:11,hv_cinn:8,hv_box:12,hv_mint:11,sh_tissues:17,sh_tv:80,sh_urn:42,sh_urn_open:34,
  k_pot:20,k_pot_r:22,k_pot_s:22,k_pot_t:22,'k_bowl*':20,'k_mug*':11,'k_spoon*':24,rjar:18,p_crack:20,p_chee:11,p_juice:21,p_sweet:20,trol:62,
@@ -70,6 +77,7 @@ const CM={'w_*':165,'w_pstretch':173,'m_*':177,'m_pstretch':185,m_bike:195,'fm_*
  ,yt_hob:58.5,yt_pot0:22,yt_soup0:22,yt_soup1:22,yt_stew:22,yt_sauce:27,yt_kettle:18,yt_candle:24,yt_eggs:12,yt_fish:12,yt_rice:12,yt_noodles:12,yt_bread:11,se_m:128,se_w:128,se_cup0:15,se_cup1:15,se_salt:10,se_matzot:14.7,se_matza:11.5,se_cover:12,se_big:12.2,se_small:9,se_spud:6,se_potato:10.4,se_dish:10.4,se_korech:11.5,se_afik:10.5,se_leaf:7,se_plate:37,se_cush:19,se_sauc:5.8,se_book:8.6,se_chick:18,se_salad:13.5,se_beans:13.5
  ,bf_bread:12,bf_slice:8,bf_bisc:7,bf_rusk:6,bf_crumbs:3,bf_pasta:24,bf_beer:24,bf_bottle:24,bf_flakes:10,bf_flour:18,bf_rice:10,bf_lentils:10,bf_tin:13,bf_matza:18,bf_eggs:9,bf_potato:10,bf_sack:28,bk_foil:12,bk_kettle:24,bk_pot:22,bk_cloth:9,bk_spray:26,bp_trays:42
  ,sid_open:24,tw_jersey:85,tw_socks:42,tw_rail0:160
+ ,'su_*':130,'co_*':130/* on a hanger, from the hook to the hem */,rc_dance:184,rc_moon1:0,rc_moon2:0,rc_cloud1:0,rc_cloud2:0,cs_ceil:0,cs_till:0
  ,'gm_*':177,gm0:177,gm1:177,gm2:177,gm3:177,'bm_*':177,'bw_*':177,'bs_*':177,s2_cloth:0,s2_egg:0,s2_zeroa:0,s2_maror:0,s2_charoset:0,s2_chaz:0,kd5:118,kd0:116,kd2:118,kd3:122,kd4:118};
 const cmOf=n=>{if(n in CM)return CM[n];const k=Object.keys(CM).find(k=>/[*?]/.test(k)&&new RegExp('^'+k.replace('?','.').replace('*','.*')+'$').test(n));return k?CM[k]:0},
  /* pixels to a centimetre, for something that stands at x,y in that room: on a table if that's where x,y is, and if not on the floor */
