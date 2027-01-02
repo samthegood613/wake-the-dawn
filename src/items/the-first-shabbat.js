@@ -27,7 +27,7 @@ function firstShabbat(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
   big=(o={})=>{const Y=1590,c=o.bare?{w:'w_stand',m:'m_stand'}:{w:o.eyes?'bw_eyes':'bw_bride',m:'bm_groom'},x1=o.bare?960:1120,x2=o.bare?1180:1640,cnd=PUT.cand;
    box7(2740,1690,`<rect x="-2000" y="1600" width="6800" height="3000" fill="#a5623b"/><g transform="translate(0 3378) scale(1 -1)">${pic('sv_room',0,0,2740,1690)}</g><rect y="2490" width="2740" height="1000" fill="#a5623b"/>${pic('sv_room',0,0,2740,1690)}${pic('sv_day',0,214.4,2740,569)}${o.bare?'':'<rect y="214" width="2740" height="569" fill="#f3a04e" opacity=".2"/>'/* the candles are lit before sunset */}${pic('sv_table',0,890,2740,550)}${on.lit?'<circle cx="1372" cy="1010" r="210" fill="#ffc75e" opacity=".2"/>':''}`+things()
     +(o.tap?thing7('cand','The candles',1262,940,220,180,dot7B(1372,1060)):'')+whoAt('sv_room',c.w,o.bare&&!W?x2:x1,Y)+whoAt('sv_room',c.m,o.bare&&!W?x1:x2,Y)
-    +(o.bare?`<ellipse cx="1560" cy="1604" rx="290" ry="18" fill="#2a1408" opacity=".3"/><path d="M1300 1480L1316 1604H1804L1820 1480Z" fill="#c99a68" ${INK7}/><path d="M1288 1460H1832V1494H1288Z" fill="#d9ae7c" ${INK7}/>${tag7(1560,1556,'From the wedding',40)}`+[['cand','My grandmother’s candlesticks',1366],['cup','The cup',1500],['cover','The challot and their cover',1634],['wine','The wine',1768]].map(([k,t,x])=>on[k]?'':thing7(k,t,x-70,1260,140,204,prop7(PUT[k][0],x,1474,tallAt('sv_room',PUT[k][0],x,1590,1)*META[PUT[k][0]][0]/META[PUT[k][0]][1])+(o.still?'':dot7B(x,1400)))).join(''):''),o.bare?[874,880,968,760]:[960,830,840,800],1);still8()},
+    +(o.bare&&!o.away?`<ellipse cx="1560" cy="1604" rx="290" ry="18" fill="#2a1408" opacity=".3"/><path d="M1300 1480L1316 1604H1804L1820 1480Z" fill="#c99a68" ${INK7}/><path d="M1288 1460H1832V1494H1288Z" fill="#d9ae7c" ${INK7}/>${tag7(1560,1556,'From the wedding',40)}`+[['cand','My grandmother’s candlesticks',1366],['cup','The cup',1500],['cover','The challot and their cover',1634],['wine','The wine',1768]].map(([k,t,x])=>on[k]?'':thing7(k,t,x-70,1260,140,204,prop7(PUT[k][0],x,1474,tallAt('sv_room',PUT[k][0],x,1590,1)*META[PUT[k][0]][0]/META[PUT[k][0]][1])+(o.still?'':dot7B(x,1400)))).join('')+(o.fold?thing7('box','The empty box',1288,1440,544,170,dot7B(1560,1500)):''):''),o.bare?[874,880,968,760]:[960,830,840,800],1);still8()},
   /* our own home, late at night: nothing on the table */
   home=()=>{const Y=738;box7(1200,800,`<rect x="-1500" y="-1500" width="4200" height="1510" fill="#d9ccb8"/><rect x="-1500" y="790" width="4200" height="1500" fill="#b4854f"/>${pic('home2',0,0,1200,800)}<path d="M62 78L270 152V440L62 480Z" fill="#141a45" opacity=".62"/><rect width="1200" height="800" fill="#141a45" opacity=".13"/>`+whoAt('home2','bw_bride',500,Y)+whoAt('home2','bm_groom',650,Y),[318,262,560,490],1);still8()},
   /* everyone in their seats. tap: me and pal, for Kiddush */
@@ -43,7 +43,9 @@ function firstShabbat(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
   wine:[`${pal}: “The wine is from the Rabbi and his wife.”`,'There’s a card on it: “For your first Shabbat.”']};
  S.t=960;await next(()=>big({bare:1}));if(gone())return;
  c='Friday afternoon, in the hall. Ezra and Noa are making us a sheva brachot tonight, and we bring our own things for our two places.';s='';
- while(['cand','cup','cover','wine'].some(k=>!on[k])){big({bare:1});q=await pickOne(c,s,[]);if(gone())return;if(!HV[q]||on[q])continue;on[q]=1;A.cloth();if(Object.keys(PUT).every(k=>on[k])){big({bare:1,still:1});await okay(HV[q][0],HV[q][1],'Go on');if(gone())return}else[c,s]=HV[q]}
+ while(['cand','cup','cover','wine'].some(k=>!on[k])){big({bare:1});q=await pickOne(c,s,[]);if(gone())return;if(!HV[q]||on[q])continue;on[q]=1;A.cloth();[c,s]=HV[q]}
+ /* the box is empty, and I put it away */
+ big({bare:1,still:1,fold:1});for(;;){q=await pickOne(c,s,[]);if(gone())return;if(q==='box')break}A.cloth();big({bare:1,still:1,away:1});
  A.good(2);await okay('Our places are laid, and there are twenty-two more.','Everything is here before Shabbat, so nobody has to carry anything.','Get dressed');if(gone())return;
 
  /* ================= 2. the candles, the bracha, and then her prayer ================= */
@@ -85,8 +87,9 @@ function firstShabbat(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
   while(done.length<6){const i=done.length;hall.tap=MEN.filter(k=>!done.includes(k));hall.tags=Object.fromEntries(hall.tap.map(k=>[k,nm(k)]));shevaHall(hall,cam);q=await pickOne(c,'',[]);if(gone())return;if(!hall.tap.includes(q))continue;
    cam=shevaX;hall.tap=[];hall.tags={[q]:nm(q)};shevaHall(hall,SHP[q][0]);await say7(q,i);if(gone())return;done.push(q);c=i===5?'':i===4?'And the last one before the wine?':'And the next one?'}
   hall.up='rb';hall.kcup=0;hall.tap=[];hall.tags={};shevaHall(hall,1180,[0,1120,800,1010]);await okay('The Rabbi lifts the cup of bentshing for the seventh.','','Listen');if(gone())return;await say7('rb',6);if(gone())return}
- await shevaMix(gone,hall);if(gone())return;shevaHall(hall,1180,[0,1120,800,1010]);await okay('The Rabbi drinks first.','','Go on');if(gone())return;
- hall.up='';hall.kcup=1443;shevaHall(hall,1370);if(W){await okay('Then the cup comes to Daniel, and he drinks.','','Go on');if(gone())return}else{hall.tap=['bride'];shevaHall(hall,1370);for(;;){q=await pickOne('Then the cup comes to me, and I drink. I give it to Rachel.','',[]);if(gone())return;if(q==='bride')break}hall.tap=[]}
+ await shevaMix(gone,hall);if(gone())return;shevaHall(hall,1180,[0,1120,800,1010]);cap('The Rabbi drinks first.');await wait(rewinding()?0:2200);if(gone())return;
+ /* the cup comes down to the two of us: Daniel drinks, and then Rachel */
+ hall.up='';hall.kcup=1443;hall.tap=[W?'groom':'bride'];shevaHall(hall,1370);for(;;){q=await pickOne(W?'Then the cup comes down to us. I hand it to Daniel, and he drinks.':'Then the cup comes to me, and I drink. I give it to Rachel.','',[]);if(gone())return;if(q===hall.tap[0])break}hall.tap=[];
  hall.kcup=1297;shevaHall(hall,1370);await okay(W?'And then it comes to me.':'Rachel drinks.','','L’chaim');if(gone())return;
  await okay('We leave our cup and the candlesticks here until Shabbat is out.','','Walk home');if(gone())return;A.door();
 

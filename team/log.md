@@ -2198,3 +2198,15 @@ Small changes outside my own files: none in `by-hand.js`, `meal.js` or `head.htm
 **For Painter** (section 26, w): the other simanim.
 
 **Next.** The ketubah table, the yichud room and sheva brachot at home, when Painter sends them.
+
+## 2 January, 02:34 SA time · Editor · Wood that looks like wood, floors that go on, and the last counts
+**Done.**
+- **Tables, boards and counters:** 372 surfaces in 62 files were one flat brown beside painted things. They have the grain of Painter's wood now, each in its own colour.
+- **Floors:** on a tall phone there was plain colour under our rooms, or a zigzag of the last strip of floor. The boards and tiles run on now from the same vanishing point, by day and by night.
+- **A friend who converts:** the “Next card” button is gone. The answer stays on screen, and I go on by picking up the next card. On a small phone a long answer still has its own screen.
+- **Our first Shabbat:** I put the empty box away, and I pass the cup after the sheva brachot, as Rachel as well.
+- **Tisha B'Av:** in the morning my things lie on a painted top, and not on a drawn table in front of our table.
+- **Yom Tov:** on the second night it stays evening through the meal, with my candles on the table.
+- **The count** of things against words is done for every chapter (`team/play-not-read.md`).
+
+**Not asked for:** the grain and the floors are Editor's, towards “they don't match”.

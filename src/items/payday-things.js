@@ -61,7 +61,7 @@ async bike2({buy,gone,next,street,us,W}){let on=0;await makeBike();buy();S.t=620
 
 async coat({buy,gone,next,street,room,me}){let on=0;buy();S.t=480;await next();if(gone())return;
  const H=tallAt('living','w_stand',780,744,1);
- await byHand({W:1200,H:800,bg:'#b99874',box:deepBox([640,230,460,530],800),say:'My new coat hangs by the door.',back:()=>roomPic('living','').replace(nicePd(),nicePd('coat'))+whoAt('living','w_stand',780,744)+(on?coatOn('w_stand',780,744,H):''),
+ await byHand({W:1200,H:800,bg:'#e0d5c4',box:deepBox([640,230,460,530],800),say:'My new coat hangs by the door.',back:()=>roomPic('living','').replace(nicePd(),nicePd('coat'))+whoAt('living','w_stand',780,744)+(on?coatOn('w_stand',780,744,H):''),
   things:()=>on?[]:[{k:'coat',x:940,y:292,w:120,h:200,name:'My new coat',art:`<g transform="translate(${HOOK[0]} ${HOOK[1]}) scale(.72)">${coatPd}</g>`}],places:()=>({me:[690,250,180,500,'I put it on']}),
   drop:(k,p,ui)=>{on=1;A.cloth();ui.busy=1;ui.say('It fits.');ui.wait(1500).then(()=>ui.done());return true}});if(gone())return;
  await newBracha(0,gone);if(gone())return;A.door();await next();if(gone())return;
@@ -89,7 +89,7 @@ async chair({buy,gone,next,room,me,us,pal,palAt,K}){let at=0,q;S.t=1000;await ne
  await byHand({W:1200,H:800,bg:'#b99874',box:deepBox([10,300,620,470],800),say:'The cushion goes back.',back:()=>bare()+me(480),things:()=>at?[]:[{k:'cush',x:350,y:530,w:130,h:110,name:'The cushion',art:`<g transform="translate(420 600) scale(.95)">${cushPd}</g>`}],places:()=>({seat:[40,520,230,150,'On the armchair']}),
   drop:(k,p,ui)=>{at=1;A.cloth();ui.busy=1;ui.say('');ui.wait(900).then(()=>ui.done());return true}});if(gone())return;
  await newBracha(us,gone);if(gone())return;
- await byHand({W:1200,H:800,bg:'#b99874',box:deepBox([10,300,620,470],800),say:'I’ve got a book to read.',back:()=>roomPic('living','')+me(480)+(us?palAt(620):''),things:()=>[{k:'seat',x:30,y:440,w:250,h:310,name:'The armchair. I sit down',tap:ui=>{A.cloth();ui.done()}}]});if(gone())return;
+ await byHand({W:1200,H:800,bg:'#e0d5c4',box:deepBox([10,300,620,470],800),say:'I’ve got a book to read.',back:()=>roomPic('living','')+me(480)+(us?palAt(620):''),things:()=>[{k:'seat',x:30,y:440,w:250,h:310,name:'The armchair. I sit down',tap:ui=>{A.cloth();ui.done()}}]});if(gone())return;
  /* from the chair: my knees, my book and the room */
  await next(()=>{easel(1200,800,620,`<g style="filter:blur(2px)">${roomPic('living','')}</g><path d="M330 900Q350 700 470 690H770Q890 700 910 900Z" fill="${S.who==='w'?'#3f6796':'#3c4250'}" ${INK7}/><g transform="translate(620 640)"><path d="M0 -70Q-90 -110 -190 -80V90Q-90 62 0 100Q90 62 190 90V-80Q90 -110 0 -70Z" fill="#fffaf0" ${INK7}/><path d="M0 -70V100M-160 -50q60 -14 130 8M-160 -20q60 -14 130 8M-160 10q60 -14 130 8M-160 40q60 -14 130 8M160 -50q-60 -14 -130 8M160 -20q-60 -14 -130 8M160 10q-60 -14 -130 8M160 40q-60 -14 -130 8" fill="none" stroke="#8a7d68" stroke-width="4"/></g><g transform="translate(408 690) rotate(28) scale(.3)">${pic('hL',-144,0,289,460)}</g><g transform="translate(832 690) rotate(-28) scale(.3)">${pic('hR',-144,0,283,460)}</g>`);Z=[620,520,560];shulFit()});if(gone())return;
  await okay('I read by the window until supper.','')},

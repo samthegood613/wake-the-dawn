@@ -54,7 +54,7 @@ Things, choices and go-ons, at 390 by 780. Where the two are the same, the words
 | Noa’s mezuzot and the new dishes | 47 / 24 / 30, 46% | 63 / 20 / 19, 61% |
 | A day out: the phone, the foods, Noa’s door, shul | 148 / 42 / 81, 54% | 156 / 42 / 73, 57% |
 | Breakfast | 113 / 103 / 33, 45% | the same |
-| The two mornings, as Daniel | not counted | 118 / 156 / 50, 36% |
+| The two mornings, as Daniel | not counted | 236 / 94 / 32, 65%. The first count, 36%, missed what I tap in a room |
 | Messages after davening | 33 / 46 / 0, 41% | the same |
 | Kaddish, being called up, the Kohanim, rain | 100 / 15 / 32, 68% | the same |
 | The short morning | 0 / 0 / 0 | the same. It is a card of ticks |
@@ -74,6 +74,20 @@ Things, choices and go-ons, at 390 by 780. Where the two are the same, the words
 | The food bank | 57 / 4 / 3, 89% | the same |
 | The Torah school | 139 / 13 / 13, 84% | the same |
 | The eruv | 84 / 33 / 26, 58% | the same |
+
+| Chapter, counted on 2 January | Things, choices, go on | Share |
+|---|---|---|
+| The ten units | 70 / 13 / 41 | 56% |
+| The twins | 156 / 45 / 120 | 48% |
+| A friend who converts | 107 / 128 / 208 | 24%. They are question cards, as Sam asked. Since then the next card is the way on, with the answer still on screen |
+| The days by the sea | 68 / 7 / 21 | 70% |
+| Our first Shabbat | 77 / 12 / 80 | 45%. Since then I put the box away and pass the cup myself. Most of what is left is the brachot, a line at a time |
+| The wedding | 117 / 9 / 82 | 56% |
+| The first seder | 49 / 9 / 38 | 51% |
+| The second seder | 172 / 10 / 48 | 74% |
+| The chagim | 115 / 19 / 55 | 60% |
+| The same evening | 38 / 5 / 7 | 76% |
+| The wedding presents | 100 / 4 / 21 | 80% |
 
 The mornings’ choices are the brachot and the words of davening, breakfast’s are the brachot, and the milk spoon’s are my messages to my Rabbi, so all of them are words I say.
 
