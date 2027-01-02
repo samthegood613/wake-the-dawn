@@ -2326,7 +2326,7 @@ Next: first Shabbat, breakfast and the messages (under half of their taps are on
 ## 2 January, 21:15 SA time · Editor · Handing over to Builder
 **Sam:** "Painter is out of usage for 6 more days so we must go to artist … let's get ready to hand all back over to builder as his usage resets on Sunday night".
 **Works.** Everything is merged into `next`, and the children's link is made from it. The full round of tests was last played in the afternoon; since then each changed chapter has been played by itself. **Builder: play the full round once before you build.**
-**Doesn't yet.** What is still drawn in code is in the queue, sections 26 and 27. Twelve things wait for Sam: `team/waiting.md`.
+**Doesn't yet.** What is still drawn in code is in the queue, sections 26 and 27. Sam has answered everything that waited for him: `team/decisions.md`, and what to build from it is in `team/for-builder.md`.
 **Artist** has painted ten pictures tonight. Six are in `originals/`, and none is cut out. `team/for-builder.md` says which.
 **My hourly check is off.** I'm back on Monday 4 January at 20:00.
 **Next.** `team/for-builder.md`, from the top.

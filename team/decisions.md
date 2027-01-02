@@ -816,3 +816,19 @@ Asked whether ChatGPT's three pages about the boy and his bear (`originals/zikar
 - Kiddush on the first night of Sukkot, with guests: "Yes, Josh makes it".
 - Wooden bricks, and counting with beads, on Shabbat: "Both are fine".
 - The words said over the eruv, with our vowels: "Yes".
+
+## Sam's answers, 2 January 2027, 20:43 to 20:47
+His choices, with his own words in quotation marks.
+- **The Rabbi, standing** (`team/rabbi/stage-2-body-c.png`): "Yes, this is me". "Make me a metal watch for Shabbat".
+- **The chapter list in twelve rows:** "Yes, like this".
+- **Daniel in tefillin:** change it. "Box doesn't look quite right on his arm and neither are the head straps, they start in thin air and don't go down far enough. Head Tefillin also need to go a little higher up so that the bottom of the box is above the top of the hairline".
+- **Simchat Torah in the shul:** use it.
+- **Selichot, before dawn:** change it. "More diversity amongst women Head covering".
+- **The Beth Din:** use it. "But their heads should not all turn the same way in unison".
+- **The hall for sheva brachot:** change it. "Foundation is good but is has two rows of people on the left and no one on the other sides of the tables in the middle".
+- **The friends at Kiddush, painted again:** use it.
+- **The third meal:** change it. "Pretty good but some repeated characters like the black guy in the green jersey".
+- **Tisha B'Av by day, and the twins' first candles:** change it. "Tisha B'Av is good but give us some married women too. The twins candles must be painted and match the others".
+- **Daniel on his bicycle, with a helmet:** use it.
+- **Buchu:** "Leave buchu out".
+- **Saving up on a tenth:** "Yes, let them save". Someone who gives a tenth can save for a few months and buy.
