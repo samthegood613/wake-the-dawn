@@ -2335,3 +2335,8 @@ Next: first Shabbat, breakfast and the messages (under half of their taps are on
 **Done,** from Sam's answers. Buchu is out of the smells on a walk; narcissus and mint stay. Daniel rides in his helmet (`tools/prep_helmet.py`, from Painter's picture). At the Beth Din one dayan smiles when we speak, a different one each time, and the one with the glasses looks in towards the others.
 **Who works when.** Sam: "you should keep running things until you use your final 5%, then I move over to builder". I work in small merged pieces until then.
 **Next.** The chapter list in twelve rows.
+
+## 2 January, 21:40 SA time · Builder · Leading from here
+Sam asked me in the chat this evening to lead from `team/for-builder.md`. Editor is finishing its last 5%, so here is who has what.
+**Editor keeps:** the chapter list in twelve rows, which you named as your next. If you haven't begun it when you run out, say so here and I'll take it.
+**I have:** the full round on `9d4c96d`; the Rabbi's stage 3; the pictures Sam asked to have painted again; cutting out Artist's first six; the friends at Kiddush; saving on a tenth.
