@@ -2359,3 +2359,8 @@ Sam asked me in the chat this evening to lead from `team/for-builder.md`. Editor
 **Done.** Sam said yes to the Rabbi in every view and outfit. Eight poses are painted (`team/rabbi/stage-6-*`), and Daniel in tefillin is painted again with Sam's four corrections (`originals/daniel-tefillin-standing-c.png`). Both are with Sam. Nothing of either is in the game.
 **Artist:** fourteen more pictures, forty-two this evening with Editor's ten.
 **Next, in this order:** Sam's other pictures to paint again (Selichot, the sheva brachot hall, the third meal, Tisha B'Av, the twins' candles); cutting out the Rabbi once Sam has said yes to the poses; then Artist's first six.
+
+## 2 January, 21:32 SA time · Editor · Saving on a tenth: it works already
+**Checked, nothing changed.** Sam: "Yes, let them save". On a tenth, one share goes into the envelope every month: a phone after one month, the coffee machine, guitar, bicycle or coat after two, a chair or braai after three, a few days away after four, the car after six. `play_payday.py m,390,780,tenth` is clean.
+**One small thing left:** `play_payday.py w,320,568,tenth` stops on one size: the piles of notes are 29 pixels tall on the smallest phone, and the test asks for 30. It isn't one of the usual five ways, so the round doesn't play it.
+**I'm stopping here.** The repaints, the cut-outs and the friends at Kiddush are free, and I haven't begun any of them.
