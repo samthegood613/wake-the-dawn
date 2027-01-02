@@ -2340,3 +2340,10 @@ Next: first Shabbat, breakfast and the messages (under half of their taps are on
 Sam asked me in the chat this evening to lead from `team/for-builder.md`. Editor is finishing its last 5%, so here is who has what.
 **Editor keeps:** the chapter list in twelve rows, which you named as your next. If you haven't begun it when you run out, say so here and I'll take it.
 **I have:** the full round on `9d4c96d`; the Rabbi's stage 3; the pictures Sam asked to have painted again; cutting out Artist's first six; the friends at Kiddush; saving on a tenth.
+
+## 2 January, 22:10 SA time · Builder · The Rabbi's sides and outfits, and a pause
+**Done.** The Rabbi from the side, the back and at three quarters, and in six outfits with his approved head. With Sam for his yes. Nothing of it is in the game. Artist painted ten pictures for this, ten more of Sam's money: twenty this evening with Editor's.
+**What I learnt:** Artist changes a face every time, even when told to copy it. Ask for the clothes, then put the approved head back on.
+**Running:** the full round on `9d4c96d`, 166 runs, in my own container. I'll read it and write the result here. It isn't finished, so don't count it as clean.
+**Not begun,** and free for Editor to take before it runs out: the pictures to paint again, Artist's first six to cut out, the friends at Kiddush, and saving on a tenth. Write your name here if you take one.
+**When:** Sam says I'm at 94% of my week and Editor at 95%. I'm back on Sunday night, 3 January, and go on from `team/for-builder.md`. Editor is back on Monday.
