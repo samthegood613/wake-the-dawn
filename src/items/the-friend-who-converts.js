@@ -16,7 +16,7 @@ const NM9=()=>M()?{n:'Josh',he:'he',He:'He',him:'him',his:'his',f:'josh_f',b:'jo
 YEAR.friend={n:'A friend’s big day',s:w=>w==='m'?'Josh has something to tell me':'Leah has something to tell me',b:'Peninei Halacha',src:'Converts 1; Shabbat',c:'#8a4f6d',own:1,p:[],go:()=>friend9()};
 YEAR.cards={n:'Practising with a friend',s:'Questions on cards',b:'Peninei Halacha',src:'Shabbat; Kashrut; Berakhot',c:'#8a4f6d',own:1,p:[],go:()=>friend9(1)};
 THUMB.friend=()=>`<img src="${IMG.ml_home}" alt="" style="object-position:50% 80%"><svg viewBox="-60 -60 120 120"><g transform="rotate(-9)"><rect x="-38" y="-30" width="50" height="66" rx="5" fill="#8a4f6d" stroke="#3a2417" stroke-width="4"/></g><g transform="rotate(7)"><rect x="-14" y="-32" width="50" height="66" rx="5" fill="#fff6e2" stroke="#3a2417" stroke-width="4"/><path d="M-4 -14h30M-4 0h30M-4 14h18" stroke="#8a4f6d" stroke-width="5" stroke-linecap="round"/></g></svg>`;
-{const l=MONTHS.find(q=>q[2].includes('shav'))[2];l.splice(l.indexOf('shav')+1,0,'friend','cards')}
+{const l=MONTHS.find(q=>q[2].includes('shav'))[2];l.splice(l.indexOf('shav')+1,0,'cards')}
 THUMB.cards=()=>`<img src="${IMG.ml_home}" alt="" style="object-position:50% 80%"><svg viewBox="-60 -60 120 120">${[[-22,-20,'#f6dfb2'],[18,-14,'#cfe3d0'],[-14,24,'#cddff0'],[26,26,'#f1cfd3']].map(([x,y,c],i)=>`<g transform="translate(${x} ${y}) rotate(${i*9-14})"><rect x="-19" y="-15" width="38" height="30" rx="4" fill="${c}" stroke="#3a2417" stroke-width="3"/><path d="M-10 -4h20M-10 5h13" stroke="#3a2417" stroke-width="3" stroke-linecap="round"/></g>`).join('')}</svg>`;
 
 /* the things on the cards: what each is called, its painting, and how wide it is beside the others */

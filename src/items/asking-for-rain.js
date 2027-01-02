@@ -24,4 +24,4 @@ async function askForRain(gone,d=new Date(),night=0){const win=rainTime(d,night)
     n=2;A.good(3);ui.say(win?'In Shema Koleinu I can ask for anything, so I ask for rain there.':'I go back to the bracha for the year, and carry on from there.',win?'If I’ve passed that too, I go back to the bracha for the year. If I’ve finished, I say the Amidah again.':'If I’ve finished, I say the Amidah again.');ui.draw()}}}),
   bar:()=>n>1?['Carry on with the Amidah',ui=>ui.done()]:null})}
 /* by itself: index.html#parts, on today's date */
-async function rainPart(w,d,night){const my=++run,gone=()=>my!==run;S={...fresh(w,2),pose:'up',L:1};S.Ls=1;mode='shul';shut();$('#title').classList.remove('on');A.on();S.t=night?1150:480;S.f.dressed=1;await askForRain(gone,d,night);if(!gone())toChapters()}
+async function rainPart(w,d,night){const my=++run,gone=()=>my!==run;S={...fresh(w,2),pose:'up',L:1};S.Ls=1;mode='shul';shut();$('#title').classList.remove('on');A.on();S.t=night?1150:480;S.f.dressed=1;await askForRain(gone,d,night);if(!gone())partOver('I know from which night to ask for rain.')}

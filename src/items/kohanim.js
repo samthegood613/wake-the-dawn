@@ -114,4 +114,4 @@ async function hagbah(gone){const W=S.who==='w',next=async fn=>{$('#fade').style
  await okay(W?'The Torah is rolled closed and dressed in its cover.':'I hold the Torah in my arms. It’s closed, and dressed in its cover.',W?'The women see the writing too. That’s why he turned all the way round.':'');if(gone())return;await next()}
 /* the three of them by themselves, one after another: index.html#parts, for us and for tests/play_kohanim.py */
 async function shulParts(w){const my=++run,gone=()=>my!==run;S={...fresh(w,2),pose:'up',L:1};S.Ls=1;mode='shul';shut();$('#title').classList.remove('on');A.on();S.t=600;S.f.dressed=1;
- for(const f of[calledUp,birkatKohanim,hagbah]){await f(gone);if(gone())return}toChapters()}
+ for(const f of[calledUp,birkatKohanim,hagbah]){await f(gone);if(gone())return}partOver('I was in shul for the reading, the blessing of the Kohanim and hagbah.')}

@@ -115,7 +115,7 @@ def run(b,who,W,H,mode):
             if s['pg']:pages();continue
             fits(s['cap'][:60]);c+=1
             if brk and c==brk:
-                brk=0;was=s['cap'];pg.click('#menu');pg.wait_for_selector('[data-y=friend]');pg.click('[data-y=friend]');pg.wait_for_selector('#panel [data-v=on]');pg.wait_for_timeout(300);but('on');s=wait();ok(s['cap']==was,'came back to another place: '+s['cap']+' / '+was);continue
+                brk=0;was=s['cap'];pg.click('#menu');pg.wait_for_selector('[data-c1=friend]');pg.click('[data-c1=friend]');pg.wait_for_selector('#panel [data-v=on]');pg.wait_for_timeout(300);but('on');s=wait();ok(s['cap']==was,'came back to another place: '+s['cap']+' / '+was);continue
             if v==['ok']:
                 plain(s);talk.append(s['cap'])
                 if shots and (c in(1,4,9,16,22,30,41,55) or 'jug' in s['cap'] or 'Mazal tov' in s['cap'] or 'looks along' in s['cap']):sh(seat+f'_{c:02d}')
@@ -132,7 +132,7 @@ def run(b,who,W,H,mode):
         tap(seat)
     def opened(k):
         pg.click('[data-yr]') if pg.query_selector('[data-yr]') else 0
-        pg.click(f'[data-pw={who}]');pg.click('[data-tb=year]');pg.click(f'[data-y={k}]')
+        pg.click(f'[data-pw={who}]');pg.click('[data-tb=day]' if k=='friend' else '[data-tb=year]');pg.click('[data-c1=friend]' if k=='friend' else f'[data-y={k}]')
     if mode=='cards':
         opened('cards');total=list(g);s=wait();go('more cards')
         groups=[('sha',['fri','nig','day','out']),('kit',['kit','bra']),('yea',['tef','yea','hom'])]

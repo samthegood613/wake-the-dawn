@@ -6,7 +6,7 @@ from taps import make
 # Daniel has given much, and has learnt everything, so he puts up the mezuzah and teaches every lesson, each after a mistake. Rachel has learnt nothing yet, and reads a page with the class first. Prints ERRORS [] if all is well
 def run(b,who,W,H):
     pg=b.new_page(viewport={'width':W,'height':H},device_scale_factor=2);pg.set_default_timeout(20000);E=[];pg.on('pageerror',lambda e:(E.append(str(e)),print('PAGE',e)));pg.route('**/fonts.*/**',lambda r:r.abort());n=[0]
-    pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");who=='m' and pg.evaluate("localStorage.setItem('dawn_played_m','[\"mon\",\"u_food\",\"u_noa\",\"shday\",\"seder\",\"rosh\",\"suk\",\"chan\",\"purim\"]');localStorage.setItem('dawn_learnt_m','[\"eruv\"]');localStorage.setItem('dawn_gave_m','{\"1\":{\"school\":1}}')");pg.reload();pg.wait_for_timeout(700);cap=lambda:pg.inner_text('#cap');pan=lambda:pg.inner_text('#panel')
+    pg.goto('file://'+os.path.abspath('index.html')+'#parts');pg.evaluate("localStorage.setItem('dawn_all','true')");who=='m' and pg.evaluate("localStorage.setItem('dawn_played_m','[\"mon\",\"u_food\",\"u_noa\",\"shday\",\"seder\",\"rosh\",\"suk\",\"chan\",\"purim\"]');localStorage.setItem('dawn_learnt_m','[\"eruv\"]');localStorage.setItem('dawn_gave_m','{\"1\":{\"school\":1}}')");pg.reload();pg.wait_for_timeout(700);cap=lambda:pg.inner_text('#cap');pan=lambda:pg.inner_text('#panel')
     red=lambda:pg.evaluate("document.querySelector('#cap').classList.contains('no')")
     def ok(x,m):
         if not x:E.append(m);print('  WRONG',m)
