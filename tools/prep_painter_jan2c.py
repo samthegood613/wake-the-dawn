@@ -50,5 +50,5 @@ if __name__ == '__main__':
     cut('shiur-listeners', 420, **{f'ls_{k}': v for k, v in enumerate(((280, 250), (760, 250), (1260, 250), (280, 760), (740, 760), (1270, 760)))})
     # cut, but with no place in the game yet: each comes back by taking its name out of this line
     import os
-    for n in 'hw_bag hw_bask hw_bkt hw_blue hw_cash hw_cloth hw_coins hw_comb hw_env hw_knife hw_lamp hw_mug hw_note hw_pan hw_shoe hw_spoon hw_tin hw_white hw_wick ls_0 ls_1 ls_2 ls_3 ls_4 ls_5 pf_cheese pf_dnut pf_dough pf_eggs pf_flour pf_nap pf_sweet pw_gift pw_glass pw_kettle pw_plates pw_ring pw_two py_altar py_grag py_luchot py_olive py_open py_shofar py_shut sp_room'.split(): M.pop(n, None); os.remove(f'art/{n}.webp')
+    for n in 'hw_bag hw_bask hw_bkt hw_blue hw_cash hw_cloth hw_coins hw_comb hw_env hw_knife hw_lamp hw_mug hw_note hw_pan hw_shoe hw_spoon hw_tin hw_white hw_wick ls_1 ls_3 pf_cheese pf_dnut pf_dough pf_eggs pf_flour pf_nap pf_sweet pw_gift pw_glass pw_kettle pw_plates pw_ring pw_two py_altar py_grag py_luchot py_olive py_open py_shofar py_shut'.split(): M.pop(n, None); os.remove(f'art/{n}.webp')
     json.dump(M, open('art/meta.json', 'w'))

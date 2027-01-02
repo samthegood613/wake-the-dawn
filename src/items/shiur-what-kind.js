@@ -58,7 +58,7 @@ const CARD5={tef:'Put on tefillin',pork:'Don’t eat pork',steal:'Don’t steal'
   end:['“A chok is from the Torah just as a mishpat is. We keep them both.”','Yoma 67b']}];
 function kindsAt(who,tale){run++;S=fresh(who,2);S.yr='kinds';S.tale=tale;S.pose='up';S.t=1185;F().dressed=1;busy=false;tx=null;clearHint();$('#title').classList.remove('on');$('#lids').className='open';kinds()}
 function kinds(){const my=++run,gone=()=>my!==run;(async()=>{let q,nw=-1,cur='',fresh5=[];const d=fit6().d,M={},IDS=Object.keys(CARD5),NTH=['second','third','fourth','fifth'],
- room=()=>easel(900,1350,450,`<g transform="translate(0 ${d})">${aboveHim()}${pic(TEACH.pic,0,0,900,1350)}</g>`),
+ room=()=>easel(900,1350,450,`<g transform="translate(0 ${d})">${aboveHim()}${pic(TEACH.pic,0,0,900,1350)}${listeners7(830)}</g>`),
  mark=(w,a,x='')=>{const i=a?w.at.findIndex(t=>t[0]===a):-1;return `<i class="k5m${i<0?'':' a'+i}${x}" data-w="${w.k}"${a?` data-a="${a}"`:''} style="--d:${w.d};--l:${w.l}">${a?SIGN5[a]:''}</i>`},
  /* a card in words: all that has been marked on it so far, and what hasn't been placed */
  words=c=>{const got=WAY5.filter(w=>M[c][w.k]).map(w=>w.at.find(t=>t[0]===M[c][w.k])[3]),gap=nw>4?WAY5.filter(w=>!M[c][w.k]).map(w=>w.q.replace('?','').toLowerCase()):[];

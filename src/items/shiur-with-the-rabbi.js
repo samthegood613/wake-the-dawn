@@ -55,6 +55,8 @@ const sh6_fire=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})">${bd_
    act:k=>{if(k==='jug'){w=1;return{c:'The water’s in, and the lid is on.',s:'water'}}
     if(k==='urn'){if(!w)return{c:'There’s no water in it yet.',no:1};if(hot)return{c:'It’s boiling.'};hot=1;return{c:'It’s on, and it boils.',s:'set'}}
     if(!w||!hot)return{c:'“Once Shabbat is in, you can’t boil it. First the water, and then the candles.”',no:1};sh=1;return{c:'Shabbat comes in, and the water has boiled. The urn keeps it hot.',done:1}}}}};
+/* the others at a shiur, on this side of the table, seen from behind. In Rachel's game the one with the plait is me, and in Daniel's the one in the white shirt */
+function listeners7(y){return`<g data-near="1" pointer-events="none">${(S.who==='w'?[2,4,5]:[5,0,2]).map((n,i)=>{const[a,b]=META['ls_'+n];return pic('ls_'+n,[140,470,800][i]-250,y,500,500*b/a)}).join('')}</g>`}
 function shiurAt(who,tale){run++;S=fresh(who,2);S.yr='shiur';S.tale=tale;S.pose='up';S.t=1185;F().dressed=1;busy=false;tx=null;clearHint();$('#title').classList.remove('on');$('#lids').className='open';shiur6()}
 function shiur6(){const my=++run,gone=()=>my!==run;(async()=>{let q;const got=[0];
  /* the Rabbi across the table. What we've opened stands in a row in front of him, and the nearer half of the table is for my hands */
@@ -62,10 +64,11 @@ function shiur6(){const my=++run,gone=()=>my!==run;(async()=>{let q;const got=[0
   bk=(i,x,y,w)=>{const[a,b]=META['bk6_'+i];return pic('bk6_'+i,x-w/2,y-w*b/a,w,w*b/a)},
   tag=(x,y,l,z)=>l.map((t,j)=>`<text x="${x}" y="${y+j*z*1.12}" text-anchor="middle" font-size="${z}" font-weight="700" font-family="Lexend,sans-serif" fill="#fff3d6" stroke="#3a1c0c" stroke-width="6" paint-order="stroke" stroke-linejoin="round">${t}</text>`).join(''),
   back=()=>`<g transform="translate(0 1350) scale(1 -1)">${pic('rabbi6',0,-1346,900,1350)}</g>${pic('rabbi6',0,0,900,1350)}`+got.map((i,j)=>bk(i,122+j*124,898,114)).join('');
- box7(900,1350,back()+'<g id="tea6"></g>',G.box);
+ box7(900,1350,back()+'<g id="tea6"></g>',vh<640?[62,210,776,1000]:G.box);
  /* a glass of tea stands at my place. I tap it and say Shehakol (Peninei Halacha, Berakhot 8:3). Sipped through the shiur, it has no bracha after it (10:10; Sam, 31 December) */
- put('tea6',TP('tea',618,586,112,120,'My glass of tea'));
- await tapFor('shiur','The Rabbi: “Come and sit. There’s tea.”','',['tea']);if(gone())return;cap('');await sayIt('shehakol');if(gone())return;sipIt();put('tea6','');
+ const us=listeners7(vh<640?900:880);
+ put('tea6',us+TP('tea',618,586,112,120,'My glass of tea'));
+ await tapFor('shiur','The Rabbi: “Come and sit. There’s tea.”','',['tea']);if(gone())return;cap('');await sayIt('shehakol');if(gone())return;sipIt();put('tea6',us);
  await okay('The Rabbi: “What’s your question?”','','May I boil my kettle on Shabbat?');if(gone())return;
  /* I look for each book on the table, from the oldest to our own time, and carry it into the row */
  const NM=['','Mishnah and|Gemara','The Rambam','Shulchan|Aruch','Mishnah|Berurah','Peninei|Halacha'],WH=['','over 1,500 years','about 850 years','from 1565','about 120 years','our own time'],AT={3:[150,1100],5:[450,1100],1:[750,1100],4:[290,1310],2:[610,1310]};
