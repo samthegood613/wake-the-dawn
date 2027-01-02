@@ -2254,3 +2254,11 @@ Small changes outside my own files: none in `by-hand.js`, `meal.js` or `head.htm
 **Still drawn in code:** the nurse, Pieter, the hospital front and the car lot. All four are in Painter's queue.
 **Not asked for by Sam:** the size of the car, and closing the yichud door by hand.
 **Questions:** none.
+
+## 2 January, 09:10 SA time · Editor · The picture stays while I say a bracha
+**Done:**
+- **A long bracha** used to shrink the picture behind it to a stamp, with a dark band round it. Now the picture keeps its size, and what the bracha is about moves up above the words: the tefillin on my arm, the twins, our car, everyone at the kiddush.
+- **The twins at home:** our painted living room is behind us on every page where it was a plain drawn wall, by day and on Friday night. At Kiddush the family stands closer, with the two baskets in front of us.
+- The question about the strap goes away while I say the bracha on the tefillin.
+**Checked:** sixteen plays, in every chapter that uses these scenes.
+**Not asked for by Sam:** all of it. **Questions:** none.

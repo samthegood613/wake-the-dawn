@@ -54,8 +54,8 @@ const TFP={arm:{n:'t_bare',W:630,H:1620,k:3,x:540,y:350},head:{n:'t_hbare',W:600
  tf_see=(k,s,box,more='')=>{const f=TFP[k];easel(f.W,f.H,f.W/2,tf_back(k)+tf_g(f,(k==='arm'?tf_arm:tf_head)(s)+more)+(k==='head'?tf_ledge(1100):''));tf_fit(box)};
 /* keep that part of the picture between the words and the buttons, without jumping when the words change */
 function tf_fit(box,low=0){const sv=$('#shul svg'),[bx,by,bw,bh]=box,[,,W,H]=sv.getAttribute('viewBox').split(' ').map(Number);let top=0;
- shulFit=()=>{const c=$('#cap').getBoundingClientRect(),pn=$('#panel'),t0=c.height&&$('#cap').innerText?c.bottom+6:62,ph=pn.innerHTML?pn.offsetHeight+(parseFloat(getComputedStyle(pn).bottom)||88)+6:90;top=Math.max(top,Math.min(t0,vh*.3));low=Math.max(low,ph);
-  const a=Math.max(top,t0),z=vh-low,s=Math.max(.1,Math.min(vw/bw,(z-a)/bh,1.5));sv.style.cssText=`width:${W*s}px;height:${H*s}px;left:${vw/2-(bx+bw/2)*s}px;top:${(a+z)/2-(by+bh/2)*s}px;overflow:visible`};shulFit()}
+ let k9=0;shulFit=()=>{const c=$('#cap').getBoundingClientRect(),pn=$('#panel'),t0=c.height&&$('#cap').innerText?c.bottom+6:62,ph=pn.innerHTML?pn.offsetHeight+(parseFloat(getComputedStyle(pn).bottom)||88)+6:90;top=Math.max(top,Math.min(t0,vh*.3));low=Math.max(low,ph);
+  const a=Math.max(top,t0),z=vh-low,thin=k9&&vw<vh&&pn.innerHTML&&z-a<vh*.3,s=thin?k9:Math.max(.1,Math.min(vw/bw,(z-a)/bh,1.5));if(!thin)k9=s;sv.style.cssText=`width:${W*s}px;height:${H*s}px;left:${vw/2-(bx+bw/2)*s}px;top:${thin?t0-by*s:(a+z)/2-(by+bh/2)*s}px;overflow:visible`};shulFit.see=1;shulFit()}
 
 /* ---- pulling a real strap. o.step(i) gives the next stretch: {p,w,name, draw:t=>svg, more:[{k,at,name}] places that are wrong}, or nothing when it's finished.
    The strap follows my finger. I can keep my finger down from one turn to the next, or lift it; a tap on the white dot does it too. o.under(i): what is already there.
@@ -155,7 +155,7 @@ async function tefillin(gone,o={}){const K=tf_k(),first=o.first??!K.shown,slips=
  /* the bracha, and then it's tightened */
  for(V=0;;){book(1,'bracha');q=await strapGo({pic:'arm',free:1,box:[75,320,425,620],bar:V?'':'Say the bracha',under:()=>tf_arm({box:1}),say:V?'Now I pull the strap tight.':'The box is in place, and the strap is still loose.',sub:V?'':tip('Bracha first, or pull the strap first?'),key:'pull',
    step:i=>i?null:{p:[[652,507],[662,530],[664,560]],w:11,name:'The end of the strap: pull it tight',more:[],tail:60}});if(gone())return;
-  if(q==='bar'){await sayIt('tefyad');if(gone())return;V=1;continue}if(V)break;
+  if(q==='bar'){cap('');await sayIt('tefyad');if(gone())return;V=1;continue}if(V)break;
   miss('bracha');tf_no('The bracha comes first, while the strap is loose, because tightening it is the mitzvah. I loosen it again.','Chafatzei Kodesh 3:11');await wait(rewinding()?0:2400);if(gone())return}
  A.good(2);
  /* round my arm */
@@ -177,7 +177,7 @@ async function tefillin(gone,o={}){const K=tf_k(),first=o.first??!K.shown,slips=
  for(V=0;;){book(4,V?'knot':'bracha');q=await strapGo({pic:'head',box:[0,340,600,760],bar:V?'':'Say the bracha',under:()=>'',back:tf_ledge(1100),say:V?'Now I tighten it. Where does the knot go?':'The box is in place, and the strap is loose round my head.',sub:'',key:'knot',near:10,stop:!V,
    wrong:(k)=>{if(!V)return;miss('knot');tf_no(k==='high'?'That’s too high. The knot goes lower, where my neck meets my skull.':'That’s my neck. The knot goes a little higher, where my neck meets my skull.','Chafatzei Kodesh 3:9')},
    step:i=>i?null:{p:[[415,260],[420,250],[433,238]],w:9,tail:0,name:'Where my neck meets my skull',draw:t=>{const L=STRAP.head,a=t>.5?L.tight:L.loose,e=[415+18*t,260-21*t],p=[...a.slice(0,-1),e];return tf_st(p,L.w)+tf_boxH()+tf_knot(...e)},more:V?[{k:'high',at:[412,172],name:'High up, by my kippah'},{k:'neck',at:[452,290],name:'My neck',r:14}]:[]}});if(gone())return;
-  if(q==='bar'){await sayIt('tefrosh');if(gone())return;V=1;continue}if(V)break;
+  if(q==='bar'){cap('');await sayIt('tefrosh');if(gone())return;V=1;continue}if(V)break;
   miss('bracha');tf_no('The bracha comes first, while the strap is loose. I loosen it again.','Chafatzei Kodesh 3:11');await wait(rewinding()?0:2400);if(gone())return}
  tf_see('head',{box:1,tight:1},[0,340,600,760]);$('#panel').innerHTML='';A.good(3);await tf_q(okay('The box is above my hairline, and the knot sits at the base of my skull.','','Say Baruch Shem Kevod'));if(gone())return;await sayIt('tefshem');if(gone())return;
  /* my hand, with the verses */

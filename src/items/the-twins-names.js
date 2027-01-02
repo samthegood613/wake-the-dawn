@@ -106,10 +106,11 @@ async function twinsNamed(gone,next,us){const W=S.who==='w',K='twins',mum=W?'Dan
  /* ================= 1. at home: what has to be known, the day, and a message ================= */
  const bl={},room=home8,
   tal8=(x,y,h)=>LS.get('tal','b')==='b'&&shab8().m==='m_shab'?stand7('m_shab_tal',x,y,h):stand7(shab8().m,x,y,h)+tallitOn(x,y,h,1),
+  /* our painted living room behind us, by day or on Friday night with the candles on the table */
+  liv8=(night,cand)=>`<rect x="-1500" y="-1500" width="4200" height="1735" fill="#e6dac6"/><rect x="-1500" y="234" width="4200" height="560" fill="#eadfcc"/><rect x="-1500" y="770" width="4200" height="400" fill="#dcbc92"/><g transform="translate(-61 230) scale(.854)">${pic('home2',0,0,1200,800)}${night?'<path d="M62 78L270 152V440L62 480Z" fill="#141a45" opacity=".62"/>'+(cand?thingAt('home2','sh_candles1',598,484)+(bl.four?KNER8(548,484,1,.4)+KNER8(648,484,1,.4):''):''):''}</g>${night?'<rect x="-1500" y="-1500" width="4200" height="4000" fill="#141a45" opacity=".13"/>':''}`,
   /* at home with the two baskets. on: what I'm to tap. o.nm: their names, by the baskets. o.night: Friday night, with the candles lit and no telephone, and a twin to tap. o.done: who has been blessed */
-  nest=(on,o={})=>{const C=o.night?shab8():{w:'w_stand',m:'m_stand'},wx=W?345:457,mx=W?457:345;return room(`<path d="M40 70H330V330H40Z" fill="#dff0f6" ${INK7}/><clipPath id="wn8"><path d="M52 82H318V318H52Z"/></clipPath><image clip-path="url(#wn8)" href="${viewNow()}" x="-20" y="60" width="420" height="280" preserveAspectRatio="none"/>${o.night?'<path d="M52 82H318V318H52Z" fill="#141a45" opacity=".72"/>':''}<path d="M185 76V324M40 70H330V330H40Z" fill="none" stroke="#b98957" stroke-width="14"/>
-   <path d="M374 392H780V414H374Z" fill="#b98957" ${INK7}/><path d="M410 414v34M744 414v34" stroke="#7a4a22" stroke-width="10"/>`+stand7(C.w,wx,862,372)+stand7(C.m,mx,862,400)
-   +`<g>${[[392,52,15,'#7a4a5e'],[409,46,12,'#5a7f8c'],[423,54,17,'#a8743c'],[442,44,13,'#5f7f5a'],[457,50,15,'#4f5b86']].map(([x,h,w,c])=>`<path d="M${x} ${392-h}h${w}v${h}h-${w}z" fill="${c}" ${INK7s}/>`).join('')}</g>`+(o.night?prop7('sh_candles1',640,394,66)+(bl.four?KNER8(588,394,1,.45)+KNER8(692,394,1,.45):''):'')+DESK8
+  nest=(on,o={})=>{const C=o.night?shab8():{w:'w_stand',m:'m_stand'},wx=W?345:457,mx=W?457:345;return room(`${liv8(o.night,1)}`+stand7(C.w,wx,862,372)+stand7(C.m,mx,862,400)
+   +DESK8
    +thing7('names','The book of names',106,880,170,150,`<ellipse cx="191" cy="1008" rx="54" ry="8" fill="#3a2010" opacity=".28"/><g transform="translate(-252 620)"><path d="M392 284Q392 276 400 276H484Q494 276 494 286V390H400Q392 390 392 382Z" fill="#4e7a5a" ${INK7}/><path d="M406 276V390" stroke="#33563e" stroke-width="5"/><path d="M416 304H484V344H416Z" fill="#fff6e2" ${INK7s}/><text x="450" y="331" text-anchor="middle" font-size="19" font-weight="700" fill="#2a1c22">Names</text></g>`+(on==='names'?dot7(191,960):''))
    +thing7('book','My siddur and my books',310,880,180,150,desk8('o_siddur',400,1014)+(on==='book'?dot7(400,960):''))+(o.night?'':thing7('phone','My phone',520,880,180,150,desk8('phone',610,1010)+(on==='phone'?dot7(610,970):'')))
    +[['boy','Our son',150,BOY8],['girl','Our daughter',646,GIRL8]].map(([k,t,x,w])=>{const c=BASK8(x,750,.82,w);return o.night&&!o.done[k]?thing7(k,t,x-116,530,232,330,c+dot7(x,760)):c}).join('')+(o.nm?tag7(150,842,BOY8[1],36)+tag7(646,842,GIRL8[1],36):''),[30,255,750,790])},
@@ -195,7 +196,7 @@ async function twinsNamed(gone,next,us){const W=S.who==='w',K='twins',mum=W?'Dan
  if(!await twinsKiddush8(gone,next,say8)||gone())return;
  S.t=790;await next(()=>gate(1));if(gone())return;await okay(`${GIRL8[1]} has her name. Pieter pushes the twins home.`,'','“Thank you, Pieter”');if(gone())return;
  /* Monday evening: the last time that I can change his name */
- const eve=()=>room(stand7('w_stand',250,862,372)+stand7('m_stand',390,862,400)+BASK8(600,750,.82,BOY8),[30,255,750,620]);
+ const eve=()=>room(liv8(1)+stand7('w_stand',250,862,372)+stand7('m_stand',390,862,400)+BASK8(600,750,.82,BOY8),[30,255,750,620]);
  S.t=1170;await next(eve);if(gone())return;c='Monday evening. Our son is eight days old tomorrow.';
  for(;;){eve();q=await pickOne(c,`Our son’s name is ${BOY8[1]}.`,[['ok','Good night',1],['ch','Change his name']]);if(gone())return;if(q==='ok')break;A.page();await book8('b');if(gone())return;c='The brit is at nine tomorrow.'}
 
