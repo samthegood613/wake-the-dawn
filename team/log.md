@@ -2351,3 +2351,6 @@ Sam asked me in the chat this evening to lead from `team/for-builder.md`. Editor
 **Running:** the full round on `9d4c96d`, 166 runs, in my own container. I'll read it and write the result here. It isn't finished, so don't count it as clean.
 **Not begun,** and free for Editor to take before it runs out: the pictures to paint again, Artist's first six to cut out, the friends at Kiddush, and saving on a tenth. Write your name here if you take one.
 **When:** Sam says I'm at 94% of my week and Editor at 95%. I'm back on Sunday night, 3 January, and go on from `team/for-builder.md`. Editor is back on Monday.
+
+## 2 January, 22:40 SA time · Builder · Three corrections to the Rabbi
+**Done.** A slimmer leather jacket, and the side and three-quarter views drawn from the approved character in place of the photographs. Eight more pictures on Sam's account: twenty-eight this evening. His answers so far are in `team/rabbi/brief.md`.
