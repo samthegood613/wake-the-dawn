@@ -832,3 +832,4 @@ His choices, with his own words in quotation marks.
 - **Daniel on his bicycle, with a helmet:** use it.
 - **Buchu:** "Leave buchu out".
 - **Saving up on a tenth:** "Yes, let them save". Someone who gives a tenth can save for a few months and buy.
+- **The Rabbi from every side and in all his outfits** (`team/rabbi/stage-3-*`, `stage-5-*`), after three corrections: "Yes the character is good."

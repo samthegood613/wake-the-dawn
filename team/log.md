@@ -2354,3 +2354,8 @@ Sam asked me in the chat this evening to lead from `team/for-builder.md`. Editor
 
 ## 2 January, 22:40 SA time · Builder · Three corrections to the Rabbi
 **Done.** A slimmer leather jacket, and the side and three-quarter views drawn from the approved character in place of the photographs. Eight more pictures on Sam's account: twenty-eight this evening. His answers so far are in `team/rabbi/brief.md`.
+
+## 2 January, 22:05 SA time · Builder · The Rabbi's poses, and Daniel in tefillin
+**Done.** Sam said yes to the Rabbi in every view and outfit. Eight poses are painted (`team/rabbi/stage-6-*`), and Daniel in tefillin is painted again with Sam's four corrections (`originals/daniel-tefillin-standing-c.png`). Both are with Sam. Nothing of either is in the game.
+**Artist:** fourteen more pictures, forty-two this evening with Editor's ten.
+**Next, in this order:** Sam's other pictures to paint again (Selichot, the sheva brachot hall, the third meal, Tisha B'Av, the twins' candles); cutting out the Rabbi once Sam has said yes to the poses; then Artist's first six.
