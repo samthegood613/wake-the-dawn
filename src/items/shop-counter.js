@@ -12,7 +12,7 @@ function onCounter(o){let spins=0,l='';const L=[['נ','Nun'],['ג','Gimmel'],['�
   back:()=>o.wall?o.wall+SHELF_SC:`<g transform="translate(-700 -3060) scale(${SC_S})">${pic('jshop',0,0,900,1350)}</g>${SHELF_SC}`,
   things:()=>[{k:'item',x:250,y:330,w:300,h:280,name:o.name,dot:o.spin?1:0,art:o.art||scArt[o.k](l,spins),...(o.spin?{tap:ui=>{const[h,n]=L[Math.random()*4|0];l=h;spins++;A.tone(520,.5,.05);A.tone(660,.5,.05,.15);ui.say(`It spins, and falls on ${n}.`,'Together the four letters stand for “A great miracle happened there.”');ui.draw()}}:{})},
    {k:'shelf',x:250,y:60,w:280,h:166,name:'The space on the shelf',tap:ui=>end('shelf',ui)},
-   {k:'bag',x:570,y:560,w:200,h:270,name:'My bag, to take it home',art:`<ellipse cx="670" cy="826" rx="100" ry="14" fill="#2a1408" opacity=".3"/><g ${SC_L}><path d="M620 632Q622 566 670 566Q718 566 720 632" fill="none" stroke-width="9"/><path d="M574 628H766L748 824H592Z" fill="#e6d3ae"/><path d="M574 628H766L763 656H577Z" fill="#cdb78d"/></g>`,tap:ui=>end('bag',ui)},
+   {k:'bag',x:570,y:560,w:200,h:270,name:'My bag, to take it home',art:`<ellipse cx="670" cy="826" rx="100" ry="14" fill="#2a1408" opacity=".3"/>${pic('hw_bag',572,602,210,223)}`,tap:ui=>end('bag',ui)},
    o.ring?{k:'bell',x:40,y:660,w:170,h:150,name:'The bell, to ask the lady at the counter',art:`<ellipse cx="125" cy="798" rx="82" ry="12" fill="#2a1408" opacity=".3"/><g ${SC_L}><path d="M50 778H200V798H50Z" fill="#6b4a33"/><path d="M62 778Q62 704 125 704Q188 704 188 778Z" fill="#e3b85a"/><path d="M125 704V688M112 688H138"/></g>`,tap:ui=>{A.tone(1320,.6,.08);A.tone(1980,.5,.04);ui.say(...o.ring)}}:null],
   places:k=>k==='item'?{shelf:[250,40,280,186,'The space on the shelf'],bag:[560,550,220,290,'My bag']}:{},
   drop:(k,to,ui)=>end(to,ui)})}

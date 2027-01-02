@@ -119,7 +119,7 @@ def names(pg,who,W,ok,sh,tap,red,no,go,till,pages,cap,pan,T):
     else:go('The brit is done')
     amen('hagafen','hagafen');amen('koret','כּוֹרֵת הַבְּרִית');pg.wait_for_selector('#panel [data-v]');sh('his_name');go('What is his name');amen('boy_named',Bh+' בֶּן דָּנִיֵּאל',B+' ben Daniel')
     till(B+'. The chazan');sh('cup_to_her');tap('bride' if m else 'cup')
-    if m:till('our son');sh('before_gomel');go('our son')
+    if m:till('our son');sh('before_gomel');tap('bride');go('Rachel says Hagomel')
     else:till('I take him');sh('before_gomel');tap('groom');go('Hagomel')
     if m:amen('gomel','הַגּוֹמֵל');ok('yigmelech' in says('We all answer her','gomel_answer'),'the answer to her')
     else:ok('hagomel' in says('Hagomel','gomel'),'Hagomel');amen('gomel_answer','yigmelech')

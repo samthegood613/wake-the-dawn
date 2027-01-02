@@ -265,10 +265,11 @@ async function twinsNamed(gone,next,us){const W=S.who==='w',K='twins',mum=W?'Dan
  if(W){await tap7(K,`${BOY8[1]}. The chazan drinks, and sends the cup to me.`,'I drink from it too.',['cup'],{});if(gone())return;A.pour&&A.pour()}
  else{await tap7(K,`${BOY8[1]}. The chazan drinks, and the cup goes to his mother.`,'I take it to Rachel.',['bride'],{});if(gone())return;A.pour&&A.pour()}
  if(W){brit('groom',{late:1,cupx:1,box:L,tap:['groom']});await tap7(K,'Daniel has our son.','I take him.',['groom'],{});if(gone())return;A.cloth()}
+ else{brit('groom',{late:1,cupx:1,box:L,tap:['bride']});await tap7(K,'Rachel drinks from it.','I give her our son.',['bride'],{});if(gone())return;A.cloth()}
  brit('bride',{late:1,cupx:1,box:L});
  if(W){await okay('Ten men are still here, so now I say Hagomel.','','Say it');if(gone())return;cap('');await sayIt('gom8');if(gone())return;
   await line8('Everyone answers','אָמֵן. מִי שֶׁגְּמָלֵךְ כָּל טוֹב, הוּא יִגְמְלֵךְ כָּל טוֹב, סֶלָה','Amen. Mi shegemalech kol tov, Hu yigmelech kol tov, selah','Amen. May He who has done all good to you go on doing all good to you, selah.','Go on');if(gone())return}
- else{await okay('Rachel drinks from it, and I give her our son.','Ten men are still here, so now she says Hagomel.','Listen');if(gone())return;
+ else{await okay('Ten men are still here, so now Rachel says Hagomel.','','Listen');if(gone())return;
   await line8('Rachel',BA+', הַגּוֹמֵל לְחַיָּבִים טוֹבוֹת, שֶׁגְּמָלַנִי כָּל טוֹב',BAt+', hagomel lechayavim tovot, shegemalani kol tov','Blessed are You, Hashem our God, King of the universe, who does good to those who don’t deserve it, and who has done all good to me.','Amen');if(gone())return;cap('');await sayIt('goa8');if(gone())return}
 
  /* ================= 4. the meal, in the same hall ================= */

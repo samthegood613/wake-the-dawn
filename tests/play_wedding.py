@@ -193,8 +193,8 @@ def run(b,who,w,h):
             pg.click('#panel [data-nx]');pg.wait_for_timeout(200);j+=1
             if i==5:sh(f'sheva5_{j}')
         ok(END[i] in pan(),'sheva words: '+pan());pg.click('[data-am]');pg.wait_for_timeout(250)
-    pg.wait_for_selector('#shul [data-g=ben]');ok('I mix the wine' in cap(),'the two cups: '+cap());sh('mix0');tp('ben');pg.wait_for_timeout(700);sh('mix1',0);pg.wait_for_function("()=>/back again/.test(document.querySelector('#cap').innerText)");tp('ben');pg.wait_for_timeout(300);ok('poured from that one' in cap(),'the same cup twice: '+cap());sh('mix_no');tp('shv');seen('The Rabbi drinks first','after the mixing');v('ok','rbdrinks')
-    seen('he cup comes to','the cup');v('ok','drink')
+    pg.wait_for_selector('#shul [data-g=ben]');ok('I mix the wine' in cap(),'the two cups: '+cap());sh('mix0');tp('ben');pg.wait_for_timeout(700);sh('mix1',0);pg.wait_for_function("()=>/back again/.test(document.querySelector('#cap').innerText)");tp('ben');pg.wait_for_timeout(300);ok('poured from that one' in cap(),'the same cup twice: '+cap());sh('mix_no');tp('shv');pg.wait_for_function("()=>/The Rabbi drinks first/.test(document.querySelector('#cap').innerText)",timeout=15000)
+    pg.wait_for_function("()=>/he cup comes (to me|down to us)/.test(document.querySelector('#cap').innerText)",timeout=15000);pg.wait_for_timeout(500);sh('pass_cup');tp('bride' if who=='m' else 'groom')
     v('ok','lchaim');pg.wait_for_selector('#shul [data-g=mt]',state='attached');pg.wait_for_timeout(600);sh('cloud');tp('mt');ok('under the cloud' in cap(),'the cloud: '+cap());sh('cloud_no')
     pg.wait_for_function("()=>/has lifted/.test(document.querySelector('#cap').innerText)",timeout=15000);sh('clear');tp('mt');pg.wait_for_selector('[data-am]');ok('vereshit' in pan(),'the mountain: '+pan());sh('mountain');pg.click('[data-am]');v('ok','norman_home')
     pg.wait_for_selector('#panel [data-b]');sh('end');pg.click('#panel [data-b]');pg.wait_for_selector('#who [data-yr]');c.close();return er

@@ -413,8 +413,8 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
  hall.up='rb';hall.kcup=0;hall.tap=[];hall.tags={};shevaHall(hall,1180,[0,1120,800,1010]);
  await okay('Now the Rabbi lifts the cup of bentshing again.','The seventh bracha is the one on the wine.','Listen');if(gone())return;await shevaSay('The Rabbi',6);if(gone())return;
  /* the two cups are mixed, and then whoever led drinks (Sam, 1 January 2027: "Yes, mix them", "At the meal"). The groom drinks, and gives it to the bride: Mishpacha 5:3, of the cup under the chuppah */
- await shevaMix(gone,hall);if(gone())return;shevaHall(hall,1180,[0,1120,800,1010]);await okay('The Rabbi drinks first.','','Go on');if(gone())return;
- hall.up='';hall.kcup=1443;shevaHall(hall,1370);await okay(W?'The cup comes to Daniel, and he drinks.':'The cup comes to me, and I drink.','','Go on');if(gone())return;
- hall.kcup=1297;shevaHall(hall,1370);await okay(W?'And then it comes to me.':'And then it comes to Rachel.','','L’chaim');if(gone())return;
+ await shevaMix(gone,hall);if(gone())return;shevaHall(hall,1180,[0,1120,800,1010]);cap('The Rabbi drinks first.');await wait(rewinding()?0:2200);if(gone())return;
+ hall.up='';hall.kcup=1443;hall.tap=[W?'groom':'bride'];shevaHall(hall,1370);for(;;){q=await pickOne(W?'The cup comes down to us. I hand it to Daniel, and he drinks.':'The cup comes to me, and I drink. I give it to Rachel.','',[]);if(gone())return;if(q===hall.tap[0])break}hall.tap=[];A.glug();
+ hall.kcup=1297;shevaHall(hall,1370);await okay(W?'And then it comes to me.':'Rachel drinks.','','L’chaim');if(gone())return;
  await normSees(gone);if(gone())return;
  yearEnd('The wedding of Daniel and Rachel',[o.at==='hill'?'It began on the hill, at sunset.':'It began at Ezra’s gate.',W?`${FLW[o.fl][0]} on the chuppah, seven circles, and a ring on my forefinger.`:`A plain ${o.metal==='silver'?'silver':'gold'} ring, seven circles, and one broken glass.`,'We remembered Yerushalayim, and then everyone danced.'],'The wedding again',()=>wedding(1))})()}
