@@ -2286,3 +2286,9 @@ Small changes outside my own files: none in `by-hand.js`, `meal.js` or `head.htm
 ## 2 January, 12:54 SA time · Editor · Pockets, apples and the crown
 **Done.** The tissue and coins on Friday, the apples in the sukkah, and the crowns on Purim and in the board game are painted (`tools/prep_painter_jan2c.py`).
 **Next.** The dish for my pockets, the cards on hooks and the rabbit; then the household things in `prep_painter_jan2c.py` that are cut and have no place yet.
+
+## 2 January, 14:59 SA time · Editor · Painted money, envelopes, baskets and the lamp
+**Done.** Painter's household things are in the game: the envelopes and notes (Elul and all the paydays), the lamp by my bed, lit and unlit, the tzedakah tin (Elul, Purim, before Yom Kippur), the shopping bag, the washing basket, the wicker basket for mishloach manot, and the dish I empty my pockets into. Two windows that made a cross don't any more. At the first sheva brachot I hand the cup to Rachel or Daniel myself, and at the brit I give Rachel our son before she says Hagomel.
+**Counted again.** Things tapped, out of all taps: supermarket 91%, the morning after 76%, Sukkot 74%, Shabbat 72%, honeymoon 70%, Rosh Hashanah 66%, Purim 62%, Yom Kippur 61%, wedding 59%, twins 50%. Still under half: the first Shabbat 47%, the milk spoon 46%, breakfast 45%. In those most of the other taps are brachot and words that I say.
+**After `tools/prep_painter_jan2c.py` and `tools/prep_orchard.py` run `tools/prep_paper.py`.**
+**Next.** The places still drawn in code: the shop shelves, the food bank, the school, the washing room.

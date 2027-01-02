@@ -20,7 +20,7 @@ const
  /* a painting that is wider than itself: it is mirrored at its sides, and wood-grain.js lays its ground below */
  el_land=(n,w,h)=>tw_wide(pic(n,0,0,w,h),w),
  /* a note of money: plain, with only its number. x, y: its top corner */
- el_note=(n,x,y,w=150)=>`<g transform="translate(${x} ${y}) scale(${w/150})"><rect width="150" height="84" rx="9" fill="${{10:'#a9c79a',20:'#d9b08a',50:'#d99aa0',100:'#9ab6d9'}[n]}" ${TW_INK}/><circle cx="34" cy="42" r="19" fill="#ffffff66"/>${tw_words(94,56,'R'+n,40)}</g>`,
+ el_note=(n,x,y,w=150)=>`<g transform="translate(${x} ${y}) scale(${w/150})">${pic('nt_'+n,0,0,150,84)}<ellipse cx="75" cy="42" rx="46" ry="23" fill="#fffaf0" opacity=".62"/>${tw_words(75,56,'R'+n,40)}</g>`,
  /* my notebook, open on the table. rows: [name, what I did, how it stands] */
  el_book=rows=>`${tw_table(-320,2000,-600)}<ellipse cx="400" cy="676" rx="372" ry="18" fill="#3a2417" opacity=".3"/><g ${TW_INK}><path d="M24 78h752v590h-752z" fill="#3f6a7c"/><path d="M40 66h724v590h-724z" fill="#fbf4e2"/></g><path d="M96 66v590" stroke="#c9786a" stroke-width="4"/><text x="120" y="126" font-size="38" font-weight="700" fill="#33261a">Who have I hurt this year?</text>
   ${rows.map(([n,t,d],i)=>{const y=170+i*160;return`<path d="M104 ${y+140}h648" stroke="#a9b6c9" stroke-width="3"/><text x="120" y="${y+56}" font-size="44" font-weight="700" fill="#33261a">${n}</text><text x="120" y="${y+104}" font-size="28" fill="#4a3a2c">${t}</text>${d===1?`<path d="M676 ${y+38}l18 20l38 -46" stroke="#3f7a4a" stroke-width="11" fill="none" stroke-linecap="round"/>`:d?[0,1,2].map(j=>`<circle cx="${640+j*44}" cy="${y+38}" r="15" fill="${j<d/10?'#3f7a4a':'#fbf4e2'}" stroke="#3f7a4a" stroke-width="5"/>`).join(''):''}`}).join('')}`,
@@ -29,7 +29,7 @@ const
  /* a white hen in a crate with a soft floor. Its foot is at y */
  el_hen=(x,y,s=1,crate=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${crate?tw_shade(0,-2,112):''}${crate?`<path d="M-104 -36h208v34h-208z" fill="#c9a66b" ${TW_INK}/>`:''}<g ${TW_INK}><path d="M-70 -84q-34 -44 -22 -66q34 4 46 34q40 16 62 -14q2 -56 34 -56q30 2 28 40q0 50 -30 84q-24 22 -60 20q-44 -4 -58 -42z" fill="#fffdf6"/><path d="M36 -184q4 -18 14 -8q8 -14 16 0q12 -4 8 14z" fill="#c8453d"/><path d="M78 -152l22 8l-22 8z" fill="#e6a83a"/><path d="M66 -134q10 14 0 22q-10 -8 0 -22z" fill="#c8453d"/><path d="M-36 -82q30 26 62 -6" fill="none"/></g><circle cx="60" cy="-154" r="5" fill="#2a1c22"/>${crate?`<path d="M-104 -2v-60M104 -2v-60M-104 -36h208" ${TW_INK} fill="none"/>`:''}</g>`,
  /* a tzedakah box, its foot at y */
- el_box=(x,y)=>`${tw_shade(x,y-2,64)}<g ${TW_INK}><path d="M${x-58} ${y-112}h116v110h-116z" fill="#8fa6b8"/><path d="M${x-64} ${y-132}h128v22h-128z" fill="#a9bccb"/><path d="M${x-26} ${y-124}h52" stroke-width="7"/></g>${el_he(x,y-44,'צדקה',34)}`;
+ el_box=(x,y)=>`${tw_shade(x,y-2,64)}${pic('hw_tin',x-64,y-165,128,163)}${el_he(x+19,y-54,'צדקה',26,'#fff6e2')}`;
 
 /* ten: the Ten Days, a chapter of its own after Rosh Hashanah */
 function elulMonth(ten){const my=++run,gone=()=>my!==run;(async()=>{const o={asked:{},visits:0,paid:0,peace:'',thandi:'',heard:1},W=S.who==='w',pal=W?'Noa':'Ezra',other=W?'Leah':'Ari',him=W?'her':'him',L=TW_INK,HE=(x,y,t,z,c)=>el_he(x,y,t,z,c);let q;
@@ -121,11 +121,11 @@ function elulMonth(ten){const my=++run,gone=()=>my!==run;(async()=>{const o={ask
  const NOTES=[['a',100],['b',50],['c',50],['d',20],['e',20],['f',10],['g',100],['h',50]];
  const goPal=async night=>{
   if(!o.paid){const put=new Set(),sum=()=>NOTES.reduce((s,[k,n])=>s+(put.has(k)?n:0),0);
-   await scene(night?null:1000,{W:800,H:800,box:[30,50,740,600],bg:'#b98552',say:`${night?'':'The next day. '}I owe ${pal} R200, and I put it in an envelope.`,sub:'What I owe is paid back before I ask to be forgiven.',back:()=>tw_table(-320,2000,-600)+`<ellipse cx="400" cy="644" rx="290" ry="14" fill="#3a2417" opacity=".3"/><path d="M120 376h560v262h-560z" fill="#f4ead2" ${L}/><path d="M120 376l280 -56l280 56" fill="#e6d8b8" ${L}/>`,
-    front:()=>`<path d="M120 530l240 -54h80l240 54v108h-560z" fill="#f4ead2" ${L}/>${tw_words(400,600,'For '+pal,44,'#4a3a2c')}`,
+   await scene(night?null:1000,{W:800,H:800,box:[30,50,740,600],bg:'#b98552',say:`${night?'':'The next day. '}I owe ${pal} R200, and I put it in an envelope.`,sub:'What I owe is paid back before I ask to be forgiven.',back:()=>tw_table(-320,2000,-600)+`<ellipse cx="400" cy="644" rx="290" ry="14" fill="#3a2417" opacity=".3"/><svg x="120" y="266" width="560" height="74" viewBox="0 0 560 215" preserveAspectRatio="none"><g transform="matrix(1 0 0 -1 0 215)"><path d="M0 0H560L298 205Q280 215 262 205Z" fill="#b98a4c"/></g></svg><path d="M128 338H672Q680 338 680 346V638H120V346Q120 338 128 338Z" fill="#a87a40" ${L}/>`,
+    front:()=>`<g pointer-events="none"><defs><clipPath id="elenv"><path d="M0 22L262 207Q280 217 298 207L560 22V340H0Z"/></clipPath></defs><svg x="120" y="338" width="560" height="300" viewBox="0 0 560 340" preserveAspectRatio="none"><g clip-path="url(#elenv)">${pic('nt_env',0,0,560,340)}</g></svg><path d="M120 358L382 520Q400 529 418 520L680 358" fill="none" stroke="#6b4a24" stroke-width="3"/></g>${tw_words(400,596,'For '+pal,44,'#4a2e14')}`,
     things:()=>NOTES.map(([k,n],i)=>{const g=put.has(k),j=[...put].indexOf(k),d=Math.min(130,430/put.size),x=g?134+j*d:56+i%4*176,y=g?392:60+(i/4|0)*112;return{k,x,y,w:g?Math.max(d,80):156,h:g?100:112,art:el_note(n,x,y+(g?4:14),150),name:`R${n}${g?', in the envelope':''}`,dot:0,tap:ui=>{g?put.delete(k):put.add(k);A.cloth();ui.say('');ui.draw()}}}),
     bar:()=>put.size?['Close the envelope',ui=>{const s=sum();if(s!==200)return no(ui,s<200?`That’s R${s}, and I owe R200.`:`That’s R${s}. I only owe R200.`);A.cloth();A.good(2);ui.done(1)}]:null});if(gone())return}
-  let a=AT(night?2:1,[],night),env=1;const[mx,px,f,pf,h,ph]=a.at,ey=f-h*.47,es=h/400,E=(x,y)=>`<g transform="translate(${x} ${y}) scale(${es})"><path d="M-38 -24h76v48h-76z" fill="#f4ead2" ${L}/><path d="M-38 -24l38 26l38 -26" fill="none" ${L}/></g>`;
+  let a=AT(night?2:1,[],night),env=1;const[mx,px,f,pf,h,ph]=a.at,ey=f-h*.47,es=h/400,E=(x,y)=>`<g transform="translate(${x} ${y}) scale(${es})">${pic('nt_env',-40,-24,80,48.6)}</g>`;
   if(!night)A.latch();
   await scene(night?null:1020,{...a,say:night?`${pal} is outside shul too.`:`${pal}: “Oh! Hello.”`,
    things:()=>env?[palAt(a,ui=>no(ui,'Money I owe is paid back first. Then I ask to be forgiven.'),`${pal}. I say sorry`),{...thing('env',mx+h*.17,ey+h*.09,h*.3,h*.18,E(mx+h*.17,ey),'The envelope with R200'),tap:0}]:[],
