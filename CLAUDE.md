@@ -39,7 +39,7 @@ A third-person, tap-to-play game about ordinary Jewish life in Cape Town. Sam Th
 
 ## Pictures
 - Hand-painted watercolour with ink outlines. Everything new must match `art/`.
-- Painter (ChatGPT) paints new pictures, from `team/chatgpt-queue.md`. Nobody paints the Rabbi again, except his new design in `team/rabbi/brief.md`, stage by stage with Sam's yes: he is cut from `originals/rabbi-new-sheet.png` and `originals/rabbi-new-poses.png`.
+- Painter (ChatGPT) paints new pictures, from `team/chatgpt-queue.md`. While it is out of usage (until about 8 January 2027), Artist (Gemini) does, run by Builder. Nobody paints the Rabbi again, except his new design in `team/rabbi/brief.md`, stage by stage with Sam's yes: he is cut from `originals/rabbi-new-sheet.png` and `originals/rabbi-new-poses.png`.
 - Check every new picture for crosses, extra fingers, stray writing and tefillin straps in the wrong place, and for clothes that look like another religion’s, such as a scarf wrapped round the chin.
 - Nobody stands through furniture. A person's feet are on clear floor, in front of or behind a chair, never halfway through it. People in shul face the ark. A scene fills the width of the screen.
 - The shul is as full as the day: 10 to 15 men on a weekday, about 60% on Shabbat, 90% on Yom Tov, full on Rosh Hashanah and Yom Kippur.

@@ -2,7 +2,7 @@
 
 This replaces every older list. The old one is in `team/archive/`, and you don't need it.
 
-**You paint everything now, people and things.** Artist (Gemini) has stopped. Don't route anything to Artist: when a picture comes back for a change, you make the change, on the branch it's on.
+**When you are back (about 8 January), first read `team/log.md` from 2 January: Artist (Gemini) has painted some of this list while you were out of usage, and what it painted is done.** Then you paint everything, people and things. Don't route anything to Artist: when a picture comes back for a change, you make the change, on the branch it's on.
 
 **Go from one picture to the next without stopping**, as `AGENTS.md` says. Up to six pictures in one pull request into `next`, and no log entry. Editor cuts it out and puts it into the game.
 

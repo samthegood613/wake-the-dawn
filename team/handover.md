@@ -4,13 +4,15 @@ For any Claude that opens this project fresh. Older versions of this page are in
 
 **Read, in this order:** `CLAUDE.md`, `team/voice.md`, `team/how-we-work.md`, `team/decisions.md`, `ROADMAP.md`, the last ten entries of `team/log.md`, the open pull requests.
 
-**Who does what, 1 January 2027**
+**Who does what, from Sunday night 3 January 2027**
 | Name | Who | Now |
 |---|---|---|
-| Editor | The second Claude | Leads. Builds, writes the briefs, answers questions, places the pictures |
-| Painter | ChatGPT | Paints everything, from `team/chatgpt-queue.md` |
-| Builder | The Claude on Sam's own account | Finishes what it has begun, then rests: `team/for-builder.md` |
-| Artist | Gemini | Nothing before Saturday 2 January, 21:00 Cape Town time. After that, when Painter is out of usage or to finish something that needs a picture or two. Keep a count of what it costs |
+| Builder | The Claude on Sam's own account | Leads, and runs Artist: `team/for-builder.md` |
+| Editor | The second Claude | Out of usage until Monday 4 January, 20:00 |
+| Artist | Gemini | Paints, run by Builder with `tools/paint_gemini.py`. Keep a count of the pictures: it is Sam's money |
+| Painter | ChatGPT | Out of usage until about 8 January. Then it paints again from `team/chatgpt-queue.md` |
+
+What waits for Sam is in `team/waiting.md`.
 
 **Rules that have cost us time when forgotten**
 1. Never stop for a question. It goes in the pull request, and the work goes on. Sam lost a night to this.
