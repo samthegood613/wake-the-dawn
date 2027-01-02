@@ -11,6 +11,6 @@ function grainOn(sv){floorOn(sv);
  if(!$('#grain7')){document.body.insertAdjacentHTML('beforeend',`<svg id="grain7" width="0" height="0" aria-hidden="true" style="position:absolute"><defs><pattern id="wood7g" width="800" height="400" patternUnits="userSpaceOnUse"><image href="${IMG.grain}" width="800" height="400"/></pattern></defs></svg>`)}
  sv.querySelectorAll('rect[fill],path[fill]').forEach(e=>{
   if(!woody(e.getAttribute('fill'))||e.hasAttribute('opacity')||e.hasAttribute('fill-opacity')||e.dataset.ng||e.closest('.tp,defs,clipPath,mask,pattern,[opacity]'))return;
-  let w=0,h=0;if(e.tagName==='rect'){w=+e.getAttribute('width');h=+e.getAttribute('height')}else{const q=/^M(-?[\d.]+) (-?[\d.]+)H(-?[\d.]+)(?:V(-?[\d.]+)|L-?[\d.]+ (-?[\d.]+))/.exec(e.getAttribute('d')||'');if(q){w=q[3]-q[1];h=Math.abs((q[4]||q[5])-q[2])}}
+  let w=0,h=0;if(e.tagName==='rect'){w=+e.getAttribute('width');h=+e.getAttribute('height')}else{const q=/^M(-?[\d.]+)[ ,](-?[\d.]+) ?(?:H(-?[\d.]+)|h([\d.]+)) ?(?:V(-?[\d.]+)|v(-?[\d.]+)|L ?-?[\d.]+[ ,](-?[\d.]+))/.exec(e.getAttribute('d')||'');if(q){w=q[4]||q[3]-q[1];h=Math.abs(q[6]||(q[5]||q[7])-q[2])}}
   if(w<600||h<24)return;
   const c=e.cloneNode(false);c.removeAttribute('id');c.setAttribute('fill','url(#wood7g)');c.setAttribute('stroke','none');c.setAttribute('pointer-events','none');c.dataset.gr=1;e.after(c)})}
