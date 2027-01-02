@@ -117,7 +117,7 @@ def play(b,who,W,H,E,box):
     at('on');sh('street');tap('on','on');sh('walking');tap('on')
     # 5 Selichot
     at('book');sh('dawn');tap('book');at('seat');sh('place');tap('seat')
-    at('v0');sh('ashrei');read(2);read(3,False);sh('tehillim65');tap('turn');read(3,False);sh('daniel9');tap('turn');has('Thirteen Attributes');sh('thirteen');go('Daven')
+    at('v0');sh('ashrei');read(2);read(3,False);sh('tehillim65');tap('turn');read(3,False);sh('daniel9');tap('turn');has('Thirteen Attributes');read(4,False);sh('thirteen');tap('turn');read(4,False);sh('thirteen2');tap('turn');has('we confess');read(4,False);sh('confess');tap('turn')
     if who=='m':at('talk');sh('outside');tap('talk');talk(1)
     else:at('pal');sh('outside');tap('pal');friend(1)
     if who=='m':tap('phone');reply('I forgive you');done('thandi_again')

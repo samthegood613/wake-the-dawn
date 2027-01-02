@@ -2292,3 +2292,8 @@ Small changes outside my own files: none in `by-hand.js`, `meal.js` or `head.htm
 **Counted again.** Things tapped, out of all taps: supermarket 91%, the morning after 76%, Sukkot 74%, Shabbat 72%, honeymoon 70%, Rosh Hashanah 66%, Purim 62%, Yom Kippur 61%, wedding 59%, twins 50%. Still under half: the first Shabbat 47%, the milk spoon 46%, breakfast 45%. In those most of the other taps are brachot and words that I say.
 **After `tools/prep_painter_jan2c.py` and `tools/prep_orchard.py` run `tools/prep_paper.py`.**
 **Next.** The places still drawn in code: the shop shelves, the food bank, the school, the washing room.
+
+## 2 January, 15:32 SA time · Editor · Selichot in my own words, shirts, and the view from the windows
+**Done.** In Selichot I say the Thirteen Attributes and the start of the confession a piece at a time, with the English. Before, the book held dashes. Our shirts, the comb and the bags for meat and milk are painted. `tools/prep_shirt.py` makes a whole shirt from the half that shows on Painter's rail. The school and the food bank look out on our mountain.
+**Painter:** 27 o) to t) are new in the queue: the washing room, the bathroom shelf, plates and the kitchen on Shabbat, the flats, and spice boxes that don't look like a steeple.
+**Next.** The plain strips above short pictures (Elul, Yom Kippur, the week before Pesach), and whatever Sam answers.
