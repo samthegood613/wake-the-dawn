@@ -36,3 +36,8 @@ m = ((H[..., 0] > 12) & (H[..., 0] < 34) & (H[..., 2] > 205)).astype('uint8'); h
 m = cv2.GaussianBlur(cv2.dilate(m, np.ones((3, 3), 'uint8')) * 255, (0, 0), 1)[..., None] / 255; g = cv2.cvtColor(a[..., :3], cv2.COLOR_RGB2GRAY)[..., None] * np.array((.80, .76, .70))
 a[..., :3] = (a[..., :3] * (1 - m) + g * m).astype('uint8'); save('hw_lamp0', a)
 json.dump(M, open('art/meta.json', 'w'))
+# the shopping bag in red for meat and in blue for milk
+M = json.load(open('art/meta.json')); a = np.array(Image.open('art/hw_bag.webp').convert('RGBA')).astype(float)
+for n, k in (('hw_bagr', (.86, .36, .34)), ('hw_bagb', (.36, .56, .80))):
+    b = a.copy(); b[..., :3] = np.clip(a[..., :3] * np.array(k) * 1.02, 0, 255); save(n, b.astype('uint8'))
+json.dump(M, open('art/meta.json', 'w'))
