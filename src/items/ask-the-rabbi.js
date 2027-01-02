@@ -21,7 +21,7 @@ function soupPick(){const f=F();if(f.sc)return;const k='turn_soup'+S.who,n=LS.ge
 /* what is left to do tomorrow: nothing, when the spoon needs no kashering */
 const soupTodo=()=>SC().sm?'Kasher the pot and the milk spoon':SC().vg||SC().cd?'':'Kasher the milk spoon',SPOON=()=>IMG[SC().mt?'k_spoon_m':SC().yo?'k_spoon_y':'k_spoon_b'];
 const soup=()=>F().stir?[sent('rabbi').length?'Answer my Rabbi’s questions':'Write to my Rabbi','About the pot and the spoon']:['Make chicken soup for supper','In my kitchen'];
-const aside=()=>F().stir?im(SC().mt?'k_spoon_m':'k_spoon_b',2533+322,436,50,56,'','transform:rotate(38deg)')+(SC().sm?im('k_pot_r',2533+905,457,52,35):im('k_pot_r',2533+892,440,78,52)):'';
+const aside=()=>F().stir?im(SC().mt?'k_spoon_m':'k_spoon_b',2533+327,444,40,45,'','transform:rotate(38deg)')+(SC().sm?im('k_pot_r',2533+895,443,72,49):im('k_pot_r',2533+892,440,78,52)):'';
 const ASIDE=()=>cap(answered('rabbi')?SC().sm?'The soup wasn’t kosher. The pot and the spoon wait here until tomorrow, and then I’ll kasher them.':SC().cd?'The soup is kosher, and it’s for supper. I’ve washed the spoon well.':SC().vg?'The soup is kosher, and it’s for supper. The spoon can go back in the milk drawer.':'The soup is kosher, and it’s for supper. The spoon waits here until tomorrow, and then I’ll kasher it.':sent('rabbi').length?'I’ve put these aside. My Rabbi is asking me about them.':'I’ve put these aside. I still need to write to my Rabbi.');
 function stir(){if(F().stir)return phone('rabbi');fast=true;walk(3240,()=>{fast=false;soupPot()})}
 /* by hand (Sam, 1 January 2027: do, don't show). I stir, and see the blue tape. Then the spoon and the pot go to the sink, in the bin, or to one side on the counter.

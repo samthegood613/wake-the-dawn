@@ -31,7 +31,7 @@ const FR_IN=['juice','milk','yog','cheese','apples'],FR_IS={juice:'juice',yog:'y
 /* from a close picture, back onto my feet in the kitchen */
 function kitchenAgain(){run++;mode='play';document.body.className='';shut();$('#shul').style.display='none';$('#stage').style.visibility='';busy=false;objects.s='';build();place(true);save();S.day===1?hint(true):cap('')}
 /* the kitchen's loose things, drawn again behind the open fridge */
-const kitLoose=()=>pic('o_natla',425,424,56,49)+(have('rusk')?pic('rjar',960,433,30,41):'');
+const kitLoose=()=>pic('o_natla',438,447,30,26)+(have('rusk')?pic('rjar',960,433,30,41):'');
 /* I open the fridge and take what I want. On Tuesday an apple and yoghurt can come out together */
 async function atFridge(){if(!clean())return needWash('eat');const my=++run,gone=()=>my!==run,took=[];let milk=0;A.latch();
  for(;;){const can=Object.keys(FR_IS).filter(g=>{const k=FR_IS[g];return have(k)&&!had(k)&&!took.includes(k)&&(!took.length||k==='apple'||k==='yoghurt')});
