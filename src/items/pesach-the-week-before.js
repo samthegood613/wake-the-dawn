@@ -117,7 +117,7 @@ function beforePesach(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.wh
  /* ================= 2. the food cupboard ================= */
  /* kitniyot: 09-04, and it may stay in the house: 09-05 */
  await next(700,()=>scene(1200,800,past('kit')+roomPic('kit',''),[150,150,900,560]));if(gone())return;
- await okay('Ashkenazim don’t eat kitniyot on Pesach: rice, lentils and foods like them.','It isn’t chametz, and it may stay in the house.','Open the food cupboard');if(gone())return;
+ await okOn('Ashkenazim don’t eat kitniyot on Pesach: rice, lentils and foods like them.','It isn’t chametz, and it may stay in the house.','The food cupboard',[240,262,150,110]);if(gone())return;
  const S_=(d,f)=>`<path d="${d}" fill="${f}" ${L}/>`,
   CAKE=S_('M-52 -8h104v48h-104z','#e8b96a')+S_('M-52 -8q10 -24 26 -12q12 -22 28 -8q18 -18 28 2q20 -6 22 18z','#a3503c')+'<circle cy="-36" r="9" fill="#d9443b"/>',
   ART={bread:fit('bf_bread'),cake:fit('bf_bisc'),pasta:fit('bf_pasta'),beer:fit('bf_beer'),matza:fit('bf_matza'),potato:fit('bf_potato'),flour:fit('bf_flour'),

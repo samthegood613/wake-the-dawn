@@ -127,7 +127,7 @@ function theSuit(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==='
  const g=`${own?'my':W?'Noa’s':'Ezra’s'} ${it}`;
  if(fib==='linen'){await next(()=>table(1,thing7('cloth','The stiff cloth',310,240,180,110,dot7(398,303))));if(gone())return;
   await tap7('suit',`Linen, in ${g}, which is wool. Joined like this it’s shaatnez.`,'The linen has to come out.',['cloth']);if(gone())return;A.noise(2400,.4,.12,0,1);table(3);
-  await okay('The linen is out.','The checker puts cotton in its place.','Sew it up');if(gone())return}
+  await okay('The linen is out.','The checker puts cotton in its place.');if(gone())return}
  else{await next(()=>table(1));if(gone())return;await okay(`Cotton. There’s no wool in ${g}.`,'The checker sews the collar up again.','Go on');if(gone())return}
  A.cloth();A.good(4);table(4);
  await okay(`There’s no shaatnez in ${own?'it':g}, so ${own?'I':W?'she':'he'} can wear it.`,'',own?'Take it home':'Go home');if(gone())return;

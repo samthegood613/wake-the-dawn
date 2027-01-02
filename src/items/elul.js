@@ -172,7 +172,7 @@ function elulMonth(ten){const my=++run,gone=()=>my!==run;(async()=>{const o={ask
  await rings(1200);if(gone())return;cap('');
  q=await chatWith('Thandi',['T','#4b6f8c','thandi'],'I was rude to you in front of everyone on Monday. Will you forgive me?',[{th:'What do I answer?',o:[['Of course. I forgive you.','Thank you.'],['Ask me again in a few days.','I will. I want you to see I mean it.'],['No. It’s too late for that.',0,'I shouldn’t be cruel and refuse. When we let go of what was done to us, Heaven lets go for us too.']]}],'Put my phone down');if(gone())return;
  o.thandi=String(q).startsWith('Of')?'yes':'later';
- if(o.thandi!=='yes'){await okay('I may ask her to come again, to help her take care. But I let go of the anger now, in my heart.','','Put the lamp out');if(gone())return}
+ if(o.thandi!=='yes'){await okay('I may ask her to come again, to help her take care. But I let go of the anger now, in my heart.');if(gone())return}
 
  /* ======== 5. Selichot: which night (2:5), what time (2:6), standing (2:7), what is said (2:4) ======== */
  {const D=['Su','Mo','Tu','We','Th','Fr','Sa'],X=c=>26+c*107,Y=r=>146+r*330,moon=(x,y)=>`<path d="M${x+8} ${y-24}a24 24 0 1 0 14 38a20 20 0 0 1 -14 -38z" fill="#f6dc8c" stroke="#3a2417" stroke-width="2.500"/>`;

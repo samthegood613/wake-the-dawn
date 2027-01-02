@@ -36,7 +36,7 @@ def run(b,who,W,H,x):
     for k in ['juice','loaf','meat','pot','plate','knife','chal','cand']:
         tap(k)
         if k=='meat':sh('seal')
-    sh('packed');go('everything on Leah')
+    sh('packed');till('everything on Leah');tap('ok')
     # the road
     till('goes in the boot');sh('street');no('car','First I put');tap('box');till('so do I');sh('in');tap('car');till('open my siddur');sh('seat');no('wheel','Not yet');tap('siddur');pages('derech')
     till('Which one needs');sh('roads');no('shops','inside the city');sh('roads_no');tap('cot');till('Where do we say it');sh('where');no('side','dangerous');no('cot','journey is over');sh('where_no');tap('home')
@@ -54,7 +54,7 @@ def run(b,who,W,H,x):
         if after:till(after);sh(k+'_done');go(after)
     thing('hob','kettle','need fire','fire','quarter of an hour');thing('oven','kettle','not water','fire','half an hour');thing('sink','cloth','boiling water','kettle','pour over the bottom')
     thing('plate','big','if we can help it','cup','stays in the cupboard');thing('glass','kettle','cold drinks','soap','Washed well')
-    thing('pan','kettle','Pouring is weaker','big');till('goes right under');sh('pot');tap('pan');pg.wait_for_timeout(300);sh('under',0);till('rinse it');sh('rinse');go('rinse it')
+    thing('pan','kettle','Pouring is weaker','big');till('goes right under');sh('pot');tap('pan');pg.wait_for_timeout(300);sh('under',0);till('rinse it');sh('rinse');tap('ok')
     thing('counter','fire','boiling water, or a cover','cloth' if who=='w' else 'kettle','cover stays' if who=='w' else 'starting beside');till('kitchen is ready');sh('ready');go('kitchen is ready')
     # supper
     till('Supper is chicken');sh('supper');no('meat','First the pot');tap('pot');till('Now the chicken');sh('hob_pot');tap('meat');till('is cooking');sh('cooking');go('is cooking')

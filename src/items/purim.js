@@ -109,7 +109,8 @@ function purim(){const my=++run,gone=()=>my!==run;(async()=>{let q,drank;const r
   lay(0,TP('wine',478,540,94,210,'The wine'));await pickOne('“Days of feasting and gladness.” Esther 9:22','There’s wine on the table.',[]);if(gone())return;
   drank=await purimGlass(gone);if(gone())return}
  await feast(gone);if(gone())return;
- await until('purim','What do we add in bentshing today?','',[['h','Hallel'],['a','Al Hanissim'],['x','Nothing extra']],'a',{h:'We don’t say Hallel on Purim. Reading the Megillah is our Hallel.',x:'On Purim we thank Hashem for the miracle.'});if(gone())return;
+ /* where it goes, in my bentsher. Forgotten, it can be said among the Harachamans: Berakhot 4:8 */
+ bentPage('','3  Rachem');await until('purim','On Purim we thank Hashem for the miracle, with Al Hanissim. Where does it go?','I open my bentsher.',[],'land',{start:'This one is about food. The next one is thanks.',jer:'Here we ask for Jerusalem. Al Hanissim is thanks.',four:'It comes earlier, where we give thanks.',hara:'If I’d forgotten it, I could say it here. Peninei Halacha, Berakhot 4:8'});if(gone())return;
  /* the shared bentshing, with Purim's own lines after the opening of Al Hanissim. The Purim lines should move into meal.js */
  {const base=MADD.hanis[1];MADD.hanis[1]=[...base,...SAY.hanis.ph];cap('');const p=mealBentsh(['hanis'],{day:['pur']});MADD.hanis[1]=base;await p;if(gone())return}
  yearEnd('Purim',['I heard Zachor, and the Megillah twice.',`I sent Noa ${sent}.`,`I gave to two people, and ate the Purim meal with friends${ATE.length?'. I had '+(ATE.length>1?ATE.slice(0,-1).join(', ')+' and '+ATE[ATE.length-1]:ATE[0]):''}.`,`I said Hagafen over a little ${drank==='juice'?'grape juice':'wine'}.`],'Purim again',purim)})()}

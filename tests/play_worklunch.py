@@ -68,7 +68,7 @@ def run(p,who,W,H):
     K.tap('cert');cap('cert','kitchen is clean');sh('cert');drag('fish','tray',TRAY);cap('fish','grill');sh('why_fish');K.tap('salad');cap('salad','checked the leaves');sh('why_salad')
     if pg.query_selector('#panel [data-hb]'):E.append('to the table without my meal')
     drag('meal','tray',TRAY);cap('seal','seal is whole');sh('tray_meal');K.tap('cola');cap('cola','clean glass');K.tap('cola');K.tap('cola');sh('tray');pg.click('#panel [data-hb]')
-    pg.wait_for_selector('#shul .hnd[data-g=wrap]',state='attached');sh('table');K.tap('wrap');cap('inner','second seal');sh('inner');drag('wrap','side',(210,850));cap('leila','What’s the seal for');sh('leila');K.tap('seal');cap('marit','marit ayin');sh('marit');V('ok')
+    pg.wait_for_selector('#shul .hnd[data-g=wrap]',state='attached');sh('table');K.tap('wrap');cap('inner','second seal');sh('inner');drag('wrap','side',(210,850));cap('leila','What’s the seal for');sh('leila');K.tap('seal');cap('marit','marit ayin');sh('marit');K.tap('ok')
     # the brachot, each by tapping the food: Ha'adamah on the potatoes covers the vegetables, Shehakol on the chicken covers the cola, and Borei Nefashot after
     K.snack([('spud','adamah'),('veg',''),('chick','Shehakol'),('cola','')],['Nefashot'],'brachot');sh('good');V('ok')
     pg.wait_for_timeout(1500);cap('home','home from lunch with the team');sh('home');saved('meal','hint');rev('meal','having a sealed kosher meal')

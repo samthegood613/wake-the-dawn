@@ -38,7 +38,7 @@ def run(b,who,W,H):
     T.tap('hatch');till('any coffee');sh('hatch');no('asked for coffee','tea');T.tap('coffee');till('two bags of flour');no('asked for flour','rice');T.tap('flour');till('What do I say');sh('flour');say('no');ok(red() and 'sour face' in cap(),'sour: '+cap());sh('sour');say('ok');till('said it kindly')
     T.tap('go');till('The first house');sh('door');no('while I’m still holding','bell');no('still holding','corner');T.tap('box');till('on the step');no('I ring first','corner');T.tap('bell');till('It rings');no('who brought it','door');sh('rung');T.tap('corner');till('From round the corner');sh('corner');T.go()
     till('The second house');sh('man');T.tap('box');till('before he says a word');say('no');ok(red(),'no red: '+cap());say('ok');till('My lemon tree');sh('lemons');T.tap('lemons');till('I’m back');sh('back')
-    T.tap('note');till('I started work on Monday');sh('note');T.go();till('front desk');T.tap('ad');sh('job');till('card on the top rung')
+    T.tap('note');till('I started work on Monday');sh('note');T.tap('ok');till('front desk');T.tap('ad');sh('job');till('card on the top rung')
     T.tap('ladder');till('The higher the rung');sh('ladder_done');ok(pg.locator('#shul .tp[aria-label^="The "]').count()==0,'a rung is missing');T.tap('r1');ok('stands on his own feet' in cap(),cap());T.tap('back');pg.wait_for_timeout(1300)
     T.tap('door');pg.wait_for_selector('#panel [data-b]');sh('end');ok('a man’s hands' in pan() and 'job' in pan(),pan());ok('bank' in pg.evaluate(f"localStorage.dawn_played_{who}"),'not kept');pg.close();return E
 with sync_playwright() as p:

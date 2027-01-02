@@ -72,7 +72,7 @@ function theEruv(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
  /* ================= 2. the map. What I gave over the paydays adds poles (gave(), payday) ================= */
  const more=+await kept(async()=>{const v=typeof gave==='function'?+gave('eruv')||0:0;return String(v>0?Math.min(3,Math.max(1,Math.round(v))):0)});if(gone())return;const poles=7+more;S.t=600;
  await next(()=>{box7(ERMAP.W,ERMAP.H,mapEr8()+ERMAP.homes.map(h=>houseEr8(h)).join(''),[40,120,820,490])});if(gone())return;
- await okay('The Rabbi: “This is our side of town. A wall costs nothing. An open street needs poles and a wire.”','These streets are made up. Nobody carries because of a map in a game.','Take the pencil');if(gone())return;
+ await okay('The Rabbi: “This is our side of town. A wall costs nothing. An open street needs poles and a wire.”','These streets are made up. Nobody carries because of a map in a game.');if(gone())return;
  const line=await drawEruv({poles,c:'I draw the line along the streets, from corner to corner.',s:more?`We have ${NUM8[poles].toLowerCase()} poles. What I gave paid for ${more===1?'one':NUM8[more].toLowerCase()} of them.`:`We have ${NUM8[poles].toLowerCase()} poles. I tap a house to see who lives there.`});if(gone())return;
  const ids=line.split(','),inn=homesEr8(line),N8=NUM8[inn].toLowerCase(),I8=insideEr8(ids,[]),T8=id=>ERMAP.E.find(e=>idEr8(e)===id)[2],
   whole=(x='')=>mapEr8()+ERMAP.homes.map(h=>houseEr8(h)).join('')+overEr8(ids,99,{stock:0})+x;

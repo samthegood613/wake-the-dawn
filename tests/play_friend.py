@@ -95,7 +95,7 @@ def run(b,who,W,H,mode):
                 h+=1;fits('more cards')
                 if tea and 'tea' in v:
                     if shots:sh('more')
-                    but('tea');tea=0;h-=1;s=wait();
+                    but('tea');tea=0;h-=1;s=wait();tap('ok');s=wait();
                     if shots:sh('tea')
                     continue
                 if h>=hands:but('stop');return
@@ -146,7 +146,7 @@ def run(b,who,W,H,mode):
             pg.click('#panel [data-b]');pg.wait_for_selector('[data-yr]')
         done=pg.evaluate("w=>JSON.parse(localStorage.getItem('dawn_friend_'+w)||'[]')",who);miss=[t for t in total if t not in done];ok(not miss,f'never on the table: {miss}');print(f'{who} {W}: {len(done)} of {len(total)} cards were played');pg.close();return E
     opened('friend')
-    go('walking home with bagels');s=wait();sh('street');go('book of Ruth');wait();sh('tells');go('I’m converting')
+    go('walking home with bagels');s=wait();sh('street');go('book of Ruth');wait();sh('tells')
     s=wait();fits('what do I say');sh('what_do_I_say')
     for v in[x[0] for x in s['b'] if x[0]!='ty']:but(v);red(v);fits('said '+v);sh('said_'+v) if v=='why' else 0
     but('ty');go('one at a time');go('six people');go('practise with me');go('these are yours')
@@ -174,7 +174,7 @@ def run(b,who,W,H,mode):
     if m or mode=='seats':
         but('other');second='as' if first=='by' else 'by';c,a,talk2=beth(second);print(f'{who} {W} {second}: {c} steps, {a} asked')
     else:but('go')
-    s=wait();ok('Tuesday at nine' in s['cap'] and ('bris' in s['cap'])==m,s['cap']);fits('diary');no('d4',f'{N} said Tuesday');tap('d2');wait();sh('diary');go('in my diary');s=wait();sh('happened')
+    s=wait();ok('Tuesday at nine' in s['cap'] and ('bris' in s['cap'])==m,s['cap']);fits('diary');no('d4',f'{N} said Tuesday');tap('d2');wait();sh('diary');ok('in my diary' in st()['cap'],st()['cap']);tap('ok');s=wait();sh('happened')
     ok(('bris' in s['cap'])==m and ('Yehoshua ben Avraham Avinu' if m else 'Leah bat Avraham Avinu') in s['cap'],s['cap']);go('happened')
     s=wait();ok('There’s a Kiddush today' in s['cap'],s['cap']);sh('kiddush_card');tap('card');wait();sh('savri');go('Savri');wait();sh('announced');go('Today’s Kiddush is from '+N);wait();sh('thanks');go('a chair for me')
     wait();fits('kiddush');sh('kiddush')

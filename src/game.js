@@ -415,6 +415,9 @@ function pickNow(c,sub,b){document.body.className='pan sh';cap(c,sub);$('#panel'
 /* some pictures draw their places again when they're fitted to the screen. While a choice is waiting, the new ones can be tapped too */
 let rewire=null;const refit=()=>{if(shulFit)shulFit();if(rewire)rewire()};
 const okay=(c,sub,t)=>pickOne(c,sub,[['ok',t||'Go on',1]]);
+/* the same, when what comes next is done to a thing: I tap the thing, and there is no button. at: [x,y,w,h] in the picture, or the name of a painting that stands in it (the last one of that name) */
+const okOn=(c,sub,name,at)=>kept(async()=>{const sv=$('#shul svg');let r=at;if(typeof at==='string'){const e=[...sv.querySelectorAll('image')].filter(q=>q.getAttribute('href')===IMG[at]).pop();if(!e)return pickNow(c,sub,[['ok',name,1]]);const m=sv.getScreenCTM().inverse(),b=e.getBoundingClientRect(),p=new DOMPoint(b.x,b.y).matrixTransform(m),q=new DOMPoint(b.right,b.bottom).matrixTransform(m);r=[p.x,p.y,q.x-p.x,q.y-p.y]}
+ sv.insertAdjacentHTML('beforeend',TP('ok',...r,name).replace('<rect',dot7(r[0]+r[2]/2,r[1]+r[3]/2)+'<rect'));let q;do q=await pickNow(c,sub,[]);while(q!=='ok');const t=sv.querySelector('.tp[data-g="ok"]');if(t)t.remove();return q});
 /* keep asking until it is right, and say why each time */
 async function until(k,c,sub,b,right,why){let q;while((q=await pickOne(c,sub,b))!==right){A.no();helped(k);wrongCap();c=why[q]||c;sub=''}A.good(3);return q}
 const sayIt=id=>kept(()=>new Promise(f=>{recite(id,()=>{document.body.className='pan sh';f()},1);/* what the bracha is about moves up, above the words */setTimeout(()=>{if(shulFit&&shulFit.see&&$('#panel').innerHTML)(shulFit.fit||shulFit)()},60)}));
