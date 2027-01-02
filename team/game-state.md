@@ -268,3 +268,4 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 - Not in the game yet: the suit shop, Noa’s door from inside, sheva brachot at home, and the cards on hooks, the dish, the handkerchief and the rabbit in `shabbat-pockets.png`.
 - A window never has one upright and one bar: two uprights, or a grid.
 - **Household things, painted (2 January):** `nt_10` to `nt_100` and `nt_env` (notes and an envelope, `tools/prep_paper.py`), `hw_lamp` and `hw_lamp0`, `hw_tin`, `hw_bag`, `hw_bask` (washing), `hw_wick` (mishloach manot), `sp_dish`. `envPd` and `pilePd` in `payday.js` draw every envelope and pile.
+- **A page or a board close to me has a room behind it:** `bookRoom(home,width,y)` in `yom-kippur.js` (home 0 is the shul, 1 my living room), with `wood7(y,colour)` for a table in front. `kp_floor()` is the shul's painted floor. `kid_sp` is the table in the hall, and its card takes any word ("Siyum").

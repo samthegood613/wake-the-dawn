@@ -2297,3 +2297,8 @@ Small changes outside my own files: none in `by-hand.js`, `meal.js` or `head.htm
 **Done.** In Selichot I say the Thirteen Attributes and the start of the confession a piece at a time, with the English. Before, the book held dashes. Our shirts, the comb and the bags for meat and milk are painted. `tools/prep_shirt.py` makes a whole shirt from the half that shows on Painter's rail. The school and the food bank look out on our mountain.
 **Painter:** 27 o) to t) are new in the queue: the washing room, the bathroom shelf, plates and the kitchen on Shabbat, the flats, and spice boxes that don't look like a steeple.
 **Next.** The plain strips above short pictures (Elul, Yom Kippur, the week before Pesach), and whatever Sam answers.
+
+## 2 January, 16:31 SA time · Editor · Painted backgrounds for the empty pages
+Gedaliah's story stands on the painted hills. The siyum is at the painted table in the hall, and I tap the cake or the kugel, then the juice. The glasses soak at my own sink. The bow on Yom Kippur is on the shul's painted floor, and the sunset before the fast is painted. The siddur in the blessing of the Kohanim and in asking for rain, the Torah at hagbah, and both eruv boards have a room behind them. At 320 the coin on Yom Kippur was too small to tap for Daniel, and is larger now.
+Works: the chapters named in the pull request. Still drawn: the doughnuts, Yonah's land and sea, the things in Gedaliah's story, the break in shul. Painter's queue 27 u) to w) asks for the first three.
+Next: first Shabbat, breakfast and the messages (under half of their taps are on things), then Sukkot's sizes.
