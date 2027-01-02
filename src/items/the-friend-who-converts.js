@@ -81,7 +81,7 @@ function friend9(only){const my=++run,gone=()=>my!==run,W=S.who==='w',N=NM9(),n=
  /* the cards lie on the table, each with its subject on it. I pick one up */
  const lay=l=>KB(l.map((id,i)=>{const x=122+i%4*218,y=1072+(i/4|0)*152;return thing7('c'+i,'A card about '+GT9[Q9(id)[1]],x-104,y-136,208,142,word9(GR9[Q9(id)[1]],x,y,196,126,38,{fri:'#f6dfb2',nig:'#f6dfb2',day:'#f6dfb2',out:'#d9cdea',kit:'#cfe3d0',bra:'#cfe3d0',tef:'#cddff0',yea:'#cddff0',hom:'#f1cfd3'}[Q9(id)[1]]))}).join(''),[10,430,880,812]);
 
- async function card(id){const c=Q9(id),[,g,Q,f,a,src,ch,m]=c;X.see=SEE9[id]||[];A.page();
+ async function card(id,end){const c=Q9(id),[,g,Q,f,a,src,ch,m]=c;X.see=SEE9[id]||[];A.page();
   if(f[0]!=='book'&&await kept(async()=>!known9(ch)&&!mem9().includes(id)?1:0)){if(gone())return;KB(bk9(1),talkBox);await okay(`“${Q}”`,`${n}: “Let’s read that one first.”`,'Open the book');if(gone())return;A.page();await pages7('#8a4f6d',[{b:PH9(src),h:Q,t:`<p>${a}</p>${fu9(c).map(x=>`<p>${x[2]}</p>`).join('')}`}],'Close the book');if(gone())return}
   /* now and then my friend answers first, and I say whether that's it */
   const first=f[0]==='say'&&await kept(async()=>Math.random()<.34?1+(Math.random()<.5):0);if(gone())return;
@@ -90,9 +90,9 @@ function friend9(only){const my=++run,gone=()=>my!==run,W=S.who==='w',N=NM9(),n=
    A.good(2);if(first===2){await okay(f[2][1],'','Go on');if(gone())return}}
   else{await ask9(Q,f,a,src,X,gone);if(gone())return}
   if(['tap','ord'].includes(f[0])===false)KB(row9(X.see,mix9(3,22,878).slice(0,X.see.length).map(x=>x+(3-X.see.length)*143),1200,210)+bk9(0),X.see.length?undefined:talkBox);
-  await okay(`${n}: “${a}”`,PH9(src),fu9(c)[0]?'And then?':'Next card');if(gone())return;
-  for(const[i,x]of fu9(c).entries()){await ask9(x[0],x[1],x[2],x[3],X,gone);if(gone())return;await okay(`${n}: “${x[2]}”`,PH9(x[3]),fu9(c)[i+1]?'And then?':'Next card');if(gone())return}
-  keep9(id);if(!o.cards.includes(id))o.cards.push(id)}
+  /* on a small phone a long answer leaves no room for the cards */const own=t=>end||vh<620&&t.length>56;let last=[`${n}: “${a}”`,PH9(src)];if(fu9(c)[0]||own(a))await okay(...last,fu9(c)[0]?'And then?':'Put the card down');if(gone())return;
+  for(const[i,x]of fu9(c).entries()){await ask9(x[0],x[1],x[2],x[3],X,gone);if(gone())return;last=[`${n}: “${x[2]}”`,PH9(x[3])];if(fu9(c)[i+1]||own(x[2]))await okay(...last,fu9(c)[i+1]?'And then?':'Put the card down');if(gone())return}
+  keep9(id);if(!o.cards.includes(id))o.cards.push(id);return own(last[0])?null:last}
 
  const KETTLE=[['“The first time I went to shul, I sat in somebody’s seat. She gave me her siddur.”','“The first time I went to shul, I sat in somebody’s seat. He gave me his siddur.”'],['“I make the same kugel each week. It’s the only thing I can cook.”'],['“My neighbour heard me singing Shalom Aleichem through the wall. Now he knows the tune.”'],['“I keep my candlesticks where my keys used to be. I had to find a new place for my keys.”'],
   ['“I used to walk past the shul every day, on the way to work.”'],['“On Friday afternoons I switch off my phone and put it in the drawer with the batteries.”'],['“Ruth is my favourite book. It’s four chapters long, and most of it is people being kind.”'],['“I bought a second pot last week, with a red mark. My kitchen has hardly any room left.”'],['“I’ve learnt Adon Olam to five tunes.”'],['“I said Modeh Ani this morning before I’d opened my eyes.”']];
@@ -100,9 +100,9 @@ function friend9(only){const my=++run,gone=()=>my!==run,W=S.who==='w',N=NM9(),n=
  async function practise(s,last){let sub=s,q;tea9=0;
   for(;;){const G=SB9.find(x=>x[0]===sub)[2],hand=await kept(async()=>{const seen=mem9(),all=FQ.filter(c=>G.includes(c[1])&&for9(c)),fresh=shuffle(all.filter(c=>!seen.includes(c[0]))),old=all.filter(c=>seen.includes(c[0])).sort((a,b)=>seen.indexOf(a[0])-seen.indexOf(b[0]));
      /* new cards first, then the ones from longest ago. Friday comes before the table, and so on */
-     return[...fresh,...old].slice(0,8).sort((a,b)=>G.indexOf(a[1])-G.indexOf(b[1])).map(c=>c[0])});if(gone())return;const left=[...hand];o.hands++;
-   while(left.length){lay(left);q=await pickOne(left.length===8?(o.hands===1?'Eight cards on the table. Which one first?':'Eight more cards.'):'Which card next?','',left.length<5?[['stop','Stop here']]:[]);if(gone())return;
-    if(q==='stop')break;const i=+String(q).slice(1);if(!left[i])continue;await card(left[i]);if(gone())return;left.splice(i,1)}
+     return[...fresh,...old].slice(0,8).sort((a,b)=>G.indexOf(a[1])-G.indexOf(b[1])).map(c=>c[0])});if(gone())return;const left=[...hand];let said=null;o.hands++;
+   while(left.length){lay(left);q=await pickOne(...(said||[left.length===8?(o.hands===1?'Eight cards on the table. Which one first?':'Eight more cards.'):'Which card next?','']),left.length<5?[['stop','Stop here']]:[]);if(gone())return;
+    if(q==='stop')break;const i=+String(q).slice(1);if(!left[i])continue;said=await card(left[i],left.length===1||vh<620&&left.length<6);if(gone())return;left.splice(i,1)}
    for(;;){KB(bk9(0),talkBox);q=await pickOne(`${n}: “More cards?”`,'',[['more','Eight more',1],['sub','Another subject'],...(tea9?[]:[['tea','Put the kettle on']]),['stop',last]]);if(gone())return;
     if(q==='tea'){A.pour();tea9=1;const k=await kept(async()=>Math.random()*KETTLE.length|0);if(gone())return;S.t+=10;KB(bk9(0),[150,440,730,620]);$('#clk').textContent=clock();await okay(`${n} pours the tea.`,'','Sit down with it');if(gone())return;cap('');await sayIt('shehakol');if(gone())return;await okay(`${n}: ${KETTLE[k][M()&&KETTLE[k][1]?1:0]}`,'','Drink my tea');if(gone())return;continue}
     break}
@@ -197,12 +197,12 @@ function friend9(only){const my=++run,gone=()=>my!==run,W=S.who==='w',N=NM9(),n=
   DIN([],0,[],`<g>${st('as',N.sb,100,'Answer as '+n,'Answer as '+n)}${st('by',myBack,694,'Sit beside '+n,'Sit beside '+n)}</g>`);let q;while(!['as','by'].includes(q=await pickOne(c,'Tap one of us.',[])))if(gone())return;return q==='as'?1:2};
 
  (async()=>{let q;
-  if(only){await pickUp(K,'We stopped with cards on the table.',0);if(gone())return;S.t=1170;await next(()=>KB(bk9(0),talkBox));if(gone())return;
+  if(only){await pickUp(K,'We stopped with cards on the table.',0,2);if(gone())return;S.t=1170;await next(()=>KB(bk9(0),talkBox));if(gone())return;
    await okay(`${n}: “Sit, sit. I’ve written more cards.”`,'The questions are our own.','Pull up a chair');if(gone())return;
    KB(bk9(0),talkBox);q=await pickOne('What shall we talk about?','',SB9.map(x=>[x[0],x[1]]));if(gone())return;
    await practise(SB9.some(x=>x[0]===q)?q:'sha','That’s enough for tonight');if(gone())return;
    return yearEnd('Cards at '+n+'’s table',[o.cards.length?`We talked about ${[...new Set(Object.keys(GT9).filter(g=>o.cards.some(id=>Q9(id)[1]===g)).map(g=>GT9[g]))].join(', ').replace(/, ([^,]*)$/,' and $1')}.`:'We drank tea.',`There are more cards in the box.`],'More cards',again)}
-  await pickUp(K,`I stopped in the middle, with ${n}.`,0);if(gone())return;
+  await pickUp(K,`I stopped in the middle, with ${n}.`,0,2);if(gone())return;
   /* ---- 1. on the way home from the shop ---- */
   S.t=600;const bagels=(x,y)=>`<g pointer-events="none"><path d="M${x-34} ${y}L${x-38} ${y-78}H${x+38}L${x+34} ${y}Z" fill="#d9b57c" ${INK7s}/><path d="M${x-38} ${y-78}l9 -9l10 9l10 -9l10 9l10 -9l10 9l9 -9l8 9" fill="#d9b57c" ${INK7s}/>${pic('bagel',x-18,y-56,36,29)}</g>`,
    street=()=>box7(1190,898,`<g pointer-events="none"><g transform="scale(-1 1)">${street7()}</g><g transform="translate(2380 0) scale(-1 1)">${street7()}</g></g>`+street7()+whoAt('street',N.f,520,852)+me(642,856,tallAt('street',W?'w_stand':'m_stand',642,856,1))+`<g transform="translate(582 860) scale(.62)">${bagels(0,0)}</g>`,[420,500,330,370]);

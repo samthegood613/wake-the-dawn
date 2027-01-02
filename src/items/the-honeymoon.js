@@ -68,7 +68,7 @@ function honeymoon(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==
  const street=boxed=>box7(1190,898,street7()+whoAt('street','m_stand',W?256:166,842)+whoAt('street','w_stand',W?166:256,842)+`<g class="tp" data-g="car" tabindex="0" role="button" aria-label="The car">${pic('car2_s',330,666,380,199)}</g>`
    +(boxed?thing7('box','The cool box',720,690,170,180,`<ellipse cx="805" cy="849" rx="42" ry="4" fill="#3a2010" opacity=".3"/>${pic('cool_s',766,795,78,53)}`):''),[90,360,820,520],1),
   /* from my seat: what is through the windscreen, the siddur on the dashboard, and the wheel on the right */
-  seat=(out,tps)=>box7(900,1000,`<rect x="-2000" y="-2000" width="5000" height="5000" fill="#c9a777"/><path d="M-2000 560H3000V3000H-2000Z" fill="#5b4a40"/><clipPath id="ws7"><rect x="10" y="90" width="880" height="390"/></clipPath><g clip-path="url(#ws7)">${out}</g>${pic('car_in',0,0,900,1000)}`
+  seat=(out,tps)=>box7(900,1000,`<rect x="-2000" y="-2000" width="5000" height="5000" fill="#c9a777" data-ng="1"/><path d="M-2000 560H3000V3000H-2000Z" fill="#5b4a40"/><clipPath id="ws7"><rect x="10" y="90" width="880" height="390"/></clipPath><g clip-path="url(#ws7)">${out}</g>${pic('car_in',0,0,900,1000)}`
    +thing7('siddur','My siddur',95,760,210,215,`<ellipse cx="200" cy="958" rx="100" ry="12" fill="#3a2010" opacity=".3"/>${pic('o_siddur',110,790,180,173)}`)
    +thing7('wheel','The steering wheel',515,430,330,340,'')+(tps||''),[0,50,900,940]),
   /* driving: the road comes towards us */

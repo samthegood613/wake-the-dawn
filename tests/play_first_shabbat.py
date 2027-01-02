@@ -26,7 +26,7 @@ def run(b,who,W,H):
     pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.setItem('dawn_all','true')");start('fshab')
     till('we bring our own things');sh('bare')
     for k,w in(('cup','Our names are on the bottom'),('cand','fifty-one'),('wine','For your first Shabbat'),('cover','onion')):tap(k);till(w);sh('put_'+k)
-    pg.click('#panel [data-v]');pg.wait_for_timeout(260)
+    pg.wait_for_timeout(600);sh('emptybox');tap('box')
     go('Our places are laid','laid');till('Two candles');sh('candles')
     if m:go('Rachel lights')
     else:tap('cand')
@@ -45,8 +45,8 @@ def run(b,who,W,H):
     till('Who says it');sh('who');tap('bride');tap('wine');tap('cup','kid')
     if m:
         for i,w in enumerate(('Yom hashishi','hagafen','mekadesh haShabbat')):till(w);sh(f'kid{i}');pg.click('#panel [data-am]');pg.wait_for_timeout(260)
-        go('passes the cup')
-    else:ok('mekadesh haShabbat' in T.say('Kiddush','kiddush'),'Kiddush');go('I drink')
+        till('holds the cup out');sh('cup_to_me');tap('bride')
+    else:ok('mekadesh haShabbat' in T.say('Kiddush','kiddush'),'Kiddush');till('and I drink');sh('cup_on');tap('groom')
     def see(g):
         pg.wait_for_selector(f'#shul .tp[data-g="{g}"]',state='attached')
         for _ in range(9):
@@ -63,9 +63,9 @@ def run(b,who,W,H):
         till('first one' if not i else 'before the wine' if i==5 else 'next one')
         if not i:sh('ask7',0)
         see(k);till(f'{i+1} of 7');sh(f'seven{i}',0);pg.click('#panel [data-am]');pg.wait_for_timeout(260)
-    go('for the seventh','seventh');till('7 of 7');pg.click('#panel [data-am]');till('mix the wine');sh('mix0');tap('shv');pg.wait_for_timeout(700);sh('mix1',0);till('back again');tap('ben');go('The Rabbi drinks first')
+    go('for the seventh','seventh');till('7 of 7');pg.click('#panel [data-am]');till('mix the wine');sh('mix0');tap('shv');pg.wait_for_timeout(700);sh('mix1',0);till('back again');tap('ben');till('The Rabbi drinks first')
     if m:till('I give it to Rachel');sh('give',0);tap('bride');go('Rachel drinks')
-    else:go('he drinks');go('it comes to')
+    else:till('I hand it to Daniel');sh('give',0);tap('groom');go('it comes to')
     go('until Shabbat is out');till('every Friday');sh('every');pg.click('#panel [data-v=%s]'%('torah' if m else 'guest'));till('You choose' if m else 'new in shul');sh('plan');pg.click('#panel [data-v]')
     pg.wait_for_selector('#panel [data-b]');sh('end');t=pan()
     ok('two candles' in t and ('a daughter' if m else 'a son') in t and ('learn something' if m else 'join us') in t,'end: '+t)

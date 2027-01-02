@@ -38,7 +38,8 @@ function byHand(o){return kept(()=>new Promise(res=>{const my=run,W=o.W||800,H=o
   put=(k,p)=>{up=null;const ok=o.drop&&o.drop(k,p,ui);if(ok)A.tick();if(!end)draw();return ok},
   tap=q=>{if(ui.busy||end)return;if(up&&up!==q.k){const s=spots(up),p=o.over&&o.over(q.k,up)||q.k;if(s[p])return put(up,p)}if(q.tap){up=null;q.tap(ui);return}const S0=Object.keys(spots(q.k));if(S0.length===1)return put(q.k,S0[0]);up=up===q.k?null:q.k;A.tick();draw()};
  function draw(){const T=list(),P=up?spots(up):{},spot=v=>Object.entries(P).filter(([,z])=>!!z[5]==!!v).map(([k,[x,y,w,h,n]])=>`<g class="tp" data-g="${k}" tabindex="0" role="button" aria-label="${n}">${hit(x,y,w,h)}${dot(x+w/2,y+h/2)}</g>`).join(''),was=$('#shul svg')&&$('#shul').dataset.hands===String(my)?$('#shul svg').style.cssText:'';
-  easel(W,H,W/2,(o.bg?`<rect x="${-3*W}" y="${-3*H}" width="${7*W}" height="${7*H}" fill="${o.bg}"/>`:'')+(o.back?o.back():'')+spot(0)
+  const bk=o.back?o.back():'';/* behind a painting the plain colour is a wall, and gets no grain */
+  easel(W,H,W/2,(o.bg?`<rect x="${-3*W}" y="${-3*H}" width="${7*W}" height="${7*H}" fill="${o.bg}"${/<image[^>]*\swidth="(?:[6-9]\d\d|\d{4})/.test(bk)?' data-ng="1"':''}/>`:'')+bk+spot(0)
    +T.map(q=>`<g class="tp hnd${up===q.k?' up':''}" data-g="${q.k}" tabindex="0" role="button" aria-label="${q.name}"${up===q.k?' aria-pressed="true"':''}>${q.art||''}${hit(q.x,q.y,q.w,q.h)}${q.dot===0||up?'':dot(q.x+q.w/2,q.y+q.h/2)}</g>`).join('')+spot(1)+(o.front?o.front():''));
   $('#shul').dataset.hands=my;const sv=$('#shul svg'),[bx,by,bw,bh]=o.box||[0,0,W,H];if(was)sv.style.cssText=was;
   const b=o.bar&&o.bar(),pn=$('#panel');if(b){pn.innerHTML=`<button class="btn" data-hb>${b[0]}</button>`;on('[data-hb]',()=>{if(!ui.busy){A.tick();b[1](ui)}})}else pn.innerHTML='';pn.classList.remove('no','tall');document.body.className='pan sh';

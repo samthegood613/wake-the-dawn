@@ -151,7 +151,7 @@ function tishaBav(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
  await pickOne('I close the book, and put out the light.','',[]);if(gone())return;A.noise(900,.3,.04,0,.6);room('_n',sit(ME,540,755,270,0,has('cushion'))+book(740,742,BOOK[o.book][2],1.05)+candle(870,752,0)+dim(.5),[330,330,660,460]);cap('');shulFit();await pause(1700);if(gone())return;
 
  /* ---- 6. the morning. Tallit and tefillin wait until Mincha (10:17) ---- */
- const KIN='#5a2f3c',onB=x=>roomB('',`<rect x="390" y="610" width="470" height="26" rx="8" fill="#9a6b43" stroke="#4a2c1c" stroke-width="4"/><path d="M420 636V770M830 636V770" stroke="#6b452a" stroke-width="16" stroke-linecap="round"/>`+x),
+ const KIN='#5a2f3c',onB=x=>roomB('',/* the painted top, close to me */tw_table(584,1700,-230)+x),
   T6=(k,n,x,a)=>thingS(k,n,x-60,500,120,112,`<ellipse cx="${x}" cy="610" rx="50" ry="6" fill="#3a2417" opacity=".3"/>${a}`,[x,560]),sidA=x=>pic('o_siddur',x-54,508,108,100),tefA=x=>pic('o_tefillin',x-62,520,124,89);
  if(W){await next(480,()=>boxed(1200,800,roomB('',meCv(620,760)+thingS('home','A low place on the floor',230,640,170,130,`${has('cushion')?cush(315,750,146):''}${book(390,714,KIN,1)}`,[315,710])+thingS('door','The front door',1030,160,130,480)),[200,210,960,580]));if(gone())return;
   q=await pickOne('In the morning I sit low again, and say kinot. Here, or in shul?','',[]);if(gone())return;o.at=q==='door'?'shul':'home';if(q==='door')A.door()}

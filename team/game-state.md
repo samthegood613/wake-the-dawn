@@ -244,3 +244,8 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 - **The front door after davening** is `doorMap()` (`out-and-about.js`): `DM_AT` the places, `DM_WHY` the slips, `dmOf(k)` which errand is where. `MAPGO` tells `drive()` that I've tapped the place already. Before davening the door still asks, with words. Tests use `tests/door_map.py`.
 - **Postures in shul**: `posePic(v)` (`game.js`) draws me from behind in each of the six, and `.sdr` is the open siddur that turns the page.
 - **Lost property's return** is `lostReturn()`; `u.ret` is 0 when it still has to happen.
+
+## Wood and floors (2 January)
+- `src/items/wood-grain.js`, called by `edges()` in `game.js` whenever a scene is put up. Every wide surface drawn in one plain brown gets the grain of Painter's wood and keeps its own colour. `data-ng="1"` on a shape leaves it plain: earth, sand, a wall. `tools/prep_grain.py` makes the grain.
+- Under our living room, kitchen, bedroom, bathroom and the big dining room the floor runs on towards me: `art/fl_<room>.webp`, from `tools/prep_floors.py`. Run it again when a room is repainted. A new room of ours is added there and to `FLOORS`.
+- `tests/count_play.py` counts what I tap in a room (`.hs`) as a thing since 2 January.

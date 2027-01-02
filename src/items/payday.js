@@ -127,7 +127,7 @@ HS.push({id:'mach',x:3228,y:386,w:44,h:92,sx:3190,n:'The coffee machine',get q()
    beaters. That a milk jug is the same is our own step, and it's on the list for Sam ----- */
 async function machineComes(buy,gone,next,me9,K){let st=0,q;const KB=deepBox([440,250,440,530],800),CRT=(x,y,o)=>`<ellipse cx="${x}" cy="${y-2}" rx="76" ry="8" fill="#2a1408" opacity=".3"/>${o===1?`<g transform="translate(${x} ${y-44}) scale(${tallAt('kit','coffee_mach',x,y,1)/88})">${machPd(0)}</g>`:''}<path d="M${x-66} ${y-104}H${x+66}L${x+62} ${y}H${x-62}Z" fill="#c99a68" ${INK7s}/>${o?`<path d="M${x-66} ${y-104}l-34 26l8 12l28 -20M${x+66} ${y-104}l34 26l-8 12l-28 -20" fill="#d9ae7c" ${INK7s}/>`:`<path d="M${x-72} ${y-112}H${x+72}V${y-90}H${x-72}Z" fill="#d9ae7c" ${INK7s}/><path d="M${x} ${y-112}V${y}" stroke="#b98957" stroke-width="12" opacity=".7"/>`}`;
  S.t=1020;await next();if(gone())return;
- await byHand({W:1200,H:800,bg:'#cbaa84',box:KB,say:'I’m home with the coffee machine.',back:()=>roomPic('kit','')+me9('kit',500)+(st===2?machIn():'')+(st?CRT(700,770,st):''),
+ await byHand({W:1200,H:800,bg:'#e4d8c6',box:KB,say:'I’m home with the coffee machine.',back:()=>roomPic('kit','')+me9('kit',500)+(st===2?machIn():'')+(st?CRT(700,770,st):''),
   things:()=>st===2?[]:st?[{k:'mach',x:640,y:560,w:120,h:130,name:'The coffee machine'}]:[{k:'box',x:624,y:652,w:152,h:124,name:'The box',art:CRT(700,770,0),tap:ui=>{st=1;A.cloth();ui.say('It goes on the counter, next to the kettle.');ui.draw()}}],
   places:()=>({counter:[680,380,86,100,'On the counter']}),drop:(k,p,ui)=>{st=2;A.clink();ui.busy=1;ui.say('There.');ui.wait(1100).then(()=>ui.done());return true}});if(gone())return;buy();
  /* which of it goes to the mikveh? First the book, and then I do it */
@@ -144,7 +144,7 @@ async function machineComes(buy,gone,next,me9,K){let st=0,q;const KB=deepBox([44
  /* and in the morning. In a month without coffee it waits */
  if(noCoffee())return;
  {let c9=0;S.t=400;await next();if(gone())return;const cup=()=>c9?`<g transform="translate(0 0)">${thingAt('kit',c9>2?'tea_cup3':'tea_cup0',MACHAT[0]-7,MACHAT[1]-6)}</g>`:'';
-  await byHand({W:1200,H:800,bg:'#cbaa84',box:[600,330,230,200],say:'In the morning, before shul.',back:()=>roomPic('kit','')+machIn(...MACHAT,1)+(c9?cup():''),
+  await byHand({W:1200,H:800,bg:'#e4d8c6',box:[600,330,230,200],say:'In the morning, before shul.',back:()=>roomPic('kit','')+machIn(...MACHAT,1)+(c9?cup():''),
    things:()=>c9>1?[]:c9?[{k:'press',x:712,y:386,w:46,h:40,name:'The button',tap:ui=>{c9=2;ui.busy=1;pourNoise();ui.say('');ui.draw();ui.wait(1700).then(()=>{c9=3;ui.draw();ui.say('Coffee, black.');ui.wait(1200).then(()=>ui.done())})}}]:[{k:'cup',x:624,y:426,w:50,h:54,name:'My cup',art:thingAt('kit','tea_cup0',649,476)}],
    places:()=>({under:[690,420,50,58,'Under the machine']}),drop:(k,p,ui)=>{c9=1;A.clink();ui.say('Now I press the button.');return true}});if(gone())return;
   await sayIt('shehakol');if(gone())return;sipIt();easel(1200,800,600,roomPic('kit','')+me9('kit',500));Z=[640,500,480];shulFit();await okay('I may drink coffee before davening.','Peninei Halacha, Tefillah 12:7');if(gone())return}}
@@ -284,7 +284,7 @@ const pay=paysFor(N),GIV=['food','school','eruv'],ENV=[...GIV,'later',...(K==='p
 
    /* ----- coffee. There's only cold water until a month at a tenth ----- */
    if(q==='cup'){gave1='cup';keep({cof:1});S.paid=N;S.t=395;did.push(`${none?'Another':'A'} month without coffee.`);await next();if(gone())return;let st=0;const fill=()=>st?'gl1':'gl0';
-    await byHand({W:1200,H:800,bg:'#cbaa84',box:deepBox([440,250,440,520],800),say:'In the morning, before shul. There’s no coffee this month.',back:()=>roomPic('kit','')+me9('kit',500),
+    await byHand({W:1200,H:800,bg:'#e4d8c6',box:deepBox([440,250,440,520],800),say:'In the morning, before shul. There’s no coffee this month.',back:()=>roomPic('kit','')+me9('kit',500),
      things:()=>[{k:'glass',x:626,y:394,w:84,h:92,name:st?'A glass of cold water':'A glass',art:st?thingAt('kit','gl1',668,476):`<g style="filter:saturate(.6)">${thingAt('kit','gl0',668,476)}</g>`,tap:ui=>{if(st)return ui.done();st=1;A.water();ui.busy=1;ui.draw();ui.say('Cold water from the tap.');ui.wait(1100).then(()=>ui.busy=0)}}]});if(gone())return;
     await sayIt('shehakol');if(gone())return;for(let i=0;i<3;i++)A.noise(420,.12,.12,i*.22,.7,'lowpass',700);
     easel(1200,800,600,roomPic('kit','')+me9('kit',500)+thingAt('kit','gl0',668,476));Z=[650,500,520];shulFit();await okay('I may drink water before davening.','Peninei Halacha, Tefillah 12:7');if(gone())return;break}

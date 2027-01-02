@@ -89,6 +89,7 @@ def run(b,who,W,H,mode):
             if cs:
                 fits('the cards')
                 if shots and h==0 and len(cs) in(8,5):sh('cards')
+                if shots and 'answer' not in seen and ': “' in s['cap']:seen.add('answer');sh('answer')
                 tap(cs[len(cs)//2]);continue
             if 'more' in v:
                 h+=1;fits('more cards')
@@ -102,7 +103,6 @@ def run(b,who,W,H,mode):
                 but('more');continue
             if v==['ok']:
                 plain(s);fits(s['cap'][:60])
-                if shots and 'answer' not in seen and 'Next card' in s['b'][0][1]:seen.add('answer');sh('answer')
                 but('ok');continue
             question(s,True,shots)
     def go(t):s=wait();ok(t in s['cap'],f'not “{t}”: '+s['cap']);plain(s);fits(t);but('ok')

@@ -37,7 +37,8 @@ const TW_INK='stroke="#3a2417" stroke-width="4" stroke-linejoin="round" stroke-l
  /* a wooden top, painted, with its back edge at y. What stands on it has its foot between y+20 and y+200 */
  tw_table=(y,w=920,x=-60)=>`<svg x="${x}" y="${y}" width="${w}" height="${705*w/848}" viewBox="0 203 848 705" overflow="hidden">${pic('hv_board',0,0,848,908)}</svg>`,
  /* a painting whose ground goes on below its edge, folded over and over from its last strip */
- tw_deep=(n,w,h,e=100)=>tw_wide(`<g id="twd_${n}">${pic(n,0,0,w,h)}</g>`+[...Array(Math.ceil(h*.9/e))].map((_,i)=>`<svg x="0" y="${h-2+i*(e-1)}" width="${w}" height="${e}" viewBox="0 ${h-e-1} ${w} ${e}" overflow="hidden"><g${i%2?'':` transform="translate(0 ${2*h-e-2}) scale(1 -1)"`}><use href="#twd_${n}"/></g></svg>`).join(''),w),
+ /* our own rooms have a floor of their own there (wood-grain.js) */
+ tw_deep=(n,w,h,e=100)=>FLOORS.includes(n)?tw_wide(pic(n,0,0,w,h),w):tw_wide(`<g id="twd_${n}">${pic(n,0,0,w,h)}</g>`+[...Array(Math.ceil(h*.9/e))].map((_,i)=>`<svg x="0" y="${h-2+i*(e-1)}" width="${w}" height="${e}" viewBox="0 ${h-e-1} ${w} ${e}" overflow="hidden"><g${i%2?'':` transform="translate(0 ${2*h-e-2}) scale(1 -1)"`}><use href="#twd_${n}"/></g></svg>`).join(''),w),
  /* and on past its sides, for a screen wider than the painting */
  tw_wide=(a,w=800)=>`<g transform="translate(1 0) scale(-1 1)">${a}</g><g transform="translate(${2*w-1} 0) scale(-1 1)">${a}</g>`+a,
  /* the front of a shelf, a counter or a pew, from y down: its edge, and then panels. knob: they are cupboard doors */
@@ -45,7 +46,7 @@ const TW_INK='stroke="#3a2417" stroke-width="4" stroke-linejoin="round" stroke-l
  /* a place laid at the table: a plate, a fork and a knife */
  tw_place=(x,y)=>`${tw_shade(x,y+44,112)}<g ${TW_INK}><ellipse cx="${x}" cy="${y}" rx="108" ry="50" fill="#f4f0e6"/><ellipse cx="${x}" cy="${y-5}" rx="74" ry="32" fill="#fffdf6"/><path d="M${x-142} ${y-50}v26q0 14 9 16v66h8v-66q9 -2 9 -16v-26M${x-129} ${y-50}v26" fill="none" stroke="#8a929a" stroke-width="5"/><path d="M${x+132} ${y+58}v-108q18 20 14 62h-7v46z" fill="#c9ccd4" stroke-width="3"/></g>`,
  /* my bedroom, 800 by 800, its floor going on below */
- tw_bed=n=>tw_wide(`<g id="twd_bed${n}">${pic('bed'+n,0,0,800,800)}</g>`+roomPic('bed',n)+[0,1,2,3,4,5].map(i=>`<svg x="0" y="${798+i*84}" width="800" height="85" viewBox="0 712 800 85" overflow="hidden"><g${i%2?'':' transform="translate(0 1509) scale(1 -1)"'}><use href="#twd_bed${n}"/></g></svg>`).join('')),
+ tw_bed=n=>tw_wide(`<g id="twd_bed${n}">${pic('bed'+n,0,0,800,800)}</g>`+roomPic('bed',n)),
  tw_hour=t=>String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0'),
  tw_hands=(x,y,r,t)=>{const h=(a,l,w)=>`<line x1="${x}" y1="${y}" x2="${(x+l*Math.sin(a*6.2832)).toFixed(1)}" y2="${(y-l*Math.cos(a*6.2832)).toFixed(1)}" stroke="#3b3a3a" stroke-width="${w}" stroke-linecap="round"/>`;return h(t%720/720,r*.5,r*.11)+h(t%60/60,r*.8,r*.07)+`<circle cx="${x}" cy="${y}" r="${r*.1}" fill="#8a7040" stroke="#3b3a3a" stroke-width="2"/>`},
  /* my painted alarm clock with its hands where I want them. w wide, its feet at y */
