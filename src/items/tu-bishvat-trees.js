@@ -36,7 +36,9 @@ const ink8='stroke="#3a2417" stroke-width="5" stroke-linejoin="round" stroke-lin
   e.onclick=()=>{if(!mv)step(1);mv=0};e.onkeydown=v=>{if(['ArrowRight','Enter',' '].includes(v.key)){v.preventDefault();step(1)}if(v.key==='ArrowLeft')step(-1)}})),
  BOX8=[12,8,876,900],
  /* the grove, and a tree with n branches. lv: how far its leaves are out. Winter is green underfoot and has rain in it, summer is dry */
- grove8=(wet)=>`<rect x="-2000" y="-2000" width="5000" height="2640" fill="#cfe4ee"/><rect x="-2000" y="-2000" width="5000" height="2640" fill="#93a8b5" opacity="${(wet*.55).toFixed(2)}"/><path d="M-2000 520Q-900 420 -300 520T450 490T1400 500T3000 470V3000H-2000z" fill="#9db27a"/><path d="M-2000 560Q-200 470 450 545T3000 520V3000H-2000z" fill="#b9a26a" ${ink8}/><path d="M-2000 560Q-200 470 450 545T3000 520V3000H-2000z" fill="#7fa04c" opacity="${(wet*.9).toFixed(2)}"/>${stones8(960,'#a89468','#7c6a34')}`,
+ grove8=(wet,top='')=>`<rect x="-2000" y="-2000" width="5000" height="2640" fill="#8ebdfc"/>${[-1,1,0].map(i=>`<g${i?` transform="matrix(-1 0 0 1 ${i>0?1799:1} 0)"`:''}>${pic('fl_fy',0,899,900,450)}${pic('fl_fy',0,1348,900,450)}${pic('fy_e',0,0,900,900)}</g>`).join('')}${top}<rect x="-2000" y="-2000" width="5000" height="4000" fill="#5b7288" opacity="${(wet*.34).toFixed(2)}"/>`,
+ /* Painter's fig tree, bare and then in leaf, its foot at 450,y and h high (it fills the picture at 828) */
+ tree8=(y,h,lv)=>{const k=h/828;return`<g transform="translate(${450-450*k} ${y-832*k}) scale(${k})">${pic('fy_t',0,0,900,900)}${lv>0?`<g opacity="${Math.min(1,lv*1.3).toFixed(2)}">${pic('fy_l',0,0,900,900)}</g>`:''}</g>`},
  rain8=(wet,t)=>wet>.15?`<g stroke="#5d7f95" stroke-width="4" stroke-linecap="round" opacity="${(wet*.6).toFixed(2)}">${[...Array(34)].map((_,i)=>{const x=(i*137)%1000-50,y=((i*211+t*900)%760)-60;return`<path d="M${x} ${y}l-9 34"/>`}).join('')}</g>`:'';
 
 /* ---- a page past Tachanun: the siddur is in my hands, and I turn it ---- */
@@ -53,14 +55,11 @@ const pages8=[['תַּחֲנוּן','וַיֹּאמֶר דָּוִד אֶל גָ
 /* ---- the fig tree: I slide the months, watch which figs have formed by Tu Bishvat, and pick them in the summer ---- */
 const MON8=['Kislev','Tevet','Shevat','Adar','Nisan','Iyar','Sivan','Tamuz'].map((n,i)=>[i,i+1,n]),
  /* where it hangs, when its bud comes, and when it has formed (Tu Bishvat is 2.5) */
- FIGS8={a:[178,196,-.2,.9],b:[652,92,.5,1.7],c:[420,318,1.1,2.3],d:[300,92,1.7,2.9],e:[748,262,2.1,3.3],f:[150,372,2.9,4],g:[572,236,3.5,4.6],h:[470,96,4.2,5.3]},
+ FIGS8={a:[216,196,-.2,.9],b:[657,192,.5,1.7],c:[468,236,1.1,2.3],d:[342,304,1.7,2.9],e:[690,366,2.1,3.3],f:[206,352,2.9,4],g:[262,492,3.5,4.6],h:[706,508,4.2,5.3]},
  isOld=k=>FIGS8[k][3]<2.5,
  figTree8=(t,rib='',gone8='')=>{const lv=mid8(0,1,(t-2.7)/1.6),wet=mid8(1,0,(t-2.6)/1.8),K=Object.entries(FIGS8);
-  /* Painter's tree. Its bare branches follow his, and end where a fig hangs. His leaves come out over them */
-  return grove8(wet)+`<ellipse cx="450" cy="698" rx="120" ry="14" fill="#3a2417" opacity=".3"/><g transform="translate(88 4) scale(.587)" fill="none" stroke-linecap="round" stroke-linejoin="round">${[['#4a2f17',12],['#c0915a',0]].map(([c,o])=>`<g stroke="${c}">`
-    +[[62,'M600 880Q575 790 480 715M622 880Q650 790 735 700'],[38,'M585 850Q540 720 540 600M480 715Q400 660 372 590M735 700Q800 620 838 556'],[26,'M540 610Q530 500 572 430Q600 385 655 345M372 590Q350 540 305 526M838 556Q880 532 970 522M372 590Q350 480 318 432'],
-      [15,'M305 526Q190 540 106 615M318 432Q240 340 153 318M655 345Q625 270 651 149M655 345Q800 320 825 387M690 335Q800 200 961 142M880 532Q920 400 1124 432M572 430Q440 330 361 142M541 540Q556 520 566 528M470 705Q430 690 380 694M700 800Q735 780 770 782M775 675Q850 665 900 730']].map(([w,d])=>`<path stroke-width="${w+o}" d="${d}"/>`).join('')+'</g>').join('')}</g>${pic('ft_trunk',377.4,497,124.4,202.5)}`+
-   (lv>0?`<g opacity="${Math.min(1,lv*1.4).toFixed(2)}">${pic('ft_tree',88,4,736,736)}</g>`:'')+
+  /* Painter's four seasons of one tree: bare, its first leaves, and full */
+  return grove8(wet,pic('fy_0',0,0,900,900)+[['fy_1',mid8(0,1,(t-2.3)/.5)],['fy_2',lv]].map(([n,o])=>o>0?`<g opacity="${o.toFixed(2)}">${pic(n,0,0,900,900)}</g>`:'').join(''))+
    K.map(([k,[x,y,s,f]])=>gone8.includes(k)?'':figOn(x,y,t<s?0:t<f?mid8(.02,.38,(t-s)/(f-s)):mid8(.5,1,(t-f)/Math.max(.6,6.6-f)),(t-5.9)/1.1,rib.includes(k))).join('')+rain8(wet,t)},
  figYear=async gone=>{const TB=[[2.5,'Tu Bishvat']],cover='<rect x="-2000" y="716" width="5000" height="150" fill="#8a6a3c" opacity="0"/>';
   await slide8({from:.1,to:2.5,L:MON8,marks:TB,name:'The months. Slide them along',draw:t=>figTree8(t),say:'I think of a fig tree in the Land of Israel. I slide the months along, and watch each bud.',sub:'A fig’s year is the one it forms in: when it’s no longer a hard bud, and could be eaten if it had to be.'});if(gone())return;
@@ -85,10 +84,10 @@ const MON8=['Kislev','Tevet','Shevat','Adar','Nisan','Iyar','Sivan','Tamuz'].map
 const YRS8=[[0,1,'Year 1'],[1,2,'Year 2'],[2,3,'Year 3'],[3,4,'Year 4'],[4,5,'Year 5']],
  /* when I come to it, where it belongs, and why */
  ORL8=[[1.85,'orl','Year two. It’s orlah, and nobody eats it.'],[2.85,'orl','Year three. It’s still orlah, and nobody eats it.'],[3.27,'orl','It formed before Tu Bishvat, so it still goes with year three. It’s orlah.'],[3.85,'rev','It formed after Tu Bishvat in year four. It’s redeemed on a coin, and then eaten.'],[4.85,'eat','Year four ended at Tu Bishvat. From now on its fruit is eaten like any other.']],
- young8=(t,fig,grown)=>{const H=mid8(230,560,(t-.7)/3.4),y=650,z=H/560,w=((t%1)+1)%1,wet=w<.45?mid8(0,1,w/.12)*mid8(1,0,(w-.3)/.15):0,lv=w<.08?1-w/.08:w<.42?0:mid8(0,1,(w-.42)/.2),P=(a,b)=>[450+a*z,y-b*z],br=[[-190,400],[-90,490],[20,540],[130,470],[200,370],[-120,330],[120,340]];
-  return grove8(wet)+`<ellipse cx="450" cy="${y}" rx="${80+70*z}" ry="22" fill="#6b4526" ${ink8}/>`+[['#4a2f17',1],['#c0915a',0]].map(([c,o])=>`<g fill="none" stroke="${c}" stroke-linecap="round"><path d="M450 ${y}Q${P(-14,140)} ${P(0,260)}" stroke-width="${40*z+(o?10:0)}"/>${br.map(([a,b])=>`<path d="M${P(0,220)}Q${P(a*.3,b*.8)} ${P(a,b)}" stroke-width="${17*z+(o?9:0)}"/>`).join('')}</g>`).join('')+
-   (lv>0?br.concat([[-40,420],[70,420],[0,330],[-170,350],[170,420]]).map(([a,b],i)=>{const[x,q]=P(a,b);return leaf8(x,q,i*47-90,lv*(1+z*.9),i%3?'#7fa94b':'#93bd5c')}).join(''):'')+(fig?'<path d="M450 300V330" stroke="#5c4326" stroke-width="8"/>'+figOn(...P(20,300),fig,0):'')+rain8(wet,t)},
- youngTree=async gone=>{const M=[3.37,4.37].map(a=>[a,'Tu Bishvat']),put8=[],at8={orl:155,rev:450,eat:745},spot=i=>{const t=ORL8[i][0],z=mid8(230,560,(t-.7)/3.4)/560;return[450+20*z,650-300*z]};
+ FIGY8=z=>[450+12*z,832-548*z],
+ young8=(t,fig)=>{const H=mid8(330,760,(t-.7)/3.4),z=H/828,w=((t%1)+1)%1,wet=w<.45?mid8(0,1,w/.12)*mid8(1,0,(w-.3)/.15):0,lv=w<.08?1-w/.08:w<.42?0:mid8(0,1,(w-.42)/.2);
+  return grove8(wet,tree8(832,H,lv))+(fig?figOn(...FIGY8(z),fig,0):'')+rain8(wet,t)},
+ youngTree=async gone=>{const M=[3.37,4.37].map(a=>[a,'Tu Bishvat']),put8=[],at8={orl:155,rev:450,eat:745},spot=i=>FIGY8(mid8(330,760,(ORL8[i][0]-.7)/3.4)/828);
   for(let i=0;i<ORL8.length;i++){const[t,ok,why]=ORL8[i];
    await slide8({from:i?ORL8[i-1][0]:.7,to:t,L:YRS8,marks:M,U:330,name:'The years. Slide them along',draw:v=>young8(v,v>t-.2?mid8(.05,.75,(v-t+.2)/.2):0),say:i?'':'I plant a young fig tree in Sivan. That summer already counts as its first year.',sub:i?'':'Peninei Halacha, Kashrut 2:4, for the Land of Israel'});if(gone())return;
    await byHand({W:900,H:940,box:BOX8,bg:'#b9a26a',back:()=>{const held=to=>{const l=put8.filter(q=>q===to);return l.map((_,j)=>figOn(at8[to]+(j-(l.length-1)/2)*66,702,.75)).join('')};return young8(t,0)+`<path d="M130 650V560" stroke="#3a2417" stroke-width="18"/><path d="M130 650V560" stroke="#a5764a" stroke-width="10"/><rect x="40" y="500" width="180" height="74" rx="10" fill="#f5e6c4" ${ink8}/><text x="130" y="552" text-anchor="middle" font-size="44" font-weight="700" fill="#33261a">Year ${i+2-(i>2)}</text>`+held('orl')+held('rev')+held('eat')+basket8(155,'Not eaten',274)+basket8(450,'A coin first',274)+`<g transform="translate(560 752)"><ellipse cy="4" rx="27" ry="27" fill="#3a2417" opacity=".3"/><circle r="26" fill="#d9b04a" ${ink8}/><circle r="17" fill="none" stroke="#8a6a1c" stroke-width="3"/></g>`+basket8(745,'Eaten',274)},

@@ -160,7 +160,7 @@ async function kiddushAt(o,gone){const why={bread:'The challot stay covered unti
 MTAB.rosh=['ml_many',[[455,752],[322,742],[592,742],[232,744],[680,746]],[455,560,800],.74];
 SAY.rhyehi={plain:1,n:'Yehi Ratzon',he:'יהי רצון',en:'With the apple in honey',ph:[['יְהִי רָצוֹן שֶׁתְּחַדֵּשׁ עָלֵינוּ שָׁנָה טוֹבָה וּמְתוּקָּה','Yehi ratzon shetechadesh aleinu shanah tovah umetukah','May it be Your will to renew for us a good and sweet year.']]};
 SAY.tash={plain:1,n:'Tashlich',he:'תשליך',en:'By the water',ph:[['מִי אֵל כָּמוֹךָ נֹשֵׂא עָוֹן וְעֹבֵר עַל פֶּשַׁע','Mi El kamocha, nose avon ve’over al pesha','Who is a God like You, who forgives sin and passes over wrong?'],['יָשׁוּב יְרַחֲמֵנוּ, יִכְבֹּשׁ עֲוֹנֹתֵינוּ','Yashuv yerachamenu, yichbosh avonoteinu','He will have mercy on us again, and put down our sins.'],['וְתַשְׁלִיךְ בִּמְצֻלוֹת יָם כָּל חַטֹּאתָם','Vetashlich bimtzulot yam kol chatotam','You will throw all their sins into the depths of the sea.']]};
-/* the simanim: what it is, its Yehi Ratzon, and which word in its name it plays on. Drawn until they're painted */
+/* the simanim: what it is, its Yehi Ratzon, and which word in its name it plays on. Painter's plates, and an empty one for what I've eaten */
 const SIM={bean:['Black-eyed beans','שֶׁיִּרְבּוּ זְכֻיּוֹתֵינוּ','sheyirbu zechuyoteinu','that our merits grow many','Rubia, the bean, sounds like yirbu, grow many.'],
  date:['Dates','שֶׁיִּתַּמּוּ שׂוֹנְאֵינוּ','sheyitamu sone’einu','that those who hate us come to an end','Tamar, a date, sounds like tam, finished.'],
  leek:['Leek','שֶׁיִּכָּרְתוּ שׂוֹנְאֵינוּ','sheyikartu sone’einu','that those who hate us be cut off','Karti, leek, sounds like karet, cut off.'],
@@ -170,17 +170,8 @@ const SIM={bean:['Black-eyed beans','שֶׁיִּרְבּוּ זְכֻיּוֹת
  pom:['Pomegranate','שֶׁנַּרְבֶּה זְכֻיּוֹת כְּרִמּוֹן','shenarbeh zechuyot kerimon','that our merits be as many as a pomegranate’s seeds',''],
  head:['The head of a fish','שֶׁנִּהְיֶה לְרֹאשׁ וְלֹא לְזָנָב','shenihyeh lerosh velo lezanav','that we be the head and not the tail','']},
  SIMAT=Object.fromEntries(Object.keys(SIM).map((k,i)=>{const w=i/3|0;return[k,[450+(i%3-1)*(200+w*18),848+w*164,1+w*.07]]})),
- dishS=(k,ate)=>{const pl='<ellipse cy="4" rx="92" ry="20" fill="#3a2010" opacity=".25" stroke="none"/><ellipse cy="-14" rx="90" ry="32" fill="#f7f1e4"/><ellipse cy="-17" rx="66" ry="21" fill="#ece2cc" stroke-width="2"/>',E2=(x,y,a,b,f,t='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${t}/>`;
-  if(k==='honey')return rhP('rh_honey',6,6,136);if(k==='apple'&&!ate)return rhP('rh_apple',0,14,186);
-  const F={bean:()=>[[-34,-22],[-12,-14],[12,-20],[34,-16],[-22,-34],[2,-34],[24,-34],[-6,-46],[14,-46]].map(([x,y])=>E2(x,y,15,10,'#f3e4c4')+E2(x+2,y,5,4,'#2a1c16','stroke="none"')).join(''),
-   date:()=>[[-32,-24,-14],[4,-20,10],[34,-28,-8],[-12,-42,6],[20,-46,-12]].map(([x,y,a])=>`<g transform="translate(${x} ${y}) rotate(${a})">${E2(0,0,25,13,'#6b3419')}<path d="M-16 -3Q0 -9 16 -3M-14 4Q0 0 14 4" fill="none" stroke="#a5643a" stroke-width="2.500"/></g>`).join(''),
-   leek:()=>[[-26,-4],[0,-14],[24,-24]].map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M-36 -18L0 -24L0 -6L-36 -2Z" fill="#fbfbf0"/><path d="M0 -24L34 -32Q42 -20 36 -10L0 -6Z" fill="#a9cf7a"/><path d="M34 -32L60 -44L56 -28L64 -18L36 -10Q42 -20 34 -32Z" fill="#4f8a3f"/><path d="M-30 -12H-4M6 -16L30 -20" fill="none" stroke-width="1.800"/></g>`).join(''),
-   beet:()=>[[-34,-20],[32,-20],[0,-16],[-16,-36],[20,-38]].map(([x,y])=>E2(x,y,27,15,'#7a1838')+E2(x,y-2,18,9,'none','stroke="#b23a62" stroke-width="2.500"')+E2(x,y-2,8,4,'none','stroke="#b23a62" stroke-width="2"')).join(''),
-   gourd:()=>[[-36,-6],[0,-2],[36,-8]].map(([x,y])=>`<path d="M${x-28} ${y-10}Q${x} ${y-66} ${x+30} ${y-16}Q${x} ${y-28} ${x-28} ${y-10}Z" fill="#ee9a35"/><path d="M${x-28} ${y-10}Q${x} ${y-28} ${x+30} ${y-16}Q${x+6} ${y+2} ${x-28} ${y-10}Z" fill="#f7bd5c"/>`).join(''),
-   pom:()=>`<g data-cm="16">${pic('fu_pom',-66,-112,132,104)}</g>`/* Tu Bishvat's ruler counts it as a small fruit */,
-   head:()=>`<path d="M-66 -28Q-40 -74 18 -66Q42 -62 48 -62Q36 -40 48 -12Q20 -4 -14 -8Q-48 -10 -66 -28Z" fill="#a9b9c4"/><path d="M-66 -28Q-48 -10 -14 -8Q-22 -24 -66 -28Z" fill="#dfe6ea"/><path d="M22 -65Q2 -40 20 -9" fill="none" stroke-width="3.500"/><circle cx="-26" cy="-46" r="10" fill="#fff"/><circle cx="-26" cy="-46" r="4.500" fill="#2a1c16" stroke="none"/><path d="M-62 -25Q-48 -24 -38 -18" fill="none"/><path d="M32 -50q6 12 0 28" fill="none" stroke="#7d909c" stroke-width="2.500"/><path d="M50 -18q20 -14 34 -4q-14 12 -34 4z" fill="#f2dc55"/>`};
-  return pl+(ate?'':F[k]())};
-/* Painter's dish of honey and plate of apple slices. x is the middle and y the foot. The simanim are close to me: 8 to a centimetre */
+ dishS=(k,ate)=>rhP('sm_'+(ate?'none':k),0,14,190);
+/* one of the plates. x is the middle and y the foot. The simanim are close to me: 8 to a centimetre */
 const rhP=(n,x,y,w)=>{const h=w*META[n][1]/META[n][0];return`<g data-cm="8" transform="translate(${x} ${y})"><ellipse cx="2" cy="-4" rx="${w*.46}" ry="${w*.1}" fill="#3a2010" opacity=".28" stroke="none"/>${pic(n,-w/2,-h,w,h)}</g>`};
 async function roshNight(gone){const[W,H]=META.ml_many,st={lit:0,night:0},
   back=()=>`<path d="M-900 984H1800V2200H-900Z" fill="#b48a63"/><path d="M-900 -900H1800V1H-900Z" fill="#e6d6c2"/>`+(st.night?`<rect x="-900" y="-900" width="2700" height="3100" fill="#141a45" opacity=".16"/>`:'')+mThing('cand',st.lit?'sh_candles1':'sh_candles0','The candles',660,690,76)+mThing('honey','rh_honey','The honey',586,694,mWide('ml_many','rh_honey',586,694,80)),
