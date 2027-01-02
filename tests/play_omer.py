@@ -90,7 +90,7 @@ def run(b,who,w,h,way):
     v('ok');pg.wait_for_selector('#panel [data-n]');sh('three_friends');pg.click('#panel [data-n]')
     tap({'miss':'door','day':'chair'}.get(way,'shelf'),'atz')
     if miss:tap('me','shul');see('ok','sing');ok(('Ezra' if who=='m' else 'Noa') in pan() and '1948' in pan(),'who says 1948: '+pan());v('ok')
-    elif byday:v('ok');K.meal(0,[('om_falafel','Shehakol')],shot='falafel');see('ok','sing');v('ok')
+    elif byday:v('ok');K.meal(0,[('fy_fal','Shehakol')],shot='falafel');see('ok','sing');v('ok')
     else:tap('close');has('read it first');tap('verse','ramban');has('mitzvah in every generation');tap('close');tap('verse','tehillim');snap('dovi');tap('close')
     chat(0);tap('n3','calendar');no('Pesach');tap('n14');no('Shabbat');tap('n20');no('shining');snap('calendar_help');day(33 if byday else 40)
     has('Dina');day(9);v('ok');has('both communities');day(40);no('one of them');tap('kb');snap('both');day(33 if miss else 47);see('ok','band');v('ok')

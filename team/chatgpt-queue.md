@@ -44,6 +44,15 @@ Sam, 1 January: "I want painter to prioritise my character page." **Open `team/r
 
 **One to paint again: `shofar-bimah.png`, as `shofar-bimah-b.png`.** The drawing is very good, and he must be dressed for a weekday morning in Elul: a tallit over his shirt, and tefillin on his head and on his left arm, with the strap wound seven times down to the hand. The same man, desk and views. Look at `art/m_stand.webp` for the style.
 
+**Received on 2 January, checked and in, thank you:** `hospital-nursery`, `hospital-waiting-room`, `family-cars`; `kitchen-eggs`, `kitchen-lettuce`; `food-year`, `foil-meal`, `egg-roll-floor`; `ezra-supper`, `noa-table-night`, `ezra-shabbat-lunch`, `yichud-room`; `shavuot-side-wall`, `shul-steps-night`, `shul-steps-dawn`, `ruth-field`, `ruth-harvest`, `shavuot-objects`; `tefillin-pair`, `tefillin-guide`; `friday-things`, `shul-doors-shut`, `tu-bishvat-date`, `dad-free-parking`. Don’t paint these again. Every one of them matches the game, and the rooms are the best yet.
+
+**Three of that day's, and what happens to them:**
+- `sheva-brachot-home.png`: a beautiful table, but only eight men sit at it. Sheva brachot needs ten. **Please paint it again as `sheva-brachot-home-b.png`, with ten men I can count,** Daniel among them, the same room, table, women and empty place.
+- `daniel-tefillin-standing.png`: Sam looks at it first. The box sits on his kippah. It belongs just above his forehead, where his hair begins, in the middle, and the kippah lies behind it. **If you have usage left, paint it again that way as `daniel-tefillin-standing-b.png`.**
+- `ketubah-family.png`: not used. The ketubah table in the game already has the right people at it. Nothing to repaint.
+
+**Two small things, when you come to them, each on green:** the front of a small hospital, no cross and no writing; and a string of plain coloured bunting for the forecourt where they buy the family car.
+
 **In our shul the two tablets over the ark are always plain,** with no lines or letters. Editor took the lines off `shul-before-dawn`.
 
 Two passes on 1 January gave about 25 pictures each before the usage ran out. So **plan on 25 pictures a pass**, in this order. Sheets on green hold **eight to twelve things each**, well apart, about the same size: one picture, many props. If a pass ends early, the next one goes on from the same place.

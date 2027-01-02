@@ -109,7 +109,7 @@ function tf_reach(p,peeked){tf_pg={p,peeked,my:run};let b=$('#tfbk');
  b.onclick=()=>{if($('#tfbo'))return;const{p,peeked}=tf_pg;A.page();if(peeked)peeked();const d=document.createElement('div');d.id='tfbo';d.innerHTML=`<p>${TFBOOK[p][0]}<small>${TFBOOK[p][1]}</small></p><svg viewBox="0 0 606 866" role="img" aria-label="The picture in the book">${tf_page(p)}</svg><button class="btn">Close the book</button>`;document.body.appendChild(d);d.querySelector('.btn').onclick=()=>{A.page();d.remove()};d.querySelector('.btn').focus()}}
 function tf_away(){clearInterval(tf_away.g);tf_pg=null;['tfbk','tfbo'].forEach(i=>{const e=$('#'+i);if(e)e.remove()})}
 
-const tf_cover='<path d="M226 540l150 -8l8 138l-150 10z" fill="#3a201055"/><path d="M222 532l150 -8l8 138l-150 10z" fill="#7c2f35" stroke="#3a1418" stroke-width="4" stroke-linejoin="round"/><path d="M230 672l150 -10l3 7l-148 10z" fill="#fdf6e4" stroke="#4a3a2c" stroke-width="2"/><path d="M236 531l7 138" stroke="#5a1e24" stroke-width="5"/><path d="M262 560h84v66h-84z" fill="#f3e3bd" stroke="#3a1418" stroke-width="2.5" transform="rotate(-3 300 590)"/><path d="M284 610v-28l18 -8l20 8v28z" fill="#29282c"/>';
+const tf_cover=`<g pointer-events="none">${pic('tf_bk',219,522,163,163*META.tf_bk[1]/META.tf_bk[0])}</g>`;
 /* ---- what I knew. dawn_tefknew: shown (I've been through the book), days (how many later days I've put them on), last (the steps I knew that day without a mistake or the book), best (the most on one day), all (how many days I knew every step).
    Looking in the book isn't a mistake, but that step isn't counted for that day. No badge is built: whoever builds it asks knewTefillin() ---- */
 const TFSTEPS=['first','place','bracha','over','seven','quiet','hair','knot','hand'],
@@ -117,9 +117,9 @@ const TFSTEPS=['first','place','bracha','over','seven','quiet','hair','knot','ha
 /* true once I have put my tefillin on, on a day after I was shown, with every step right the first time and the book closed */
 function knewTefillin(){return tf_k().all>0}
 
-/* ---- drawn by themselves, lying down. x,y is the middle of the foot of the box ---- */
-const tf_lieA=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="6" cy="-4" rx="92" ry="17" fill="#3a201055"/>${tf_st([[40,-26],[96,-40],[112,-8],[40,12],[-70,10],[-104,-16],[-60,-34]],13)}${tf_st([[-60,-34],[-118,-10],[-60,26],[60,24],[118,2],[130,30],[92,52]],13,1,'round')}${tf_boxA(-62,-128,132)}</g>`,
- tf_lieH=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="4" cy="-4" rx="86" ry="16" fill="#3a201055"/>${tf_st([[-48,-46],[-116,-76],[-150,-40],[-120,-2],[-40,10],[40,-18]],12)}${tf_st([[-122,-2],[-150,26],[-110,50],[-60,44]],11,1,'round')}${tf_st([[-118,-2],[-90,24],[-30,28],[20,52]],11,1,'round')}<g transform="translate(-122 -4) scale(1.35)">${tf_knot(0,0)}</g>${tf_boxH(-66,-122,128)}</g>`,
+/* ---- by themselves, lying down: Painter's. x,y is the middle of the foot of the box ---- */
+const tf_lie=(n,x,y,w)=>{const h=w*META[n][1]/META[n][0];return`<ellipse cx="${x}" cy="${y+62}" rx="${w*.46}" ry="14" fill="#3a201044"/>${pic(n,x-w/2,y+76-h,w,h)}`},tf_lieA=(x,y)=>tf_lie('tf_pa',x,y,250),
+ tf_lieH=(x,y)=>tf_lie('tf_ph',x,y,270),
  tf_seat='<rect x="-1300" y="-900" width="3200" height="3200" fill="#b5834c"/><path d="M-1300 60H1900M-1300 300H1900M-1300 540H1900M-1300 -180H1900M-1300 780H1900" stroke="#94683a" stroke-width="5"/>',
  TFA=[75,120,425,810],TFH=[0,330,600,870],TFHD=[255,1090,330,520],TFVIEW=[75,250,470,960];
 

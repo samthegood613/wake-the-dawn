@@ -257,3 +257,8 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 - The shul's floor runs on below the last pew in every service (`shulFloor`).
 - On a phone 600 high or less, conversations hide the phone's status bar and have more room, and the presents stand in one row. Under words, the Next card stands lower. “Welcome back” goes after five seconds, so a test that compares the caption waits for that.
 - `tests/count_play.py` counts what I tap in a room (`.hs`) as a thing since 2 January.
+
+## Painter's sets of 2 January
+- `tools/prep_painter_jan2.py` and `tools/prep_painter_jan2b.py` cut them from `originals/`. Run `tools/prep_floors.py` after the first, because the grounds are made from its pictures.
+- `box7(...,lim)`: 1 keeps the edges of the painting off the screen where it can. 2 also never lets the painting be narrower than a phone. What doesn't fit then goes behind the buttons, so give it a shallow box.
+- `MTAB` (`meal.js`): `ezn` is Ezra's supper, `friends` is Noa's table at night.

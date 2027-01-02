@@ -136,7 +136,7 @@ def run(b,who,w,h):
     else:tp('glass','glass');say();tp('glass','foot')
     pg.wait_for_selector('#panel [data-v=ok]');v('ok','mazaltov')
     # the room: it can't be left before we eat, nor before the bracha
-    tp('door','yichud_in');pg.wait_for_selector('#shul [data-g=bur]',state='attached');tp('door');has('I eat something first','out too soon');tp('sid');has('after we’ve eaten','the siddur too soon');tp('bur','yichud_food');ok('Mezonot' in pan(),'the burekas: '+pan()[:60]);say();tp('bur');tp('juice');say();has('I knew','we talk');tp('juice');sh('yichud_ate');tp('door');has('a bracha to say','out without a bracha');sh('yichud_no');tp('sid');pg.wait_for_selector('#panel [data-n]');said=''
+    tp('door','yichud_in');pg.wait_for_selector('#shul [data-g=pie]',state='attached');tp('door');has('I eat something first','out too soon');tp('sid');has('after we’ve eaten','the siddur too soon');tp('pie','yichud_food');ok('Mezonot' in pan(),'the pies: '+pan()[:60]);say();tp('pie');tp('juice');say();has('I knew','we talk');tp('juice');tp('su');tp('bal');sh('yichud_ate');tp('door');has('a bracha to say','out without a bracha');sh('yichud_no');tp('sid');pg.wait_for_selector('#panel [data-n]');said=''
     while True:
         pg.wait_for_timeout(250);q=pg.query_selector('#panel [data-n]')
         if not q:break

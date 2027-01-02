@@ -42,14 +42,14 @@ function tishaBav(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
  {const r=await meal({at:'home',bread:'loaf',food:['soup','salad'],teach:1,k:'av'});if(gone()||!r||r.left)return}
 
  /* ---- the last meal: I fill my plate by hand. One cooked dish, no meat, no fish, no wine ---- */
- const AT={bread:[524,520],egg:[599,511],lentils:[676,520],veg:[513,574],fruit:[591,581],potato:[668,579]},
+ const EGP=[442,665,292],AT={bread:[524,520],egg:[599,511],lentils:[676,520],veg:[513,574],fruit:[591,581],potato:[668,579]},
   ON={bread:[150,170],egg:[350,180],lentils:[550,170],veg:[750,170],fruit:[150,330],chicken:[350,330],fish:[550,330],potato:[750,330],wine:[820,500]},
   NMF={bread:'The bread',egg:'The boiled egg',lentils:'The lentils',veg:'The raw salad',fruit:'The apple',chicken:'The chicken',fish:'The fish',potato:'The potatoes',wine:'The wine'},COOK={egg:'the egg',lentils:'the lentils',potato:'the potatoes'},
   fd=k=>{const g=s=>`<g stroke="#4a2c1c" stroke-width="3" stroke-linejoin="round">${s}</g>`;
    return k==='bread'?pic('tb_bread',-46,-32,92,61.6):k==='fruit'?pic('tb_apple',-34,-38,68,72.4):k==='egg'?pic('tb_egg',-27,-36,54,64.9):k==='lentils'?pic('tb_lentils',-43,-36,86,68):
    k==='veg'?g('<path d="M-44 10L22 -22q14 2 10 16z" fill="#ef8a2c"/><ellipse cx="14" cy="16" rx="34" ry="13" fill="#7fae4a"/><circle cx="-16" cy="-14" r="15" fill="#d9493c"/>'):
    k==='chicken'?pic('ml_chick',-62,-44,124,88):
-   k==='fish'?g('<path d="M-46 0q34 -34 72 0l22 -18v36l-22 -18q-38 34 -72 0z" fill="#8ea6b8"/><circle cx="-27" cy="-5" r="3" fill="#22303a"/>'):
+   k==='fish'?pic('fy_fish',-64,-38,128,75.5):
    k==='potato'?g('<ellipse cx="-18" cy="6" rx="24" ry="19" fill="#d9a04a"/><ellipse cx="20" cy="8" rx="23" ry="18" fill="#e3ae57"/><ellipse cx="2" cy="-14" rx="22" ry="17" fill="#cf9440"/>'):
    pic('sh_wine',-26,-130,52,190)},
   food=k=>`<g transform="translate(${AT[k][0]} ${AT[k][1]})">${fd(k)}</g>`,
@@ -71,7 +71,8 @@ function tishaBav(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
  const corners=()=>room('',sit(ME,255,760,250,1)+plate5(430,752)+sit(PL,930,752,245,1)+thingS('pl','My plate',345,680,170,115,'',[430,722]),[100,300,980,490]);
  A.cloth();corners();await pickOne(`${pal}: “Of course. I’ll take the other corner.”`,'We sit apart, and we don’t chat.',[]);if(gone())return;
  {const BR={egg:'shehakol',lentils:'haadamah',veg:'haadamah',fruit:'haetz',potato:'haadamah'},
-   floor=(l,cup)=>boxed(1200,800,`<rect x="-2900" y="-2900" width="7000" height="7000" fill="#b08a5e"/><path d="${[...Array(16)].map((_,i)=>`M-900 ${-310+i*140}h3000`).join('')}" stroke="#8a6a44" stroke-width="4"/>${plateS(600,545)}${l.map(k=>`<g class="tp" data-g="${k}" tabindex="0" role="button" aria-label="${NMF[k]}">${food(k)}<rect x="${AT[k][0]-48}" y="${AT[k][1]-40}" width="96" height="80" fill="transparent"/></g>`).join('')}${cup?thingS('cup','The washing cup',790,500,120,112,`<ellipse cx="850" cy="604" rx="48" ry="9" fill="#3a2417" opacity=".3"/>${pic('o_natla',795,508,110,96.7)}`,0):''}`,cup?[400,410,530,270]:[400,410,400,270]),
+   /* Painter's floor, close up. Its plate is emptied, and what I chose lies on it */
+   floor=(l,cup)=>box7(900,1350,`${[1,2699].map(y=>`<g transform="matrix(1 0 0 -1 0 ${y})">${pic('egg_floor',0,0,900,1350)}</g>`).join('')}${pic('egg_floor',0,0,900,1350)}${pic('egg_bare',EGP[0]-EGP[2],EGP[1]-EGP[2],EGP[2]*2,EGP[2]*2)}<g transform="translate(${EGP[0]} ${EGP[1]}) scale(1.75) translate(-595 -545)">${l.map(k=>`<g class="tp" data-g="${k}" tabindex="0" role="button" aria-label="${NMF[k]}">${food(k)}<rect x="${AT[k][0]-50}" y="${AT[k][1]-45}" width="100" height="90" fill="transparent"/></g>`).join('')}</g>${cup?`<ellipse cx="760" cy="1180" rx="88" ry="15" fill="#3a2417" opacity=".3"/>${pic('o_natla',655,1008,202,177.6)}${TP('cup',650,1000,212,190,'The washing cup')}`:''}`,cup?[90,340,800,880]:[90,340,710,680],2),
    left=[...o.meal],munch=k=>{for(let i=0;i<3;i++)A.noise(1500,.12,.14,i*.2,.8);left.splice(left.indexOf(k),1);floor(left)};
   if(left.includes('bread')){floor(left,1);await tapFor('av','There’s bread, so I wash first.','',['cup'],{bread:'I wash my hands before Hamotzi.',x:'The bread comes first, and before it I wash my hands.'});if(gone())return;
    await mealWash(1,'av');if(gone())return;await sayIt('netilat');if(gone())return;await mealDry();if(gone())return;
@@ -152,7 +153,7 @@ function tishaBav(){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.w
 
  /* ---- 6. the morning. Tallit and tefillin wait until Mincha (10:17) ---- */
  const KIN='#5a2f3c',onB=x=>roomB('',/* the painted top, close to me */tw_table(584,1700,-230)+x),
-  T6=(k,n,x,a)=>thingS(k,n,x-60,500,120,112,`<ellipse cx="${x}" cy="610" rx="50" ry="6" fill="#3a2417" opacity=".3"/>${a}`,[x,560]),sidA=x=>pic('o_siddur',x-54,508,108,100),tefA=x=>pic('o_tefillin',x-62,520,124,89);
+  T6=(k,n,x,a)=>thingS(k,n,x-60,500,120,112,`<ellipse cx="${x}" cy="610" rx="50" ry="6" fill="#3a2417" opacity=".3"/><g data-cm="4.5">${a}</g>`,[x,560]),sidA=x=>pic('o_siddur',x-54,508,108,100),tefA=x=>pic('o_tefillin',x-62,520,124,89);
  if(W){await next(480,()=>boxed(1200,800,roomB('',meCv(620,760)+thingS('home','A low place on the floor',230,640,170,130,`${has('cushion')?cush(315,750,146):''}${book(390,714,KIN,1)}`,[315,710])+thingS('door','The front door',1030,160,130,480)),[200,210,960,580]));if(gone())return;
   q=await pickOne('In the morning I sit low again, and say kinot. Here, or in shul?','',[]);if(gone())return;o.at=q==='door'?'shul':'home';if(q==='door')A.door()}
  else{o.at='shul';const got=new Set,dr=()=>boxed(1200,800,onB((got.has('tef')?'':T6('tef','My tefillin',470,tefA(470)))+(got.has('sid')?'':T6('sid','My siddur',620,sidA(620)))+(got.has('kin')?'':T6('kin','The kinot',770,`<g data-cm="3.2">${book(770,578,KIN,1.08)}</g>`))),[360,330,530,450]);

@@ -69,21 +69,21 @@ const om_phone=(x,y,h,inner)=>`<g transform="translate(${x} ${y}) scale(${h/600}
  om_clockS=(x,y,r)=>`<g stroke="#3a2417" stroke-width="5" stroke-linecap="round"><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r}" fill="#fffaf0"/><path d="M${x} ${y}V${y-r*.62}M${x} ${y}L${x+r*.45} ${y+r*.2}" fill="none"/><path d="M${x-r*.9} ${y-r*.75}l${r*.3} -${r*.3}M${x+r*.9} ${y-r*.75}l-${r*.3} -${r*.3}" stroke-width="12"/></g>`;
 
 function omer(a){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who==='w';let q;
- const me=(H=470)=>{const[w,h]=META[S.who+'_stand'],x=880;return`<ellipse cx="${x}" cy="762" rx="82" ry="11" fill="#0a0f2a66"/>${pic(S.who+'_stand',x-H*w/h/2,762-H,H*w/h,H)}`},
+ const me=()=>`<ellipse cx="880" cy="762" rx="96" ry="12" fill="#0a0f2a66"/>${whoAt('living',S.who+'_stand',880,762)}`,
   /* my board hangs on the living room wall, and shows the evenings I have counted */
   onWall=()=>`<path d="M716 262v14" stroke="#3a2417" stroke-width="5" stroke-linecap="round"/><g transform="translate(664 274) scale(.13)">${om_board(o,o.cur||0)}</g>`,
   BOARD=()=>TP('board',644,258,144,118,'My Omer calendar, on the wall'),DOOR=()=>TP('door',1030,180,125,470,'The front door'),SEAT=()=>TP('seat',60,480,200,130,'The window seat'),
   home=(t=1170,n='_n',x='',z=[820,480,640,560])=>{S.t=t;easel(1200,800,720,roomPic('living',n)+(o.out?'':onWall())+me()+x);const fit=shulFit;/* the part I need stays between the words and the buttons */shulFit=()=>{const c=$('#cap').getBoundingClientRect(),q=$('#panel'),e=q.getBoundingClientRect(),a=$('#cap').innerText&&c.height?c.bottom+6:62,b=q.innerHTML&&e.height?e.top-6:vh-90;Z=[z[0],z[1],Math.max(z[3]||560,(b-a)*z[2]/vw)];fit()};shulFit()},
   all=[610,440,1150,560],
-  ring6=x=>`<g stroke="#ffc75e" stroke-width="5" fill="none" stroke-linecap="round"><path d="M828 524q-14 24 0 48M812 514q-20 34 0 68M932 524q14 24 0 48M948 514q20 34 0 68"><animate attributeName="opacity" values="1;.2;1" dur=".7s" repeatCount="indefinite"/></path></g>${TP('phone',810,470,140,160,'My phone, in my pocket')}`,
+  ring6=x=>`<g transform="translate(0 -46)" stroke="#ffc75e" stroke-width="5" fill="none" stroke-linecap="round"><path d="M828 524q-14 24 0 48M812 514q-20 34 0 68M932 524q14 24 0 48M948 514q20 34 0 68"><animate attributeName="opacity" values="1;.2;1" dur=".7s" repeatCount="indefinite"/></path></g>${TP('phone',810,424,140,160,'My phone, in my pocket')}`,
   tapOn=async(c,s='')=>{const r=await pickOne(c,s,[]);if(!gone())$$('#shul .tp').forEach(e=>e.remove());return r},
   noas=(t,n,x='')=>{S.t=t;const[w,h]=META['noa'+n];view('nr_kit',450,`<g>${pic('noa'+n,345,560,540*w/h,540)}</g>${x}<rect width="900" height="1350" fill="#141a45" opacity=".3"/>`);lookAt(450,780,1050)},
-  /* Daniel has supper with Ezra, just the two of us, in Ezra's kitchen: the night kitchen turned the other way round, with soup on the table */
-  ezras=(t,n,done)=>{S.t=t;const[w,h]=META['ez'+n],H=500,bowl=x=>`<ellipse cx="${x}" cy="640" rx="74" ry="20" fill="#f4efe4" stroke="#3a2417" stroke-width="4"/><ellipse cx="${x}" cy="636" rx="54" ry="12" fill="${done?'#e6decd':'#d99a3a'}"/>`;easel(1200,800,600,`<g transform="translate(1200 0) scale(-1 1)">${roomPic('kit')}</g>`+pic('ez'+n,600-H*w/h/2,210,H*w/h,H)+`<path d="M180 560H1020V900H180z" fill="#8a6440" stroke="#3a2417" stroke-width="6"/><path d="M188 580H1012" stroke="#b98e5c" stroke-width="9"/>`+bowl(420)+bowl(780)+'<rect x="-900" y="-900" width="3000" height="2600" fill="#141a45" opacity=".25" pointer-events="none"/>');Z=[600,480,640];shulFit()},
+  /* Daniel has supper with Ezra, just the two of us, at his table. Before the stars come out it is still light outside */
+  ezras=(t,n,done)=>{S.t=t;view('ez_sup',450,eveS());Z=[450,760,820];shulFit()},eveS=()=>S.t<1090?pic('ez_eve',205,370,430,240):'',
   /* supper on the ninth evening: whose it is */
   sup=W?noas:ezras,pal=W?'Noa':'Ezra',
-  /* we sit down to it. Ezra's table isn't painted yet, so for Daniel the plain table stands in */
-  supper=async(food,mid)=>{const r=await meal({at:W?'noa':'home',bread:'loaf',food,mid,teach:1,k:'omer',men:W?0:1,...(W?{}:{mayim:'Ezra'})});return!r||r.left},
+  /* we sit down to it */
+  supper=async(food,mid)=>{const r=await meal({at:W?'noa':'ezn',bread:'loaf',food,mid,get over(){return W?(S.t<1090?'':pic('ntab_n',0,0,900,1350)):eveS()},teach:1,k:'omer',men:W?0:1,...(W?{}:{mayim:'Ezra'})});return!r||r.left},
 
   next=async fn=>{$('#fade').style.opacity=1;await wait(rewinding()?0:650);if(gone())return;fn();$('#panel').innerHTML='';cap('');$('#fade').style.opacity=0;await wait(rewinding()?0:250)},
   night=async(n,br,c,s='',why=br?'':'I missed a whole day, so I count to the end without the bracha.')=>{await ready(n,br,o,c||'',s,why);if(gone())return;if(br){cap('');await sayIt('omer');if(gone())return}await countIt(n,o);if(gone())return;o.cur=n};
@@ -153,9 +153,8 @@ function omer(a){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who=
    await book('Bamidbar 33:53',['וְהוֹרַשְׁתֶּם אֶת הָאָרֶץ','וִישַׁבְתֶּם בָּהּ'],'“…and live in it”','We’ve davened Ma’ariv as usual, and opened our books.','','The Ramban says that living in the Land is a mitzvah in every generation.');if(gone())return;
    await book('Tehillim 122:6',['שַׁאֲלוּ שְׁלוֹם יְרוּשָׁלָיִם'],'Pray for the peace of Jerusalem','And then we say Tehillim.','','Dovi: “My sister’s in Bnei Brak, with six children. I say this one every day.”');if(gone())return}
   else{await next(()=>noas(1170,1));if(gone())return;await okay('Noa has made falafel.','','Sit down');if(gone())return;
-   /* a drawing of the plate, until it is painted */
-   MFOOD.om_falafel=[standIn('om_falafel',220,150,'<ellipse cx="110" cy="108" rx="104" ry="36" fill="#fffaf0" stroke="#3a5a86" stroke-width="6"/><g fill="#a8702e" stroke="#4a2c14" stroke-width="4">'+[[62,92],[110,84],[158,92],[86,66],[134,66],[110,46]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="24"/>`).join('')+'</g>'),200,'The falafel','shehakol'];
-   const r=await meal({at:'friends',food:['om_falafel'],teach:1,k:'omer'});if(gone()||r.left)return;noas(1200,1);
+   MFOOD.fy_fal=['fy_fal',190,'The falafel','shehakol'];
+   const r=await meal({at:'friends',food:['fy_fal'],teach:1,k:'omer'});if(gone()||r.left)return;noas(1200,1);
    await okay('Many who keep this day put the sad customs aside for it, so tonight there’s music.','','Sing with them')}
   if(gone())return;o.day19=1};
 
@@ -208,7 +207,7 @@ function omer(a){const my=++run,gone=()=>my!==run;(async()=>{const o={},W=S.who=
  /* the eighteenth */
  await next(()=>{o.cur=17;home(1170,'_n',BOARD())});if(gone())return;await tapOn('The eighteenth evening.');if(gone())return;await night(18,markOf(o,18)==='c','Two weeks have gone, and a bit.');if(gone())return;
  await next(()=>home(1175,'_n',ring6()));if(gone())return;A.buzz();await tapOn('My cousin Tal is ringing, from Haifa.');if(gone())return;
- home(1175,'_n',TP('st',800,300,160,460,'Me, standing still'));q=await pickOne('It’s Yom HaZikaron, the day for Israel’s fallen soldiers and victims of terror.','“The siren’s about to start,” she says. “Everyone stands still.”',[['who','“Who are you thinking of?”']]);if(gone())return;$$('#shul .tp').forEach(e=>e.remove());
+ home(1175,'_n',TP('st',790,200,180,560,'Me, standing still'));q=await pickOne('It’s Yom HaZikaron, the day for Israel’s fallen soldiers and victims of terror.','“The siren’s about to start,” she says. “Everyone stands still.”',[['who','“Who are you thinking of?”']]);if(gone())return;$$('#shul .tp').forEach(e=>e.remove());
  if(q==='st'){A.siren();cap('I stand up in my living room, and I hear it down the phone.','');$('#panel').innerHTML='';await kept(()=>wait(5200));if(gone())return;await okay('','','Thank you, Tal')}
  else await okay('“A boy from my class,” she says.','','I’m glad you told me');if(gone())return;
  await atz();if(gone())return;

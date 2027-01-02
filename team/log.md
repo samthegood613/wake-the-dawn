@@ -2237,3 +2237,20 @@ Small changes outside my own files: none in `by-hand.js`, `meal.js` or `head.htm
 - **Daniel's dad and Uncle Norman** had a hole in the collar at the brit, and the hall showed through it. It's filled.
 **Looked at:** what is left of “Go on” in the twins, our first Shabbat, the first seder and the wedding. Nearly all of it is words I say (Amen, thank you, a bracha) or a moment when I only watch.
 **Not asked for by Sam:** all of it. **Questions:** none.
+
+## 2 January, 08:10 SA time · Editor · Painter's first sets are in the game
+**Done:** the pictures of pull requests #449 to #453 and #455 are in.
+- **The wedding:** the yichud room is painted, with the door standing open until I close it. One bracha covers the foods that share it. Ezra and the chazan stand at the back, and go when the door closes.
+- **The twins:** the waiting room, the nursery and the cars. Our family car was a third too small next to us.
+- **Ezra's and Noa's tables:** Shabbat lunch, supper at Ezra's before dark and after, and Noa's table at night with Leah and Josh.
+- **Food:** falafel, cheesecake, Rosh Chodesh fish and pudding, and the sealed meal at work, which empties as I eat.
+- **Tisha B’Av:** the plate on the floor, close to.
+- **Friday:** my trouser pocket is painted, and it turns inside out. My clothes on their hangers, the hot plate, and the shul doors that we turn to for Lecha Dodi.
+- **Tu Bishvat:** the date, the worm, and the dad who got free parking.
+- **Tefillin:** lying on the seat, and the cover of the small book.
+- **Checking vegetables and eggs:** the leaves, the basin and the glass.
+- A painted room now fills the width of a phone when there are buttons below it (`box7`, last number 2). The ceiling at Ezra's goes on to the top of a tall phone.
+**Waits for Sam:** Daniel standing with his tefillin on (`daniel-tefillin-standing`), and everything of the Rabbi.
+**Still drawn in code:** the nurse, Pieter, the hospital front and the car lot. All four are in Painter's queue.
+**Not asked for by Sam:** the size of the car, and closing the yichud door by hand.
+**Questions:** none.

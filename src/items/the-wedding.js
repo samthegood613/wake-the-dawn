@@ -313,21 +313,23 @@ function wedding(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
 
  /* ---- a few quiet minutes (5:5) ---- */
  /* the witnesses see us go in, and then wait outside. There is food on the table, I choose by tapping it, and the bracha is said.
-    Burekas are Mezonot, and Al Hamichyah afterwards, however big they are, unless I make a meal of them (Berakhot 6:8) */
- const YF={bur:[['ml_bur','ml_bur','ru2'],560,1052,180,'mezonot','A plate of burekas'],apple:[['ap0','ap1','ap2'],690,1108,104,'haetz','An apple'],juice:[['oj0','oj1','oj2'],383,1004,126,'shehakol','A glass of orange juice']},ate={},
-  yroom=w=>{view('ketu',450,behindW((w?figR('ketu','wt_c',375,1130,0)+figR('ketu','wt_e',215,1130,0):'')+figR('ketu','wd_w',490,1130,0)+figR('ketu','wd_m',660,1130,0))+'<g id="yfw"></g><g id="wtw"></g>');aimW(415,850,660,640,'','#b14b25')},
-  yfood=(sid=0,door=0)=>{put('yfw','<path d="M232 804Q470 794 716 804Q790 960 842 1128Q500 1152 148 1128Q184 960 232 804z" fill="#fdf8ec" stroke="#3a2417" stroke-width="3"/><path d="M248 820Q470 811 702 820Q770 965 816 1112Q500 1134 174 1112Q206 965 248 820z" fill="none" stroke="#7d9bb5" stroke-width="5"/><g data-cm="6.9">'+Object.entries(YF).map(([k,[n,x,y,w]])=>{const m=n[ate[k]||0],h=w*META[m][1]/META[m][0];return`<ellipse cx="${x}" cy="${y-4}" rx="${w*.42}" ry="8" fill="#3a2417" opacity=".22"/>`+pic(m,x-w/2,y-h,w,h)}).join('')+pic('o_siddur',178,985,135,130)+'</g>');
-   spots(...Object.entries(YF).filter(([k])=>(ate[k]||0)<2&&!sid).map(([k,[n,x,y,w,,t]])=>[k,x-w/2,y-w*.72,w,w*.72,t]),...(sid?[]:[['sid',185,975,130,145,'The siddur']]),['door',80,930,110,220,'The door'])};
+    The little pies are Mezonot, and Al Hamichyah afterwards, unless I make a meal of them (Berakhot 6:8). Sushi is mostly cooked rice: Mezonot, and Borei Nefashot afterwards (Berakhot 8:13).
+    Each thing: its patches once I've eaten some and all of it, where they lie, its bracha, its name, and where I tap. The room is Painter's; the open door at the left is from her other room */
+ const YF={pie:['yc_pie',507,779.2,123.8,'mezonot','The little pies',[508,758,132,104]],su:['yc_su',382.5,808,135.8,'mezonot','The sushi',[382,806,126,100]],bal:['yc_bal',272.5,767,120.8,'shehakol','The fish balls',[254,764,128,104]],juice:['yc_ju',373.8,720,53.5,'shehakol','My glass of orange juice',[350,702,98,100]]},ate={},
+  ON_Y='<clipPath id="ytb"><path d="M240 1200L262 835Q300 800 352 786L374 782V724H426V776H479V724H532V780Q600 790 640 830L664 1200ZM268 860L274 812L300 780L312 764L352 766L362 790Z"/></clipPath>',
+  yroom=w=>{view('yich',450,(w?figR('yich','wt_e',274,985,0)+figR('yich','wt_c',186,1000,0):'')+figR('yich','wd_w',350,1055,0)+figR('yich','wd_m',540,1055,0)+ON_Y+`<g clip-path="url(#ytb)">${pic('yich',0,0,900,1350)}</g><g id="yfw"></g><clipPath id="ydr"><path d="M0 0H137V925L150 1000Q172 1010 168 1040Q164 1068 137 1066V1350H0Z"/></clipPath><g clip-path="url(#ydr)">${pic('ketu',0,0,900,1350)}</g>${/* the door goes on below the painting */''}<clipPath id="ydl"><path d="M0 1348H137V2400H0Z"/></clipPath><g clip-path="url(#ydl)"><g transform="matrix(1 0 0 -1 0 2699)">${pic('ketu',0,0,900,1350)}</g></g><g id="wtw"></g>`);aimW(335,830,690,640,'','#a5623b')},
+  yfood=(sid=0)=>{put('yfw',Object.entries(YF).map(([k,[n,x,y,w]])=>ate[k]?pic(n+ate[k],x,y,w,w*META[n+1][1]/META[n+1][0]):'').join('')+`<g data-cm="4.4">${nearAt(4.4,'o_siddur',226,990)}</g>`);
+   spots(...Object.entries(YF).filter(([k])=>(ate[k]||0)<2&&!sid).map(([k,a])=>[k,...a[6],a[5]]),...(sid?[]:[['sid',172,880,118,124,'The siddur']]),['door',20,900,145,250,'The door'])};
  await next(()=>{S.t=1130;yroom(1);yfood();spots()});if(gone())return;
- spots(['door',80,930,110,220,'The door']);await tap('Ezra and the chazan watch us go into a room by ourselves. They’re our two witnesses, and they wait outside.','I close the door.');if(gone())return;A.latch();yroom(0);yfood();
+ spots(['door',20,900,145,250,'The door']);await tap('Ezra and the chazan watch us go into a room by ourselves. They’re our two witnesses, and they wait outside.','I close the door.');if(gone())return;A.latch();yroom(0);yfood();
  const him=W?'Daniel':'Rachel',where=hill?'the hill':'Ezra’s gate',hid=o.hid==='car'?'hiding behind the car':o.hid==='eyes'?'standing in the road with my eyes shut':'hiding in somebody’s garden';
  {let c='We haven’t eaten all day, and there is food on the table.',s2='Tap something to eat or drink.',n=0,said=0;
   for(;;){if(said)yfood(1);else yfood();q=await tap(c,s2);if(gone())return;
-   if(q==='door'){if(said)break;if(!n){c='We fasted until now. I eat something first.';s2='';continue}A.no();wrongCap();helped('wed');c='I’ve eaten, so there’s a bracha to say before we go out.';s2='The siddur is on the table.';continue}
+   if(q==='door'){if(said)break;if(!n){c='We fasted until now. I eat something first.';s2='';continue}A.no();wrongCap();helped('wed');c='I’ve eaten, so there’s a bracha to say before we go out.';s2='The siddur is on the chair.';continue}
    if(q==='sid'){if(!n){c='That’s for after we’ve eaten.';s2='Tap something to eat or drink.';continue}
-    /* the bracha afterwards, for whatever I chose: Al Hamichyah for the burekas, and one Borei Nefashot for the rest (Berakhot 10:2 and 10:4) */
-    cap('');if(ate.bur){await sayIt('hamichyah');if(gone())return}if(ate.apple||ate.juice){await sayIt('nefashot');if(gone())return}said=1;c='They’re calling us.';s2='I open the door.';continue}
-   if(!YF[q]||ate[q]>1)continue;if(!ate[q]){cap('');await sayIt(YF[q][4]);if(gone())return;ate[q]=1;n++;c=n===1?`${him}: “We’re married.”`:n===2?`${him}: “I knew at ${where}. I think I knew before ${where}.”`:'';s2=n===2?`I tell ${W?'him':'her'} about ${hid}.`:n===1?'We eat. When we’ve finished, the siddur is on the table.':''}
+    /* the bracha afterwards, for whatever I chose: Al Hamichyah for the pies, and one Borei Nefashot for the rest (Berakhot 10:2 and 10:4) */
+    cap('');if(ate.pie){await sayIt('hamichyah');if(gone())return}if(ate.su||ate.bal||ate.juice){await sayIt('nefashot');if(gone())return}said=1;c='They’re calling us.';s2='I open the door.';continue}
+   if(!YF[q]||ate[q]>1)continue;if(!ate[q]){/* one bracha covers everything that shares it */if(!Object.keys(ate).some(k=>YF[k][4]===YF[q][4])){cap('');await sayIt(YF[q][4]);if(gone())return}ate[q]=1;n++;c=n===1?`${him}: “We’re married.”`:n===2?`${him}: “I knew at ${where}. I think I knew before ${where}.”`:'';s2=n===2?`I tell ${W?'him':'her'} about ${hid}.`:n===1?'We eat. When we’ve finished, the siddur is on the chair.':''}
    else ate[q]=2;q==='juice'?A.glug():A.noise(1900,.12,.14,0,.9)}}
  A.latch();
 

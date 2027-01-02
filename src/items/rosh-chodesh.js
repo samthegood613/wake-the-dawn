@@ -2,7 +2,7 @@
    Sam's rule: "when you can do, do. When you can't, show. When you can't, tell", with choices that have consequences.
    Sam, 1 January 2027: do, don't show. My siddur is a drawn book that I use with my hands: I put Ya'aleh veYavo in its place, turn back in it, close it, and
    say Hallel from it. Its small print says what to do when I've left Ya'aleh veYavo out, before I need to know it (1:10). Lines cut: team/archive/rosh-chodesh.md.
-   The calendars, the siddur, the jobs, the fish and the pudding are drawn here until they are painted. The porch at night, the moons, the clouds and the dancers are
+   The calendars, the siddur, and the jobs are drawn here until they are painted. The porch at night, the moons, the clouds and the dancers are
    paintings (tools/prep_suit_moon_window.py); the little moons on the calendar stay drawn, because there are twenty of them, each a different shape.
    Halachah: Peninei Halakha, Zemanim (book 5), chapter 1, each section read on ph.yhb.org.il/en and noted beside its rule as 1:N.
    Supper is the shared meal (meal.js) at my own table, as I laid it: washing, Hamotzi, and bentshing with Ya'aleh veYavo in the third bracha
@@ -87,7 +87,7 @@ function roshChodesh(a){const my=++run,gone=()=>my!==run;(async()=>{const o={bre
   read=(c,h,b,sub='')=>kept(()=>new Promise(f=>{sheet(h+`<button class="btn" data-n style="margin-top:8px">${b}</button>`,c,sub);on('[data-n]',()=>{A.page();$('#panel').innerHTML='';f(1)})})),
   /* in my living room: the window on the left, my siddur open on the table, the front door on the right */
   DOOR=()=>TP('door',1030,180,125,470,'The front door'),BOOK=()=>TP('book',450,430,140,90,'My siddur, on the table'),WIN=()=>TP('win',60,130,155,380,'The window'),
-  left=(n,x='')=>room(n,me(700,760,430)+x,450,430,780,560),right=(n,x='')=>room(n,me(820,760,430)+x,820,470,720,560),
+  left=(n,x='')=>room(n,me(700,760,569)+x,450,430,780,560),right=(n,x='')=>room(n,me(820,760,569)+x,820,470,720,560),
   tapOn=async(c,sub='')=>{const r=await pickOne(c,sub,[]);if(!gone())$$('#shul .tp').forEach(e=>e.remove());return r},
   /* in shul I tap myself to stand up */
   rise=async(c,sub='')=>{$('#shul svg').insertAdjacentHTML('beforeend',TP('me',W?-6:850,1150,W?146:150,190,'Me, in my seat'));await tapOn(c,sub);if(gone())return;standUp();A.cloth();await wait(900)},
@@ -162,7 +162,7 @@ function roshChodesh(a){const my=++run,gone=()=>my!==run;(async()=>{const o={bre
  cap('');await sayIt('rcyaaleh');if(gone())return;
 
  /* the slip: what I do depends on how far I've got (1:10). The ribbon goes down the page by itself, and I put the words in as it passes */
- await next(440,()=>{if(o.home)room('',me(600,760,430));else{atShul();standUp()}});if(gone())return;
+ await next(440,()=>{if(o.home)room('',me(600,760,569));else{atShul();standUp()}});if(gone())return;
  await okay('Another Rosh Chodesh, months later. I’m davening quickly.','','Begin the Amidah');if(gone())return;
  {const ST=['av','shema','retz','retz','modim'];let i=0,over=0;
   q=await byHand({W:700,H:730,bg:'#7a5236',box:[14,16,676,704],say:'The ribbon shows where I am. I put the words in when I get to their place.',
@@ -219,10 +219,10 @@ function roshChodesh(a){const my=++run,gone=()=>my!==run;(async()=>{const o={bre
  else if(!o.home){await next(480,()=>atShul());if(gone())return;await okay('Across the mechitza the men take off their tefillin and pack them away before Musaf.','Musaf is itself a sign of the day, so they don’t wear the sign of tefillin for it.','Go home');if(gone())return}
 
  /* ======== 6. No fasting (1:6). A special dish is the main way; bread is a mitzvah, not a duty; a respectful table (1:6). Bentching (1:11) ======== */
- standIn('rc_fish',200,150,rc_dishS('<g fill="#9fb8c4"><path d="M30 100q60 -50 120 0q-60 50 -120 0z"/><path d="M150 100l34 -24v48z"/><circle cx="56" cy="93" r="4" fill="#222"/></g>'));standIn('rc_pud',200,150,rc_dishS('<path d="M58 106q0 -70 42 -70t42 70z" fill="#7a4526"/><circle cx="100" cy="34" r="10" fill="#b8343c"/>'));
+ 
  const T={};
  {const on1=new Set(),SP=['chick','fish','pud'],N={chick:'Roast chicken',fish:'A piece of fish',pud:'Chocolate pudding',salad:'Salad',loaf:'A loaf of bread'},
-   IMGK={chick:['ml_chick',176],fish:['rc_fish',166],pud:['rc_pud',158],salad:['ml_salad',180]},IN={chick:[305,452],fish:[545,452],salad:[305,678],pud:[545,678],loaf:[424,898]},OUT={salad:[215,1085],chick:[424,1085],fish:[424,1085],pud:[424,1085],loaf:[634,1075]},
+   IMGK={chick:['ml_chick',150],fish:['fy_fish',176],pud:['fy_pud',112],salad:['ml_salad',180]},IN={chick:[305,452],fish:[545,452],salad:[305,678],pud:[545,678],loaf:[424,898]},OUT={salad:[215,1085],chick:[424,1085],fish:[424,1085],pud:[424,1085],loaf:[634,1075]},
    dish=(k,x,y)=>{if(k==='loaf')return rc_loafS(x,y);const[n,w]=IMGK[k],[a1,b]=META[n],h=w*b/a1;return`<ellipse cx="${x}" cy="${y-6}" rx="${w*.46}" ry="12" fill="#3a201044"/>`+pic(n,x-w/2,y-h+(k==='salad'?12:4),w,h)},
    back=()=>`<path d="M-2000 -2000h5000v5000h-5000z" fill="#ecd9b4"/>${pic('fr_open',0,0,848,1264)}${['juice','milk','yog','cheese','salad','pot','apples'].map(k=>{const[w,h,x,y]=META['fr_no_'+k];return pic('fr_no_'+k,x,y,w,h)}).join('')}<path d="M-400 912h1648v1900h-1648z" fill="#b5834c" ${RCL}/><path d="M-400 1000h1648M-400 1110h1648" stroke="#94683a" stroke-width="3"/>${T.cloth?'<path d="M140 930h568l92 290H48z" fill="#fbf7ee" stroke="#8a7a66" stroke-width="4"/><path d="M128 966h592M82 1110h684" stroke="#c9d6e6" stroke-width="5"/>':''}${T.flowers?rc_vaseS(424,962):''}`;
   await next(1000,()=>easel(848,1210,424,back()));if(gone())return;
@@ -234,8 +234,8 @@ function roshChodesh(a){const my=++run,gone=()=>my!==run;(async()=>{const o={bre
    drop:(k,p,ui)=>{if(p==='fridge'){on1.delete(k);ui.say('');return true}if(SP.includes(k))SP.forEach(z=>on1.delete(z));on1.add(k);ui.say(k==='loaf'?'On Rosh Chodesh bread is a mitzvah, but I don’t have to. It brings washing and bentshing.':SP.includes(k)?'Something special, for the day.':'');return true},
    bar:()=>on1.size?['Sit down to eat',ui=>{const s=SP.find(k=>on1.has(k));if(!s){helped('rc');return ui.say('I honour the day by adding a special dish to what I usually eat.','',1)}ui.done([s,on1.has('loaf')?'loaf':'',T.cloth?'cloth':'',T.flowers?'flowers':'',on1.has('salad')?'salad':''].join(','))}]:null});if(gone())return;
   const z=q.split(',');o.treat=z[0];o.bread=z[1]?1:0;T.cloth=z[2]?1:0;T.flowers=z[3]?1:0;
-  /* the table as I laid it, drawn, with the paintings of the meal standing on it. The fish and the pudding are drawings until they are painted */
-  const F3={chick:['ml_chick',195],fish:['rc_fish',170],pud:['rc_pud',150]}[o.treat],tab=standIn('rc_tab'+(T.cloth?1:0)+(T.flowers?1:0),1200,1350,rc_tableS(T)),food=['rc_treat',...(z[4]?['salad']:[])];
+  /* the table as I laid it, drawn, with the paintings of the meal standing on it. */
+  const F3={chick:['ml_chick',195],fish:['fy_fish',200],pud:['fy_pud',132]}[o.treat],tab=standIn('rc_tab'+(T.cloth?1:0)+(T.flowers?1:0),1200,1350,rc_tableS(T)),food=['rc_treat',...(z[4]?['salad']:[])];
   MFOOD.rc_treat=[F3[0],F3[1],{chick:'The chicken',fish:'The fish',pud:'The chocolate pudding'}[o.treat],'shehakol'];
   MTAB.rc=[tab,[[600,822],[468,706],[732,706],[436,836],[768,832]],[600,650,760],.82];
   const r=await meal(o.bread?{at:'rc',bread:'loaf',food,day:['rc'],teach:1,k:'rc'}:{at:'rc',food,teach:1,k:'rc'});if(gone()||r.left)return;
@@ -255,7 +255,7 @@ function roshChodesh(a){const my=++run,gone=()=>my!==run;(async()=>{const o={bre
  /* ======== 8. Kiddush Levanah. Saturday night after three days, nicely dressed (1:16, 1:18); under the open sky, standing (1:16); the moon in sight (1:17) ======== */
  const shab=(x,floor,H)=>man('m_shab',x,floor,H),
   suit=`<g transform="translate(540 750)"><ellipse cy="4" rx="74" ry="12" fill="#0a0f2a55"/><g ${RCL}><path d="M-64 -36h128v36h-128z" fill="#6f7a86"/><path d="M-60 -66h120v32h-120z" fill="#8a95a2"/><path d="M-60 -52h120M-64 -18h128" stroke="#fff" stroke-width="5"/></g></g>`;
- await next(1230,()=>room('_n',shab(820,760,430)+suit+TP('old',460,660,160,110,'My old tracksuit')+DOOR(),760,470,800,560));if(gone())return;
+ await next(1230,()=>room('_n',shab(820,760,569)+suit+TP('old',460,660,160,110,'My old tracksuit')+DOOR(),760,470,800,560));if(gone())return;
  {let c='Saturday night, after Havdalah. At shul they’re going outside to bless the new moon.',s='More than three days have passed since it appeared.';
   for(;;){q=await pickOne(c,s,[]);if(gone())return;if(q==='door')break;wrong();c='I stay as I am. It’s said after Shabbat on purpose, while we’re still happy and nicely dressed.';s=''}A.door()}
  /* Painter's porch of the shul at night. In the doorway I'm farther away, so I'm smaller. On a phone it covers the whole screen; the moon stays in sight on a wide one */

@@ -33,8 +33,10 @@ for n,e,s,d in(('street',.5,.05,.7),('street_dusk',.5,.05,.7),('cst_road',.5,.05
     f=floor(n,e,s,d);f.save(f'art/fl_{n}.webp',quality=50,method=6);M['fl_'+n]=list(f.size)
 for n in('pond','park'):
     f=floor(n,.5,.06,.8,mid=(.36,.72));f.save(f'art/fl_{n}.webp',quality=50,method=6);M['fl_'+n]=list(f.size)
+for n,e in(('hs_wait',.29),('hs_nurs',.366),('sv_side',.6),('stp_n',.265),('stp_d',.265),('ruth',.3),('yich',.46),('shul_ds',.52)):
+    f=floor(n,e,.04,.3);f.save(f'art/fl_{n}.webp',quality=50,method=6);M['fl_'+n]=list(f.size)
 # grass, paving and boards from Painter's other pictures
 LAWN=(.2,.74,.85,.97);PAVE=(.25,.68,.8,.92)
-for n,f in(('sukday',patch('sukday','yd',LAWN,.4)),('chup',patch('chup','yd',LAWN,.4)),('out',patch('out','rc_porch',PAVE,.7,(.42,.58),bl=14)),('ezdoor',patch('ezdoor','rc_porch',PAVE,.4,(.1,.9),bl=20)),('noadoor',patch('noadoor','rc_porch',PAVE,.3,(.2,.8),bl=30)),('ml_shab',patch('ml_shab','fl_living',(0,.05,1,1),.35,(0,.14),bl=12)),('ml_many',patch('ml_many','fl_living',(0,.05,1,1),.35,(0,.14),bl=12)),('hall',patch('hall','cs_shop',(0,.75,.7,1),.4,(.35,.65),bl=30))):
+for n,f in(('sukday',patch('sukday','yd',LAWN,.4)),('chup',patch('chup','yd',LAWN,.4)),('out',patch('out','rc_porch',PAVE,.7,(.42,.58),bl=14)),('ezdoor',patch('ezdoor','rc_porch',PAVE,.4,(.1,.9),bl=20)),('noadoor',patch('noadoor','rc_porch',PAVE,.3,(.2,.8),bl=30)),('ez_lunch',patch('ez_lunch','fl_living',(0,.05,1,1),.6,(0,.14),bl=12)),('ml_many',patch('ml_many','fl_living',(0,.05,1,1),.35,(0,.14),bl=12)),('hall',patch('hall','cs_shop',(0,.75,.7,1),.4,(.35,.65),bl=30))):
     f.save(f'art/fl_{n}.webp',quality=50,method=6);M['fl_'+n]=list(f.size)
 json.dump(M,open('art/meta.json','w'))
