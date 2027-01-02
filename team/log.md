@@ -2335,3 +2335,8 @@ Next: first Shabbat, breakfast and the messages (under half of their taps are on
 **Done,** from Sam's answers. Buchu is out of the smells on a walk; narcissus and mint stay. Daniel rides in his helmet (`tools/prep_helmet.py`, from Painter's picture). At the Beth Din one dayan smiles when we speak, a different one each time, and the one with the glasses looks in towards the others.
 **Who works when.** Sam: "you should keep running things until you use your final 5%, then I move over to builder". I work in small merged pieces until then.
 **Next.** The chapter list in twelve rows.
+
+## 2 January, 21:18 SA time · Editor · The chapter list in twelve rows
+**Done.** Sam: "Yes, like this." The everyday page is Monday morning, Tuesday morning, Davening, Brachot on food, Keeping kosher, A day at work, Noa's new home, Careful words, Learning with the Rabbi, Giving, A life together, and A friend who converts. "Before Shabbat" is gone: shopping is in Keeping kosher, and the food fund, the food bank, payday and the Torah school are in Giving. The friend who converts has moved off the year's page. The story plays in the same order as before.
+**How.** `partOver()` in `two-doors.js` lets a part without a review hand on to the next one (the end of the day, the Kohanim, asking for rain).
+**Next.** Saving on a tenth, then Artist's repaints, both in `team/for-builder.md`.

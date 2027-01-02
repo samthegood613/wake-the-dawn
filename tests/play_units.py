@@ -34,8 +34,8 @@ def run(p,who,W,H):
         ok(ls('dawn_p_unit_'+who) is None,u+': still kept as half done');ok(u in (ls('dawn_played_'+who) or []),u+': not noted as played')
         pg.click('#panel [data-ch]');page();ok(tick(u)==1,u+': no tick');ok(not pg.query_selector('#who [data-on]'),u+': asks to carry on after the end')
     pg.goto('file://'+os.path.abspath('index.html'));pg.evaluate("localStorage.clear();localStorage.setItem('dawn_all','true')");pg.reload();pg.wait_for_selector('[data-yr]');pg.click('[data-yr]');page()
-    ok(pg.locator('#who [data-u],#who [data-c1=mon],#who [data-c1=tue]').count()==10,'not ten units');ok(not pg.locator('#who .pld').count(),'a tick before anything was played')
-    ok(pg.locator('#who .yr button').count()==15,'rows: '+str(pg.locator('#who .yr button').count()));sh('page')
+    ok(pg.locator('#who [data-u],#who [data-c1=mon],#who [data-c1=tue],#who [data-c1=friend]').count()==12,'not twelve rows');ok(not pg.locator('#who .pld').count(),'a tick before anything was played')
+    ok(pg.locator('#who .yr button').count()==12,'rows: '+str(pg.locator('#who .yr button').count()));sh('page')
     small=pg.evaluate("()=>[...document.querySelectorAll('#who .yr button')].filter(b=>b.getBoundingClientRect().height<44||b.scrollWidth>b.clientWidth+1).map(b=>b.innerText)");ok(not small,f'rows too small or too wide: {small}')
     # ---- A day at work: the meeting
     pg.locator('[data-u=u_work]').scroll_into_view_if_needed();pg.click('[data-u=u_work]');pg.wait_for_selector('#panel [data-r]');pg.click('#panel [data-r="0"]');pg.wait_for_selector('#panel [data-wk]');pg.click('#panel [data-wk]')
@@ -56,9 +56,8 @@ def run(p,who,W,H):
     pg.wait_for_selector('#shul .tp[aria-label="Work"]',state='attached',timeout=30000);pg.wait_for_timeout(600);pg.locator('#shul .tp[aria-label="Work"]').dispatch_event('click');pg.wait_for_selector('#shul .hnd[data-g=cola]',state='attached',timeout=60000)
     T.tap('cola');T.tap('tray') if pg.query_selector('#shul .tp[data-g=tray]:not(.hnd)') else None;pg.click('#panel [data-hb]')
     pg.wait_for_function("document.querySelector('#cap').innerText.includes('Only a drink')",timeout=60000);v('k' if m else 'h');T.snack([('cola','Shehakol')],['Nefashot']);pg.wait_for_function("document.querySelector('#cap').innerText.trim()==''");v('ok')
-    # and payday follows the lunch
-    P=Pay(pg,None,E);P.cap('My salary');between('lunch');P.envelopes();P.into('food','school/');P.say('Close the');P.bag('food','school');P.bills('rent','food','car','light','else')
-    review('u_work','A day at work',['A meeting at work','A work lunch','Payday'],['only what they needed to know','only a cold drink','The food fund got R2 000'])
+    # the review follows the lunch
+    review('u_work','A day at work',['A meeting at work','A work lunch'],['only what they needed to know','only a cold drink'])
     # start again is offered too: a unit left at its second part can be begun from the first
     pg.evaluate("w=>localStorage.setItem('dawn_p_unit_'+w,JSON.stringify({k:'u_work',i:1,l:[['A meeting at work',['x']]]}))",who);pg.click('[data-u=u_work]');pg.wait_for_selector('#who [data-new]');pg.click('#who [data-new]');pg.wait_for_selector('#panel [data-r]');ok(ls('dawn_p_unit_'+who)['i']==0,'did not start again');leave()
     # ---- Learning with the Rabbi: the shiur

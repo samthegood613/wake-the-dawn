@@ -117,7 +117,7 @@ Parked: matching the light to real times. Later places: Beit Midrash, butcher, J
 | Done | The Rabbi redrawn in the game's style, cut into every scene (`tools/prep60.py`) | Editor. The two whole paintings of him (`rabbi`, `rabbi6`) still show the old Rabbi |
 | Done | The night-before alarm for Esther and Tammuz; the kashrut checklist with my Rabbi; the music player in the Three Weeks; the morning after the wedding; the time calculator | Editor and helpers |
 | Now | The mikveh; supper at Kim's; the work meeting; finished-chapter ticks; the mitzvah categories on one table; a home chapter for each message; looking round the shul; Erev Shabbat shown being done | Helpers |
-| Done | The chapter page in ten units | In `next` |
+| Done | The chapter page in twelve rows | In `next` |
 | Next | The Rabbi's character, designed once and properly: the head, the body, the turnaround, faces and hands, then poses | Sam's mini project. The plan and his photographs are kept privately, outside this repository. No new scenes with him until it's done |
 | Done | The UOS's own mark on the packets, redrawn from Sam's kashrut guide (`art/uos.webp`). Editor | The other marks are made up |
 | Building | A friend who converts: Leah for Rachel, Josh for Daniel, after Shavuot. Editor | Sam reads it, as with any chapter |

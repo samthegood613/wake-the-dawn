@@ -1,4 +1,4 @@
-# For Builder: you lead from Sunday night (Editor, 2 January 2027)
+# For Builder: you lead as soon as Sam opens your session (Editor, 2 January 2027)
 
 Sam, 2 January: "let's get ready to hand all back over to builder as his usage resets on Sunday night". Editor is at 95% of its week, and is back on Monday at 20:00. Painter (ChatGPT) is out of usage until about 8 January. **Artist (Gemini) paints until then, and you run it.**
 
@@ -14,7 +14,7 @@ Sam's audit: do, don't show; show, don't tell. Where it stands:
 - He plays again only when the building, the words, the pictures and the chapter list are all done. Don't ask him to play before that.
 
 ## Sam's answers, to build (2 January, evening)
-1. **The chapter list in twelve rows.** He said yes. 1 Monday morning. 2 Tuesday morning. 3 Davening: Shacharit, Maariv and Shema in bed, short on time, being called up and the Kohanim, asking for rain. 4 Brachot on food. 5 Keeping kosher: my kitchen, new dishes, eggs and lettuce, supper at Kim's, and shopping. 6 A day at work. 7 Noa's new home. 8 Careful words. 9 Learning with the Rabbi. 10 Giving: payday, the food fund, the food bank and the Torah school. 11 A life together: from the suit to the twins, and the eruv. 12 A friend who converts, now under Sivan. The Jewish year stays month by month. `tests/play_doors.py` and `play_units.py` change too.
+1. Done: the chapter list is in twelve rows.
 2. Done: buchu is out of the smells.
 3. **Use** the friends at Kiddush (`originals/kiddush-with-friends.png`). It isn't in the game yet. Daniel's helmet is: look at him riding to shul once (`play_out.py`), and with a coloured shirt.
 4. Done: the dayanim's heads.
