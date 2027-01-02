@@ -29,7 +29,7 @@
  addEventListener('pointerup',v=>{const d=D;D=null;if(!d||Math.hypot(v.clientX-d.x,v.clientY-d.y)>10||Date.now()-d.t>700)return;clearTimeout(late);
   late=setTimeout(()=>{late=0;if(!d.e.isConnected)return;drop=d;d.e.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window,clientX:d.x,clientY:d.y}))},90)},true);
  addEventListener('click',v=>{if(!v.isTrusted)return;clearTimeout(late);late=0;if(drop&&v.detail&&Math.hypot(v.clientX-drop.x,v.clientY-drop.y)<12){drop=null;v.stopPropagation();v.preventDefault()}},true)}
-function byHand(o){return kept(()=>new Promise(res=>{const my=run,W=o.W||800,H=o.H||600;let up=null,end=false,top=0,low=0;
+function byHand(o){return kept(()=>new Promise(res=>{const my=run,W=o.W||800,H=o.H||600;let up=null,end=false,top=0,low=0,kept9=0;
  const list=()=>(o.things?o.things():[]).filter(Boolean),spots=k=>o.places?o.places(k):{},
   ui={busy:0,say:(c,s='',no)=>{if(end||my!==run)return;if(no){A.no();wrongCap()}cap(c,s);requestAnimationFrame(()=>my===run&&!end&&shulFit&&shulFit())},
    done:v=>{if(end)return;end=true;res(v==null?'done':v)},draw:()=>{if(!end&&my===run)draw()},wait:ms=>wait(rewinding()?0:ms)},
@@ -47,7 +47,7 @@ function byHand(o){return kept(()=>new Promise(res=>{const my=run,W=o.W||800,H=o
   shulFit=()=>{const c=$('#cap').getBoundingClientRect(),t0=$('#cap').innerText&&c.height?c.bottom+6:62,ph=pn.innerHTML?pn.offsetHeight+(parseFloat(getComputedStyle(pn).bottom)||88)+6:90;top=Math.max(top,Math.min(t0,vh*.34));low=Math.max(low,ph);
    /* full: a painting that covers the whole screen, with the middle of the box in the middle of it */
    if(o.full){const s=Math.max(vh/H,vw/W),x=Math.min(0,Math.max(vw-W*s,vw/2-(bx+bw/2)*s));sv.style.cssText=`width:${W*s}px;height:${H*s}px;left:${x}px;top:${(vh-H*s)/2}px;overflow:visible`;return}
-   const a=Math.max(top,t0),z=vh-low,s=Math.max(.1,Math.min(vw/bw,(z-a)/bh,2.2));sv.style.cssText=`width:${W*s}px;height:${H*s}px;left:${vw/2-(bx+bw/2)*s}px;top:${(a+z)/2-(by+bh/2)*s}px;overflow:visible`};shulFit();$('#clk').textContent=clock();
+   const a=Math.max(top,t0),z=vh-low,thin=kept9&&vw<vh&&pn.innerHTML&&z-a<vh*.3/* a long bracha: the picture keeps its size, and its lower part goes behind the words */,s=thin?kept9:Math.max(.1,Math.min(vw/bw,(z-a)/bh,2.2));if(!thin)kept9=s;sv.style.cssText=`width:${W*s}px;height:${H*s}px;left:${vw/2-(bx+bw/2)*s}px;top:${thin?a-by*s:(a+z)/2-(by+bh/2)*s}px;overflow:visible`};shulFit();$('#clk').textContent=clock();
   const pt=v=>new DOMPoint(v.clientX,v.clientY).matrixTransform(sv.getScreenCTM().inverse());
   T.forEach(q=>{const e=sv.querySelector(`.hnd[data-g="${q.k}"]`);let s0=null,mv=0,gh=null;const back=()=>{if(gh)gh.remove();gh=null;e.style.opacity=''};e.onkeydown=v=>{if(v.key==='Enter'||v.key===' ')tap(q)};e.onclick=()=>{if(!mv)tap(q);mv=0};
    if(!o.drop||q.still)return;e.style.cursor='grab';e.style.touchAction='none';

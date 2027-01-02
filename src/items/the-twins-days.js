@@ -8,7 +8,7 @@
 SAY.shal8={plain:1,n:'Shalom Aleichem',he:'שלום עליכם',part:'The first of its four verses. We sing them all.',ph:[['שָׁלוֹם עֲלֵיכֶם, מַלְאֲכֵי הַשָּׁרֵת, מַלְאֲכֵי עֶלְיוֹן','Shalom aleichem, malachei hasharet, malachei elyon','Peace to you, angels who serve, angels of the Most High,'],['מִמֶּלֶךְ מַלְכֵי הַמְּלָכִים, הַקָּדוֹשׁ בָּרוּךְ הוּא','mimelech malchei hamelachim, haKadosh Baruch Hu','from the King of kings, the Holy One, blessed is He.']]};
 /* what we wear on Shabbat. Mine is what I chose on Friday, and her hair is always covered here */
 /* the picture keeps its size behind a page of words, and doesn't shrink into the corner */
-const still8=()=>{const fit=shulFit;shulFit=()=>{if($('#panel').offsetHeight<vh*.45)fit()}},
+const still8=()=>{const fit=shulFit;shulFit=()=>{if($('#panel').offsetHeight<vh*.45)fit()};/* a bracha: everyone moves up above its words */shulFit.see=1;shulFit.fit=fit},
  shab8=()=>{const W=S.who==='w';return{w:'w_shabs_'+(W&&['pl','te','co'].includes(SHABC)?SHABC:'pl'),m:'m_shab'+(!W&&SHABC==='bl'?'_bl':'')}},
  /* a nurse, 250 tall, facing left */
  NURSE8=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${-k} ${k})"><ellipse cx="4" cy="-2" rx="50" ry="7" fill="#2a1408" opacity=".3"/><path d="M-26 -118L-24 -8H-4L4 -112Z" fill="#3f6f92" ${INK7s}/><path d="M-4 -118L8 -8H30L28 -118Z" fill="#4a7ea4" ${INK7s}/><path d="M-28 -12H-4Q8 -8 8 0H-28ZM6 -12H30Q44 -8 44 0H6Z" fill="#fffdf6" ${INK7s}/>
@@ -84,10 +84,10 @@ async function kiddush8(gone,next,K,room,back,tab){
 async function twinsTable8(gone,next,four){const W=S.who==='w',K='twins',pal=W?'Daniel':'Rachel',mum=W?'Daniel’s mother':'My mother',dad=W?'Daniel’s father':'My father',C=shab8();let q;
  const extra=(a,b,y,k)=>four?KNER8(a,y,1,k)+KNER8(b,y,1,k):'',
   room=(o={})=>{const Y=738,p=(k,n,x,t)=>{const h=tallAt('home2',n,x,Y,1),f=o.hold===k?hold8(n,x,Y,h,BOY8,1):stand7(n,x,Y,h);return(o.tap||[]).includes(k)?thing7(k,t,x-73,Y-h-6,146,h+10,f+dot7(x,Y-h*.45)):f},
-    bask=(k,x,w)=>{let g=BASK8(x,744,.64,w);if(o.hold&&k==='boy')g=g.replace(BABE8(w[2],w[3]),'');if(o.cry===k)g+=`<g class="st7" fill="none" stroke="#3a2417" stroke-width="6" stroke-linecap="round"><path d="M${x-62} 566q-16 -18 -8 -38M${x+62} 566q16 -18 8 -38M${x} 552v-30"/></g>`;return(o.tap||[]).includes(k)?thing7(k,k==='boy'?'Our son':'Our daughter',x-88,560,176,206,g+dot7(x,700)):g};
+    bask=(k,x,w)=>{let g=BASK8(x,862,.72,w);if(o.hold&&k==='boy')g=g.replace(BABE8(w[2],w[3]),'');if(o.cry===k)g+=`<g class="st7" fill="none" stroke="#3a2417" stroke-width="6" stroke-linecap="round"><path d="M${x-70} 664q-16 -18 -8 -38M${x+70} 664q16 -18 8 -38M${x} 648v-30"/></g>`;return(o.tap||[]).includes(k)?thing7(k,k==='boy'?'Our son':'Our daughter',x-96,660,192,216,g+dot7(x,812)):g};
    box7(1200,800,`<rect x="-1500" y="-1500" width="4200" height="1510" fill="#d9ccb8"/><rect x="-1500" y="790" width="4200" height="1500" fill="#b4854f"/>${pic('home2',0,0,1200,800)}<path d="M62 78L270 152V440L62 480Z" fill="#141a45" opacity=".62"/><rect width="1200" height="800" fill="#141a45" opacity=".13"/>`
     +thingAt('home2','sh_candles1',598,484)+extra(540,656,484,.8)+thingAt('home2',o.eaten?'sh_challot_cut':'sh_challot_cover',700,496)+thingAt('home2','sh_kcup',508,494)+thingAt('home2','sh_wine',482,482)
-    +bask('girl',92,GIRL8)+p('dad','fm0',252,dad)+p('mum','fw1',376,mum)+p(W?'me':'pal',C.w,W?496:800,W?'Me':'Rachel')+p(W?'pal':'me',C.m,W?800:496,W?'Daniel':'Me')+bask('boy',940,BOY8),[2,254,1034,520],1);still8()};
+    +p('dad','fm0',250,dad)+p('mum','fw1',366,mum)+p(W?'me':'pal',C.w,W?478:776,W?'Me':'Rachel')+p(W?'pal':'me',C.m,W?776:478,W?'Daniel':'Me')+bask('girl',424,GIRL8)+bask('boy',650,BOY8),[178,254,690,630],1);still8()};
  const back=()=>'<rect width="900" height="1342" fill="#141a45" opacity=".2"/>'+mThing('cand','sh_candles1','The candles',450,968,185)+extra(330,570,962,1.05);
  S.t=1155;await next(()=>room());if(gone())return;
  await okay(`${W?'Daniel’s':'My'} mother and father are here until the brit.`,'We stand round the table and sing Shalom Aleichem.','Sing');if(gone())return;cap('');await sayIt('shal8');if(gone())return;

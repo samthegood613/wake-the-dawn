@@ -7,7 +7,7 @@ def make(pg,E,sh=lambda k:None):
     def tap(g,shot=''):
         q=f'#shul .tp[data-g="{g}"]';pg.wait_for_selector(q,state='attached',timeout=25000);pg.wait_for_function("()=>!document.querySelector('#panel .lines')&&document.querySelector('#fade').style.opacity!=='1'",timeout=25000);pg.wait_for_timeout(320)
         if shot:sh(shot)
-        r=pg.evaluate("q=>{const r=document.querySelector(q).getBoundingClientRect(),c=document.querySelector('#cap'),b=c.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2,r.width,r.height,innerWidth,innerHeight,b.height&&c.innerText?b.bottom:0]}",q)
+        r=pg.evaluate("q=>{const e=document.querySelector(q),r=(e.querySelector(':scope>rect:last-child')||e).getBoundingClientRect(),c=document.querySelector('#cap'),b=c.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2,r.width,r.height,innerWidth,innerHeight,b.height&&c.innerText?b.bottom:0]}",q)
         if not(0<r[0]<r[4] and r[6]<r[1]<r[5]-80):E.append(f'{g} out of sight {r}')
         if min(r[2],r[3])<30:E.append(f'{g} too small {r}')
         pg.mouse.click(r[0],r[1]);pg.wait_for_timeout(260)

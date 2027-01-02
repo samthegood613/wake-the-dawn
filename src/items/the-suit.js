@@ -23,9 +23,9 @@ const INK7='stroke="#3a2417" stroke-width="4" stroke-linejoin="round" stroke-lin
  prop7=(n,x,y,w)=>{const h=w*META[n][1]/META[n][0];return`<ellipse cx="${x}" cy="${y-4}" rx="${w*.42}" ry="${Math.min(12,w*.07)}" fill="#3a2010" opacity=".28"/>${pic(n,x-w/2,y-h,w,h)}`};
 /* lim: a painting that has an edge, so the screen stops there.
    A picture with one part of it (box) always whole between the words and the buttons. What is drawn outside the box fills the rest of the screen */
-function box7(W0,H0,inner,box,lim){easel(W0,H0,W0/2,inner);const sv=$('#shul svg');Z=[0,0,0];
- shulFit=()=>{sides();const c=$('#cap').getBoundingClientRect(),d=$('#panel'),ph=d.innerHTML?d.offsetHeight:0,t=$('#cap').innerText&&c.height?c.bottom+6:62,b=ph?vh-(parseFloat(getComputedStyle(d).bottom)||88)-ph-6:vh-88,[x,y,w,h]=box,s=Math.max(.1,Math.min((vw-6)/w,(b-t)/h,2),/* lim 2: on a phone the room always fills the width. What doesn't fit between the words and the buttons goes behind the buttons */lim===2&&vw<vh?vw/W0:0),l=vw/2-(x+w/2)*s;
-  sv.style.cssText=`width:${W0*s}px;height:${H0*s}px;left:${lim&&W0*s>vw-1?Math.min(0,Math.max(vw-W0*s,l)):l}px;top:${h*s>b-t+1?t-y*s:!ph&&vw<vh?b-(y+h)*s:(t+b)/2-(y+h/2)*s}px;overflow:visible`};shulFit();$('#clk').textContent=clock()}
+function box7(W0,H0,inner,box,lim){easel(W0,H0,W0/2,inner);const sv=$('#shul svg');Z=[0,0,0];let k9=0;
+ shulFit=()=>{sides();const c=$('#cap').getBoundingClientRect(),d=$('#panel'),ph=d.innerHTML?d.offsetHeight:0,t=$('#cap').innerText&&c.height?c.bottom+6:62,b=ph?vh-(parseFloat(getComputedStyle(d).bottom)||88)-ph-6:vh-88,[x,y,w,h]=box,thin=k9&&vw<vh&&ph&&b-t<vh*.3,s=thin?k9:Math.max(.1,Math.min((vw-6)/w,(b-t)/h,2),/* lim 2: on a phone the room always fills the width. What doesn't fit between the words and the buttons goes behind the buttons */lim===2&&vw<vh?vw/W0:0),l=(thin||(k9=s),vw/2-(x+w/2)*s);
+  sv.style.cssText=`width:${W0*s}px;height:${H0*s}px;left:${lim&&W0*s>vw-1?Math.min(0,Math.max(vw-W0*s,l)):l}px;top:${thin||h*s>b-t+1?t-y*s:!ph&&vw<vh?b-(y+h)*s:(t+b)/2-(y+h/2)*s}px;overflow:visible`};shulFit.see=1;shulFit();$('#clk').textContent=clock()}
 /* I tap, and a wrong tap gets its reason. why may name each thing, and x is for all the rest */
 async function tap7(k,c,sub,ok,why={}){let q;for(;;){q=await pickOne(c,sub,[]);if(ok.includes(q))return q;A.no();helped(k);wrongCap();c=why[q]||why.x||c;sub=''}}
 /* pages to read, one after the other */

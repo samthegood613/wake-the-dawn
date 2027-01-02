@@ -417,7 +417,7 @@ let rewire=null;const refit=()=>{if(shulFit)shulFit();if(rewire)rewire()};
 const okay=(c,sub,t)=>pickOne(c,sub,[['ok',t||'Go on',1]]);
 /* keep asking until it is right, and say why each time */
 async function until(k,c,sub,b,right,why){let q;while((q=await pickOne(c,sub,b))!==right){A.no();helped(k);wrongCap();c=why[q]||c;sub=''}A.good(3);return q}
-const sayIt=id=>kept(()=>new Promise(f=>recite(id,()=>{document.body.className='pan sh';f()},1)));
+const sayIt=id=>kept(()=>new Promise(f=>{recite(id,()=>{document.body.className='pan sh';f()},1);/* what the bracha is about moves up, above the words */setTimeout(()=>{if(shulFit&&shulFit.see&&$('#panel').innerHTML)(shulFit.fit||shulFit)()},60)}));
 let MAPGO=0;
 async function drive(d,tps,c,s,on1,to){const my=++run,gone=()=>my!==run;for(;;){Z=null;byCar=to.includes('mik');const q=scene('map',330,mapSigns([...to,'home'])+tps+TP('home',560,1230,280,250,'Home')+`<path id="rd" d="${d}" fill="none" stroke="#ffc75e" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 20" opacity="0"/>`+CAR(),c,s,'Straight there');rideRow(()=>{$('#me').outerHTML=CAR()});aim(tps);/* I've tapped the place already, on the map outside my door */if(MAPGO){MAPGO=0;await wait(rewinding()?0:500);if(gone())return true;break}const g=await q;if(gone())return true;if(g==='skip')return false;if(g==='to')break;c='I’ve only just left home.'}
  cap(on1);$('#panel').innerHTML='';$$('#shul .tp').forEach(e=>e.remove());
