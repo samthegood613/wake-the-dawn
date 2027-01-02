@@ -4,9 +4,11 @@
 const woody=c=>{if(!/^#[0-9a-f]{6}$/i.test(c||''))return 0;const[r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255),M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,d=M-m,s=d/(1-Math.abs(2*l-1)||1);
  if(!d||M!==r)return 0;const h=60*((g-b)/d);return h>=14&&h<=40&&s>.27&&l>.2&&l<.69};
 /* a room of ours, with its floor carried on below it (tools/prep_floors.py), behind whatever stands there */
-const FLOORS=['living','living_n','kit','kit_n','home2','bed','bed_n','bed_m1','bed_m2','bath','bath_n'];
-function floorOn(sv){const m=floorOn.m||(floorOn.m=new Map(FLOORS.map(k=>[IMG[k],k])));sv.querySelectorAll('image').forEach(e=>{const k=m.get(e.getAttribute('href'));if(!k||e.dataset.fl||e.closest('defs,clipPath,mask,pattern,svg svg,[clip-path]'))return;
-  const a=n=>+e.getAttribute(n)||0,w=a('width'),f='fl_'+k,h=w*META[f][1]/META[f][0];e.dataset.fl=1;e.insertAdjacentHTML('afterend',`<image href="${IMG[f]}" x="${a('x')}" y="${a('y')+a('height')-1}" width="${w}" height="${h}" preserveAspectRatio="none" pointer-events="none"/>`)})}
+const FLOORS=['living','living_n','kit','kit_n','home2','bed','bed_n','bed_m1','bed_m2','bath','bath_n','street','street_dusk','cst_road','yz_side','sukday','chup','out','hall','ezdoor','noadoor','ml_shab','ml_many','pond','park'];
+function floorOn(sv){const m=floorOn.m||(floorOn.m=new Map(FLOORS.map(k=>[IMG[k],k])));sv.querySelectorAll('image').forEach(e=>{const k=m.get(e.getAttribute('href'));if(!k||e.dataset.fl||+e.getAttribute('width')<600/* a small picture of the place */||e.closest('defs,clipPath,mask,pattern,svg svg,[clip-path]'))return;
+  /* a painting that is folded: upwards it stays as it is, and downwards the ground takes its place */
+  const g=(e.parentNode.getAttribute('transform')||'').match(/matrix\(1 0 0 -1 0 ([\d.]+)\)|^(?:translate\(\S+ (\S+)\) )?scale\(1 -1\)$/);if(g){if(+(g[1]||g[2]||0)>400)e.remove();return}
+  const a=n=>+e.getAttribute(n)||0,w=a('width'),f='fl_'+k,h=w*META[f][1]/META[f][0];e.dataset.fl=1;sv.dataset.flo=1;e.insertAdjacentHTML('afterend',`<image href="${IMG[f]}" x="${a('x')}" y="${a('y')+a('height')-1}" width="${w}" height="${h}" preserveAspectRatio="none" pointer-events="none"/>`)})}
 function grainOn(sv){floorOn(sv);
  if(!$('#grain7')){document.body.insertAdjacentHTML('beforeend',`<svg id="grain7" width="0" height="0" aria-hidden="true" style="position:absolute"><defs><pattern id="wood7g" width="800" height="400" patternUnits="userSpaceOnUse"><image href="${IMG.grain}" width="800" height="400"/></pattern></defs></svg>`)}
  sv.querySelectorAll('rect[fill],path[fill]').forEach(e=>{

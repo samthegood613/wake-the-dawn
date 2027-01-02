@@ -128,7 +128,7 @@ setInterval(()=>{if(mode!=='play'||!lostOn()||document.hidden)return;const u=los
    Not in the game, because the sources above don't settle it: moving the thing to one side, or a little way at a time */
 function lostWalk(who,day){LS.pr=true;LS.ch=null;run++;S=fresh(who,2);S.yr='walk';S.pose='up';S.L=S.Ls=1;F().dressed=1;busy=false;tx=null;clearHint();$('#title').classList.remove('on');$('#lids').className='open';day==='shab'?walkShab(who):walkYt(who)}
 const walkFig=(k,x,y,H)=>{const[w,h]=META[k];return`<ellipse cx="${x}" cy="${y-3}" rx="${H*.17}" ry="${H*.024}" fill="#0a0f2a55"/>`+pic(k,x-H*w/h/2,y-H,H*w/h,H)},
- walkDusk=(w,h)=>`<rect width="${w}" height="${h}" fill="#141a45" opacity=".4" pointer-events="none"/>`,
+ walkDusk=(w,h)=>`<rect x="-900" y="-900" width="${w+1800}" height="${h+2400}" fill="#141a45" opacity=".4" pointer-events="none"/>`,
  /* what's in my hand, at the end of my arm */
  walkHeld=(k,x,y,H)=>`<g transform="translate(${x+H*.15} ${y-H*.4}) scale(${H/430*.5})">${lostArt(k).replace(/<ellipse[^>]*\/>/,'')}</g>`,
  /* the street outside. lying: {toy:[x,y]}; held: what I've picked up */

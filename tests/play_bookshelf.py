@@ -64,7 +64,7 @@ def run(p,who,W,H):
     pg.click('#panel [data-cl]');pg.wait_for_timeout(300)
     if pg.query_selector('#panel .case'):E.append('the shelf does not close')
     # what I learnt comes back later
-    begin(2,2200);tap('door');pg.wait_for_selector('#panel [data-ph]');pg.click('#panel [data-ph]');pg.wait_for_selector('#panel [data-ms]');pg.wait_for_timeout(300);pg.click('#panel [data-ms]');pg.click('#panel [data-c=gossip]');pg.wait_for_selector('#why');t=pg.inner_text('#why');print('  ',t);sh('later')
+    begin(2,2200);pg.evaluate('MSGS.phone({ph:1})');pg.wait_for_selector('#panel [data-ms]');pg.wait_for_timeout(300);pg.click('#panel [data-ms]');pg.click('#panel [data-c=gossip]');pg.wait_for_selector('#why');t=pg.inner_text('#why');print('  ',t);sh('later')
     if 'favourably' not in t:E.append('the friend message forgets what I learnt')
     pg.reload();pg.wait_for_timeout(500)
     if len(got())!=12:E.append('forgotten after a reload')

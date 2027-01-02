@@ -123,7 +123,7 @@ function whichBrachot(n){return kept(()=>new Promise(f=>{const B=[['לְהַדְ
 
 /* my house from the street. The painting is ChatGPT's street at dusk (tools/prep_street_dusk.py) */
 async function fromStreet(n,lit,which){let c='My lights can be seen from the street.',s='';A.door();
- for(;;){const k=.088;easel(1190,897,745,CDEFS+pic('street_dusk',0,0,1190,897)+`<rect width="1190" height="897" fill="#10153f" opacity=".42"/><rect x="716" y="494" width="58" height="84" fill="#ffc46a" opacity=".5"/><circle cx="745" cy="540" r="170" fill="url(#rg)"/><g transform="translate(${745-450*k} ${578-1026*k}) scale(${k})">${menorah(0,lit,2,which)}</g>`+TP('win',690,470,110,130,'My window')+TP('in',560,492,66,140,'My front door'));lookAt(680,560,620);
+ for(;;){const k=.088;easel(1190,897,745,CDEFS+pic('street_dusk',0,0,1190,897)+`<rect x="-900" y="-900" width="2990" height="3300" fill="#10153f" opacity=".42"/><rect x="716" y="494" width="58" height="84" fill="#ffc46a" opacity=".5"/><circle cx="745" cy="540" r="170" fill="url(#rg)"/><g transform="translate(${745-450*k} ${578-1026*k}) scale(${k})">${menorah(0,lit,2,which)}</g>`+TP('win',690,470,110,130,'My window')+TP('in',560,492,66,140,'My front door'));lookAt(680,560,620);
   const q=await pickOne(c,s,[]);if(run&&q==='in'){A.door();return}c=n===1?'One light, and the shamash.':`Anyone who walks past can count them: ${n} lights, and the shamash.`;s='Peninei Halacha, Zemanim 12:3'}}
 
 /* nun, gimel, hei, shin. I move the gelt myself (Sam: "You gain and lose it as you play dreidel") */
