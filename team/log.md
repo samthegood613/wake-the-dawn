@@ -2210,3 +2210,5 @@ Small changes outside my own files: none in `by-hand.js`, `meal.js` or `head.htm
 - **The count** of things against words is done for every chapter (`team/play-not-read.md`).
 
 **Not asked for:** the grain and the floors are Editor's, towards “they don't match”.
+- **Windows:** eight windows drawn in code had one upright and one bar, which can be read as a cross. They have two bars now.
+- **For Painter:** section 27, Yom Kippur and the evening of the torches.

@@ -119,7 +119,7 @@ function roshChodesh(a){const my=++run,gone=()=>my!==run;(async()=>{const o={bre
  await okay('Tuesday, the 1st of Shevat.','The day begins the evening before, so for me it starts on Monday night.','Go to Monday evening');if(gone())return;
 
  /* ======== 2. The moon I can't see yet, and Ma’ariv: Ya’aleh veYavo left out is not gone back for, unless caught before Hashem's name at the end of Retzei (1:10) ======== */
- const sky=()=>scene1(1200,900,600,430,960,800,`<path d="M-3000 -3000h9000v9000h-9000z" fill="#4a3322"/><clipPath id="rcw"><path d="M140 40H1060V820H140z"/></clipPath><g clip-path="url(#rcw)"><image href="${IMG.view_n}" x="-20" y="20" width="1240" height="826" preserveAspectRatio="xMidYMid slice"/></g><g stroke="#8a6440" stroke-width="28" fill="none"><path d="M140 40H1060V820H140z"/><path d="M600 40V820M140 430H1060" stroke-width="16"/></g>`);
+ const sky=()=>scene1(1200,900,600,430,960,800,`<path d="M-3000 -3000h9000v9000h-9000z" fill="#4a3322"/><clipPath id="rcw"><path d="M140 40H1060V820H140z"/></clipPath><g clip-path="url(#rcw)"><image href="${IMG.view_n}" x="-20" y="20" width="1240" height="826" preserveAspectRatio="xMidYMid slice"/></g><g stroke="#8a6440" stroke-width="28" fill="none"><path d="M140 40H1060V820H140z"/><path d="M600 40V820M140 300H1060M140 560H1060" stroke-width="16"/></g>`);
  await next(1170,()=>left('_n',WIN()));if(gone())return;
  await tapOn('Monday evening. Rosh Chodesh is beginning. Is there a moon?');if(gone())return;
  A.cloth();sky();
