@@ -60,9 +60,9 @@ const luGlass=(x,y,c,level=1)=>`<g transform="translate(${x} ${y})"><ellipse cy=
 const luPlate=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cy="5" rx="92" ry="30" fill="#3a241722"/><ellipse rx="90" ry="29" fill="#fbf7ee" ${LU_INK}/><ellipse rx="62" ry="19" fill="none" stroke="#b9a98a" stroke-width="2"/><path d="M-40 -2q18 -24 42 -8q28 -12 36 8q-36 20 -78 0z" fill="#c8894a" ${LU_INK}/><path d="M-6 4q10 -14 22 -4M12 8q14 -12 28 -6" fill="none" stroke="#5e8a3e" stroke-width="6" stroke-linecap="round"/></g>`;
 const luSeal=(x,y,r=34)=>`<g transform="translate(${x} ${y})"><ellipse rx="${r}" ry="${r}" fill="#f4cf6b" ${LU_INK}/><ellipse rx="${r-6}" ry="${r-6}" fill="none" stroke="#7a5212" stroke-width="2" stroke-dasharray="3 3"/><g font-family="Inter,sans-serif" font-weight="700" font-size="${r*.34}" text-anchor="middle" fill="#3a2417"><text y="${-r*.07}">BETH DIN</text><text y="${r*.35}">KOSHER</text></g></g>`;
 /* the meal: 1 the outer bag, 2 the inner wrapping, 3 open and ready to eat. left: what I haven't eaten yet */
-function luMeal(n,left=['spud','chick','veg']){if(!n)return'';const tray=`<ellipse cy="52" rx="140" ry="20" fill="#3a241733"/><path d="M-130 -30H130L112 50H-112Z" fill="#c9ced6" ${LU_INK}/><path d="M-118 -22H118L104 38H-104Z" fill="#8f97a3"/>`,
- food=(left.includes('spud')?`<g fill="#d9a04a" ${LU_INK}><ellipse cx="-84" cy="-2" rx="17" ry="13"/><ellipse cx="-56" cy="2" rx="16" ry="12"/><ellipse cx="-72" cy="20" rx="17" ry="12"/></g>`:'')+(left.includes('chick')?`<path d="M-30 -12q30 -18 58 -2q12 24 -10 40q-30 12 -48 -6q-14 -18 0 -32z" fill="#bf7b3c" ${LU_INK}/><path d="M-18 -4l30 26M-4 -12l28 24" stroke="#7d4a1f" stroke-width="4" stroke-linecap="round"/>`:'')+(left.includes('veg')?`<g fill="#5e8a3e" ${LU_INK}><ellipse cx="58" cy="-2" rx="14" ry="14"/><ellipse cx="82" cy="10" rx="14" ry="14"/></g><g fill="#e98a2e" ${LU_INK}><ellipse cx="56" cy="24" rx="10" ry="10"/><ellipse cx="92" cy="-12" rx="9" ry="9"/></g>`:'');
- if(n===3)return tray+food+`<g transform="translate(164 10)" fill="#fff" ${LU_INK}><path d="M-7 -58v34q0 8 7 8t7 -8v-34l-4 24h-1l-2 -24l-2 24h-1zM-3 -16h6l2 68h-10z"/><path d="M22 -58q14 8 10 46l-4 4l2 60h-9z"/></g>`;
+function luMeal(n,left=['spud','chick','veg']){if(!n)return'';const tray=`<ellipse cy="52" rx="140" ry="20" fill="#3a241733"/><path d="M-130 -30H130L112 50H-112Z" fill="#c9ced6" ${LU_INK}/><path d="M-118 -22H118L104 38H-104Z" fill="#8f97a3"/>`;
+ /* open: Painter's foil meal. What I've eaten is covered with the empty tray, cut to its shape */
+ if(n===3){const P=(k,x='')=>pic('fy_'+k,-155,-125,310,209,x);return`<ellipse cy="74" rx="140" ry="14" fill="#3a241733"/>${P('foil')}${left.length?[['spud','es'],['chick','ec'],['veg','ev']].map(([k,e])=>left.includes(k)?'':P(e)).join(''):P('e0')}${pic('fy_fork',160,-30,22,106)}${pic('fy_knife',184,-30,17.3,106)}`}
  const inner=tray+`<path d="M-124 -34Q0 -52 124 -34L108 44Q0 60 -108 44Z" fill="#e8ebf0" ${LU_INK}/><path d="M-100 -28l46 30M-40 -34l24 66M50 -34l-26 40M96 -20L44 34" stroke="#aab1bd" stroke-width="3" fill="none"/><path d="M-22 -44h44l-6 98h-32z" fill="#3f6f9f" ${LU_INK}/>${luSeal(0,4,38)}`;
  return n===2?inner:`<g class="lu_in" style="display:none">${inner}</g><g class="lu_out"><ellipse cy="56" rx="160" ry="20" fill="#3a241733"/><path d="M-150 -52Q-160 4 -140 56Q0 72 140 56Q160 4 150 -52Q0 -70 -150 -52Z" fill="#e3c796" ${LU_INK}/><path d="M-150 -52L-118 -28M150 -52L118 -28M-140 56L-112 32M140 56L112 32" stroke="#9c7b48" stroke-width="3" fill="none"/><path d="M-26 -62h52v128h-52z" fill="#3f6f9f" ${LU_INK}/>${luSeal(0,0,44)}</g>`}
 /* the room, the three of us, and the table. I stand in the painting; the table hides me from the middle down, so I'm sitting */
@@ -108,7 +108,7 @@ async function luCounter(){const eat=F().lunchHow!=='drink',on1=new Set();let se
   bar:()=>on1.has(eat?'meal':'cola')?['Take my tray to the table',ui=>ui.done([...on1].join(','))]:null})}
 /* the sealed meal: I take the wrappings off myself, and show Leila the seal */
 const luWrap=n=>n>1?`<g transform="translate(236 868) scale(.5) rotate(-6)"><path d="M-150 -40Q-60 -70 10 -34L150 -50Q160 10 130 46Q0 62 -140 50Z" fill="#e3c796" ${LU_INK}/>${luSeal(0,0,60)}</g>`:'';
-async function luOpen(gone,drink){let n=1;const glass=drink?luGlass(668,828,'#5a2a14',1):'';
+async function luOpen(gone,drink){let n=1;const glass=drink?luGlass(694,828,'#5a2a14',1):'';
  await byHand({W:900,H:1200,box:[120,470,660,450],bg:'#eadfc6',back:()=>luInner()+glass+(n===3?`<g transform="translate(450 815)">${luMeal(3)}</g>`:n===2?luWrap(2):''),say:'Sipho and Leila have saved me a seat.',sub:'I take the wrapping off my lunch.',
   things:()=>n<3?[{k:'wrap',x:300,y:750,w:300,h:125,name:n===1?'The outer wrapping':'The inner wrapping',art:`<g transform="translate(450 815)">${luMeal(n)}</g>`}]:[{k:'seal',x:155,y:826,w:160,h:84,name:'The seal',still:1,art:luWrap(2),tap:ui=>{A.tick();ui.done('ok')}}],
   places:()=>({side:[130,790,160,120,'Beside my plate']}),
@@ -116,9 +116,9 @@ async function luOpen(gone,drink){let n=1;const glass=drink?luGlass(668,828,'#5a
  luRoom();put('lu_off',luWrap(2));put('lu_meal',luMeal(3));if(drink)put('lu_drink',glass);
  await okay('“It shows everyone, and me, that the food is kosher, and that nobody has opened it on the way.” Leila: “That makes sense. Enjoy it!”','This is marit ayin, how something looks.','Pick up my fork')}
 /* with no meal in front of me, my glass stands in the middle of my place. It is put down full; I drink it after its bracha */
-const luGlassX=()=>F().lunchHow==='drink'?520:668;
+const luGlassX=()=>F().lunchHow==='drink'?520:694;
 /* what is in front of me, each thing to tap: the potatoes, the chicken, the vegetables and the glass */
-function luTable(left,meal,drink){const x=luGlassX(),T=[['spud',360,786,64,62,'The potatoes'],['chick',414,790,84,70,'The chicken'],['veg',498,786,64,64,'The vegetables'],['cola',x-40,740,80,100,'My glass']];
+function luTable(left,meal,drink){const x=luGlassX(),T=[['veg',388,690,140,92,'The green beans'],['spud',360,760,82,82,'The potatoes'],['chick',443,780,104,62,'The chicken'],['cola',x-40,740,80,100,'My glass']];
  if(meal)put('lu_meal',luMeal(3,left));if(drink)put('lu_drink',luGlass(x,828,'#5a2a14',left.includes('cola')?1:.1));put('lu_tp',T.filter(t=>left.includes(t[0])).map(t=>TP(...t)).join(''));luNear()}
 
 async function atLunch(gone){S.t=Math.max(S.t,780);const eat=F().lunchHow!=='drink';let q;

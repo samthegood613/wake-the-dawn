@@ -340,11 +340,11 @@ function shabbatD(only){const my=only&&only.done?run:++run,gone=()=>my!==run;(as
   while(FT.food.length){q=await pickOne(c,s,[]);if(gone())return;if(q==='bread'||q==='salt'){if(q==='bread')H.bite();c=s='';continue}A.tone(1250,.12,.04);A.tone(1600,.1,.03,.12);H.bite();FT.food=FT.food.filter(z=>z!==q);c=s='';table()}
   h.brought=[];h.tab=['cloth'];await okay(o.guest?'There are two of us, so there’s no zimun.':'I ate alone, so there’s no zimun.','A zimun is for three men who ate bread together. Peninei Halacha, Berakhot 5:1','Bentsh');if(gone())return;
   cap('');await shRetzei(retzei,gone);if(gone())return;await shAfter(at9,gone,next);if(gone())return;h.made=0}
- else{MTAB.lunch8=['ml_shab',...MTAB.many.slice(1)];
-  await next(()=>{S.t=770;const[w,h]=META.ml_shab;easel(w,h,450,pic('ml_shab',0,0,w,h));Z=[455,560,800];shulFit()});if(gone())return;
+ else{MTAB.lunch8=['ez_lunch',...MTAB.many.slice(1)];
+  await next(()=>{S.t=770;const[w,h]=META.ez_lunch;easel(w,h,450,pic('ez_lunch',0,0,w,h));Z=[455,560,800];shulFit()});if(gone())return;
   await okay('We sit down at Ezra’s table.','I heard Kiddush in shul, and ate there.','Go on');if(gone())return;
   await cutWhich('Ezra: “Two challot again. Last night I cut the lower one.”','He holds both, and cuts one. By day it’s the upper one.');if(gone())return;
-  const r=await meal({at:'lunch8',bread:'challot',food:['chick','salad'],day:['shab'],men:3,lead:'Ezra',motzi:'Ezra',mayim:'Ezra',teach:1,k:'shab',talk:[['The second of Shabbat’s three meals.','Peninei Halacha, Shabbat 7:2','Go on']]});if(gone()||(r&&r.left))return}
+  const r=await meal({at:'lunch8',over:pic('ez_bare',350,472,212,112),bread:'challot',food:['chick','salad'],day:['shab'],men:3,lead:'Ezra',motzi:'Ezra',mayim:'Ezra',teach:1,k:'shab',talk:[['The second of Shabbat’s three meals.','Peninei Halacha, Shabbat 7:2','Go on']]});if(gone()||(r&&r.left))return}
 
 /* ---- the afternoon: I lie down on my bed, or go out of the front door on foot. 5:3, 21:5, 22:7 and, for a neighbour's dog, 20:5 ---- */
  const SIGN2=W?[255,852,'Noa']:[775,560,'Ezra'],PT=W?[130,640,320,230]:[650,540,250,200],

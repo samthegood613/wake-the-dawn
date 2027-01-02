@@ -90,9 +90,8 @@ def run(b,who,W,H,power=0):
         seek('urn');sh('urn_sink');T.tap('tap');pg.wait_for_timeout(600);T.tap('tap');ok('A little more' in cap(),'half an urn: '+cap());T.tap('tap');pg.wait_for_timeout(2300);sh('urn_full');T.tap('tap');T.tap('urn');till('stays on');has('circle[fill="#ff3b2f"]','no red light');sh('urn_on')
         go('bath');has('rect[fill="#10163c"]','the bathroom is lit already');sh('bath_dark');seek('lamp');hasnt('rect[fill="#10163c"]','still dark');sh('bath_lit')
         seek('roll');ok('tear paper along its holes' in cap(),'torn: '+cap());has('[data-sheets="1"]','no sheet')
-        if W==320:
-            for _ in range(3):seek('roll')
-            has('[data-sheets="4"]','four sheets');sh('sheets')
+        for _ in range(3):seek('roll')
+        has('[data-sheets="4"]','four sheets');sh('sheets')
         seek('shower');ok('hot shower' in cap(),'shower: '+cap());sh('steam')
         go('bed');seek('bedlamp');ok('dark when I sleep' in cap(),'my lamp');seek('clothes');sh('cupboard');drag('g_p','me');drag('g_t','me');sh('dressed');pg.click('[data-hb]');pg.wait_for_selector('#panel .pln')
         seek('phone');T.tap('msg');pg.wait_for_timeout(1000);sh('message');T.tap('off');sh('phone_off');drag('phone','drawer');pg.wait_for_selector('#panel .pln');go('living');hasnt('#tvon','the television came back on');door();sh('ready')
