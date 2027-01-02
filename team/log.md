@@ -2262,3 +2262,13 @@ Small changes outside my own files: none in `by-hand.js`, `meal.js` or `head.htm
 - The question about the strap goes away while I say the bracha on the tefillin.
 **Checked:** sixteen plays, in every chapter that uses these scenes.
 **Not asked for by Sam:** all of it. **Questions:** none.
+
+## 2 January, 10:20 SA time · Editor · Painted places behind my books, and the last wrong sizes
+**Done:**
+- **When I hold a siddur, a machzor or a book of kinot,** the place where I am is behind it: our painted shul, or our living room for Rachel at home. Before, it was plain brown, grey or black. Tisha B’Av, Yom Kippur, Rosh Chodesh and Chol Hamoed.
+- **Yom Kippur morning:** I wash in front of our painted bathroom.
+- **The last meal before Tisha B’Av:** the food on its plates is a third bigger.
+- **An omelette and a salad:** the bowl is bigger than the glass, and the egg, the lettuce and the vinegar are the right size beside them. Daniel, Pretzel and his bowl follow the ruler.
+- In the kitchen the washing cup was twice too big, and the milk spoon was too big. Two rows of men in shul are a little taller.
+**Still drawn in code:** the room before Yom Kippur, the floor where I kneel, the break in shul, and the fallen stones on Tisha B’Av. They are in Painter’s queue.
+**Not asked for by Sam:** all of it follows from “We consistently have this sizing issue” and the picture rules. **Questions:** none.

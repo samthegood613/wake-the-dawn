@@ -22,23 +22,23 @@ MFOOD.omel=['ke_plate',200,'The omelette','shehakol'];
 function checkSupper(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who==='w',K='check',oops=()=>{A.no();helped(K);wrongCap()};let q,c,s;
  const next=async fn=>{$('#fade').style.opacity=1;await wait(rewinding()?0:600);if(gone())return;$('#panel').innerHTML='';cap('');fn();$('#fade').style.opacity=0;await wait(rewinding()?0:250)},
   /* our counter, with the painted tap and window behind it */
-  back=x=>box7(800,920,`<rect x="-900" y="-900" width="2600" height="1400" fill="#d9c3a0"/><image href="${viewNow()}" x="189" y="-242" width="770" height="513" preserveAspectRatio="none"/><image href="${IMG.kit}" x="-100" y="-480" width="1620" height="1080"/><g transform="translate(-100 -480) scale(1.35)">${fridgeArt()}</g>`+wood7(300)+`<path d="M-2000 300H2800" ${INK7}/>`+x,[0,30,800,890]),
+  back=x=>box7(800,920,`<rect x="-900" y="-900" width="2600" height="1400" fill="#d9c3a0"/><image href="${viewNow()}" x="189" y="-242" width="770" height="513" preserveAspectRatio="none"/><image href="${IMG.kit}" x="-100" y="-480" width="1620" height="1080"/><g transform="translate(-100 -480) scale(1.35)">${fridgeArt()}</g>`+wood7(300)+`<path d="M-2000 300H2800" ${INK7}/><g data-near="1">${x}</g>`,[0,30,800,890]),
   tapT=()=>thing7('tap','The tap',650,56,146,150,dot7(723,178)),
-  bin=`<ellipse cx="682" cy="604" rx="86" ry="12" fill="#3a2010" opacity=".3"/><path d="M606 430H758L744 604H620Z" fill="#7d8a80" ${INK7}/><path d="M648 462V580M682 462V580M716 462V580" stroke="#5b665e" stroke-width="5"/><path d="M596 430Q682 396 768 430Q682 462 596 430Z" fill="#3c453f" ${INK7}/>${tag7(682,532,'Peelings',24)}`,
+  bin=`<g transform="translate(682 604) scale(1.24) translate(-682 -604)"><ellipse cx="682" cy="604" rx="86" ry="12" fill="#3a2010" opacity=".3"/><path d="M606 430H758L744 604H620Z" fill="#7d8a80" ${INK7}/><path d="M648 462V580M682 462V580M716 462V580" stroke="#5b665e" stroke-width="5"/><path d="M596 430Q682 396 768 430Q682 462 596 430Z" fill="#3c453f" ${INK7}/>${tag7(682,532,'Peelings',22)}</g>`,
   book=`<ellipse cx="670" cy="862" rx="92" ry="10" fill="#3a2010" opacity=".3"/><g transform="translate(670 782) rotate(-4)"><path d="M-82 -72H74V72H-82Z" fill="#3f6b4c" ${INK7}/><path d="M74 -72L86 -62V80L74 72ZM-82 72L-70 82H86L74 72Z" fill="#f3ead2" ${INK7s}/><path d="M-70 -60H62V60H-70Z" fill="none" stroke="#d9b35a" stroke-width="3"/><text y="-6" x="-4" text-anchor="middle" font-size="27" font-weight="700" fill="#f3e3b3">Kashrut</text><path d="M-40 14H32" stroke="#d9b35a" stroke-width="3"/></g>`;
 
  /* ================= 1. the eggs, one at a time, in a glass ================= */
  const EGGS=[0,1,0];/* 1: this one has a spot of blood */
  let n=0,held=0,inG=0,dirty=0,bowl=0,read=0,sp=0,out=0,threw=0;/* sp: the spoon is in my hand. out: the spot is on the spoon */
- const glass=()=>prop7(inG?(EGGS[n]&&!out?'ke_red':'ke_ok'):'ke_gl',400,600,210)+(dirty?'<ellipse cx="420" cy="566" rx="10" ry="6" fill="#b3201f"/><path d="M330 560Q400 584 470 560" fill="none" stroke="#fdf6dc" stroke-width="8" opacity=".7"/>':''),
+ const glass=()=>prop7(inG?(EGGS[n]&&!out?'ke_red':'ke_ok'):'ke_gl',412,604,176)+(dirty?'<ellipse cx="424" cy="576" rx="10" ry="6" fill="#b3201f"/><path d="M356 570Q412 590 468 570" fill="none" stroke="#fdf6dc" stroke-width="8" opacity=".7"/>':''),
   /* my spoon: on the counter, or held over the glass. Once the spot is out it is on the spoon */
   spoonP=pic('tspoon',-31,-37,62,222),
   spoonS=()=>out?'<ellipse cx="2" cy="6" rx="10" ry="8" fill="#b3201f" stroke="#7d1010" stroke-width="2.500"/>':'',
-  eggs=()=>back(tapT()+thing7('bowl','The bowl',16,392,252,216,prop7('k_bowl',142,600,238)+(bowl?`<path d="M72 536Q142 508 212 536Q204 578 142 582Q80 578 72 536Z" fill="#f9e7b4" opacity=".92"/>${[[112,550],[172,550],[142,538]].slice(0,bowl).map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="28" ry="15" fill="#f4b43a" stroke="#c67f1e" stroke-width="3"/>`).join('')}`:''))
-   +thing7('glass','The glass',284,232,232,372,glass())+thing7('bin','The bin',594,392,178,216,bin)
+  eggs=()=>back(tapT()+thing7('bowl','The bowl',10,392,296,216,`<g transform="translate(160 604) scale(1.25) translate(-142 -600)">`+prop7('k_bowl',142,600,238)+(bowl?`<path d="M72 536Q142 508 212 536Q204 578 142 582Q80 578 72 536Z" fill="#f9e7b4" opacity=".92"/>${[[112,550],[172,550],[142,538]].slice(0,bowl).map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="28" ry="15" fill="#f4b43a" stroke="#c67f1e" stroke-width="3"/>`).join('')}`:'')+'</g>')
+   +thing7('glass','The glass',318,232,188,372,glass())+thing7('bin','The bin',574,372,216,236,bin)
    +(n+inG+held<3?thing7('egg','The eggs',40,700,330,170,`${prop7(3-n-inG-held>2?'ke_tray':'ke_tray'+(3-n-inG-held),205,866,318)}`):prop7('ke_tray0',205,866,318))
-   +(held?EGG8(400,300):'')
-   +(sp?`<g pointer-events="none" transform="translate(452 496) rotate(-142)">${spoonP}</g>`:thing7('spoon','The spoon',392,640,160,230,`<ellipse cx="472" cy="862" rx="20" ry="6" fill="#3a2010" opacity=".2"/><g transform="translate(472 690)">${spoonP}${spoonS()}</g>`))
+   +(held?`<g pointer-events="none">${EGG8(412,372,88)}</g>`:'')
+   +(sp?`<g pointer-events="none" transform="translate(456 512) rotate(-142)">${spoonP}</g>`:thing7('spoon','The spoon',392,640,160,230,`<ellipse cx="472" cy="862" rx="20" ry="6" fill="#3a2010" opacity=".2"/><g transform="translate(472 690)">${spoonP}${spoonS()}</g>`))
    +thing7('book','My book on kashrut',580,700,200,180,book)),
   learn=async()=>{A.page();await pages7('#5f8a4a',[{b:'Peninei Halacha, Kashrut 24:2 and 24:3',h:'Eggs',t:'<p>I break each egg into a glass, to see it before it joins the others.</p><p>An egg from the shop was never fertilised. If there’s a spot of blood, I lift it out with a spoon, and the egg is kosher.</p><p>Many people throw the whole egg away. That’s a custom too.</p><p>A brown spot isn’t blood.</p>'},
     {b:'Peninei Halacha, Kashrut 23:8',h:'Leaves',t:'<p>Insects aren’t kosher, and they hide in a lettuce.</p><p><b>1.</b> I take the leaves apart.</p><p><b>2.</b> I soak them for four minutes, in water with vinegar.</p><p><b>3.</b> I rinse them under the tap. That’s enough.</p><p>Some people are stricter, and then look at each leaf against the light. I can do that too.</p>'}],'Start cooking')};
@@ -62,12 +62,12 @@ function checkSupper(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who
 
  /* ================= 2. the leaves: apart, soaked, rinsed ================= */
  let L=0,look=0,bugs=0;/* L: 0 whole, 1 apart, 2 vinegar in, 3 soaking, 4 rinsed. look: I looked at each leaf as well */
- const head=prop7('kl_head',160,606,190),
+ const head=prop7('kl_head',160,610,236),
   apart=`<ellipse cx="160" cy="602" rx="130" ry="14" fill="#3a2010" opacity=".28"/>`+[['kl_a',104,548,-64],['kl_b',214,546,-26],['kl_d',150,574,-50],['kl_c',232,574,-20],['kl_d',92,580,-70]].map(l=>LEAF8(...l,116)).join(''),
   tub=prop7('kl_bas',420,864,344),
   leaves=()=>back((L<4?tapT():thing7('win','The window',540,44,256,150,dot7(668,152)+tag7(668,106,'The window',28)))+(L<3?thing7('head',L?'The leaves':'The lettuce',20,370,280,246,L?apart:head):L===4?apart+'<g fill="#dff2fa" stroke="#5aa9de" stroke-width="2"><ellipse cx="104" cy="500" rx="5" ry="7"/><ellipse cx="178" cy="520" rx="5" ry="7"/><ellipse cx="232" cy="506" rx="5" ry="7"/></g>':'')
    +thing7('tub','The basin of water',240,636,360,236,tub+(L===3?`<clipPath id="tb8"><path d="M282 690Q300 660 420 658Q540 660 558 690Q552 752 420 760Q288 752 282 690Z"/></clipPath><g clip-path="url(#tb8)">${[['kl_a',350,706,-40],['kl_b',488,704,-36],['kl_d',420,722,-44],['kl_c',392,690,-30]].map(l=>LEAF8(...l,120)).join('')}<path d="M260 640H580V780H260Z" fill="#8fd0d8" opacity=".3"/></g>`:'')+(L>1&&L<4?'<path d="M320 706q20 -10 40 0t40 0M440 714q20 -10 40 0" fill="none" stroke="#fff" stroke-width="5" opacity=".8" stroke-linecap="round"/>':''))
-   +(L<4?thing7('vin','The vinegar',630,440,136,180,`${prop7('kl_vin',698,614,104)}${tag7(698,578,'Vinegar',20)}`):'')
+   +(L<4?thing7('vin','The vinegar',618,424,160,196,`${prop7('kl_vin',698,614,146)}${tag7(698,562,'Vinegar',22)}`):'')
    +thing7('dish','The salad bowl',330,420,230,170,L>4?prop7('ml_salad',445,580,216):`<ellipse cx="445" cy="574" rx="92" ry="12" fill="#3a2010" opacity=".28"/><path d="M344 480Q356 574 404 578H486Q534 574 546 480Z" fill="#efe3cd" ${INK7}/><ellipse cx="445" cy="482" rx="101" ry="26" fill="#d9c7a6" ${INK7}/>`));
  await next(leaves);if(gone())return;
  await tap7(K,'A lettuce.','What do I do first?',['head'],{tub:'First I take the leaves apart, so that the water reaches every fold.',tap:'First I take the leaves apart, so that the water reaches every fold.',vin:'First I take the leaves apart, so that the water reaches every fold.',dish:'Not yet. First I take the leaves apart.'});if(gone())return;A.cloth();L=1;leaves();
@@ -106,10 +106,10 @@ function checkSupper(){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who
 
  /* ================= 5. Pretzel's supper, before mine or after it ================= */
  let fed=0;S.t+=6;
- const feed=()=>{const d=META.pretzel,H=190,w=H*d[0]/d[1],x=fed>0?726:690;box7(1200,800,'<rect x="-1500" y="-1500" width="4200" height="1510" fill="#f3eadb"/><rect x="-1500" y="790" width="4200" height="1500" fill="#dcb98c"/>'+roomPic('kit','')
-   +(fed<0||fed>1?'':thing7('plate','My supper',300,404,200,112,`<g transform="translate(352 496) scale(1 .5)">${prop7('ke_plate',0,0,112)}</g>`+prop7('ml_salad',448,490,92)+dot7(400,436)))
-   +stand7(S.who+'_stand',556,752,370)+`<ellipse cx="${x}" cy="758" rx="74" ry="10" fill="#2a1408" opacity=".28"/>`+pic('pretzel',x-w/2,764-H,w,H)
-   +thing7('food','Pretzel’s bowl',768,672,140,116,`<g transform="translate(20 0)">`+`${prop7(fed>0?'ke_dog1':'ke_dog0',818,782,120)}${fed>0?'':dot7(818,722)}</g>`),[290,330,630,460],1)};
+ const feed=()=>{const d=META.pretzel,H=165,w=H*d[0]/d[1],x=fed>0?726:690;box7(1200,800,'<rect x="-1500" y="-1500" width="4200" height="1510" fill="#f3eadb"/><rect x="-1500" y="790" width="4200" height="1500" fill="#dcb98c"/>'+roomPic('kit','')
+   +(fed<0||fed>1?'':thing7('plate','My supper',326,404,150,112,`<g transform="translate(372 494) scale(1 .5)">${prop7('ke_plate',0,0,92)}</g>`+thingAt('kit','ml_salad',440,490)+dot7(404,436)))
+   +whoAt('kit',S.who+'_stand',556,752)+`<ellipse cx="${x}" cy="758" rx="74" ry="10" fill="#2a1408" opacity=".28"/>`+pic('pretzel',x-w/2,764-H,w,H)
+   +thing7('food','Pretzel’s bowl',768,672,140,116,`<g transform="translate(20 0)">`+`${thingAt('kit',fed>0?'ke_dog1':'ke_dog0',818,776)}${fed>0?'':dot7(818,712)}</g>`),[310,276,600,530],1)};
  const feedHim=(c,s)=>{feed();return tap7(K,c,s,fed<0?['food']:['food','plate'],{plate:'I’ve eaten mine. This is for Pretzel.'})};
  await next(feed);if(gone())return;await okay('Supper is ready.','Pretzel, my neighbour’s old dog, is staying with me tonight.','Go on');if(gone())return;
  q=await feedHim('Who eats first, Pretzel or me?','“There is no prohibition” on eating before a dog that can find food outside. “Even so, it is a pious practice” to feed him first. Peninei Halacha, Kashrut 15:4');if(gone())return;

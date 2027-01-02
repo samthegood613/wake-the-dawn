@@ -94,7 +94,7 @@ function roshChodesh(a){const my=++run,gone=()=>my!==run;(async()=>{const o={bre
   /* my phone buzzes in my pocket */
   buzz=(x,floor=760)=>`<g stroke="#ffc75e" stroke-width="5" fill="none" stroke-linecap="round"><path d="M${x-52} ${floor-236}q-14 24 0 48M${x-68} ${floor-246}q-20 34 0 68M${x+52} ${floor-236}q14 24 0 48M${x+68} ${floor-246}q20 34 0 68"><animate attributeName="opacity" values="1;.2;1" dur=".7s" repeatCount="indefinite"/></path></g>${TP('phone',x-70,floor-290,140,160,'My phone, in my pocket')}`,
   /* the siddur at the Amidah. at: where I am. right: the line I go to, or 'close'. why: what each other line says */
-  siddur=(c,sub,at,right,why,print,Y=rc_at(RC_K1))=>byHand({W:700,H:710,bg:'#7a5236',box:[14,16,676,674],say:c,sub,back:()=>rc_bookS('The Amidah',at,Y[at],710)+RC_K1.filter(k=>k!==right&&!why[k]).map(k=>rc_rowS(k,RC_AM[k],Y[k],k===at)).join('')+RC_DOTS,
+  siddur=(c,sub,at,right,why,print,Y=rc_at(RC_K1))=>byHand({W:700,H:710,bg:'#7a5236',box:[14,16,676,674],say:c,sub,back:()=>bookRoom(o.home,700,-430)+rc_bookS('The Amidah',at,Y[at],710)+RC_K1.filter(k=>k!==right&&!why[k]).map(k=>rc_rowS(k,RC_AM[k],Y[k],k===at)).join('')+RC_DOTS,
    things:()=>[...RC_K1.filter(k=>k===right||why[k]).map(k=>({k,x:100,y:Y[k],w:474,h:98,dot:0,name:RC_AM[k][1],art:rc_rowS(k,RC_AM[k],Y[k],k===at,1)})),rc_cover,rc_small].map(g=>({...g,tap:ui=>{if(g.k==='small'){A.page();return ui.say(print,'The small print in my siddur')}if(g.k!==right){helped('rc');return ui.say(why[g.k]||'I haven’t finished with it yet.','',1)}A.page();A.good(3);ui.done(g.k)}}))}),
   PRINT={night:'At Ma’ariv I don’t go back for it, because the new month wasn’t declared at night. If I notice before saying Hashem’s name at the end of Retzei, I say it there.',
    day:'Straight after Retzei, I say it there. Once I’ve begun Modim, I go back to Retzei. Once I’ve stepped back, I say the whole Amidah again.',
@@ -119,7 +119,7 @@ function roshChodesh(a){const my=++run,gone=()=>my!==run;(async()=>{const o={bre
  await okay('Tuesday, the 1st of Shevat.','The day begins the evening before, so for me it starts on Monday night.','Go to Monday evening');if(gone())return;
 
  /* ======== 2. The moon I can't see yet, and Ma’ariv: Ya’aleh veYavo left out is not gone back for, unless caught before Hashem's name at the end of Retzei (1:10) ======== */
- const sky=()=>scene1(1200,900,600,430,960,800,`<path d="M-3000 -3000h9000v9000h-9000z" fill="#4a3322"/><clipPath id="rcw"><path d="M140 40H1060V820H140z"/></clipPath><g clip-path="url(#rcw)"><image href="${IMG.view_n}" x="-20" y="20" width="1240" height="826" preserveAspectRatio="xMidYMid slice"/></g><g stroke="#8a6440" stroke-width="28" fill="none"><path d="M140 40H1060V820H140z"/><path d="M600 40V820M140 300H1060M140 560H1060" stroke-width="16"/></g>`);
+ const sky=()=>scene1(1200,900,600,430,960,800,`<path d="M-3000 -3000h9000v9000h-9000z" fill="#4d5877"/><clipPath id="rcw"><path d="M140 40H1060V820H140z"/></clipPath><g clip-path="url(#rcw)"><image href="${IMG.view_n}" x="-20" y="20" width="1240" height="826" preserveAspectRatio="xMidYMid slice"/></g><g stroke="#8a6440" stroke-width="28" fill="none"><path d="M140 40H1060V820H140z"/><path d="M600 40V820M140 300H1060M140 560H1060" stroke-width="16"/></g>`);
  await next(1170,()=>left('_n',WIN()));if(gone())return;
  await tapOn('Monday evening. Rosh Chodesh is beginning. Is there a moon?');if(gone())return;
  A.cloth();sky();
@@ -155,7 +155,7 @@ function roshChodesh(a){const my=++run,gone=()=>my!==run;(async()=>{const o={bre
  else A.page();
  const Y2=rc_at(RC_K2),page2=at=>rc_bookS('The Amidah',at,Y2[at],612)+RC_K2.map(k=>rc_rowS(k,RC_AM[k],Y2[k],k===at)).join('')+RC_DOTS;
  await byHand({W:700,H:730,bg:'#7a5236',box:[14,16,676,704],say:o.home?'Nobody will remind me at home, so I mark the place first. Where do the words go?':'Where in the Amidah do the words go?',
-  back:()=>page2(''),
+  back:()=>bookRoom(o.home,700,-430)+page2(''),
   things:()=>[{k:'slip',x:140,y:616,w:420,h:96,name:'Ya’aleh veYavo',dot:0,art:rc_slipS(350,662)}],
   places:()=>Object.fromEntries(['shema','retz','modim'].map(k=>[k,[100,Y2[k],474,98,RC_AM[k][1]]])),
   drop:(k,p,ui)=>{if(p==='retz'){A.good(4);ui.done('retz');return true}helped('rc');ui.say(p==='shema'?'We ask for many things here, but these words go with the Temple. In Retzei we ask for its service to come back, and with it the offerings of Rosh Chodesh.':'Modim is for thanks. These words belong just before it, where we ask for the Temple service to come back.','',1);return false}});if(gone())return;
@@ -166,7 +166,7 @@ function roshChodesh(a){const my=++run,gone=()=>my!==run;(async()=>{const o={bre
  await okay('Another Rosh Chodesh, months later. I’m davening quickly.','','Begin the Amidah');if(gone())return;
  {const ST=['av','shema','retz','retz','modim'];let i=0,over=0;
   q=await byHand({W:700,H:730,bg:'#7a5236',box:[14,16,676,704],say:'The ribbon shows where I am. I put the words in when I get to their place.',
-   back:()=>page2(ST[i]),
+   back:()=>bookRoom(o.home,700,-430)+page2(ST[i]),
    things:()=>[{k:'slip',x:140,y:616,w:420,h:96,name:'Ya’aleh veYavo',dot:0,art:rc_slipS(350,662),tap:ui=>{if(over)return;if(i<2){A.tick();return ui.say('Not yet. I’m still at '+RC_AM[ST[i]][1]+'.')}over=1;ui.done('quick')}}],
    start:ui=>{const go=()=>{if(over)return;i++;A.page();ui.draw();if(i===3)ui.say('“…who brings His presence back to Zion.” That’s the end of Retzei.');if(i===4){over=1;return later(900,()=>ui.done('late'))}later(2600,go)};later(2600,go)}})}if(gone())return;
  if(q==='quick'){A.good(3);await okay('Retzei, and I say Ya’aleh veYavo right here before I go on to Modim.','','A month later');if(gone())return}
@@ -182,7 +182,7 @@ function roshChodesh(a){const my=++run,gone=()=>my!==run;(async()=>{const o={bre
  {const A1={bra:['בָּרוּךְ אַתָּה ה׳','The bracha','before Hallel'],113:['הַלְלוּיָהּ','Psalm 113','Praise, you servants of Hashem'],114:['בְּצֵאת יִשְׂרָאֵל','Psalm 114','When Israel came out of Egypt'],'115a':['לֹא לָנוּ','Psalm 115, 1 to 11','not said on Rosh Chodesh'],'115b':['ה׳ זְכָרָנוּ','Psalm 115, from 12','Hashem has remembered us']},
    B1={'116a':['אָהַבְתִּי','Psalm 116, 1 to 11','not said on Rosh Chodesh'],'116b':['מָה אָשִׁיב','Psalm 116, from 12','How can I repay Hashem?'],117:['הַלְלוּ אֶת ה׳','Psalm 117','Praise Hashem, all you nations'],118:['הוֹדוּ לַה׳','Psalm 118','Give thanks to Hashem']};
   /* I say each paragraph by tapping it, in order. What is left out on Rosh Chodesh is grey */
-  const hal=(P,keys,order,c,s='',n=0)=>byHand({W:700,H:850,bg:'#7a5236',box:[14,16,676,810],say:c,sub:s,back:()=>rc_bookS('Hallel'),
+  const hal=(P,keys,order,c,s='',n=0)=>byHand({W:700,H:850,bg:'#7a5236',box:[14,16,676,810],say:c,sub:s,back:()=>bookRoom(o.home,700,-370)+rc_bookS('Hallel'),
    things:()=>keys.map((k,i)=>{const y=108+i*134,out=/5a|6a/.test(k),at=order.indexOf(k),done=at>-1&&at<n;return{k:'h'+k,x:98,y,w:476,h:122,dot:0,name:P[k][1],art:`<g opacity="${out?.5:1}">${done?`<path d="M98 ${y}h476v126h-476z" fill="#ffe2a0"/>`:''}${rc_en(out?108:142,y+84,P[k][1],26)}${rc_en(out?108:142,y+112,P[k][2],22,'#6b5a48',400)}${rc_he(562,y+48,P[k][0],40)}<path d="M104 ${y+128}H562" stroke="#e0d2b0" stroke-width="2"/></g>${out||done?'':`<circle cx="118" cy="${y+76}" r="8" fill="#c98a1c" stroke="#ffe2a0" stroke-width="5"/>`}`,
      tap:ui=>{if(done||ui.busy)return;if(k===order[n]){n++;A.tone([262,294,330,392][n%4],.6,.07,0,'triangle');ui.say('');if(n===order.length){ui.busy=1;later(650,()=>ui.done(k))}return ui.draw()}helped('rc');ui.say(out?'On Rosh Chodesh we leave out two paragraphs. It shows that today’s Hallel is a custom, and not an obligation.':order[n]==='bra'?'The Ashkenazi custom is to say the bracha first, even when saying Hallel alone.':'Hallel is said in order, from beginning to end.','',1)}}})});
   const K=['bra','113','114','115a','115b'];
@@ -191,7 +191,7 @@ function roshChodesh(a){const my=++run,gone=()=>my!==run;(async()=>{const o={bre
   await hal(B1,['116a','116b','117','118'],['116b','117','118'],'I turn the page.');if(gone())return;A.page()}
  /* the four verses of Psalm 118: Ashkenazim answer each with the first (1:13) */
  {const L=[['הוֹדוּ לַה׳ כִּי טוֹב','Give thanks to Hashem, for He is good'],['יֹאמַר נָא יִשְׂרָאֵל','Let Israel say it'],['יֹאמְרוּ נָא בֵית אַהֲרֹן','Let the house of Aharon say it'],['יֹאמְרוּ נָא יִרְאֵי ה׳','Let those who fear Hashem say it']];let n=0;
-  await byHand({W:700,H:850,bg:'#7a5236',box:[14,16,676,810],say:o.home?'I read each verse, and after it I say “Hodu”.':'The leader sings a verse, and we all answer “Hodu”.',back:()=>rc_bookS('Psalm 118')+L.map(([h,e],i)=>{const y=108+i*114;return`<g opacity="${i>n?.45:1}">${i===n?`<path d="M98 ${y}h476v108h-476z" fill="#ffe2a0"/>`:''}${rc_he(562,y+48,h,38)}${rc_en(108,y+90,e,22,'#6b5a48',400)}</g>`}).join(''),
+  await byHand({W:700,H:850,bg:'#7a5236',box:[14,16,676,810],say:o.home?'I read each verse, and after it I say “Hodu”.':'The leader sings a verse, and we all answer “Hodu”.',back:()=>bookRoom(o.home,700,-370)+rc_bookS('Psalm 118')+L.map(([h,e],i)=>{const y=108+i*114;return`<g opacity="${i>n?.45:1}">${i===n?`<path d="M98 ${y}h476v108h-476z" fill="#ffe2a0"/>`:''}${rc_he(562,y+48,h,38)}${rc_en(108,y+90,e,22,'#6b5a48',400)}</g>`}).join(''),
    things:()=>[{k:'hodu',x:56,y:580,w:516,h:200,dot:0,name:'Hodu laShem ki tov, ki le’olam chasdo',art:`<path d="M60 584h508v190h-508z" fill="#dfe9fb" ${RCL}/>${rc_he(548,640,'הוֹדוּ לַה׳ כִּי טוֹב',42)}${rc_he(548,692,'כִּי לְעוֹלָם חַסְדּוֹ',42)}${rc_en(314,746,'His kindness is for ever',25,'#3a3f58',600,'middle')}`,
     tap:ui=>{if(ui.busy)return;[262,330,392].forEach((f,i)=>A.tone(f*[1,1.12,1.25,1][n],.5,.07,i*.16,'triangle'));if(n===3){ui.busy=1;return later(700,()=>ui.done())}n++;ui.draw()}}]})}if(gone())return;
  if(!o.home){/* the Torah is read, with four people called up, from the daily offering to the offerings of Rosh Chodesh, Bamidbar 28:1-15 (1:14). Hebrew runs from right to left */
@@ -240,7 +240,7 @@ function roshChodesh(a){const my=++run,gone=()=>my!==run;(async()=>{const o={bre
   MTAB.rc=[tab,[[600,822],[468,706],[732,706],[436,836],[768,832]],[600,650,760],.82];
   const r=await meal(o.bread?{at:'rc',bread:'loaf',food,day:['rc'],teach:1,k:'rc'}:{at:'rc',food,teach:1,k:'rc'});if(gone()||r.left)return;
   /* left out in bentshing, it isn't gone back for (1:11) */
-  if(o.bread){await byHand({W:700,H:850,bg:'#7a5236',box:[14,16,676,810],say:'Another month I finish bentshing, and see that I left Ya’aleh veYavo out.',sub:'I can turn back, or close the book.',back:()=>rc_bookS('Birkat Hamazon','z',566)+rc_rowS('z',['','The end','I have just finished'],566,1),
+  if(o.bread){await byHand({W:700,H:850,bg:'#7a5236',box:[14,16,676,810],say:'Another month I finish bentshing, and see that I left Ya’aleh veYavo out.',sub:'I can turn back, or close the book.',back:()=>bookRoom(1,700,-370)+rc_bookS('Birkat Hamazon','z',566)+rc_rowS('z',['','The end','I have just finished'],566,1),
     things:()=>[{k:'top',x:100,y:128,w:474,h:86,dot:0,name:'The beginning',art:rc_rowS('top',['בָּרוּךְ אַתָּה ה׳','The beginning','who feeds the world'],128,0,1),tap:ui=>{helped('rc');ui.say('On Rosh Chodesh I don’t have to eat bread, so I don’t repeat bentshing for it. Shabbat and Yom Tov are different.','',1)}},
      {k:'mid',x:100,y:344,w:474,h:86,dot:0,name:'The third bracha',art:rc_rowS('mid',['רַחֵם','The third bracha','where it goes'],344,0,1),tap:ui=>{helped('rc');ui.say('I’ve finished bentshing. On Rosh Chodesh I don’t go back for it, because I don’t have to eat bread.','',1)}},
      {...rc_cover,name:'The cover, to close the book',tap:ui=>{A.page();A.good(3);ui.done()}}]});if(gone())return}}

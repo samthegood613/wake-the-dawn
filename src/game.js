@@ -87,7 +87,7 @@ function build(){const k=room(),[x,w]=ROOMS[k],v=VIEW[k];shown=k;
 function objects(){const f=F(),k=room();let s='';
  if(k==='bed')s=(S.pose==='up'&&!f.made?(b=>im('unm',b[0],b[1],b[2]-b[0],b[3]-b[1])+im('unm_n',b[0],b[1],b[2]-b[0],b[3]-b[1],'nite'))(META.unm_box):'')+(S.cup?(f.washed?'':im('o_natla',107,436,50,44))+im('o_basin',86,462,88,62):'')+(M()&&!f.kippah?im('o_kippah',238,491,29,19,'','filter:drop-shadow(0 0 5px #fff0c0)'):'')+(f.ph?'':im('phone',269,444,28,20,'','filter:drop-shadow(0 0 5px #b9d0ff)'));
  if(k==='bath')s=im('o_natla',800+308,415,48,42);
- if(k==='kit')s=homeKit()+im('o_natla',2533+431,435,43,38)+(f.kel?im('k_bowl',2533+(treat('coffee')?640:676),434,60,43):'')+(have('rusk')?im('rjar',2533+960,433,30,41):'')+aside()+unpacked()+brew()+sidesHome()+(jud().cup===2?im('jcup',2533+628,428,28,48):'')+fridgeHome();
+ if(k==='kit')s=homeKit()+im('o_natla',2533+437,447,30,26)+(f.kel?im('k_bowl',2533+(treat('coffee')?640:676),434,60,43):'')+(have('rusk')?im('rjar',2533+960,433,30,41):'')+aside()+unpacked()+brew()+sidesHome()+(jud().cup===2?im('jcup',2533+628,428,28,48):'')+fridgeHome();
  if(k==='living')s=(f.siddur?reading?'':im('o_siddur',1333+150,484,50,48):im('o_siddur',1333+374,390,45,42))+(f.bag?'':im('o_bag',1333+852,452,64,48))+`<div class="wcal" style="left:${px(2010)};top:${px(254)};width:${px(82)};height:${px(98)}"><span>${wallPage()}</span></div>`+pinWall()+homePd();/* the calendar hangs on the wall, behind whoever walks past */
  if(objects.s!==s||$('#fd')){objects.s=s;$('#objs').innerHTML=s}}
 let frames=[],reading=false,act=null,quick=false;
@@ -480,10 +480,10 @@ let shulFit=null;
 /* the painted shul with everyone in it: women on the left of the mechitza, men on the right. Each side has two banks of pews with a corridor between, and the inner one stands against the mechitza.
    Each row has the top of its pew, its floor, and where people stand: by the wall, and by the mechitza. A person's own pew hides them from the back down, so each row is cut off at the top of its pew.
    The painting is seen from the men's side, and turned round for the women's */
-const ROWS=[[1090,1181,[],[584]],[1112,1215,[784,846,914],[]],[1142,1257,[826,968],[552]],[1177,1305,[862,950],[610]],[1215,1372,[912],[]],[1254,1470,[958],[566]]],
+const ROWS=[[1090,1181,[],[584]],[1112,1222,[784,846,914],[]],[1142,1257,[826,968],[552]],[1177,1321,[862,950],[610]],[1215,1372,[912],[]],[1254,1470,[958],[566]]],
  /* Rosh Hashanah and Yom Kippur: every seat is taken, right up to the front */
  FULL=[[1031,1093,[662,694,726,758,790],[528,560]],[1040,1107,[674,709,744,779,814],[530,566]],[1048,1121,[690,728,766,804,842],[532,572]],[1059,1138,[706,747,788,829,870],[534,578]],[1071,1155,[726,770,814,858,902],[536,584]],[1090,1181,[748,796,844,892,940],[538,592]],
-  [1112,1215,[772,826,880,934,988],[540,600]],[1142,1257,[806,868,930,992],[542,612]],[1177,1305,[838,910,982],[546,628]],[1215,1372,[872,952,1032],[552,652]],[1254,1470,[958,1072],[564,682]]];
+  [1112,1222,[772,826,880,934,988],[540,600]],[1142,1257,[806,868,930,992],[542,612]],[1177,1321,[838,910,982],[546,628]],[1215,1372,[872,952,1032],[552,652]],[1254,1470,[958,1072],[564,682]]];
 const MECH='M432 890H462L464 934L512 958L513 1012L506 1060L498 1160L488 1290L474 1420L470 1486V1532H414L418 1486L420 1250L430 1238L432 930Z';
 function shulInner(w,out='',lv,up){if(lv&&!up)return shulFull(w,out,lv);const C=up&&LVC[lv];let n=0;const seat={m:0,w:0};setTimeout(dressAll,0);const ROWS1=C?C.rows?ROWS:FULL:S.full||S.yr==='rosh'||S.yr==='kip'?FULL:ROWS,last=ROWS1.length-1,fl1=x=>w==='m'?x:1024-x,pt=`<image href="${IMG.shul3}" width="1024" height="1536"${w==='m'?'':' transform="translate(1024 0) scale(-1 1)"'}/>`,/* the floor carries on below */fl0=`<g${w==='m'?'':' transform="translate(1024 0) scale(-1 1)"'}>${shulFloor('shul3')}<g transform="matrix(1 0 0 -1 0 3404)">${shulFloor('shul3')}</g></g>`;
  /* q: whose side. Mine is the near side of the mechitza, and the other side's inner pews are partly behind it */

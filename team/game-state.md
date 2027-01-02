@@ -263,3 +263,4 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 - `box7(...,lim)`: 1 keeps the edges of the painting off the screen where it can. 2 also never lets the painting be narrower than a phone. What doesn't fit then goes behind the buttons, so give it a shallow box.
 - `MTAB` (`meal.js`): `ezn` is Ezra's supper, `friends` is Noa's table at night.
 - `box7`, `byHand` and `tf_fit` keep their scale when a panel leaves less than 30% of a phone's height, and put the top of the box under the words. `shulFit.see=1` makes `sayIt` fit the scene again once the bracha is on screen; `shulFit.fit` is the fit to use where `still8` holds the scene still.
+- `bookRoom(home,W0,y)` in `yom-kippur.js` draws the room behind a book that I hold: our shul on a weekday, or our living room. `kp_full` is the full shul on Yom Kippur, and `over5` in `tisha-bav.js` is the shul on Tisha B’Av.
