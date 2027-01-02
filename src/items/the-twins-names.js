@@ -166,7 +166,7 @@ async function twinsNamed(gone,next,us){const W=S.who==='w',K='twins',mum=W?'Dan
  S.t=1140;await next(()=>nest('',{night:1,done:bl}));if(gone())return;
  let c8=`${W?'Daniel is':'I’m'} home from shul.`,s8='We bless them before Kiddush. Who is first?';
  while(!bl.girl||!bl.boy){nest('',{night:1,done:bl});q=await pickOne(c8,s8,[]);if(gone())return;if(q!=='girl'&&q!=='boy'){A.no();helped(K);wrongCap();c8='No books now. I bless the twins.';s8='';continue}
-  const g=q==='girl',T=g?GIRL8:BOY8,near=h=>room(BLESS8(T,h),[130,120,540,700]),her=g?'her':'him';A.cloth();room(BLESS8(T,W,1)+thing7('head',g?'Her head':'His head',260,390,280,260,dot7(400,425)),[130,120,540,700]);await tap7(K,`I put my hands on ${g?'her':'his'} head.`,'',['head'],{});if(gone())return;A.cloth();near(W);cap('');await wait(rewinding()?0:900);if(gone())return;await sayIt(g?'bg8':'bb8');if(gone())return;A.good(2);
+  const g=q==='girl',T=g?GIRL8:BOY8,near=h=>room(BLESS8(T,h),[130,120,540,700]),her=g?'her':'him';A.cloth();room(BLESS8(T,W,1)+thing7('head',g?'Her head':'His head',260,330,280,300,dot7(400,366)),[130,120,540,700]);await tap7(K,`I put my hands on ${g?'her':'his'} head.`,'',['head'],{});if(gone())return;A.cloth();near(W);cap('');await wait(rewinding()?0:900);if(gone())return;await sayIt(g?'bg8':'bb8');if(gone())return;A.good(2);
   /* and then the other one of us */
   near(!W);await okay(`${W?'Daniel':'Rachel'} blesses ${her} too, with the same words.`,'','Amen');if(gone())return;bl[q]=1;c8=`Now our ${g?'son':'daughter'}.`;s8=''}
  nest('',{night:1,done:bl});await okay('We’ve blessed them both.','','Go to the table');if(gone())return;

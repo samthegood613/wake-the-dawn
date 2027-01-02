@@ -2208,7 +2208,9 @@ Small changes outside my own files: none in `by-hand.js`, `meal.js` or `head.htm
 - **Tisha B'Av:** in the morning my things lie on a painted top, and not on a drawn table in front of our table.
 - **Yom Tov:** on the second night it stays evening through the meal, with my candles on the table.
 - **The count** of things against words is done for every chapter (`team/play-not-read.md`).
-
-**Not asked for:** the grain and the floors are Editor's, towards “they don't match”.
 - **Windows:** eight windows drawn in code had one upright and one bar, which can be read as a cross. They have two bars now.
 - **For Painter:** section 27, Yom Kippur and the evening of the torches.
+- **The twins:** I give the nurse the biscuits, Pieter his plate, and pass the cup at Kiddush by tapping the person. I put my hands on each head before I bless, and as Rachel I take our son from Daniel. Kiddush on our first Shabbat works in the same way.
+- **The night of Shavuot:** the shiur on Ruth is in the painted hall, at night, with people in it. It was a drawn room.
+
+**Not asked for:** everything here is Editor's, towards “do, don't show” and pictures that match.
