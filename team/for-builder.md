@@ -4,7 +4,7 @@ Sam, 2 January: "let's get ready to hand all back over to builder as his usage r
 
 ## Start here
 1. Read `CLAUDE.md`, `team/voice.md`, `team/how-we-work.md`, `team/play-not-read.md`, and the last ten entries of `team/log.md`. Everything is merged into `next`. No branch of Editor's is waiting.
-2. Read `team/waiting.md`: what waits for Sam. He answers on a private page that only Editor can open, so **ask him to give you the answers in your chat**, and write them in `team/decisions.md` in his words.
+2. Sam has answered everything that waited for him: the last entry in `team/decisions.md`. Put any new question in `team/waiting.md`, and ask him in your chat. His private page opens only for Editor.
 3. Never stop for a question. Only a halachic ruling that nothing settles, merging into `main`, Netlify, and the new Rabbi going into the game wait for Sam.
 
 ## The one job above the others
@@ -13,20 +13,28 @@ Sam's audit: do, don't show; show, don't tell. Where it stands:
 - `okOn()` in `game.js` is `okay()` without a button: I tap the thing. Still a button: "Leave my tefillin at home" (Chol Hamoed).
 - He plays again only when the building, the words, the pictures and the chapter list are all done. Don't ask him to play before that.
 
+## Sam's answers, to build (2 January, evening)
+1. **The chapter list in twelve rows.** He said yes. 1 Monday morning. 2 Tuesday morning. 3 Davening: Shacharit, Maariv and Shema in bed, short on time, being called up and the Kohanim, asking for rain. 4 Brachot on food. 5 Keeping kosher: my kitchen, new dishes, eggs and lettuce, supper at Kim's, and shopping. 6 A day at work. 7 Noa's new home. 8 Careful words. 9 Learning with the Rabbi. 10 Giving: payday, the food fund, the food bank and the Torah school. 11 A life together: from the suit to the twins, and the eruv. 12 A friend who converts, now under Sivan. The Jewish year stays month by month. `tests/play_doors.py` and `play_units.py` change too.
+2. **Take buchu out** of the smells on a walk (`src/items/`, search for buchu). Narcissus and mint stay.
+3. **Use** the friends at Kiddush (`originals/kiddush-with-friends.png`) and Daniel's helmet (`originals/`, search for helmet). Neither is in the game yet.
+4. **The Beth Din:** the three heads don't all turn together.
+5. **Saving on a tenth:** check in `payday.js` that someone who gives a tenth can save for a few months and buy.
+6. **The Rabbi:** yes to his body. Write it in `team/rabbi/brief.md`, and go to stage 3 from `stage-2-body-c.png`: the side, the back, then his outfits. On Shabbat he wears a metal watch. He goes into the game when Sam has seen them all.
+7. **Paint again,** each from the picture we have, changing only what he says: Daniel in tefillin; the women's head coverings at Selichot; the hall for sheva brachot; the third meal; married women on Tisha B'Av; the twins' candles, to match the others. His words are in `team/decisions.md`. The old pictures of Selichot, the hall, the third meal and Tisha B'Av stay in the game until the new ones come.
+
 ## Then, in order
 1. **Pictures with Artist** (below), cut out and put in the game.
-2. **The chapter list**, when Sam has answered `c-list`: fifteen everyday rows become twelve. `tests/play_doors.py` and `play_units.py` change too.
-3. **Sizes:** `python3 tests/check_sizes.py play_x m,390,780`. Still off: Sukkot (5), one man in shul (`km0l`, 0.84), the siddur by the window on Monday (0.75).
-4. **Cut out and with no place yet:** the line at the end of `tools/prep_painter_jan2c.py`. Take a name out of it to use it, then run that script, `tools/prep_orchard.py` and `tools/prep_paper.py`, in that order. After `tools/prep_painter_jan2.py`, always run `tools/prep_floors.py`.
-5. `team/review/review-31-dec.md`, and "Before Sam plays again" in `ROADMAP.md`.
-6. Real phones, old ones too, and the share picture.
+2. **Sizes:** `python3 tests/check_sizes.py play_x m,390,780`. Still off: Sukkot (5), one man in shul (`km0l`, 0.84), the siddur by the window on Monday (0.75).
+3. **Cut out and with no place yet:** the line at the end of `tools/prep_painter_jan2c.py`. Take a name out of it to use it, then run that script, `tools/prep_orchard.py` and `tools/prep_paper.py`, in that order. After `tools/prep_painter_jan2.py`, always run `tools/prep_floors.py`.
+4. `team/review/review-31-dec.md`, and "Before Sam plays again" in `ROADMAP.md`.
+5. Real phones, old ones too, and the share picture.
 
 ## Artist
 - `python3 tools/paint_gemini.py out.png gemini-3-pro-image "<what to paint>" reference.png ...`. It reads the key from the variable `GEMINI_API_KEY`. If your environment doesn't have it, ask Sam to add it in the environment's settings, never in the chat. Never print it or write it to a file.
 - Work from `team/chatgpt-queue.md`. Sections 26 and 27 list what is still drawn in code. Always give one or two of our own pictures as references, so that the style holds.
 - It is Sam's money. Keep a count of the pictures in the log. Paint what shows most, not everything.
 - Check each: crosses, windows with one upright and one bar, extra fingers, stray writing, tefillin straps, clothes of another religion.
-- Pictures of people that you have checked may go in the game, and are shown to Sam afterwards. **Never the Rabbi.** His new design waits for Sam's yes to `team/rabbi/stage-2-body-c.png`, and then goes to stage 3 in `team/rabbi/brief.md`.
+- Pictures of people that you have checked may go in the game, and are shown to Sam afterwards. **Never the Rabbi.** His new design goes stage by stage in `team/rabbi/brief.md`: Sam said yes to stage 2, and sees the rest before any of it is used.
 
 ## The children's link
 Sam has said yes to publishing it from `next` after each tested batch. `bash build.sh`, then `python3 tools/test_copy.py index.html <folder of the gh-pages branch>`, then push `gh-pages`. It is not Netlify. Netlify stays as it is until Sam asks for it by name.
