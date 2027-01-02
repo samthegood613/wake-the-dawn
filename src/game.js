@@ -391,7 +391,7 @@ const edges=sv=>{const m=edges.m||(edges.m=new Map(Object.keys(EDGE).map(k=>[IMG
  $('#shul').style.background=a||b?`linear-gradient(${a||b} 0 50%,${b||a} 50%)`:'';grainOn(sv)};
 function easel(W,H0,cx,inner){Z=null;mode='shul';busy=false;tx=null;document.body.className='pan sh';$('#shul').style.display='block';$('#stage').style.visibility='hidden';
  $('#shul').innerHTML=`<svg viewBox="0 0 ${W} ${H0}">${inner}</svg>`;const sv=$('#shul svg');edges(sv);
- shulFit=()=>{sides();if(Z)return closer(W,H0,sv);const room=vh-(bigScreen()?210:vw>vh||$('#panel').innerHTML?165:88),s=H0>W&&vw>vh?room/H0:Math.max(room/H0,vw/W),x=W*s<vw?(vw-W*s)/2:Math.min(0,Math.max(vw-W*s,vw/2-cx*s));sv.style.cssText=`width:${W*s}px;height:${H0*s}px;left:${x}px;top:${Math.min(0,room-H0*s)}px`};shulFit();$('#clk').textContent=clock();sunPill()}
+ shulFit=()=>{sides();if(Z)return closer(W,H0,sv);const room=vh-(bigScreen()?210:vw>vh||$('#panel').innerHTML?165:88),s=H0>W&&vw>vh?room/H0:Math.max(room/H0,vw/W),x=W*s<vw?(vw-W*s)/2:Math.min(0,Math.max(vw-W*s,vw/2-cx*s));sv.style.cssText=`width:${W*s}px;height:${H0*s}px;left:${x}px;top:${Math.min(0,room-H0*s)}px${sv.dataset.flo?';overflow:visible;clip-path:inset(0 0 -900px 0)':''}`};shulFit();$('#clk').textContent=clock();sunPill()}
 function scene(k,cx,inner,c,sub,skip){view(k,cx,inner);cap(c,S.day===1?sub:'');
  return new Promise(f=>{$$('#shul .tp').forEach(e=>{e.onclick=()=>f(e.dataset.g);e.onkeydown=q=>q.key==='Enter'&&f(e.dataset.g)});$('#panel').innerHTML=`<button class="btn alt" data-g2>${skip}</button>`;on('[data-g2]',()=>f('skip'))})}
 /* out of the front door, into the car, along the road, through the doors of the shul */

@@ -2214,3 +2214,17 @@ Small changes outside my own files: none in `by-hand.js`, `meal.js` or `head.htm
 - **The night of Shavuot:** the shiur on Ruth is in the painted hall, at night, with people in it. It was a drawn room.
 
 **Not asked for:** everything here is Editor's, towards “do, don't show” and pictures that match.
+
+## 2 January, 04:05 SA time · Editor · The smallest phones, and the ground that runs on
+**Done:** 43 chapters were played on a phone of 320 by 568, and I looked at the pictures. What the tests and I found is put right:
+- In every conversation the phone has more room for the words. With my Rabbi's questions about the spoon, the second answer used to be cut off.
+- New dishes: the button to pack the box is in sight.
+- The Next card used to cover my face when there were words above it. It stands lower then. “Welcome back” goes by itself after five seconds.
+- The wedding presents by the water stand in one row, and no longer on top of the towels.
+- In a long page of a book the buttons stay in sight.
+- At Ezra's Shabbat table the painting was folded over below its edge, and the guests hung there upside down. There are boards now.
+
+**The ground runs on, everywhere else:** the rooms I walk through at home, my street by day and at dusk, the road to the sea, the gate of the shul, Ezra's door, Noa's door, the sukkah garden, the garden of the chuppah, the wedding hall and the aisle for Yizkor. The grass and the paving are patches of Painter's own pictures in the colour of the painting above them (`tools/prep_floors.py`).
+
+**For Painter:** Pieter and the nurse, at the end of the queue. Pieter is the last person who is drawn in code.
+**Not asked for by Sam:** all of it.

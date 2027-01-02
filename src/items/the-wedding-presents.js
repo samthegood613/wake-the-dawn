@@ -84,7 +84,7 @@ function presents9(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who=
  S.t=990;
  for(let b=0;b<4;b++){const P4=BOX[b],XY=vh<640?[[104,2150],[302,2150],[500,2150],[698,2150]]:[[200,2120],[600,2120],[200,2410],[600,2410]];let out='';if(!b)await next(()=>{easel(800,2300,400,pool());Z=[400,1850,1200];shulFit();still8()});if(gone())return;
   const v=await byHand({W:800,H:2300,box:vh<640?[0,1325,800,890]:[0,1325,800,1120],back:()=>pool()+towels(),
-   things:()=>P4.map((k,i)=>{if(Object.values(down).some(l=>l.includes(k)))return 0;const[x,y]=XY[i],[n,n2]=KEL9[k];return{k,x:x-(vh<640?98:190),y:y-250,w:vh<640?196:380,h:292,name:n+(n2?' '+n2:''),art:at(k,x,y-26,rz9(k,y-26))+text(x,y+(n2?2:10)*F,n,vh<640?27:27*F)+(n2?text(x,y+30*F,n2,vh<640?21:23):''),dot:0}}),
+   things:()=>P4.map((k,i)=>{if(Object.values(down).some(l=>l.includes(k)))return 0;const[x,y]=XY[i],[n,n2]=KEL9[k];return{k,x:x-(vh<640?98:190),y:y-250,w:vh<640?196:380,h:292,name:n+(n2?' '+n2:''),art:at(k,x,y-26,rz9(k,y-26))+text(x,y+(n2?2:10)*F,n,vh<640?27:27*F)+(n2?text(x,y+30*F+(vh<640&&i%2?24:0),n2,vh<640?21:23):''),dot:0}}),
    places:()=>({w:[...TOW.w,'With a bracha'],n:[...TOW.n,'Without a bracha'],d:[...TOW.d,'Stays dry']}),
    drop:(k,p,ui)=>{const[,,ok,why,src]=KEL9[k],left=()=>P4.some(z=>!Object.values(down).some(l=>l.includes(z)));
     if(!ok.includes(p)){helped(K);ui.say(k==='jam'?'Food was sold in it, and we only bought the food. So there’s no bracha.':why+(ok==='w'?p==='n'?' So it has a bracha.':' So it goes in, with a bracha.':ok==='d'?' So it stays dry.':''),`Peninei Halacha, Kashrut ${k==='jam'?'31:9':src}`,1);return false}

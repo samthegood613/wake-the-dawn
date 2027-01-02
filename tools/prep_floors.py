@@ -3,11 +3,14 @@ Here the boards and the tiles run on from the same vanishing point. src/items/wo
   python3 tools/prep_floors.py"""
 import json,numpy as np
 from PIL import Image
-def floor(n,eye,strip,deep,W=900):
+def floor(n,eye,strip,deep,W=900,mid=None):
     """eye: the horizon, as a part of the picture's height (RULER in sizes.js). strip: how much of the bottom is floor and nothing else. deep: how far on, in picture heights"""
     i=Image.open(f'art/{n}.webp').convert('RGB');w,h=i.size;a=np.array(i).astype(float);H=round(W*h/w*deep);y=np.arange(H)[:,None];x=np.arange(W)[None,:]
     r=h-1-strip*h*((y+.5)/H)**.8            # the further down, the further back up into the strip: one slow mirror
-    f=(r-eye*h)/(h+y*w/W-eye*h);X=np.clip(w/2+(x*w/W-w/2)*f,0,w-1.01);R=np.broadcast_to(np.clip(r,0,h-1.01),X.shape)
+    f=(r-eye*h)/(h+y*w/W-eye*h);X=np.clip(w/2+(x*w/W-w/2)*f,0,w-1.01);
+    if mid:                                   # only the middle of it, folded: what stands at the sides isn't ground
+        l,m=mid[0]*w,(mid[1]-mid[0])*w;X=l+np.abs((X-l+m)%(2*m)-m)
+    R=np.broadcast_to(np.clip(r,0,h-1.01),X.shape)
     x0=X.astype(int);y0=R.astype(int);dx=(X-x0)[...,None];dy=(R-y0)[...,None]
     o=(a[y0,x0]*(1-dx)+a[y0,x0+1]*dx)*(1-dy)+(a[y0+1,x0]*(1-dx)+a[y0+1,x0+1]*dx)*dy
     return Image.fromarray(o.astype('uint8'))
@@ -28,8 +31,10 @@ for n,e,s,d in(('living',.484,.045,.9),('living_n',.484,.045,.9),('kit',.484,.03
 # my street, by day and at dusk, the road to the sea, and the way out of shul
 for n,e,s,d in(('street',.5,.05,.7),('street_dusk',.5,.05,.7),('cst_road',.5,.05,.5),('yz_side',.35,.05,.4)):
     f=floor(n,e,s,d);f.save(f'art/fl_{n}.webp',quality=50,method=6);M['fl_'+n]=list(f.size)
+for n in('pond','park'):
+    f=floor(n,.5,.06,.8,mid=(.36,.72));f.save(f'art/fl_{n}.webp',quality=50,method=6);M['fl_'+n]=list(f.size)
 # grass, paving and boards from Painter's other pictures
 LAWN=(.2,.74,.85,.97);PAVE=(.25,.68,.8,.92)
-for n,f in(('sukday',patch('sukday','yd',LAWN,.4)),('chup',patch('chup','yd',LAWN,.4)),('out',patch('out','rc_porch',PAVE,.7,(.42,.58),bl=14)),('ezdoor',patch('ezdoor','rc_porch',PAVE,.4,(.1,.9),bl=20)),('noadoor',patch('noadoor','rc_porch',PAVE,.3,(.2,.8),bl=30)),('hall',patch('hall','cs_shop',(0,.75,.7,1),.4,(.35,.65),bl=30))):
+for n,f in(('sukday',patch('sukday','yd',LAWN,.4)),('chup',patch('chup','yd',LAWN,.4)),('out',patch('out','rc_porch',PAVE,.7,(.42,.58),bl=14)),('ezdoor',patch('ezdoor','rc_porch',PAVE,.4,(.1,.9),bl=20)),('noadoor',patch('noadoor','rc_porch',PAVE,.3,(.2,.8),bl=30)),('ml_shab',patch('ml_shab','fl_living',(0,.05,1,1),.35,(0,.14),bl=12)),('ml_many',patch('ml_many','fl_living',(0,.05,1,1),.35,(0,.14),bl=12)),('hall',patch('hall','cs_shop',(0,.75,.7,1),.4,(.35,.65),bl=30))):
     f.save(f'art/fl_{n}.webp',quality=50,method=6);M['fl_'+n]=list(f.size)
 json.dump(M,open('art/meta.json','w'))
