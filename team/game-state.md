@@ -248,4 +248,7 @@ The stars at the end of Shabbat and the pot at the mikveh are painted. Coins or 
 ## Wood and floors (2 January)
 - `src/items/wood-grain.js`, called by `edges()` in `game.js` whenever a scene is put up. Every wide surface drawn in one plain brown gets the grain of Painter's wood and keeps its own colour. `data-ng="1"` on a shape leaves it plain: earth, sand, a wall. `tools/prep_grain.py` makes the grain.
 - Under our living room, kitchen, bedroom, bathroom and the big dining room the floor runs on towards me: `art/fl_<room>.webp`, from `tools/prep_floors.py`. Run it again when a room is repainted. A new room of ours is added there and to `FLOORS`.
+- Every other painted place has a ground of its own too: the rooms I walk through (`build()` in `game.js`), the street by day and at dusk, the road to the sea, the gate of the shul, Ezra's and Noa's doors, the gardens, the pond, Ezra's table. `FLOORS` in `wood-grain.js` is the list. A scene with a ground has `data-flo` and may be drawn below its frame. A painting under 600 wide is a picture of the place and gets none. A painting that used to be folded downwards gives way to the ground.
+- The shul's floor runs on below the last pew in every service (`shulFloor`).
+- On a phone 600 high or less, conversations hide the phone's status bar and have more room, and the presents stand in one row. Under words, the Next card stands lower. “Welcome back” goes after five seconds, so a test that compares the caption waits for that.
 - `tests/count_play.py` counts what I tap in a room (`.hs`) as a thing since 2 January.

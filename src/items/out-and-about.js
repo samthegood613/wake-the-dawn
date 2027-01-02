@@ -18,7 +18,7 @@ function closer(W,H,sv){const c=$('#cap').getBoundingClientRect(),p=$('#panel').
 const lookAt=(...z)=>{Z=z.length?z:null;shulFit&&shulFit()};
 /* Ezra's front door, from the street. open: his door stands open, and the light of his passage shows */
 const ezOpen=()=>'<g stroke="#3a2417" stroke-width="2"><path d="M497 476H653V798H497z" fill="#e9c68c"/><path d="M540 560H653V798H497V760z" fill="#f3dcae" stroke="none"/><path d="M497 798L556 742H653V798z" fill="#b57c48"/><path d="M590 742V588a34 34 0 0 1 63 -10V742z" fill="#fbeccb" stroke="none"/><path d="M497 476L536 500V764L497 798z" fill="#2c7f78"/><path d="M503 498L529 513V622L503 627zM503 664L529 655V748L503 768z" fill="none" stroke="#1b5a55"/></g>',
- ezGround='<rect x="-900" y="1349" width="2700" height="900" fill="#a99e8e"/>',
+ /* only beside it: below it the paving is fl_ezdoor */ezGround='<path d="M-900 1349H0V2249H-900ZM900 1349H1800V2249H900Z" fill="#a99e8e"/>',
  ezDoor=(inner='',open)=>view('ezdoor',450,ezGround+(open?ezOpen():'')+inner);
 
 /* a question for the Rabbi, with a photo, sent there and then */

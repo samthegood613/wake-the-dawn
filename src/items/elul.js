@@ -14,12 +14,11 @@ THUMB.ten=()=>`<svg viewBox="0 0 400 330" preserveAspectRatio="xMidYMid slice"><
 THUMB.elul=()=>`<img src="${IMG.shul3}" alt="" style="object-position:50% 58%;filter:brightness(.55) sepia(.3)"><svg viewBox="-60 -70 120 120"><circle r="52" fill="#fdf7e8cc"/><image href="${IMG.o_shofar}" x="-46" y="-25" width="92" height="50"/></svg>`;
 
 /* ---- the drawings ---- */
-const EL_GROUND={noadoor:['#cbbba4','#c1b099','#d3c5af','#c7b79f','#ddd0bb'],out:['#c9b28c','#bfa680','#d1bc98','#c4ad86','#ddcba8'],ezdoor:['#b3a795','#aa9e8c','#bbaf9d','#afa391','#8f8577'],street:['#a39d97','#9a948f','#aca6a0','#a09a93','#c2bbb2']},
+const
  el_he=(x,y,t,sz=40,c='#2a1c22')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${sz}" fill="${c}" direction="rtl" font-family="Frank Ruhl Libre,serif" pointer-events="none">${t}</text>`,
 
- /* a painting whose ground is drawn on downwards from its last few lines, and on past its sides */
- el_land=(n,w,h)=>{const C=EL_GROUND[n],rows=[];let y=h+12;for(let r=0;y<h+1000;r++){const H=30+r*9,L=H*2.3,o=r%2?L*.5:0;for(let k=Math.floor((-w-o)/L);k*L+o<2*w;k++)rows.push(`<path d="M${(k*L+o).toFixed(1)} ${y}h${L.toFixed(1)}v${H}h${(-L).toFixed(1)}z" fill="${C[((k*7+r*5)%4+4)%4]}"/>`);y+=H}
-  return tw_wide(pic(n,0,0,w,h),w)+`<g stroke="#3a241788" stroke-width="2" stroke-linejoin="round"><path d="M${-w} ${h-2}h${3*w}v14h${-3*w}z" fill="${C[4]}"/>${rows.join('')}</g>`},
+ /* a painting that is wider than itself: it is mirrored at its sides, and wood-grain.js lays its ground below */
+ el_land=(n,w,h)=>tw_wide(pic(n,0,0,w,h),w),
  /* a note of money: plain, with only its number. x, y: its top corner */
  el_note=(n,x,y,w=150)=>`<g transform="translate(${x} ${y}) scale(${w/150})"><rect width="150" height="84" rx="9" fill="${{10:'#a9c79a',20:'#d9b08a',50:'#d99aa0',100:'#9ab6d9'}[n]}" ${TW_INK}/><circle cx="34" cy="42" r="19" fill="#ffffff66"/>${tw_words(94,56,'R'+n,40)}</g>`,
  /* my notebook, open on the table. rows: [name, what I did, how it stands] */

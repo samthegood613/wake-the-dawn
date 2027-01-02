@@ -2224,7 +2224,7 @@ Small changes outside my own files: none in `by-hand.js`, `meal.js` or `head.htm
 - In a long page of a book the buttons stay in sight.
 - At Ezra's Shabbat table the painting was folded over below its edge, and the guests hung there upside down. There are boards now.
 
-**The ground runs on, everywhere else:** the rooms I walk through at home, my street by day and at dusk, the road to the sea, the gate of the shul, Ezra's door, Noa's door, the sukkah garden, the garden of the chuppah, the wedding hall and the aisle for Yizkor. The grass and the paving are patches of Painter's own pictures in the colour of the painting above them (`tools/prep_floors.py`).
+**The ground runs on, everywhere else:** the rooms I walk through at home, my street by day and at dusk, the road to the sea, the gate of the shul, Ezra's door, Noa's door, the sukkah garden, the garden of the chuppah, the wedding hall and the aisle for Yizkor, the pond, and the shul below the last pew. The grass and the paving are patches of Painter's own pictures in the colour of the painting above them (`tools/prep_floors.py`).
 
 **For Painter:** Pieter and the nurse, at the end of the queue. Pieter is the last person who is drawn in code.
 **Not asked for by Sam:** all of it.
