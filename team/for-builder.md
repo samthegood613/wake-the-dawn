@@ -18,7 +18,7 @@ Sam's audit: do, don't show; show, don't tell. Where it stands:
 2. Done: buchu is out of the smells.
 3. **Use** the friends at Kiddush (`originals/kiddush-with-friends.png`). It isn't in the game yet. Daniel's helmet is: look at him riding to shul once (`play_out.py`), and with a coloured shirt.
 4. Done: the dayanim's heads.
-5. **Saving on a tenth:** check in `payday.js` that someone who gives a tenth can save for a few months and buy.
+5. Done: saving on a tenth works (the log, 2 January).
 6. **The Rabbi:** yes to his body. Write it in `team/rabbi/brief.md`, and go to stage 3 from `stage-2-body-c.png`: the side, the back, then his outfits. On Shabbat he wears a metal watch. He goes into the game when Sam has seen them all.
 7. **Paint again,** each from the picture we have, changing only what he says: Daniel in tefillin; the women's head coverings at Selichot; the hall for sheva brachot; the third meal; married women on Tisha B'Av; the twins' candles, to match the others. His words are in `team/decisions.md`. The old pictures of Selichot, the hall, the third meal and Tisha B'Av stay in the game until the new ones come.
 
