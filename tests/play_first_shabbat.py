@@ -45,8 +45,8 @@ def run(b,who,W,H):
     till('Who says it');sh('who');tap('bride');tap('wine');tap('cup','kid')
     if m:
         for i,w in enumerate(('Yom hashishi','hagafen','mekadesh haShabbat')):till(w);sh(f'kid{i}');pg.click('#panel [data-am]');pg.wait_for_timeout(260)
-        go('passes the cup')
-    else:ok('mekadesh haShabbat' in T.say('Kiddush','kiddush'),'Kiddush');go('I drink')
+        till('holds the cup out');sh('cup_to_me');tap('bride')
+    else:ok('mekadesh haShabbat' in T.say('Kiddush','kiddush'),'Kiddush');till('and I drink');sh('cup_on');tap('groom')
     def see(g):
         pg.wait_for_selector(f'#shul .tp[data-g="{g}"]',state='attached')
         for _ in range(9):

@@ -36,7 +36,7 @@ def names(pg,who,W,ok,sh,tap,red,no,go,till,pages,cap,pan,T):
     def says(want,k):
         pg.wait_for_selector('#panel .lines');sh(k,0);ok(pg.evaluate("document.querySelector('#panel').getBoundingClientRect().bottom<innerHeight-76"),k+' is low');return T.say(want)
     # Thursday: fetching them
-    till('We take the twins home');sh('ward_home');tap('nurse');go('number is on their cards');tap('box');go('looked after them')
+    till('We take the twins home');sh('ward_home');tap('nurse');go('number is on their cards');tap('box');till('I give them to Sister');sh('biscuits');tap('nurse');till('looked after them')
     for k in(('girl','boy') if m else ('boy','girl')):tap(k);pg.wait_for_timeout(200)
     sh('in_seats');go('in h');till('The seats go in the back');sh('car_out');tap('girl');till('the strap is tight');tap('boy');sh('car_in');tap('car');till('Home.');sh('street_home');tap('piet');go('Which one is older');go('Knock if you need');tap('pal');go('chicken soup');sh('street_done');pg.click('#panel [data-v=ok]')
     till('The twins are home');sh('home_twins');no('phone','First I look up');no('names','First I look up');tap('book');pages('brit_book')
@@ -63,14 +63,14 @@ def names(pg,who,W,ok,sh,tap,red,no,go,till,pages,cap,pan,T):
     else:says('Shabbat candles','candle_bracha')
     sh('lit');go('to shul to welcome');till('home from shul');sh('friday_night');ok(not pg.query_selector('#shul [data-g=phone]'),'a telephone on Shabbat');no('book','No books now')
     def bless(k,w,h):
-        tap(k);till('I put my hands');sh('hands_'+k);go('on her head' if k=='girl' else 'on his head');t=says('I bless our',f'bless_{k}');ok(all(x in t for x in(w,h,'Yevarechecha Hashem','veyasem lecha shalom','פָּנָיו')),f'{k}: {t}');ok(G not in t and B not in t,'a name is said before its time');till('with the same words');sh('pal_blesses_'+k);go('with the same words')
+        tap(k);till('I put my hands');sh('head_'+k);tap('head');t=says('I bless our',f'bless_{k}');ok(all(x in t for x in(w,h,'Yevarechecha Hashem','veyasem lecha shalom','פָּנָיו')),f'{k}: {t}');ok(G not in t and B not in t,'a name is said before its time');till('with the same words');sh('pal_blesses_'+k);go('with the same words')
     bless(*(('girl','Yesimech Elohim keSarah','אֱלֹהִים') if m else ('boy','Yesimcha Elohim ke’Efrayim','אֱלֹהִים')));till('Now our');sh('now_other');bless(*(('boy','Yesimcha Elohim ke’Efrayim','אֱלֹהִים') if m else ('girl','Yesimech Elohim keSarah','אֱלֹהִים')))
     till('blessed them both');sh('blessed');go('blessed them both')
     till('until the brit');sh('table');go('until the brit');ok('malachei hasharet' in says('Shalom Aleichem','shalom'),'Shalom Aleichem');till('Who says it');sh('who_kiddush');tap('me' if m else 'pal')
     till('I fill the cup');sh('kid_table');no('bread','until after Kiddush');no('cup','cup is empty');tap('wine');till('cup');pg.wait_for_timeout(300);sh('kid_full');tap('cup')
     if m:ok('mekadesh haShabbat' in says('Kiddush','kiddush'),'Kiddush')
     else:till('Yom hashishi');sh('pal_kiddush');amen('kid1','Yom hashishi');amen('kid2','borei peri hagafen');amen('kid3','mekadesh haShabbat')
-    go('I drink' if m else 'passes the cup')
+    till('I drink' if m else 'holds the cup out');sh('cup_round');tap('pal')
     def cry():
         for _ in range(8):
             pg.wait_for_function("()=>document.querySelector('#panel [data-v=ok]')||document.querySelector('#cap').innerText.includes('crying')",timeout=20000)
@@ -118,10 +118,12 @@ def names(pg,who,W,ok,sh,tap,red,no,go,till,pages,cap,pan,T):
     if m:no(HO,'The cup is empty');tap('cup')
     else:go('The brit is done')
     amen('hagafen','hagafen');amen('koret','כּוֹרֵת הַבְּרִית');pg.wait_for_selector('#panel [data-v]');sh('his_name');go('What is his name');amen('boy_named',Bh+' בֶּן דָּנִיֵּאל',B+' ben Daniel')
-    till(B+'. The chazan');sh('cup_to_her');tap('bride' if m else 'cup');pg.wait_for_selector('#panel [data-v]');sh('before_gomel');go('our son')
+    till(B+'. The chazan');sh('cup_to_her');tap('bride' if m else 'cup')
+    if m:till('our son');sh('before_gomel');go('our son')
+    else:till('I take him');sh('before_gomel');tap('groom');go('Hagomel')
     if m:amen('gomel','הַגּוֹמֵל');ok('yigmelech' in says('We all answer her','gomel_answer'),'the answer to her')
     else:ok('hagomel' in says('Hagomel','gomel'),'Hagomel');amen('gomel_answer','yigmelech')
-    till('the table is being laid');sh('guests');tap('food');till('a plate for Pieter');sh('plate');tap('piet');go('Mazal tov!');go('there and back');sh('plate_given')
+    till('the table is being laid');sh('guests');tap('food');till('a plate for Pieter');sh('plate');tap('piet');go('Mazal tov!');till('there and back');sh('plate_given')
     for k,w in(('mum','asleep'),('moh','tomorrow morning')):tap(k);sh('g_'+k,0);go(w)
     sh('guests_end');pg.click('#panel [data-v=ok]');till('What do I tell them');sh('words');pg.click('#panel [data-v=him]');till('Our son is '+B);sh('word_him');pg.click('#panel [data-v=her]');till('Our daughter is '+G);pg.click('#panel [data-v=ty]');till('who was the sandek');sh('word_ty');pg.click('#panel [data-v=ok]')
     pg.wait_for_selector('#shul .tp[data-g=cup]',state='attached');pg.wait_for_timeout(900);sh('meal',0);ok(not pg.evaluate("document.body.innerText.includes('undefined')"),'undefined')

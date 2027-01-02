@@ -31,7 +31,7 @@ function firstShabbat(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.w
   /* our own home, late at night: nothing on the table */
   home=()=>{const Y=738;box7(1200,800,`<rect x="-1500" y="-1500" width="4200" height="1510" fill="#d9ccb8"/><rect x="-1500" y="790" width="4200" height="1500" fill="#b4854f"/>${pic('home2',0,0,1200,800)}<path d="M62 78L270 152V440L62 480Z" fill="#141a45" opacity=".62"/><rect width="1200" height="800" fill="#141a45" opacity=".13"/>`+whoAt('home2','bw_bride',500,Y)+whoAt('home2','bm_groom',650,Y),[318,262,560,490],1);still8()},
   /* everyone in their seats. tap: me and pal, for Kiddush */
-  room=(o={})=>{hall.over=thingAt('sv_room','sh_candles1',PUT.cand[1],PUT.cand[2]);hall.tap=(o.tap||[]).map(k=>(k==='me')===W?'bride':'groom');hall.tags={};shevaHall(hall,1370)};
+  room=(o={})=>{hall.over=thingAt('sv_room','sh_candles1',PUT.cand[1],PUT.cand[2]);hall.tap=(o.tap||[]).map(k=>(k==='me')===W?'bride':'groom');hall.tags={};hall.kcup=o.cup?1443:0;shevaHall(hall,1370)};
  a=await pickUp(K,'I was in the middle of our first Shabbat.',a,1);if(gone())return;
  S.L=S.Ls=1;NO=0;
 
