@@ -23,10 +23,10 @@ const rc_cloudS=(x,y,op,veil,w=380)=>{const n=veil?'rc_cloud2':'rc_cloud1',h=w*M
 const RCL='stroke="#3a2417" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"',
  rc_he=(x,y,t,z=36,c='#2b1c10')=>`<text x="${x}" y="${y}" font-size="${z}" direction="rtl" text-anchor="start" font-family="'Frank Ruhl Libre',serif" font-weight="600" fill="${c}">${t}</text>`,
  rc_en=(x,y,t,z=28,c='#2b1c10',w=600,a='start')=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="${a}" font-family="Lexend,sans-serif" font-weight="${w}" fill="${c}">${t}</text>`,
- rc_vaseS=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cy="-2" rx="34" ry="8" fill="#3a2010" opacity=".28"/>${RC_BUNCH}<path d="M-30 -60h60l-8 60h-44z" fill="#4b6f8c" stroke="#24384a" stroke-width="4"/></g>`,
- RC_BUNCH='<path d="M0 -40v-90M-25 -40l-24 -70M25 -40l26 -72" stroke="#4f7a3a" stroke-width="7" stroke-linecap="round"/><g stroke="#3a2417" stroke-width="2.5"><ellipse cy="-138" rx="22" ry="21" fill="#c9486a"/><ellipse cx="-52" cy="-118" rx="20" ry="19" fill="#e8b23a"/><ellipse cx="53" cy="-120" rx="20" ry="19" fill="#f0f0f0"/></g>';
+ rc_vaseS=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cy="-2" rx="34" ry="8" fill="#3a2010" opacity=".28"/><path d="M-30 -60h60l-8 60h-44z" fill="#4b6f8c" stroke="#24384a" stroke-width="4"/>${rc_bunch()}</g>`,
+ rc_bunch=(y=-158)=>`<g data-near="1">${pic('sprayp',-88,y,176,176*META.sprayp[1]/META.sprayp[0])}</g>`;/* proteas, painted */
 /* my supper table, as the shared meal needs it: the cloth and the flowers are there if I put them there */
-const rc_tableS=has=>`<rect x="-600" y="-600" width="2100" height="2600" fill="#e9d9bd"/><path d="M-600 500H1500V2000H-600z" fill="#8a5c38"/>${has.cloth?'<path d="M180 520h840l60 330H120z" fill="#fbf7ee" stroke="#8a7a66" stroke-width="4"/>':''}${has.flowers?rc_vaseS(600,600):''}`;
+const rc_tableS=has=>`${bookRoom(1,1200,-380)}${wood7(500,'#9a6a40')}${has.cloth?'<path d="M180 520h840l60 330H120z" fill="#fbf7ee" stroke="#8a7a66" stroke-width="4"/>':''}${has.flowers?rc_vaseS(600,600):''}`;
 /* the siddur, open at the end of the Amidah. Each bracha is a line on the page, and the red ribbon is where I am. The cover on the right closes it */
 const RC_AM={av:['אָבוֹת','Avot','the beginning'],shema:['שְׁמַע קוֹלֵנוּ','Shema Koleinu','hear our voice'],retz:['רְצֵה','Retzei','the Temple service'],modim:['מוֹדִים','Modim','thanks'],steps:['','Three steps back','the end']},
  /* where each line stands: the one after Avot has room above it for what's left out */
@@ -44,7 +44,7 @@ const rc_moonIn=(x,y,r,d)=>{const f=d===29||d<2?0:d<=15?(d-1)/14:1-(d-15)/15,lit
  RC_D=['Su','Mo','Tu','We','Th','Fr','Sa'],
  /* a month on my wall */
  rc_cell=(i,h)=>[28+(i%7)*107,176+Math.floor(i/7)*(h+5)],
- rc_calS=(n,t,h)=>`<path d="M-900 -900h2600v3000h-2600z" fill="#e9d9bd"/><path d="M18 30h772v${160+n*(h+5)}h-772z" fill="#3a241740"/><path d="M8 18h784v${170+n*(h+5)}h-784z" fill="#fffaf0" ${RCL}/><path d="M8 18h784v88h-784z" fill="#2f4f86" ${RCL}/>${[...Array(12)].map((_,i)=>`<path d="M${52+i*63} 4v28" stroke="#3a2417" stroke-width="7" stroke-linecap="round"/>`).join('')}${rc_en(400,78,t,38,'#fff6e2',600,'middle')}${RC_D.map((d,i)=>rc_en(28+i*107+51,152,d,30,'#6b5a48',600,'middle')).join('')}`,
+ rc_calS=(n,t,h)=>`${bookRoom(1,800,-760,1.5)}<path d="M18 30h772v${160+n*(h+5)}h-772z" fill="#3a241740"/><path d="M8 18h784v${170+n*(h+5)}h-784z" fill="#fffaf0" ${RCL}/><path d="M8 18h784v88h-784z" fill="#2f4f86" ${RCL}/>${[...Array(12)].map((_,i)=>`<path d="M${52+i*63} 4v28" stroke="#3a2417" stroke-width="7" stroke-linecap="round"/>`).join('')}${rc_en(400,78,t,38,'#fff6e2',600,'middle')}${RC_D.map((d,i)=>rc_en(28+i*107+51,152,d,30,'#6b5a48',600,'middle')).join('')}`,
  rc_ring=(x,y)=>`<path d="M${x-44} ${y+6}q-6 -50 46 -52q54 0 50 48q-4 48 -54 46q-44 -4 -38 -50" fill="none" stroke="#c42f3c" stroke-width="8" stroke-linecap="round" pathLength="1" stroke-dasharray="1"><animate attributeName="stroke-dashoffset" from="1" to="0" dur=".7s"/></path>`,
  rc_pencil=(x,y)=>`<g transform="translate(${x} ${y}) rotate(-8)"><path d="M4 16h196v7h-196z" fill="#3a241733"/><path d="M0 -12h170v24h-170z" fill="#c42f3c" ${RCL}/><path d="M170 -12l36 12l-36 12z" fill="#f0d9ae" ${RCL}/></g><path d="M${x-40} ${y+18}h290v16h-290z" fill="#b98552" ${RCL}/>`;
 /* the jobs of Monday evening */
@@ -58,7 +58,7 @@ const RC_JOB={knit:`<g ${RCL}><path d="M14 30L64 -66M34 36L88 -44" stroke="#c9a6
 const rc_tefS=(x,y,turns,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="4" cy="34" rx="92" ry="12" fill="#3a201044"/>${turns<3?`<path d="M58 18q${86-turns*26} 6 ${74-turns*20} 44t-${60-turns*16} 30q-50 0 -40 30" fill="none" stroke="#141216" stroke-width="13" stroke-linecap="round"/>`:''}<g stroke="#000" stroke-width="4" stroke-linejoin="round"><path d="M-66 4h132v26h-132z" fill="#2a272e"/><path d="M-38 -62h76v66h-76z" fill="#1c1a1e"/></g><path d="M-30 -54h22v50" fill="none" stroke="#56525c" stroke-width="4"/>${[...Array(turns)].map((_,i)=>`<path d="M${-58+i*15} 0v34M${58-i*15} 0v34" stroke="#0c0b0e" stroke-width="12"/><path d="M${-62+i*15} 2v30M${54-i*15} 2v30" stroke="#5a5660" stroke-width="2"/>`).join('')}</g>`;
 /* supper: what isn't painted yet */
 const rc_dishS=s=>`<ellipse cx="100" cy="112" rx="96" ry="34" fill="#fffaf0" stroke="#3a5a86" stroke-width="6"/><g stroke="#3a2417" stroke-width="4">${s}</g>`,
- rc_loafS=(x,y)=>`<g ${RCL}><ellipse cx="${x}" cy="${y-6}" rx="92" ry="16" fill="#b98552"/><path d="M${x-80} ${y-12}q-12 -66 40 -70h80q52 4 40 70z" fill="#d9a058"/><path d="M${x-42} ${y-76}l18 30M${x-4} ${y-80}l18 32M${x+34} ${y-78}l16 30" fill="none" stroke="#8a5a2c"/></g>`;
+ rc_loafS=(x,y)=>prop7('br0',x,y,176);
 
 /* ---- the Hebrew, from Sefaria ---- */
 Object.assign(SAY,{
@@ -227,7 +227,7 @@ function roshChodesh(a){const my=++run,gone=()=>my!==run;(async()=>{const o={bre
    back=()=>`<path d="M-2000 -2000h5000v5000h-5000z" fill="#ecd9b4"/>${pic('fr_open',0,0,848,1264)}${['juice','milk','yog','cheese','salad','pot','apples'].map(k=>{const[w,h,x,y]=META['fr_no_'+k];return pic('fr_no_'+k,x,y,w,h)}).join('')}<path d="M-400 912h1648v1900h-1648z" fill="#b5834c" ${RCL}/><path d="M-400 1000h1648M-400 1110h1648" stroke="#94683a" stroke-width="3"/>${T.cloth?'<path d="M140 930h568l92 290H48z" fill="#fbf7ee" stroke="#8a7a66" stroke-width="4"/><path d="M128 966h592M82 1110h684" stroke="#c9d6e6" stroke-width="5"/>':''}${T.flowers?rc_vaseS(424,962):''}`;
   await next(1000,()=>easel(848,1210,424,back()));if(gone())return;
   q=await byHand({W:848,H:1210,bg:'#ecd9b4',box:[108,300,632,905],say:'Nobody fasts on Rosh Chodesh. I make supper while it’s still day.',sub:'I usually have a salad.',back,
-   things:()=>[T.flowers?null:{k:'flowers',x:530,y:1080,w:210,h:130,still:1,name:'Flowers',art:`<g transform="translate(560 1160) rotate(82)">${RC_BUNCH}</g>`,tap:ui=>{T.flowers=1;A.tick();ui.draw()}},
+   things:()=>[T.flowers?null:{k:'flowers',x:530,y:1080,w:210,h:130,still:1,name:'Flowers',art:`<g transform="translate(635 1200)">${rc_bunch(-118)}</g>`,tap:ui=>{T.flowers=1;A.tick();ui.draw()}},
      T.cloth?null:{k:'cloth',x:110,y:1075,w:220,h:130,still:1,name:'A tablecloth',art:`<path d="M150 1110h128v80h-128z" fill="#fbf7ee" ${RCL}/><path d="M150 1136h128M150 1162h128" stroke="#c9d6e6" stroke-width="5"/>`,tap:ui=>{T.cloth=1;A.cloth();ui.draw()}},
      ...Object.keys(N).map(k=>{const s=on1.has(k),[x,y]=s?OUT[k]:IN[k];return{k,x:x-88,y:y-130,w:176,h:138,name:N[k],art:dish(k,x,y),dot:s?0:1}})],
    places:k=>on1.has(k)?{fridge:[200,300,440,600,'The fridge']}:{table:[60,920,730,280,'The table']},
@@ -235,9 +235,9 @@ function roshChodesh(a){const my=++run,gone=()=>my!==run;(async()=>{const o={bre
    bar:()=>on1.size?['Sit down to eat',ui=>{const s=SP.find(k=>on1.has(k));if(!s){helped('rc');return ui.say('I honour the day by adding a special dish to what I usually eat.','',1)}ui.done([s,on1.has('loaf')?'loaf':'',T.cloth?'cloth':'',T.flowers?'flowers':'',on1.has('salad')?'salad':''].join(','))}]:null});if(gone())return;
   const z=q.split(',');o.treat=z[0];o.bread=z[1]?1:0;T.cloth=z[2]?1:0;T.flowers=z[3]?1:0;
   /* the table as I laid it, drawn, with the paintings of the meal standing on it. */
-  const F3={chick:['ml_chick',195],fish:['fy_fish',200],pud:['fy_pud',132]}[o.treat],tab=standIn('rc_tab'+(T.cloth?1:0)+(T.flowers?1:0),1200,1350,rc_tableS(T)),food=['rc_treat',...(z[4]?['salad']:[])];
+  const F3={chick:['ml_chick',195],fish:['fy_fish',200],pud:['fy_pud',132]}[o.treat],tab=standIn('rc_tab'+(T.cloth?1:0)+(T.flowers?1:0),1200,1350,''),food=['rc_treat',...(z[4]?['salad']:[])];
   MFOOD.rc_treat=[F3[0],F3[1],{chick:'The chicken',fish:'The fish',pud:'The chocolate pudding'}[o.treat],'shehakol'];
-  MTAB.rc=[tab,[[600,822],[468,706],[732,706],[436,836],[768,832]],[600,650,760],.82];
+  MTAB.rc=[tab,[[600,822],[468,706],[732,706],[436,836],[768,832]],[600,650,760],.82];MBACK[tab]=()=>rc_tableS(T);
   const r=await meal(o.bread?{at:'rc',bread:'loaf',food,day:['rc'],teach:1,k:'rc'}:{at:'rc',food,teach:1,k:'rc'});if(gone()||r.left)return;
   /* left out in bentshing, it isn't gone back for (1:11) */
   if(o.bread){await byHand({W:700,H:850,bg:'#7a5236',box:[14,16,676,810],say:'Another month I finish bentshing, and see that I left Ya’aleh veYavo out.',sub:'I can turn back, or close the book.',back:()=>bookRoom(1,700,-370)+rc_bookS('Birkat Hamazon','z',566)+rc_rowS('z',['','The end','I have just finished'],566,1),
