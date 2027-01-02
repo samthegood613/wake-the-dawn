@@ -77,7 +77,7 @@ async function eruvDrasha(gone,next){const was=await kept(async()=>knows('eruv')
  const q=await pickOne('The Rabbi gives a short drasha. “My siddur is at home, and I live across the road. May I carry it here on Shabbat?”','',[['y','“Yes”'],['n','“No”']]);if(gone())return;
  if(q==='n')A.good(2);await okay(q==='n'?'“No. We don’t carry in the street. So how do I bring my siddur, and how does a family bring its baby?”':'“No, not in the street. So how do I bring it, and how does a family bring its baby?”','Peninei Halacha, Shabbat 21:4','Come up to his table');if(gone())return;
  await next(()=>{});if(gone())return;
- await boardAt(eruvBoard8(1),{W:700,H:760,box:[10,60,680,560],bg:'#e9d6b2',X:50,Y:190,z:1,k:'shab',c:'The Rabbi: “I build it out of books.” I stand one at each side of the gap.',back:()=>`<path d="M-1400 458H2100V2400H-1400Z" fill="#a9703f"/><path d="M-1400 510H2100M-1400 590H2100M-1400 690H2100" stroke="#8a5730" stroke-width="4" opacity=".6"/>`});if(gone())return;knowEr8();
+ await boardAt(eruvBoard8(1),{W:700,H:760,box:[10,60,680,560],bg:'#e9d6b2',X:50,Y:190,z:1,k:'shab',c:'The Rabbi: “I build it out of books.” I stand one at each side of the gap.',back:()=>`${bookRoom(0,700,-420)}${wood7(458,'#a9703f')}`});if(gone())return;knowEr8();
  await okay('The Rabbi: “That’s an eruv. Some hold that a wide street is forbidden by the Torah, and they don’t rely on string. Most do. We haven’t got one here yet, so today our pockets are empty.”','Peninei Halacha, Shabbat 21:8 and 29:2','Back to my place');if(gone())return;
  await next(()=>shulView(0,'sh'))}
 

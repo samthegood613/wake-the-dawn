@@ -115,7 +115,7 @@ def run(b,who,W,H):
     if who=='m':
         pg.wait_for_function("document.querySelector('#cap').innerText.includes('message from my Rabbi')");v('ok');has('Fast of the Firstborn','the message');sh('first1');v('ok');has('firstborn of Israel were saved','what it is');sh('first2');v('ok');has('doesn’t have to fast','why a siyum');sh('first3');v('ok');has('as soon as Shacharit','settled');sh('first4');v('ok')
         pg.wait_for_function("document.querySelector('#cap').innerText.includes('morning before Pesach')");v('ok');has('I’m going to the siyum','siyum');sh('born');v('ok')
-        pg.wait_for_function("document.querySelector('#cap').innerText.includes('tractate')");sh('siyum');v('ok');tap('drink');has('Mezonot comes before Shehakol','drink first');sh('siyum_table');tap('cake');nx();tap('drink');nx();has('so I don’t fast today','siyum');sh('siyum_done');v('ok')
+        pg.wait_for_function("document.querySelector('#cap').innerText.includes('tractate')");sh('siyum');v('ok');tap('drink');has('Mezonot comes before Shehakol','drink first');sh('siyum_table');tap('cake');nx();sh('siyum_plate');tap('drink');nx();has('so I don’t fast today','siyum');sh('siyum_done');pg.wait_for_selector('#panel [data-hb]').click()
     else:
         pg.wait_for_function("document.querySelector('#cap').innerText.includes('morning before Pesach')");v('ok');has('I’m not a firstborn','Rachel');sh('born');v('ok')
     # 6. the last chametz

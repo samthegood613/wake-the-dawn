@@ -67,7 +67,7 @@ function theEruv(a){const my=++run,gone=()=>my!==run;(async()=>{const W=S.who===
   await tap7(K,'First I look up what an eruv is.','',['book'],{});if(gone())return;A.page();const T=TOPIC('eruv').p;
   await pages7('#5b4a86',T.slice(0,3).map(p=>({b:'Peninei Halacha, Shabbat 29:1 to 29:4',h:p.h,t:p.t.map(x=>`<p>${x}</p>`).join('')})),'Try it on the table');if(gone())return;
   await next(()=>{});if(gone())return;
-  await boardAt(eruvBoard8(),{W:700,H:760,box:[10,60,680,560],bg:'#e9d6b2',X:50,Y:190,z:1,k:K,back:()=>'<path d="M-1400 458H2100V2400H-1400Z" fill="#c99a68"/><path d="M-1400 520H2100M-1400 610H2100M-1400 710H2100" stroke="#a5764a" stroke-width="4" opacity=".6"/>'});if(gone())return;knowEr8()}
+  await boardAt(eruvBoard8(),{W:700,H:760,box:[10,60,680,560],bg:'#e9d6b2',X:50,Y:190,z:1,k:K,back:()=>`${bookRoom(1,700,-420)}${wood7(458,'#c99a68')}`});if(gone())return;knowEr8()}
 
  /* ================= 2. the map. What I gave over the paydays adds poles (gave(), payday) ================= */
  const more=+await kept(async()=>{const v=typeof gave==='function'?+gave('eruv')||0:0;return String(v>0?Math.min(3,Math.max(1,Math.round(v))):0)});if(gone())return;const poles=7+more;S.t=600;
